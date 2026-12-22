@@ -1111,7 +1111,7 @@ open class NSView: NSResponder {
     public func setNeedsLayout(_ flag: Int32) { needsLayout = flag != 0 }
     open func layout() {}
     open func layoutSubtreeIfNeeded() {
-        _solveConstraints()
+        _p18SolveLayout()
         layout()
         for v in subviews { v.layoutSubtreeIfNeeded() }
         needsLayout = false
@@ -1348,6 +1348,10 @@ open class NSButton: NSControl {
         performClick(self)
     }
     open override func mouseUp(with event: NSEvent) {}
+    open override var intrinsicContentSize: CGSize {
+        let f = font ?? NSFont.systemFontOfSize(13)
+        return CGSize(width: CGTextWidth(title, f.pointSize) + 20, height: max(20, f.lineHeight + 6))
+    }
     open override func draw(_ dirtyRect: CGRect) {
         guard let ctx = NSGraphicsContext.current()?.cg else { return }
         if isBordered {
@@ -1381,6 +1385,11 @@ open class NSTextField: NSControl {
     }
     public class func wrappingLabelWithString(_ s: String) -> NSTextField {
         return labelWithString(s)
+    }
+    open override var intrinsicContentSize: CGSize {
+        let f = font ?? NSFont.systemFontOfSize(13)
+        let txt = stringValue.isEmpty ? placeholder : stringValue
+        return CGSize(width: CGTextWidth(txt, f.pointSize) + (isBezeled ? 12 : 0), height: f.lineHeight)
     }
     public func setPlaceholderString(_ s: String?) { placeholder = s ?? "" }
     public func setEditable(_ e: Int32) { isEditable = e != 0 }

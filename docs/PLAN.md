@@ -977,3 +977,83 @@ verifiable at every step.
   (hue/saturation/color/luminosity), `CALayer` implicit animations and
   `presentation` layer snapshot, `CAReplicatorLayer` transform/colour offsets,
   `CAEmitterLayer` particle simulation, display-link driven frame clock.
+
+## P18 — AppKit completeness (DONE, core)
+
+### P18.1 New AppKit surface (`swift/AppKit/AppKitP18.swift`, new)
+- `NSViewController`: `view`/`loadView`/`loadViewIfNeeded`/`viewDidLoad`,
+  `viewWillAppear`/`viewDidAppear`/`viewWillDisappear`/`viewDidDisappear`,
+  `viewWillLayout`/`viewDidLayout`/`updateViewConstraints`, child view
+  controllers (`addChild`/`removeFromParent`), `presentAsSheet`,
+  `presentAsModalWindow`, `present(_:animator:completion:)`, `dismiss(_:)`;
+  `NSSplitViewController` + `NSSplitViewItem` (sidebar/contentList) +
+  `NSSplitView` layout; `NSTabViewController` + `NSTabViewItem` (selection,
+  hiding non-selected tabs, appear callbacks).
+- `NSTableView`: data source protocol (`numberOfRows(in:)`,
+  `objectValueFor:row:`, `setObjectValue:for:row:`, sort descriptors) and
+  delegate protocol (`viewFor:row:`, `heightOfRow`, `shouldSelectRow`,
+  `tableViewSelectionDidChange`, `didAdd rowView`, `willDisplayCell`), cell
+  reuse lookup (`makeView(withIdentifier:owner:)`), `NSTableColumn`
+  (identifier/title/width/min/max/editable/sortDescriptorPrototype),
+  `NSTableCellView` (`textField`/`imageView`/`objectValue`/`row`),
+  `NSTableRowView`, `NSTableHeaderView`, selection (`selectRowIndexes`,
+  `deselectRow`, `selectedRow`, `selectedRowIndexes`), keyboard navigation
+  (arrows/return), double-click action dispatch, `reloadData` synthesizing
+  cells from data source values, `renderInto` drawing (alternating rows,
+  selection highlight, grid, cells), `editColumn`.
+- `NSOutlineView`: `NSOutlineViewDataSource`/`NSOutlineViewDelegate`,
+  expand/collapse (recursive flatten with levels), `item(atRow:)`,
+  `row(forItem:)`, `level(ofRow:)`, `reloadItem(_:reloadChildren:)`,
+  indent-aware cell layout, string/NSNumber item equality.
+- `NSCollectionView`: `NSCollectionViewDataSource`/`NSCollectionViewDelegate`,
+  grid layout (itemSize, interitem/line spacing, max columns), item views
+  (`NSCollectionViewItem` with textField/imageView/isSelected), selection
+  (`selectItems(at:scrollPosition:)`, `deselectItems(at:)`,
+  `indexPath(for:)`, `item(at:)`), renderInto.
+- Auto Layout v2: `NSLayoutXAxisAnchor`/`NSLayoutYAxisAnchor` typed anchors,
+  `NSLayoutGuide`, `NSView._p18SolveLayout` priority-ordered relaxation with
+  intrinsic content sizes for `NSTextField`/`NSButton`/`NSStackView`/
+  `NSImageView`, `_p18FittingSize`, hooked into `layoutSubtreeIfNeeded`.
+- `NSPasteboard` (general/drag/find/font/ruler, `clearContents`,
+  `declareTypes`, `setString/string(forType:)`, `setData/data(forType:)`,
+  `writeObjects/readObjects`, `pasteboardItems`), `NSPasteboardItem`,
+  `NSPasteboardType`.
+- `NSUndoManager` (undo/redo groups, `registerUndo(withTarget:selector:object:)`,
+  `setActionName`, `undo`/`redo`, remove-all-actions, enable/disable,
+  `undoCount`/`redoCount`/`canUndo`/`canRedo`).
+- `NSTrackingArea` + options; `NSImageRep`/`NSBitmapImageRep`
+  (pixel access `colorAt`/`setColor`, PNG encoder `representation(using:)`
+  with CRC32/Adler32/stored-deflate, `init?(data:)` PNG decode via NSImage
+  and raw-RGBA fallback), `NSGraphicsContext(bitmapImageRep:)`.
+- `NSOpenPanel`/`NSSavePanel` (model + `runModal`/`beginSheetModal`,
+  name field, directory URL, allowed types, multiple selection, URLs).
+- `NSStatusBar`/`NSStatusItem`/`NSStatusBarButton`, `NSToolbar`/
+  `NSToolbarItem`/`NSToolbarItemGroup`.
+- `NSDocument` (data/read/write, change count, window controllers) and
+  `NSDocumentController` (shared, new/open document registry).
+- Window additions: `beginSheet`/`endSheet`/`sheets`/`sheetParent`/`isSheet`,
+  `zoom`/`performZoom`/`toggleFullScreen`/`miniaturize`/`deminiaturize`,
+  content min/max size, toolbar, backing scale factor, level, style mask.
+- `NSView` additions: tracking areas, layout guides, key-view loop,
+  enclosing scroll view, context menu, accessibility label/role/identifier.
+
+### P18.2 Tests (DONE)
+- `tests/ui/p18.swift` + `run_p18.sh` -> `PHASE18_APPKIT_PASS`: view
+  controller sheet lifecycle, table (data/delegate/selection/sort/render/
+  double-click action), outline expand/collapse/levels, collection grid +
+  selection, Auto Layout with intrinsic sizes + fitting size, pasteboard,
+  undo/redo, PNG bitmap round-trip, save/open panels, status bar/toolbar,
+  document controller, tracking area/layout guide/accessibility, window
+  sheets + zoom.
+- Host: 63/63. `EASYOS_TESTS=1`: 65/65 (easyos matrix 46/46 incl. `p18`,
+  ring3 PASS). ABI baseline regenerated.
+
+### P18 remaining
+- Real Cassowary solver (current solver is priority-ordered iterative
+  relaxation, no simplex inequalities/compression priorities), `NSHostingView`/
+  `NSHostingController` SwiftUI↔AppKit bridge and `NSViewRepresentable`
+  (planned with P19/P18 follow-up), `NSTextView` rich editing (caret,
+  selection ranges, clipboard, IME, formatters, secure entry), `NSStackView`
+  intrinsic distribution refinements, `NSTrackingArea` mouse-enter/exit
+  dispatch, `NSPrintOperation`, `NSColorPanel`, `NSSpellChecker`,
+  `NSAnimationContext`, `NSAccessibility` protocol bridging.

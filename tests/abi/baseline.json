@@ -42,6 +42,14 @@
     "init()"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSBitmapImageRep": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSBitmapImageRep) class NSBitmapImageRep",
+   "title": [
+    "NSBitmapImageRep"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSButton": {
    "access": "open",
    "kind": "swift.class",
@@ -56,6 +64,40 @@
    "sig": "@objc(NSClipView) class NSClipView",
    "title": [
     "NSClipView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSCollectionView": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSCollectionView) class NSCollectionView",
+   "title": [
+    "NSCollectionView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSCollectionView(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSCollectionView",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSCollectionViewItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSCollectionViewItem) class NSCollectionViewItem",
+   "title": [
+    "NSCollectionViewItem"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSCollectionViewItem(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSCollectionViewItem",
+    "init()"
    ]
   },
   "c:@M@AppKit@objc(cs)NSColor": {
@@ -81,6 +123,31 @@
    "sig": "@objc(NSControl) class NSControl",
    "title": [
     "NSControl"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSDocument": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSDocument) class NSDocument",
+   "title": [
+    "NSDocument"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSDocument(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSDocument",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSDocumentController": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSDocumentController) class NSDocumentController",
+   "title": [
+    "NSDocumentController"
    ]
   },
   "c:@M@AppKit@objc(cs)NSEvent": {
@@ -132,6 +199,23 @@
     "init()"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSImageRep": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSImageRep) class NSImageRep",
+   "title": [
+    "NSImageRep"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSImageRep(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSImageRep",
+    "init()"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSImageView": {
    "access": "open",
    "kind": "swift.class",
@@ -146,6 +230,23 @@
    "sig": "@objc(NSLayoutConstraint) class NSLayoutConstraint",
    "title": [
     "NSLayoutConstraint"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSLayoutGuide": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSLayoutGuide) class NSLayoutGuide",
+   "title": [
+    "NSLayoutGuide"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSLayoutGuide(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSLayoutGuide",
+    "init()"
    ]
   },
   "c:@M@AppKit@objc(cs)NSMenu": {
@@ -179,6 +280,65 @@
    "sig": "override init()",
    "title": [
     "NSMenuItem",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSOpenPanel": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSOpenPanel) class NSOpenPanel",
+   "title": [
+    "NSOpenPanel"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSOutlineView": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSOutlineView) class NSOutlineView",
+   "title": [
+    "NSOutlineView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSOutlineView(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSOutlineView",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSPasteboard": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSPasteboard) class NSPasteboard",
+   "title": [
+    "NSPasteboard"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSPasteboard(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSPasteboard",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSPasteboardItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSPasteboardItem) class NSPasteboardItem",
+   "title": [
+    "NSPasteboardItem"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSPasteboardItem(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSPasteboardItem",
     "init()"
    ]
   },
@@ -233,6 +393,23 @@
     "init()"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSSavePanel": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSSavePanel) class NSSavePanel",
+   "title": [
+    "NSSavePanel"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSSavePanel(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSSavePanel",
+    "init()"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSScrollView": {
    "access": "open",
    "kind": "swift.class",
@@ -258,6 +435,57 @@
     "NSSlider"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSSplitView": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSSplitView) class NSSplitView",
+   "title": [
+    "NSSplitView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSSplitView(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSSplitView",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSSplitViewController": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSSplitViewController) class NSSplitViewController",
+   "title": [
+    "NSSplitViewController"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSSplitViewController(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSSplitViewController",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSSplitViewItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSSplitViewItem) class NSSplitViewItem",
+   "title": [
+    "NSSplitViewItem"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSSplitViewItem(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSSplitViewItem",
+    "init()"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSStackView": {
    "access": "open",
    "kind": "swift.class",
@@ -275,12 +503,181 @@
     "init()"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSStatusBar": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSStatusBar) class NSStatusBar",
+   "title": [
+    "NSStatusBar"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSStatusBarButton": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSStatusBarButton) class NSStatusBarButton",
+   "title": [
+    "NSStatusBarButton"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSStatusBarButton(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSStatusBarButton",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSStatusItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSStatusItem) class NSStatusItem",
+   "title": [
+    "NSStatusItem"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSSwitch": {
    "access": "open",
    "kind": "swift.class",
    "sig": "@objc(NSSwitch) class NSSwitch",
    "title": [
     "NSSwitch"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTabViewController": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTabViewController) class NSTabViewController",
+   "title": [
+    "NSTabViewController"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTabViewController(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTabViewController",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTabViewItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTabViewItem) class NSTabViewItem",
+   "title": [
+    "NSTabViewItem"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTabViewItem(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTabViewItem",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableCellView": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTableCellView) class NSTableCellView",
+   "title": [
+    "NSTableCellView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableCellView(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTableCellView",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableColumn": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTableColumn) class NSTableColumn",
+   "title": [
+    "NSTableColumn"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableColumn(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTableColumn",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableHeaderCell": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTableHeaderCell) class NSTableHeaderCell",
+   "title": [
+    "NSTableHeaderCell"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableHeaderCell(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTableHeaderCell",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableHeaderView": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTableHeaderView) class NSTableHeaderView",
+   "title": [
+    "NSTableHeaderView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableHeaderView(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTableHeaderView",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableRowView": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTableRowView) class NSTableRowView",
+   "title": [
+    "NSTableRowView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableRowView(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTableRowView",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableView": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTableView) class NSTableView",
+   "title": [
+    "NSTableView"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTableView(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTableView",
+    "init()"
    ]
   },
   "c:@M@AppKit@objc(cs)NSTextField": {
@@ -308,6 +705,82 @@
     "init()"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSToolbar": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSToolbar) class NSToolbar",
+   "title": [
+    "NSToolbar"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSToolbar(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSToolbar",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSToolbarItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSToolbarItem) class NSToolbarItem",
+   "title": [
+    "NSToolbarItem"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSToolbarItem(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSToolbarItem",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSToolbarItemGroup": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSToolbarItemGroup) class NSToolbarItemGroup",
+   "title": [
+    "NSToolbarItemGroup"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSToolbarItemGroup(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSToolbarItemGroup",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTrackingArea": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSTrackingArea) class NSTrackingArea",
+   "title": [
+    "NSTrackingArea"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSUndoManager": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSUndoManager) class NSUndoManager",
+   "title": [
+    "NSUndoManager"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSUndoManager(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSUndoManager",
+    "init()"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSView": {
    "access": "open",
    "kind": "swift.class",
@@ -322,6 +795,23 @@
    "sig": "override init()",
    "title": [
     "NSView",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSViewController": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSViewController) class NSViewController",
+   "title": [
+    "NSViewController"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSViewController(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSViewController",
     "init()"
    ]
   },
@@ -430,6 +920,168 @@
     "documentView"
    ]
   },
+  "s:6AppKit10NSDocumentC11displayNameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var displayName: String",
+   "title": [
+    "NSDocument",
+    "displayName"
+   ]
+  },
+  "s:6AppKit10NSDocumentC11showWindowsyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func showWindows()",
+   "title": [
+    "NSDocument",
+    "showWindows()"
+   ]
+  },
+  "s:6AppKit10NSDocumentC11undoManagerAA06NSUndoE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var undoManager: NSUndoManager",
+   "title": [
+    "NSDocument",
+    "undoManager"
+   ]
+  },
+  "s:6AppKit10NSDocumentC14windowForSheetAA8NSWindowCSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var windowForSheet: NSWindow? { get }",
+   "title": [
+    "NSDocument",
+    "windowForSheet"
+   ]
+  },
+  "s:6AppKit10NSDocumentC16isDocumentEditedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isDocumentEdited: Bool",
+   "title": [
+    "NSDocument",
+    "isDocumentEdited"
+   ]
+  },
+  "s:6AppKit10NSDocumentC17updateChangeCountyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func updateChangeCount(_ change: Int)",
+   "title": [
+    "NSDocument",
+    "updateChangeCount(_:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC17windowControllersSayAA18NSWindowControllerCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var windowControllers: [NSWindowController]",
+   "title": [
+    "NSDocument",
+    "windowControllers"
+   ]
+  },
+  "s:6AppKit10NSDocumentC19addWindowControlleryyAA08NSWindowF0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addWindowController(_ wc: NSWindowController)",
+   "title": [
+    "NSDocument",
+    "addWindowController(_:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC20fileModificationDate10Foundation0F0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fileModificationDate: Date?",
+   "title": [
+    "NSDocument",
+    "fileModificationDate"
+   ]
+  },
+  "s:6AppKit10NSDocumentC21makeWindowControllersyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func makeWindowControllers()",
+   "title": [
+    "NSDocument",
+    "makeWindowControllers()"
+   ]
+  },
+  "s:6AppKit10NSDocumentC22removeWindowControlleryyAA08NSWindowF0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeWindowController(_ wc: NSWindowController)",
+   "title": [
+    "NSDocument",
+    "removeWindowController(_:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC4data6ofType10Foundation4DataVSS_tKF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func data(ofType typeName: String) throws -> Data",
+   "title": [
+    "NSDocument",
+    "data(ofType:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC4read4from6ofTypey10Foundation3URLV_SStKF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func read(from url: URL, ofType typeName: String) throws",
+   "title": [
+    "NSDocument",
+    "read(from:ofType:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC4read4from6ofTypey10Foundation4DataV_SStKF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func read(from data: Data, ofType typeName: String) throws",
+   "title": [
+    "NSDocument",
+    "read(from:ofType:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC5closeyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func close()",
+   "title": [
+    "NSDocument",
+    "close()"
+   ]
+  },
+  "s:6AppKit10NSDocumentC5write2to6ofTypey10Foundation3URLV_SStKF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func write(to url: URL, ofType typeName: String) throws",
+   "title": [
+    "NSDocument",
+    "write(to:ofType:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC7fileURL10Foundation0E0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fileURL: URL?",
+   "title": [
+    "NSDocument",
+    "fileURL"
+   ]
+  },
+  "s:6AppKit10NSDocumentC8fileTypeSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fileType: String?",
+   "title": [
+    "NSDocument",
+    "fileType"
+   ]
+  },
   "s:6AppKit10NSGridViewC04gridD9WithViewsyAC10Foundation7NSArrayCFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -482,6 +1134,114 @@
    "title": [
     "NSGridView",
     "rowCount()"
+   ]
+  },
+  "s:6AppKit10NSImageRepC10pixelsHighSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pixelsHigh: Int",
+   "title": [
+    "NSImageRep",
+    "pixelsHigh"
+   ]
+  },
+  "s:6AppKit10NSImageRepC10pixelsWideSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pixelsWide: Int",
+   "title": [
+    "NSImageRep",
+    "pixelsWide"
+   ]
+  },
+  "s:6AppKit10NSImageRepC11bytesPerRowSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bytesPerRow: Int",
+   "title": [
+    "NSImageRep",
+    "bytesPerRow"
+   ]
+  },
+  "s:6AppKit10NSImageRepC13bitsPerSampleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bitsPerSample: Int",
+   "title": [
+    "NSImageRep",
+    "bitsPerSample"
+   ]
+  },
+  "s:6AppKit10NSImageRepC14colorSpaceNameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var colorSpaceName: String",
+   "title": [
+    "NSImageRep",
+    "colorSpaceName"
+   ]
+  },
+  "s:6AppKit10NSImageRepC15samplesPerPixelSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var samplesPerPixel: Int",
+   "title": [
+    "NSImageRep",
+    "samplesPerPixel"
+   ]
+  },
+  "s:6AppKit10NSImageRepC4draw2aty12CoreGraphics7CGPointV_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func draw(at point: CGPoint)",
+   "title": [
+    "NSImageRep",
+    "draw(at:)"
+   ]
+  },
+  "s:6AppKit10NSImageRepC4draw2iny12CoreGraphics6CGRectV_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func draw(in rect: CGRect)",
+   "title": [
+    "NSImageRep",
+    "draw(in:)"
+   ]
+  },
+  "s:6AppKit10NSImageRepC4drawyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func draw()",
+   "title": [
+    "NSImageRep",
+    "draw()"
+   ]
+  },
+  "s:6AppKit10NSImageRepC4size12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var size: CGSize",
+   "title": [
+    "NSImageRep",
+    "size"
+   ]
+  },
+  "s:6AppKit10NSImageRepC8hasAlphaSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hasAlpha: Bool",
+   "title": [
+    "NSImageRep",
+    "hasAlpha"
+   ]
+  },
+  "s:6AppKit10NSImageRepC8isPlanarSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isPlanar: Bool",
+   "title": [
+    "NSImageRep",
+    "isPlanar"
    ]
   },
   "s:6AppKit10NSMenuItemC011isSeparatorD0Sbvp": {
@@ -787,6 +1547,69 @@
     "setImage(_:)"
    ]
   },
+  "s:6AppKit11NSOpenPanelC04openD0ACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func openPanel() -> NSOpenPanel",
+   "title": [
+    "NSOpenPanel",
+    "openPanel()"
+   ]
+  },
+  "s:6AppKit11NSOpenPanelC14canChooseFilesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var canChooseFiles: Bool",
+   "title": [
+    "NSOpenPanel",
+    "canChooseFiles"
+   ]
+  },
+  "s:6AppKit11NSOpenPanelC15resolvesAliasesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var resolvesAliases: Bool",
+   "title": [
+    "NSOpenPanel",
+    "resolvesAliases"
+   ]
+  },
+  "s:6AppKit11NSOpenPanelC20canChooseDirectoriesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var canChooseDirectories: Bool",
+   "title": [
+    "NSOpenPanel",
+    "canChooseDirectories"
+   ]
+  },
+  "s:6AppKit11NSOpenPanelC23allowsMultipleSelectionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowsMultipleSelection: Bool",
+   "title": [
+    "NSOpenPanel",
+    "allowsMultipleSelection"
+   ]
+  },
+  "s:6AppKit11NSOpenPanelC4urlsSay10Foundation3URLVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var urls: [URL]",
+   "title": [
+    "NSOpenPanel",
+    "urls"
+   ]
+  },
+  "s:6AppKit11NSOpenPanelC8runModalSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "override func runModal() -> Int",
+   "title": [
+    "NSOpenPanel",
+    "runModal()"
+   ]
+  },
   "s:6AppKit11NSResponderC10insertTextyyypF": {
    "access": "open",
    "kind": "swift.method",
@@ -1003,6 +1826,303 @@
     "mouseDown(with:)"
    ]
   },
+  "s:6AppKit11NSSavePanelC04saveD0ACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func savePanel() -> NSSavePanel",
+   "title": [
+    "NSSavePanel",
+    "savePanel()"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC12directoryURL10Foundation0F0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var directoryURL: URL?",
+   "title": [
+    "NSSavePanel",
+    "directoryURL"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC13accessoryViewAA6NSViewCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var accessoryView: NSView?",
+   "title": [
+    "NSSavePanel",
+    "accessoryView"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC15beginSheetModal3for17completionHandleryAA8NSWindowCSg_ySictF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginSheetModal(for window: NSWindow?, completionHandler handler: @escaping (Int) -> Void)",
+   "title": [
+    "NSSavePanel",
+    "beginSheetModal(for:completionHandler:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC15setDirectoryURLyy10Foundation0G0VSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setDirectoryURL(_ u: URL?)",
+   "title": [
+    "NSSavePanel",
+    "setDirectoryURL(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC15sheetCompletionySicSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sheetCompletion: ((Int) -> Void)?",
+   "title": [
+    "NSSavePanel",
+    "sheetCompletion"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC16allowedFileTypesSaySSGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowedFileTypes: [String]?",
+   "title": [
+    "NSSavePanel",
+    "allowedFileTypes"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC16showsHiddenFilesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var showsHiddenFiles: Bool",
+   "title": [
+    "NSSavePanel",
+    "showsHiddenFiles"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC17isExtensionHiddenSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isExtensionHidden: Bool",
+   "title": [
+    "NSSavePanel",
+    "isExtensionHidden"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC19allowedContentTypesSaySSGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowedContentTypes: [String]?",
+   "title": [
+    "NSSavePanel",
+    "allowedContentTypes"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC19setAllowedFileTypesyySaySSGSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setAllowedFileTypes(_ t: [String]?)",
+   "title": [
+    "NSSavePanel",
+    "setAllowedFileTypes(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC19setShowsHiddenFilesyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setShowsHiddenFiles(_ b: Bool)",
+   "title": [
+    "NSSavePanel",
+    "setShowsHiddenFiles(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC20allowsOtherFileTypesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowsOtherFileTypes: Bool",
+   "title": [
+    "NSSavePanel",
+    "allowsOtherFileTypes"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC20canCreateDirectoriesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var canCreateDirectories: Bool",
+   "title": [
+    "NSSavePanel",
+    "canCreateDirectories"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC20nameFieldStringValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var nameFieldStringValue: String",
+   "title": [
+    "NSSavePanel",
+    "nameFieldStringValue"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC21beginSheetModalWindowAA8NSWindowCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var beginSheetModalWindow: NSWindow?",
+   "title": [
+    "NSSavePanel",
+    "beginSheetModalWindow"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC23setCanCreateDirectoriesyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setCanCreateDirectories(_ b: Bool)",
+   "title": [
+    "NSSavePanel",
+    "setCanCreateDirectories(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC23setNameFieldStringValueyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setNameFieldStringValue(_ s: String)",
+   "title": [
+    "NSSavePanel",
+    "setNameFieldStringValue(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC2okyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ok(_ sender: AnyObject?)",
+   "title": [
+    "NSSavePanel",
+    "ok(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC3url10Foundation3URLVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var url: URL?",
+   "title": [
+    "NSSavePanel",
+    "url"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC5beginyyySicF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func begin(_ completionHandler: @escaping (Int) -> Void)",
+   "title": [
+    "NSSavePanel",
+    "begin(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC5titleSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var title: String",
+   "title": [
+    "NSSavePanel",
+    "title"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC6cancelyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func cancel(_ sender: AnyObject?)",
+   "title": [
+    "NSSavePanel",
+    "cancel(_:)"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC7messageSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var message: String",
+   "title": [
+    "NSSavePanel",
+    "message"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC8runModalSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func runModal() -> Int",
+   "title": [
+    "NSSavePanel",
+    "runModal()"
+   ]
+  },
+  "s:6AppKit11NSSavePanelC8setTitleyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setTitle(_ t: String)",
+   "title": [
+    "NSSavePanel",
+    "setTitle(_:)"
+   ]
+  },
+  "s:6AppKit11NSSplitViewC10isVerticalSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isVertical: Bool",
+   "title": [
+    "NSSplitView",
+    "isVertical"
+   ]
+  },
+  "s:6AppKit11NSSplitViewC11setVerticalyys5Int32VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setVertical(_ v: Int32)",
+   "title": [
+    "NSSplitView",
+    "setVertical(_:)"
+   ]
+  },
+  "s:6AppKit11NSSplitViewC12dividerStyleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var dividerStyle: Int",
+   "title": [
+    "NSSplitView",
+    "dividerStyle"
+   ]
+  },
+  "s:6AppKit11NSSplitViewC16arrangedSubviewsSayAA6NSViewCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var arrangedSubviews: [NSView] { get }",
+   "title": [
+    "NSSplitView",
+    "arrangedSubviews"
+   ]
+  },
+  "s:6AppKit11NSSplitViewC16dividerThicknessSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var dividerThickness: CGFloat",
+   "title": [
+    "NSSplitView",
+    "dividerThickness"
+   ]
+  },
+  "s:6AppKit11NSSplitViewC18addArrangedSubviewyyAA6NSViewCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addArrangedSubview(_ v: NSView)",
+   "title": [
+    "NSSplitView",
+    "addArrangedSubview(_:)"
+   ]
+  },
+  "s:6AppKit11NSSplitViewC6layoutyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func layout()",
+   "title": [
+    "NSSplitView",
+    "layout()"
+   ]
+  },
   "s:6AppKit11NSStackViewC10edgeInsetsAA04EdgeF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -1138,6 +2258,591 @@
     "alignment"
    ]
   },
+  "s:6AppKit11NSStatusBarC10statusItem10withLengthAA0cF0CSd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func statusItem(withLength length: CGFloat) -> NSStatusItem",
+   "title": [
+    "NSStatusBar",
+    "statusItem(withLength:)"
+   ]
+  },
+  "s:6AppKit11NSStatusBarC16removeStatusItemyyAA0cG0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeStatusItem(_ item: NSStatusItem)",
+   "title": [
+    "NSStatusBar",
+    "removeStatusItem(_:)"
+   ]
+  },
+  "s:6AppKit11NSStatusBarC5itemsSayAA0C4ItemCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var items: [NSStatusItem]",
+   "title": [
+    "NSStatusBar",
+    "items"
+   ]
+  },
+  "s:6AppKit11NSStatusBarC6systemACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func system() -> NSStatusBar",
+   "title": [
+    "NSStatusBar",
+    "system()"
+   ]
+  },
+  "s:6AppKit11NSStatusBarC9thicknessSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var thickness: CGFloat { get }",
+   "title": [
+    "NSStatusBar",
+    "thickness"
+   ]
+  },
+  "s:6AppKit11NSTableViewC03rowD05atRow15makeIfNecessaryAA0cgD0CSgSi_SbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rowView(atRow row: Int, makeIfNecessary: Bool) -> NSTableRowView?",
+   "title": [
+    "NSTableView",
+    "rowView(atRow:makeIfNecessary:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC03rowD4ListSayAA0c3RowD0CGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rowViewList: [NSTableRowView]",
+   "title": [
+    "NSTableView",
+    "rowViewList"
+   ]
+  },
+  "s:6AppKit11NSTableViewC04gridD0AA06NSGridD0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var gridView: NSGridView?",
+   "title": [
+    "NSTableView",
+    "gridView"
+   ]
+  },
+  "s:6AppKit11NSTableViewC04makeD014withIdentifier5ownerAA6NSViewCSgSS_yXlSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeView(withIdentifier id: String, owner: AnyObject?) -> NSView?",
+   "title": [
+    "NSTableView",
+    "makeView(withIdentifier:owner:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC06headerD0AA0c6HeaderD0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var headerView: NSTableHeaderView?",
+   "title": [
+    "NSTableView",
+    "headerView"
+   ]
+  },
+  "s:6AppKit11NSTableViewC10dataSourceyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var dataSource: AnyObject?",
+   "title": [
+    "NSTableView",
+    "dataSource"
+   ]
+  },
+  "s:6AppKit11NSTableViewC10editColumn_3row4with6selectySi_SiAA7NSEventCSgSbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func editColumn(_ column: Int, row: Int, with event: NSEvent?, select: Bool)",
+   "title": [
+    "NSTableView",
+    "editColumn(_:row:with:select:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC10editingRowSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var editingRow: Int",
+   "title": [
+    "NSTableView",
+    "editingRow"
+   ]
+  },
+  "s:6AppKit11NSTableViewC10endUpdatesyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func endUpdates()",
+   "title": [
+    "NSTableView",
+    "endUpdates()"
+   ]
+  },
+  "s:6AppKit11NSTableViewC10insertRows2at13withAnimationyAA8IndexSetV_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insertRows(at indexes: IndexSet, withAnimation animation: Int)",
+   "title": [
+    "NSTableView",
+    "insertRows(at:withAnimation:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC10reloadDatayyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reloadData()",
+   "title": [
+    "NSTableView",
+    "reloadData()"
+   ]
+  },
+  "s:6AppKit11NSTableViewC10removeRows2at13withAnimationyAA8IndexSetV_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeRows(at indexes: IndexSet, withAnimation animation: Int)",
+   "title": [
+    "NSTableView",
+    "removeRows(at:withAnimation:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC11deselectAllyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func deselectAll(_ sender: AnyObject?)",
+   "title": [
+    "NSTableView",
+    "deselectAll(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC11deselectRowyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func deselectRow(_ row: Int)",
+   "title": [
+    "NSTableView",
+    "deselectRow(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC11selectedRowSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selectedRow: Int",
+   "title": [
+    "NSTableView",
+    "selectedRow"
+   ]
+  },
+  "s:6AppKit11NSTableViewC11tableColumn14withIdentifierAA0cF0CSgSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableColumn(withIdentifier id: String) -> NSTableColumn?",
+   "title": [
+    "NSTableView",
+    "tableColumn(withIdentifier:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC12beginUpdatesyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginUpdates()",
+   "title": [
+    "NSTableView",
+    "beginUpdates()"
+   ]
+  },
+  "s:6AppKit11NSTableViewC12doubleActionSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var doubleAction: String?",
+   "title": [
+    "NSTableView",
+    "doubleAction"
+   ]
+  },
+  "s:6AppKit11NSTableViewC12numberOfRowsSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var numberOfRows: Int",
+   "title": [
+    "NSTableView",
+    "numberOfRows"
+   ]
+  },
+  "s:6AppKit11NSTableViewC12tableColumnsSayAA0C6ColumnCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tableColumns: [NSTableColumn]",
+   "title": [
+    "NSTableView",
+    "tableColumns"
+   ]
+  },
+  "s:6AppKit11NSTableViewC13editingColumnSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var editingColumn: Int",
+   "title": [
+    "NSTableView",
+    "editingColumn"
+   ]
+  },
+  "s:6AppKit11NSTableViewC13gridStyleMaskSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var gridStyleMask: Int",
+   "title": [
+    "NSTableView",
+    "gridStyleMask"
+   ]
+  },
+  "s:6AppKit11NSTableViewC14addTableColumnyyAA0cG0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addTableColumn(_ c: NSTableColumn)",
+   "title": [
+    "NSTableView",
+    "addTableColumn(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC15numberOfColumnsSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfColumns() -> Int",
+   "title": [
+    "NSTableView",
+    "numberOfColumns()"
+   ]
+  },
+  "s:6AppKit11NSTableViewC15sortDescriptorsSay10Foundation16NSSortDescriptorCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sortDescriptors: [NSSortDescriptor]",
+   "title": [
+    "NSTableView",
+    "sortDescriptors"
+   ]
+  },
+  "s:6AppKit11NSTableViewC16intercellSpacing12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var intercellSpacing: CGSize",
+   "title": [
+    "NSTableView",
+    "intercellSpacing"
+   ]
+  },
+  "s:6AppKit11NSTableViewC16selectRowIndexes_20byExtendingSelectionyAA8IndexSetV_SbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func selectRowIndexes(_ indexes: IndexSet, byExtendingSelection extend: Bool)",
+   "title": [
+    "NSTableView",
+    "selectRowIndexes(_:byExtendingSelection:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC16selectRowIndexesyyAA8IndexSetVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func selectRowIndexes(_ indexes: IndexSet)",
+   "title": [
+    "NSTableView",
+    "selectRowIndexes(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC17removeTableColumnyyAA0cG0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeTableColumn(_ c: NSTableColumn)",
+   "title": [
+    "NSTableView",
+    "removeTableColumn(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC17setIndicatorImage_2inyAA7NSImageCSg_AA0C6ColumnCSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setIndicatorImage(_ image: NSImage?, in tableColumn: NSTableColumn?)",
+   "title": [
+    "NSTableView",
+    "setIndicatorImage(_:in:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC18scrollRowToVisibleyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scrollRowToVisible(_ row: Int)",
+   "title": [
+    "NSTableView",
+    "scrollRowToVisible(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC18selectedRowIndexesAA8IndexSetVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selectedRowIndexes: IndexSet",
+   "title": [
+    "NSTableView",
+    "selectedRowIndexes"
+   ]
+  },
+  "s:6AppKit11NSTableViewC18setSortDescriptorsyySay10Foundation16NSSortDescriptorCGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setSortDescriptors(_ d: [NSSortDescriptor])",
+   "title": [
+    "NSTableView",
+    "setSortDescriptors(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC20allowsEmptySelectionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowsEmptySelection: Bool",
+   "title": [
+    "NSTableView",
+    "allowsEmptySelection"
+   ]
+  },
+  "s:6AppKit11NSTableViewC20numberOfSelectedRowsSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfSelectedRows() -> Int",
+   "title": [
+    "NSTableView",
+    "numberOfSelectedRows()"
+   ]
+  },
+  "s:6AppKit11NSTableViewC21scrollColumnToVisibleyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scrollColumnToVisible(_ column: Int)",
+   "title": [
+    "NSTableView",
+    "scrollColumnToVisible(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC23allowsMultipleSelectionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowsMultipleSelection: Bool",
+   "title": [
+    "NSTableView",
+    "allowsMultipleSelection"
+   ]
+  },
+  "s:6AppKit11NSTableViewC23columnAutoresizingStyleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var columnAutoresizingStyle: Int",
+   "title": [
+    "NSTableView",
+    "columnAutoresizingStyle"
+   ]
+  },
+  "s:6AppKit11NSTableViewC23noteNumberOfRowsChangedyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func noteNumberOfRowsChanged()",
+   "title": [
+    "NSTableView",
+    "noteNumberOfRowsChanged()"
+   ]
+  },
+  "s:6AppKit11NSTableViewC23reloadDataForRowIndexes_06columnI0yAA8IndexSetV_AGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reloadDataForRowIndexes(_ indexes: IndexSet, columnIndexes: IndexSet)",
+   "title": [
+    "NSTableView",
+    "reloadDataForRowIndexes(_:columnIndexes:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC23selectedRowIndexesValueAA8IndexSetVyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func selectedRowIndexesValue() -> IndexSet",
+   "title": [
+    "NSTableView",
+    "selectedRowIndexesValue()"
+   ]
+  },
+  "s:6AppKit11NSTableViewC23usesAutomaticRowHeightsSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var usesAutomaticRowHeights: Bool",
+   "title": [
+    "NSTableView",
+    "usesAutomaticRowHeights"
+   ]
+  },
+  "s:6AppKit11NSTableViewC25setHighlightedTableColumnyyAA0cH0CSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setHighlightedTableColumn(_ c: NSTableColumn?)",
+   "title": [
+    "NSTableView",
+    "setHighlightedTableColumn(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC34usesAlternatingRowBackgroundColorsSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var usesAlternatingRowBackgroundColors: Bool",
+   "title": [
+    "NSTableView",
+    "usesAlternatingRowBackgroundColors"
+   ]
+  },
+  "s:6AppKit11NSTableViewC3row3forSiAA6NSViewC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func row(for view: NSView) -> Int",
+   "title": [
+    "NSTableView",
+    "row(for:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC4drawyy12CoreGraphics6CGRectVF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func draw(_ dirtyRect: CGRect)",
+   "title": [
+    "NSTableView",
+    "draw(_:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC4rect5ofRow12CoreGraphics6CGRectVSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rect(ofRow row: Int) -> CGRect",
+   "title": [
+    "NSTableView",
+    "rect(ofRow:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC4rect8ofColumn12CoreGraphics6CGRectVSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rect(ofColumn column: Int) -> CGRect",
+   "title": [
+    "NSTableView",
+    "rect(ofColumn:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC4view8atColumn3row15makeIfNecessaryAA6NSViewCSgSi_SiSbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func view(atColumn column: Int, row: Int, makeIfNecessary: Bool) -> NSView?",
+   "title": [
+    "NSTableView",
+    "view(atColumn:row:makeIfNecessary:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC5frameAC12CoreGraphics6CGRectV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init(frame: CGRect)",
+   "title": [
+    "NSTableView",
+    "init(frame:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC5styleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var style: Int",
+   "title": [
+    "NSTableView",
+    "style"
+   ]
+  },
+  "s:6AppKit11NSTableViewC6actionSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var action: String?",
+   "title": [
+    "NSTableView",
+    "action"
+   ]
+  },
+  "s:6AppKit11NSTableViewC6column14withIdentifierSiSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func column(withIdentifier id: String) -> Int",
+   "title": [
+    "NSTableView",
+    "column(withIdentifier:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC6targetyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var target: AnyObject?",
+   "title": [
+    "NSTableView",
+    "target"
+   ]
+  },
+  "s:6AppKit11NSTableViewC7keyDown4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func keyDown(with event: NSEvent)",
+   "title": [
+    "NSTableView",
+    "keyDown(with:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC7moveRow2at2toySi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func moveRow(at oldIndex: Int, to newIndex: Int)",
+   "title": [
+    "NSTableView",
+    "moveRow(at:to:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC8delegateyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var delegate: AnyObject?",
+   "title": [
+    "NSTableView",
+    "delegate"
+   ]
+  },
+  "s:6AppKit11NSTableViewC9cellViewsSayAA0c4CellD0CGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var cellViews: [NSTableCellView]",
+   "title": [
+    "NSTableView",
+    "cellViews"
+   ]
+  },
+  "s:6AppKit11NSTableViewC9mouseDown4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func mouseDown(with event: NSEvent)",
+   "title": [
+    "NSTableView",
+    "mouseDown(with:)"
+   ]
+  },
+  "s:6AppKit11NSTableViewC9rowHeightSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rowHeight: CGFloat",
+   "title": [
+    "NSTableView",
+    "rowHeight"
+   ]
+  },
   "s:6AppKit11NSTextFieldC04textD10WithStringyACSSFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -1217,6 +2922,15 @@
    "title": [
     "NSTextField",
     "setDrawsBackground(_:)"
+   ]
+  },
+  "s:6AppKit11NSTextFieldC20intrinsicContentSize12CoreGraphics6CGSizeVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override var intrinsicContentSize: CGSize { get }",
+   "title": [
+    "NSTextField",
+    "intrinsicContentSize"
    ]
   },
   "s:6AppKit11NSTextFieldC20setPlaceholderStringyySSSgF": {
@@ -1426,6 +3140,302 @@
     "lineWidth"
    ]
   },
+  "s:6AppKit12NSEdgeInsetsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NSEdgeInsets",
+   "title": [
+    "NSEdgeInsets"
+   ]
+  },
+  "s:6AppKit12NSEdgeInsetsV3top4left6bottom5rightACSd_S3dtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(top: CGFloat = 0, left: CGFloat = 0, bottom: CGFloat = 0, right: CGFloat = 0)",
+   "title": [
+    "NSEdgeInsets",
+    "init(top:left:bottom:right:)"
+   ]
+  },
+  "s:6AppKit12NSEdgeInsetsV3topSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var top: CGFloat",
+   "title": [
+    "NSEdgeInsets",
+    "top"
+   ]
+  },
+  "s:6AppKit12NSEdgeInsetsV4leftSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var left: CGFloat",
+   "title": [
+    "NSEdgeInsets",
+    "left"
+   ]
+  },
+  "s:6AppKit12NSEdgeInsetsV4zeroACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let zero: NSEdgeInsets",
+   "title": [
+    "NSEdgeInsets",
+    "zero"
+   ]
+  },
+  "s:6AppKit12NSEdgeInsetsV5rightSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var right: CGFloat",
+   "title": [
+    "NSEdgeInsets",
+    "right"
+   ]
+  },
+  "s:6AppKit12NSEdgeInsetsV6bottomSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bottom: CGFloat",
+   "title": [
+    "NSEdgeInsets",
+    "bottom"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC11changeCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var changeCount: Int",
+   "title": [
+    "NSPasteboard",
+    "changeCount"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC11readObjects10forClasses7optionsSayypGSayyXlXpG_SDySSypGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func readObjects(forClasses classes: [AnyClass], options: [String : Any]? = nil) -> [Any]",
+   "title": [
+    "NSPasteboard",
+    "readObjects(forClasses:options:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC12declareTypes_5ownerSiSayAA0C4TypeVG_yXlSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func declareTypes(_ newTypes: [NSPasteboardType], owner: AnyObject?) -> Int",
+   "title": [
+    "NSPasteboard",
+    "declareTypes(_:owner:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC12propertyList7forTypeypSgAA0cG0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func propertyList(forType dataType: NSPasteboardType) -> Any?",
+   "title": [
+    "NSPasteboard",
+    "propertyList(forType:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC12writeObjectsySbSayyXlGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func writeObjects(_ objects: [AnyObject]) -> Bool",
+   "title": [
+    "NSPasteboard",
+    "writeObjects(_:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC13canReadObject10forClasses7optionsSbSayyXlXpG_SDySSypGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func canReadObject(forClasses classes: [AnyClass], options: [String : Any]? = nil) -> Bool",
+   "title": [
+    "NSPasteboard",
+    "canReadObject(forClasses:options:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC13clearContentsSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func clearContents() -> Int",
+   "title": [
+    "NSPasteboard",
+    "clearContents()"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC13numberOfItemsSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfItems() -> Int",
+   "title": [
+    "NSPasteboard",
+    "numberOfItems()"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC15pasteboardItemsSayAA0C4ItemCGSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func pasteboardItems() -> [NSPasteboardItem]?",
+   "title": [
+    "NSPasteboard",
+    "pasteboardItems()"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC15releaseGloballyyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func releaseGlobally()",
+   "title": [
+    "NSPasteboard",
+    "releaseGlobally()"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC15setPropertyList_7forTypeSbyp_AA0cH0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func setPropertyList(_ plist: Any, forType dataType: NSPasteboardType) -> Bool",
+   "title": [
+    "NSPasteboard",
+    "setPropertyList(_:forType:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC18pasteboardWithNameyACSSFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func pasteboardWithName(_ name: String) -> NSPasteboard",
+   "title": [
+    "NSPasteboard",
+    "pasteboardWithName(_:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC24pasteboardWithUniqueNameACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func pasteboardWithUniqueName() -> NSPasteboard",
+   "title": [
+    "NSPasteboard",
+    "pasteboardWithUniqueName()"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC4data7forType10Foundation4DataVSgAA0cF0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func data(forType dataType: NSPasteboardType) -> Data?",
+   "title": [
+    "NSPasteboard",
+    "data(forType:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC4dragACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let drag: NSPasteboard",
+   "title": [
+    "NSPasteboard",
+    "drag"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC4findACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let find: NSPasteboard",
+   "title": [
+    "NSPasteboard",
+    "find"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC4fontACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let font: NSPasteboard",
+   "title": [
+    "NSPasteboard",
+    "font"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC4nameACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(name: String)",
+   "title": [
+    "NSPasteboard",
+    "init(name:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC4nameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let name: String",
+   "title": [
+    "NSPasteboard",
+    "name"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC5rulerACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let ruler: NSPasteboard",
+   "title": [
+    "NSPasteboard",
+    "ruler"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC5typesSayAA0C4TypeVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var types: [NSPasteboardType]",
+   "title": [
+    "NSPasteboard",
+    "types"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC6string7forTypeSSSgAA0cF0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func string(forType dataType: NSPasteboardType) -> String?",
+   "title": [
+    "NSPasteboard",
+    "string(forType:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC7generalACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let general: NSPasteboard",
+   "title": [
+    "NSPasteboard",
+    "general"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC7setData_7forTypeSb10Foundation0E0V_AA0cG0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func setData(_ data: Data, forType dataType: NSPasteboardType) -> Bool",
+   "title": [
+    "NSPasteboard",
+    "setData(_:forType:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC8addTypes_5ownerSiSayAA0C4TypeVG_yXlSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addTypes(_ newTypes: [NSPasteboardType], owner: AnyObject?) -> Int",
+   "title": [
+    "NSPasteboard",
+    "addTypes(_:owner:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC9setString_7forTypeSbSS_AA0cG0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func setString(_ string: String, forType dataType: NSPasteboardType) -> Bool",
+   "title": [
+    "NSPasteboard",
+    "setString(_:forType:)"
+   ]
+  },
   "s:6AppKit12NSScrollViewC011setDocumentD0yyAA6NSViewCSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -1496,6 +3506,177 @@
    "title": [
     "NSScrollView",
     "setFrame(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC10sendAction2onS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sendAction(on mask: Int) -> Int",
+   "title": [
+    "NSStatusItem",
+    "sendAction(on:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC10setEnabledyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setEnabled(_ e: Bool)",
+   "title": [
+    "NSStatusItem",
+    "setEnabled(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC10setToolTipyySSSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setToolTip(_ t: String?)",
+   "title": [
+    "NSStatusItem",
+    "setToolTip(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC10setVisibleyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setVisible(_ v: Bool)",
+   "title": [
+    "NSStatusItem",
+    "setVisible(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC12doubleActionSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var doubleAction: String?",
+   "title": [
+    "NSStatusItem",
+    "doubleAction"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC4menuAA6NSMenuCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var menu: NSMenu?",
+   "title": [
+    "NSStatusItem",
+    "menu"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC6actionSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var action: String?",
+   "title": [
+    "NSStatusItem",
+    "action"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC6buttonAA0C9BarButtonCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var button: NSStatusBarButton?",
+   "title": [
+    "NSStatusItem",
+    "button"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC6lengthACSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(length: CGFloat)",
+   "title": [
+    "NSStatusItem",
+    "init(length:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC6lengthSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var length: CGFloat",
+   "title": [
+    "NSStatusItem",
+    "length"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC6targetyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var target: AnyObject?",
+   "title": [
+    "NSStatusItem",
+    "target"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC7setMenuyyAA6NSMenuCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setMenu(_ m: NSMenu?)",
+   "title": [
+    "NSStatusItem",
+    "setMenu(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC7toolTipSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toolTip: String?",
+   "title": [
+    "NSStatusItem",
+    "toolTip"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC7visibleSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var visible: Bool",
+   "title": [
+    "NSStatusItem",
+    "visible"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC9isEnabledSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEnabled: Bool",
+   "title": [
+    "NSStatusItem",
+    "isEnabled"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC9popUpMenuyyAA6NSMenuCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func popUpMenu(_ menu: NSMenu)",
+   "title": [
+    "NSStatusItem",
+    "popUpMenu(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC9setButtonyyAA0c3BarF0CSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setButton(_ b: NSStatusBarButton?)",
+   "title": [
+    "NSStatusItem",
+    "setButton(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC9setLengthyySdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setLength(_ l: CGFloat)",
+   "title": [
+    "NSStatusItem",
+    "setLength(_:)"
+   ]
+  },
+  "s:6AppKit12NSStatusItemC9statusBarAA0cF0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var statusBar: NSStatusBar?",
+   "title": [
+    "NSStatusItem",
+    "statusBar"
    ]
   },
   "s:6AppKit13NSApplicationC10eventQueueSayAA7NSEventCGvp": {
@@ -1813,6 +3994,195 @@
     "terminate(_:)"
    ]
   },
+  "s:6AppKit13NSLayoutGuideC10owningViewAA6NSViewCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var owningView: NSView?",
+   "title": [
+    "NSLayoutGuide",
+    "owningView"
+   ]
+  },
+  "s:6AppKit13NSLayoutGuideC5ownerAcA6NSViewC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(owner: NSView)",
+   "title": [
+    "NSLayoutGuide",
+    "init(owner:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC10expandItemyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func expandItem(_ item: Any?)",
+   "title": [
+    "NSOutlineView",
+    "expandItem(_:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC10reloadDatayyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func reloadData()",
+   "title": [
+    "NSOutlineView",
+    "reloadData()"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC10reloadItem_0E8ChildrenyypSg_SbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reloadItem(_ item: Any?, reloadChildren: Bool)",
+   "title": [
+    "NSOutlineView",
+    "reloadItem(_:reloadChildren:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC11setDelegateyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setDelegate(_ d: AnyObject?)",
+   "title": [
+    "NSOutlineView",
+    "setDelegate(_:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC12collapseItemyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collapseItem(_ item: Any?)",
+   "title": [
+    "NSOutlineView",
+    "collapseItem(_:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC13delegateValueyXlSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func delegateValue() -> AnyObject?",
+   "title": [
+    "NSOutlineView",
+    "delegateValue()"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC13expandedItemsSayypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var expandedItems: [Any]",
+   "title": [
+    "NSOutlineView",
+    "expandedItems"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC13setDataSourceyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setDataSource(_ ds: AnyObject?)",
+   "title": [
+    "NSOutlineView",
+    "setDataSource(_:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC14displayedItemsSayypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var displayedItems: [Any]",
+   "title": [
+    "NSOutlineView",
+    "displayedItems"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC14isItemExpandedySbypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isItemExpanded(_ item: Any?) -> Bool",
+   "title": [
+    "NSOutlineView",
+    "isItemExpanded(_:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC15dataSourceValueyXlSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dataSourceValue() -> AnyObject?",
+   "title": [
+    "NSOutlineView",
+    "dataSourceValue()"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC15outlineDelegateyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var outlineDelegate: AnyObject?",
+   "title": [
+    "NSOutlineView",
+    "outlineDelegate"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC16numberOfChildren6ofItemSiypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfChildren(ofItem item: Any?) -> Int",
+   "title": [
+    "NSOutlineView",
+    "numberOfChildren(ofItem:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC17outlineDataSourceyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var outlineDataSource: AnyObject?",
+   "title": [
+    "NSOutlineView",
+    "outlineDataSource"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC3row7forItemSiypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func row(forItem item: Any?) -> Int",
+   "title": [
+    "NSOutlineView",
+    "row(forItem:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC4item5atRowypSgSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func item(atRow row: Int) -> Any?",
+   "title": [
+    "NSOutlineView",
+    "item(atRow:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC5child_6ofItemypSgSi_AFtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func child(_ index: Int, ofItem item: Any?) -> Any?",
+   "title": [
+    "NSOutlineView",
+    "child(_:ofItem:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC5level5ofRowS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func level(ofRow row: Int) -> Int",
+   "title": [
+    "NSOutlineView",
+    "level(ofRow:)"
+   ]
+  },
+  "s:6AppKit13NSOutlineViewC6levelsSaySiGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var levels: [Int]",
+   "title": [
+    "NSOutlineView",
+    "levels"
+   ]
+  },
   "s:6AppKit13NSPopUpButtonC10selectItem2atySi_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -1939,6 +4309,675 @@
     "pullsDown"
    ]
   },
+  "s:6AppKit13NSTabViewItemC03tabdE004withD10ControllerAcA06NSViewH0C_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func tabViewItem(withViewController vc: NSViewController) -> NSTabViewItem",
+   "title": [
+    "NSTabViewItem",
+    "tabViewItem(withViewController:)"
+   ]
+  },
+  "s:6AppKit13NSTabViewItemC10identifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identifier: String",
+   "title": [
+    "NSTabViewItem",
+    "identifier"
+   ]
+  },
+  "s:6AppKit13NSTabViewItemC14viewControllerAA06NSViewG0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var viewController: NSViewController?",
+   "title": [
+    "NSTabViewItem",
+    "viewController"
+   ]
+  },
+  "s:6AppKit13NSTabViewItemC14viewControllerAcA06NSViewG0C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(viewController: NSViewController)",
+   "title": [
+    "NSTabViewItem",
+    "init(viewController:)"
+   ]
+  },
+  "s:6AppKit13NSTabViewItemC5colorAA7NSColorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var color: NSColor?",
+   "title": [
+    "NSTabViewItem",
+    "color"
+   ]
+  },
+  "s:6AppKit13NSTabViewItemC5labelSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var label: String",
+   "title": [
+    "NSTabViewItem",
+    "label"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC10headerCellyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var headerCell: AnyObject?",
+   "title": [
+    "NSTableColumn",
+    "headerCell"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC10identifierACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(identifier: String)",
+   "title": [
+    "NSTableColumn",
+    "init(identifier:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC10identifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identifier: String",
+   "title": [
+    "NSTableColumn",
+    "identifier"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC10isEditableSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEditable: Bool",
+   "title": [
+    "NSTableColumn",
+    "isEditable"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC11setEditableyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setEditable(_ e: Bool)",
+   "title": [
+    "NSTableColumn",
+    "setEditable(_:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC11setMaxWidthyySdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setMaxWidth(_ w: CGFloat)",
+   "title": [
+    "NSTableColumn",
+    "setMaxWidth(_:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC11setMinWidthyySdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setMinWidth(_ w: CGFloat)",
+   "title": [
+    "NSTableColumn",
+    "setMinWidth(_:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC12resizingMaskSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var resizingMask: Int",
+   "title": [
+    "NSTableColumn",
+    "resizingMask"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC13setHeaderCellyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setHeaderCell(_ c: AnyObject?)",
+   "title": [
+    "NSTableColumn",
+    "setHeaderCell(_:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC15setResizingMaskyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setResizingMask(_ m: Int)",
+   "title": [
+    "NSTableColumn",
+    "setResizingMask(_:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC23sortDescriptorPrototype10Foundation06NSSortF0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sortDescriptorPrototype: NSSortDescriptor?",
+   "title": [
+    "NSTableColumn",
+    "sortDescriptorPrototype"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC5titleSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var title: String",
+   "title": [
+    "NSTableColumn",
+    "title"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC5widthSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var width: CGFloat",
+   "title": [
+    "NSTableColumn",
+    "width"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC8maxWidthSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maxWidth: CGFloat",
+   "title": [
+    "NSTableColumn",
+    "maxWidth"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC8minWidthSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minWidth: CGFloat",
+   "title": [
+    "NSTableColumn",
+    "minWidth"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC8setTitleyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setTitle(_ t: String)",
+   "title": [
+    "NSTableColumn",
+    "setTitle(_:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC8setWidthyySdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setWidth(_ w: CGFloat)",
+   "title": [
+    "NSTableColumn",
+    "setWidth(_:)"
+   ]
+  },
+  "s:6AppKit13NSTableColumnC9tableViewAA0cF0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var tableView: NSTableView?",
+   "title": [
+    "NSTableColumn",
+    "tableView"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC10isBorderedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isBordered: Bool",
+   "title": [
+    "NSToolbarItem",
+    "isBordered"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC10setEnabledyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setEnabled(_ e: Bool)",
+   "title": [
+    "NSToolbarItem",
+    "setEnabled(_:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC10setToolTipyySSSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setToolTip(_ t: String?)",
+   "title": [
+    "NSToolbarItem",
+    "setToolTip(_:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC12paletteLabelSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var paletteLabel: String",
+   "title": [
+    "NSToolbarItem",
+    "paletteLabel"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC13autovalidatesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var autovalidates: Bool",
+   "title": [
+    "NSToolbarItem",
+    "autovalidates"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC14itemIdentifierACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(itemIdentifier: String)",
+   "title": [
+    "NSToolbarItem",
+    "init(itemIdentifier:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC14itemIdentifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var itemIdentifier: String",
+   "title": [
+    "NSToolbarItem",
+    "itemIdentifier"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC15setPaletteLabelyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setPaletteLabel(_ l: String)",
+   "title": [
+    "NSToolbarItem",
+    "setPaletteLabel(_:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC3tagSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tag: Int",
+   "title": [
+    "NSToolbarItem",
+    "tag"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC4viewAA6NSViewCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var view: NSView?",
+   "title": [
+    "NSToolbarItem",
+    "view"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC5imageAA7NSImageCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var image: NSImage?",
+   "title": [
+    "NSToolbarItem",
+    "image"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC5labelSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var label: String",
+   "title": [
+    "NSToolbarItem",
+    "label"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC6actionSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var action: String?",
+   "title": [
+    "NSToolbarItem",
+    "action"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC6targetyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var target: AnyObject?",
+   "title": [
+    "NSToolbarItem",
+    "target"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC7setViewyyAA6NSViewCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setView(_ v: NSView?)",
+   "title": [
+    "NSToolbarItem",
+    "setView(_:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC7toolTipSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toolTip: String?",
+   "title": [
+    "NSToolbarItem",
+    "toolTip"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC8setImageyyAA7NSImageCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setImage(_ i: NSImage?)",
+   "title": [
+    "NSToolbarItem",
+    "setImage(_:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC8setLabelyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setLabel(_ l: String)",
+   "title": [
+    "NSToolbarItem",
+    "setLabel(_:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC8validateyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func validate()",
+   "title": [
+    "NSToolbarItem",
+    "validate()"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC9isEnabledSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEnabled: Bool",
+   "title": [
+    "NSToolbarItem",
+    "isEnabled"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC9setActionyySSSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setAction(_ a: String?)",
+   "title": [
+    "NSToolbarItem",
+    "setAction(_:)"
+   ]
+  },
+  "s:6AppKit13NSToolbarItemC9setTargetyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setTarget(_ t: AnyObject?)",
+   "title": [
+    "NSToolbarItem",
+    "setTarget(_:)"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC12RegistrationV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Registration",
+   "title": [
+    "NSUndoManager",
+    "Registration"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC12RegistrationV6objectyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var object: AnyObject?",
+   "title": [
+    "NSUndoManager",
+    "Registration",
+    "object"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC12RegistrationV6targetyXlvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var target: AnyObject",
+   "title": [
+    "NSUndoManager",
+    "Registration",
+    "target"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC12RegistrationV8selectorSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selector: String",
+   "title": [
+    "NSUndoManager",
+    "Registration",
+    "selector"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC12levelsOfUndoSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var levelsOfUndo: Int",
+   "title": [
+    "NSUndoManager",
+    "levelsOfUndo"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC12registerUndo10withTarget8selector6objectyyXl_SSyXlSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func registerUndo(withTarget target: AnyObject, selector: String, object: AnyObject?)",
+   "title": [
+    "NSUndoManager",
+    "registerUndo(withTarget:selector:object:)"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC13groupingLevelSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func groupingLevel() -> Int",
+   "title": [
+    "NSUndoManager",
+    "groupingLevel()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC13groupsByEventSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var groupsByEvent: Bool",
+   "title": [
+    "NSUndoManager",
+    "groupsByEvent"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC13setActionNameyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setActionName(_ name: String)",
+   "title": [
+    "NSUndoManager",
+    "setActionName(_:)"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC14redoActionNameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var redoActionName: String",
+   "title": [
+    "NSUndoManager",
+    "redoActionName"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC14undoActionNameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var undoActionName: String",
+   "title": [
+    "NSUndoManager",
+    "undoActionName"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC15endUndoGroupingyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func endUndoGrouping()",
+   "title": [
+    "NSUndoManager",
+    "endUndoGrouping()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC16removeAllActions10withTargetyyXl_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeAllActions(withTarget target: AnyObject)",
+   "title": [
+    "NSUndoManager",
+    "removeAllActions(withTarget:)"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC16removeAllActionsyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeAllActions()",
+   "title": [
+    "NSUndoManager",
+    "removeAllActions()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC17beginUndoGroupingyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginUndoGrouping()",
+   "title": [
+    "NSUndoManager",
+    "beginUndoGrouping()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC22enableUndoRegistrationyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enableUndoRegistration()",
+   "title": [
+    "NSUndoManager",
+    "enableUndoRegistration()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC23disableUndoRegistrationyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func disableUndoRegistration()",
+   "title": [
+    "NSUndoManager",
+    "disableUndoRegistration()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC25isUndoRegistrationEnabledSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isUndoRegistrationEnabled: Bool",
+   "title": [
+    "NSUndoManager",
+    "isUndoRegistrationEnabled"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC4redoyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func redo()",
+   "title": [
+    "NSUndoManager",
+    "redo()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC4undoyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func undo()",
+   "title": [
+    "NSUndoManager",
+    "undo()"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC7canRedoSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var canRedo: Bool { get }",
+   "title": [
+    "NSUndoManager",
+    "canRedo"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC7canUndoSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var canUndo: Bool { get }",
+   "title": [
+    "NSUndoManager",
+    "canUndo"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC9isRedoingSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isRedoing: Bool",
+   "title": [
+    "NSUndoManager",
+    "isRedoing"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC9isUndoingSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isUndoing: Bool",
+   "title": [
+    "NSUndoManager",
+    "isUndoing"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC9redoCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var redoCount: Int { get }",
+   "title": [
+    "NSUndoManager",
+    "redoCount"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC9redoStackSaySayAC12RegistrationVGGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var redoStack: [[NSUndoManager.Registration]]",
+   "title": [
+    "NSUndoManager",
+    "redoStack"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC9undoCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var undoCount: Int { get }",
+   "title": [
+    "NSUndoManager",
+    "undoCount"
+   ]
+  },
+  "s:6AppKit13NSUndoManagerC9undoStackSaySayAC12RegistrationVGGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var undoStack: [[NSUndoManager.Registration]]",
+   "title": [
+    "NSUndoManager",
+    "undoStack"
+   ]
+  },
   "s:6AppKit14NSLayoutAnchorC": {
    "access": "public",
    "kind": "swift.class",
@@ -2028,6 +5067,69 @@
     "attribute"
    ]
   },
+  "s:6AppKit14NSTableRowViewC07isGroupD5StyleSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isGroupRowStyle: Bool",
+   "title": [
+    "NSTableRowView",
+    "isGroupRowStyle"
+   ]
+  },
+  "s:6AppKit14NSTableRowViewC10isSelectedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSelected: Bool",
+   "title": [
+    "NSTableRowView",
+    "isSelected"
+   ]
+  },
+  "s:6AppKit14NSTrackingAreaC4rect12CoreGraphics6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rect: CGRect",
+   "title": [
+    "NSTrackingArea",
+    "rect"
+   ]
+  },
+  "s:6AppKit14NSTrackingAreaC4rect7options5owner8userInfoAC12CoreGraphics6CGRectV_AA0cD7OptionsVyXlSgSDySSypGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rect: CGRect, options: NSTrackingAreaOptions, owner: AnyObject?, userInfo: [String : Any]?)",
+   "title": [
+    "NSTrackingArea",
+    "init(rect:options:owner:userInfo:)"
+   ]
+  },
+  "s:6AppKit14NSTrackingAreaC5owneryXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var owner: AnyObject?",
+   "title": [
+    "NSTrackingArea",
+    "owner"
+   ]
+  },
+  "s:6AppKit14NSTrackingAreaC7optionsAA0cD7OptionsVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var options: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingArea",
+    "options"
+   ]
+  },
+  "s:6AppKit14NSTrackingAreaC8userInfoSDySSypGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var userInfo: [String : Any]?",
+   "title": [
+    "NSTrackingArea",
+    "userInfo"
+   ]
+  },
   "s:6AppKit14NSWindowButtona": {
    "access": "public",
    "kind": "swift.typealias",
@@ -2036,12 +5138,928 @@
     "NSWindowButton"
    ]
   },
+  "s:6AppKit15NSSplitViewItemC011sidebarWithD10ControlleryAcA06NSViewH0CFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func sidebarWithViewController(_ vc: NSViewController) -> NSSplitViewItem",
+   "title": [
+    "NSSplitViewItem",
+    "sidebarWithViewController(_:)"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC015contentListWithD10ControlleryAcA06NSViewI0CFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func contentListWithViewController(_ vc: NSViewController) -> NSSplitViewItem",
+   "title": [
+    "NSSplitViewItem",
+    "contentListWithViewController(_:)"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC05splitdE004withD10ControllerAcA06NSViewH0C_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func splitViewItem(withViewController vc: NSViewController) -> NSSplitViewItem",
+   "title": [
+    "NSSplitViewItem",
+    "splitViewItem(withViewController:)"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC11canCollapseSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var canCollapse: Bool",
+   "title": [
+    "NSSplitViewItem",
+    "canCollapse"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC11isCollapsedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isCollapsed: Bool",
+   "title": [
+    "NSSplitViewItem",
+    "isCollapsed"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC14viewControllerAA06NSViewG0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var viewController: NSViewController?",
+   "title": [
+    "NSSplitViewItem",
+    "viewController"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC15holdingPrioritySfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var holdingPriority: Float",
+   "title": [
+    "NSSplitViewItem",
+    "holdingPriority"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC16maximumThicknessSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maximumThickness: CGFloat",
+   "title": [
+    "NSSplitViewItem",
+    "maximumThickness"
+   ]
+  },
+  "s:6AppKit15NSSplitViewItemC16minimumThicknessSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minimumThickness: CGFloat",
+   "title": [
+    "NSSplitViewItem",
+    "minimumThickness"
+   ]
+  },
+  "s:6AppKit15NSTableCellViewC05imageE0AA07NSImageE0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var imageView: NSImageView?",
+   "title": [
+    "NSTableCellView",
+    "imageView"
+   ]
+  },
+  "s:6AppKit15NSTableCellViewC11objectValueypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var objectValue: Any?",
+   "title": [
+    "NSTableCellView",
+    "objectValue"
+   ]
+  },
+  "s:6AppKit15NSTableCellViewC12setTextFieldyyAA06NSTextH0CSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setTextField(_ tf: NSTextField?)",
+   "title": [
+    "NSTableCellView",
+    "setTextField(_:)"
+   ]
+  },
+  "s:6AppKit15NSTableCellViewC14setObjectValueyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setObjectValue(_ v: Any?)",
+   "title": [
+    "NSTableCellView",
+    "setObjectValue(_:)"
+   ]
+  },
+  "s:6AppKit15NSTableCellViewC3rowSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var row: Int",
+   "title": [
+    "NSTableCellView",
+    "row"
+   ]
+  },
+  "s:6AppKit15NSTableCellViewC9textFieldAA06NSTextG0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var textField: NSTextField?",
+   "title": [
+    "NSTableCellView",
+    "textField"
+   ]
+  },
   "s:6AppKit16NSBezierPathFillyyAA0cD0CF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func NSBezierPathFill(_ path: NSBezierPath)",
    "title": [
     "NSBezierPathFill(_:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC10bitmapData10Foundation0G0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bitmapData: Data",
+   "title": [
+    "NSBitmapImageRep",
+    "bitmapData"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC11setProperty_9withValueSbSi_ypSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setProperty(_ property: Int, withValue value: Any?) -> Bool",
+   "title": [
+    "NSBitmapImageRep",
+    "setProperty(_:withValue:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC14representation5using10properties10Foundation4DataVSgSi_SDySSypGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func representation(using storageType: Int, properties: [String : Any] = [:]) -> Data?",
+   "title": [
+    "NSBitmapImageRep",
+    "representation(using:properties:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC16bitmapDataPlanes10pixelsWide0I4High13bitsPerSample07samplesM5Pixel8hasAlpha8isPlanar14colorSpaceName05bytesM3Row0lmP0ACSaySpys5UInt8VGSgGSg_S4iS2bSSS2itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(bitmapDataPlanes planes: [UnsafeMutablePointer<UInt8>?]?, pixelsWide width: Int, pixelsHigh height: Int, bitsPerSample bps: Int, samplesPerPixel spp: Int, hasAlpha: Bool, isPlanar: Bool, colorSpaceName: String, bytesPerRow rowBytes: Int, bitsPerPixel bpp: Int)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC20samplesPerPixelValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var samplesPerPixelValue: Int",
+   "title": [
+    "NSBitmapImageRep",
+    "samplesPerPixelValue"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC4dataACSg10Foundation4DataV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data: Data)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(data:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC7colorAt1x1yAA7NSColorCSgSi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func colorAt(x: Int, y: Int) -> NSColor?",
+   "title": [
+    "NSBitmapImageRep",
+    "colorAt(x:y:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC8setColor_3atX1yyAA7NSColorC_S2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setColor(_ color: NSColor, atX x: Int, y: Int)",
+   "title": [
+    "NSBitmapImageRep",
+    "setColor(_:atX:y:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC9isFlippedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isFlipped: Bool",
+   "title": [
+    "NSBitmapImageRep",
+    "isFlipped"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC010collectionD6LayoutyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var collectionViewLayout: AnyObject?",
+   "title": [
+    "NSCollectionView",
+    "collectionViewLayout"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC10dataSourceyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var dataSource: AnyObject?",
+   "title": [
+    "NSCollectionView",
+    "dataSource"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC10reloadDatayyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reloadData()",
+   "title": [
+    "NSCollectionView",
+    "reloadData()"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC11selectItems2at14scrollPositionyShy10Foundation9IndexPathVG_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func selectItems(at indexPaths: Set<IndexPath>, scrollPosition: Int)",
+   "title": [
+    "NSCollectionView",
+    "selectItems(at:scrollPosition:)"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC12isSelectableSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSelectable: Bool",
+   "title": [
+    "NSCollectionView",
+    "isSelectable"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC12visibleItemsSayAA0cD4ItemCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var visibleItems: [NSCollectionViewItem]",
+   "title": [
+    "NSCollectionView",
+    "visibleItems"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC13deselectItems2atyShy10Foundation9IndexPathVG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func deselectItems(at indexPaths: Set<IndexPath>)",
+   "title": [
+    "NSCollectionView",
+    "deselectItems(at:)"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC13itemPrototypeAA0cD4ItemCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var itemPrototype: NSCollectionViewItem?",
+   "title": [
+    "NSCollectionView",
+    "itemPrototype"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC13numberOfItems9inSectionS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfItems(inSection section: Int) -> Int",
+   "title": [
+    "NSCollectionView",
+    "numberOfItems(inSection:)"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC16backgroundColorsSayAA7NSColorCGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var backgroundColors: [NSColor]?",
+   "title": [
+    "NSCollectionView",
+    "backgroundColors"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC16numberOfSectionsSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfSections() -> Int",
+   "title": [
+    "NSCollectionView",
+    "numberOfSections()"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC18maxNumberOfColumnsSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maxNumberOfColumns: Int",
+   "title": [
+    "NSCollectionView",
+    "maxNumberOfColumns"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC18minimumLineSpacingSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minimumLineSpacing: CGFloat",
+   "title": [
+    "NSCollectionView",
+    "minimumLineSpacing"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC19selectionIndexPathsShy10Foundation0F4PathVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selectionIndexPaths: Set<IndexPath>",
+   "title": [
+    "NSCollectionView",
+    "selectionIndexPaths"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC23allowsMultipleSelectionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowsMultipleSelection: Bool",
+   "title": [
+    "NSCollectionView",
+    "allowsMultipleSelection"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC23minimumInteritemSpacingSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minimumInteritemSpacing: CGFloat",
+   "title": [
+    "NSCollectionView",
+    "minimumInteritemSpacing"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC4drawyy12CoreGraphics6CGRectVF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func draw(_ dirtyRect: CGRect)",
+   "title": [
+    "NSCollectionView",
+    "draw(_:)"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC4item2atAA0cD4ItemCSg10Foundation9IndexPathV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func item(at indexPath: IndexPath) -> NSCollectionViewItem?",
+   "title": [
+    "NSCollectionView",
+    "item(at:)"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC8delegateyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var delegate: AnyObject?",
+   "title": [
+    "NSCollectionView",
+    "delegate"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC8itemSize12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var itemSize: CGSize",
+   "title": [
+    "NSCollectionView",
+    "itemSize"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC8register_21forItemWithIdentifieryyXlXpSg_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func register(_ itemClass: AnyClass?, forItemWithIdentifier identifier: String)",
+   "title": [
+    "NSCollectionView",
+    "register(_:forItemWithIdentifier:)"
+   ]
+  },
+  "s:6AppKit16NSCollectionViewC9indexPath3for10Foundation05IndexF0VSgAA0cD4ItemC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indexPath(for item: NSCollectionViewItem) -> IndexPath?",
+   "title": [
+    "NSCollectionView",
+    "indexPath(for:)"
+   ]
+  },
+  "s:6AppKit16NSLayoutPriorityO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum NSLayoutPriority",
+   "title": [
+    "NSLayoutPriority"
+   ]
+  },
+  "s:6AppKit16NSLayoutPriorityO10defaultLowSfvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let defaultLow: Float",
+   "title": [
+    "NSLayoutPriority",
+    "defaultLow"
+   ]
+  },
+  "s:6AppKit16NSLayoutPriorityO11defaultHighSfvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let defaultHigh: Float",
+   "title": [
+    "NSLayoutPriority",
+    "defaultHigh"
+   ]
+  },
+  "s:6AppKit16NSLayoutPriorityO17windowSizeStayPutSfvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let windowSizeStayPut: Float",
+   "title": [
+    "NSLayoutPriority",
+    "windowSizeStayPut"
+   ]
+  },
+  "s:6AppKit16NSLayoutPriorityO22fittingSizeCompressionSfvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fittingSizeCompression: Float",
+   "title": [
+    "NSLayoutPriority",
+    "fittingSizeCompression"
+   ]
+  },
+  "s:6AppKit16NSLayoutPriorityO23dragThatCanResizeWindowSfvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dragThatCanResizeWindow: Float",
+   "title": [
+    "NSLayoutPriority",
+    "dragThatCanResizeWindow"
+   ]
+  },
+  "s:6AppKit16NSLayoutPriorityO8requiredSfvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let required: Float",
+   "title": [
+    "NSLayoutPriority",
+    "required"
+   ]
+  },
+  "s:6AppKit16NSPasteboardItemC4data7forType10Foundation4DataVSgAA0cG0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func data(forType type: NSPasteboardType) -> Data?",
+   "title": [
+    "NSPasteboardItem",
+    "data(forType:)"
+   ]
+  },
+  "s:6AppKit16NSPasteboardItemC5typesSayAA0C4TypeVGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func types() -> [NSPasteboardType]",
+   "title": [
+    "NSPasteboardItem",
+    "types()"
+   ]
+  },
+  "s:6AppKit16NSPasteboardItemC6string7forTypeSSSgAA0cG0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func string(forType type: NSPasteboardType) -> String?",
+   "title": [
+    "NSPasteboardItem",
+    "string(forType:)"
+   ]
+  },
+  "s:6AppKit16NSPasteboardItemC7setData_7forTypeSb10Foundation0F0V_AA0cH0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setData(_ data: Data, forType type: NSPasteboardType) -> Bool",
+   "title": [
+    "NSPasteboardItem",
+    "setData(_:forType:)"
+   ]
+  },
+  "s:6AppKit16NSPasteboardItemC9setString_7forTypeSbSS_AA0cH0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setString(_ string: String, forType type: NSPasteboardType) -> Bool",
+   "title": [
+    "NSPasteboardItem",
+    "setString(_:forType:)"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NSPasteboardType",
+   "title": [
+    "NSPasteboardType"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV21multipleTextSelectionACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let multipleTextSelection: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "multipleTextSelection"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV22findPanelSearchOptionsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let findPanelSearchOptions: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "findPanelSearchOptions"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV3URLACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let URL: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "URL"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV3pngACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let png: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "png"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV3rtfACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let rtf: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "rtf"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV4htmlACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let html: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "html"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV4tiffACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let tiff: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "tiff"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV5colorACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let color: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "color"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV6stringACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let string: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "string"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV7fileURLACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileURL: NSPasteboardType",
+   "title": [
+    "NSPasteboardType",
+    "fileURL"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "NSPasteboardType",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "NSPasteboardType",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit16NSPasteboardTypeVyACSScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ raw: String)",
+   "title": [
+    "NSPasteboardType",
+    "init(_:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC10identifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identifier: String",
+   "title": [
+    "NSViewController",
+    "identifier"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC11viewDidLoadyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewDidLoad()",
+   "title": [
+    "NSViewController",
+    "viewDidLoad()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC12isViewLoadedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isViewLoaded: Bool",
+   "title": [
+    "NSViewController",
+    "isViewLoaded"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC13nextResponderAA11NSResponderCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var nextResponder: NSResponder? { get set }",
+   "title": [
+    "NSViewController",
+    "nextResponder"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC13viewDidAppearyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewDidAppear()",
+   "title": [
+    "NSViewController",
+    "viewDidAppear()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC13viewDidLayoutyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewDidLayout()",
+   "title": [
+    "NSViewController",
+    "viewDidLayout()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC14presentAsSheetyyACF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func presentAsSheet(_ vc: NSViewController)",
+   "title": [
+    "NSViewController",
+    "presentAsSheet(_:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC14viewWillAppearyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewWillAppear()",
+   "title": [
+    "NSViewController",
+    "viewWillAppear()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC14viewWillLayoutyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewWillLayout()",
+   "title": [
+    "NSViewController",
+    "viewWillLayout()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC15viewDidLoadOnceyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func viewDidLoadOnce()",
+   "title": [
+    "NSViewController",
+    "viewDidLoadOnce()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC16loadViewIfNeededyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func loadViewIfNeeded()",
+   "title": [
+    "NSViewController",
+    "loadViewIfNeeded()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC16removeFromParentyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeFromParent()",
+   "title": [
+    "NSViewController",
+    "removeFromParent()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC16viewDidDisappearyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewDidDisappear()",
+   "title": [
+    "NSViewController",
+    "viewDidDisappear()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC17representedObjectyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var representedObject: AnyObject?",
+   "title": [
+    "NSViewController",
+    "representedObject"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC17viewWillDisappearyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewWillDisappear()",
+   "title": [
+    "NSViewController",
+    "viewWillDisappear()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC20childViewControllersSayACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var childViewControllers: [NSViewController]",
+   "title": [
+    "NSViewController",
+    "childViewControllers"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC20preferredContentSize12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var preferredContentSize: CGSize",
+   "title": [
+    "NSViewController",
+    "preferredContentSize"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC20presentAsModalWindowyyACF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func presentAsModalWindow(_ vc: NSViewController)",
+   "title": [
+    "NSViewController",
+    "presentAsModalWindow(_:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC21updateViewConstraintsyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func updateViewConstraints()",
+   "title": [
+    "NSViewController",
+    "updateViewConstraints()"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC24presentedViewControllersSayACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var presentedViewControllers: [NSViewController]",
+   "title": [
+    "NSViewController",
+    "presentedViewControllers"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC4viewAA0C0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var view: NSView",
+   "title": [
+    "NSViewController",
+    "view"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC5coderACSgyXlSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: AnyObject?)",
+   "title": [
+    "NSViewController",
+    "init(coder:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC5titleSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var title: String",
+   "title": [
+    "NSViewController",
+    "title"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC6parentACSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parent: NSViewController?",
+   "title": [
+    "NSViewController",
+    "parent"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC7dismissyyACF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func dismiss(_ vc: NSViewController)",
+   "title": [
+    "NSViewController",
+    "dismiss(_:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC7dismissyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dismiss(_ sender: AnyObject?)",
+   "title": [
+    "NSViewController",
+    "dismiss(_:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC7nibName6bundleACSSSg_10Foundation8NSBundleCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(nibName: String?, bundle: NSBundle?)",
+   "title": [
+    "NSViewController",
+    "init(nibName:bundle:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC7present_8animator10completionyAC_yXlSgyycSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func present(_ vc: NSViewController, animator: AnyObject? = nil, completion: (() -> Void)? = nil)",
+   "title": [
+    "NSViewController",
+    "present(_:animator:completion:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC8addChildyyACF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addChild(_ child: NSViewController)",
+   "title": [
+    "NSViewController",
+    "addChild(_:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC8loadViewyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func loadView()",
+   "title": [
+    "NSViewController",
+    "loadView()"
    ]
   },
   "s:6AppKit16NSWindowDelegateP": {
@@ -2313,6 +6331,15 @@
     "flushGraphics()"
    ]
   },
+  "s:6AppKit17NSGraphicsContextC14bitmapImageRepACSgAA08NSBitmapfG0CSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(bitmapImageRep rep: NSBitmapImageRep?)",
+   "title": [
+    "NSGraphicsContext",
+    "init(bitmapImageRep:)"
+   ]
+  },
   "s:6AppKit17NSGraphicsContextC17saveGraphicsStateyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -2400,6 +6427,33 @@
    "title": [
     "NSLayoutDimension",
     "constraint(equalTo:multiplier:constant:)"
+   ]
+  },
+  "s:6AppKit17NSStatusBarButtonC5frameAC12CoreGraphics6CGRectV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init(frame: CGRect)",
+   "title": [
+    "NSStatusBarButton",
+    "init(frame:)"
+   ]
+  },
+  "s:6AppKit17NSTableHeaderCellC11stringValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stringValue: String",
+   "title": [
+    "NSTableHeaderCell",
+    "stringValue"
+   ]
+  },
+  "s:6AppKit17NSTableHeaderViewC05tableE0AA0cE0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var tableView: NSTableView?",
+   "title": [
+    "NSTableHeaderView",
+    "tableView"
    ]
   },
   "s:6AppKit18NSBezierPathStrokeyyAA0cD0CF": {
@@ -2800,6 +6854,42 @@
     "firstItem"
    ]
   },
+  "s:6AppKit18NSToolbarItemGroupC13selectedIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selectedIndex: Int",
+   "title": [
+    "NSToolbarItemGroup",
+    "selectedIndex"
+   ]
+  },
+  "s:6AppKit18NSToolbarItemGroupC13selectionModeSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selectionMode: Int",
+   "title": [
+    "NSToolbarItemGroup",
+    "selectionMode"
+   ]
+  },
+  "s:6AppKit18NSToolbarItemGroupC5group04withD10Identifier6images13selectionMode6labelsACSS_SayAA7NSImageCGSiSaySSGtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func group(withItemIdentifier id: String, images: [NSImage], selectionMode: Int, labels: [String]) -> NSToolbarItemGroup",
+   "title": [
+    "NSToolbarItemGroup",
+    "group(withItemIdentifier:images:selectionMode:labels:)"
+   ]
+  },
+  "s:6AppKit18NSToolbarItemGroupC8subitemsSayAA0cD0CGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var subitems: [NSToolbarItem]",
+   "title": [
+    "NSToolbarItemGroup",
+    "subitems"
+   ]
+  },
   "s:6AppKit18NSWindowControllerC10showWindowyyyXlSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -2861,6 +6951,146 @@
    "title": [
     "NSWindowController",
     "document"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class NSLayoutXAxisAnchor",
+   "title": [
+    "NSLayoutXAxisAnchor"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint17lessThanOrEqualTo8constantAA0C10ConstraintCAC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualTo anchor: NSLayoutXAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(lessThanOrEqualTo:constant:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint17lessThanOrEqualToAA0C10ConstraintCAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualTo anchor: NSLayoutXAxisAnchor) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(lessThanOrEqualTo:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint20greaterThanOrEqualTo8constantAA0C10ConstraintCAC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualTo anchor: NSLayoutXAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(greaterThanOrEqualTo:constant:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint20greaterThanOrEqualToAA0C10ConstraintCAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualTo anchor: NSLayoutXAxisAnchor) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(greaterThanOrEqualTo:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint7equalTo8constantAA0C10ConstraintCAC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(equalTo anchor: NSLayoutXAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(equalTo:constant:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint7equalToAA0C10ConstraintCAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(equalTo anchor: NSLayoutXAxisAnchor) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(equalTo:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class NSLayoutYAxisAnchor",
+   "title": [
+    "NSLayoutYAxisAnchor"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint17lessThanOrEqualTo8constantAA0C10ConstraintCAC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualTo anchor: NSLayoutYAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(lessThanOrEqualTo:constant:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint17lessThanOrEqualToAA0C10ConstraintCAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualTo anchor: NSLayoutYAxisAnchor) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(lessThanOrEqualTo:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint20greaterThanOrEqualTo8constantAA0C10ConstraintCAC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualTo anchor: NSLayoutYAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(greaterThanOrEqualTo:constant:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint20greaterThanOrEqualToAA0C10ConstraintCAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualTo anchor: NSLayoutYAxisAnchor) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(greaterThanOrEqualTo:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint7equalTo8constantAA0C10ConstraintCAC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(equalTo anchor: NSLayoutYAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(equalTo:constant:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint7equalToAA0C10ConstraintCAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(equalTo anchor: NSLayoutYAxisAnchor) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(equalTo:)"
+   ]
+  },
+  "s:6AppKit19NSPasteboardReadingP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSPasteboardReading",
+   "title": [
+    "NSPasteboardReading"
+   ]
+  },
+  "s:6AppKit19NSPasteboardWritingP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSPasteboardWriting",
+   "title": [
+    "NSPasteboardWriting"
    ]
   },
   "s:6AppKit19NSProgressIndicatorC011doubleValueF0SdyF": {
@@ -2996,6 +7226,347 @@
    "title": [
     "NSProgressIndicator",
     "setFrame(_:)"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC011selectedTabD4ItemAA0cdH0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selectedTabViewItem: NSTabViewItem? { get set }",
+   "title": [
+    "NSTabViewController",
+    "selectedTabViewItem"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC011selectedTabD9ItemIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var selectedTabViewItemIndex: Int",
+   "title": [
+    "NSTabViewController",
+    "selectedTabViewItemIndex"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC03tabD5ItemsSayAA0cD4ItemCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tabViewItems: [NSTabViewItem]",
+   "title": [
+    "NSTabViewController",
+    "tabViewItems"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC06addTabD4ItemyyAA0cdH0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addTabViewItem(_ item: NSTabViewItem)",
+   "title": [
+    "NSTabViewController",
+    "addTabViewItem(_:)"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC09removeTabD4ItemyyAA0cdH0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeTabViewItem(_ item: NSTabViewItem)",
+   "title": [
+    "NSTabViewController",
+    "removeTabViewItem(_:)"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC11viewDidLoadyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func viewDidLoad()",
+   "title": [
+    "NSTabViewController",
+    "viewDidLoad()"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC8tabStyleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tabStyle: Int",
+   "title": [
+    "NSTabViewController",
+    "tabStyle"
+   ]
+  },
+  "s:6AppKit19NSTabViewControllerC9selectTab2atySi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func selectTab(at index: Int)",
+   "title": [
+    "NSTabViewController",
+    "selectTab(at:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSTableViewDelegate : AnyObject",
+   "title": [
+    "NSTableViewDelegate"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP05tableD0_11heightOfRowSdAA0cD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:heightOfRow:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP05tableD0_15shouldSelectRowSbAA0cD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, shouldSelectRow row: Int) -> Bool",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:shouldSelectRow:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP05tableD0_15willDisplayCell3for3rowyAA0cD0C_ypAA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, willDisplayCell cell: Any, for tableColumn: NSTableColumn?, row: Int)",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:willDisplayCell:for:row:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP05tableD0_24sortDescriptorsDidChangeyAA0cD0C_Say10Foundation16NSSortDescriptorCGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, sortDescriptorsDidChange oldDescriptors: [NSSortDescriptor])",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:sortDescriptorsDidChange:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP05tableD0_6didAdd6forRowyAA0cD0C_AA0cjD0CSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, didAdd rowView: NSTableRowView, forRow row: Int)",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:didAdd:forRow:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP05tableD0_7viewFor3rowAA6NSViewCSgAA0cD0C_AA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView?",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:viewFor:row:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegateP05tableD18SelectionDidChangeyy10Foundation14NSNotificationCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableViewSelectionDidChange(_ notification: NSNotification)",
+   "title": [
+    "NSTableViewDelegate",
+    "tableViewSelectionDidChange(_:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegatePAAE05tableD0_11heightOfRowSdAA0cD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:heightOfRow:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegatePAAE05tableD0_15shouldSelectRowSbAA0cD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, shouldSelectRow row: Int) -> Bool",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:shouldSelectRow:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegatePAAE05tableD0_15willDisplayCell3for3rowyAA0cD0C_ypAA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, willDisplayCell cell: Any, for tableColumn: NSTableColumn?, row: Int)",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:willDisplayCell:for:row:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegatePAAE05tableD0_24sortDescriptorsDidChangeyAA0cD0C_Say10Foundation16NSSortDescriptorCGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, sortDescriptorsDidChange oldDescriptors: [NSSortDescriptor])",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:sortDescriptorsDidChange:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegatePAAE05tableD0_6didAdd6forRowyAA0cD0C_AA0cjD0CSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, didAdd rowView: NSTableRowView, forRow row: Int)",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:didAdd:forRow:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegatePAAE05tableD0_7viewFor3rowAA6NSViewCSgAA0cD0C_AA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView?",
+   "title": [
+    "NSTableViewDelegate",
+    "tableView(_:viewFor:row:)"
+   ]
+  },
+  "s:6AppKit19NSTableViewDelegatePAAE05tableD18SelectionDidChangeyy10Foundation14NSNotificationCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableViewSelectionDidChange(_ notification: NSNotification)",
+   "title": [
+    "NSTableViewDelegate",
+    "tableViewSelectionDidChange(_:)"
+   ]
+  },
+  "s:6AppKit20NSCollectionViewItemC05imageD0AA07NSImageD0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var imageView: NSImageView?",
+   "title": [
+    "NSCollectionViewItem",
+    "imageView"
+   ]
+  },
+  "s:6AppKit20NSCollectionViewItemC10isSelectedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSelected: Bool",
+   "title": [
+    "NSCollectionViewItem",
+    "isSelected"
+   ]
+  },
+  "s:6AppKit20NSCollectionViewItemC9textFieldAA06NSTextG0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var textField: NSTextField?",
+   "title": [
+    "NSCollectionViewItem",
+    "textField"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC014sharedDocumentD0ACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func sharedDocumentController() -> NSDocumentController",
+   "title": [
+    "NSDocumentController",
+    "sharedDocumentController()"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC11addDocumentyyAA0C0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addDocument(_ d: NSDocument)",
+   "title": [
+    "NSDocumentController",
+    "addDocument(_:)"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC11newDocumentyAA0C0CSgyXlSgF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func newDocument(_ sender: AnyObject?) -> NSDocument?",
+   "title": [
+    "NSDocumentController",
+    "newDocument(_:)"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC12openDocumentyyyXlSgF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func openDocument(_ sender: AnyObject?)",
+   "title": [
+    "NSDocumentController",
+    "openDocument(_:)"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC13documentClassyXlXpvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var documentClass: AnyClass",
+   "title": [
+    "NSDocumentController",
+    "documentClass"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC14removeDocumentyyAA0C0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeDocument(_ d: NSDocument)",
+   "title": [
+    "NSDocumentController",
+    "removeDocument(_:)"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC15currentDocumentAA0C0CSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func currentDocument() -> NSDocument?",
+   "title": [
+    "NSDocumentController",
+    "currentDocument()"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC18hasEditedDocumentsSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hasEditedDocuments: Bool { get }",
+   "title": [
+    "NSDocumentController",
+    "hasEditedDocuments"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC18recentDocumentURLsSay10Foundation3URLVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var recentDocumentURLs: [URL]",
+   "title": [
+    "NSDocumentController",
+    "recentDocumentURLs"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC20clearRecentDocumentsyyyXlSgF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func clearRecentDocuments(_ sender: AnyObject?)",
+   "title": [
+    "NSDocumentController",
+    "clearRecentDocuments(_:)"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC8document3forAA0C0CSg10Foundation3URLV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func document(for url: URL) -> NSDocument?",
+   "title": [
+    "NSDocumentController",
+    "document(for:)"
+   ]
+  },
+  "s:6AppKit20NSDocumentControllerC9documentsSayAA0C0CGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var documents: [NSDocument]",
+   "title": [
+    "NSDocumentController",
+    "documents"
    ]
   },
   "s:6AppKit20NSEventModifierFlagsa": {
@@ -3174,6 +7745,504 @@
    "title": [
     "NSApplicationDelegate",
     "applicationShouldTerminateAfterLastWindowClosed(_:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegateP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSOutlineViewDelegate : AnyObject",
+   "title": [
+    "NSOutlineViewDelegate"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegateP07outlineD0_11isGroupItemSbAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, isGroupItem item: Any) -> Bool",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:isGroupItem:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegateP07outlineD0_16shouldSelectItemSbAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:shouldSelectItem:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegateP07outlineD0_17heightOfRowByItemSdAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, heightOfRowByItem item: Any) -> CGFloat",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:heightOfRowByItem:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegateP07outlineD0_7viewFor4itemAA6NSViewCSgAA0cD0C_AA13NSTableColumnCSgyptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, viewFor tableColumn: NSTableColumn?, item: Any) -> NSView?",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:viewFor:item:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegateP07outlineD18SelectionDidChangeyy10Foundation14NSNotificationCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineViewSelectionDidChange(_ notification: NSNotification)",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineViewSelectionDidChange(_:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegatePAAE07outlineD0_11isGroupItemSbAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, isGroupItem item: Any) -> Bool",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:isGroupItem:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegatePAAE07outlineD0_16shouldSelectItemSbAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:shouldSelectItem:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegatePAAE07outlineD0_17heightOfRowByItemSdAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, heightOfRowByItem item: Any) -> CGFloat",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:heightOfRowByItem:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegatePAAE07outlineD0_7viewFor4itemAA6NSViewCSgAA0cD0C_AA13NSTableColumnCSgyptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, viewFor tableColumn: NSTableColumn?, item: Any) -> NSView?",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineView(_:viewFor:item:)"
+   ]
+  },
+  "s:6AppKit21NSOutlineViewDelegatePAAE07outlineD18SelectionDidChangeyy10Foundation14NSNotificationCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineViewSelectionDidChange(_ notification: NSNotification)",
+   "title": [
+    "NSOutlineViewDelegate",
+    "outlineViewSelectionDidChange(_:)"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC011removeSplitD4ItemyyAA0cdH0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeSplitViewItem(_ item: NSSplitViewItem)",
+   "title": [
+    "NSSplitViewController",
+    "removeSplitViewItem(_:)"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC05splitD0AA0cD0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var splitView: NSSplitView",
+   "title": [
+    "NSSplitViewController",
+    "splitView"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC05splitD5ItemsSayAA0cD4ItemCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var splitViewItems: [NSSplitViewItem]",
+   "title": [
+    "NSSplitViewController",
+    "splitViewItems"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC08addSplitD4ItemyyAA0cdH0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addSplitViewItem(_ item: NSSplitViewItem)",
+   "title": [
+    "NSSplitViewController",
+    "addSplitViewItem(_:)"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC13viewDidLayoutyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override func viewDidLayout()",
+   "title": [
+    "NSSplitViewController",
+    "viewDidLayout()"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourceP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSTableViewDataSource : AnyObject",
+   "title": [
+    "NSTableViewDataSource"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourceP05tableD0_14objectValueFor3rowypSgAA0cD0C_AA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any?",
+   "title": [
+    "NSTableViewDataSource",
+    "tableView(_:objectValueFor:row:)"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourceP05tableD0_14setObjectValue3for3rowyAA0cD0C_ypSgAA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, row: Int)",
+   "title": [
+    "NSTableViewDataSource",
+    "tableView(_:setObjectValue:for:row:)"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourceP05tableD0_24sortDescriptorsDidChangeyAA0cD0C_Say10Foundation16NSSortDescriptorCGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, sortDescriptorsDidChange oldDescriptors: [NSSortDescriptor])",
+   "title": [
+    "NSTableViewDataSource",
+    "tableView(_:sortDescriptorsDidChange:)"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourceP12numberOfRows2inSiAA0cD0C_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfRows(in tableView: NSTableView) -> Int",
+   "title": [
+    "NSTableViewDataSource",
+    "numberOfRows(in:)"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourcePAAE05tableD0_14objectValueFor3rowypSgAA0cD0C_AA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any?",
+   "title": [
+    "NSTableViewDataSource",
+    "tableView(_:objectValueFor:row:)"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourcePAAE05tableD0_14setObjectValue3for3rowyAA0cD0C_ypSgAA0C6ColumnCSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, row: Int)",
+   "title": [
+    "NSTableViewDataSource",
+    "tableView(_:setObjectValue:for:row:)"
+   ]
+  },
+  "s:6AppKit21NSTableViewDataSourcePAAE05tableD0_24sortDescriptorsDidChangeyAA0cD0C_Say10Foundation16NSSortDescriptorCGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableView(_ tableView: NSTableView, sortDescriptorsDidChange oldDescriptors: [NSSortDescriptor])",
+   "title": [
+    "NSTableViewDataSource",
+    "tableView(_:sortDescriptorsDidChange:)"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV014activeInActiveA0ACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let activeInActiveApp: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "activeInActiveApp"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV10mouseMovedACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let mouseMoved: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "mouseMoved"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV12activeAlwaysACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let activeAlways: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "activeAlways"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV12assumeInsideACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let assumeInside: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "assumeInside"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV12cursorUpdateACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let cursorUpdate: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "cursorUpdate"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV13inVisibleRectACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let inVisibleRect: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "inVisibleRect"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV17activeInKeyWindowACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let activeInKeyWindow: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "activeInKeyWindow"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV21mouseEnteredAndExitedACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let mouseEnteredAndExited: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "mouseEnteredAndExited"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV22enabledDuringMouseDragACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let enabledDuringMouseDrag: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "enabledDuringMouseDrag"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV24activeWhenFirstResponderACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let activeWhenFirstResponder: NSTrackingAreaOptions",
+   "title": [
+    "NSTrackingAreaOptions",
+    "activeWhenFirstResponder"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV8rawValueACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit21NSTrackingAreaOptionsV8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: Int",
+   "title": [
+    "NSTrackingAreaOptions",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourceP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSOutlineViewDataSource : AnyObject",
+   "title": [
+    "NSOutlineViewDataSource"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourceP07outlineD0_016numberOfChildrenI4ItemSiAA0cD0C_ypSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, numberOfChildrenOfItem item: Any?) -> Int",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:numberOfChildrenOfItem:)"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourceP07outlineD0_14objectValueFor6byItemypSgAA0cD0C_AA13NSTableColumnCSgAGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, objectValueFor tableColumn: NSTableColumn?, byItem item: Any?) -> Any?",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:objectValueFor:byItem:)"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourceP07outlineD0_14setObjectValue3for6byItemyAA0cD0C_ypSgAA13NSTableColumnCSgAJtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, byItem item: Any?)",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:setObjectValue:for:byItem:)"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourceP07outlineD0_16isItemExpandableSbAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, isItemExpandable item: Any) -> Bool",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:isItemExpandable:)"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourceP07outlineD0_5child6ofItemypAA0cD0C_SiypSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, child index: Int, ofItem item: Any?) -> Any",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:child:ofItem:)"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourcePAAE07outlineD0_14objectValueFor6byItemypSgAA0cD0C_AA13NSTableColumnCSgAGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, objectValueFor tableColumn: NSTableColumn?, byItem item: Any?) -> Any?",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:objectValueFor:byItem:)"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourcePAAE07outlineD0_14setObjectValue3for6byItemyAA0cD0C_ypSgAA13NSTableColumnCSgAJtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, byItem item: Any?)",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:setObjectValue:for:byItem:)"
+   ]
+  },
+  "s:6AppKit23NSOutlineViewDataSourcePAAE07outlineD0_16isItemExpandableSbAA0cD0C_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outlineView(_ outlineView: NSOutlineView, isItemExpandable item: Any) -> Bool",
+   "title": [
+    "NSOutlineViewDataSource",
+    "outlineView(_:isItemExpandable:)"
+   ]
+  },
+  "s:6AppKit24NSCollectionViewDelegateP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSCollectionViewDelegate : AnyObject",
+   "title": [
+    "NSCollectionViewDelegate"
+   ]
+  },
+  "s:6AppKit24NSCollectionViewDelegateP010collectionD0_16didSelectItemsAtyAA0cD0C_Shy10Foundation9IndexPathVGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collectionView(_ collectionView: NSCollectionView, didSelectItemsAt indexPaths: Set<IndexPath>)",
+   "title": [
+    "NSCollectionViewDelegate",
+    "collectionView(_:didSelectItemsAt:)"
+   ]
+  },
+  "s:6AppKit24NSCollectionViewDelegateP010collectionD0_18didDeselectItemsAtyAA0cD0C_Shy10Foundation9IndexPathVGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collectionView(_ collectionView: NSCollectionView, didDeselectItemsAt indexPaths: Set<IndexPath>)",
+   "title": [
+    "NSCollectionViewDelegate",
+    "collectionView(_:didDeselectItemsAt:)"
+   ]
+  },
+  "s:6AppKit24NSCollectionViewDelegatePAAE010collectionD0_16didSelectItemsAtyAA0cD0C_Shy10Foundation9IndexPathVGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collectionView(_ collectionView: NSCollectionView, didSelectItemsAt indexPaths: Set<IndexPath>)",
+   "title": [
+    "NSCollectionViewDelegate",
+    "collectionView(_:didSelectItemsAt:)"
+   ]
+  },
+  "s:6AppKit24NSCollectionViewDelegatePAAE010collectionD0_18didDeselectItemsAtyAA0cD0C_Shy10Foundation9IndexPathVGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collectionView(_ collectionView: NSCollectionView, didDeselectItemsAt indexPaths: Set<IndexPath>)",
+   "title": [
+    "NSCollectionViewDelegate",
+    "collectionView(_:didDeselectItemsAt:)"
+   ]
+  },
+  "s:6AppKit26NSCollectionViewDataSourceP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSCollectionViewDataSource : AnyObject",
+   "title": [
+    "NSCollectionViewDataSource"
+   ]
+  },
+  "s:6AppKit26NSCollectionViewDataSourceP010collectionD0_22numberOfItemsInSectionSiAA0cD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collectionView(_ collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int",
+   "title": [
+    "NSCollectionViewDataSource",
+    "collectionView(_:numberOfItemsInSection:)"
+   ]
+  },
+  "s:6AppKit26NSCollectionViewDataSourceP010collectionD0_26itemForRepresentedObjectAtAA0cD4ItemCAA0cD0C_10Foundation9IndexPathVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collectionView(_ collectionView: NSCollectionView, itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem",
+   "title": [
+    "NSCollectionViewDataSource",
+    "collectionView(_:itemForRepresentedObjectAt:)"
+   ]
+  },
+  "s:6AppKit26NSCollectionViewDataSourcePAAE010collectionD0_33viewForSupplementaryElementOfKind2atAA6NSViewCAA0cD0C_SS10Foundation9IndexPathVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func collectionView(_ collectionView: NSCollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> NSView",
+   "title": [
+    "NSCollectionViewDataSource",
+    "collectionView(_:viewForSupplementaryElementOfKind:at:)"
+   ]
+  },
+  "s:6AppKit26NSCollectionViewDataSourcePAAE16numberOfSections2inSiAA0cD0C_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfSections(in collectionView: NSCollectionView) -> Int",
+   "title": [
+    "NSCollectionViewDataSource",
+    "numberOfSections(in:)"
    ]
   },
   "s:6AppKit6NSFontC10lineHeightSdvp": {
@@ -3687,6 +8756,15 @@
     "needsLayout"
    ]
   },
+  "s:6AppKit6NSViewC11nextKeyViewACSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var nextKeyView: NSView? { get set }",
+   "title": [
+    "NSView",
+    "nextKeyView"
+   ]
+  },
   "s:6AppKit6NSViewC11rightAnchorAA08NSLayoutE0CyAFyyXlGGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -3748,6 +8826,15 @@
    "title": [
     "NSView",
     "isDescendant(of:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12layoutGuidesSayAA13NSLayoutGuideCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var layoutGuides: [NSLayoutGuide] { get }",
+   "title": [
+    "NSView",
+    "layoutGuides"
    ]
   },
   "s:6AppKit6NSViewC12needsDisplaySbvp": {
@@ -3858,6 +8945,15 @@
     "subviewsArray()"
    ]
   },
+  "s:6AppKit6NSViewC13trackingAreasSayAA14NSTrackingAreaCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var trackingAreas: [NSTrackingArea] { get }",
+   "title": [
+    "NSView",
+    "trackingAreas"
+   ]
+  },
   "s:6AppKit6NSViewC14addConstraintsyySayAA18NSLayoutConstraintCGF": {
    "access": "public",
    "kind": "swift.method",
@@ -3865,6 +8961,15 @@
    "title": [
     "NSView",
     "addConstraints(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC14addLayoutGuideyyAA08NSLayoutF0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addLayoutGuide(_ guide: NSLayoutGuide)",
+   "title": [
+    "NSView",
+    "addLayoutGuide(_:)"
    ]
   },
   "s:6AppKit6NSViewC14setFrameOriginyy12CoreGraphics7CGPointVF": {
@@ -3885,6 +8990,15 @@
     "setNeedsLayout(_:)"
    ]
   },
+  "s:6AppKit6NSViewC14topAnchorGuideAA013NSLayoutYAxisE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var topAnchorGuide: NSLayoutYAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "topAnchorGuide"
+   ]
+  },
   "s:6AppKit6NSViewC14trailingAnchorAA08NSLayoutE0CyAFyyXlGGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -3894,6 +9008,15 @@
     "trailingAnchor"
    ]
   },
+  "s:6AppKit6NSViewC15addTrackingAreayyAA010NSTrackingF0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addTrackingArea(_ area: NSTrackingArea)",
+   "title": [
+    "NSView",
+    "addTrackingArea(_:)"
+   ]
+  },
   "s:6AppKit6NSViewC15backgroundColorAA7NSColorCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -3901,6 +9024,24 @@
    "title": [
     "NSView",
     "backgroundColor"
+   ]
+  },
+  "s:6AppKit6NSViewC15leftAnchorGuideAA013NSLayoutXAxisE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var leftAnchorGuide: NSLayoutXAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "leftAnchorGuide"
+   ]
+  },
+  "s:6AppKit6NSViewC15previousKeyViewACSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var previousKeyView: NSView? { get }",
+   "title": [
+    "NSView",
+    "previousKeyView"
    ]
   },
   "s:6AppKit6NSViewC15setNeedsDisplayyys5Int32VF": {
@@ -3930,6 +9071,33 @@
     "removeConstraint(_:)"
    ]
   },
+  "s:6AppKit6NSViewC16rightAnchorGuideAA013NSLayoutXAxisE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rightAnchorGuide: NSLayoutXAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "rightAnchorGuide"
+   ]
+  },
+  "s:6AppKit6NSViewC17accessibilityRoleSSSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityRole() -> String?",
+   "title": [
+    "NSView",
+    "accessibilityRole()"
+   ]
+  },
+  "s:6AppKit6NSViewC17bottomAnchorGuideAA013NSLayoutYAxisE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bottomAnchorGuide: NSLayoutYAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "bottomAnchorGuide"
+   ]
+  },
   "s:6AppKit6NSViewC17removeConstraintsyySayAA18NSLayoutConstraintCGF": {
    "access": "public",
    "kind": "swift.method",
@@ -3937,6 +9105,42 @@
    "title": [
     "NSView",
     "removeConstraints(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC17removeLayoutGuideyyAA08NSLayoutF0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeLayoutGuide(_ guide: NSLayoutGuide)",
+   "title": [
+    "NSView",
+    "removeLayoutGuide(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC18accessibilityLabelSSSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityLabel() -> String?",
+   "title": [
+    "NSView",
+    "accessibilityLabel()"
+   ]
+  },
+  "s:6AppKit6NSViewC18centerXAnchorGuideAA19NSLayoutXAxisAnchorCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var centerXAnchorGuide: NSLayoutXAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "centerXAnchorGuide"
+   ]
+  },
+  "s:6AppKit6NSViewC18centerYAnchorGuideAA19NSLayoutYAxisAnchorCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var centerYAnchorGuide: NSLayoutYAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "centerYAnchorGuide"
    ]
   },
   "s:6AppKit6NSViewC18hitTestWindowPointyACSg12CoreGraphics7CGPointVF": {
@@ -3948,6 +9152,24 @@
     "hitTestWindowPoint(_:)"
    ]
   },
+  "s:6AppKit6NSViewC18leadingAnchorGuideAA013NSLayoutXAxisE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var leadingAnchorGuide: NSLayoutXAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "leadingAnchorGuide"
+   ]
+  },
+  "s:6AppKit6NSViewC18removeTrackingAreayyAA010NSTrackingF0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeTrackingArea(_ area: NSTrackingArea)",
+   "title": [
+    "NSView",
+    "removeTrackingArea(_:)"
+   ]
+  },
   "s:6AppKit6NSViewC18setBackgroundColoryyAA7NSColorCSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -3955,6 +9177,15 @@
    "title": [
     "NSView",
     "setBackgroundColor(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC19enclosingScrollViewAA08NSScrollF0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var enclosingScrollView: NSScrollView? { get }",
+   "title": [
+    "NSView",
+    "enclosingScrollView"
    ]
   },
   "s:6AppKit6NSViewC19removeFromSuperviewyyF": {
@@ -3966,6 +9197,24 @@
     "removeFromSuperview()"
    ]
   },
+  "s:6AppKit6NSViewC19trailingAnchorGuideAA013NSLayoutXAxisE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var trailingAnchorGuide: NSLayoutXAxisAnchor { get }",
+   "title": [
+    "NSView",
+    "trailingAnchorGuide"
+   ]
+  },
+  "s:6AppKit6NSViewC19updateTrackingAreasyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func updateTrackingAreas()",
+   "title": [
+    "NSView",
+    "updateTrackingAreas()"
+   ]
+  },
   "s:6AppKit6NSViewC19viewDidMoveToWindowyyF": {
    "access": "open",
    "kind": "swift.method",
@@ -3973,6 +9222,15 @@
    "title": [
     "NSView",
     "viewDidMoveToWindow()"
+   ]
+  },
+  "s:6AppKit6NSViewC20accessibilityEnabledSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var accessibilityEnabled: Bool { get set }",
+   "title": [
+    "NSView",
+    "accessibilityEnabled"
    ]
   },
   "s:6AppKit6NSViewC20intrinsicContentSize12CoreGraphics6CGSizeVvp": {
@@ -3993,6 +9251,15 @@
     "performKeyEquivalent(with:)"
    ]
   },
+  "s:6AppKit6NSViewC20setAccessibilityRoleyySSSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setAccessibilityRole(_ role: String?)",
+   "title": [
+    "NSView",
+    "setAccessibilityRole(_:)"
+   ]
+  },
   "s:6AppKit6NSViewC21acceptsFirstResponderSbvp": {
    "access": "open",
    "kind": "swift.property",
@@ -4011,6 +9278,15 @@
     "layoutSubtreeIfNeeded()"
    ]
   },
+  "s:6AppKit6NSViewC21setAccessibilityLabelyySSSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setAccessibilityLabel(_ label: String?)",
+   "title": [
+    "NSView",
+    "setAccessibilityLabel(_:)"
+   ]
+  },
   "s:6AppKit6NSViewC22contentHuggingPrioritySfvp": {
    "access": "public",
    "kind": "swift.property",
@@ -4018,6 +9294,24 @@
    "title": [
     "NSView",
     "contentHuggingPriority"
+   ]
+  },
+  "s:6AppKit6NSViewC22isAccessibilityElementSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isAccessibilityElement: Bool { get set }",
+   "title": [
+    "NSView",
+    "isAccessibilityElement"
+   ]
+  },
+  "s:6AppKit6NSViewC23accessibilityIdentifierSSSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityIdentifier() -> String?",
+   "title": [
+    "NSView",
+    "accessibilityIdentifier()"
    ]
   },
   "s:6AppKit6NSViewC25setContentHuggingPriority_3forySf_SitF": {
@@ -4029,6 +9323,15 @@
     "setContentHuggingPriority(_:for:)"
    ]
   },
+  "s:6AppKit6NSViewC26setAccessibilityIdentifieryySSSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setAccessibilityIdentifier(_ id: String?)",
+   "title": [
+    "NSView",
+    "setAccessibilityIdentifier(_:)"
+   ]
+  },
   "s:6AppKit6NSViewC30invalidateIntrinsicContentSizeyyF": {
    "access": "open",
    "kind": "swift.method",
@@ -4036,6 +9339,15 @@
    "title": [
     "NSView",
     "invalidateIntrinsicContentSize()"
+   ]
+  },
+  "s:6AppKit6NSViewC32setKeyboardFocusRingNeedsDisplayyy12CoreGraphics6CGRectVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setKeyboardFocusRingNeedsDisplay(_ rect: CGRect)",
+   "title": [
+    "NSView",
+    "setKeyboardFocusRingNeedsDisplay(_:)"
    ]
   },
   "s:6AppKit6NSViewC36contentCompressionResistancePrioritySfvp": {
@@ -4081,6 +9393,15 @@
    "title": [
     "NSView",
     "draw(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC4menuAA6NSMenuCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var menu: NSMenu? { get set }",
+   "title": [
+    "NSView",
+    "menu"
    ]
   },
   "s:6AppKit6NSViewC5frame12CoreGraphics6CGRectVvp": {
@@ -5847,6 +11168,140 @@
     "NSPoint"
    ]
   },
+  "s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct IndexSet",
+   "title": [
+    "IndexSet"
+   ]
+  },
+  "s:6AppKit8IndexSetV12makeIteratorSh0F0VySi_GyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> Set<Int>.Iterator",
+   "title": [
+    "IndexSet",
+    "makeIterator()"
+   ]
+  },
+  "s:6AppKit8IndexSetV3mapySayxGxSiXElF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T>(_ f: (Int) -> T) -> [T]",
+   "title": [
+    "IndexSet",
+    "map(_:)"
+   ]
+  },
+  "s:6AppKit8IndexSetV3maxSiSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var max: Int? { get }",
+   "title": [
+    "IndexSet",
+    "max"
+   ]
+  },
+  "s:6AppKit8IndexSetV3minSiSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var min: Int? { get }",
+   "title": [
+    "IndexSet",
+    "min"
+   ]
+  },
+  "s:6AppKit8IndexSetV5countSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var count: Int { get }",
+   "title": [
+    "IndexSet",
+    "count"
+   ]
+  },
+  "s:6AppKit8IndexSetV5firstSiSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first() -> Int?",
+   "title": [
+    "IndexSet",
+    "first()"
+   ]
+  },
+  "s:6AppKit8IndexSetV6insertyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func insert(_ i: Int)",
+   "title": [
+    "IndexSet",
+    "insert(_:)"
+   ]
+  },
+  "s:6AppKit8IndexSetV6removeyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func remove(_ i: Int)",
+   "title": [
+    "IndexSet",
+    "remove(_:)"
+   ]
+  },
+  "s:6AppKit8IndexSetV7integerACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(integer: Int)",
+   "title": [
+    "IndexSet",
+    "init(integer:)"
+   ]
+  },
+  "s:6AppKit8IndexSetV7isEmptySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "IndexSet",
+    "isEmpty"
+   ]
+  },
+  "s:6AppKit8IndexSetV8containsySbSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ i: Int) -> Bool",
+   "title": [
+    "IndexSet",
+    "contains(_:)"
+   ]
+  },
+  "s:6AppKit8IndexSetV9removeAllyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeAll()",
+   "title": [
+    "IndexSet",
+    "removeAll()"
+   ]
+  },
+  "s:6AppKit8IndexSetVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "IndexSet",
+    "init()"
+   ]
+  },
+  "s:6AppKit8IndexSetVyACSnySiGcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ range: Range<Int>)",
+   "title": [
+    "IndexSet",
+    "init(_:)"
+   ]
+  },
   "s:6AppKit8NSButtonC10bezelStyleSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -5944,6 +11399,15 @@
    "title": [
     "NSButton",
     "buttonWithTitle(_:target:action:)"
+   ]
+  },
+  "s:6AppKit8NSButtonC20intrinsicContentSize12CoreGraphics6CGSizeVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override var intrinsicContentSize: CGSize { get }",
+   "title": [
+    "NSButton",
+    "intrinsicContentSize"
    ]
   },
   "s:6AppKit8NSButtonC4drawyy12CoreGraphics6CGRectVF": {
@@ -6265,6 +11729,24 @@
     "init(rawValue:)"
    ]
   },
+  "s:6AppKit8NSWindowC10beginSheet_17completionHandleryAA6NSViewC_ySicSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginSheet(_ view: NSView, completionHandler handler: ((Int) -> Void)?)",
+   "title": [
+    "NSWindow",
+    "beginSheet(_:completionHandler:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC10beginSheet_17completionHandleryAC_ySicSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginSheet(_ sheetWindow: NSWindow, completionHandler handler: ((Int) -> Void)?)",
+   "title": [
+    "NSWindow",
+    "beginSheet(_:completionHandler:)"
+   ]
+  },
   "s:6AppKit8NSWindowC10endEditing3foryypSg_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -6290,6 +11772,15 @@
    "title": [
     "NSWindow",
     "resignMain()"
+   ]
+  },
+  "s:6AppKit8NSWindowC10setToolbaryyAA9NSToolbarCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setToolbar(_ t: NSToolbar?)",
+   "title": [
+    "NSWindow",
+    "setToolbar(_:)"
    ]
   },
   "s:6AppKit8NSWindowC11contentRect9styleMask7backing5deferAC12CoreGraphics6CGRectV_S2iSbtcfc": {
@@ -6337,6 +11828,15 @@
     "miniaturize(_:)"
    ]
   },
+  "s:6AppKit8NSWindowC11performZoomyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func performZoom(_ sender: AnyObject?)",
+   "title": [
+    "NSWindow",
+    "performZoom(_:)"
+   ]
+  },
   "s:6AppKit8NSWindowC11screenFrame12CoreGraphics6CGRectVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -6353,6 +11853,15 @@
    "title": [
     "NSWindow",
     "setDelegate(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC11sheetParentACSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sheetParent: NSWindow? { get set }",
+   "title": [
+    "NSWindow",
+    "sheetParent"
    ]
   },
   "s:6AppKit8NSWindowC11titleStringSSyF": {
@@ -6391,6 +11900,33 @@
     "isMainWindow"
    ]
   },
+  "s:6AppKit8NSWindowC12setHasShadowyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setHasShadow(_ h: Bool)",
+   "title": [
+    "NSWindow",
+    "setHasShadow(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC12setStyleMaskyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setStyleMask(_ m: Int)",
+   "title": [
+    "NSWindow",
+    "setStyleMask(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC12toolbarStyleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toolbarStyle: Int { get set }",
+   "title": [
+    "NSWindow",
+    "toolbarStyle"
+   ]
+  },
   "s:6AppKit8NSWindowC12windowNumberSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -6416,6 +11952,24 @@
    "title": [
     "NSWindow",
     "deminiaturize(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC14contentMaxSize12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var contentMaxSize: CGSize { get set }",
+   "title": [
+    "NSWindow",
+    "contentMaxSize"
+   ]
+  },
+  "s:6AppKit8NSWindowC14contentMinSize12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var contentMinSize: CGSize { get set }",
+   "title": [
+    "NSWindow",
+    "contentMinSize"
    ]
   },
   "s:6AppKit8NSWindowC14firstResponderAA11NSResponderCSgvp": {
@@ -6508,6 +12062,15 @@
     "contentViewValue()"
    ]
   },
+  "s:6AppKit8NSWindowC16toggleFullScreen_10completionyyXlSg_yycSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toggleFullScreen(_ sender: AnyObject?, completion: (() -> Void)?)",
+   "title": [
+    "NSWindow",
+    "toggleFullScreen(_:completion:)"
+   ]
+  },
   "s:6AppKit8NSWindowC16toggleFullScreenyyyXlSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -6526,6 +12089,42 @@
     "selectNextKeyView(_:)"
    ]
   },
+  "s:6AppKit8NSWindowC17setContentMaxSizeyy12CoreGraphics6CGSizeVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setContentMaxSize(_ s: CGSize)",
+   "title": [
+    "NSWindow",
+    "setContentMaxSize(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC17setContentMinSizeyy12CoreGraphics6CGSizeVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setContentMinSize(_ s: CGSize)",
+   "title": [
+    "NSWindow",
+    "setContentMinSize(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC17setFrameUsingNameySbSSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setFrameUsingName(_ name: String) -> Bool",
+   "title": [
+    "NSWindow",
+    "setFrameUsingName(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC18backingScaleFactorSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var backingScaleFactor: CGFloat { get }",
+   "title": [
+    "NSWindow",
+    "backingScaleFactor"
+   ]
+  },
   "s:6AppKit8NSWindowC18makeFirstResponderySbAA11NSResponderCSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -6542,6 +12141,15 @@
    "title": [
     "NSWindow",
     "setBackgroundColor(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC19viewWillAppearSheetyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func viewWillAppearSheet()",
+   "title": [
+    "NSWindow",
+    "viewWillAppearSheet()"
    ]
   },
   "s:6AppKit8NSWindowC20isReleasedWhenClosedSbvp": {
@@ -6569,6 +12177,15 @@
    "title": [
     "NSWindow",
     "performKeyEquivalent(with:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC20setFrameAutosaveNameySbSSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setFrameAutosaveName(_ n: String) -> Bool",
+   "title": [
+    "NSWindow",
+    "setFrameAutosaveName(_:)"
    ]
   },
   "s:6AppKit8NSWindowC20setFrameTopLeftPointyy12CoreGraphics7CGPointVF": {
@@ -6607,6 +12224,42 @@
     "selectPreviousKeyView(_:)"
    ]
   },
+  "s:6AppKit8NSWindowC21setCollectionBehavioryySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setCollectionBehavior(_ b: Int)",
+   "title": [
+    "NSWindow",
+    "setCollectionBehavior(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC21setReleasedWhenClosedyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setReleasedWhenClosed(_ r: Bool)",
+   "title": [
+    "NSWindow",
+    "setReleasedWhenClosed(_:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC21viewDidDisappearSheetyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func viewDidDisappearSheet()",
+   "title": [
+    "NSWindow",
+    "viewDidDisappearSheet()"
+   ]
+  },
+  "s:6AppKit8NSWindowC22titlebarSeparatorStyleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var titlebarSeparatorStyle: Int { get set }",
+   "title": [
+    "NSWindow",
+    "titlebarSeparatorStyle"
+   ]
+  },
   "s:6AppKit8NSWindowC26titlebarAppearsTransparentSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -6614,6 +12267,15 @@
    "title": [
     "NSWindow",
     "titlebarAppearsTransparent"
+   ]
+  },
+  "s:6AppKit8NSWindowC4zoomyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func zoom(_ sender: AnyObject?)",
+   "title": [
+    "NSWindow",
+    "zoom(_:)"
    ]
   },
   "s:6AppKit8NSWindowC5closeyyF": {
@@ -6661,6 +12323,24 @@
     "center()"
    ]
   },
+  "s:6AppKit8NSWindowC6sheetsSayACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sheets: [NSWindow] { get }",
+   "title": [
+    "NSWindow",
+    "sheets"
+   ]
+  },
+  "s:6AppKit8NSWindowC7isSheetSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSheet: Bool { get }",
+   "title": [
+    "NSWindow",
+    "isSheet"
+   ]
+  },
   "s:6AppKit8NSWindowC7makeKeyyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -6670,6 +12350,33 @@
     "makeKey()"
    ]
   },
+  "s:6AppKit8NSWindowC7maxSize12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maxSize: CGSize { get set }",
+   "title": [
+    "NSWindow",
+    "maxSize"
+   ]
+  },
+  "s:6AppKit8NSWindowC7minSize12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minSize: CGSize { get set }",
+   "title": [
+    "NSWindow",
+    "minSize"
+   ]
+  },
+  "s:6AppKit8NSWindowC7toolbarAA9NSToolbarCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toolbar: NSToolbar? { get set }",
+   "title": [
+    "NSWindow",
+    "toolbar"
+   ]
+  },
   "s:6AppKit8NSWindowC8delegateyXlSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -6677,6 +12384,24 @@
    "title": [
     "NSWindow",
     "delegate"
+   ]
+  },
+  "s:6AppKit8NSWindowC8endSheet_10returnCodeyAC_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func endSheet(_ sheetWindow: NSWindow, returnCode: Int)",
+   "title": [
+    "NSWindow",
+    "endSheet(_:returnCode:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC8endSheetyyACF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func endSheet(_ sheetWindow: NSWindow)",
+   "title": [
+    "NSWindow",
+    "endSheet(_:)"
    ]
   },
   "s:6AppKit8NSWindowC8isOpaqueSbvp": {
@@ -6722,6 +12447,15 @@
    "title": [
     "NSWindow",
     "setFrame(_:display:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC8setLevelyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setLevel(_ l: Int)",
+   "title": [
+    "NSWindow",
+    "setLevel(_:)"
    ]
   },
   "s:6AppKit8NSWindowC8setTitleyySSSgF": {
@@ -6776,6 +12510,15 @@
    "title": [
     "NSWindow",
     "resignKey()"
+   ]
+  },
+  "s:6AppKit8NSWindowC9saveFrame9usingNameySS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func saveFrame(usingName name: String)",
+   "title": [
+    "NSWindow",
+    "saveFrame(usingName:)"
    ]
   },
   "s:6AppKit8NSWindowC9sendEventyyAA7NSEventCF": {
@@ -7075,12 +12818,165 @@
     "textColor"
    ]
   },
+  "s:6AppKit9NSToolbarC10identifierACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(identifier: String)",
+   "title": [
+    "NSToolbar",
+    "init(identifier:)"
+   ]
+  },
+  "s:6AppKit9NSToolbarC10identifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identifier: String",
+   "title": [
+    "NSToolbar",
+    "identifier"
+   ]
+  },
+  "s:6AppKit9NSToolbarC10insertItem04withE10Identifier2atySS_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insertItem(withItemIdentifier itemIdentifier: String, at index: Int)",
+   "title": [
+    "NSToolbar",
+    "insertItem(withItemIdentifier:at:)"
+   ]
+  },
+  "s:6AppKit9NSToolbarC10insertItem_2atyAA0cE0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insertItem(_ item: NSToolbarItem, at index: Int)",
+   "title": [
+    "NSToolbar",
+    "insertItem(_:at:)"
+   ]
+  },
+  "s:6AppKit9NSToolbarC10removeItem2atySi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeItem(at index: Int)",
+   "title": [
+    "NSToolbar",
+    "removeItem(at:)"
+   ]
+  },
+  "s:6AppKit9NSToolbarC11displayModeSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var displayMode: Int",
+   "title": [
+    "NSToolbar",
+    "displayMode"
+   ]
+  },
+  "s:6AppKit9NSToolbarC11toolbarViewAA6NSViewCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var toolbarView: NSView?",
+   "title": [
+    "NSToolbar",
+    "toolbarView"
+   ]
+  },
+  "s:6AppKit9NSToolbarC12visibleItemsSayAA0C4ItemCGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var visibleItems: [NSToolbarItem]?",
+   "title": [
+    "NSToolbar",
+    "visibleItems"
+   ]
+  },
+  "s:6AppKit9NSToolbarC18toolbarDisplayModeSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toolbarDisplayMode: Int { get set }",
+   "title": [
+    "NSToolbar",
+    "toolbarDisplayMode"
+   ]
+  },
+  "s:6AppKit9NSToolbarC20validateVisibleItemsyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func validateVisibleItems()",
+   "title": [
+    "NSToolbar",
+    "validateVisibleItems()"
+   ]
+  },
+  "s:6AppKit9NSToolbarC22autosavesConfigurationSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var autosavesConfiguration: Bool",
+   "title": [
+    "NSToolbar",
+    "autosavesConfiguration"
+   ]
+  },
+  "s:6AppKit9NSToolbarC23allowsUserCustomizationSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowsUserCustomization: Bool",
+   "title": [
+    "NSToolbar",
+    "allowsUserCustomization"
+   ]
+  },
+  "s:6AppKit9NSToolbarC23runCustomizationPaletteyyyXlSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func runCustomizationPalette(_ sender: AnyObject?)",
+   "title": [
+    "NSToolbar",
+    "runCustomizationPalette(_:)"
+   ]
+  },
+  "s:6AppKit9NSToolbarC5itemsSayAA0C4ItemCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var items: [NSToolbarItem]",
+   "title": [
+    "NSToolbar",
+    "items"
+   ]
+  },
+  "s:6AppKit9NSToolbarC8delegateyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: AnyObject?",
+   "title": [
+    "NSToolbar",
+    "delegate"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit10EdgeInsetsV": {
    "access": "public",
    "kind": "swift.func.op",
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "EdgeInsets",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit12NSEdgeInsetsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSEdgeInsets",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit16NSPasteboardTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSPasteboardType",
     "!=(_:_:)"
    ]
   },
@@ -7104,6 +13000,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTrackingAreaOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -7124,6 +13029,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit8NSWindowC10ButtonKindO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -7132,6 +13046,366 @@
     "NSWindow",
     "ButtonKind",
     "!=(_:_:)"
+   ]
+  },
+  "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "IndexSet",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:STsE10compactMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "IndexSet",
+    "compactMap(_:)"
+   ]
+  },
+  "s:STsE10enumerateds18EnumeratedSequenceVyxGyF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerated() -> EnumeratedSequence<Self>",
+   "title": [
+    "IndexSet",
+    "enumerated()"
+   ]
+  },
+  "s:STsE13elementsEqual_2bySbqd___Sb7ElementQz_ACQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence",
+   "title": [
+    "IndexSet",
+    "elementsEqual(_:by:)"
+   ]
+  },
+  "s:STsE19underestimatedCountSivp::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underestimatedCount: Int { get }",
+   "title": [
+    "IndexSet",
+    "underestimatedCount"
+   ]
+  },
+  "s:STsE25lexicographicallyPrecedes_2bySbqd___Sb7ElementQz_ADtKXEtKSTRd__ACQyd__ADRSlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
+    "lexicographicallyPrecedes(_:by:)"
+   ]
+  },
+  "s:STsE32withContiguousStorageIfAvailableyqd__Sgqd__SRy7ElementQzGKXEKlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R?",
+   "title": [
+    "IndexSet",
+    "withContiguousStorageIfAvailable(_:)"
+   ]
+  },
+  "s:STsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "IndexSet",
+    "map(_:)"
+   ]
+  },
+  "s:STsE3max2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "max(by:)"
+   ]
+  },
+  "s:STsE3min2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "min(by:)"
+   ]
+  },
+  "s:STsE4drop5whiles17DropWhileSequenceVyxGSb7ElementQzKXE_tKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> DropWhileSequence<Self>",
+   "title": [
+    "IndexSet",
+    "drop(while:)"
+   ]
+  },
+  "s:STsE4lazys12LazySequenceVyxGvp::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lazy: LazySequence<Self> { get }",
+   "title": [
+    "IndexSet",
+    "lazy"
+   ]
+  },
+  "s:STsE5count5whereSiSb7ElementQzqd__YKXE_tqd__YKs5ErrorRd__lF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error",
+   "title": [
+    "IndexSet",
+    "count(where:)"
+   ]
+  },
+  "s:STsE5first5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "first(where:)"
+   ]
+  },
+  "s:STsE5split9maxSplits25omittingEmptySubsequences14whereSeparatorSays10ArraySliceVy7ElementQzGGSi_S2bAHKXEtKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [ArraySlice<Self.Element>]",
+   "title": [
+    "IndexSet",
+    "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
+   ]
+  },
+  "s:STsE6filterySay7ElementQzGSbACKXEKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "filter(_:)"
+   ]
+  },
+  "s:STsE6prefix5whileSay7ElementQzGSbADKXE_tKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "prefix(while:)"
+   ]
+  },
+  "s:STsE6prefixys14PrefixSequenceVyxGSiF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ maxLength: Int) -> PrefixSequence<Self>",
+   "title": [
+    "IndexSet",
+    "prefix(_:)"
+   ]
+  },
+  "s:STsE6reduce4into_qd__qd__n_yqd__z_7ElementQztKXEtKlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result",
+   "title": [
+    "IndexSet",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:STsE6reduceyqd__qd___qd__qd___7ElementQztKXEtKlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result",
+   "title": [
+    "IndexSet",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:STsE6sorted2bySay7ElementQzGSbAD_ADtKXE_tKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "sorted(by:)"
+   ]
+  },
+  "s:STsE6starts4with2bySbqd___Sb7ElementQz_ADQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence",
+   "title": [
+    "IndexSet",
+    "starts(with:by:)"
+   ]
+  },
+  "s:STsE6suffixySay7ElementQzGSiF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(_ maxLength: Int) -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "suffix(_:)"
+   ]
+  },
+  "s:STsE7flatMapySay7ElementQyd__Gqd__ABQzKXEKSTRd__lF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence",
+   "title": [
+    "IndexSet",
+    "flatMap(_:)"
+   ]
+  },
+  "s:STsE7flatMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "IndexSet",
+    "flatMap(_:)"
+   ]
+  },
+  "s:STsE7forEachyyy7ElementQzKXEKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func forEach(_ body: (Self.Element) throws -> Void) rethrows",
+   "title": [
+    "IndexSet",
+    "forEach(_:)"
+   ]
+  },
+  "s:STsE8contains5whereS2b7ElementQzKXE_tKF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "IndexSet",
+    "contains(where:)"
+   ]
+  },
+  "s:STsE8dropLastySay7ElementQzGSiF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropLast(_ k: Int = 1) -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "dropLast(_:)"
+   ]
+  },
+  "s:STsE8reversedSay7ElementQzGyF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reversed() -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "reversed()"
+   ]
+  },
+  "s:STsE8shuffled5usingSay7ElementQzGqd__z_tSGRd__lF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator",
+   "title": [
+    "IndexSet",
+    "shuffled(using:)"
+   ]
+  },
+  "s:STsE8shuffledSay7ElementQzGyF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled() -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "shuffled()"
+   ]
+  },
+  "s:STsE9dropFirstys04DropB8SequenceVyxGSiF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ k: Int = 1) -> DropFirstSequence<Self>",
+   "title": [
+    "IndexSet",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:STsSL7ElementRpzrlE25lexicographicallyPrecedesySbqd__STRd__AAQyd__ABRSlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
+    "lexicographicallyPrecedes(_:)"
+   ]
+  },
+  "s:STsSL7ElementRpzrlE3maxABSgyF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "max()"
+   ]
+  },
+  "s:STsSL7ElementRpzrlE3minABSgyF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "min()"
+   ]
+  },
+  "s:STsSL7ElementRpzrlE6sortedSayABGyF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted() -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "sorted()"
+   ]
+  },
+  "s:STsSQ7ElementRpzrlE13elementsEqualySbqd__STRd__AAQyd__ABRSlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
+    "elementsEqual(_:)"
+   ]
+  },
+  "s:STsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSays10ArraySliceVyABGGAB_SiSbtF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(separator: Self.Element, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [ArraySlice<Self.Element>]",
+   "title": [
+    "IndexSet",
+    "split(separator:maxSplits:omittingEmptySubsequences:)"
+   ]
+  },
+  "s:STsSQ7ElementRpzrlE6starts4withSbqd___tSTRd__AAQyd__ABRSlF::SYNTHESIZED::s:6AppKit8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix : Sequence, Self.Element == PossiblePrefix.Element",
+   "title": [
+    "IndexSet",
+    "starts(with:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:6AppKit16NSPasteboardTypeV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSPasteboardType",
+    "hashValue"
    ]
   },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:6AppKit18NSLayoutConstraintC8RelationO": {
@@ -7174,6 +13448,15 @@
     "hashValue"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:6AppKit16NSPasteboardTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSPasteboardType",
+    "hash(into:)"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:6AppKit18NSLayoutConstraintC8RelationO": {
    "access": "public",
    "kind": "swift.method",
@@ -7214,6 +13497,15 @@
     "hash(into:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.init",
@@ -7222,6 +13514,15 @@
     "NSEvent",
     "ModifierFlags",
     "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isDisjoint(with other: Self) -> Bool",
+   "title": [
+    "NSTrackingAreaOptions",
+    "isDisjoint(with:)"
    ]
   },
   "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7234,6 +13535,15 @@
     "isDisjoint(with:)"
    ]
   },
+  "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSuperset(of other: Self) -> Bool",
+   "title": [
+    "NSTrackingAreaOptions",
+    "isSuperset(of:)"
+   ]
+  },
   "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7242,6 +13552,15 @@
     "NSEvent",
     "ModifierFlags",
     "isSuperset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func subtracting(_ other: Self) -> Self",
+   "title": [
+    "NSTrackingAreaOptions",
+    "subtracting(_:)"
    ]
   },
   "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7254,6 +13573,15 @@
     "subtracting(_:)"
    ]
   },
+  "s:s10SetAlgebraPsE14isStrictSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSubset(of other: Self) -> Bool",
+   "title": [
+    "NSTrackingAreaOptions",
+    "isStrictSubset(of:)"
+   ]
+  },
   "s:s10SetAlgebraPsE14isStrictSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7262,6 +13590,15 @@
     "NSEvent",
     "ModifierFlags",
     "isStrictSubset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE16isStrictSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSuperset(of other: Self) -> Bool",
+   "title": [
+    "NSTrackingAreaOptions",
+    "isStrictSuperset(of:)"
    ]
   },
   "s:s10SetAlgebraPsE16isStrictSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7274,6 +13611,15 @@
     "isStrictSuperset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE7isEmptySbvp::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "NSTrackingAreaOptions",
+    "isEmpty"
+   ]
+  },
   "s:s10SetAlgebraPsE7isEmptySbvp::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.property",
@@ -7282,6 +13628,15 @@
     "NSEvent",
     "ModifierFlags",
     "isEmpty"
+   ]
+  },
+  "s:s10SetAlgebraPsE8isSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSubset(of other: Self) -> Bool",
+   "title": [
+    "NSTrackingAreaOptions",
+    "isSubset(of:)"
    ]
   },
   "s:s10SetAlgebraPsE8isSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7294,6 +13649,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "subtract(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7302,6 +13666,15 @@
     "NSEvent",
     "ModifierFlags",
     "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "NSTrackingAreaOptions",
+    "init(_:)"
    ]
   },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7314,6 +13687,15 @@
     "init(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7322,6 +13704,15 @@
     "NSEvent",
     "ModifierFlags",
     "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "NSTrackingAreaOptions",
+    "remove(_:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7334,6 +13725,15 @@
     "remove(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "NSTrackingAreaOptions",
+    "update(with:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7342,6 +13742,15 @@
     "NSEvent",
     "ModifierFlags",
     "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE8containsySbxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ member: Self) -> Bool",
+   "title": [
+    "NSTrackingAreaOptions",
+    "contains(_:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE8containsySbxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7354,6 +13763,15 @@
     "contains(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7362,6 +13780,15 @@
     "NSEvent",
     "ModifierFlags",
     "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPsE12intersectionyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersection(_ other: Self) -> Self",
+   "title": [
+    "NSTrackingAreaOptions",
+    "intersection(_:)"
    ]
   },
   "s:s9OptionSetPsE12intersectionyxxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7374,6 +13801,15 @@
     "intersection(_:)"
    ]
   },
+  "s:s9OptionSetPsE19symmetricDifferenceyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func symmetricDifference(_ other: Self) -> Self",
+   "title": [
+    "NSTrackingAreaOptions",
+    "symmetricDifference(_:)"
+   ]
+  },
   "s:s9OptionSetPsE19symmetricDifferenceyxxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7382,6 +13818,15 @@
     "NSEvent",
     "ModifierFlags",
     "symmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPsE5unionyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func union(_ other: Self) -> Self",
+   "title": [
+    "NSTrackingAreaOptions",
+    "union(_:)"
    ]
   },
   "s:s9OptionSetPsE5unionyxxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7394,6 +13839,15 @@
     "union(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "formIntersection(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7402,6 +13856,15 @@
     "NSEvent",
     "ModifierFlags",
     "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "formSymmetricDifference(_:)"
    ]
   },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
@@ -7414,6 +13877,15 @@
     "formSymmetricDifference(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "NSTrackingAreaOptions",
+    "formUnion(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -7422,6 +13894,15 @@
     "NSEvent",
     "ModifierFlags",
     "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSTrackingAreaOptions",
+    "init()"
    ]
   },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:6AppKit7NSEventC13ModifierFlagsV": {
