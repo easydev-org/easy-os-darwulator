@@ -77,12 +77,12 @@ fn register_objc_classes(file: &[u8], macho: &darwulator_loader::MachO, slide: u
         for i in 0..n {
             let p = (sec.addr + slide + (i as u64) * 8) as *const u64;
             let cls = unsafe { *p } as usize;
-            if cls == 0 { continue; }
+            if cls < 0x10000 || cls % 8 != 0 { continue; }
             unsafe {
-                let data = *((cls + 32) as *const u64) as usize & !7usize;
-                if data == 0 { continue; }
+                let data = (*((cls + 32) as *const u64) as usize) & !7usize;
+                if data < 0x10000 || data % 8 != 0 { continue; }
                 let name = *((data + 0x18) as *const u64) as *const u8;
-                if !name.is_null() {
+                if !name.is_null() && (name as usize) >= 0x10000 {
                     darwulator_objc::dw_objc_register_class(name, cls as *const darwulator_objc::Class);
                 }
             }

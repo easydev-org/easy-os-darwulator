@@ -387,24 +387,29 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
         if is_swift {
             // Swift @objc class layout: +0 = isa, +8 = Swift inline refcount
             // (RefCountBits), then stored properties at the field offsets
-            // recorded in the class's field-offset vector (base +0x10). The
-            // Swift metadata InstanceSize doesn't include all stored fields in
-            // these images, so size from the field offset vector.
-            let mut max_end = 16usize;
-            let mut i = 0usize;
-            loop {
-                let offp = (cls as *const u8).add(0x10 + i * 8) as *const *const u32;
-                let off = *offp;
-                if off.is_null() { break; }
-                let o = *off as usize;
-                let after = off.add(1) as *const *const u8;
-                let meta = *after;
-                let sz = if meta.is_null() { 8 } else { swift_type_size(meta) };
-                if o != 0 { let e = o + sz; if e > max_end { max_end = e; } }
-                i += 1;
-                if i > 64 { break; }
+            // recorded in the class's field-offset vector. Only follow the
+            // vector when the slot at +0x10 actually points into the loaded
+            // guest image range (ObjC-style metadata uses +0x10 for the method
+            // cache, which can hold a host address).
+            let offp = (cls as *const u8).add(0x10) as *const *const u32;
+            let pv = *offp as usize;
+            if pv >= 0x1_0000_0000 && pv < 0x10_0000_0000 && pv % 4 == 0 {
+                let mut max_end = 16usize;
+                let mut i = 0usize;
+                loop {
+                    let offp = (cls as *const u8).add(0x10 + i * 8) as *const *const u32;
+                    let off = *offp;
+                    if off.is_null() { break; }
+                    let o = *off as usize;
+                    let after = off.add(1) as *const *const u8;
+                    let meta = *after;
+                    let sz = if meta.is_null() { 8 } else { swift_type_size(meta) };
+                    if o != 0 { let e = o + sz; if e > max_end { max_end = e; } }
+                    i += 1;
+                    if i > 64 { break; }
+                }
+                if max_end > size { size = max_end; }
             }
-            if max_end > size { size = max_end; }
         }
         let size = size.max(8);
         // 8-byte refcount header before the object
@@ -702,6 +707,16 @@ pub extern "C" fn dw_objc_msg1(obj: *mut u8, sel: *const u8, a0: usize) -> usize
         let imp = dw_objc_lookup(isa, sel);
         let f: extern "C" fn(*mut u8, *const u8, usize) -> usize = core::mem::transmute(imp);
         f(obj, sel, a0)
+    }
+}
+#[no_mangle]
+pub extern "C" fn dw_objc_msg4(obj: *mut u8, sel: *const u8, a0: usize, a1: usize, a2: usize, a3: usize) -> usize {
+    unsafe {
+        if obj.is_null() { return 0; }
+        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
+        let imp = dw_objc_lookup(isa, sel);
+        let f: extern "C" fn(*mut u8, *const u8, usize, usize, usize, usize) -> usize = core::mem::transmute(imp);
+        f(obj, sel, a0, a1, a2, a3)
     }
 }
 
@@ -1118,6 +1133,12 @@ unsafe fn dyn_slot(cls: *const Class, sel: *const u8, imp: usize) -> *const u8 {
         }
     }
 }
+#[no_mangle] pub extern "C" fn dw_objc_setAssociatedObject(obj: *mut u8, key: *const u8, val: *mut u8, policy: usize) {
+    _objc_setAssociatedObject(obj, key, val, policy)
+}
+#[no_mangle] pub extern "C" fn dw_objc_getAssociatedObject(obj: *mut u8, key: *const u8) -> *mut u8 {
+    _objc_getAssociatedObject(obj, key)
+}
 #[no_mangle] pub extern "C" fn _objc_removeAssociatedObjects(obj: *mut u8) {
     if obj.is_null() { return; }
     unsafe {
@@ -1151,6 +1172,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_objc_isKindOf", dw_objc_isKindOf as *const () as usize),
         ("dw_objc_className", dw_objc_className as *const () as usize),
         ("dw_objc_msg1", dw_objc_msg1 as *const () as usize),
+        ("dw_objc_msg4", dw_objc_msg4 as *const () as usize),
         ("dw_objc_register_category", dw_objc_register_category as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),
         ("_OBJC_METACLASS_$_NSObject", &raw const OBJC_METACLASS_NSOBJECT as *const () as usize),
@@ -1195,6 +1217,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_readClassPair", _objc_readClassPair as *const () as usize),
         ("_objc_setAssociatedObject", _objc_setAssociatedObject as *const () as usize),
         ("_objc_removeAssociatedObjects", _objc_removeAssociatedObjects as *const () as usize),
+        ("dw_objc_setAssociatedObject", dw_objc_setAssociatedObject as *const () as usize),
+        ("dw_objc_getAssociatedObject", dw_objc_getAssociatedObject as *const () as usize),
         ("_objc_setHook_getClass", _objc_setHook_getClass as *const () as usize),
         ("_objc_setHook_getImageName", _objc_setHook_getImageName as *const () as usize),
         ("_objc_setHook_lazyClassNamer", _objc_setHook_lazyClassNamer as *const () as usize),

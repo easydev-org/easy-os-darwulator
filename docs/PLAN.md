@@ -202,3 +202,32 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   600s so all tests run in one QEMU boot: full easyos matrix
   `38 passed, 0 failed` (~2m5s), including main + all Foundation tests +
   ui/ui2/fb/input/p12/metal/p13.
+
+## P12 follow-up — Swift Concurrency + KVO/KVC (DONE)
+- Swift Concurrency: `crates/libsystem/src/concurrency_shims.rs` provides the
+  `_Concurrency` dylib's dependencies (dispatch_* single-thread inline stubs,
+  `_pthread_main_np`, `_nanosleep`, `_clock_getres`, `_memset_s`, `_strncpy`,
+  `___cxa_atexit`, `___cxa_pure_virtual`, `_os_release`, `_qos_class_self`,
+  signpost/unfair-lock stubs, `__swift_tsan_acquire/release` data slots = 0,
+  voucher stubs, `__dispatch_main_q`/`__dispatch_source_type_timer` data
+  symbols). `crates/dyld` maps fat Mach-O slices (`x86_64_slice`) so
+  `libswift_Concurrency.dylib` loads; `crates/rt` validates `__objc_classlist`
+  pointers; `objc_allocWithZone` only walks Swift field-offset vectors when
+  the +0x10 slot points into the guest image range.
+- Host E2E `tests/ui/p12_conc.swift` + `run_p12_conc.sh`:
+  `async/await` functions, `Task { }`, `TaskGroup` -> `PHASE12_CONCURRENCY_PASS`.
+- KVO/KVC: `NSObject.addObserver(_:forKeyPath:options:context:)` /
+  `removeObserver`, `setValue(_:forKey:)` (dispatches `set<Key>:` through the
+  ObjC runtime and notifies observers via `observeValueForKeyPath:ofObject:
+  change:context:` with a change dictionary + context), `value(forKey:)`
+  (getter dispatch + fallback store), ObjC-selector wrappers
+  (`addObserver:forKeyPath:options:context:`, `setValue:forKey:`,
+  `valueForKey:`), runtime `dw_objc_msg4`/`class_getSuperclass`.
+  Foundation declares the ObjC runtime entry points with `@_silgen_name` in
+  Swift (keeping `ObjectiveCClang/objc.h` minimal so SwiftShims' ObjCShims.h
+  placeholders stay consistent).
+- Host E2E `tests/ui/p12_kvo.swift` + `run_p12_kvo.sh` -> `PHASE12_KVO_PASS`
+  (`kvo=before=init after=alpha events=name:kind=0:ctx=1`, removal stops
+  notifications).
+- easyos QEMU: `easyos/p12`, `easyos/p12_conc`, `easyos/p12_kvo` all PASS;
+  host `tests/run_all.sh` 56/56.

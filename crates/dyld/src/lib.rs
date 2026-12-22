@@ -222,7 +222,10 @@ impl Host for LinuxHost {
     }
 }
 
-fn map_segments(h: &mut dyn Host, file: &[u8], m: &MachO, slide: u64) -> Result<Vec<(u64, u64)>, String> {
+fn map_segments(h: &mut dyn Host, file0: &[u8], m: &MachO, slide: u64) -> Result<Vec<(u64, u64)>, String> {
+    // Segment file offsets are relative to the selected architecture slice;
+    // fat (universal) dylibs must be sliced before copying bytes.
+    let file = darwulator_loader::x86_64_slice(file0)?;
     let mut mapped = Vec::new();
     for seg in &m.segments {
         if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
