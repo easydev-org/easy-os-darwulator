@@ -7,6 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
+rm -rf /tmp/dw_foundation_test /tmp/dw_foundation_fh.txt /tmp/dw_foundation_defaults.plist /tmp/dw_stream_file.txt
 out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
