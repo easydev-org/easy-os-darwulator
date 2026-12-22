@@ -103,6 +103,15 @@ fn url_of<'a>(p: *const c_void) -> Option<&'a Url> {
     url_obj(b, false, false)
 }
 
+
+fn find_sub(h: &[u8], n: &[u8]) -> Option<usize> {
+    if n.is_empty() || h.len() < n.len() { return None; }
+    for i in 0..=h.len() - n.len() {
+        if &h[i..i + n.len()] == n { return Some(i); }
+    }
+    None
+}
+
 fn normalize_path(p: &[u8]) -> Vec<u8> {
     if p.is_empty() { return b"/".to_vec(); }
     let mut v = p.to_vec();
@@ -183,6 +192,166 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
     url_obj(v, u.is_file, is_dir != 0)
 }
 
+
+/// Normalize POSIX path: collapse `.`/`..`/duplicate slashes (keep trailing
+/// slash only if the input had one and is not root).
+fn normalize_components(p: &[u8]) -> Vec<u8> {
+    let had_trailing = p.len() > 1 && p.ends_with(b"/");
+    let mut comps: Vec<&[u8]> = Vec::new();
+    for c in p.split(|&b| b == b'/') {
+        if c.is_empty() || c == b"." { continue; }
+        if c == b".." { comps.pop(); continue; }
+        comps.push(c);
+    }
+    let mut out: Vec<u8> = Vec::new();
+    for c in &comps {
+        out.push(b'/');
+        out.extend_from_slice(c);
+    }
+    if out.is_empty() { out.push(b'/'); }
+    if had_trailing && out != b"/" { out.push(b'/'); }
+    out
+}
+
+/// CFURLCopyStandardizedURL(url) -> CFURL
+#[no_mangle] pub extern "C" fn CFURLCopyStandardizedURL(url: *const c_void) -> *mut c_void {
+    match url_of(url) {
+        Some(u) if u.is_file => {
+            let mut v = normalize_components(&u.bytes);
+            if u.is_directory && !v.ends_with(b"/") && v != b"/" { v.push(b'/'); }
+            url_obj(v, true, u.is_directory)
+        }
+        Some(u) => url_obj(u.bytes.clone(), false, false),
+        None => std::ptr::null_mut(),
+    }
+}
+
+/// CFURLCopyScheme(url) -> CFString (or NULL if no scheme).
+#[no_mangle] pub extern "C" fn CFURLCopyScheme(url: *const c_void) -> *mut c_void {
+    match url_of(url) {
+        Some(u) if u.is_file => str_obj(b"file".to_vec()),
+        Some(u) => {
+            let b = &u.bytes;
+            match b.iter().position(|&c| c == b':') {
+                Some(i) if i > 0 => str_obj(b[..i].to_vec()),
+                _ => std::ptr::null_mut(),
+            }
+        }
+        None => std::ptr::null_mut(),
+    }
+}
+
+/// CFURLCopyPath(url) -> CFString
+#[no_mangle] pub extern "C" fn CFURLCopyPath(url: *const c_void) -> *mut c_void {
+    match url_of(url) {
+        Some(u) if u.is_file => str_obj(u.bytes.clone()),
+        Some(u) => {
+            let b = &u.bytes;
+            // skip scheme://authority
+            let start = if let Some(ss) = find_sub(b, b"://") {
+                let after = ss + 3;
+                b[after..].iter().position(|&c| c == b'/' || c == b'?' || c == b'#').map(|i| after + i).unwrap_or(b.len())
+            } else if let Some(c) = b.iter().position(|&c| c == b'/' || c == b'?' || c == b'#') { c } else { b.len() };
+            if start < b.len() && b[start] == b'/' {
+                let rest = &b[start..];
+                let end = rest.iter().position(|&c| c == b'?' || c == b'#').unwrap_or(rest.len());
+                str_obj(rest[..end].to_vec())
+            } else { str_obj(b"/".to_vec()) }
+        }
+        None => std::ptr::null_mut(),
+    }
+}
+
+/// CFURLCopyStrictPath(url, &isAbsolute) -> CFString
+#[no_mangle] pub extern "C" fn CFURLCopyStrictPath(url: *const c_void, is_abs: *mut u8) -> *mut c_void {
+    let p = CFURLCopyPath(url);
+    if is_abs.is_null() { return p; }
+    let Some(b) = (unsafe { obj_of(p) }.and_then(|o| match &o.obj { Obj::String { utf8, .. } => Some(utf8.clone()), _ => None })) else { return p; };
+    unsafe {
+        if b.starts_with(b"/") { *is_abs = 1; crate::CFRelease(p); str_obj(b[1..].to_vec()) }
+        else { *is_abs = 0; p }
+    }
+}
+
+fn url_part(url: *const c_void, marker: u8) -> *mut c_void {
+    let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
+    let b = &u.bytes;
+    let start = if marker == b'#' {
+        b.iter().position(|&c| c == b'#').map(|i| i + 1)
+    } else if marker == b'?' {
+        b.iter().position(|&c| c == b'?').map(|i| i + 1)
+    } else { None };
+    let s = match start { Some(s) => s, None => return std::ptr::null_mut() };
+    let end = if marker == b'?' { b[s..].iter().position(|&c| c == b'#').map(|i| s + i).unwrap_or(b.len()) } else { b.len() };
+    str_obj(b[s..end].to_vec())
+}
+#[no_mangle] pub extern "C" fn CFURLCopyQueryString(url: *const c_void, _delim: *const c_void) -> *mut c_void { url_part(url, b'?') }
+#[no_mangle] pub extern "C" fn CFURLCopyFragment(url: *const c_void, _delim: *const c_void) -> *mut c_void { url_part(url, b'#') }
+
+/// CFURLCreateCopyDeletingLastPathComponent(alloc, url)
+#[no_mangle] pub extern "C" fn CFURLCreateCopyDeletingLastPathComponent(_alloc: *const c_void, url: *const c_void) -> *mut c_void {
+    let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
+    let mut v = u.bytes.clone();
+    while v.len() > 1 && v.ends_with(b"/") { v.pop(); }
+    let cut = match v.iter().rposition(|&c| c == b'/') {
+        Some(0) => 0,
+        Some(i) => i,
+        None => return url_obj(b"/".to_vec(), u.is_file, true),
+    };
+    let parent = if cut == 0 { b"/".to_vec() } else { v[..cut].to_vec() };
+    url_obj(parent, u.is_file, true)
+}
+
+/// CFURLCreateCopyAppendingPathExtension(alloc, url, ext)
+#[no_mangle] pub extern "C" fn CFURLCreateCopyAppendingPathExtension(_alloc: *const c_void, url: *const c_void, ext: *const c_void) -> *mut c_void {
+    let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
+    let Some(e) = str_bytes(ext) else { return std::ptr::null_mut(); };
+    let mut v = u.bytes.clone();
+    if !e.is_empty() { v.push(b'.'); v.extend_from_slice(&e); }
+    url_obj(v, u.is_file, u.is_directory)
+}
+
+/// CFURLCreateCopyDeletingPathExtension(alloc, url)
+#[no_mangle] pub extern "C" fn CFURLCreateCopyDeletingPathExtension(_alloc: *const c_void, url: *const c_void) -> *mut c_void {
+    let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
+    let v = &u.bytes;
+    let last_slash = v.iter().rposition(|&c| c == b'/').map(|i| i + 1).unwrap_or(0);
+    let mut out = v.clone();
+    if let Some(dot) = v[last_slash..].iter().rposition(|&c| c == b'.') {
+        if dot > 0 { out.truncate(last_slash + dot); }
+    }
+    url_obj(out, u.is_file, u.is_directory)
+}
+
+/// CFURLCopyPathComponents(url) -> CFArray of CFString
+#[no_mangle] pub extern "C" fn CFURLCopyPathComponents(url: *const c_void) -> *mut c_void {
+    use crate::{CFArrayCreateMutable, CFArrayAppendValue};
+    let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
+    let arr = CFArrayCreateMutable(std::ptr::null(), 0, std::ptr::null());
+    let p = if u.is_file { u.bytes.clone() } else {
+        let ps = CFURLCopyPath(url);
+        let bytes = unsafe { obj_of(ps) }.and_then(|o| match &o.obj { Obj::String { utf8, .. } => Some(utf8.clone()), _ => None }).unwrap_or_else(|| b"/".to_vec());
+        bytes
+    };
+    if p == b"/" { CFArrayAppendValue(arr, str_obj(b"/".to_vec())); return arr; }
+    for c in p.split(|&b| b == b'/') {
+        if c.is_empty() { continue; }
+        CFArrayAppendValue(arr, str_obj(c.to_vec()));
+    }
+    arr
+}
+
+/// CFURLCopyResolvedFileSystemPath(url) -> CFString (realpath for file URLs).
+#[no_mangle] pub extern "C" fn CFURLCopyResolvedFileSystemPath(url: *const c_void) -> *mut c_void {
+    let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
+    if !u.is_file { return std::ptr::null_mut(); }
+    let p = String::from_utf8_lossy(&u.bytes).into_owned();
+    match std::fs::canonicalize(&p) {
+        Ok(c) => str_obj(c.to_string_lossy().as_bytes().to_vec()),
+        Err(_) => str_obj(u.bytes.clone()),
+    }
+}
+
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
     let mut t: Vec<(&'static str, usize)> = Vec::new();
     macro_rules! f { ($($n:ident),* $(,)?) => { $( t.push((concat!("_", stringify!($n)), $n as *const () as usize)); )* } }
@@ -192,7 +361,10 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFURLCopyLastPathComponent, CFURLCopyPathExtension, CFURLGetString,
         CFURLCopyAbsoluteURL, CFURLCreateCopyAppendingPathComponent,
         CFStringCreateWithFormatAndArguments, CFStringAppendFormatAndArguments,
+        CFURLCopyStandardizedURL, CFURLCopyScheme, CFURLCopyPath, CFURLCopyStrictPath,
+        CFURLCopyQueryString, CFURLCopyFragment, CFURLCreateCopyDeletingLastPathComponent,
+        CFURLCreateCopyAppendingPathExtension, CFURLCreateCopyDeletingPathExtension,
+        CFURLCopyPathComponents, CFURLCopyResolvedFileSystemPath,
     );
-    t.push(("_CFURLCopyPath", CFURLCopyFileSystemPath as *const () as usize));
     t
 }

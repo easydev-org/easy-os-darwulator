@@ -50,8 +50,30 @@ func CFURLCopyLastPathComponent(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
 func CFURLCopyPathExtension(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
 @_silgen_name("CFURLGetString")
 func CFURLGetString(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCreateWithString")
+func CFURLCreateWithString(_ alloc: UnsafeRawPointer?, _ s: UnsafeRawPointer?, _ base: UnsafeRawPointer?) -> UnsafeRawPointer?
 @_silgen_name("CFURLCreateCopyAppendingPathComponent")
 func CFURLCreateCopyAppendingPathComponent(_ alloc: UnsafeRawPointer?, _ url: UnsafeRawPointer?, _ comp: UnsafeRawPointer?, _ isDir: UInt8) -> UnsafeRawPointer?
+@_silgen_name("CFURLCopyStandardizedURL")
+func CFURLCopyStandardizedURL(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCopyScheme")
+func CFURLCopyScheme(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCopyPath")
+func CFURLCopyPath(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCopyQueryString")
+func CFURLCopyQueryString(_ url: UnsafeRawPointer?, _ delim: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCopyFragment")
+func CFURLCopyFragment(_ url: UnsafeRawPointer?, _ delim: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCreateCopyDeletingLastPathComponent")
+func CFURLCreateCopyDeletingLastPathComponent(_ alloc: UnsafeRawPointer?, _ url: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCreateCopyAppendingPathExtension")
+func CFURLCreateCopyAppendingPathExtension(_ alloc: UnsafeRawPointer?, _ url: UnsafeRawPointer?, _ ext: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCreateCopyDeletingPathExtension")
+func CFURLCreateCopyDeletingPathExtension(_ alloc: UnsafeRawPointer?, _ url: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCopyPathComponents")
+func CFURLCopyPathComponents(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFURLCopyResolvedFileSystemPath")
+func CFURLCopyResolvedFileSystemPath(_ url: UnsafeRawPointer?) -> UnsafeRawPointer?
 @_silgen_name("strdup")
 func dw_strdup(_ s: UnsafePointer<CChar>) -> UnsafeMutablePointer<CChar>?
 @_silgen_name("CFRetain")
@@ -354,6 +376,91 @@ public class NSURL: NSObject {
         return NSURL(appending: cf, comp: comp)
     }
 
+    // ---- URL string / component helpers ----
+    init(rawCF: UnsafeRawPointer?) {
+        super.init()
+        cf = rawCF
+    }
+    @objc(urlWithString:)
+    public class func urlWithString(_ s: UnsafePointer<CChar>?) -> NSURL? {
+        guard let s else { return nil }
+        let cfs = CFStringCreateWithCString(nil, s, 0x08000100)
+        let u = CFURLCreateWithString(nil, cfs, nil)
+        if let cfs { CFRelease(cfs) }
+        guard let u else { return nil }
+        return NSURL(rawCF: u)
+    }
+    public convenience init?(string: String) {
+        let s = string.withCString { p in CFStringCreateWithCString(nil, p, 0x08000100) }
+        let u = CFURLCreateWithString(nil, s, nil)
+        if let s { CFRelease(s) }
+        guard let u else { return nil }
+        self.init(rawCF: u)
+    }
+    @objc public func standardizedURL() -> NSURL {
+        return NSURL(rawCF: CFURLCopyStandardizedURL(cf))
+    }
+    public var standardized: URL? { return URL(standardizedURL()) }
+    @objc public func schemeString() -> NSString? {
+        guard let p = dupCString(CFURLCopyScheme(cf)) else { return nil }
+        let r = NSString(utf8String: p)
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        return r
+    }
+    @objc public func pathCF() -> NSString? {
+        guard let p = dupCString(CFURLCopyPath(cf)) else { return nil }
+        let r = NSString(utf8String: p)
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        return r
+    }
+    public func query() -> String? {
+        guard let p = dupCString(CFURLCopyQueryString(cf, nil)) else { return nil }
+        let r = String(cString: p)
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        return r
+    }
+    public func fragment() -> String? {
+        guard let p = dupCString(CFURLCopyFragment(cf, nil)) else { return nil }
+        let r = String(cString: p)
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        return r
+    }
+    @objc public func URLByDeletingLastPathComponent() -> NSURL {
+        return NSURL(rawCF: CFURLCreateCopyDeletingLastPathComponent(nil, cf))
+    }
+    @objc public func URLByAppendingPathExtension(_ ext: UnsafePointer<CChar>?) -> NSURL? {
+        let s = CFStringCreateWithCString(nil, ext, 0x08000100)
+        let u = CFURLCreateCopyAppendingPathExtension(nil, cf, s)
+        if let s { CFRelease(s) }
+        return u == nil ? nil : NSURL(rawCF: u)
+    }
+    @objc public func URLByDeletingPathExtension() -> NSURL {
+        return NSURL(rawCF: CFURLCreateCopyDeletingPathExtension(nil, cf))
+    }
+    @objc public func pathComponents() -> NSArray {
+        let arr = NSArray()
+        guard let p = CFURLCopyPathComponents(cf) else { return arr }
+        let n = CFArrayGetCount(p)
+        for i in 0..<n {
+            if let v = CFArrayGetValueAtIndex(p, i) {
+                let s = NSString()
+                s.setCF(CFRetain(v))
+                arr.addObject(s)
+            }
+        }
+        CFRelease(p)
+        return arr
+    }
+    @objc public func resolvingSymlinksInPathURL() -> NSURL {
+        guard let p = dupCString(CFURLCopyResolvedFileSystemPath(cf)) else { return self }
+        let r = NSString(utf8String: p)
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        let s = CFStringCreateWithCString(nil, r.utf8String(), 0x08000100)
+        let u = CFURLCreateWithFileSystemPath(nil, s, 0, 0)
+        if let s { CFRelease(s) }
+        return u == nil ? self : NSURL(rawCF: u)
+    }
+
     func cfValue() -> UnsafeRawPointer? { cf }
     deinit { if let c = cf { CFRelease(c) } }
 }
@@ -392,6 +499,18 @@ func dw_fs_exists(_ path: UnsafePointer<CChar>?) -> Int32
 func dw_fs_is_dir(_ path: UnsafePointer<CChar>?) -> Int32
 @_silgen_name("dw_fs_remove")
 func dw_fs_remove(_ path: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_symlink")
+func dw_fs_symlink(_ target: UnsafePointer<CChar>?, _ link: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_readlink")
+func dw_fs_readlink(_ path: UnsafePointer<CChar>?, _ outLen: UnsafeMutablePointer<Int>?) -> UnsafeMutableRawPointer?
+@_silgen_name("dw_fs_realpath")
+func dw_fs_realpath(_ path: UnsafePointer<CChar>?, _ outLen: UnsafeMutablePointer<Int>?) -> UnsafeMutableRawPointer?
+@_silgen_name("dw_fs_chdir")
+func dw_fs_chdir(_ path: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_chmod")
+func dw_fs_chmod(_ path: UnsafePointer<CChar>?, _ mode: UInt32) -> Int32
+@_silgen_name("dw_fs_symlink_stat")
+func dw_fs_symlink_stat(_ path: UnsafePointer<CChar>?) -> Int32
 @_silgen_name("dw_fs_mkdir")
 func dw_fs_mkdir(_ path: UnsafePointer<CChar>?, _ recursive: Int32) -> Int32
 @_silgen_name("dw_fs_listdir")
@@ -2098,9 +2217,7 @@ public struct URL: Equatable, Hashable, Codable {
         return URL(fileURLWithPath: path + "." + ext)
     }
     public var deletingLastPathComponent: URL {
-        let p = path
-        let comps = p.split(separator: "/").dropLast()
-        return URL(fileURLWithPath: "/" + comps.joined(separator: "/"))
+        return URL(ns.URLByDeletingLastPathComponent())
     }
     public var deletingPathExtension: URL {
         var p = path
@@ -2109,9 +2226,18 @@ public struct URL: Equatable, Hashable, Codable {
         }
         return URL(fileURLWithPath: p)
     }
-    public var pathComponents: [String] { return path.split(separator: "/").map(String.init) }
-    public var standardizedFileURL: URL { return URL(fileURLWithPath: path) }
-    public func resolvingSymlinksInPath() -> URL { return self }
+    public var pathComponents: [String] {
+        let arr = ns.pathComponents()
+        var out: [String] = []
+        for i in 0..<arr.count() { if let s = arr.stringAt(i)?.utf8String() { out.append(String(cString: s)) } }
+        return out
+    }
+    public var standardizedFileURL: URL { return URL(ns.standardizedURL()) }
+    public var standardized: URL? { return URL(ns.standardizedURL()) }
+    public func resolvingSymlinksInPath() -> URL { return URL(ns.resolvingSymlinksInPathURL()) }
+    public var query: String? { return ns.query() }
+    public var fragment: String? { return ns.fragment() }
+    public var scheme: String? { return ns.schemeString().flatMap { $0.utf8String().map { String(cString: $0) } } }
     public func checkResourceIsReachable() throws -> Bool { return true }
     public var resourceValues: URLResourceValues { return URLResourceValues() }
     public static func == (a: URL, b: URL) -> Bool { a.absoluteString == b.absoluteString }
@@ -4229,6 +4355,7 @@ public let NSNotFound: Int = 0x7fffffff
 @objc(NSAttributedString)
 public class NSAttributedString: NSObject {
     public var stringValue: String = ""
+    /// Attribute runs, sorted by location, non-overlapping.
     public var runs: [(NSRange, NSDictionary)] = []
 
     @objc public override init() { super.init() }
@@ -4236,21 +4363,56 @@ public class NSAttributedString: NSObject {
         super.init()
         self.stringValue = string
     }
+    public init(string: String, attributes: NSDictionary?) {
+        super.init()
+        self.stringValue = string
+        if let attributes, string.count > 0 {
+            self.runs = [(NSRange(location: 0, length: string.count), attributes)]
+        }
+    }
     @objc(initWithString:)
     public convenience init(stringPtr: UnsafePointer<CChar>?) {
         self.init(string: stringPtr == nil ? "" : String(cString: stringPtr!))
     }
+    @objc(initWithString:attributes:)
+    public convenience init(stringPtr: UnsafePointer<CChar>?, attributes: NSDictionary?) {
+        self.init(string: stringPtr == nil ? "" : String(cString: stringPtr!), attributes: attributes)
+    }
     @objc public func string() -> NSString { return NSString(utf8String: stringValue) }
     @objc public func length() -> Int { return stringValue.count }
+
+    /// Attribute dictionary covering `i` (nil when no attributes at that index).
     @objc public func attributesAtIndex(_ i: Int) -> NSDictionary? {
         for (r, d) in runs {
             if i >= r.location && i < r.location + r.length { return d }
         }
         return nil
     }
+    /// Swift API: attributes(at:effectiveRange:)
+    public func attributes(at i: Int, effectiveRange range: UnsafeMutablePointer<NSRange>?) -> NSDictionary? {
+        for (r, d) in runs {
+            if i >= r.location && i < r.location + r.length {
+                if let range { range.pointee = r }
+                return d
+            }
+        }
+        if let range {
+            let end = i < stringValue.count ? i + 1 : stringValue.count
+            range.pointee = NSRange(location: i, length: max(0, end - i))
+        }
+        return nil
+    }
     @objc public func attribute(_ name: NSString, atIndex i: Int) -> NSObject? {
         guard let d = attributesAtIndex(i) else { return nil }
         return d.objectForKey(name)
+    }
+    public func attribute(_ name: NSString, at i: Int, effectiveRange range: UnsafeMutablePointer<NSRange>?) -> NSObject? {
+        guard let d = attributes(at: i, effectiveRange: range) else { return nil }
+        return d.objectForKey(name)
+    }
+    /// Run dictionary list as (range, attrs) pairs (Swift callers / tests).
+    public func enumerateAttributeRuns(_ body: (NSRange, NSDictionary) -> Void) {
+        for (r, d) in runs where r.length > 0 { body(r, d) }
     }
     public func rangeOfString(_ s: NSString) -> NSRange {
         guard let p = s.utf8String() else { return NSRange(location: NSNotFound, length: 0) }
@@ -4266,35 +4428,257 @@ public class NSAttributedString: NSObject {
     }
 }
 
+private func copyAttrs(_ d: NSDictionary) -> NSDictionary {
+    let out = NSDictionary()
+    let keys = d.allKeys()
+    for i in 0..<keys.count() {
+        if let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let v = d.objectForKey(k) {
+            out.setObject(v, forKey: k)
+        }
+    }
+    return out
+}
+
+private func attrsEqual(_ a: NSDictionary, _ b: NSDictionary) -> Bool {
+    if a.count() != b.count() { return false }
+    let keys = a.allKeys()
+    for i in 0..<keys.count() {
+        guard let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let va = a.objectForKey(k), let vb = b.objectForKey(k) else { return false }
+        let ra = UnsafeRawPointer(Unmanaged.passUnretained(va).toOpaque())
+        let rb = UnsafeRawPointer(Unmanaged.passUnretained(vb).toOpaque())
+        if dw_objc_isKindOf(ra, "NSString") && dw_objc_isKindOf(rb, "NSString") {
+            if (va as! NSString).isEqualToString(vb as! NSString) == 0 { return false }
+        } else if dw_objc_isKindOf(ra, "NSNumber") && dw_objc_isKindOf(rb, "NSNumber") {
+            if (va as! NSNumber).isEqualToNumber(vb as! NSNumber) == 0 { return false }
+        } else if va !== vb { return false }
+    }
+    return true
+}
+
 @objc(NSMutableAttributedString)
 public class NSMutableAttributedString: NSAttributedString {
-    @objc public func appendAttributedString(_ other: NSAttributedString) {
-        let start = stringValue.count
-        stringValue += other.stringValue
-        for (r, d) in other.runs {
-            runs.append((NSRange(location: start + r.location, length: r.length), d))
+    public override init() { super.init() }
+    public override init(string: String) { super.init(string: string) }
+    public override init(string: String, attributes: NSDictionary?) { super.init(string: string, attributes: attributes) }
+
+    /// Split runs so that `range` is covered by whole runs.
+    private func split(at loc: Int) {
+        if loc <= 0 { return }
+        var out: [(NSRange, NSDictionary)] = []
+        for (r, d) in runs {
+            let end = r.location + r.length
+            if loc > r.location && loc < end {
+                out.append((NSRange(location: r.location, length: loc - r.location), d))
+                out.append((NSRange(location: loc, length: end - loc), d))
+            } else {
+                out.append((r, d))
+            }
         }
+        runs = out
     }
-    public func addAttribute(_ name: NSString, value: NSObject, range: NSRange) {
-        let d = NSMutableDictionary()
-        // merge with existing attributes in the range
-        if let existing = attributesAtIndex(range.location) {
-            let n = existing.count()
-            // copy existing keys by probing runs is not trivial; start fresh
-            _ = n
+    private func normalize() {
+        let total = stringValue.count
+        var filtered: [(NSRange, NSDictionary)] = []
+        for (r, d) in runs {
+            let loc = max(0, r.location)
+            let end = min(total, r.location + r.length)
+            if loc < end { filtered.append((NSRange(location: loc, length: end - loc), d)) }
         }
-        d.setObject(value, forKey: name)
-        runs.append((range, d))
+        filtered.sort { $0.0.location < $1.0.location }
+        var merged: [(NSRange, NSDictionary)] = []
+        for (r, d) in filtered {
+            if let last = merged.last, last.0.location + last.0.length >= r.location, attrsEqual(last.1, d) {
+                let loc = min(last.0.location, r.location)
+                let end = max(last.0.location + last.0.length, r.location + r.length)
+                merged[merged.count - 1] = (NSRange(location: loc, length: end - loc), last.1)
+            } else {
+                merged.append((r, d))
+            }
+        }
+        runs = merged
     }
+
     public func setAttributes(_ attrs: NSDictionary?, range: NSRange) {
-        runs.append((range, attrs ?? NSDictionary()))
+        split(at: range.location)
+        split(at: range.location + range.length)
+        let newAttrs = attrs.map { copyAttrs($0) } ?? NSDictionary()
+        var out: [(NSRange, NSDictionary)] = []
+        for (r, d) in runs {
+            if r.location >= range.location && r.location + r.length <= range.location + range.length {
+                out.append((r, newAttrs))
+            } else {
+                out.append((r, d))
+            }
+        }
+        // range might not be covered by existing runs: add explicit runs for gaps
+        if range.location + range.length <= stringValue.count && range.length > 0 {
+            var covered = [Bool](repeating: false, count: range.length)
+            for (r, _) in out {
+                let lo = max(r.location, range.location)
+                let hi = min(r.location + r.length, range.location + range.length)
+                if lo < hi {
+                    for i in lo..<hi {
+                        if i - range.location < covered.count { covered[i - range.location] = true }
+                    }
+                }
+            }
+            var i = 0
+            while i < range.length {
+                if !covered[i] {
+                    var j = i
+                    while j < range.length && !covered[j] { j += 1 }
+                    out.append((NSRange(location: range.location + i, length: j - i), newAttrs))
+                    i = j
+                } else { i += 1 }
+            }
+        }
+        runs = out
+        normalize()
+    }
+
+    public func addAttribute(_ name: NSString, value: NSObject, range: NSRange) {
+        addAttributes(NSDictionary(), range: range, extraKey: name, extraValue: value)
+    }
+    private func addAttributes(_ attrs: NSDictionary?, range: NSRange, extraKey: NSString? = nil, extraValue: NSObject? = nil) {
+        split(at: range.location)
+        split(at: range.location + range.length)
+        let end = range.location + range.length
+        var out: [(NSRange, NSDictionary)] = []
+        var covered = [Bool](repeating: false, count: max(0, range.length))
+        for (r, d) in runs {
+            if range.length > 0 && r.location >= range.location && r.location + r.length <= end {
+                let nd = copyAttrs(d)
+                if let attrs {
+                    let keys = attrs.allKeys()
+                    for i in 0..<keys.count() {
+                        if let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let v = attrs.objectForKey(k) { nd.setObject(v, forKey: k) }
+                    }
+                }
+                if let extraKey, let extraValue { nd.setObject(extraValue, forKey: extraKey) }
+                out.append((r, nd))
+                let lo = max(r.location, range.location)
+                let hi = min(r.location + r.length, end)
+                if lo < hi {
+                    for i in lo..<hi { covered[i - range.location] = true }
+                }
+            } else {
+                out.append((r, d))
+            }
+        }
+        if range.length > 0 && end <= stringValue.count {
+            let nd = NSDictionary()
+            if let attrs {
+                let keys = attrs.allKeys()
+                for i in 0..<keys.count() {
+                    if let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let v = attrs.objectForKey(k) { nd.setObject(v, forKey: k) }
+                }
+            }
+            if let extraKey, let extraValue { nd.setObject(extraValue, forKey: extraKey) }
+            var i = 0
+            while i < range.length {
+                if !covered[i] {
+                    var j = i
+                    while j < range.length && !covered[j] { j += 1 }
+                    out.append((NSRange(location: range.location + i, length: j - i), nd))
+                    i = j
+                } else { i += 1 }
+            }
+        }
+        runs = out
+        normalize()
+    }
+    public func addAttributes(_ attrs: NSDictionary, range: NSRange) {
+        addAttributes(attrs, range: range, extraKey: nil, extraValue: nil)
+    }
+    public func removeAttribute(_ name: NSString, range: NSRange) {
+        let end = range.location + range.length
+        split(at: range.location)
+        split(at: end)
+        var out: [(NSRange, NSDictionary)] = []
+        for (r, d) in runs {
+            if r.location >= range.location && r.location + r.length <= end {
+                let nd = copyAttrs(d)
+                nd.removeObjectForKey(name)
+                out.append((r, nd))
+            } else {
+                out.append((r, d))
+            }
+        }
+        runs = out
+        normalize()
     }
     public func replaceCharacters(in range: NSRange, with string: NSString) {
         let chars = Array(stringValue)
         let s = range.location, l = range.length
-        if s <= chars.count && s + l <= chars.count, let p = string.utf8String() {
-            stringValue = String(chars[0..<s]) + String(cString: p) + String(chars[(s + l)...])
+        guard s >= 0, l >= 0, s + l <= chars.count, let p = string.utf8String() else { return }
+        let replLen = string.length()
+        stringValue = String(chars[0..<s]) + String(cString: p) + String(chars[(s + l)...])
+        let delta = replLen - l
+        var out: [(NSRange, NSDictionary)] = []
+        // runs before the edit keep location; runs overlapping are clamped;
+        // runs after shift by delta. Runs completely inside the edit shrink to 0.
+        for (r, d) in runs {
+            let rStart = r.location, rEnd = r.location + r.length
+            let eStart = s, eEnd = s + l
+            if rEnd <= eStart {
+                out.append((r, d))
+            } else if rStart >= eEnd {
+                out.append((NSRange(location: rStart + delta, length: r.length), d))
+            } else {
+                // overlapping: keep attributes on the replacement portion and
+                // any unchanged prefix/suffix.
+                if rStart < eStart {
+                    out.append((NSRange(location: rStart, length: eStart - rStart), d))
+                }
+                if rEnd > eEnd {
+                    out.append((NSRange(location: s + replLen, length: rEnd - eEnd), d))
+                }
+                if replLen > 0 {
+                    out.append((NSRange(location: s, length: replLen), d))
+                }
+            }
         }
+        runs = out
+        normalize()
+    }
+    @objc public func appendAttributedString(_ other: NSAttributedString) {
+        insertAttributedString(other, at: stringValue.count)
+    }
+    @objc public func insertAttributedString(_ other: NSAttributedString, at index: Int) {
+        let oldLen = stringValue.count
+        let pos = max(0, min(index, oldLen))
+        let insLen = other.stringValue.count
+        // Clamp runs at the insertion point; shift runs after it.
+        var out: [(NSRange, NSDictionary)] = []
+        for (r, d) in runs {
+            let rEnd = r.location + r.length
+            if rEnd <= pos {
+                out.append((r, d))
+            } else if r.location >= pos {
+                out.append((NSRange(location: r.location + insLen, length: r.length), d))
+            } else {
+                // run spans pos: prefix stays before, suffix moves after inserted
+                out.append((NSRange(location: r.location, length: pos - r.location), d))
+                out.append((NSRange(location: pos + insLen, length: rEnd - pos), d))
+            }
+        }
+        for (r, d) in other.runs {
+            out.append((NSRange(location: pos + r.location, length: r.length), copyAttrs(d)))
+        }
+        let chars = Array(stringValue)
+        let prefix = pos > 0 ? String(chars[0..<pos]) : ""
+        let suffix = pos < oldLen ? String(chars[pos...]) : ""
+        stringValue = prefix + other.stringValue + suffix
+        runs = out
+        normalize()
+    }
+    public func deleteCharacters(in range: NSRange) {
+        replaceCharacters(in: range, with: NSString(utf8String: ""))
+    }
+    @objc public func mutableStringValue() -> NSMutableString {
+        let m = NSMutableString()
+        CFStringAppend(m.cfValue(), stringValue.withCString { CFStringCreateWithCString(nil, $0, 0x08000100) })
+        return m
     }
 }
 
@@ -6173,5 +6557,176 @@ extension NSNumber {
     }
     @objc public func isEqualToNumber(_ other: NSNumber) -> Int32 {
         return doubleValue() == other.doubleValue() ? 1 : 0
+    }
+}
+
+// =====================================================================
+// NSFileManager: richer attributes, enumeration, NSError variants, cwd/chdir
+// =====================================================================
+
+extension NSFileManager {
+    private func pathString(_ p: UnsafePointer<CChar>?) -> String {
+        return p == nil ? "" : String(cString: p!)
+    }
+
+    private func makeFileError(_ out: UnsafeMutablePointer<UnsafeRawPointer?>?, _ code: Int64, _ desc: String, path: String? = nil) {
+        guard let out else { return }
+        let ui = NSDictionary()
+        ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: desc))
+        if let path {
+            ui.setString(NSString(utf8String: "NSFilePath"), NSString(utf8String: path))
+            var url = "file://" + path
+            if !url.hasPrefix("file:///") { url = "file:///" + path.trimmingPrefixSlashes() }
+            ui.setString(NSString(utf8String: "NSURL"), NSString(utf8String: url))
+        }
+        let e = NSError(domain: "NSCocoaErrorDomain", code: code, userInfo: ui)
+        out.pointee = UnsafeRawPointer(Unmanaged.passRetained(e).toOpaque())
+    }
+
+    private func errCodeFor(_ path: String, write: Bool) -> (Int64, String) {
+        if !self.fileExistsInternal(path) {
+            return (write ? 4 : 260, "The file \"\(path)\" doesn't exist.") // NSFileWriteNoSuchFileError / NSFileReadNoSuchFileError
+        }
+        if write { return (513, "You don't have permission to save the file.") }
+        return (257, "You don't have permission to open the file.")
+    }
+
+    func fileExistsInternal(_ path: String) -> Bool {
+        return path.withCString { dw_fs_exists($0) } != 0
+    }
+
+    /// `attributesOfItemAtPath:error:` — full NSFileManager attribute dictionary
+    /// with NSFileSize, NSFileType, NSFileModificationDate (NSDate), posix
+    /// permissions, owner/group ids and NSFileSystemFileNumber (st_ino fallback 0).
+    @objc(attributesOfItemAtPath:error:)
+    public func attributesOfItem(atPath path: UnsafePointer<CChar>?, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSDictionary? {
+        let p = pathString(path)
+        if dw_fs_exists(path) == 0 {
+            makeFileError(error, 260, "The file \"\(p)\" doesn't exist.", path: p)
+            return nil
+        }
+        let attrs = attributesOfItem(atPath: path) ?? NSDictionary()
+        let m = dw_fs_mode(path)
+        attrs.setNumber(NSString(utf8String: "NSFilePosixPermissions"), NSNumber(int64: Int64(m & 0o7777)))
+        attrs.setNumber(NSString(utf8String: "NSFileOwnerAccountID"), NSNumber(int64: 0))
+        attrs.setNumber(NSString(utf8String: "NSFileGroupOwnerAccountID"), NSNumber(int64: 0))
+        attrs.setNumber(NSString(utf8String: "NSFileSystemFileNumber"), NSNumber(int64: 0))
+        attrs.setNumber(NSString(utf8String: "NSFileSystemNumber"), NSNumber(int64: 0))
+        let t = dw_fs_mtime(path)
+        if t >= 0 { attrs.setNumber(NSString(utf8String: "NSFileModificationDate"), NSNumber(double: t)) }
+        return attrs
+    }
+
+    /// `contentsOfDirectoryAtPath:error:` already exists; add URL NSError variant
+    /// with path-keyed errors via the existing Swift URL function.
+
+    /// `createFileAtPath:contents:attributes:` — create/overwrite a regular file.
+    @objc public func createFile(atPath path: UnsafePointer<CChar>?, contents data: NSData?, attributes attr: NSDictionary?) -> Int32 {
+        if let data {
+            let n = data.length()
+            let b = data.bytes()
+            if dw_fs_write_file(path, b, n) != 0 { return 0 }
+            if let attr {
+                if let perm = attr.numberForKey(NSString(utf8String: "NSFilePosixPermissions")) {
+                    let mode = UInt32(perm.intValue())
+                    _ = dw_fs_chmod(path, mode)
+                }
+            }
+            return 1
+        }
+        let empty: [UInt8] = []
+        return empty.withUnsafeBufferPointer { buf in
+            dw_fs_write_file(path, buf.baseAddress, 0) == 0 ? 1 : 0
+        }
+    }
+
+    /// `changeCurrentDirectoryPath:` / `setCurrentDirectoryPath:`.
+    @objc public func changeCurrentDirectoryPath(_ path: UnsafePointer<CChar>?) -> Int32 {
+        return dw_fs_chdir(path) == 0 ? 1 : 0
+    }
+
+    /// `destinationOfSymbolicLinkAtPath:error:`.
+    @objc(destinationOfSymbolicLinkAtPath:error:)
+    public func destinationOfSymbolicLink(atPath path: UnsafePointer<CChar>?, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSString? {
+        var len = 0
+        guard let p = dw_fs_readlink(path, &len) else {
+            makeFileError(error, 260, "The file \"\(pathString(path))\" doesn't exist.", path: pathString(path))
+            return nil
+        }
+        let s = NSString(utf8String: p.assumingMemoryBound(to: CChar.self))
+        dw_fs_free(p)
+        return s
+    }
+
+    @objc public func destinationOfSymbolicLink(atPath path: UnsafePointer<CChar>?) -> NSString? {
+        return destinationOfSymbolicLink(atPath: path, error: nil)
+    }
+
+    /// `attributesOfItemAtPath:` URL variant (NSDictionary? with NSError**).
+    public func attributesOfItem(at url: URL, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSDictionary? {
+        return attributesOfItem(atPath: UnsafePointer(dw_strdup(url.path)!), error: error)
+    }
+
+    /// `enumeratorAtPath:` — recursive depth-first enumerator of relative paths
+    /// (files and subdirectories, like Apple's NSDirectoryEnumerator for files).
+    @objc(enumeratorAtPath:) public func enumerator(atPath path: UnsafePointer<CChar>?) -> NSEnumerator? {
+        guard dw_fs_exists(path) != 0 else { return nil }
+        var out: [NSObject] = []
+        let root = pathString(path)
+        func walk(_ rel: String) {
+            let full = rel.isEmpty ? root : (root.hasSuffix("/") ? root + rel : root + "/" + rel)
+            var len = 0
+            guard let p = full.withCString({ dw_fs_listdir($0, &len) }) else { return }
+            let bytes = p.assumingMemoryBound(to: UInt8.self)
+            var names: [String] = []
+            var start = 0
+            for i in 0..<len where bytes[i] == 10 {
+                if i > start {
+                    var tmp = [CChar](repeating: 0, count: i - start + 1)
+                    for j in start..<i { tmp[j - start] = CChar(bitPattern: bytes[j]) }
+                    names.append(String(cString: tmp))
+                }
+                start = i + 1
+            }
+            dw_fs_free(p)
+            for n in names {
+                let childRel = rel.isEmpty ? n : rel + "/" + n
+                out.append(NSString(utf8String: childRel))
+                let childFull = full.hasSuffix("/") ? full + n : full + "/" + n
+                if childFull.withCString({ dw_fs_is_dir($0) }) != 0 { walk(childRel) }
+            }
+        }
+        walk("")
+        return NSEnumerator.with(out)
+    }
+
+    /// `subpathsAtPath:` — all enumerated relative paths as an NSArray.
+    @objc public func subpaths(atPath path: UnsafePointer<CChar>?) -> NSArray? {
+        guard let e = enumerator(atPath: path) else { return nil }
+        let arr = NSArray()
+        while let o = e.nextObject() { arr.addObject(o) }
+        return arr
+    }
+
+    /// `replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:` minimal:
+    /// moves the new item into place, optionally keeping a backup copy.
+    public func replaceItem(at originalURL: URL, withItemAt newURL: URL, backupItemName: String?, options: Int) -> URL? {
+        let dst = UnsafePointer(dw_strdup(originalURL.path)!)
+        let src = UnsafePointer(dw_strdup(newURL.path)!)
+        if let backup = backupItemName {
+            let bakPath = originalURL.deletingLastPathComponent.path + "/" + backup
+            _ = bakPath.withCString { b in dw_fs_copy(dst, b) }
+        }
+        _ = dw_fs_remove(dst)
+        if dw_fs_move(src, dst) == 0 { return originalURL }
+        return nil
+    }
+}
+
+extension String {
+    func trimmingPrefixSlashes() -> String {
+        var s = self
+        while s.hasPrefix("/") { s.removeFirst() }
+        return s
     }
 }

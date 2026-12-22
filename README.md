@@ -323,3 +323,26 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `sortedArrayUsingComparator`, `filteredArrayUsingPredicate`. Test:
   `tests/foundation/collections/run.sh` -> `PHASE1_COLLECTIONS_PASS`.
 * `tests/run_all.sh`: 38 tests.
+
+* **NSAttributedString attribute APIs**: `init(string:attributes:)`, run-list
+  model with `addAttribute`/`addAttributes`/`setAttributes`/`removeAttribute`
+  (splitting/merging runs, gap filling), `attributes(at:effectiveRange:)` and
+  `attribute(_:at:effectiveRange:)`, `insertAttributedString`,
+  `deleteCharacters`, attribute-shifting `replaceCharacters`, `runs`.
+* **NSURL/URL relative + standardized resolution**: CFURL standardized URL
+  (collapsing `.`/`..`, duplicate slashes), non-file URL scheme/path/query/
+  fragment parsing, `URLByDeletingLastPathComponent`,
+  `URLByAppendingPathExtension`, `URLByDeletingPathExtension`,
+  `pathComponents`, `resolvingSymlinksInPathURL`, `URL(string:)`; Swift `URL`
+  gains `standardizedFileURL`/`standardized`/`resolvingSymlinksInPath`/
+  `deletingLastPathComponent`/`pathComponents`/`scheme`/`query`/`fragment`.
+* **NSFileManager completeness**: `attributesOfItemAtPath:error:` (full
+  attribute dict: size/type/date/posix permissions/owner ids/system ids,
+  NSError with `NSFilePath`/`NSURL` userInfo), `createFileAtPath:contents:
+  attributes:`, `changeCurrentDirectoryPath:`, `destinationOfSymbolicLinkAtPath:
+  error:`, `enumeratorAtPath:`, `subpathsAtPath:`, `replaceItemAtURL:withItemAtURL:
+  backupItemName:options:`; FsSession gains symlink/readlink/realpath/chdir/
+  chmod hooks (`dw_fs_symlink`/`dw_fs_readlink`/`dw_fs_realpath`/`dw_fs_chdir`/
+  `dw_fs_chmod`). Test: `tests/foundation/urlattr/run.sh` ->
+  `PHASE1_URLATTR_PASS`.
+* `tests/run_all.sh`: 39 tests.

@@ -166,6 +166,46 @@ extern "C" {
     }
 }
 
+
+// ---- symlink / realpath helpers ----
+
+#[no_mangle] pub unsafe extern "C" fn dw_fs_symlink(target: *const u8, linkpath: *const u8) -> i32 {
+    let (Some(t), Some(l)) = (cstr(target), cstr(linkpath)) else { return -1; };
+    if crate::fs_session::with_fs(|fs| fs.symlink(&t, &l)) { 0 } else { -1 }
+}
+
+#[no_mangle] pub unsafe extern "C" fn dw_fs_readlink(path: *const u8, out_len: *mut usize) -> *mut u8 {
+    let Some(p) = cstr(path) else { return core::ptr::null_mut(); };
+    match crate::fs_session::with_fs(|fs| fs.read_link(&p)) {
+        Some(v) => to_malloc(v.as_bytes(), out_len),
+        None => { if !out_len.is_null() { *out_len = 0; } core::ptr::null_mut() }
+    }
+}
+
+#[no_mangle] pub unsafe extern "C" fn dw_fs_realpath(path: *const u8, out_len: *mut usize) -> *mut u8 {
+    let Some(p) = cstr(path) else { return core::ptr::null_mut(); };
+    match crate::fs_session::with_fs(|fs| fs.realpath(&p)) {
+        Some(v) => to_malloc(v.as_bytes(), out_len),
+        None => { if !out_len.is_null() { *out_len = 0; } core::ptr::null_mut() }
+    }
+}
+
+
+#[no_mangle] pub unsafe extern "C" fn dw_fs_chdir(path: *const u8) -> i32 {
+    let Some(p) = cstr(path) else { return -1; };
+    if crate::fs_session::with_fs(|fs| fs.change_dir(&p)) { 0 } else { -1 }
+}
+
+#[no_mangle] pub unsafe extern "C" fn dw_fs_chmod(path: *const u8, mode: u32) -> i32 {
+    let Some(p) = cstr(path) else { return -1; };
+    if crate::fs_session::with_fs(|fs| fs.set_mode(&p, mode)) { 0 } else { -1 }
+}
+
+#[no_mangle] pub unsafe extern "C" fn dw_fs_symlink_stat(path: *const u8) -> i32 {
+    let Some(p) = cstr(path) else { return 0; };
+    if crate::fs_session::with_fs(|fs| fs.read_link(&p)).is_some() { 1 } else { 0 }
+}
+
 // ---- civil time (UTC) helpers: days_from_civil / civil_from_days ----
 
 fn civil_from_days(z0: i64) -> (i64, i64, i64) {
@@ -266,6 +306,12 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_fs_move", dw_fs_move as *const () as usize),
         ("dw_fs_mtime", dw_fs_mtime as *const () as usize),
         ("dw_fs_mode", dw_fs_mode as *const () as usize),
+        ("dw_fs_symlink", dw_fs_symlink as *const () as usize),
+        ("dw_fs_readlink", dw_fs_readlink as *const () as usize),
+        ("dw_fs_realpath", dw_fs_realpath as *const () as usize),
+        ("dw_fs_chdir", dw_fs_chdir as *const () as usize),
+        ("dw_fs_chmod", dw_fs_chmod as *const () as usize),
+        ("dw_fs_symlink_stat", dw_fs_symlink_stat as *const () as usize),
         ("dw_time_components", dw_time_components as *const () as usize),
         ("dw_epoch_from_civil", dw_epoch_from_civil as *const () as usize),
         ("dw_fs_install_memtest", dw_fs_install_memtest as *const () as usize),

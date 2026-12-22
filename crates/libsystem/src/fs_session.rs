@@ -25,6 +25,12 @@ pub trait FsSession: Send + Sync {
     fn copy(&self, src: &str, dst: &str) -> bool;
     fn move_path(&self, src: &str, dst: &str) -> bool;
     fn current_dir(&self) -> Option<String>;
+    // Optional capabilities (default: unsupported).
+    fn symlink(&self, _target: &str, _link: &str) -> bool { false }
+    fn read_link(&self, _path: &str) -> Option<String> { None }
+    fn realpath(&self, path: &str) -> Option<String> { Some(path.to_owned()) }
+    fn change_dir(&self, _path: &str) -> bool { false }
+    fn set_mode(&self, _path: &str, _mode: u32) -> bool { false }
 }
 
 /// Base-linux backend: the host Linux filesystem via Rust std.
@@ -97,6 +103,22 @@ impl FsSession for HostFs {
     }
     fn current_dir(&self) -> Option<String> {
         std::env::current_dir().ok().map(|p| p.to_string_lossy().into_owned())
+    }
+    fn symlink(&self, target: &str, link: &str) -> bool {
+        std::os::unix::fs::symlink(target, link).is_ok()
+    }
+    fn read_link(&self, path: &str) -> Option<String> {
+        std::fs::read_link(path).ok().map(|p| p.to_string_lossy().into_owned())
+    }
+    fn realpath(&self, path: &str) -> Option<String> {
+        std::fs::canonicalize(path).ok().map(|p| p.to_string_lossy().into_owned())
+    }
+    fn change_dir(&self, path: &str) -> bool {
+        std::env::set_current_dir(path).is_ok()
+    }
+    fn set_mode(&self, path: &str, mode: u32) -> bool {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode)).is_ok()
     }
 }
 
@@ -182,6 +204,10 @@ impl FsSession for MemFs {
     }
     fn current_dir(&self) -> Option<String> {
         self.cwd.lock().ok().map(|c| c.clone())
+    }
+    fn change_dir(&self, path: &str) -> bool {
+        if self.is_dir(path) { if let Ok(mut c) = self.cwd.lock() { *c = path.to_owned(); return true; } }
+        false
     }
 }
 
