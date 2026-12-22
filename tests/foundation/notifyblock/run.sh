@@ -8,5 +8,5 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
 out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
-printf %sn "$out"
-if [ "$out" = "$(printf blockHits=10nafterRemove=10nqueue=main)" ]; then echo "PHASE1_NOTIFYBLOCK_PASS"; else echo "PHASE1_NOTIFYBLOCK_FAIL"; exit 1; fi
+printf '%s\n' "$out"
+if [ "$out" = "$(printf 'blockHits=10\nafterRemove=10\nqueue=main')" ]; then echo "PHASE1_NOTIFYBLOCK_PASS"; else echo "PHASE1_NOTIFYBLOCK_FAIL"; exit 1; fi
