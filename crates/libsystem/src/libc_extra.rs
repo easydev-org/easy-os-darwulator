@@ -229,33 +229,74 @@ pub struct BlockHeader {
     invoke: usize,
     descriptor: *const u8,
 }
+
+const BLOCK_NEEDS_FREE: i32 = 1 << 24;
+const BLOCK_HAS_COPY_DISPOSE: i32 = 1 << 25;
+const BLOCK_IS_GLOBAL: i32 = 1 << 28;
+
+#[inline]
+unsafe fn block_is_heap(b: *const BlockHeader) -> bool {
+    ((*b).flags & BLOCK_NEEDS_FREE) != 0
+}
+
 #[no_mangle] pub unsafe extern "C" fn __Block_copy(block: *mut BlockHeader) -> *mut BlockHeader {
-    // Reference-counted heap block: copy if stack (flags & 0x1) or retain.
     if block.is_null() { return block; }
     let flags = (*block).flags;
-    if flags & 0x1 != 0 || flags & 0x2 != 0 {
-        // size at descriptor + 2*sizeof(long)? descriptor: reserved u64, size u64
-        let desc = (*block).descriptor as *const u64;
-        let size = if desc.is_null() { 32 } else { (*desc.add(1)) as usize };
-        let size = size.max(32);
-        let p = malloc(size + 16) as *mut u8;
-        if p.is_null() { return block; }
-        *(p as *mut u64) = 1;
-        let obj = p.add(16) as *mut BlockHeader;
-        core::ptr::copy_nonoverlapping(block as *const u8, obj as *mut u8, size);
-        (*obj).flags = (flags & !0x1) | 0x8; // heap, refcounted
-        return obj;
+    if flags & BLOCK_IS_GLOBAL != 0 { return block; }
+    if block_is_heap(block) {
+        // Heap block: retain (refcount lives just before the block header).
+        let p = (block as *mut u8).sub(16) as *mut u64;
+        *p += 1;
+        return block;
     }
-    block
+    // Stack (or unmarked) block: heap-copy it.
+    let desc = (*block).descriptor as *const u64;
+    let size = if desc.is_null() { 32 } else { (*desc.add(1)) as usize };
+    let size = size.max(32);
+    let p = malloc(size + 16) as *mut u8;
+    if p.is_null() { return block; }
+    *(p as *mut u64) = 1;
+    let obj = p.add(16) as *mut BlockHeader;
+    core::ptr::copy_nonoverlapping(block as *const u8, obj as *mut u8, size);
+    (*obj).isa = &raw const __NSConcreteMallocBlock as *const u8;
+    (*obj).flags = (flags & !0x1) | BLOCK_NEEDS_FREE;
+    // Descriptor copy helper: copy(dst, src)
+    if flags & BLOCK_HAS_COPY_DISPOSE != 0 && !desc.is_null() {
+        let copy_fn = *desc.add(2);
+        if copy_fn != 0 {
+            let f: extern "C" fn(*mut u8, *const u8) = core::mem::transmute(copy_fn);
+            f(obj as *mut u8, block as *const u8);
+        }
+    }
+    obj
 }
+
 #[no_mangle] pub unsafe extern "C" fn __Block_release(block: *mut BlockHeader) {
     if block.is_null() { return; }
-    if (*block).flags & 0x8 != 0 {
-        let p = (block as *mut u8).sub(16);
-        let rc = p as *mut u64;
-        if *rc <= 1 { free(p); } else { *rc -= 1; }
+    if !block_is_heap(block) { return; }
+    let p = (block as *mut u8).sub(16);
+    let rc = p as *mut u64;
+    if *rc > 1 { *rc -= 1; return; }
+    let flags = (*block).flags;
+    let desc = (*block).descriptor as *const u64;
+    if flags & BLOCK_HAS_COPY_DISPOSE != 0 && !desc.is_null() {
+        let dispose_fn = *desc.add(3);
+        if dispose_fn != 0 {
+            let f: extern "C" fn(*const u8) = core::mem::transmute(dispose_fn);
+            f(block as *const u8);
+        }
     }
+    free(p);
 }
+
+// Block isa symbols (clang emits references to __NSConcreteStackBlock /
+// __NSConcreteGlobalBlock for blocks created on the stack/globally). The
+// isa pointer is only compared for equality / used as a flag by __Block_copy.
+#[no_mangle] pub static mut __NSConcreteStackBlock: [u8; 32] = [0; 32];
+#[no_mangle] pub static mut __NSConcreteGlobalBlock: [u8; 32] = [0; 32];
+#[no_mangle] pub static mut __NSConcreteMallocBlock: [u8; 32] = [0; 32];
+#[no_mangle] pub extern "C" fn _NSConcreteStackBlock() -> *const u8 { &raw const __NSConcreteStackBlock as *const u8 }
+#[no_mangle] pub extern "C" fn _NSConcreteGlobalBlock() -> *const u8 { &raw const __NSConcreteGlobalBlock as *const u8 }
 
 // ---- compiler builtins / C++ glue ----
 

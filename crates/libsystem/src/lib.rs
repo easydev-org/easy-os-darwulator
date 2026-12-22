@@ -219,6 +219,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__os_signpost_emit_with_name_impl", libc_extra::__os_signpost_emit_with_name_impl as *const () as usize));
     t.push(("_getsectiondata", libc_extra::_getsectiondata as *const () as usize));
     t.push(("_objc_addLoadImageFunc", libc_extra::_objc_addLoadImageFunc as *const () as usize));
+    t.push(("__NSConcreteStackBlock", &raw mut libc_extra::__NSConcreteStackBlock as *const () as usize));
+    t.push(("__NSConcreteGlobalBlock", &raw mut libc_extra::__NSConcreteGlobalBlock as *const () as usize));
+    t.push(("__NSConcreteMallocBlock", &raw mut libc_extra::__NSConcreteMallocBlock as *const () as usize));
     t.extend(fs_shims::symbol_table());
     t
 }

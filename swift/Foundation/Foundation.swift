@@ -914,11 +914,13 @@ public class NSNotificationCenter: NSObject {
         CFNotificationCenterAddObserver(cf, UnsafeRawPointer(Unmanaged.passUnretained(observer).toOpaque()), nil, name?.cfValue(), nil, 0)
     }
 
-    @objc public func addObserverForName(_ name: NSString?, block: UnsafeRawPointer?) {
-        // Minimal: register a C callback trampoline is not used here; keep a
-        // note-shaped entry so postNotification can deliver to responders.
+    /// Block-based observer API. Returns a token that can be passed to
+    /// `removeObserver(_:)`; the block receives the posted NSNotification.
+    @objc public func addObserverForName(_ name: NSString?, object: NSObject?, queue: NSOperationQueue?, usingBlock block: @escaping @convention(block) (NSNotification) -> Void) -> NSObject {
         let nm = name.map { String(cString: $0.utf8String()!) }
-        NSNotificationCenter.entries.append(ObserverEntry(owner: nil, ownerRaw: NSObject(), name: nm, selector: nil, block: nil))
+        let owner = NSObject()!
+        NSNotificationCenter.entries.append(ObserverEntry(owner: owner, ownerRaw: owner, name: nm, selector: nil, block: { note in block(note) }))
+        return owner
     }
 
     @objc public func removeObserver(_ observer: NSObject) {
@@ -927,6 +929,17 @@ public class NSNotificationCenter: NSObject {
     }
 
     @objc public static func resetForTests() { entries.removeAll() }
+}
+
+// NSOperationQueue (minimal: main queue token; blocks execute inline).
+@objc(NSOperationQueue)
+public class NSOperationQueue: NSObject {
+    private static let _main: NSOperationQueue? = NSOperationQueue()
+    private static let _current: NSOperationQueue? = NSOperationQueue()
+    @objc public class func mainQueue() -> NSOperationQueue { return _main! }
+    @objc public class func currentQueue() -> NSOperationQueue { return _current! }
+    @objc public override init() { super.init() }
+    @objc public func name() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup("main")!) }
 }
 
 // Run loop wrapper.
