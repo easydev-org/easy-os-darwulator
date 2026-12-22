@@ -88,3 +88,18 @@ still pass (`PHASE0_PASS`, `PHASE0_OBJC_PASS`, `PHASE0_SWIFTLIB_PASS`,
   `dw_objc_msg0/msg1` selector-name dispatch), Swift class InstanceSize fallback.
 * Tests: `run_cf`, `run_cf2`, `run_cf3`, `run_cf4`, `run_fmt`, `run_plist`,
   `run_objcmap`, `run_objcdispatch` all pass on the real libswiftCore.
+
+### Phase 1 Foundation start (2026-12-22)
+
+`tests/foundation/run.sh` -> `PHASE1_FOUNDATION_PASS`: a Swift `@objc` class
+(`DNString: NSObject`) in `libDarwulatorFoundation.dylib` wraps the Rust
+CoreFoundation CFString; an app Mach-O imports the module via its `.swiftmodule`
+and calls `length` through the ObjC runtime. `tests/run_all.sh` runs every
+Phase 0/1 E2E test (16 tests).
+
+This closes the Phase 0 -> Phase 1 milestone: the full chain
+Swift source -> x86_64 Mach-O -> Rust loader/dyld (dylib graph, fixups,
+initializers) -> Rust libSystem (libc/stdio/pthread TLS/dladdr) -> Rust objc4
+runtime (class metadata, msgSend, ARC, class registry) -> Rust CoreFoundation
+(CFString/Array/Dictionary/Number/Data/URL/PropertyList/RunLoop/Notification)
+-> Swift `@objc` Foundation surface, all on real Apple `libswiftCore.dylib`.
