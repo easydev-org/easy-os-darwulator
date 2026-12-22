@@ -21,12 +21,12 @@
   CFDate, CFNotificationCenter, CFEqual/CFHash/CFShow.
 - [x] Swift `@objc` library (`tests/kit/DarwulatorKit.dylib`) loaded via
   `@rpath`, bridging a Swift class to Rust CoreFoundation.
-- [x] First Foundation class: `DNString` in `libDarwulatorFoundation.dylib`
-  (Swift `@objc` NSObject subclass backed by Rust CFString; `length`, `copy`,
-  `utf8String`, `init(utf8String:)`).
-- [ ] More NS* classes over CF (`NSNumber`, `NSArray`, `NSDictionary`, `NSData`,
-  `NSURL`) as Swift `@objc`; Foundation module usable from user Swift; vendor
-  `swift-foundation` value types.
+- [x] Foundation classes in `libDarwulatorFoundation.dylib` (Swift `@objc`
+  NSObject subclasses backed by Rust CF): `DNString`, `DNNumber` (Int64/Double),
+  `DNArray`, `DNDictionary`, `DNData`; callable from Swift API and the ObjC
+  runtime.
+- [ ] `NSURL` wrapper over CFURL, `NSStream`/`NSFileManager` over VFS, vendor
+  `swift-foundation` value types, module named `Foundation` usable by apps.
 - [ ] Swift runtime gaps: Swift Concurrency (`_Concurrency`), Foundation
   `Bundle`/`FileManager`/`UserDefaults`/`JSONEncoder` over CF/VFS.
 - [ ] easyos `darwinserver` skeleton: easyrt-backed `dyld::Host` (frames +

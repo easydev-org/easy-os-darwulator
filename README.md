@@ -103,3 +103,10 @@ initializers) -> Rust libSystem (libc/stdio/pthread TLS/dladdr) -> Rust objc4
 runtime (class metadata, msgSend, ARC, class registry) -> Rust CoreFoundation
 (CFString/Array/Dictionary/Number/Data/URL/PropertyList/RunLoop/Notification)
 -> Swift `@objc` Foundation surface, all on real Apple `libswiftCore.dylib`.
+
+### Phase 1 Foundation surface (2026-12-22)
+
+`tests/foundation/` provides `libDarwulatorFoundation.dylib` (Swift `@objc`):
+`DNString`, `DNNumber` (int64/double), `DNArray`, `DNDictionary`, `DNData` —
+all `NSObject` subclasses backed by Rust CoreFoundation objects, callable from
+Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
