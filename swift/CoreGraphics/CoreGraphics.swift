@@ -1,0 +1,274 @@
+@_exported import Foundation
+
+public typealias CGFloat = Double
+
+public struct CGPoint: Equatable, Hashable, Codable, Sendable {
+    public var x: CGFloat
+    public var y: CGFloat
+    public init(x: CGFloat = 0, y: CGFloat = 0) { self.x = x; self.y = y }
+    public static let zero = CGPoint(x: 0, y: 0)
+    public static func == (a: CGPoint, b: CGPoint) -> Bool { a.x == b.x && a.y == b.y }
+    public func hash(into h: inout Hasher) { h.combine(x); h.combine(y) }
+}
+
+public struct CGSize: Equatable, Hashable, Codable, Sendable {
+    public var width: CGFloat
+    public var height: CGFloat
+    public init(width: CGFloat = 0, height: CGFloat = 0) { self.width = width; self.height = height }
+    public static let zero = CGSize(width: 0, height: 0)
+    public static func == (a: CGSize, b: CGSize) -> Bool { a.width == b.width && a.height == b.height }
+    public func hash(into h: inout Hasher) { h.combine(width); h.combine(height) }
+}
+
+public struct CGVector: Equatable, Codable, Sendable {
+    public var dx: CGFloat
+    public var dy: CGFloat
+    public init(dx: CGFloat = 0, dy: CGFloat = 0) { self.dx = dx; self.dy = dy }
+}
+
+public struct CGRect: Equatable, Hashable, Codable, Sendable {
+    public var origin: CGPoint
+    public var size: CGSize
+    public init(origin: CGPoint = .zero, size: CGSize = .zero) { self.origin = origin; self.size = size }
+    public init(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) {
+        self.origin = CGPoint(x: x, y: y); self.size = CGSize(width: width, height: height)
+    }
+    public static let zero = CGRect(x: 0, y: 0, width: 0, height: 0)
+    public static let null = CGRect(x: CGFloat.infinity, y: CGFloat.infinity, width: 0, height: 0)
+    public static let infinite = CGRect(x: -CGFloat.infinity, y: -CGFloat.infinity, width: CGFloat.infinity, height: CGFloat.infinity)
+    public var width: CGFloat { size.width }
+    public var height: CGFloat { size.height }
+    public var minX: CGFloat { origin.x }
+    public var maxX: CGFloat { origin.x + size.width }
+    public var minY: CGFloat { origin.y }
+    public var maxY: CGFloat { origin.y + size.height }
+    public var midX: CGFloat { origin.x + size.width / 2 }
+    public var midY: CGFloat { origin.y + size.height / 2 }
+    public var isEmpty: Bool { size.width <= 0 || size.height <= 0 }
+    public var isNull: Bool { origin.x.isInfinite || origin.y.isInfinite }
+    public func contains(_ p: CGPoint) -> Bool {
+        if isEmpty || isNull { return false }
+        return p.x >= minX && p.x < maxX && p.y >= minY && p.y < maxY
+    }
+    public func contains(_ r: CGRect) -> Bool {
+        if isEmpty || isNull || r.isEmpty || r.isNull { return false }
+        return r.minX >= minX && r.maxX <= maxX && r.minY >= minY && r.maxY <= maxY
+    }
+    public func intersects(_ r: CGRect) -> Bool { return maxX > r.minX && r.maxX > minX && maxY > r.minY && r.maxY > minY }
+    public func insetBy(dx: CGFloat, dy: CGFloat) -> CGRect {
+        return CGRect(x: origin.x + dx, y: origin.y + dy, width: size.width - dx * 2, height: size.height - dy * 2)
+    }
+    public func offsetBy(dx: CGFloat, dy: CGFloat) -> CGRect {
+        return CGRect(x: origin.x + dx, y: origin.y + dy, width: size.width, height: size.height)
+    }
+    public var standardized: CGRect {
+        let x0 = min(origin.x, origin.x + size.width), y0 = min(origin.y, origin.y + size.height)
+        return CGRect(x: x0, y: y0, width: abs(size.width), height: abs(size.height))
+    }
+    public func union(_ other: CGRect) -> CGRect {
+        if isEmpty { return other }
+        if other.isEmpty { return self }
+        let x0 = min(minX, other.minX), y0 = min(minY, other.minY)
+        let x1 = max(maxX, other.maxX), y1 = max(maxY, other.maxY)
+        return CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
+    }
+    public func intersection(_ other: CGRect) -> CGRect {
+        let x0 = max(minX, other.minX), y0 = max(minY, other.minY)
+        let x1 = min(maxX, other.maxX), y1 = min(maxY, other.maxY)
+        if x1 <= x0 || y1 <= y0 { return .null }
+        return CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
+    }
+    public static func == (a: CGRect, b: CGRect) -> Bool { a.origin == b.origin && a.size == b.size }
+    public func hash(into h: inout Hasher) { h.combine(origin); h.combine(size) }
+}
+
+public struct CGAffineTransform: Equatable, Codable, Sendable {
+    public var a, b, c, d, tx, ty: CGFloat
+    public init(a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat, tx: CGFloat, ty: CGFloat) {
+        self.a = a; self.b = b; self.c = c; self.d = d; self.tx = tx; self.ty = ty
+    }
+    public init() { self.init(a: 1, b: 0, c: 0, d: 1, tx: 0, ty: 0) }
+    public static let identity = CGAffineTransform()
+    public func translatedBy(x: CGFloat, y: CGFloat) -> CGAffineTransform {
+        return CGAffineTransform(a: a, b: b, c: c, d: d, tx: tx + x * a + y * c, ty: ty + x * b + y * d)
+    }
+    public func scaledBy(x: CGFloat, y: CGFloat) -> CGAffineTransform {
+        return CGAffineTransform(a: a * x, b: b * x, c: c * y, d: d * y, tx: tx, ty: ty)
+    }
+    public func concatenating(_ t: CGAffineTransform) -> CGAffineTransform {
+        return CGAffineTransform(
+            a: a * t.a + b * t.c, b: a * t.b + b * t.d,
+            c: c * t.a + d * t.c, d: c * t.b + d * t.d,
+            tx: tx * t.a + ty * t.c + t.tx, ty: tx * t.b + ty * t.d + t.ty)
+    }
+    public var isIdentity: Bool { a == 1 && b == 0 && c == 0 && d == 1 && tx == 0 && ty == 0 }
+}
+
+public final class CGColorSpace: NSObject {
+    public let name: String
+    public init(name: String) { self.name = name; super.init() }
+    public static let sRGB = CGColorSpace(name: "sRGB")
+    public static let deviceRGB = CGColorSpace(name: "deviceRGB")
+    public static let deviceGray = CGColorSpace(name: "deviceGray")
+}
+
+@objc(CGColor)
+public class CGColor: NSObject {
+    public var components: [CGFloat]
+    public var colorSpace: CGColorSpace?
+    public var alpha: CGFloat {
+        return components.count >= 4 ? components[3] : (components.count >= 2 ? components[1] : 1)
+    }
+    public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat = 1) {
+        self.components = [red, green, blue, alpha]
+        self.colorSpace = .sRGB
+        super.init()
+    }
+    public init(gray: CGFloat, alpha: CGFloat = 1) {
+        self.components = [gray, alpha]
+        self.colorSpace = .deviceGray
+        super.init()
+    }
+    public convenience init(components: [CGFloat], colorSpace: CGColorSpace?) {
+        let cs = colorSpace ?? .sRGB
+        if components.count == 2 {
+            self.init(gray: components[0], alpha: components[1])
+            return
+        }
+        let r = components.count > 0 ? components[0] : 0
+        let g = components.count > 1 ? components[1] : 0
+        let b = components.count > 2 ? components[2] : 0
+        let a = components.count > 3 ? components[3] : 1
+        self.init(red: r, green: g, blue: b, alpha: a)
+        self.colorSpace = cs
+    }
+    public class func make(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) -> CGColor {
+        return CGColor(red: red, green: green, blue: blue, alpha: alpha)
+    }
+    public func componentsString() -> NSString {
+        let parts = components.map { String($0) }
+        return NSString(utf8String: "[" + parts.joined(separator: ",") + "]")
+    }
+    public static let black = CGColor(red: 0, green: 0, blue: 0, alpha: 1)
+    public static let white = CGColor(red: 1, green: 1, blue: 1, alpha: 1)
+    public static let red = CGColor(red: 1, green: 0, blue: 0, alpha: 1)
+    public static let green = CGColor(red: 0, green: 1, blue: 0, alpha: 1)
+    public static let blue = CGColor(red: 0, green: 0, blue: 1, alpha: 1)
+    public static let clear = CGColor(red: 0, green: 0, blue: 0, alpha: 0)
+}
+
+/// A recorded drawing command (headless implementation: keeps the full command
+/// list so rendering results are inspectable on easyos without a GPU).
+public struct CGContextOp: Equatable {
+    public let name: String
+    public let args: [CGFloat]
+    public let label: String
+}
+
+@objc(CGContext)
+public class CGContext: NSObject {
+    public var width: Int
+    public var height: Int
+    public var fillColor: CGColor = .black
+    public var strokeColor: CGColor = .black
+    public var lineWidth: CGFloat = 1
+    public var alpha: CGFloat = 1
+    public var ops: [CGContextOp] = []
+    private var gstack: [[CGColor]] = []
+    public var userSpaceTransform: CGAffineTransform = .identity
+    public var flipped: Bool = false
+
+    public init(width: Int, height: Int) {
+        self.width = width
+        self.height = height
+        super.init()
+    }
+
+    private func emit(_ name: String, _ args: [CGFloat], _ label: String = "") {
+        ops.append(CGContextOp(name: name, args: args, label: label))
+    }
+
+    public func saveGState() { gstack.append([fillColor, strokeColor]); emit("saveGState", []) }
+    public func restoreGState() {
+        if let c = gstack.popLast() { fillColor = c[0]; strokeColor = c[1] }
+        emit("restoreGState", [])
+    }
+    public func setFillColor(_ color: CGColor) { fillColor = color; emit("setFillColor", color.components) }
+    public func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        fillColor = CGColor(red: red, green: green, blue: blue, alpha: alpha)
+        emit("setFillColor", fillColor.components)
+    }
+    public func setStrokeColor(_ color: CGColor) { strokeColor = color; emit("setStrokeColor", color.components) }
+    public func setAlpha(_ a: CGFloat) { alpha = a; emit("setAlpha", [a]) }
+    public func setLineWidth(_ w: CGFloat) { lineWidth = w; emit("setLineWidth", [w]) }
+
+    public func fill(_ rect: CGRect) {
+        emit("fill", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
+    }
+    public func stroke(_ rect: CGRect) {
+        emit("stroke", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
+    }
+    public func fillEllipse(in rect: CGRect) {
+        emit("fillEllipse", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
+    }
+    public func strokeEllipse(in rect: CGRect) {
+        emit("strokeEllipse", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
+    }
+    public func clear(_ rect: CGRect) {
+        emit("clear", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
+    }
+    public func beginPath() { emit("beginPath", []) }
+    public func closePath() { emit("closePath", []) }
+    public func move(to p: CGPoint) { emit("moveTo", [p.x, p.y]) }
+    public func move(toX x: CGFloat, y: CGFloat) { emit("moveTo", [x, y]) }
+    public func addLine(to p: CGPoint) { emit("addLineTo", [p.x, p.y]) }
+    public func addLine(toX x: CGFloat, y: CGFloat) { emit("addLineTo", [x, y]) }
+    public func addRect(_ r: CGRect) { emit("addRect", [r.origin.x, r.origin.y, r.size.width, r.size.height]) }
+    public func addEllipse(in r: CGRect) { emit("addEllipse", [r.origin.x, r.origin.y, r.size.width, r.size.height]) }
+    public func fillPath() { emit("fillPath", []) }
+    public func strokePath() { emit("strokePath", []) }
+    public func clip(to rect: CGRect) { emit("clip", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height]) }
+    public func translateBy(x: CGFloat, y: CGFloat) {
+        userSpaceTransform = userSpaceTransform.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: x, ty: y))
+        emit("translate", [x, y])
+    }
+    public func scaleBy(x: CGFloat, y: CGFloat) {
+        userSpaceTransform = userSpaceTransform.concatenating(CGAffineTransform(a: x, b: 0, c: 0, d: y, tx: 0, ty: 0))
+        emit("scale", [x, y])
+    }
+    public func rotate(by angle: CGFloat) { emit("rotate", [angle]) }
+    public func draw(_ image: CGImage, in rect: CGRect) {
+        emit("drawImage", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height], image.label)
+    }
+    public func flush() {}
+    public func makeImage() -> CGImage? {
+        return CGImage(width: width, height: height, label: "context")
+    }
+}
+
+@objc(CGImage)
+public class CGImage: NSObject {
+    public var width: Int
+    public var height: Int
+    public var bitsPerComponent: Int = 8
+    public var bitsPerPixel: Int = 32
+    public var label: String
+    public init(width: Int, height: Int, label: String = "image") {
+        self.width = width; self.height = height; self.label = label
+        super.init()
+    }
+    public var bytesPerRow: Int { return width * 4 }
+}
+
+public func CGBitmapContextCreate(
+    _ data: UnsafeMutableRawPointer?, _ width: Int, _ height: Int,
+    _ bitsPerComponent: Int, _ bytesPerRow: Int, _ space: CGColorSpace?, _ bitmapInfo: UInt32
+) -> CGContext? {
+    _ = data; _ = bitsPerComponent; _ = bytesPerRow; _ = space; _ = bitmapInfo
+    return CGContext(width: width, height: height)
+}
+
+public func CGMainDisplayID() -> UInt32 { return 1 }
+public func CGDisplayPixelsWide(_ d: UInt32) -> Int { return 1920 }
+public func CGDisplayPixelsHigh(_ d: UInt32) -> Int { return 1080 }
+public struct CGDisplayMode { public var width = 1920; public var height = 1080 }

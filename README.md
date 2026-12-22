@@ -528,3 +528,34 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `/tmp/dw_cubeimg1.img` inside the guest rootfs for the imagefs test.
   `EASYOS_TESTS=1 tests/run_all.sh` now runs the matrix and requires
   `0 failed`.
+
+* **P3 UI stack start: CoreGraphics / QuartzCore / AppKit / SwiftUI**:
+  new Swift `@objc` modules under `swift/` built by `swift/build_ui.sh`
+  (`libCoreGraphics.dylib`, `libQuartzCore.dylib`, `libAppKit.dylib`,
+  `libSwiftUI.dylib`). CoreGraphics: `CGFloat/CGPoint/CGSize/CGRect/
+  CGAffineTransform`, `CGColor`, `CGColorSpace`, `CGImage`, `CGContext`
+  (headless command-recording backend: fill/stroke/path/shapes/transforms/GState/
+  draw image), display query helpers. QuartzCore: `CALayer` tree with recursive
+  `render(in:)`, `CADisplayLink`, `CATransaction`, `CAShapeLayer`. AppKit:
+  `NSColor` (system colors, hex/components/withAlphaComponent), `NSFont`,
+  `NSResponder`, `NSApplication` (shared app/delegate/events/run), `NSView`
+  (subviews, frames, hit-testing in AppKit coordinates, headless `renderInto`),
+  `NSControl`/`NSButton`/`NSTextField` (target-action `performClick`),
+  `NSStackView`, `NSWindow`/`NSWindowController` (headless `snapshot()`),
+  `NSMenu`/`NSMenuItem`, `NSAlert`, `NSGraphicsContext`, `NSEvent`.
+  SwiftUI: `View`/`ViewBuilder`/`TupleView`/`_ConditionalContent`/`AnyView`,
+  `VStack`/`HStack`/`ZStack`/`ScrollView`/`List`/`Lazy*Stack`/`ForEach`/`Group`/
+  `GeometryReader`/`NavigationStack`/`NavigationLink`/`TabView`/`Section`,
+  `Text`/`Image`/`Color`/`Rectangle`/`RoundedRectangle`/`Circle`/`Ellipse`/
+  `Capsule`/`Spacer`/`Divider`/`LinearGradient`/`Gradient`, `Button`/`Toggle`/
+  `Slider`/`Stepper`/`TextField`/`SecureField`/`ProgressView`/`Picker`,
+  `@State`/`@Binding`/`@StateObject`/`@ObservedObject`/`@Environment`/
+  `@EnvironmentObject`/`@AppStorage`, `Font`, `Color`, `Alignment`, `Edge.Set`,
+  `EdgeInsets`, `UnitPoint`, `ColorScheme`, modifiers (frame/padding/background/
+  foregroundColor/font/weight/bold/cornerRadius/border/overlay/opacity/offset/
+  position/shadow/clipShape/onTapGesture/onAppear...), `App`/`Scene`/
+  `WindowGroup`/`Settings`, and a headless renderer (`_SwiftUIRenderer`:
+  virtual `_VNode` tree -> CGContext recording + NSWindow/NSView snapshot with
+  layout, text/button collection and stats). Test: `tests/ui/run.sh` ->
+  `PHASE2_UI_PASS` (47/47 host, easyos QEMU `PHASE1_EASYOS_QEMU_PASS`).
+  `tests/run_all.sh`: 47 tests.
