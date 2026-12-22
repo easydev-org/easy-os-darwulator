@@ -14,6 +14,7 @@ mod fb_shims;
 mod input_shims;
 mod concurrency_shims;
 mod pthread_shim;
+pub mod dl_shim;
 mod vulkan_shims;
 pub mod fs_session;
 pub mod fs_shims;
@@ -144,7 +145,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::_os_signpost_id_generate => "_os_signpost_id_generate", libc_extra::_asl_log => "_asl_log", libc_extra::_backtrace => "_backtrace",
         libc_extra::___error => "___error", libc_extra::_sigaction => "_sigaction", libc_extra::_signal => "_signal", libc_extra::_sigaltstack => "_sigaltstack",
         libc_extra::_waitpid => "_waitpid", libc_extra::_posix_spawn => "_posix_spawn", libc_extra::___stack_chk_fail => "___stack_chk_fail",
-        libc_extra::_dladdr => "_dladdr", libc_extra::_dlopen => "_dlopen", libc_extra::_dlsym => "_dlsym", libc_extra::_dlerror => "_dlerror",
+        libc_extra::_dladdr => "_dladdr",
         libc_extra::_getsectiondata => "_getsectiondata", libc_extra::_pthread_self => "_pthread_self",
         libc_extra::_pthread_getspecific => "_pthread_getspecific", libc_extra::_pthread_setspecific => "_pthread_setspecific",
         libc_extra::_pthread_key_init_np => "_pthread_key_init_np", libc_extra::_pthread_get_stackaddr_np => "_pthread_get_stackaddr_np",
@@ -163,6 +164,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::__Znwm => "__Znwm", libc_extra::__Znam => "__Znam", libc_extra::__ZdlPvm => "__ZdlPvm", libc_extra::__ZdlPv => "__ZdlPv", libc_extra::__ZdaPv => "__ZdaPv",
     );
     t.extend(pthread_shim::symbol_table());
+    t.extend(dl_shim::symbol_table());
     // variadic trampolines
     extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); fn dw_printf_tramp(); }
     t.push(("_fprintf", dw_fprintf_tramp as *const () as usize));

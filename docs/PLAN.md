@@ -821,10 +821,22 @@ verifiable at every step.
 - Host E2E `tests/abi/run.sh` -> `PHASE15_ABI_PASS` (objc 9 lines + swift 5
   lines + ABI surface pass); easyos `matrix.sh abi` -> `easyos/abi PASS`.
 - Full suites: host 60/60; `EASYOS_TESTS=1` 62/62 (easyos matrix 43/43 +
-  ring3 PASS).
+  ring3 PASS). `tests/abi/run.sh` also runs `dl.macho` (dlopen/dlsym).
+
+### P15.5 dlopen/dlsym (DONE)
+- `crates/libsystem/src/dl_shim.rs` (new): `dlopen`/`dlsym`/`dlerror` backed by
+  a handle table populated by the runner (`dw_dl_register_image`) with every
+  loaded image's exports (install name -> symbols) plus the host runtime
+  table. `dlopen` matches by path, base name, or normalized name
+  (`libFoundation.dylib` <-> `Foundation.framework`), with an on-demand loader
+  hook (`dw_dl_set_loader`); `dlsym` handles `RTLD_DEFAULT`/`RTLD_NEXT`
+  ((void*)-2/-1) and both `_foo`/`foo` spellings. Test `tests/abi/dl.m`:
+  `dlopen(/usr/lib/libobjc.A.dylib)`, `dlsym(RTLD_DEFAULT,"objc_getClass")` ->
+  NSException class, `dlopen(/usr/lib/libFoundation.dylib)` +
+  `dlsym("_OBJC_CLASS_$_NSString")`, missing-symbol `dlerror()`.
 
 ### P15 remaining
-- `dlopen`/`dlsym` for our own dylibs (currently stubs); `NSInvocation`/
-  `NSMethodSignature`; weak-reference zeroing on dealloc; C++ `__cxa_*`
-  personality/throw helpers; Swift module `.swiftinterface` ABI checks beyond
-  the symbol-graph surface gate.
+- `NSInvocation`/`NSMethodSignature`; weak-reference zeroing on dealloc; C++
+  `__cxa_*` personality/throw helpers; Swift module `.swiftinterface` ABI
+  checks beyond the symbol-graph surface gate; dlopen on the easyos
+  darwinserver backend (host runner only today).

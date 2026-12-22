@@ -21,6 +21,7 @@ build_objc() {
 }
 build_objc "$HERE/objc_exc.m" "$HERE/objc_exc.macho"
 build_objc "$HERE/pthread.m" "$HERE/pthread.macho"
+build_objc "$HERE/dl.m" "$HERE/dl.macho"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
   -I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include \
   -emit-object -o "$HERE/abi_probe.o" "$HERE/abi_probe.swift"

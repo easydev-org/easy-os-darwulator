@@ -67,6 +67,9 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     // +[NSException raise:format:]) once all images' classes are registered.
     darwulator_objc::dw_objc_install_exceptions();
 
+    // Register every loaded image's exports with dlopen/dlsym.
+    register_dl_images(&img, &libs);
+
     // Run dylib initializers (dependency order) before the main entry.
     for lib in &libs {
         let n = darwulator_loader::run_init_offsets(&lib.file, &lib.macho, lib.slide)?;
@@ -75,6 +78,66 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     let entry = img.macho.entry.ok_or("no entry point")?;
     let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
     Ok(f())
+}
+
+/// Publish loaded images (install name -> exports) to libsystem's dlopen/dlsym.
+fn register_dl_images(img: &darwulator_dyld::Lib, libs: &[darwulator_dyld::Lib]) {
+    fn add(lib: &darwulator_dyld::Lib) {
+        let mut names: Vec<std::ffi::CString> = Vec::new();
+        let mut addrs: Vec<usize> = Vec::new();
+        for (k, v) in &lib.exports {
+            if let Ok(c) = std::ffi::CString::new(k.as_str()) {
+                names.push(c);
+                addrs.push(*v as usize);
+            }
+        }
+        let name_ptrs: Vec<*const u8> = names.iter().map(|c| c.as_ptr() as *const u8).collect();
+        let mut path = lib.path.clone().into_bytes();
+        path.push(0);
+        unsafe {
+            darwulator_libsystem::dl_shim::dw_dl_register_image(
+                path.as_ptr(),
+                name_ptrs.as_ptr(),
+                addrs.as_ptr(),
+                addrs.len(),
+            );
+        }
+    }
+    add(img);
+    for l in libs {
+        add(l);
+    }
+    // Host runtime symbols (objc/libSystem/CF) are visible through dlsym.
+    {
+        let syms = host_symbols();
+        let mut names: Vec<std::ffi::CString> = Vec::new();
+        let mut addrs: Vec<usize> = Vec::new();
+        for (k, v) in &syms {
+            if let Ok(c) = std::ffi::CString::new(k.as_str()) {
+                names.push(c);
+                addrs.push(*v as usize);
+            }
+        }
+        let name_ptrs: Vec<*const u8> = names.iter().map(|c| c.as_ptr() as *const u8).collect();
+        let mut path = b"libSystem.B.dylib\0".to_vec();
+        unsafe {
+            darwulator_libsystem::dl_shim::dw_dl_register_image(
+                path.as_ptr(),
+                name_ptrs.as_ptr(),
+                addrs.as_ptr(),
+                addrs.len(),
+            );
+        }
+        let mut path2 = b"libobjc.A.dylib\0".to_vec();
+        unsafe {
+            darwulator_libsystem::dl_shim::dw_dl_register_image(
+                path2.as_ptr(),
+                name_ptrs.as_ptr(),
+                addrs.as_ptr(),
+                addrs.len(),
+            );
+        }
+    }
 }
 
 /// Register an image's compact-unwind / eh_frame sections with the unwinder.

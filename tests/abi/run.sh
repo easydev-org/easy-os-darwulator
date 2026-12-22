@@ -3,8 +3,8 @@
 #
 # 1. Objective-C ABI (Apple SDK built): @try/@catch/@finally, @throw/rethrow,
 #    NSString literals, +load, varargs +[NSException raise:format:], real
-#    pthreads.  Compiled with clang against the Apple SDK (Apple headers,
-#    Apple Foundation.framework tbd) and run on our objc/libFoundation ABI.
+#    pthreads, dlopen/dlsym.  Compiled with clang against the Apple SDK (Apple
+#    headers, Apple Foundation.framework tbd) and run on our objc/libFoundation.
 # 2. Swift L1 source-portability probe: one Swift source compiled and run
 #    against our SDK/modules and type-checked against the Apple SDK (macOS 26).
 # 3. Module ABI surface gate: swift-symbolgraph-extract dumps every module's
@@ -20,23 +20,20 @@ SWIFTC="${SWIFTC:-/root/work/swift-toolchain/usr/bin/swiftc}"
 CLANG="${CLANG:-/usr/bin/clang}"
 LD="${LD64_LLD:-/usr/bin/ld64.lld}"
 
-# Rebuild only when sources are newer than the Mach-Os.
-if [ ! -f "$HERE/objc_exc.macho" ] || [ "$HERE/objc_exc.m" -nt "$HERE/objc_exc.macho" ]; then
+build_objc() {
+  src="$1"; out="$2"
   "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" \
     -F"$SDK/System/Library/Frameworks" -fobjc-arc -fobjc-exceptions \
-    -c "$HERE/objc_exc.m" -o "$HERE/objc_exc.o" 2>/dev/null
+    -c "$src" -o "$out.o" 2>/dev/null
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
-    -o "$HERE/objc_exc.macho" "$HERE/objc_exc.o" -L "$SDK/usr/lib" -L "$RES/macosx" \
+    -o "$out" "$out.o" -L "$SDK/usr/lib" -L "$RES/macosx" \
     -F"$SDK/System/Library/Frameworks" -framework Foundation -lSystem 2>/dev/null
-fi
-if [ ! -f "$HERE/pthread.macho" ] || [ "$HERE/pthread.m" -nt "$HERE/pthread.macho" ]; then
-  "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" \
-    -F"$SDK/System/Library/Frameworks" -fobjc-arc -fobjc-exceptions \
-    -c "$HERE/pthread.m" -o "$HERE/pthread.o" 2>/dev/null
-  "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
-    -o "$HERE/pthread.macho" "$HERE/pthread.o" -L "$SDK/usr/lib" -L "$RES/macosx" \
-    -F"$SDK/System/Library/Frameworks" -framework Foundation -lSystem 2>/dev/null
-fi
+}
+for t in objc_exc pthread dl; do
+  if [ ! -f "$HERE/$t.macho" ] || [ "$HERE/$t.m" -nt "$HERE/$t.macho" ]; then
+    build_objc "$HERE/$t.m" "$HERE/$t.macho"
+  fi
+done
 if [ ! -f "$HERE/abi_probe.macho" ] || [ "$HERE/abi_probe.swift" -nt "$HERE/abi_probe.macho" ]; then
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
     -I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include \
@@ -79,6 +76,19 @@ arr=[2, 4, 6] 12
 EXP
 )"
 [ "$out2" = "$want2" ] || { echo "PHASE15_ABI_SWIFT_FAIL"; diff <(printf '%s\n' "$want2") <(printf '%s\n' "$out2") || true; exit 1; }
+
+out3="$(run "$HERE/dl.macho")"
+printf '%s\n' "$out3"
+want3="$(cat <<'EXP'
+h=1
+dlsym=1
+cls=1
+h2=1
+sym2=1
+bad=1 err=1
+EXP
+)"
+[ "$out3" = "$want3" ] || { echo "PHASE15_ABI_DLOPEN_FAIL"; diff <(printf '%s\n' "$want3") <(printf '%s\n' "$out3") || true; exit 1; }
 
 # The same Swift source must type-check against the Apple SDK (L1 portability).
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \

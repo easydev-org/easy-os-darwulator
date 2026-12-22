@@ -66,12 +66,13 @@ for n in "${NAMES[@]}"; do
   [ -f "$src" ] || { echo "missing $src"; exit 1; }
   if [ "$n" = "abi" ]; then
     mkdir -p "$OUT/rootfs/dw/tests/abi"
-    cp tests/abi/objc_exc.macho tests/abi/pthread.macho tests/abi/abi_probe.macho "$OUT/rootfs/dw/tests/abi/"
+    cp tests/abi/objc_exc.macho tests/abi/pthread.macho tests/abi/abi_probe.macho tests/abi/dl.macho "$OUT/rootfs/dw/tests/abi/"
     cat >> "$BATCH" <<EOF
 echo "==BEGIN $n=="
 DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/abi TZ=UTC /dw/darwulator-rt /dw/tests/abi/objc_exc.macho 2>/dev/null
 DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/abi TZ=UTC /dw/darwulator-rt /dw/tests/abi/pthread.macho 2>/dev/null
 DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/abi TZ=UTC /dw/darwulator-rt /dw/tests/abi/abi_probe.macho 2>/dev/null
+DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/abi TZ=UTC /dw/darwulator-rt /dw/tests/abi/dl.macho 2>/dev/null
 echo "==END $n== rc=\$?"
 EOF
   else

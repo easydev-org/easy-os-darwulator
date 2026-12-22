@@ -540,10 +540,6 @@ static mut IMAGE_COUNT: usize = 0;
     }
     0
 }
-static DL_ERR: [u8; 1] = [0];
-#[no_mangle] pub extern "C" fn _dlopen(_path: *const u8, _mode: i32) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub extern "C" fn _dlsym(_h: *mut u8, _name: *const u8) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub extern "C" fn _dlerror() -> *mut u8 { DL_ERR.as_ptr() as *mut u8 }
 
 // ---- Mach-O image inspection: getsectiondata + objc_addLoadImageFunc ------
 
