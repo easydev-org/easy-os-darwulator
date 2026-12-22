@@ -39,3 +39,74 @@
 ## Phase 3 — SwiftUI (Swift) + ABI alignment with Apple swiftinterface
 ## Phase 4 — Metal (Swift @objc API) + Metal→Vulkan translator + MSL→SPIR-V
 ## Phase 5 — easyos zone integration, 5-zone concurrency, macOS oracle regression
+
+---
+
+# Status update (2026-12-22, after P0–P7)
+
+The original Phase 0–5 list above is the starting plan. The work since then
+has been driven by explicit milestones; the plan is now tracked as:
+
+## Completed milestones
+
+- **Phase 0** — minimal vertical slice: Swift 6.3.3 cross-compiles
+  `x86_64-apple-macosx26.0` Mach-O; Rust `loader` / `dyld` / `libsystem` /
+  `objc`; real `libswiftCore` + OnoneSupport + StringProcessing + RegexParser;
+  `@objc` classes, protocols, generics, collections, closures.
+- **Phase 1** — CoreFoundation (Rust) + Foundation (Swift): CFString/Array/
+  Dictionary/Number/Boolean/Null/Data/URL/PropertyList/RunLoop/Date/
+  NotificationCenter; Foundation NS* classes; PropertyListEncoder/Decoder
+  (XML + binary), CFDate, NSExpression/NSComparisonPredicate/NSBlockPredicate/
+  NSCompoundPredicate, format styles, plist/JSON/Codable/AttributedString/
+  KeyedArchiver/URL/Date/FileManager/NotificationCenter/RegularExpression/
+  Predicate/Formatter surfaces; 42 ObjC Foundation headers.
+- **Phase 2** — easyos QEMU verification: real easyos microkernel boot under
+  QEMU/KVM with imagefs + linuxserver + darwulator-rt; `tests/easyos_qemu/
+  matrix.sh` runs every test in one boot and diffs guest vs host output.
+- **Phase 3** — CoreGraphics / QuartzCore / AppKit / SwiftUI headless stack:
+  `CGContext` recording backend, `CALayer` tree, `NSApplication`/`NSWindow`/
+  `NSView`/controls, SwiftUI value-type Views + property wrappers + ViewBuilder
+  + renderer.
+- **Phase 4** — Metal API surface over a CPU software rasterizer +
+  Metal→Vulkan command recorder (device/buffer/texture/MSL parser/render +
+  compute pipelines/encoders/blit).
+- **Phase 5** — AppKit/SwiftUI depth: event loop, responder chain, delegates,
+  menus, controls, Auto Layout subset, `NSBezierPath`/`NSAttributedString`
+  drawing; SwiftUI measure+place layout engine, Shape/Path/Gradients,
+  ViewModifier, PreferenceKey, NavigationStack, Sheet/Alert, self-hosted
+  Observation (`@Observable`), Environment/State scene persistence,
+  animations; `ui2` E2E.
+- **Phase 6** — framebuffer presentation: `CGRaster` software rasterizer +
+  `CGFramebuffer` + Rust `fb_shims` (`/dev/fb0` fbdev ioctls + file fallback);
+  host `fb` E2E and easyos QEMU `run_fb.sh` (pixel readback verified).
+- **Phase 7** — rendering polish: macOS title bar traffic lights, per-op text
+  color, glyph advance, path commit fix, ShapeStyle backgrounds (gradients),
+  modifier precedence, PNG screenshot demo.
+
+Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
+`main`/`ui`/`ui2`/`metal`/`fb` pass (full matrix needs batching/timeout tuning).
+
+## Next milestones (P8+)
+
+- **P8 — interactive event loop**: `/dev/input/event0`/`event1` input pump →
+  `NSEvent` (keyDown/keyUp, mouse move/down/up, scroll) → AppKit responder
+  chain / SwiftUI state update → re-render and present to `/dev/fb0`; E2E with
+  injected key/mouse events (launcher `input-page`), verifying pixel/state
+  change.
+- **P9 — 2D rasterizer quality**: anti-aliasing, arbitrary path/rounded clip,
+  image (`CGImage`/PNG) drawing, vector fonts + multi-line/centered text,
+  ScrollView clipping, alpha compositing optimizations.
+- **P10 — AppKit/SwiftUI breadth**: `NSViewController`, `NSTableView`/
+  `NSCollectionView`, `NSImage`/`NSImageView`, `List` reuse/scroll,
+  `NavigationSplitView`, real `TabView`, `Layout` protocol, `alignmentGuide`,
+  `Canvas`, `standardWindowButton(_:)` and real traffic-light buttons.
+- **P11 — real display output**: easyos virtio-gpu scanout via `gpud`/
+  `displaysrv` (from easy-os-cube), double-buffered `/dev/fb0`, dirty-rect
+  refresh.
+- **P12 — runtime/system**: Swift Concurrency (`_Concurrency`, async/await),
+  ObjC runtime enhancements (swizzling, associated objects, KVO, full block
+  ABI), native easyos ring-3 `darwinserver` + `FsSession`.
+- **P13 — Metal→Vulkan real backend**: SPIR-V generation / lavapipe, indexed
+  draw, depth/blend/texture sampling, broader MSL subset.
+- **P14 — matrix stability**: batch `matrix.sh` or raise `QEMU_TIMEOUT` so
+  `EASYOS_TESTS=1 tests/run_all.sh` reports 35/35; keep README/PLAN in sync.
