@@ -8,7 +8,7 @@ struct App {
         print("fmt1=\(String(format: "%@-%d-%04d", "x", 7, 42))")
         print("fmt2=\(String(format: "%.2f|%+d|%x|%X|%%", 3.14159, 5, 255, 255))")
         print("fmt3=\(String(format: "%5d|%-5d|", 42, 42))")
-        let ns = NSString(format: "n=%@", "v")
+        let ns = NSString(format: "n=%@", NSNumber(int64: 9))
         print("fmt4=\(String(cString: ns.utf8String()!)) \(String(cString: NSString(utf8String: "a").stringByAppendingFormat("%d", 3).utf8String()!))")
         // String file I/O with throws
         let p = "/tmp/dw_extapi4_str.txt"

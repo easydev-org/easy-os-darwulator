@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
-out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs}" ./target/release/darwulator-rt "$HERE/plist.swift.macho" 2>/dev/null)"
+out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs}" timeout 20 ./target/release/darwulator-rt "$HERE/plist.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 expected="$(printf 'name=darwulator ver=3 ratio=1.5 count=3 item0=a blob=hello enabledIsTrue=true\nroundtrip=true eq=true')"
 if [ "$out" = "$expected" ]; then echo "PHASE1_PLIST_PASS"; else echo "PHASE1_PLIST_FAIL"; exit 1; fi

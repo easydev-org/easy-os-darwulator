@@ -674,8 +674,9 @@ pub extern "C" fn dw_objc_msg1(obj: *mut u8, sel: *const u8, a0: usize) -> usize
 /// Swift's value witness table for Builtin.UnknownObject (`$sBOWV`).
 #[repr(C)]
 pub struct ValueWitnessTable {
-    destroy: usize,
+    // Swift ABI: slot 0 is initializeBufferWithCopyOfBuffer, slot 1 is destroy.
     initializeBufferWithCopyOfBuffer: usize,
+    destroy: usize,
     initializeWithCopy: usize,
     assignWithCopy: usize,
     initializeWithTake: usize,
@@ -689,29 +690,87 @@ pub struct ValueWitnessTable {
 }
 unsafe impl Sync for ValueWitnessTable {}
 
-extern "C" fn vw_destroy(_p: *mut u8, _meta: *const u8) {}
+extern "C" fn vw_destroy(p: *mut u8, _meta: *const u8) {
+    unsafe { objc_release(*(p as *mut *mut u8)); }
+}
 extern "C" fn vw_init_copy(dest: *mut u8, src: *const u8, _meta: *const u8) -> *mut u8 {
-    unsafe { *(dest as *mut *const u8) = *(src as *const *const u8); }
+    unsafe { *(dest as *mut *mut u8) = objc_retain(*(src as *const *mut u8)); }
     dest
 }
-extern "C" fn vw_assign_copy(dest: *mut u8, src: *const u8, meta: *const u8) -> *mut u8 {
-    unsafe { objc_retain(*(src as *const *mut u8)); }
-    vw_init_copy(dest, src, meta)
+extern "C" fn vw_assign_copy(dest: *mut u8, src: *const u8, _meta: *const u8) -> *mut u8 {
+    unsafe {
+        let old = *(dest as *const *mut u8);
+        *(dest as *mut *mut u8) = objc_retain(*(src as *const *mut u8));
+        objc_release(old);
+    }
+    dest
 }
 extern "C" fn vw_init_take(dest: *mut u8, src: *const u8, _meta: *const u8) -> *mut u8 {
     unsafe { *(dest as *mut *const u8) = *(src as *const *const u8); }
     dest
 }
-extern "C" fn vw_assign_take(dest: *mut u8, src: *const u8, meta: *const u8) -> *mut u8 {
-    vw_init_take(dest, src, meta)
+extern "C" fn vw_assign_take(dest: *mut u8, src: *const u8, _meta: *const u8) -> *mut u8 {
+    unsafe {
+        objc_release(*(dest as *const *mut u8));
+        *(dest as *mut *const u8) = *(src as *const *const u8);
+    }
+    dest
 }
-extern "C" fn vw_get_enum(_p: *const u8, _meta: *const u8, _n: u32) -> u32 { 0 }
-extern "C" fn vw_store_enum(_p: *mut u8, _v: u32, _n: u32, _meta: *const u8) {}
+/// `getEnumTagSinglePayload(_:n:_:)` for ObjC reference payloads.
+/// Mirrors libswiftCore's `FixedSizeBufferValueWitnesses<ValueWitnesses<ObjCRetainableBox>>`:
+/// a non-null object pointer has extra-inhabitant tag 0 (`.some`); a nil
+/// pointer (or the encoded extra inhabitants) reports a non-zero tag (`.none`).
+extern "C" fn vw_get_enum(p: *const u8, n: u32, _meta: *const u8) -> u32 {
+    unsafe {
+        if (n as i32) < 0 {
+            if *p.add(8) != 0 {
+                let v = *(p as *const u32);
+                return 0x8000_0000u32 ^ v;
+            }
+        }
+        let v = *(p as *const u64);
+        let hi = (v >> 32) as u32;
+        let low = v as u32;
+        if hi == 0 && (low & 1) == 0 {
+            return (low >> 1) + 1;
+        }
+        0
+    }
+}
+
+/// `storeEnumTagSinglePayload(_:whichCase:_:)` for ObjC reference payloads.
+/// For `.none` (whichCase == 1, value >= 0) this clears the pointer to nil so
+/// that optionals returned by `IndexingIterator.next()` compare equal to nil.
+extern "C" fn vw_store_enum(p: *mut u8, which: u32, value: u32, _meta: *const u8) {
+    unsafe {
+        let edx = value as i32;
+        let esi = which as i32;
+        if edx < 0 {
+            if esi < 0 {
+                *(p as *mut u32) = (esi & 0x7fff_ffff) as u32;
+                *(p.add(4) as *mut u32) = 0;
+                *p.add(8) = 1;
+            } else {
+                *p.add(8) = 0;
+                if esi != 0 {
+                    let v = ((esi - 1) as u64) * 2;
+                    *(p as *mut u64) = v;
+                }
+            }
+        } else if esi < 0 {
+            *(p as *mut u32) = (esi & 0x7fff_ffff) as u32;
+            *(p.add(4) as *mut u32) = 0;
+        } else if esi != 0 {
+            let v = ((esi - 1) as u64) * 2;
+            *(p as *mut u64) = v;
+        }
+    }
+}
 
 #[no_mangle]
 pub static mut BOWV: ValueWitnessTable = ValueWitnessTable {
-    destroy: 0,
     initializeBufferWithCopyOfBuffer: 0,
+    destroy: 0,
     initializeWithCopy: 0,
     assignWithCopy: 0,
     initializeWithTake: 0,
@@ -720,8 +779,8 @@ pub static mut BOWV: ValueWitnessTable = ValueWitnessTable {
     storeEnumTagSinglePayload: 0,
     size: 8,
     stride: 8,
-    flags: 0x0003_0000, // IsNonPOD | IsNonInline
-    extraInhabitantCount: 0,
+    flags: 0x0001_0007, // alignMask 7, IsNonPOD (matches libswiftCore's $sBOWV)
+    extraInhabitantCount: 0x7fff_ffff,
 };
 
 unsafe fn init_bowv() {

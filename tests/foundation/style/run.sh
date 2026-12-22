@@ -9,7 +9,7 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
 rm -rf /tmp/dw_style_url
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" timeout 20 ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 ds1=May 1, 2024

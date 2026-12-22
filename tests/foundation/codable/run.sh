@@ -7,6 +7,6 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
-out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
+out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" timeout 20 ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 grep -q "dec=true widget 3 1.5 true \[\"a\", \"b\"\] opt=true" <<<"$out" && grep -q "^bad=error$" <<<"$out" && grep -q "\"ratio\": 0.5" <<<"$out" && echo "PHASE1_CODABLE_PASS" || { echo "PHASE1_CODABLE_FAIL"; exit 1; }

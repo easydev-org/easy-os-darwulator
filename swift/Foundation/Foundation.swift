@@ -8568,6 +8568,11 @@ extension NSSet {
 
 private func _dwCStringFromObject(_ o: Any) -> String {
     if let s = o as? String { return s }
+    if let n = o as? NSNumber {
+        if n.isFloat() != 0 { return String(n.doubleValue()) }
+        return String(n.intValue())
+    }
+    if let s = o as? NSString { return s.utf8String().map { String(cString: $0) } ?? "" }
     return "\(o)"
 }
 
@@ -8611,6 +8616,7 @@ private func _dwFormatOne(_ spec: String, _ arg: Any) -> String {
     switch conv {
     case "@": return _dwCStringFromObject(arg)
     case "d", "i", "u", "D", "U":
+        if let n = arg as? NSNumber { return _dwFormatInt(n.intValue(), spec) }
         if let i = arg as? Int { return _dwFormatInt(Int64(i), spec) }
         if let i = arg as? Int32 { return _dwFormatInt(Int64(i), spec) }
         if let i = arg as? Int64 { return _dwFormatInt(i, spec) }
@@ -8618,7 +8624,8 @@ private func _dwFormatOne(_ spec: String, _ arg: Any) -> String {
         return _dwFormatInt(Int64(_dwParseDouble(_dwCStringFromObject(arg)) ?? 0), spec)
     case "f", "F", "e", "E", "g", "G":
         let d: Double
-        if let x = arg as? Double { d = x }
+        if let n = arg as? NSNumber { d = n.doubleValue() }
+        else if let x = arg as? Double { d = x }
         else if let x = arg as? Float { d = Double(x) }
         else if let x = arg as? Int { d = Double(x) }
         else { d = _dwParseDouble(_dwCStringFromObject(arg)) ?? 0 }
@@ -8647,11 +8654,13 @@ private func _dwFormatOne(_ spec: String, _ arg: Any) -> String {
     case "s":
         return _dwCStringFromObject(arg)
     case "c":
+        if let n = arg as? NSNumber { return String(UnicodeScalar(UInt8(n.intValue() & 0xff))) }
         if let i = arg as? Int { return String(UnicodeScalar(UInt8(i & 0xff))) }
         return _dwCStringFromObject(arg)
     case "x", "X":
         var v: Int64 = 0
-        if let i = arg as? Int { v = Int64(i) }
+        if let n = arg as? NSNumber { v = n.intValue() }
+        else if let i = arg as? Int { v = Int64(i) }
         else if let i = arg as? Int64 { v = i }
         else { v = Int64(_dwCStringFromObject(arg)) ?? 0 }
         var out = String(UInt64(bitPattern: v), radix: 16, uppercase: conv == "X")

@@ -11,6 +11,6 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
-out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs}" ./target/release/darwulator-rt "$HERE/print.swift.macho" 2>/dev/null)"
+out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs}" timeout 20 ./target/release/darwulator-rt "$HERE/print.swift.macho" 2>/dev/null)"
 echo "$out"
 test "$out" = "hello swift stdlib" && echo "PHASE0_SWIFTLIB_PASS" || { echo "PHASE0_SWIFTLIB_FAIL"; exit 1; }

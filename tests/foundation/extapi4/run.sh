@@ -16,7 +16,7 @@ want="$(cat <<'EXP'
 fmt1=x-7-0042
 fmt2=3.14|+5|ff|FF|%
 fmt3=   42|   42|
-fmt4=n=v a3
+fmt4=n=9 a3
 strfile=hello file 10
 strfile2=true
 uuid=12345678-9abc-def0-1234-56789abcdef0 bad=true true

@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
-out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs}" ./target/release/darwulator-rt "$HERE/rich.swift.macho" 2>/dev/null)"
+out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs}" timeout 20 ./target/release/darwulator-rt "$HERE/rich.swift.macho" 2>/dev/null)"
 cat <<'EXPECTED' > /tmp/dw_rich_expected.$$
 hello swift 42 true 3.25
 sum=7 color=green arr=4 opt=42

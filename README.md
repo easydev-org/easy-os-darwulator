@@ -484,3 +484,19 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `NSBundle.bundleURL`/`load`/`localizedString`/`executablePath`; Swift `NSLog`
   to stderr. Test: `tests/foundation/extapi4/run.sh` -> `PHASE1_EXTAPI4_PASS`.
   `tests/run_all.sh`: 44 tests.
+
+* **Swift <-> ObjC dynamic casting & value witness correctness (P0)**:
+  `crates/objc` `$sBOWV` (Builtin.UnknownObject value witness table) fixed:
+  slot 0 is `initializeBufferWithCopyOfBuffer`, slot 1 is `destroy` (was
+  reversed); `flags = 0x0001_0007` (alignMask 7, IsNonPOD) and
+  `extraInhabitantCount = 0x7fffffff` matching libswiftCore; witness functions
+  retain/release like `ObjCRetainableBox`; `getEnumTagSinglePayload` /
+  `storeEnumTagSinglePayload` implement Optional<ObjC-ref> nil/some encoding
+  (previously no-ops, which made `it.next() == nil` always false and caused
+  infinite loops over arrays of Foundation objects that OOM-killed the pod).
+  Result: `Any` holding Foundation objects and Swift `@objc` subclasses support
+  `is`/`as?`/`as!`/`type(of:)`; `String(format:)`/`NSString(format:)` accept
+  NSNumber/NSString operands again. Test:
+  `tests/foundation/swiftcast/run.sh` -> `PHASE1_SWIFTCAST_PASS`.
+  All test `run.sh` scripts now wrap `darwulator-rt` in `timeout 20` as a
+  hang guard. `tests/run_all.sh`: 45 tests.

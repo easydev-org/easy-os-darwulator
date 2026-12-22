@@ -6,6 +6,6 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q
-out="$(./target/release/darwulator-rt "$HERE/objc.swift.macho" 2>/dev/null)"
+out="$(timeout 20 ./target/release/darwulator-rt "$HERE/objc.swift.macho" 2>/dev/null)"
 echo "$out"
 test "$out" = "dw_report=7" && echo "PHASE0_OBJC_PASS" || { echo "PHASE0_OBJC_FAIL"; exit 1; }
