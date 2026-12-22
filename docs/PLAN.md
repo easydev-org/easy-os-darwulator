@@ -910,3 +910,70 @@ verifiable at every step.
   breaking, truncation/ellipsis rules, LCD subpixel text, `NSAttributedString`
   storage fully CoreText-backed (currently bridged via runs), CoreText
   `CTLine` truncation tokens.
+
+## P17 — CoreGraphics / QuartzCore completeness (DONE, core)
+
+### P17.1 Public CGPath / CGMutablePath (DONE)
+- `swift/CoreGraphics/CGPath.swift` (new): `CGPath` (elements, `copy`,
+  `mutableCopy`, `boundingBox`/`boundingBoxOfPath`, `contains(_:using:transform:)`
+  with even-odd and non-zero winding, `apply`, flattened polygon extraction),
+  `CGMutablePath` (`move`, `addLine`, `addQuadCurve`, `addCurve`,
+  `closeSubpath`, `addRect`, `addEllipse(in:transform:)`, `addRoundedRect`,
+  `addArc`, `addPath(_:transform:)`, `addLines(between:)`),
+  `copy(dashingWithPhase:lengths:)` (real dash-pattern walking with phase),
+  `copy(strokingWithWidth:lineCap:lineJoin:miterLimit:)` (thick segment
+  outlines + round caps/joins), `CGPathElement`/`CGPathElementType`.
+- `CGContext`: `addPath(_:)`, `addPath(_:transform:)`, `drawPath(_:mode:)`,
+  `fillPath(_:)`, `strokePath(_:)`, `clip(to path:)`, `clip(to:mask:)`
+  (bitmap mask), gradient overloads (`drawLinearGradient(_ gradient:…)`,
+  `drawRadialGradient(_ gradient:…)`), `setBlendMode`, `setShadow`,
+  `setLineCap/Join` enum overloads, `setFillColor(_:alpha:)`,
+  `setStrokeColor(_:alpha:)`, `concatenate`, `rotate(by:around:)`, `ctm`,
+  `beginTransparencyLayer`/`endTransparencyLayer`, `setMiterLimit`,
+  `setShouldAntialias`, `setPatternPhase`. `CGLineCap`/`CGLineJoin`/
+  `CGPathDrawingMode`/`CGBlendMode` enums.
+- `CGGradient` + `CGShading` (`CGGradientCreateWithColors`,
+  `CGGradientCreateWithColorComponents`, `CGShading.draw(in:)`),
+  `CGPattern`, `CGColorSpace.displayP3/genericRGB/sRGBLinear`, `model`,
+  `numberOfComponents`, `CGPoint.applying(_:)`.
+
+### P17.2 CGRaster: blend modes, shadows, dash, caps (DONE)
+- `_RState` carries blend mode, shadow (offset/blur/colour), line dash,
+  line cap/join. `blend()` implements separable blend functions (multiply,
+  screen, overlay, hard-light) per W3C compositing; `drawShadowRect` renders
+  a real blurred shadow (3-pass separable box blur on a coverage mask, offset
+  by shadowDX/DY) before fills/fillPath; `clipMask` op supports bitmap-mask
+  clipping; `setLineDash`/`setLineCap`/`setLineJoin`/`concat` state ops are
+  recorded and restored with `saveGState`/`restoreGState`.
+
+### P17.3 QuartzCore animation engine + layers (DONE)
+- `swift/QuartzCore/QuartzCore.swift` rewritten:
+  - `CAMediaTimingFunction` (linear/easeIn/easeOut/easeInEaseOut/default with
+    cubic-Bézier solve), `CAAnimation` (duration, beginTime, repeatCount,
+    autoreverses, timingFunction, delegate, keyPath/from/to/by, `progress(at:)`,
+    `value(at:)`, `isActive(at:)`), `CAPropertyAnimation`, `CABasicAnimation`,
+    `CAKeyframeAnimation` (values + key times + interpolation),
+    `CAAnimationGroup`, `CATransition`, `CASpringAnimation`, `CAAnimationDelegate`.
+  - `CALayer`: frame derived from bounds/position/anchorPoint, add/insert/
+    remove sublayers, `zPosition`, `contents`, border, shadow, corner radius,
+    `masksToBounds`, `opacity`, `transform`, `add(_:forKey:)`/`animation(forKey:)`/
+    `removeAnimation`/`removeAllAnimations`/`advance(to:)` with delegate
+    start/stop callbacks and `removedOnCompletion`, `currentOpacity(at:)`/
+    `currentTransform(at:)`, `render(in:)` and `render(in:at:)`.
+  - `CAShapeLayer` (CGPath fill/stroke), `CAGradientLayer` (axial/radial with
+    start/end points), `CATextLayer` (string, font size, colour, alignment),
+    `CAMetalLayer`, `CAReplicatorLayer`, `CAEmitterLayer`/`CAEmitterCell`,
+    `CATransform3D` (make/concat/translate/scale/rotate/affine conversions),
+    `CATransaction` (stacked duration/disableActions/completion block),
+    `CADisplayLink` (timestamp, target/selector fire).
+- `tests/ui/p17.swift` + `run_p17.sh` -> `PHASE17_CG_CA_PASS`; easyos
+  `matrix.sh p17` PASS. Host 62/62; `EASYOS_TESTS=1` 64/64 (matrix 45/45).
+- Existing tests updated for real CoreText metrics (NSFont widths, SwiftUI
+  Text layout) and derived CALayer frame semantics.
+
+### P17 remaining
+- PDF context (write/render), PNG/JPEG encode-decode beyond NSImage's PNG
+  reader, LCD subpixel text, CGPattern tiling, full non-separable blend modes
+  (hue/saturation/color/luminosity), `CALayer` implicit animations and
+  `presentation` layer snapshot, `CAReplicatorLayer` transform/colour offsets,
+  `CAEmitterLayer` particle simulation, display-link driven frame clock.

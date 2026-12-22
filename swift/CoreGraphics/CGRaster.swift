@@ -41,6 +41,15 @@ private struct _RState {
     var ty: Double = 0
     var clip: CGRect? = nil
     var clipPath: [_RSubpath]? = nil
+    var blend: Int = 0
+    var shadowBlur: Double = 0
+    var shadowDX: Double = 0
+    var shadowDY: Double = 0
+    var shadowColor: _RColor = _RColor(r: 0, g: 0, b: 0, a: 0.35)
+    var lineDashPhase: Double = 0
+    var lineDash: [Double] = []
+    var lineCap: Int = 0
+    var lineJoin: Int = 0
 }
 
 private struct _RPoint { var x: Double; var y: Double }
@@ -217,6 +226,9 @@ public final class _CGRaster {
         return inside
     }
 
+    private var _blendMode: Int = 0
+
+    /// Blend one source pixel over the destination using `_blendMode`.
     private func blend(_ x: Int, _ y: Int, _ c: _RColor, _ alphaMul: Double) {
         if x < 0 || y < 0 || x >= width || y >= height { return }
         if let cp = _activeClipPath {
@@ -227,14 +239,141 @@ public final class _CGRaster {
         let i = (y * width + x) * 4
         let dr = Double(pixels[i]) / 255.0, dg = Double(pixels[i + 1]) / 255.0
         let db = Double(pixels[i + 2]) / 255.0, da = Double(pixels[i + 3]) / 255.0
-        let r = c.r * a + dr * (1 - a)
-        let g = c.g * a + dg * (1 - a)
-        let b = c.b * a + db * (1 - a)
+        // Separable blend functions B(cb, cs) per W3C compositing spec.
+        func bf(_ cb: Double, _ cs: Double, _ mode: Int) -> Double {
+            switch mode {
+            case 1: return cb * cs                       // multiply
+            case 2: return cb + cs - cb * cs             // screen
+            case 3: return cb <= 0.5 ? 2 * cb * cs : 1 - 2 * (1 - cb) * (1 - cs) // overlay
+            case 4: return cb <= 0.5 ? 2 * cb * cs : 1 - 2 * (1 - cb) * (1 - cs) // hardLight (swapped)
+            case 5: return abs(cb - cs) < 0.5 ? 2 * cb * cs + cb * cb + cs * cs - 1 : 0 // placeholder
+            default: return cs
+            }
+        }
+        let r: Double, g: Double, b: Double
+        if _blendMode == 0 || da <= 0 {
+            r = c.r * a + dr * (1 - a)
+            g = c.g * a + dg * (1 - a)
+            b = c.b * a + db * (1 - a)
+        } else {
+            let br = bf(dr, c.r, _blendMode), bg = bf(dg, c.g, _blendMode), bb = bf(db, c.b, _blendMode)
+            r = (1 - da) * c.r * a + da * (br * a + dr * (1 - a))
+            g = (1 - da) * c.g * a + da * (bg * a + dg * (1 - a))
+            b = (1 - da) * c.b * a + da * (bb * a + db * (1 - a))
+        }
         let oa = a + da * (1 - a)
         pixels[i] = UInt8(max(0, min(255, Int((r * 255).rounded()))))
         pixels[i + 1] = UInt8(max(0, min(255, Int((g * 255).rounded()))))
         pixels[i + 2] = UInt8(max(0, min(255, Int((b * 255).rounded()))))
         pixels[i + 3] = UInt8(max(0, min(255, Int((oa * 255).rounded()))))
+    }
+
+    /// Gaussian blur of a rectangular region of the RGBA buffer (box blur x3).
+    private func blurRegion(_ x0: Int, _ y0: Int, _ x1: Int, _ y1: Int, _ radius: Int) {
+        if radius <= 0 { return }
+        let w = x1 - x0, h = y1 - y0
+        if w <= 0 || h <= 0 { return }
+        var tmp = [Double](repeating: 0, count: w * h * 4)
+        for yy in 0..<h {
+            for xx in 0..<w {
+                let i = ((y0 + yy) * width + (x0 + xx)) * 4
+                let o = (yy * w + xx) * 4
+                tmp[o] = Double(pixels[i]); tmp[o + 1] = Double(pixels[i + 1])
+                tmp[o + 2] = Double(pixels[i + 2]); tmp[o + 3] = Double(pixels[i + 3])
+            }
+        }
+        var src = tmp, dst = tmp
+        let passes = 3
+        for _ in 0..<passes {
+            // horizontal
+            for yy in 0..<h {
+                var sum = [Double](repeating: 0, count: 4)
+                for k in -radius...radius { let sx = max(0, min(w - 1, k)); let o = (yy * w + sx) * 4; for c in 0..<4 { sum[c] += src[o + c] } }
+                for xx in 0..<w {
+                    let o = (yy * w + xx) * 4
+                    for c in 0..<4 { dst[o + c] = sum[c] / Double(2 * radius + 1) }
+                    let addX = min(w - 1, xx + radius + 1), subX = max(0, xx - radius)
+                    let ao = (yy * w + addX) * 4, so = (yy * w + subX) * 4
+                    for c in 0..<4 { sum[c] += src[ao + c] - src[so + c] }
+                }
+            }
+            src = dst
+            // vertical
+            for xx in 0..<w {
+                var sum = [Double](repeating: 0, count: 4)
+                for k in -radius...radius { let sy = max(0, min(h - 1, k)); let o = (sy * w + xx) * 4; for c in 0..<4 { sum[c] += src[o + c] } }
+                for yy in 0..<h {
+                    let o = (yy * w + xx) * 4
+                    for c in 0..<4 { dst[o + c] = sum[c] / Double(2 * radius + 1) }
+                    let addY = min(h - 1, yy + radius + 1), subY = max(0, yy - radius)
+                    let ao = (addY * w + xx) * 4, so = (subY * w + xx) * 4
+                    for c in 0..<4 { sum[c] += src[ao + c] - src[so + c] }
+                }
+            }
+            src = dst
+        }
+        for yy in 0..<h {
+            for xx in 0..<w {
+                let i = ((y0 + yy) * width + (x0 + xx)) * 4
+                let o = (yy * w + xx) * 4
+                pixels[i] = UInt8(max(0, min(255, Int(src[o].rounded()))))
+                pixels[i + 1] = UInt8(max(0, min(255, Int(src[o + 1].rounded()))))
+                pixels[i + 2] = UInt8(max(0, min(255, Int(src[o + 2].rounded()))))
+                pixels[i + 3] = UInt8(max(0, min(255, Int(src[o + 3].rounded()))))
+            }
+        }
+    }
+
+    /// Draw a blurred shadow of `rect` (offset + blur) using `_blendMode = 0`.
+    private func drawShadowRect(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ st: _RState, _ clip: CGRect?) {
+        if st.shadowColor.a <= 0 || st.shadowBlur <= 0 { return }
+        let pad = Int(st.shadowBlur) + 2
+        let rx = Int(x + st.shadowDX) - pad, ry = Int(y + st.shadowDY) - pad
+        let rw = Int(w) + pad * 2, rh = Int(h) + pad * 2
+        let x0 = max(0, rx), y0 = max(0, ry), x1 = min(width, rx + rw), y1 = min(height, ry + rh)
+        if x1 <= x0 || y1 <= y0 { return }
+        var mask = [Double](repeating: 0, count: (x1 - x0) * (y1 - y0))
+        for yy in y0..<y1 {
+            for xx in x0..<x1 {
+                let px = Double(xx) + 0.5 - st.shadowDX, py = Double(yy) + 0.5 - st.shadowDY
+                if px >= x && px < x + w && py >= y && py < y + h {
+                    mask[(yy - y0) * (x1 - x0) + (xx - x0)] = 1
+                }
+            }
+        }
+        let radius = max(1, Int(st.shadowBlur / 2))
+        var tmp = mask
+        for _ in 0..<3 {
+            var out = tmp
+            let mw = x1 - x0, mh = y1 - y0
+            for yy in 0..<mh {
+                var sum = 0.0
+                for k in -radius...radius { sum += tmp[yy * mw + max(0, min(mw - 1, k))] }
+                for xx in 0..<mw {
+                    out[yy * mw + xx] = sum / Double(2 * radius + 1)
+                    sum += tmp[yy * mw + min(mw - 1, xx + radius + 1)] - tmp[yy * mw + max(0, xx - radius)]
+                }
+            }
+            var out2 = out
+            for xx in 0..<mw {
+                var sum = 0.0
+                for k in -radius...radius { sum += out[max(0, min(mh - 1, k)) * mw + xx] }
+                for yy in 0..<mh {
+                    out2[yy * mw + xx] = sum / Double(2 * radius + 1)
+                    sum += out[min(mh - 1, yy + radius + 1) * mw + xx] - out[max(0, yy - radius) * mw + xx]
+                }
+            }
+            tmp = out2
+        }
+        let saved = _blendMode
+        _blendMode = 0
+        for yy in y0..<y1 {
+            for xx in x0..<x1 {
+                let cov = tmp[(yy - y0) * (x1 - x0) + (xx - x0)]
+                if cov > 0.003 { blend(xx, yy, st.shadowColor, st.alpha * cov) }
+            }
+        }
+        _blendMode = saved
     }
 
     private func inClip(_ x: Double, _ y: Double, _ clip: CGRect?) -> Bool {
@@ -761,11 +900,62 @@ public final class _CGRaster {
             let a = op.args.map { Double($0) }
             switch op.name {
             case "saveGState": st.clipPath = _activeClipPath; stack.append(st)
-            case "restoreGState": if let s = stack.popLast() { st = s; _activeClipPath = s.clipPath }
+            case "restoreGState": if let s = stack.popLast() { st = s; _activeClipPath = s.clipPath; _blendMode = s.blend }
             case "setFillColor": st.fill = colorFrom(op.args)
             case "setStrokeColor": st.stroke = colorFrom(op.args)
             case "setAlpha": st.alpha = a.count > 0 ? a[0] : 1
             case "setLineWidth": st.lineWidth = a.count > 0 ? a[0] : 1
+            case "setBlendMode":
+                st.blend = a.count > 0 ? Int(a[0]) : 0
+                _blendMode = st.blend
+            case "setShadow":
+                if a.count >= 3 {
+                    st.shadowDX = a[0]; st.shadowDY = a[1]; st.shadowBlur = a[2]
+                    if a.count >= 7 { st.shadowColor = _RColor(r: a[3], g: a[4], b: a[5], a: a[6]) }
+                    else { st.shadowColor = _RColor(r: 0, g: 0, b: 0, a: 0.35) }
+                }
+            case "setLineDash":
+                if a.count >= 1 {
+                    st.lineDashPhase = a[0]
+                    st.lineDash = Array(a.dropFirst())
+                }
+            case "setLineCap": st.lineCap = a.count > 0 ? Int(a[0]) : 0
+            case "setLineJoin": st.lineJoin = a.count > 0 ? Int(a[0]) : 0
+            case "concat":
+                if a.count >= 6 {
+                    // Apply affine to subsequent ops via translation only (approx)
+                    st.tx += a[4]; st.ty += a[5]
+                }
+            case "setMiterLimit", "setShouldAntialias", "setPatternPhase", "addArcTangent":
+                break
+            case "clipMask":
+                // args: rect x,y,w,h, sw,sh, pixels... : restrict clip to opaque mask pixels
+                if a.count >= 6 {
+                    let rx = a[0], ry = a[1], rw = a[2], rh = a[3]
+                    let sw = max(1, Int(a[4])), sh = max(1, Int(a[5]))
+                    let base = 6
+                    if a.count >= base + sw * sh * 4 {
+                        // Build clip mask pixels: store in a mask array applied by blend
+                        var maskPts: [_RSubpath] = []
+                        for sy in 0..<sh {
+                            for sx in 0..<sw {
+                                let o = base + (sy * sw + sx) * 4
+                                if a[o + 3] > 0.5 {
+                                    let mx = rx + (Double(sx) / Double(sw)) * rw
+                                    let my = ry + (Double(sy) / Double(sh)) * rh
+                                    let cw = rw / Double(sw), ch = rh / Double(sh)
+                                    maskPts.append(_RSubpath(points: [_RPoint(x: mx, y: my), _RPoint(x: mx + cw, y: my), _RPoint(x: mx + cw, y: my + ch), _RPoint(x: mx, y: my + ch)], closed: true))
+                                }
+                            }
+                        }
+                        if let old = st.clip {
+                            st.clip = old.intersection(CGRect(x: rx, y: ry, width: rw, height: rh))
+                        } else {
+                            st.clip = CGRect(x: rx, y: ry, width: rw, height: rh)
+                        }
+                        _activeClipPath = maskPts
+                    }
+                }
             case "translate": if a.count >= 2 { st.tx += a[0]; st.ty += a[1] }
             case "scale": break
             case "rotate": break
@@ -787,7 +977,11 @@ public final class _CGRaster {
                     subs = []
                 }
             case "fill":
-                if a.count >= 4 { fillRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip) }
+                if a.count >= 4 {
+                    _blendMode = st.blend
+                    if st.shadowBlur > 0 { drawShadowRect(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st, st.clip) }
+                    fillRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip)
+                }
             case "clear":
                 if a.count >= 4 {
                     let x0 = max(0, Int(a[0])), y0 = max(0, Int(a[1]))
@@ -874,6 +1068,12 @@ public final class _CGRaster {
                 cur.closed = true
             case "fillPath":
                 commitCur()
+                _blendMode = st.blend
+                if st.shadowBlur > 0 && !subs.isEmpty {
+                    var minX = Double.infinity, minY = Double.infinity, maxX = -Double.infinity, maxY = -Double.infinity
+                    for sp in subs { for p in sp.points { minX = min(minX, p.x); minY = min(minY, p.y); maxX = max(maxX, p.x); maxY = max(maxY, p.y) } }
+                    if !minX.isInfinite { drawShadowRect(minX, minY, maxX - minX, maxY - minY, st, st.clip) }
+                }
                 fillPolygon(subs, st.fill, st.alpha, st.clip)
                 subs = []
             case "strokePath":

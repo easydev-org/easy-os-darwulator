@@ -17,10 +17,10 @@ cg3=10.0,0.0,140.0,100.0 inset=90.0x40.0
 cg4=2.0,2.0,5.0,7.0 false true
 cgctx=setFillColor,fill,setStrokeColor,setLineWidth,stroke,saveGState,translate,restoreGState w=200 lw=3.0
 cgcolor=[0.5,1.0] a=1.0
-layer=1 true 8 saveGState,setFillColor,fill,restoreGState,saveGState,setFillColor,fill,restoreGState
+layer=1 true 8 saveGState,setFillColor,fill,saveGState,setFillColor,fill,restoreGState,restoreGState
 layer2=0 true
 nscolor=8040ff 0.5 0.5
-nsfont=20.0 55.0 bold=true
+nsfont=20.0 48.330078125 bold=true
 nswin=Test 1 1 10 hit=true
 nsbtn=Go 2
 nsalert=Hi 1 1

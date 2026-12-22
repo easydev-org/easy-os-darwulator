@@ -2,6 +2,25 @@
 
 public typealias CGFloat = Double
 
+public enum CGLineCap: Int32 {
+    case butt = 0, round = 1, square = 2
+}
+public enum CGLineJoin: Int32 {
+    case miter = 0, round = 1, bevel = 2
+}
+public enum CGPathDrawingMode: Int32 {
+    case fill = 0, eoFill = 1, stroke = 2, fillStroke = 3, eoFillStroke = 4
+}
+public enum CGBlendMode: Int32 {
+    case normal = 0, multiply = 1, screen = 2, overlay = 3, darken = 4, lighten = 5
+    case colorDodge = 6, colorBurn = 7, softLight = 8, hardLight = 9, difference = 10
+    case exclusion = 11, hue = 12, saturation = 13, color = 14, luminosity = 15
+    case clear = 16, copy = 17, sourceIn = 18, sourceOut = 19, sourceAtop = 20
+    case destinationOver = 21, destinationIn = 22, destinationOut = 23, destinationAtop = 24
+    case xor = 25, plusDarker = 26, plusLighter = 27
+}
+
+
 public struct CGPoint: Equatable, Hashable, Codable, Sendable {
     public var x: CGFloat
     public var y: CGFloat
@@ -241,6 +260,98 @@ public class CGContext: NSObject {
     public func addEllipse(in r: CGRect) { emit("addEllipse", [r.origin.x, r.origin.y, r.size.width, r.size.height]) }
     public func fillPath() { emit("fillPath", []) }
     public func strokePath() { emit("strokePath", []) }
+    public func addPath(_ path: CGPath) { path._emit(into: self) }
+    public func addPath(_ path: CGPath, transform: CGAffineTransform) {
+        for e in path.elements {
+            let pts = e.points.map { $0.applying(transform) }
+            switch e.type {
+            case .moveToPoint: move(to: pts[0])
+            case .addLineToPoint: addLine(to: pts[0])
+            case .addQuadCurveToPoint: addQuadCurve(to: pts[1], control: pts[0])
+            case .addCurveToPoint: addCurve(to: pts[2], controlPoint1: pts[0], controlPoint2: pts[1])
+            case .closeSubpath: closePath()
+            }
+        }
+    }
+    public func drawPath(_ path: CGPath, mode: Int) {
+        beginPath()
+        addPath(path)
+        if mode == 0 { fillPath() } else if mode == 1 { strokePath() } else { fillPath(); strokePath() }
+    }
+    public func fillPath(_ path: CGPath) { beginPath(); addPath(path); fillPath() }
+    public func strokePath(_ path: CGPath) { beginPath(); addPath(path); strokePath() }
+    public func clip(to path: CGPath) { addPath(path); clipPath() }
+    public func clip(to rect: CGRect, mask: CGImage?) {
+        if let m = mask, m.width > 0, m.height > 0 {
+            emit("clipMask", [rect.minX, rect.minY, rect.width, rect.height, CGFloat(m.width), CGFloat(m.height)] + m.pixels.map { CGFloat($0) / 255.0 }, "")
+        } else {
+            clip(to: rect)
+        }
+    }
+    public func drawLinearGradient(_ gradient: CGGradient, start: CGPoint, end: CGPoint, options: Int = 0) {
+        let locs = gradient.locations ?? (0..<gradient.colors.count).map { CGFloat($0) / CGFloat(max(1, gradient.colors.count - 1)) }
+        drawLinearGradient(colors: gradient.colors, locations: locs, start: start, end: end)
+    }
+    public func drawRadialGradient(_ gradient: CGGradient, startCenter: CGPoint, startRadius: CGFloat, endCenter: CGPoint, endRadius: CGFloat, options: Int = 0) {
+        let locs = gradient.locations ?? (0..<gradient.colors.count).map { CGFloat($0) / CGFloat(max(1, gradient.colors.count - 1)) }
+        drawRadialGradient(colors: gradient.colors, locations: locs, startCenter: startCenter, startRadius: startRadius, endCenter: endCenter, endRadius: endRadius)
+    }
+    public func setBlendMode(_ mode: Int) { emit("setBlendMode", [CGFloat(mode)]) }
+    public func setShadow(offset: CGSize, blur: CGFloat, color: CGColor?) {
+        var args: [CGFloat] = [offset.width, offset.height, blur]
+        if let c = color { args.append(contentsOf: c.components) }
+        emit("setShadow", args)
+    }
+    public func setLineDash(phase: CGFloat, lengths: [CGFloat]) {
+        emit("setLineDash", [phase] + lengths)
+    }
+    public func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool) {
+        draw(image, in: rect)
+    }
+    public func draw(_ layer: AnyObject, in rect: CGRect) {}
+    public func fill(_ rect: CGRect, blendMode: Int) { setBlendMode(blendMode); fill(rect) }
+    public func beginTransparencyLayer(auxiliaryInfo: [String: Any]? = nil) { saveGState() }
+    public func endTransparencyLayer() { restoreGState() }
+    public func addArc(tangent1End p1: CGPoint, tangent2End p2: CGPoint, radius: CGFloat) {
+        emit("addArcTangent", [p1.x, p1.y, p2.x, p2.y, radius])
+    }
+    public func setShouldAntialias(_ v: Bool) { emit("setShouldAntialias", [v ? 1 : 0]) }
+    public func setAllowsAntialiasing(_ v: Bool) {}
+    public func setMiterLimit(_ v: CGFloat) { emit("setMiterLimit", [v]) }
+    public func setLineCap(_ cap: CGLineCap) { emit("setLineCap", [CGFloat(cap.rawValue)]) }
+    public func setLineJoin(_ join: CGLineJoin) { emit("setLineJoin", [CGFloat(join.rawValue)]) }
+    public func setFillColorSpace(_ cs: CGColorSpace) {}
+    public func setStrokeColorSpace(_ cs: CGColorSpace) {}
+    public func setFillColor(gray: CGFloat, alpha: CGFloat) { setFillColor(CGColor(gray: gray, alpha: alpha)) }
+    public func setStrokeColor(gray: CGFloat, alpha: CGFloat) { setStrokeColor(CGColor(gray: gray, alpha: alpha)) }
+    public func setStrokeColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        strokeColor = CGColor(red: red, green: green, blue: blue, alpha: alpha)
+        emit("setStrokeColor", strokeColor.components)
+    }
+    public func setFillColor(_ color: CGColor, alpha: CGFloat) {
+        let c = color.components
+        if c.count >= 4 { fillColor = CGColor(red: c[0], green: c[1], blue: c[2], alpha: alpha) }
+        else if c.count == 2 { fillColor = CGColor(gray: c[0], alpha: alpha) }
+        emit("setFillColor", fillColor.components)
+    }
+    public func setStrokeColor(_ color: CGColor, alpha: CGFloat) {
+        let c = color.components
+        if c.count >= 4 { strokeColor = CGColor(red: c[0], green: c[1], blue: c[2], alpha: alpha) }
+        else if c.count == 2 { strokeColor = CGColor(gray: c[0], alpha: alpha) }
+        emit("setStrokeColor", strokeColor.components)
+    }
+    public func setPatternPhase(_ phase: CGPoint) { emit("setPatternPhase", [phase.x, phase.y]) }
+    public func concatenate(_ t: CGAffineTransform) {
+        userSpaceTransform = userSpaceTransform.concatenating(t)
+        emit("concat", [t.a, t.b, t.c, t.d, t.tx, t.ty])
+    }
+    public func rotate(by angle: CGFloat, around point: CGPoint) {
+        translateBy(x: point.x, y: point.y)
+        rotate(by: angle)
+        translateBy(x: -point.x, y: -point.y)
+    }
+    public var ctm: CGAffineTransform { return userSpaceTransform }
+    public func getCTM() -> CGAffineTransform { return userSpaceTransform }
     public func clip(to rect: CGRect) {
         if let old = _clipRect { _clipRect = old.intersection(rect) } else { _clipRect = rect }
         emit("clip", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
@@ -279,9 +390,6 @@ public class CGContext: NSObject {
     }
     public func addQuadCurve(to end: CGPoint, control c: CGPoint) {
         emit("addQuadCurve", [end.x, end.y, c.x, c.y])
-    }
-    public func setLineDash(phase: CGFloat, lengths: [CGFloat]) {
-        emit("setLineDash", [phase] + lengths)
     }
     public func setLineCap(_ cap: Int) { emit("setLineCap", [CGFloat(cap)]) }
     public func setLineJoin(_ join: Int) { emit("setLineJoin", [CGFloat(join)]) }

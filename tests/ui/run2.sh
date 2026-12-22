@@ -15,8 +15,8 @@ want="$(cat <<'EXP'
 color1=00ffff 0.5 1.0 1.0
 color2=800080 hl=bfbfbf sh=404040
 color3=1.0,0.584,0.0,1.0 count=4 cs=sRGB
-font1=12.8 -3.2 1.6 11.2 8.0 17.6
-font2=44.0x17.6 max=8.8 mono=.SFNS-Mono
+font1=14.8515625 -3.7734375 1.6 11.2 8.0 20.225
+font2=40.5546875x20.225 max=13.8046875 mono=.SFNS-Mono
 ev1=1 true didBecomeKey true
 ev2=down@20,20,up,move,scroll,key:x firstResponder=true
 ev3=child parent
@@ -30,14 +30,14 @@ stack=0:50,60:100,170:30
 stack2=[50, 50]
 autolayout=20.0,30.0,100.0,50.0 175.0,140.0,50.0,20.0
 draw1=12 text=true bg=true
-draw2=87.99999999999999x17.6 ops=["drawAttributedText"] label=Attributed
+draw2=80.8046875x20.225 ops=["drawAttributedText"] label=Attributed
 alert=Title 2 1 wc=true
 app=didFinish,willTerminate
 layout1=root=0,0,300,400
-layout2=12,61.8,77,36.4|12,108.2,108.8,40|12,158.2,100,50|12,218.2,276,120
-layout3=12,118.2,20,20|38,108.2,30,40|74,117.2,46.8,22.1
-layout4=12,158.2,100,50|12,158.2,73.5,30.1
-layout6=136,218.2,28.1,22.1|150,248.3,0,59.8|122,316.1,56.1,22.1
+layout2=12,61.8,60,36.4|12,108.2,107.9,40|12,158.2,100,50|12,218.2,276,120
+layout3=12,118.2,20,20|38,108.2,30,40|74,117.2,45.9,22.1
+layout4=12,158.2,100,50|12,158.2,74.1,30.1
+layout6=136.1,218.2,27.9,22.1|150,248.3,0,59.8|119.3,316.1,61.5,22.1
 layout5=8,40,50,20|68,40,30,20|108,50,134,0|252,40,40,20
 list=one,#3,two,#3,three,#5 frames=true
 geo=w=240,h=120

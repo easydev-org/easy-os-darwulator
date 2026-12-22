@@ -7460,12 +7460,394 @@
     "CGContext"
    ]
   },
+  "c:@M@CoreGraphics@objc(cs)CGGradient": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CGGradient",
+   "title": [
+    "CGGradient"
+   ]
+  },
   "c:@M@CoreGraphics@objc(cs)CGImage": {
    "access": "public",
    "kind": "swift.class",
    "sig": "@objc(CGImage) class CGImage",
    "title": [
     "CGImage"
+   ]
+  },
+  "c:@M@CoreGraphics@objc(cs)CGPattern": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CGPattern",
+   "title": [
+    "CGPattern"
+   ]
+  },
+  "c:@M@CoreGraphics@objc(cs)CGShading": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CGShading",
+   "title": [
+    "CGShading"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC10colorSpaceAA07CGColorE0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let colorSpace: CGColorSpace?",
+   "title": [
+    "CGGradient",
+    "colorSpace"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC11colorsSpace0D09locationsACSgAA07CGColorE0CSg_SayAA0G0CGSaySdGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(colorsSpace: CGColorSpace?, colors: [CGColor], locations: [CGFloat]?)",
+   "title": [
+    "CGGradient",
+    "init(colorsSpace:colors:locations:)"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC18drawLinearGradient_5start3endA2C_AA7CGPointVAHtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func drawLinearGradient(_ gradient: CGGradient, start: CGPoint, end: CGPoint) -> CGGradient",
+   "title": [
+    "CGGradient",
+    "drawLinearGradient(_:start:end:)"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC6colorsSayAA7CGColorCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let colors: [CGColor]",
+   "title": [
+    "CGGradient",
+    "colors"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC9locationsSaySdGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let locations: [CGFloat]?",
+   "title": [
+    "CGGradient",
+    "locations"
+   ]
+  },
+  "s:12CoreGraphics10CGLineJoinO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGLineJoin",
+   "title": [
+    "CGLineJoin"
+   ]
+  },
+  "s:12CoreGraphics10CGLineJoinO5bevelyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bevel",
+   "title": [
+    "CGLineJoin",
+    "bevel"
+   ]
+  },
+  "s:12CoreGraphics10CGLineJoinO5miteryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case miter",
+   "title": [
+    "CGLineJoin",
+    "miter"
+   ]
+  },
+  "s:12CoreGraphics10CGLineJoinO5roundyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case round",
+   "title": [
+    "CGLineJoin",
+    "round"
+   ]
+  },
+  "s:12CoreGraphics10CGLineJoinO8rawValueACSgs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int32)",
+   "title": [
+    "CGLineJoin",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGBlendMode",
+   "title": [
+    "CGBlendMode"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO10colorDodgeyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case colorDodge",
+   "title": [
+    "CGBlendMode",
+    "colorDodge"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO10differenceyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case difference",
+   "title": [
+    "CGBlendMode",
+    "difference"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO10luminosityyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case luminosity",
+   "title": [
+    "CGBlendMode",
+    "luminosity"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO10plusDarkeryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case plusDarker",
+   "title": [
+    "CGBlendMode",
+    "plusDarker"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO10saturationyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case saturation",
+   "title": [
+    "CGBlendMode",
+    "saturation"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO10sourceAtopyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case sourceAtop",
+   "title": [
+    "CGBlendMode",
+    "sourceAtop"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO11plusLighteryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case plusLighter",
+   "title": [
+    "CGBlendMode",
+    "plusLighter"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO13destinationInyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case destinationIn",
+   "title": [
+    "CGBlendMode",
+    "destinationIn"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO14destinationOutyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case destinationOut",
+   "title": [
+    "CGBlendMode",
+    "destinationOut"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO15destinationAtopyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case destinationAtop",
+   "title": [
+    "CGBlendMode",
+    "destinationAtop"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO15destinationOveryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case destinationOver",
+   "title": [
+    "CGBlendMode",
+    "destinationOver"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO3hueyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case hue",
+   "title": [
+    "CGBlendMode",
+    "hue"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO3xoryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case xor",
+   "title": [
+    "CGBlendMode",
+    "xor"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO4copyyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case copy",
+   "title": [
+    "CGBlendMode",
+    "copy"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO5clearyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case clear",
+   "title": [
+    "CGBlendMode",
+    "clear"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO5coloryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case color",
+   "title": [
+    "CGBlendMode",
+    "color"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO6darkenyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case darken",
+   "title": [
+    "CGBlendMode",
+    "darken"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO6normalyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case normal",
+   "title": [
+    "CGBlendMode",
+    "normal"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO6screenyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case screen",
+   "title": [
+    "CGBlendMode",
+    "screen"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO7lightenyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case lighten",
+   "title": [
+    "CGBlendMode",
+    "lighten"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO7overlayyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case overlay",
+   "title": [
+    "CGBlendMode",
+    "overlay"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO8multiplyyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case multiply",
+   "title": [
+    "CGBlendMode",
+    "multiply"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO8rawValueACSgs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int32)",
+   "title": [
+    "CGBlendMode",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO8sourceInyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case sourceIn",
+   "title": [
+    "CGBlendMode",
+    "sourceIn"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO9colorBurnyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case colorBurn",
+   "title": [
+    "CGBlendMode",
+    "colorBurn"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO9exclusionyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case exclusion",
+   "title": [
+    "CGBlendMode",
+    "exclusion"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO9hardLightyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case hardLight",
+   "title": [
+    "CGBlendMode",
+    "hardLight"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO9softLightyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case softLight",
+   "title": [
+    "CGBlendMode",
+    "softLight"
+   ]
+  },
+  "s:12CoreGraphics11CGBlendModeO9sourceOutyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case sourceOut",
+   "title": [
+    "CGBlendMode",
+    "sourceOut"
    ]
   },
   "s:12CoreGraphics11CGContextOpV": {
@@ -7520,6 +7902,33 @@
     "deviceGray"
    ]
   },
+  "s:12CoreGraphics12CGColorSpaceC10genericRGBACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let genericRGB: CGColorSpace",
+   "title": [
+    "CGColorSpace",
+    "genericRGB"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC10sRGBLinearACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let sRGBLinear: CGColorSpace",
+   "title": [
+    "CGColorSpace",
+    "sRGBLinear"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC18numberOfComponentsSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var numberOfComponents: Int { get }",
+   "title": [
+    "CGColorSpace",
+    "numberOfComponents"
+   ]
+  },
   "s:12CoreGraphics12CGColorSpaceC4nameACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -7547,6 +7956,15 @@
     "sRGB"
    ]
   },
+  "s:12CoreGraphics12CGColorSpaceC5modelSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var model: String { get }",
+   "title": [
+    "CGColorSpace",
+    "model"
+   ]
+  },
   "s:12CoreGraphics12CGColorSpaceC9deviceRGBACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -7554,6 +7972,15 @@
    "title": [
     "CGColorSpace",
     "deviceRGB"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC9displayP3ACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let displayP3: CGColorSpace",
+   "title": [
+    "CGColorSpace",
+    "displayP3"
    ]
   },
   "s:12CoreGraphics12CGTextAscentyS2dF": {
@@ -7778,6 +8205,193 @@
     "swapCount"
    ]
   },
+  "s:12CoreGraphics13CGMutablePathC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CGMutablePath",
+   "title": [
+    "CGMutablePath"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC03addD0_9transformyAA6CGPathC_AA17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addPath(_ path: CGPath, transform: CGAffineTransform)",
+   "title": [
+    "CGMutablePath",
+    "addPath(_:transform:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC03addD0yyAA6CGPathCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addPath(_ path: CGPath)",
+   "title": [
+    "CGMutablePath",
+    "addPath(_:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC10addEllipse2in9transformyAA6CGRectV_AA17CGAffineTransformVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addEllipse(in rect: CGRect, transform: CGAffineTransform?)",
+   "title": [
+    "CGMutablePath",
+    "addEllipse(in:transform:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC10addEllipse2inyAA6CGRectV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addEllipse(in rect: CGRect)",
+   "title": [
+    "CGMutablePath",
+    "addEllipse(in:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC12addQuadCurve2to7controlyAA7CGPointV_AHtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addQuadCurve(to end: CGPoint, control: CGPoint)",
+   "title": [
+    "CGMutablePath",
+    "addQuadCurve(to:control:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC12closeSubpathyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func closeSubpath()",
+   "title": [
+    "CGMutablePath",
+    "closeSubpath()"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC14addRoundedRect2in11cornerWidth0I6HeightyAA6CGRectV_S2dtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat)",
+   "title": [
+    "CGMutablePath",
+    "addRoundedRect(in:cornerWidth:cornerHeight:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC4move2toyAA7CGPointV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func move(to point: CGPoint)",
+   "title": [
+    "CGMutablePath",
+    "move(to:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC4move3toX1yySd_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func move(toX x: CGFloat, y: CGFloat)",
+   "title": [
+    "CGMutablePath",
+    "move(toX:y:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC6addArc6center6radius10startAngle03endJ09clockwiseyAA7CGPointV_S3dSbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool)",
+   "title": [
+    "CGMutablePath",
+    "addArc(center:radius:startAngle:endAngle:clockwise:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC7addLine2toyAA7CGPointV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addLine(to point: CGPoint)",
+   "title": [
+    "CGMutablePath",
+    "addLine(to:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC7addLine3toX1yySd_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addLine(toX x: CGFloat, y: CGFloat)",
+   "title": [
+    "CGMutablePath",
+    "addLine(toX:y:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC7addRectyyAA6CGRectVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addRect(_ rect: CGRect)",
+   "title": [
+    "CGMutablePath",
+    "addRect(_:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC8addCurve2to8control18control2yAA7CGPointV_A2ItF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint)",
+   "title": [
+    "CGMutablePath",
+    "addCurve(to:control1:control2:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC8addLines7betweenySayAA7CGPointVG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addLines(between points: [CGPoint])",
+   "title": [
+    "CGMutablePath",
+    "addLines(between:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathCACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CGMutablePath",
+    "init()"
+   ]
+  },
+  "s:12CoreGraphics13CGPathElementV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGPathElement",
+   "title": [
+    "CGPathElement"
+   ]
+  },
+  "s:12CoreGraphics13CGPathElementV4type6pointsAcA0cD4TypeO_SayAA7CGPointVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(type: CGPathElementType, points: [CGPoint])",
+   "title": [
+    "CGPathElement",
+    "init(type:points:)"
+   ]
+  },
+  "s:12CoreGraphics13CGPathElementV4typeAA0cD4TypeOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var type: CGPathElementType",
+   "title": [
+    "CGPathElement",
+    "type"
+   ]
+  },
+  "s:12CoreGraphics13CGPathElementV6pointsSayAA7CGPointVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var points: [CGPoint]",
+   "title": [
+    "CGPathElement",
+    "points"
+   ]
+  },
   "s:12CoreGraphics13CGTextDescentyS2dF": {
    "access": "public",
    "kind": "swift.func",
@@ -7928,6 +8542,130 @@
     "init()"
    ]
   },
+  "s:12CoreGraphics17CGPathDrawingModeO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGPathDrawingMode",
+   "title": [
+    "CGPathDrawingMode"
+   ]
+  },
+  "s:12CoreGraphics17CGPathDrawingModeO10fillStrokeyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case fillStroke",
+   "title": [
+    "CGPathDrawingMode",
+    "fillStroke"
+   ]
+  },
+  "s:12CoreGraphics17CGPathDrawingModeO12eoFillStrokeyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eoFillStroke",
+   "title": [
+    "CGPathDrawingMode",
+    "eoFillStroke"
+   ]
+  },
+  "s:12CoreGraphics17CGPathDrawingModeO4fillyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case fill",
+   "title": [
+    "CGPathDrawingMode",
+    "fill"
+   ]
+  },
+  "s:12CoreGraphics17CGPathDrawingModeO6eoFillyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eoFill",
+   "title": [
+    "CGPathDrawingMode",
+    "eoFill"
+   ]
+  },
+  "s:12CoreGraphics17CGPathDrawingModeO6strokeyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case stroke",
+   "title": [
+    "CGPathDrawingMode",
+    "stroke"
+   ]
+  },
+  "s:12CoreGraphics17CGPathDrawingModeO8rawValueACSgs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int32)",
+   "title": [
+    "CGPathDrawingMode",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics17CGPathElementTypeO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGPathElementType",
+   "title": [
+    "CGPathElementType"
+   ]
+  },
+  "s:12CoreGraphics17CGPathElementTypeO11moveToPointyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case moveToPoint",
+   "title": [
+    "CGPathElementType",
+    "moveToPoint"
+   ]
+  },
+  "s:12CoreGraphics17CGPathElementTypeO12closeSubpathyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case closeSubpath",
+   "title": [
+    "CGPathElementType",
+    "closeSubpath"
+   ]
+  },
+  "s:12CoreGraphics17CGPathElementTypeO14addLineToPointyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case addLineToPoint",
+   "title": [
+    "CGPathElementType",
+    "addLineToPoint"
+   ]
+  },
+  "s:12CoreGraphics17CGPathElementTypeO15addCurveToPointyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case addCurveToPoint",
+   "title": [
+    "CGPathElementType",
+    "addCurveToPoint"
+   ]
+  },
+  "s:12CoreGraphics17CGPathElementTypeO19addQuadCurveToPointyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case addQuadCurveToPoint",
+   "title": [
+    "CGPathElementType",
+    "addQuadCurveToPoint"
+   ]
+  },
+  "s:12CoreGraphics17CGPathElementTypeO8rawValueACSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "CGPathElementType",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics19CGDisplayPixelsHighySis6UInt32VF": {
    "access": "public",
    "kind": "swift.func",
@@ -7950,6 +8688,167 @@
    "sig": "func CGBitmapContextCreate(_ data: UnsafeMutableRawPointer?, _ width: Int, _ height: Int, _ bitsPerComponent: Int, _ bytesPerRow: Int, _ space: CGColorSpace?, _ bitmapInfo: UInt32) -> CGContext?",
    "title": [
     "CGBitmapContextCreate(_:_:_:_:_:_:_:)"
+   ]
+  },
+  "s:12CoreGraphics26CGGradientCreateWithColorsyAA0C0CSgAA12CGColorSpaceCSg_SayAA0G0CGSaySdGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGGradientCreateWithColors(_ space: CGColorSpace?, _ colors: [CGColor], _ locations: [CGFloat]?) -> CGGradient?",
+   "title": [
+    "CGGradientCreateWithColors(_:_:_:)"
+   ]
+  },
+  "s:12CoreGraphics35CGGradientCreateWithColorComponentsyAA0C0CSgAA12CGColorSpaceCSg_SaySdGAISgSitF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGGradientCreateWithColorComponents(_ space: CGColorSpace?, _ components: [CGFloat], _ locations: [CGFloat]?, _ count: Int) -> CGGradient?",
+   "title": [
+    "CGGradientCreateWithColorComponents(_:_:_:_:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class CGPath",
+   "title": [
+    "CGPath"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC11boundingBoxAA6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var boundingBox: CGRect { get }",
+   "title": [
+    "CGPath",
+    "boundingBox"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC11mutableCopyAA13CGMutablePathCyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func mutableCopy() -> CGMutablePath",
+   "title": [
+    "CGPath",
+    "mutableCopy()"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC17boundingBoxOfPathAA6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var boundingBoxOfPath: CGRect { get }",
+   "title": [
+    "CGPath",
+    "boundingBoxOfPath"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC4copy16dashingWithPhase7lengthsACSd_SaySdGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(dashingWithPhase phase: CGFloat, lengths: [CGFloat]) -> CGPath",
+   "title": [
+    "CGPath",
+    "copy(dashingWithPhase:lengths:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC4copy17strokingWithWidth7lineCap0H4Join10miterLimitACSd_S2iSdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(strokingWithWidth width: CGFloat, lineCap: Int = 0, lineJoin: Int = 0, miterLimit: CGFloat = 10) -> CGPath",
+   "title": [
+    "CGPath",
+    "copy(strokingWithWidth:lineCap:lineJoin:miterLimit:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC4copyACyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy() -> CGPath",
+   "title": [
+    "CGPath",
+    "copy()"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC5applyyyyAA0C7ElementVXEF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func apply(_ body: (CGPathElement) -> Void)",
+   "title": [
+    "CGPath",
+    "apply(_:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC7ElementV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Element",
+   "title": [
+    "CGPath",
+    "Element"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC7ElementV4typeAA0cD4TypeOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var type: CGPathElementType",
+   "title": [
+    "CGPath",
+    "Element",
+    "type"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC7ElementV6pointsSayAA7CGPointVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var points: [CGPoint]",
+   "title": [
+    "CGPath",
+    "Element",
+    "points"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC7isEmptySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "CGPath",
+    "isEmpty"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC8contains_5using9transformSbAA7CGPointV_SiAA17CGAffineTransformVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ point: CGPoint, using rule: Int = 0, transform: CGAffineTransform? = nil) -> Bool",
+   "title": [
+    "CGPath",
+    "contains(_:using:transform:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC8elementsSayAC7ElementVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var elements: [CGPath.Element]",
+   "title": [
+    "CGPath",
+    "elements"
+   ]
+  },
+  "s:12CoreGraphics6CGPathCACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGPath",
+    "init()"
+   ]
+  },
+  "s:12CoreGraphics6CGPathCyA2Ccfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ other: CGPath)",
+   "title": [
+    "CGPath",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics6CGRectV": {
@@ -8587,6 +9486,15 @@
     "zero"
    ]
   },
+  "s:12CoreGraphics7CGPointV8applyingyAcA17CGAffineTransformVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func applying(_ t: CGAffineTransform) -> CGPoint",
+   "title": [
+    "CGPoint",
+    "applying(_:)"
+   ]
+  },
   "s:12CoreGraphics8CGVectorV": {
    "access": "public",
    "kind": "swift.struct",
@@ -8658,6 +9566,15 @@
     "saveGState()"
    ]
   },
+  "s:12CoreGraphics9CGContextC10setLineCapyyAA06CGLineF0OF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setLineCap(_ cap: CGLineCap)",
+   "title": [
+    "CGContext",
+    "setLineCap(_:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC10setLineCapyySiF": {
    "access": "public",
    "kind": "swift.method",
@@ -8667,6 +9584,15 @@
     "setLineCap(_:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC10strokePathyyAA6CGPathCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func strokePath(_ path: CGPath)",
+   "title": [
+    "CGContext",
+    "strokePath(_:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC10strokePathyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -8674,6 +9600,15 @@
    "title": [
     "CGContext",
     "strokePath()"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC11concatenateyyAA17CGAffineTransformVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func concatenate(_ t: CGAffineTransform)",
+   "title": [
+    "CGContext",
+    "concatenate(_:)"
    ]
   },
   "s:12CoreGraphics9CGContextC11fillEllipse2inyAA6CGRectV_tF": {
@@ -8701,6 +9636,15 @@
    "title": [
     "CGContext",
     "setLineDash(phase:lengths:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC11setLineJoinyyAA06CGLineF0OF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setLineJoin(_ join: CGLineJoin)",
+   "title": [
+    "CGContext",
+    "setLineJoin(_:)"
    ]
   },
   "s:12CoreGraphics9CGContextC11setLineJoinyySiF": {
@@ -8739,6 +9683,15 @@
     "addQuadCurve(to:control:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC12setBlendModeyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setBlendMode(_ mode: Int)",
+   "title": [
+    "CGContext",
+    "setBlendMode(_:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC12setFillColor3red5green4blue5alphaySd_S3dtF": {
    "access": "public",
    "kind": "swift.method",
@@ -8746,6 +9699,24 @@
    "title": [
     "CGContext",
     "setFillColor(red:green:blue:alpha:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC12setFillColor4gray5alphaySd_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setFillColor(gray: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGContext",
+    "setFillColor(gray:alpha:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC12setFillColor_5alphayAA7CGColorC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setFillColor(_ color: CGColor, alpha: CGFloat)",
+   "title": [
+    "CGContext",
+    "setFillColor(_:alpha:)"
    ]
   },
   "s:12CoreGraphics9CGContextC12setFillColoryyAA7CGColorCF": {
@@ -8784,6 +9755,15 @@
     "restoreGState()"
    ]
   },
+  "s:12CoreGraphics9CGContextC13setMiterLimityySdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setMiterLimit(_ v: CGFloat)",
+   "title": [
+    "CGContext",
+    "setMiterLimit(_:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC13strokeEllipse2inyAA6CGRectV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -8800,6 +9780,33 @@
    "title": [
     "CGContext",
     "addRoundedRect(in:cornerWidth:cornerHeight:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC14setStrokeColor3red5green4blue5alphaySd_S3dtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setStrokeColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGContext",
+    "setStrokeColor(red:green:blue:alpha:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC14setStrokeColor4gray5alphaySd_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setStrokeColor(gray: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGContext",
+    "setStrokeColor(gray:alpha:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC14setStrokeColor_5alphayAA7CGColorC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setStrokeColor(_ color: CGColor, alpha: CGFloat)",
+   "title": [
+    "CGContext",
+    "setStrokeColor(_:alpha:)"
    ]
   },
   "s:12CoreGraphics9CGContextC14setStrokeColoryyAA7CGColorCF": {
@@ -8829,6 +9836,24 @@
     "fillRoundedRect(_:cornerRadius:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC15setPatternPhaseyyAA7CGPointVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setPatternPhase(_ phase: CGPoint)",
+   "title": [
+    "CGContext",
+    "setPatternPhase(_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC17setFillColorSpaceyyAA07CGColorG0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setFillColorSpace(_ cs: CGColorSpace)",
+   "title": [
+    "CGContext",
+    "setFillColorSpace(_:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC17strokeRoundedRect_12cornerRadius9lineWidthyAA6CGRectV_S2dtF": {
    "access": "public",
    "kind": "swift.method",
@@ -8856,6 +9881,15 @@
     "drawLinearGradient(colors:locations:start:end:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC18drawLinearGradient_5start3end7optionsyAA10CGGradientC_AA7CGPointVAKSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawLinearGradient(_ gradient: CGGradient, start: CGPoint, end: CGPoint, options: Int = 0)",
+   "title": [
+    "CGContext",
+    "drawLinearGradient(_:start:end:options:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC18drawRadialGradient6colors9locations11startCenter0I6Radius03endJ00lK0ySayAA7CGColorCG_SaySdGAA7CGPointVSdAPSdtF": {
    "access": "public",
    "kind": "swift.method",
@@ -8863,6 +9897,24 @@
    "title": [
     "CGContext",
     "drawRadialGradient(colors:locations:startCenter:startRadius:endCenter:endRadius:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC18drawRadialGradient_11startCenter0G6Radius03endH00jI07optionsyAA10CGGradientC_AA7CGPointVSdAMSdSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawRadialGradient(_ gradient: CGGradient, startCenter: CGPoint, startRadius: CGFloat, endCenter: CGPoint, endRadius: CGFloat, options: Int = 0)",
+   "title": [
+    "CGContext",
+    "drawRadialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC18setShouldAntialiasyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setShouldAntialias(_ v: Bool)",
+   "title": [
+    "CGContext",
+    "setShouldAntialias(_:)"
    ]
   },
   "s:12CoreGraphics9CGContextC18userSpaceTransformAA08CGAffineF0Vvp": {
@@ -8883,6 +9935,51 @@
     "drawAngularGradient(colors:center:radius:startAngle:endAngle:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC19setStrokeColorSpaceyyAA07CGColorG0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setStrokeColorSpace(_ cs: CGColorSpace)",
+   "title": [
+    "CGContext",
+    "setStrokeColorSpace(_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC20endTransparencyLayeryyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func endTransparencyLayer()",
+   "title": [
+    "CGContext",
+    "endTransparencyLayer()"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC21setAllowsAntialiasingyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setAllowsAntialiasing(_ v: Bool)",
+   "title": [
+    "CGContext",
+    "setAllowsAntialiasing(_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC22beginTransparencyLayer13auxiliaryInfoySDySSypGSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginTransparencyLayer(auxiliaryInfo: [String : Any]? = nil)",
+   "title": [
+    "CGContext",
+    "beginTransparencyLayer(auxiliaryInfo:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC3ctmAA17CGAffineTransformVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var ctm: CGAffineTransform { get }",
+   "title": [
+    "CGContext",
+    "ctm"
+   ]
+  },
   "s:12CoreGraphics9CGContextC3opsSayAA0C2OpVGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -8890,6 +9987,24 @@
    "title": [
     "CGContext",
     "ops"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC4clip2to4maskyAA6CGRectV_AA7CGImageCSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func clip(to rect: CGRect, mask: CGImage?)",
+   "title": [
+    "CGContext",
+    "clip(to:mask:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC4clip2toyAA6CGPathC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func clip(to path: CGPath)",
+   "title": [
+    "CGContext",
+    "clip(to:)"
    ]
   },
   "s:12CoreGraphics9CGContextC4clip2toyAA6CGRectV_tF": {
@@ -8901,6 +10016,15 @@
     "clip(to:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC4draw_2in8byTilingyAA7CGImageC_AA6CGRectVSbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool)",
+   "title": [
+    "CGContext",
+    "draw(_:in:byTiling:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC4draw_2inyAA7CGImageC_AA6CGRectVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -8908,6 +10032,24 @@
    "title": [
     "CGContext",
     "draw(_:in:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC4draw_2inyyXl_AA6CGRectVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draw(_ layer: AnyObject, in rect: CGRect)",
+   "title": [
+    "CGContext",
+    "draw(_:in:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC4fill_9blendModeyAA6CGRectV_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(_ rect: CGRect, blendMode: Int)",
+   "title": [
+    "CGContext",
+    "fill(_:blendMode:)"
    ]
   },
   "s:12CoreGraphics9CGContextC4fillyyAA6CGRectVF": {
@@ -8982,6 +10124,15 @@
     "width"
    ]
   },
+  "s:12CoreGraphics9CGContextC6addArc11tangent1End08tangent2G06radiusyAA7CGPointV_AISdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addArc(tangent1End p1: CGPoint, tangent2End p2: CGPoint, radius: CGFloat)",
+   "title": [
+    "CGContext",
+    "addArc(tangent1End:tangent2End:radius:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC6addArc6center6radius10startAngle03endI09clockwiseyAA7CGPointV_S3dSbtF": {
    "access": "public",
    "kind": "swift.method",
@@ -8991,6 +10142,15 @@
     "addArc(center:radius:startAngle:endAngle:clockwise:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC6getCTMAA17CGAffineTransformVyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func getCTM() -> CGAffineTransform",
+   "title": [
+    "CGContext",
+    "getCTM()"
+   ]
+  },
   "s:12CoreGraphics9CGContextC6heightSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -8998,6 +10158,15 @@
    "title": [
     "CGContext",
     "height"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC6rotate2by6aroundySd_AA7CGPointVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rotate(by angle: CGFloat, around point: CGPoint)",
+   "title": [
+    "CGContext",
+    "rotate(by:around:)"
    ]
   },
   "s:12CoreGraphics9CGContextC6rotate2byySd_tF": {
@@ -9034,6 +10203,24 @@
    "title": [
     "CGContext",
     "addLine(toX:y:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC7addPath_9transformyAA6CGPathC_AA17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addPath(_ path: CGPath, transform: CGAffineTransform)",
+   "title": [
+    "CGContext",
+    "addPath(_:transform:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC7addPathyyAA6CGPathCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addPath(_ path: CGPath)",
+   "title": [
+    "CGContext",
+    "addPath(_:)"
    ]
   },
   "s:12CoreGraphics9CGContextC7addRectyyAA6CGRectVF": {
@@ -9081,6 +10268,15 @@
     "clipPath()"
    ]
   },
+  "s:12CoreGraphics9CGContextC8drawPath_4modeyAA6CGPathC_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawPath(_ path: CGPath, mode: Int)",
+   "title": [
+    "CGContext",
+    "drawPath(_:mode:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC8drawText_2at8fontSize5colorySS_AA7CGPointVSdAA7CGColorCtF": {
    "access": "public",
    "kind": "swift.method",
@@ -9097,6 +10293,15 @@
    "title": [
     "CGContext",
     "drawText(_:in:fontSize:color:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC8fillPathyyAA6CGPathCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fillPath(_ path: CGPath)",
+   "title": [
+    "CGContext",
+    "fillPath(_:)"
    ]
   },
   "s:12CoreGraphics9CGContextC8fillPathyyF": {
@@ -9171,6 +10376,176 @@
     "rasterize()"
    ]
   },
+  "s:12CoreGraphics9CGContextC9setShadow6offset4blur5coloryAA6CGSizeV_SdAA7CGColorCSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setShadow(offset: CGSize, blur: CGFloat, color: CGColor?)",
+   "title": [
+    "CGContext",
+    "setShadow(offset:blur:color:)"
+   ]
+  },
+  "s:12CoreGraphics9CGLineCapO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGLineCap",
+   "title": [
+    "CGLineCap"
+   ]
+  },
+  "s:12CoreGraphics9CGLineCapO4buttyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case butt",
+   "title": [
+    "CGLineCap",
+    "butt"
+   ]
+  },
+  "s:12CoreGraphics9CGLineCapO5roundyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case round",
+   "title": [
+    "CGLineCap",
+    "round"
+   ]
+  },
+  "s:12CoreGraphics9CGLineCapO6squareyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case square",
+   "title": [
+    "CGLineCap",
+    "square"
+   ]
+  },
+  "s:12CoreGraphics9CGLineCapO8rawValueACSgs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int32)",
+   "title": [
+    "CGLineCap",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics9CGPatternC4tileAA7CGImageCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let tile: CGImage?",
+   "title": [
+    "CGPattern",
+    "tile"
+   ]
+  },
+  "s:12CoreGraphics9CGPatternC6bounds4tileAcA6CGRectV_AA7CGImageCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(bounds: CGRect, tile: CGImage? = nil)",
+   "title": [
+    "CGPattern",
+    "init(bounds:tile:)"
+   ]
+  },
+  "s:12CoreGraphics9CGPatternC6boundsAA6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let bounds: CGRect",
+   "title": [
+    "CGPattern",
+    "bounds"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC11startRadiusSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let startRadius: CGFloat",
+   "title": [
+    "CGShading",
+    "startRadius"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC3endAA7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let end: CGPoint",
+   "title": [
+    "CGShading",
+    "end"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC4draw2inyAA9CGContextC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draw(in ctx: CGContext)",
+   "title": [
+    "CGShading",
+    "draw(in:)"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC5startAA7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let start: CGPoint",
+   "title": [
+    "CGShading",
+    "start"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC8gradient5start3end0E6Radius0fG08isRadialAcA10CGGradientCSg_AA7CGPointVANS2dSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(gradient: CGGradient?, start: CGPoint, end: CGPoint, startRadius: CGFloat = 0, endRadius: CGFloat = 0, isRadial: Bool = false)",
+   "title": [
+    "CGShading",
+    "init(gradient:start:end:startRadius:endRadius:isRadial:)"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC8gradientAA10CGGradientCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let gradient: CGGradient?",
+   "title": [
+    "CGShading",
+    "gradient"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC8isRadialSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let isRadial: Bool",
+   "title": [
+    "CGShading",
+    "isRadial"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC9endRadiusSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let endRadius: CGFloat",
+   "title": [
+    "CGShading",
+    "endRadius"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics10CGLineJoinO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGLineJoin",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics11CGBlendModeO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGBlendMode",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics11CGContextOpV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -9186,6 +10561,24 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CGAffineTransform",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics17CGPathDrawingModeO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGPathDrawingMode",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics17CGPathElementTypeO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGPathElementType",
     "!=(_:_:)"
    ]
   },
@@ -9223,6 +10616,105 @@
    "title": [
     "CGVector",
     "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics9CGLineCapO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGLineCap",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:12CoreGraphics10CGLineJoinO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CGLineJoin",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:12CoreGraphics11CGBlendModeO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CGBlendMode",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:12CoreGraphics17CGPathDrawingModeO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CGPathDrawingMode",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:12CoreGraphics17CGPathElementTypeO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CGPathElementType",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:12CoreGraphics9CGLineCapO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CGLineCap",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:12CoreGraphics10CGLineJoinO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CGLineJoin",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:12CoreGraphics11CGBlendModeO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CGBlendMode",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:12CoreGraphics17CGPathDrawingModeO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CGPathDrawingMode",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:12CoreGraphics17CGPathElementTypeO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CGPathElementType",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:12CoreGraphics9CGLineCapO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CGLineCap",
+    "hash(into:)"
    ]
   }
  },
@@ -34380,12 +35872,71 @@
   }
  },
  "QuartzCore": {
+  "c:@M@QuartzCore@objc(cs)CAAnimation": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CAAnimation",
+   "title": [
+    "CAAnimation"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAAnimation(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAAnimation",
+    "init()"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAAnimationGroup": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CAAnimationGroup",
+   "title": [
+    "CAAnimationGroup"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAAnimationGroup(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAAnimationGroup",
+    "init()"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CABasicAnimation": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CABasicAnimation",
+   "title": [
+    "CABasicAnimation"
+   ]
+  },
   "c:@M@QuartzCore@objc(cs)CADisplayLink": {
    "access": "public",
    "kind": "swift.class",
    "sig": "@objc(CADisplayLink) class CADisplayLink",
    "title": [
     "CADisplayLink"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAEmitterCell": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "@objc(CAEmitterCell) class CAEmitterCell",
+   "title": [
+    "CAEmitterCell"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAEmitterCell(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAEmitterCell",
+    "init()"
    ]
   },
   "c:@M@QuartzCore@objc(cs)CAEmitterLayer": {
@@ -34396,10 +35947,44 @@
     "CAEmitterLayer"
    ]
   },
-  "c:@M@QuartzCore@objc(cs)CALayer": {
+  "c:@M@QuartzCore@objc(cs)CAEmitterLayer(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAEmitterLayer",
+    "init()"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAGradientLayer": {
    "access": "public",
    "kind": "swift.class",
-   "sig": "@objc(CALayer) class CALayer",
+   "sig": "@objc(CAGradientLayer) class CAGradientLayer",
+   "title": [
+    "CAGradientLayer"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAGradientLayer(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAGradientLayer",
+    "init()"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAKeyframeAnimation": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CAKeyframeAnimation",
+   "title": [
+    "CAKeyframeAnimation"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CALayer": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CALayer",
    "title": [
     "CALayer"
    ]
@@ -34413,6 +35998,65 @@
     "init()"
    ]
   },
+  "c:@M@QuartzCore@objc(cs)CAMediaTimingFunction": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CAMediaTimingFunction",
+   "title": [
+    "CAMediaTimingFunction"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAMetalLayer": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "@objc(CAMetalLayer) class CAMetalLayer",
+   "title": [
+    "CAMetalLayer"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAMetalLayer(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAMetalLayer",
+    "init()"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAPropertyAnimation": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CAPropertyAnimation",
+   "title": [
+    "CAPropertyAnimation"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAPropertyAnimation(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAPropertyAnimation",
+    "init()"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAReplicatorLayer": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "@objc(CAReplicatorLayer) class CAReplicatorLayer",
+   "title": [
+    "CAReplicatorLayer"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CAReplicatorLayer(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAReplicatorLayer",
+    "init()"
+   ]
+  },
   "c:@M@QuartzCore@objc(cs)CAShapeLayer": {
    "access": "public",
    "kind": "swift.class",
@@ -34421,12 +36065,360 @@
     "CAShapeLayer"
    ]
   },
+  "c:@M@QuartzCore@objc(cs)CAShapeLayer(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CAShapeLayer",
+    "init()"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CASpringAnimation": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CASpringAnimation",
+   "title": [
+    "CASpringAnimation"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CATextLayer": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "@objc(CATextLayer) class CATextLayer",
+   "title": [
+    "CATextLayer"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CATextLayer(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CATextLayer",
+    "init()"
+   ]
+  },
   "c:@M@QuartzCore@objc(cs)CATransaction": {
    "access": "public",
    "kind": "swift.class",
    "sig": "@objc(CATransaction) class CATransaction",
    "title": [
     "CATransaction"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CATransition": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class CATransition",
+   "title": [
+    "CATransition"
+   ]
+  },
+  "c:@M@QuartzCore@objc(cs)CATransition(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CATransition",
+    "init()"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC10timeOffsetSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var timeOffset: Double",
+   "title": [
+    "CAAnimation",
+    "timeOffset"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC11repeatCountSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var repeatCount: Double",
+   "title": [
+    "CAAnimation",
+    "repeatCount"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC12autoreversesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var autoreverses: Bool",
+   "title": [
+    "CAAnimation",
+    "autoreverses"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC14timingFunctionAA013CAMediaTimingE0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var timingFunction: CAMediaTimingFunction?",
+   "title": [
+    "CAAnimation",
+    "timingFunction"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC19removedOnCompletionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var removedOnCompletion: Bool",
+   "title": [
+    "CAAnimation",
+    "removedOnCompletion"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC21isRemovedOnCompletionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isRemovedOnCompletion: Bool { get }",
+   "title": [
+    "CAAnimation",
+    "isRemovedOnCompletion"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC5speedSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var speed: Double",
+   "title": [
+    "CAAnimation",
+    "speed"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC5value2atS2d_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func value(at progress: Double) -> Double",
+   "title": [
+    "CAAnimation",
+    "value(at:)"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC7byValueypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var byValue: Any?",
+   "title": [
+    "CAAnimation",
+    "byValue"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC7keyPathSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var keyPath: String?",
+   "title": [
+    "CAAnimation",
+    "keyPath"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC7toValueypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toValue: Any?",
+   "title": [
+    "CAAnimation",
+    "toValue"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC8delegateAA0C8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var delegate: (any CAAnimationDelegate)?",
+   "title": [
+    "CAAnimation",
+    "delegate"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC8durationSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var duration: Double",
+   "title": [
+    "CAAnimation",
+    "duration"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC8isActive2atSbSd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isActive(at t: Double) -> Bool",
+   "title": [
+    "CAAnimation",
+    "isActive(at:)"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC8progress2atS2d_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func progress(at t: Double) -> Double",
+   "title": [
+    "CAAnimation",
+    "progress(at:)"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC9beginTimeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var beginTime: Double",
+   "title": [
+    "CAAnimation",
+    "beginTime"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC9fromValueypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fromValue: Any?",
+   "title": [
+    "CAAnimation",
+    "fromValue"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC11stringValueSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stringValue: String? { get set }",
+   "title": [
+    "CATextLayer",
+    "stringValue"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC13alignmentModeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var alignmentMode: String",
+   "title": [
+    "CATextLayer",
+    "alignmentMode"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC14truncationModeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var truncationMode: String",
+   "title": [
+    "CATextLayer",
+    "truncationMode"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC15foregroundColor0B8Graphics7CGColorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var foregroundColor: CGColor?",
+   "title": [
+    "CATextLayer",
+    "foregroundColor"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC4fontSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var font: String",
+   "title": [
+    "CATextLayer",
+    "font"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC6stringypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var string: Any?",
+   "title": [
+    "CATextLayer",
+    "string"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC7wrappedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: Bool",
+   "title": [
+    "CATextLayer",
+    "wrapped"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC8fontSizeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fontSize: CGFloat",
+   "title": [
+    "CATextLayer",
+    "fontSize"
+   ]
+  },
+  "s:10QuartzCore11CATextLayerC9isWrappedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isWrapped: Bool { get set }",
+   "title": [
+    "CATextLayer",
+    "isWrapped"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC11pixelFormatSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pixelFormat: Int",
+   "title": [
+    "CAMetalLayer",
+    "pixelFormat"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC12drawableSize0B8Graphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var drawableSize: CGSize",
+   "title": [
+    "CAMetalLayer",
+    "drawableSize"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC12nextDrawableyXlSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func nextDrawable() -> AnyObject?",
+   "title": [
+    "CAMetalLayer",
+    "nextDrawable()"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC15framebufferOnlySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var framebufferOnly: Bool",
+   "title": [
+    "CAMetalLayer",
+    "framebufferOnly"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC20maximumDrawableCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maximumDrawableCount: Int",
+   "title": [
+    "CAMetalLayer",
+    "maximumDrawableCount"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC23presentsWithTransactionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var presentsWithTransaction: Bool",
+   "title": [
+    "CAMetalLayer",
+    "presentsWithTransaction"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC6deviceyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var device: AnyObject?",
+   "title": [
+    "CAMetalLayer",
+    "device"
    ]
   },
   "s:10QuartzCore12CAShapeLayerC10pathStringSSvp": {
@@ -34447,6 +36439,78 @@
     "strokeColor"
    ]
   },
+  "s:10QuartzCore12CAShapeLayerC11strokeStartSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var strokeStart: CGFloat",
+   "title": [
+    "CAShapeLayer",
+    "strokeStart"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC13lineDashPhaseSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lineDashPhase: CGFloat",
+   "title": [
+    "CAShapeLayer",
+    "lineDashPhase"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC15lineDashPatternSay10Foundation8NSNumberCGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lineDashPattern: [NSNumber]?",
+   "title": [
+    "CAShapeLayer",
+    "lineDashPattern"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC4path0B8Graphics6CGPathCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var path: CGPath? { get set }",
+   "title": [
+    "CAShapeLayer",
+    "path"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC6cgPath0B8Graphics6CGPathCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var cgPath: CGPath?",
+   "title": [
+    "CAShapeLayer",
+    "cgPath"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC7lineCapSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lineCap: String",
+   "title": [
+    "CAShapeLayer",
+    "lineCap"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC8fillRuleSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fillRule: String",
+   "title": [
+    "CAShapeLayer",
+    "fillRule"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC8lineJoinSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lineJoin: String",
+   "title": [
+    "CAShapeLayer",
+    "lineJoin"
+   ]
+  },
   "s:10QuartzCore12CAShapeLayerC9fillColor0B8Graphics7CGColorCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -34463,6 +36527,169 @@
    "title": [
     "CAShapeLayer",
     "lineWidth"
+   ]
+  },
+  "s:10QuartzCore12CAShapeLayerC9strokeEndSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var strokeEnd: CGFloat",
+   "title": [
+    "CAShapeLayer",
+    "strokeEnd"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC11endProgressSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var endProgress: CGFloat",
+   "title": [
+    "CATransition",
+    "endProgress"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC13startProgressSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var startProgress: CGFloat",
+   "title": [
+    "CATransition",
+    "startProgress"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum TransitionType",
+   "title": [
+    "CATransition",
+    "TransitionType"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO4cubeyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case cube",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "cube"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO4fadeyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case fade",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "fade"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO4pushyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case push",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "push"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO4suckyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case suck",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "suck"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO5slideyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case slide",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "slide"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO6moveInyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case moveIn",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "moveIn"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO6revealyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case reveal",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "reveal"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO6rippleyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ripple",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "ripple"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO7oglFlipyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case oglFlip",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "oglFlip"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC14TransitionTypeO8rawValueAESgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: String)",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC4typeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var type: String",
+   "title": [
+    "CATransition",
+    "type"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC7subtypeSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var subtype: String?",
+   "title": [
+    "CATransition",
+    "subtype"
+   ]
+  },
+  "s:10QuartzCore12CATransitionC9animationACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func animation() -> CATransition",
+   "title": [
+    "CATransition",
+    "animation()"
    ]
   },
   "s:10QuartzCore13CADisplayLinkC07displayD10WithTarget_8selectorACyXlSg_SSSgtFZ": {
@@ -34501,6 +36728,33 @@
     "frameInterval"
    ]
   },
+  "s:10QuartzCore13CADisplayLinkC13isInvalidatedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isInvalidated: Bool",
+   "title": [
+    "CADisplayLink",
+    "isInvalidated"
+   ]
+  },
+  "s:10QuartzCore13CADisplayLinkC15targetTimestampSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var targetTimestamp: Double",
+   "title": [
+    "CADisplayLink",
+    "targetTimestamp"
+   ]
+  },
+  "s:10QuartzCore13CADisplayLinkC24preferredFramesPerSecondSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var preferredFramesPerSecond: Int",
+   "title": [
+    "CADisplayLink",
+    "preferredFramesPerSecond"
+   ]
+  },
   "s:10QuartzCore13CADisplayLinkC3add2toySS_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -34517,6 +36771,33 @@
    "title": [
     "CADisplayLink",
     "fire()"
+   ]
+  },
+  "s:10QuartzCore13CADisplayLinkC4modeSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var mode: String?",
+   "title": [
+    "CADisplayLink",
+    "mode"
+   ]
+  },
+  "s:10QuartzCore13CADisplayLinkC6remove4fromySS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(from mode: String)",
+   "title": [
+    "CADisplayLink",
+    "remove(from:)"
+   ]
+  },
+  "s:10QuartzCore13CADisplayLinkC8durationSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var duration: Double",
+   "title": [
+    "CADisplayLink",
+    "duration"
    ]
   },
   "s:10QuartzCore13CADisplayLinkC8isPausedSbvp": {
@@ -34537,6 +36818,177 @@
     "timestamp"
    ]
   },
+  "s:10QuartzCore13CAEmitterCellC07emitterD0ACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func emitterCell() -> CAEmitterCell",
+   "title": [
+    "CAEmitterCell",
+    "emitterCell()"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC10alphaSpeedSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var alphaSpeed: Float",
+   "title": [
+    "CAEmitterCell",
+    "alphaSpeed"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC10greenRangeSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var greenRange: Float",
+   "title": [
+    "CAEmitterCell",
+    "greenRange"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC10scaleRangeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var scaleRange: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "scaleRange"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC10scaleSpeedSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var scaleSpeed: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "scaleSpeed"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC13emissionRangeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var emissionRange: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "emissionRange"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC13velocityRangeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var velocityRange: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "velocityRange"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC17emissionLongitudeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var emissionLongitude: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "emissionLongitude"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC4nameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var name: String",
+   "title": [
+    "CAEmitterCell",
+    "name"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC4spinSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var spin: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "spin"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC5color0B8Graphics7CGColorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var color: CGColor?",
+   "title": [
+    "CAEmitterCell",
+    "color"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC5scaleSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var scale: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "scale"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC8contents0B8Graphics7CGImageCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var contents: CGImage?",
+   "title": [
+    "CAEmitterCell",
+    "contents"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC8lifetimeSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lifetime: Float",
+   "title": [
+    "CAEmitterCell",
+    "lifetime"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC8redRangeSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var redRange: Float",
+   "title": [
+    "CAEmitterCell",
+    "redRange"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC8velocitySdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var velocity: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "velocity"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC9birthRateSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var birthRate: Float",
+   "title": [
+    "CAEmitterCell",
+    "birthRate"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC9blueRangeSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var blueRange: Float",
+   "title": [
+    "CAEmitterCell",
+    "blueRange"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC9spinRangeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var spinRange: CGFloat",
+   "title": [
+    "CAEmitterCell",
+    "spinRange"
+   ]
+  },
   "s:10QuartzCore13CATransactionC14disableActionsSbvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -34544,6 +36996,15 @@
    "title": [
     "CATransaction",
     "disableActions"
+   ]
+  },
+  "s:10QuartzCore13CATransactionC15completionBlockyycSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var completionBlock: (() -> Void)?",
+   "title": [
+    "CATransaction",
+    "completionBlock"
    ]
   },
   "s:10QuartzCore13CATransactionC17animationDurationSdvpZ": {
@@ -34564,6 +37025,15 @@
     "setDisableActions(_:)"
    ]
   },
+  "s:10QuartzCore13CATransactionC18setCompletionBlockyyyycSgFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func setCompletionBlock(_ b: (() -> Void)?)",
+   "title": [
+    "CATransaction",
+    "setCompletionBlock(_:)"
+   ]
+  },
   "s:10QuartzCore13CATransactionC20setAnimationDurationyySdFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -34582,6 +37052,15 @@
     "begin()"
    ]
   },
+  "s:10QuartzCore13CATransactionC5flushyyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func flush()",
+   "title": [
+    "CATransaction",
+    "flush()"
+   ]
+  },
   "s:10QuartzCore13CATransactionC6commityyFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -34591,6 +37070,212 @@
     "commit()"
    ]
   },
+  "s:10QuartzCore13CATransform3DV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CATransform3D",
+   "title": [
+    "CATransform3D"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV10isIdentitySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isIdentity: Bool { get }",
+   "title": [
+    "CATransform3D",
+    "isIdentity"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m113m123m133m143m213m223m233m243m313m323m333m343m413m423m433m44ACSd_S15dtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(m11: CGFloat, m12: CGFloat, m13: CGFloat, m14: CGFloat, m21: CGFloat, m22: CGFloat, m23: CGFloat, m24: CGFloat, m31: CGFloat, m32: CGFloat, m33: CGFloat, m34: CGFloat, m41: CGFloat, m42: CGFloat, m43: CGFloat, m44: CGFloat)",
+   "title": [
+    "CATransform3D",
+    "init(m11:m12:m13:m14:m21:m22:m23:m24:m31:m32:m33:m34:m41:m42:m43:m44:)"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m11Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m11: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m11"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m12Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m12: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m12"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m13Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m13: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m13"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m14Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m14: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m14"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m21Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m21: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m21"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m22Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m22: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m22"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m23Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m23: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m23"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m24Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m24: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m24"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m31Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m31: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m31"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m32Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m32: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m32"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m33Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m33: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m33"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m34Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m34: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m34"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m41Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m41: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m41"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m42Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m42: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m42"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m43Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m43: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m43"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DV3m44Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m44: CGFloat",
+   "title": [
+    "CATransform3D",
+    "m44"
+   ]
+  },
+  "s:10QuartzCore13CATransform3DVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CATransform3D",
+    "init()"
+   ]
+  },
+  "s:10QuartzCore14CAEmitterLayerC10renderModeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var renderMode: String",
+   "title": [
+    "CAEmitterLayer",
+    "renderMode"
+   ]
+  },
+  "s:10QuartzCore14CAEmitterLayerC11emitterModeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var emitterMode: String",
+   "title": [
+    "CAEmitterLayer",
+    "emitterMode"
+   ]
+  },
+  "s:10QuartzCore14CAEmitterLayerC12emitterShapeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var emitterShape: String",
+   "title": [
+    "CAEmitterLayer",
+    "emitterShape"
+   ]
+  },
   "s:10QuartzCore14CAEmitterLayerC15emitterPosition0B8Graphics7CGPointVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -34598,6 +37283,569 @@
    "title": [
     "CAEmitterLayer",
     "emitterPosition"
+   ]
+  },
+  "s:10QuartzCore14CAEmitterLayerC9birthRateSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var birthRate: Float",
+   "title": [
+    "CAEmitterLayer",
+    "birthRate"
+   ]
+  },
+  "s:10QuartzCore15CAGradientLayerC10startPoint0B8Graphics7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var startPoint: CGPoint",
+   "title": [
+    "CAGradientLayer",
+    "startPoint"
+   ]
+  },
+  "s:10QuartzCore15CAGradientLayerC4typeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var type: String",
+   "title": [
+    "CAGradientLayer",
+    "type"
+   ]
+  },
+  "s:10QuartzCore15CAGradientLayerC6colorsSay0B8Graphics7CGColorCGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var colors: [CGColor]?",
+   "title": [
+    "CAGradientLayer",
+    "colors"
+   ]
+  },
+  "s:10QuartzCore15CAGradientLayerC8endPoint0B8Graphics7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var endPoint: CGPoint",
+   "title": [
+    "CAGradientLayer",
+    "endPoint"
+   ]
+  },
+  "s:10QuartzCore15CAGradientLayerC9locationsSay10Foundation8NSNumberCGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locations: [NSNumber]?",
+   "title": [
+    "CAGradientLayer",
+    "locations"
+   ]
+  },
+  "s:10QuartzCore16CAAnimationGroupC10animationsSayAA0C0CGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var animations: [CAAnimation]",
+   "title": [
+    "CAAnimationGroup",
+    "animations"
+   ]
+  },
+  "s:10QuartzCore16CAAnimationGroupC5value2atS2d_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "override func value(at progress: Double) -> Double",
+   "title": [
+    "CAAnimationGroup",
+    "value(at:)"
+   ]
+  },
+  "s:10QuartzCore16CABasicAnimationC9animation11withKeyPath9fromValue02toJ0ACSS_ypSgAHtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func animation(withKeyPath path: String, fromValue: Any?, toValue: Any?) -> CABasicAnimation",
+   "title": [
+    "CABasicAnimation",
+    "animation(withKeyPath:fromValue:toValue:)"
+   ]
+  },
+  "s:10QuartzCore16CABasicAnimationC9animation11withKeyPathAA010CAPropertyD0CSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "override class func animation(withKeyPath path: String) -> CAPropertyAnimation",
+   "title": [
+    "CABasicAnimation",
+    "animation(withKeyPath:)"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC13instanceColor0B8Graphics7CGColorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceColor: CGColor?",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceColor"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC13instanceCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceCount: Int",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceCount"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC13instanceDelaySdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceDelay: Double",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceDelay"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC17instanceRedOffsetSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceRedOffset: Float",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceRedOffset"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC17instanceTransformAA13CATransform3DVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceTransform: CATransform3D",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceTransform"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC18instanceBlueOffsetSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceBlueOffset: Float",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceBlueOffset"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC19instanceAlphaOffsetSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceAlphaOffset: Float",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceAlphaOffset"
+   ]
+  },
+  "s:10QuartzCore17CAReplicatorLayerC19instanceGreenOffsetSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var instanceGreenOffset: Float",
+   "title": [
+    "CAReplicatorLayer",
+    "instanceGreenOffset"
+   ]
+  },
+  "s:10QuartzCore17CASpringAnimationC15initialVelocitySdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var initialVelocity: CGFloat",
+   "title": [
+    "CASpringAnimation",
+    "initialVelocity"
+   ]
+  },
+  "s:10QuartzCore17CASpringAnimationC16settlingDurationSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var settlingDuration: Double { get }",
+   "title": [
+    "CASpringAnimation",
+    "settlingDuration"
+   ]
+  },
+  "s:10QuartzCore17CASpringAnimationC4massSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var mass: CGFloat",
+   "title": [
+    "CASpringAnimation",
+    "mass"
+   ]
+  },
+  "s:10QuartzCore17CASpringAnimationC7dampingSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var damping: CGFloat",
+   "title": [
+    "CASpringAnimation",
+    "damping"
+   ]
+  },
+  "s:10QuartzCore17CASpringAnimationC9animation11withKeyPathAA010CAPropertyD0CSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "override class func animation(withKeyPath path: String) -> CAPropertyAnimation",
+   "title": [
+    "CASpringAnimation",
+    "animation(withKeyPath:)"
+   ]
+  },
+  "s:10QuartzCore17CASpringAnimationC9stiffnessSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stiffness: CGFloat",
+   "title": [
+    "CASpringAnimation",
+    "stiffness"
+   ]
+  },
+  "s:10QuartzCore18CATransform3DScaleyAA0C1DVAD_S3dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DScale(_ t: CATransform3D, _ sx: CGFloat, _ sy: CGFloat, _ sz: CGFloat) -> CATransform3D",
+   "title": [
+    "CATransform3DScale(_:_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore19CAAnimationDelegateP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol CAAnimationDelegate : AnyObject",
+   "title": [
+    "CAAnimationDelegate"
+   ]
+  },
+  "s:10QuartzCore19CAAnimationDelegateP16animationDidStop_8finishedyAA0C0C_SbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func animationDidStop(_ anim: CAAnimation, finished flag: Bool)",
+   "title": [
+    "CAAnimationDelegate",
+    "animationDidStop(_:finished:)"
+   ]
+  },
+  "s:10QuartzCore19CAAnimationDelegateP17animationDidStartyyAA0C0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func animationDidStart(_ anim: CAAnimation)",
+   "title": [
+    "CAAnimationDelegate",
+    "animationDidStart(_:)"
+   ]
+  },
+  "s:10QuartzCore19CAKeyframeAnimationC15calculationModeSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var calculationMode: String",
+   "title": [
+    "CAKeyframeAnimation",
+    "calculationMode"
+   ]
+  },
+  "s:10QuartzCore19CAKeyframeAnimationC4path0B8Graphics6CGPathCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var path: CGPath?",
+   "title": [
+    "CAKeyframeAnimation",
+    "path"
+   ]
+  },
+  "s:10QuartzCore19CAKeyframeAnimationC5value2atS2d_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "override func value(at progress: Double) -> Double",
+   "title": [
+    "CAKeyframeAnimation",
+    "value(at:)"
+   ]
+  },
+  "s:10QuartzCore19CAKeyframeAnimationC6valuesSayypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var values: [Any]",
+   "title": [
+    "CAKeyframeAnimation",
+    "values"
+   ]
+  },
+  "s:10QuartzCore19CAKeyframeAnimationC8keyTimesSaySdGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var keyTimes: [Double]?",
+   "title": [
+    "CAKeyframeAnimation",
+    "keyTimes"
+   ]
+  },
+  "s:10QuartzCore19CAKeyframeAnimationC9animation11withKeyPath6valuesACSS_SayypGtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func animation(withKeyPath path: String, values: [Any]) -> CAKeyframeAnimation",
+   "title": [
+    "CAKeyframeAnimation",
+    "animation(withKeyPath:values:)"
+   ]
+  },
+  "s:10QuartzCore19CAKeyframeAnimationC9animation11withKeyPathAA010CAPropertyD0CSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "override class func animation(withKeyPath path: String) -> CAPropertyAnimation",
+   "title": [
+    "CAKeyframeAnimation",
+    "animation(withKeyPath:)"
+   ]
+  },
+  "s:10QuartzCore19CAPropertyAnimationC10isAdditiveSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isAdditive: Bool",
+   "title": [
+    "CAPropertyAnimation",
+    "isAdditive"
+   ]
+  },
+  "s:10QuartzCore19CAPropertyAnimationC12isCumulativeSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isCumulative: Bool",
+   "title": [
+    "CAPropertyAnimation",
+    "isCumulative"
+   ]
+  },
+  "s:10QuartzCore19CAPropertyAnimationC9animation11withKeyPathACSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func animation(withKeyPath path: String) -> CAPropertyAnimation",
+   "title": [
+    "CAPropertyAnimation",
+    "animation(withKeyPath:)"
+   ]
+  },
+  "s:10QuartzCore19CATransform3DConcatyAA0C1DVAD_ADtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DConcat(_ a: CATransform3D, _ b: CATransform3D) -> CATransform3D",
+   "title": [
+    "CATransform3DConcat(_:_:)"
+   ]
+  },
+  "s:10QuartzCore19CATransform3DRotateyAA0C1DVAD_S4dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DRotate(_ t: CATransform3D, _ angle: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D",
+   "title": [
+    "CATransform3DRotate(_:_:_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC13controlPointsSd_S3dtvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var controlPoints: (CGFloat, CGFloat, CGFloat, CGFloat)",
+   "title": [
+    "CAMediaTimingFunction",
+    "controlPoints"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC13controlPoints___ACSd_S3dtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(controlPoints c1x: CGFloat, _ c1y: CGFloat, _ c2x: CGFloat, _ c2y: CGFloat)",
+   "title": [
+    "CAMediaTimingFunction",
+    "init(controlPoints:_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC4nameAA0cdE4NameOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let name: CAMediaTimingFunctionName",
+   "title": [
+    "CAMediaTimingFunction",
+    "name"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC4nameAcA0cdE4NameO_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(name: CAMediaTimingFunctionName)",
+   "title": [
+    "CAMediaTimingFunction",
+    "init(name:)"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC5value2atS2d_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func value(at t: Double) -> Double",
+   "title": [
+    "CAMediaTimingFunction",
+    "value(at:)"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC8function17withControlPoints___ACSd_S3dtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func function(withControlPoints c1x: CGFloat, _ c1y: CGFloat, _ c2x: CGFloat, _ c2y: CGFloat) -> CAMediaTimingFunction",
+   "title": [
+    "CAMediaTimingFunction",
+    "function(withControlPoints:_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC8function8withNameAcA0cdeH0O_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func function(withName name: CAMediaTimingFunctionName) -> CAMediaTimingFunction",
+   "title": [
+    "CAMediaTimingFunction",
+    "function(withName:)"
+   ]
+  },
+  "s:10QuartzCore21CATransform3DIdentityAA0C1DVvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let CATransform3DIdentity: CATransform3D",
+   "title": [
+    "CATransform3DIdentity"
+   ]
+  },
+  "s:10QuartzCore22CATransform3DMakeScaleyAA0C1DVSd_S2dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DMakeScale(_ sx: CGFloat, _ sy: CGFloat, _ sz: CGFloat) -> CATransform3D",
+   "title": [
+    "CATransform3DMakeScale(_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore22CATransform3DTranslateyAA0C1DVAD_S3dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DTranslate(_ t: CATransform3D, _ tx: CGFloat, _ ty: CGFloat, _ tz: CGFloat) -> CATransform3D",
+   "title": [
+    "CATransform3DTranslate(_:_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore24CAKeyframeAnimationValueV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CAKeyframeAnimationValue",
+   "title": [
+    "CAKeyframeAnimationValue"
+   ]
+  },
+  "s:10QuartzCore24CAKeyframeAnimationValueV5valueypvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: Any",
+   "title": [
+    "CAKeyframeAnimationValue",
+    "value"
+   ]
+  },
+  "s:10QuartzCore24CAKeyframeAnimationValueV7keyTimeSdSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var keyTime: Double?",
+   "title": [
+    "CAKeyframeAnimationValue",
+    "keyTime"
+   ]
+  },
+  "s:10QuartzCore25CAMediaTimingFunctionNameO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CAMediaTimingFunctionName",
+   "title": [
+    "CAMediaTimingFunctionName"
+   ]
+  },
+  "s:10QuartzCore25CAMediaTimingFunctionNameO13easeInEaseOutyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case easeInEaseOut",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "easeInEaseOut"
+   ]
+  },
+  "s:10QuartzCore25CAMediaTimingFunctionNameO6easeInyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case easeIn",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "easeIn"
+   ]
+  },
+  "s:10QuartzCore25CAMediaTimingFunctionNameO6linearyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case linear",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "linear"
+   ]
+  },
+  "s:10QuartzCore25CAMediaTimingFunctionNameO7defaultyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case `default`",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "default"
+   ]
+  },
+  "s:10QuartzCore25CAMediaTimingFunctionNameO7easeOutyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case easeOut",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "easeOut"
+   ]
+  },
+  "s:10QuartzCore25CAMediaTimingFunctionNameO8rawValueACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: String)",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10QuartzCore25CATransform3DMakeRotationyAA0C1DVSd_S3dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DMakeRotation(_ angle: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D",
+   "title": [
+    "CATransform3DMakeRotation(_:_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore28CATransform3DMakeTranslationyAA0C1DVSd_S2dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DMakeTranslation(_ tx: CGFloat, _ ty: CGFloat, _ tz: CGFloat) -> CATransform3D",
+   "title": [
+    "CATransform3DMakeTranslation(_:_:_:)"
+   ]
+  },
+  "s:10QuartzCore31CATransform3DGetAffineTransformy0B8Graphics08CGAffineF0VAA0C1DVF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DGetAffineTransform(_ t: CATransform3D) -> CGAffineTransform",
+   "title": [
+    "CATransform3DGetAffineTransform(_:)"
+   ]
+  },
+  "s:10QuartzCore32CATransform3DMakeAffineTransformyAA0C1DV0B8Graphics08CGAffineF0VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CATransform3DMakeAffineTransform(_ a: CGAffineTransform) -> CATransform3D",
+   "title": [
+    "CATransform3DMakeAffineTransform(_:)"
    ]
   },
   "s:10QuartzCore7CALayerC10superlayerACSgvp": {
@@ -34627,6 +37875,33 @@
     "anchorPoint"
    ]
   },
+  "s:10QuartzCore7CALayerC11borderColor0B8Graphics7CGColorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var borderColor: CGColor?",
+   "title": [
+    "CALayer",
+    "borderColor"
+   ]
+  },
+  "s:10QuartzCore7CALayerC11borderWidthSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var borderWidth: CGFloat",
+   "title": [
+    "CALayer",
+    "borderWidth"
+   ]
+  },
+  "s:10QuartzCore7CALayerC11shadowColor0B8Graphics7CGColorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var shadowColor: CGColor?",
+   "title": [
+    "CALayer",
+    "shadowColor"
+   ]
+  },
   "s:10QuartzCore7CALayerC12cornerRadiusSdvp": {
    "access": "public",
    "kind": "swift.property",
@@ -34634,6 +37909,60 @@
    "title": [
     "CALayer",
     "cornerRadius"
+   ]
+  },
+  "s:10QuartzCore7CALayerC12presentationACSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var presentation: CALayer?",
+   "title": [
+    "CALayer",
+    "presentation"
+   ]
+  },
+  "s:10QuartzCore7CALayerC12shadowOffset0B8Graphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var shadowOffset: CGSize",
+   "title": [
+    "CALayer",
+    "shadowOffset"
+   ]
+  },
+  "s:10QuartzCore7CALayerC12shadowRadiusSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var shadowRadius: CGFloat",
+   "title": [
+    "CALayer",
+    "shadowRadius"
+   ]
+  },
+  "s:10QuartzCore7CALayerC13animatedValue10forKeyPath2at4baseSdSS_S2dtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func animatedValue(forKeyPath key: String, at time: Double, base: Double) -> Double",
+   "title": [
+    "CALayer",
+    "animatedValue(forKeyPath:at:base:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC13animationKeysSaySSGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var animationKeys: [String]",
+   "title": [
+    "CALayer",
+    "animationKeys"
+   ]
+  },
+  "s:10QuartzCore7CALayerC13animationListSDySSAA11CAAnimationCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var animationList: [String : CAAnimation]",
+   "title": [
+    "CALayer",
+    "animationList"
    ]
   },
   "s:10QuartzCore7CALayerC13masksToBoundsSbvp": {
@@ -34645,6 +37974,60 @@
     "masksToBounds"
    ]
   },
+  "s:10QuartzCore7CALayerC13shadowOpacitySfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var shadowOpacity: Float",
+   "title": [
+    "CALayer",
+    "shadowOpacity"
+   ]
+  },
+  "s:10QuartzCore7CALayerC14animationClockSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var animationClock: Double",
+   "title": [
+    "CALayer",
+    "animationClock"
+   ]
+  },
+  "s:10QuartzCore7CALayerC14currentOpacity2atS2d_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func currentOpacity(at time: Double) -> Double",
+   "title": [
+    "CALayer",
+    "currentOpacity(at:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC14insertSublayer_2atyAC_s6UInt32VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insertSublayer(_ layer: CALayer, at index: UInt32)",
+   "title": [
+    "CALayer",
+    "insertSublayer(_:at:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC14insertSublayer_5aboveyAC_ACSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insertSublayer(_ layer: CALayer, above sibling: CALayer?)",
+   "title": [
+    "CALayer",
+    "insertSublayer(_:above:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC14insertSublayer_5belowyAC_ACSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insertSublayer(_ layer: CALayer, below sibling: CALayer?)",
+   "title": [
+    "CALayer",
+    "insertSublayer(_:below:)"
+   ]
+  },
   "s:10QuartzCore7CALayerC14layoutIfNeededyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -34652,6 +38035,15 @@
    "title": [
     "CALayer",
     "layoutIfNeeded()"
+   ]
+  },
+  "s:10QuartzCore7CALayerC14setNeedsLayoutyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setNeedsLayout()",
+   "title": [
+    "CALayer",
+    "setNeedsLayout()"
    ]
   },
   "s:10QuartzCore7CALayerC15backgroundColor0B8Graphics7CGColorCSgvp": {
@@ -34663,6 +38055,15 @@
     "backgroundColor"
    ]
   },
+  "s:10QuartzCore7CALayerC15contentsGravitySSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var contentsGravity: String",
+   "title": [
+    "CALayer",
+    "contentsGravity"
+   ]
+  },
   "s:10QuartzCore7CALayerC15displayIfNeededyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -34670,6 +38071,15 @@
    "title": [
     "CALayer",
     "displayIfNeeded()"
+   ]
+  },
+  "s:10QuartzCore7CALayerC15removeAnimation6forKeyySS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeAnimation(forKey key: String)",
+   "title": [
+    "CALayer",
+    "removeAnimation(forKey:)"
    ]
   },
   "s:10QuartzCore7CALayerC15setNeedsDisplayyyF": {
@@ -34681,6 +38091,24 @@
     "setNeedsDisplay()"
    ]
   },
+  "s:10QuartzCore7CALayerC16currentTransform2at0B8Graphics08CGAffineE0VSd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func currentTransform(at time: Double) -> CGAffineTransform",
+   "title": [
+    "CALayer",
+    "currentTransform(at:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC17isGeometryFlippedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isGeometryFlipped: Bool",
+   "title": [
+    "CALayer",
+    "isGeometryFlipped"
+   ]
+  },
   "s:10QuartzCore7CALayerC18removeAllSublayersyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -34690,6 +38118,15 @@
     "removeAllSublayers()"
    ]
   },
+  "s:10QuartzCore7CALayerC19removeAllAnimationsyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeAllAnimations()",
+   "title": [
+    "CALayer",
+    "removeAllAnimations()"
+   ]
+  },
   "s:10QuartzCore7CALayerC20removeFromSuperlayeryyF": {
    "access": "public",
    "kind": "swift.method",
@@ -34697,6 +38134,33 @@
    "title": [
     "CALayer",
     "removeFromSuperlayer()"
+   ]
+  },
+  "s:10QuartzCore7CALayerC22allowsEdgeAntialiasingSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowsEdgeAntialiasing: Bool",
+   "title": [
+    "CALayer",
+    "allowsEdgeAntialiasing"
+   ]
+  },
+  "s:10QuartzCore7CALayerC3add_6forKey10completionyAA11CAAnimationC_SSSgyycSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ anim: CAAnimation, forKey key: String?, completion: (() -> Void)?)",
+   "title": [
+    "CALayer",
+    "add(_:forKey:completion:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC3add_6forKeyyAA11CAAnimationC_SSSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ anim: CAAnimation, forKey key: String?)",
+   "title": [
+    "CALayer",
+    "add(_:forKey:)"
    ]
   },
   "s:10QuartzCore7CALayerC4nameSSvp": {
@@ -34711,10 +38175,28 @@
   "s:10QuartzCore7CALayerC5frame0B8Graphics6CGRectVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var frame: CGRect",
+   "sig": "var frame: CGRect { get set }",
    "title": [
     "CALayer",
     "frame"
+   ]
+  },
+  "s:10QuartzCore7CALayerC5speedSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var speed: Float",
+   "title": [
+    "CALayer",
+    "speed"
+   ]
+  },
+  "s:10QuartzCore7CALayerC6action6forKeyAA8CAAction_pSgSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func action(forKey key: String) -> (any CAAction)?",
+   "title": [
+    "CALayer",
+    "action(forKey:)"
    ]
   },
   "s:10QuartzCore7CALayerC6bounds0B8Graphics6CGRectVvp": {
@@ -34726,6 +38208,15 @@
     "bounds"
    ]
   },
+  "s:10QuartzCore7CALayerC6render2in2aty0B8Graphics9CGContextC_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func render(in ctx: CGContext, at time: Double)",
+   "title": [
+    "CALayer",
+    "render(in:at:)"
+   ]
+  },
   "s:10QuartzCore7CALayerC6render2iny0B8Graphics9CGContextC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -34735,13 +38226,49 @@
     "render(in:)"
    ]
   },
-  "s:10QuartzCore7CALayerC7opacitySdvp": {
+  "s:10QuartzCore7CALayerC7actionsSDySSAA11CAAnimationCGvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var opacity: CGFloat",
+   "sig": "var actions: [String : CAAnimation]",
+   "title": [
+    "CALayer",
+    "actions"
+   ]
+  },
+  "s:10QuartzCore7CALayerC7advance2toySd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func advance(to time: Double)",
+   "title": [
+    "CALayer",
+    "advance(to:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC7opacitySfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var opacity: Float",
    "title": [
     "CALayer",
     "opacity"
+   ]
+  },
+  "s:10QuartzCore7CALayerC8contents0B8Graphics7CGImageCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var contents: CGImage?",
+   "title": [
+    "CALayer",
+    "contents"
+   ]
+  },
+  "s:10QuartzCore7CALayerC8delegateyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: AnyObject?",
+   "title": [
+    "CALayer",
+    "delegate"
    ]
   },
   "s:10QuartzCore7CALayerC8isHiddenSbvp": {
@@ -34753,6 +38280,15 @@
     "isHidden"
    ]
   },
+  "s:10QuartzCore7CALayerC8isOpaqueSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isOpaque: Bool",
+   "title": [
+    "CALayer",
+    "isOpaque"
+   ]
+  },
   "s:10QuartzCore7CALayerC8position0B8Graphics7CGPointVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -34760,6 +38296,24 @@
    "title": [
     "CALayer",
     "position"
+   ]
+  },
+  "s:10QuartzCore7CALayerC9animation6forKeyAA11CAAnimationCSgSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func animation(forKey key: String) -> CAAnimation?",
+   "title": [
+    "CALayer",
+    "animation(forKey:)"
+   ]
+  },
+  "s:10QuartzCore7CALayerC9beginTimeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var beginTime: Double",
+   "title": [
+    "CALayer",
+    "beginTime"
    ]
   },
   "s:10QuartzCore7CALayerC9sublayersSayACGvp": {
@@ -34778,6 +38332,98 @@
    "title": [
     "CALayer",
     "transform"
+   ]
+  },
+  "s:10QuartzCore7CALayerC9zPositionSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var zPosition: CGFloat",
+   "title": [
+    "CALayer",
+    "zPosition"
+   ]
+  },
+  "s:10QuartzCore8CAActionP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol CAAction",
+   "title": [
+    "CAAction"
+   ]
+  },
+  "s:10QuartzCore8CAActionP3run6forKey6object9argumentsySS_yXlSDySSypGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func run(forKey event: String, object: AnyObject, arguments: [String : Any]?)",
+   "title": [
+    "CAAction",
+    "run(forKey:object:arguments:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10QuartzCore12CATransitionC14TransitionTypeO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10QuartzCore13CATransform3DV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CATransform3D",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10QuartzCore25CAMediaTimingFunctionNameO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10QuartzCore12CATransitionC14TransitionTypeO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10QuartzCore25CAMediaTimingFunctionNameO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10QuartzCore12CATransitionC14TransitionTypeO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CATransition",
+    "TransitionType",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10QuartzCore25CAMediaTimingFunctionNameO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CAMediaTimingFunctionName",
+    "hash(into:)"
    ]
   }
  },
