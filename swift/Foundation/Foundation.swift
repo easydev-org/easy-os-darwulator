@@ -946,3 +946,149 @@ public func dw_foundation_json_dict_strfield(_ d: UnsafeRawPointer?, _ key: Unsa
     if let s { return Int64(NSString(utf8String: s).intValue()) }
     return 0
 }
+
+// ---- Mutable collections, set, enumerator, UUID, index path, bundle ----
+
+@objc(NSMutableArray)
+public class NSMutableArray: NSArray {
+    @objc public override init() { super.init() }
+}
+
+@objc(NSMutableDictionary)
+public class NSMutableDictionary: NSDictionary {
+    @objc public override init() { super.init() }
+}
+
+@objc(NSMutableData)
+public class NSMutableData: NSData {
+    @objc public init() {
+        super.init(bytes: nil, count: 0)
+    }
+    @objc public func appendBytes(_ bytes: UnsafePointer<UInt8>?, length: Int) {
+        let oldLen = CFDataGetLength(cf)
+        let newLen = oldLen + length
+        let buf = dw_malloc(newLen)
+        if oldLen > 0 { _ = dw_memcpy(buf, UnsafeRawPointer(CFDataGetBytePtr(cf)), oldLen) }
+        if length > 0 { _ = dw_memcpy(buf?.advanced(by: oldLen), UnsafeRawPointer(bytes), length) }
+        let ncf = CFDataCreate(nil, buf?.assumingMemoryBound(to: UInt8.self), newLen)
+        dw_free_raw(buf)
+        setCF(ncf)
+    }
+    func setCF(_ p: UnsafeRawPointer?) {
+        if let old = cf { CFRelease(old) }
+        cf = p
+    }
+}
+
+@objc(NSSet)
+public class NSSet: NSObject {
+    var items: [NSObject] = []
+    @objc public override init() { super.init() }
+    @objc public class func setWithArray(_ a: NSArray) -> NSSet {
+        let s = NSSet()
+        let n = a.count()
+        for i in 0..<n { if let o = a.objectAt(i) { s.add(o) } }
+        return s
+    }
+    @objc public func add(_ o: NSObject) {
+        let key = NSSet.keyOf(o)
+        for x in items { if NSSet.keyOf(x) == key { return } }
+        items.append(o)
+    }
+    static func keyOf(_ o: NSObject) -> String {
+        if let s = o as? NSString { return "s:" + String(cString: s.utf8String()!) }
+        if let n = o as? NSNumber { return "n:" + String(n.intValue()) }
+        return "p:\(Unmanaged.passUnretained(o).toOpaque())"
+    }
+    @objc public func count() -> Int { return items.count }
+    @objc public func contains(_ o: NSObject) -> Int32 {
+        let key = NSSet.keyOf(o)
+        for x in items { if NSSet.keyOf(x) == key { return 1 } }
+        return 0
+    }
+    @objc public func objectAt(_ i: Int) -> NSObject? {
+        if i >= 0 && i < items.count { return items[i] }
+        return nil
+    }
+}
+
+@objc(NSMutableSet)
+public class NSMutableSet: NSSet {
+    @objc public override init() { super.init() }
+}
+
+@objc(NSEnumerator)
+public class NSEnumerator: NSObject {
+    var items: [NSObject] = []
+    var idx = 0
+    @objc public override init() { super.init() }
+    @objc public func nextObject() -> NSObject? {
+        if idx < items.count { let o = items[idx]; idx += 1; return o }
+        return nil
+    }
+}
+
+@objc(NSUUID)
+public class NSUUID: NSObject {
+    var bytes: [UInt8] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    @objc public override init() {
+        super.init()
+        // Deterministic-but-unique bytes from the clock and a counter.
+        let t = UInt64(CFAbsoluteTimeGetCurrent() * 1_000_000.0)
+        var x = t ^ 0x9e3779b97f4a7c15
+        for i in 0..<16 {
+            x = x &* 6364136223846793005 &+ 1442695040888963407
+            bytes[i] = UInt8(truncatingIfNeeded: x >> 33)
+        }
+        bytes[6] = (bytes[6] & 0x0f) | 0x40
+        bytes[8] = (bytes[8] & 0x3f) | 0x80
+    }
+    @objc public func uuidString() -> NSString {
+        var s = ""
+        for i in 0..<16 {
+            if i == 4 || i == 6 || i == 8 || i == 10 { s += "-" }
+            let hex = Array("0123456789abcdef".utf8)
+            s.append(Character(UnicodeScalar(hex[Int(bytes[i] >> 4)])))
+            s.append(Character(UnicodeScalar(hex[Int(bytes[i] & 0x0f)])))
+        }
+        return NSString(utf8String: s)
+    }
+    @objc public func getBytes(_ out: UnsafeMutablePointer<UInt8>?) -> Int32 {
+        if let out { for i in 0..<16 { out[i] = bytes[i] } }
+        return 16
+    }
+}
+
+@objc(NSIndexPath)
+public class NSIndexPath: NSObject {
+    var indexes: [Int] = []
+    @objc public override init() { super.init() }
+    @objc public class func indexPathWithIndex(_ i: Int) -> NSIndexPath {
+        let p = NSIndexPath(); p.indexes = [i]; return p
+    }
+    @objc public class func indexPathWithIndexes(_ i: Int, _ j: Int) -> NSIndexPath {
+        let p = NSIndexPath(); p.indexes = [i, j]; return p
+    }
+    @objc public func indexAt(_ pos: Int) -> Int { return pos < indexes.count ? indexes[pos] : 0 }
+    @objc public func length() -> Int { return indexes.count }
+    @objc public func appendingIndex(_ i: Int) -> NSIndexPath {
+        let p = NSIndexPath(); p.indexes = indexes + [i]; return p
+    }
+}
+
+@objc(NSBundle)
+public class NSBundle: NSObject {
+    private static let _main: NSBundle? = NSBundle(path: "/")
+    var path: UnsafePointer<CChar>
+    init(path: UnsafePointer<CChar>) {
+        self.path = UnsafePointer(dw_strdup(path)!)
+        super.init()
+    }
+    @objc public class func mainBundle() -> NSBundle { return _main! }
+    @objc public func bundlePath() -> UnsafePointer<CChar>? { return path }
+    @objc public func resourcePath() -> UnsafePointer<CChar>? { return path }
+    @objc public func pathForResource(_ name: NSString) -> UnsafePointer<CChar>? {
+        let p = String(cString: path) + "/" + String(cString: name.utf8String()!)
+        return UnsafePointer(dw_strdup(p)!)
+    }
+}

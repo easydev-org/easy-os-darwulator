@@ -33,6 +33,14 @@ fh=abcd-efghij off=10
 ud=1 alice 42
 note=1
 loop=true timer=1 tick=true
+marr=1 5
+mdict=0
+mdata=5 1 5
+set=2 has=1
+enum=true
+uuid=36 true
+ip=3 3 9
+bundle=/ true
 class=NSJSONSerialization
 EXP
 )"

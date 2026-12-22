@@ -153,6 +153,44 @@ struct App {
         _ = rl.run(until: 0.12)
         let dt = CFAbsoluteTimeGetCurrent() - t0
         print("loop=\(dt >= 0.015) timer=\(timer.fired()) tick=\(tt.count > 0)")
+
+        // ---- NSMutable* / NSSet / NSEnumerator / NSUUID / NSIndexPath / NSBundle ----
+        let ma = NSMutableArray()
+        ma.addString(NSString(utf8String: "one"))
+        ma.addString(NSString(utf8String: "two"))
+        ma.removeAll()
+        ma.addNumber(NSNumber(int64: 5))
+        print("marr=\(ma.count()) \(ma.numberAt(0)!.intValue())")
+
+        let md = NSMutableDictionary()
+        md.setString(NSString(utf8String: "k"), NSString(utf8String: "v"))
+        md.removeObjectForKey(NSString(utf8String: "k"))
+        print("mdict=\(md.count())")
+
+        let mdata = NSMutableData()
+        mdata.appendBytes([1, 2, 3], length: 3)
+        mdata.appendBytes([4, 5], length: 2)
+        let mb = mdata.bytes()!
+        print("mdata=\(mdata.length()) \(mb[0]) \(mb[4])")
+
+        let set = NSSet.setWithArray(a)
+        set.add(s)
+        set.add(NSString(utf8String: "via Foundation module"))
+        print("set=\(set.count()) has=\(set.contains(n))")
+
+        let en = NSEnumerator()
+        print("enum=\(en.nextObject() == nil)")
+
+        let uuid = NSUUID()
+        let us = String(cString: uuid.uuidString().utf8String()!)
+        print("uuid=\(us.count) \(us.contains("-"))")
+
+        let ip = NSIndexPath.indexPathWithIndexes(3, 7).appendingIndex(9)
+        print("ip=\(ip.length()) \(ip.indexAt(0)) \(ip.indexAt(2))")
+
+        let bundle = NSBundle.mainBundle()
+        let res = bundle.pathForResource(NSString(utf8String: "Info.plist"))
+        print("bundle=\(String(cString: bundle.bundlePath()!)) \(res != nil)")
         let c = objc_getClass("NSJSONSerialization")
         print("class=\(c.flatMap { class_getName($0) }.map { String(cString: $0) } ?? "nil")")
     }
