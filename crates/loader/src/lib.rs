@@ -14,6 +14,11 @@ pub const LC_SEGMENT_64: u32 = 0x19;
 pub const LC_MAIN: u32 = 0x8000_0028;
 pub const LC_DYLD_CHAINED_FIXUPS: u32 = 0x8000_0034;
 pub const LC_LOAD_DYLIB: u32 = 0x0c;
+pub const LC_LOAD_WEAK_DYLIB: u32 = 0x8000_0018;
+pub const LC_REEXPORT_DYLIB: u32 = 0x8000_001f;
+pub const LC_DYLD_EXPORTS_TRIE: u32 = 0x8000_0033;
+pub const MH_EXECUTE: u32 = 2;
+pub const MH_DYLIB: u32 = 6;
 
 pub const DYLD_CHAINED_PTR_64: u16 = 2;
 pub const DYLD_CHAINED_PTR_64_OFFSET: u16 = 6;
@@ -30,14 +35,33 @@ pub struct Segment {
     pub initprot: u32,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
+pub struct Section {
+    pub segname: String,
+    pub sectname: String,
+    pub addr: u64,
+    pub size: u64,
+    pub offset: u64,
+}
+
+#[derive(Debug, Clone)]
 pub struct MachO {
+    pub filetype: u32,
     pub segments: Vec<Segment>,
+    pub sections: Vec<Section>,
     pub entryoff: u64,
     pub entry: Option<u64>,
     pub chained_fixups: Option<(u64, u64)>, // (dataoff, datasize) file offsets
+    pub exports_trie: Option<(u64, u64)>,   // (dataoff, datasize) file offsets
     pub dylibs: Vec<String>,
+    pub id_dylib: Option<String>,
     pub base: u64,
+}
+
+impl MachO {
+    pub fn section(&self, seg: &str, sect: &str) -> Option<&Section> {
+        self.sections.iter().find(|s| s.segname == seg && s.sectname == sect)
+    }
 }
 
 fn rd32(b: &[u8], o: usize) -> u32 { u32::from_le_bytes([b[o], b[o+1], b[o+2], b[o+3]]) }
@@ -53,21 +77,49 @@ fn cstr(b: &[u8], o: usize) -> String {
     String::from_utf8_lossy(&b[o..end]).into_owned()
 }
 
-pub fn parse(file: &[u8]) -> Result<MachO, String> {
+/// If `file` is a universal (fat) Mach-O, return the x86_64 slice. Otherwise
+/// return `file` unchanged.
+pub fn x86_64_slice(file: &[u8]) -> Result<&[u8], String> {
+    if file.len() >= 8 && u32::from_be_bytes([file[0], file[1], file[2], file[3]]) == 0xcafe_babe {
+        let n = u32::from_be_bytes([file[4], file[5], file[6], file[7]]) as usize;
+        for i in 0..n {
+            let o = 8 + i * 20;
+            if o + 20 > file.len() { break; }
+            let cpu = u32::from_be_bytes([file[o], file[o+1], file[o+2], file[o+3]]);
+            if cpu == CPU_TYPE_X86_64 {
+                let off = u32::from_be_bytes([file[o+8], file[o+9], file[o+10], file[o+11]]) as usize;
+                let size = u32::from_be_bytes([file[o+12], file[o+13], file[o+14], file[o+15]]) as usize;
+                if off + size <= file.len() { return Ok(&file[off..off + size]); }
+            }
+        }
+        return Err("fat Mach-O has no x86_64 slice".into());
+    }
+    if file.len() >= 8 && u32::from_be_bytes([file[0], file[1], file[2], file[3]]) == 0xcafe_babf {
+        return Err("64-bit fat Mach-O not supported".into());
+    }
+    Ok(file)
+}
+
+pub fn parse(file0: &[u8]) -> Result<MachO, String> {
+    let file = x86_64_slice(file0)?;
     if file.len() < 32 { return Err("file too small".into()); }
     let magic = rd32(file, 0);
     if magic != MH_MAGIC_64 { return Err(format!("bad magic {magic:#x} (want MH_MAGIC_64)")); }
     let cputype = rd32(file, 4);
     if cputype != CPU_TYPE_X86_64 { return Err(format!("unsupported cputype {cputype:#x}")); }
+    let filetype = rd32(file, 12);
     let ncmds = rd32(file, 16) as usize;
     let sizeofcmds = rd32(file, 20) as usize;
     let mut off = 32usize;
     let end = (32 + sizeofcmds).min(file.len());
     let mut segments = Vec::new();
+    let mut sections = Vec::new();
     let mut entryoff = 0u64;
     let mut entry = None;
     let mut chained_fixups = None;
+    let mut exports_trie = None;
     let mut dylibs = Vec::new();
+    let mut id_dylib = None;
     let mut base = u64::MAX;
 
     for _ in 0..ncmds {
@@ -84,7 +136,19 @@ pub fn parse(file: &[u8]) -> Result<MachO, String> {
                 let fileoff = rd64(file, off + 40);
                 let filesize = rd64(file, off + 48);
                 let initprot = rd32(file, off + 60);
+                let nsects = rd32(file, off + 64) as usize;
                 if name != "__PAGEZERO" && vmaddr < base { base = vmaddr; }
+                let mut so = off + 72;
+                for _ in 0..nsects {
+                    if so + 80 > off + cmdsize { break; }
+                    let sectname = cstr(&file[so..so + 16], 0);
+                    let segname = cstr(&file[so + 16..so + 32], 0);
+                    let addr = rd64(file, so + 32);
+                    let size = rd64(file, so + 40);
+                    let offset = rd32(file, so + 48) as u64;
+                    sections.push(Section { segname, sectname, addr, size, offset });
+                    so += 80;
+                }
                 segments.push(Segment { name, vmaddr, vmsize, fileoff, filesize, initprot });
             }
             LC_MAIN => {
@@ -93,9 +157,16 @@ pub fn parse(file: &[u8]) -> Result<MachO, String> {
             LC_DYLD_CHAINED_FIXUPS => {
                 chained_fixups = Some((rd32(file, off + 8) as u64, rd32(file, off + 12) as u64));
             }
-            LC_LOAD_DYLIB => {
+            LC_LOAD_DYLIB | LC_LOAD_WEAK_DYLIB | LC_REEXPORT_DYLIB => {
                 let name_off = rd32(file, off + 8) as usize;
                 if off + name_off < file.len() { dylibs.push(cstr(file, off + name_off)); }
+            }
+            LC_DYLD_EXPORTS_TRIE => {
+                exports_trie = Some((rd32(file, off + 8) as u64, rd32(file, off + 12) as u64));
+            }
+            0x0d => { // LC_ID_DYLIB
+                let name_off = rd32(file, off + 8) as usize;
+                if off + name_off < file.len() { id_dylib = Some(cstr(file, off + name_off)); }
             }
             _ => {}
         }
@@ -108,7 +179,7 @@ pub fn parse(file: &[u8]) -> Result<MachO, String> {
             entry = Some(text.vmaddr + entryoff);
         }
     }
-    Ok(MachO { segments, entryoff, entry, chained_fixups, dylibs, base })
+    Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dylibs, id_dylib, base })
 }
 
 extern "C" {
@@ -162,39 +233,114 @@ fn prot_of(initprot: u32) -> i32 {
     p
 }
 
+fn read_uleb(d: &[u8], pos: &mut usize) -> u64 {
+    let mut result = 0u64;
+    let mut shift = 0u32;
+    loop {
+        if *pos >= d.len() { break; }
+        let b = d[*pos];
+        *pos += 1;
+        result |= ((b & 0x7f) as u64) << shift;
+        if b & 0x80 == 0 { break; }
+        shift += 7;
+        if shift >= 64 { break; }
+    }
+    result
+}
+
+/// Parse the LC_DYLD_EXPORTS_TRIE and return symbol name -> vmaddr (relative to
+/// the image base, i.e. before adding slide/base).
+pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, String> {
+    let file = x86_64_slice(file0)?;
+    let mut out = HashMap::new();
+    let (off, size) = match m.exports_trie { Some(x) => x, None => return Ok(out) };
+    let d = &file[off as usize..(off + size) as usize];
+    if d.is_empty() { return Ok(out); }
+    let mut stack: Vec<(usize, String)> = vec![(0, String::new())];
+    let mut visited = 0usize;
+    while let Some((node_off, prefix)) = stack.pop() {
+        visited += 1;
+        if visited > 200_000 || node_off >= d.len() { continue; }
+        let mut p = node_off;
+        let terminal_size = read_uleb(d, &mut p) as usize;
+        if terminal_size != 0 {
+            let end = (p + terminal_size).min(d.len());
+            let mut q = p;
+            let flags = read_uleb(d, &mut q);
+            let kind = flags & 0x3;
+            if kind == 0 { // regular export: address is an offset from the base
+                let addr = read_uleb(d, &mut q);
+                out.insert(prefix.clone(), addr);
+            } else if kind == 1 { // re-export: ordinal + import name; skip
+            } else if kind == 2 { // stub resolver; skip
+            }
+            let _ = end;
+            p = end;
+        }
+        if p >= d.len() { continue; }
+        let child_count = d[p] as usize;
+        p += 1;
+        for _ in 0..child_count {
+            let mut e = p;
+            while e < d.len() && d[e] != 0 { e += 1; }
+            if e >= d.len() { break; }
+            let edge = String::from_utf8_lossy(&d[p..e]).into_owned();
+            p = e + 1;
+            let child_off = read_uleb(d, &mut p) as usize;
+            let mut name = prefix.clone();
+            name.push_str(&edge);
+            stack.push((child_off, name));
+        }
+    }
+    Ok(out)
+}
+
 /// A loaded image in the current process (base-linux backend).
 pub struct Image {
     pub macho: MachO,
     pub mapped: Vec<(u64, u64)>, // (addr, len)
+    pub slide: u64,
+    pub exports: HashMap<String, u64>,
 }
 
-/// Map the image at its preferred vmaddr and bind imports using `resolve`.
-/// `resolve(symbol)` returns the address of the symbol, or None.
-pub fn load_in_process(
-    file: &[u8],
-    resolve: &dyn Fn(&str) -> Option<u64>,
-) -> Result<Image, String> {
+/// Map the image's segments at `vmaddr + slide` (zero-filled, file bytes
+/// copied) with RW permissions and return the parsed MachO. Fixups and final
+/// protections are applied later by `apply_fixups`.
+pub fn map_image(file0: &[u8], slide: u64) -> Result<(MachO, Vec<(u64, u64)>), String> {
+    let file = x86_64_slice(file0)?;
     let m = parse(file)?;
     let mut mapped = Vec::new();
     for seg in &m.segments {
         if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
         let len = seg.vmsize as usize;
+        let va = seg.vmaddr + slide;
         let p = unsafe {
-            mmap(seg.vmaddr as *mut u8, len, PROT_READ | PROT_WRITE,
+            mmap(va as *mut u8, len, PROT_READ | PROT_WRITE,
                  MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0)
         };
-        if p == usize::MAX as *mut u8 || p as u64 != seg.vmaddr {
-            return Err(format!("mmap {} at {:#x} len {:#x} failed", seg.name, seg.vmaddr, len));
+        if p == usize::MAX as *mut u8 || p as u64 != va {
+            return Err(format!("mmap {} at {:#x} len {:#x} failed", seg.name, va, len));
         }
         let fsz = seg.filesize.min(seg.vmsize) as usize;
         if fsz > 0 {
             unsafe {
-                memcpy(seg.vmaddr as *mut u8, file[seg.fileoff as usize..].as_ptr(), fsz);
+                memcpy(va as *mut u8, file[seg.fileoff as usize..].as_ptr(), fsz);
             }
         }
-        mapped.push((seg.vmaddr, len as u64));
+        mapped.push((va, len as u64));
     }
+    Ok((m, mapped))
+}
 
+/// Apply chained fixups (rebase + bind) and final segment protections for an
+/// image already mapped by `map_image`, and collect its exports.
+pub fn apply_fixups(
+    file0: &[u8],
+    m: &MachO,
+    slide: u64,
+    resolve: &dyn Fn(&str) -> Option<u64>,
+) -> Result<HashMap<String, u64>, String> {
+    let file = x86_64_slice(file0)?;
     // Apply chained fixups: rebase internal pointers and bind imports.
     if let Some((dataoff, datasize)) = m.chained_fixups {
         let (doff, dsize) = (dataoff as usize, datasize as usize);
@@ -239,7 +385,7 @@ pub fn load_in_process(
                 }
                 for st in starts {
                     let mut offset = st as u64;
-                    let page_va = m.base + segment_offset + pi as u64 * page_size;
+                    let page_va = m.base + slide + segment_offset + pi as u64 * page_size;
                     loop {
                         if offset + 8 > page_size { break; }
                         let loc = (page_va + offset) as *mut u64;
@@ -248,14 +394,23 @@ pub fn load_in_process(
                         if raw >> 63 != 0 {
                             // bind
                             let ordinal = (raw & 0x00ff_ffff) as usize;
-                            let addend = ((raw >> 24) & 0xff) as i64;
-                            let (_, _, name) = imports.get(ordinal).ok_or_else(|| format!("bad import ordinal {ordinal}"))?;
-                            let addr = resolve(name).ok_or_else(|| format!("unresolved symbol {name}"))?;
+                            let addend = (((raw >> 24) & 0xff) as i64) << 56 >> 56;
+                            let (_lib_ord, weak, name) = imports.get(ordinal).ok_or_else(|| format!("bad import ordinal {ordinal}"))?;
+                            let addr = match resolve(name) {
+                                Some(a) => a,
+                                None if *weak => 0,
+                                None => return Err(format!("unresolved symbol {name}")),
+                            };
                             unsafe { loc.write((addr as i64 + addend) as u64); }
                         } else {
-                            // rebase (no slide in base-linux: add nothing)
+                            // rebase
                             let target = raw & 0x0000_0fff_ffff_ffff;
-                            unsafe { loc.write(target); }
+                            let new = if pointer_format == DYLD_CHAINED_PTR_64_OFFSET {
+                                m.base + slide + target
+                            } else {
+                                slide + target
+                            };
+                            unsafe { loc.write(new); }
                         }
                         if next == 0 { break; }
                         offset += next * 4;
@@ -269,9 +424,55 @@ pub fn load_in_process(
     for seg in &m.segments {
         if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
         let p = prot_of(seg.initprot);
-        unsafe { mprotect(seg.vmaddr as *mut u8, seg.vmsize as usize, p); }
+        unsafe { mprotect((seg.vmaddr + slide) as *mut u8, seg.vmsize as usize, p); }
     }
-    Ok(Image { macho: m, mapped })
+
+    let mut exports = HashMap::new();
+    for (name, addr) in parse_exports(file, m)? {
+        exports.insert(name, m.base + slide + addr);
+    }
+    Ok(exports)
+}
+
+/// Map the image at `base + slide` and bind imports using `resolve`.
+/// `resolve(symbol)` returns the address of the symbol, or None.
+pub fn load_image(
+    file: &[u8],
+    slide: u64,
+    resolve: &dyn Fn(&str) -> Option<u64>,
+) -> Result<Image, String> {
+    let (m, mapped) = map_image(file, slide)?;
+    let exports = apply_fixups(file, &m, slide, resolve)?;
+    Ok(Image { macho: m, mapped, slide, exports })
+}
+
+/// Map the image at its preferred vmaddr (slide 0) and bind imports using `resolve`.
+pub fn load_in_process(
+    file: &[u8],
+    resolve: &dyn Fn(&str) -> Option<u64>,
+) -> Result<Image, String> {
+    load_image(file, 0, resolve)
+}
+
+/// Run an image's initializers (`__TEXT,__init_offsets`: an array of 32-bit
+/// offsets from __TEXT, each pointing at a void(void) initializer). The
+/// section lives in __TEXT and may be non-zero-init in the file, so read the
+/// offsets from the mapped image.
+pub fn run_init_offsets(file: &[u8], m: &MachO, slide: u64) -> Result<usize, String> {
+    let _ = file;
+    let mut count = 0usize;
+    if let Some(sec) = m.section("__TEXT", "__init_offsets") {
+        if sec.size == 0 { return Ok(0); }
+        let n = (sec.size / 4) as usize;
+        for i in 0..n {
+            let off = unsafe { *((sec.addr + slide + (i as u64) * 4) as *const u32) } as u64;
+            if off == 0 { continue; }
+            let f: extern "C" fn() = unsafe { std::mem::transmute((m.base + slide + off) as *const ()) };
+            f();
+            count += 1;
+        }
+    }
+    Ok(count)
 }
 
 /// Run the image: call its entry point (LC_MAIN) and return its return value.

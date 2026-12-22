@@ -6,7 +6,11 @@
 - Rust `libsystem`: minimal Darwin libc ABI + minimal Swift runtime symbols to
   run `print()` hello; then load real `libswiftCore.dylib`.
 - Rust `objc`: `objc_msgSend`, class metadata, ARC; validate with `@objc` Swift.
-- `base-linux` backend first; `easyos` (`darwinserver`) second.
+- `base-linux` backend first; `easyos` backend is a ring-3 `darwinserver` (sibling of
+  the production `linuxserver` in unixulator): easyrt mechanism primitives
+  (TCB/vspace/frame/fault endpoint), Mach-O loaded through `VSPACE_MAP`, Darwin
+  BSD/Mach trap dispatch, Mach ports, `FsSession` lower VFS, zone `fb-zone-*`
+  shared pages for graphics. No supervisor/doorbell model.
 
 ## Phase 1 — CoreFoundation (Rust) + Foundation (swift-foundation + Swift @objc NS*)
 ## Phase 2 — CoreGraphics/CoreText/QuartzCore/AppKit + WindowServer protocol

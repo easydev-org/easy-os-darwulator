@@ -52,3 +52,12 @@ NSObject` Mach-O (compiled against a minimal Foundation/NSObject shim) runs on
 class + metaclass, `objc_allocWithZone`/`objc_retain`/`objc_release`, refcount
 header, `swift_isaMask`, `$sBOWV`, and assertion stubs. `MyThing().ping()`
 returns 7 via ObjC dispatch.
+
+### Real Swift stdlib milestone (2026-12-22)
+
+`tests/hello/run_print.sh` -> `PHASE0_SWIFTLIB_PASS`: `print("hello swift stdlib")`
+runs against the real Apple `libswiftCore.dylib` + `libswiftSwiftOnoneSupport.dylib`
+(x86_64 slices, universal-binary slicing, `LC_DYLD_EXPORTS_TRIE`, dylib
+dependency loading, `__init_offsets` initializers), with Rust libSystem covering
+libc/stdio (asm va_list printf family), libc++ string shims, pthread TLS, Mach
+port stubs, blocks and `dladdr` (image registry), plus the extended objc4 API.

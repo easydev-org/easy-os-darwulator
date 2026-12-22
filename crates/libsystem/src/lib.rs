@@ -8,6 +8,10 @@
 
 #![allow(non_snake_case)]
 
+mod varargs;
+mod libc_extra;
+pub use libc_extra::{init_args, dw_register_image};
+
 use core::ffi::c_void;
 
 extern "C" {
@@ -92,7 +96,7 @@ fn fmt_i32(v: i32, out: &mut [u8]) -> usize {
 
 /// Table of exported Darwin symbols for the loader's resolver.
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
-    vec![
+    let mut t: Vec<(&'static str, usize)> = vec![
         ("_write", _write as *const () as usize),
         ("_exit", _exit as *const () as usize),
         ("_mmap", _mmap as *const () as usize),
@@ -115,5 +119,102 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_dw_print_hello", dw_print_hello as *const () as usize),
         ("_dw_report", dw_report as *const () as usize),
         ("dw_report", dw_report as *const () as usize),
-    ]
+    ];
+    macro_rules! add { ($($name:expr => $sym:expr),* $(,)?) => { $( t.push(($sym, $name as *const () as usize)); )* } }
+    add!(
+        libc_extra::_fwrite => "_fwrite", libc_extra::_fread => "_fread", libc_extra::_fflush => "_fflush", libc_extra::_flockfile => "_flockfile",
+        libc_extra::_funlockfile => "_funlockfile", libc_extra::_fclose => "_fclose", libc_extra::_fseek => "_fseek", libc_extra::_ftell => "_ftell",
+        libc_extra::_rewind => "_rewind", libc_extra::_fopen => "_fopen", libc_extra::_fputs => "_fputs", libc_extra::_putc => "_putc",
+        libc_extra::_memchr => "_memchr", libc_extra::_strcmp => "_strcmp", libc_extra::_strncmp => "_strncmp", libc_extra::_strchr => "_strchr",
+        libc_extra::_strrchr => "_strrchr", libc_extra::_strdup => "_strdup", libc_extra::_strtol => "_strtol", libc_extra::_strtoll => "_strtoll",
+        libc_extra::_bzero => "___bzero", libc_extra::_getenv => "_getenv", libc_extra::_isatty => "_isatty", libc_extra::_issetugid => "_issetugid",
+        libc_extra::_arc4random_buf => "_arc4random_buf", libc_extra::_csops => "_csops", libc_extra::_mach_port_deallocate => "_mach_port_deallocate",
+        libc_extra::_mach_thread_self => "_mach_thread_self", libc_extra::_thread_info => "_thread_info", libc_extra::_task_threads => "_task_threads",
+        libc_extra::_vm_deallocate => "_vm_deallocate", libc_extra::_thread_resume => "_thread_resume", libc_extra::_thread_suspend => "_thread_suspend",
+        libc_extra::_os_unfair_lock_lock => "_os_unfair_lock_lock", libc_extra::_os_unfair_lock_unlock => "_os_unfair_lock_unlock",
+        libc_extra::_os_log_create => "_os_log_create", libc_extra::_os_signpost_enabled => "_os_signpost_enabled",
+        libc_extra::_os_signpost_id_generate => "_os_signpost_id_generate", libc_extra::_asl_log => "_asl_log", libc_extra::_backtrace => "_backtrace",
+        libc_extra::___error => "___error", libc_extra::_sigaction => "_sigaction", libc_extra::_signal => "_signal", libc_extra::_sigaltstack => "_sigaltstack",
+        libc_extra::_waitpid => "_waitpid", libc_extra::_posix_spawn => "_posix_spawn", libc_extra::___stack_chk_fail => "___stack_chk_fail",
+        libc_extra::_dladdr => "_dladdr", libc_extra::_dlopen => "_dlopen", libc_extra::_dlsym => "_dlsym", libc_extra::_dlerror => "_dlerror",
+        libc_extra::_getsectiondata => "_getsectiondata", libc_extra::_pthread_self => "_pthread_self",
+        libc_extra::_pthread_getspecific => "_pthread_getspecific", libc_extra::_pthread_setspecific => "_pthread_setspecific",
+        libc_extra::_pthread_key_init_np => "_pthread_key_init_np", libc_extra::_pthread_get_stackaddr_np => "_pthread_get_stackaddr_np",
+        libc_extra::_pthread_get_stacksize_np => "_pthread_get_stacksize_np",
+        libc_extra::_sin => "_sin", libc_extra::_sinf => "_sinf", libc_extra::_sinl => "_sinl", libc_extra::_cos => "_cos", libc_extra::_cosf => "_cosf", libc_extra::_cosl => "_cosl",
+        libc_extra::_exp => "_exp", libc_extra::_expf => "_expf", libc_extra::_expl => "_expl", libc_extra::_exp2 => "_exp2", libc_extra::_exp2f => "_exp2f", libc_extra::_exp2l => "_exp2l",
+        libc_extra::_log => "_log", libc_extra::_logf => "_logf", libc_extra::_logl => "_logl", libc_extra::_log2 => "_log2", libc_extra::_log2f => "_log2f", libc_extra::_log2l => "_log2l",
+        libc_extra::_log10 => "_log10", libc_extra::_log10f => "_log10f", libc_extra::_log10l => "_log10l", libc_extra::_ceill => "_ceill", libc_extra::_floorl => "_floorl",
+        libc_extra::_truncl => "_truncl", libc_extra::_roundl => "_roundl", libc_extra::_nearbyintl => "_nearbyintl", libc_extra::_rintl => "_rintl",
+        libc_extra::_fmod => "_fmod", libc_extra::_fmodf => "_fmodf", libc_extra::_fmodl => "_fmodl", libc_extra::_remainder => "_remainder",
+        libc_extra::_remainderf => "_remainderf", libc_extra::_remainderl => "_remainderl",
+        libc_extra::__Block_copy => "__Block_copy", libc_extra::__Block_release => "__Block_release",
+        libc_extra::___udivti3 => "___udivti3", libc_extra::___umodti3 => "___umodti3", libc_extra::___divti3 => "___divti3", libc_extra::___modti3 => "___modti3",
+        libc_extra::__Unwind_Resume => "__Unwind_Resume", libc_extra::___gxx_personality_v0 => "___gxx_personality_v0",
+        libc_extra::___cxa_guard_acquire => "___cxa_guard_acquire", libc_extra::___cxa_guard_release => "___cxa_guard_release",
+        libc_extra::___cxa_demangle => "___cxa_demangle",
+        libc_extra::__Znwm => "__Znwm", libc_extra::__Znam => "__Znam", libc_extra::__ZdlPvm => "__ZdlPvm", libc_extra::__ZdlPv => "__ZdlPv", libc_extra::__ZdaPv => "__ZdaPv",
+    );
+    // variadic trampolines
+    extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); }
+    t.push(("_fprintf", dw_fprintf_tramp as *const () as usize));
+    t.push(("_snprintf", dw_snprintf_tramp as *const () as usize));
+    t.push(("_asprintf", dw_asprintf_tramp as *const () as usize));
+    t.push(("_sscanf", dw_sscanf_tramp as *const () as usize));
+    // data symbols
+    t.push(("___stdoutp", &raw mut libc_extra::__stdoutp as *const () as usize));
+    t.push(("___stderrp", &raw mut libc_extra::__stderrp as *const () as usize));
+    t.push(("___stdinp", &raw mut libc_extra::__stdinp as *const () as usize));
+    t.push(("___progname", &raw mut libc_extra::___progname as *const () as usize));
+    t.push(("_environ", &raw mut libc_extra::_environ as *const () as usize));
+    t.push(("__NSGetArgc", libc_extra::nsgetargc as *const () as usize));
+    t.push(("__NSGetArgv", libc_extra::nsgetargv as *const () as usize));
+    t.push(("_mach_task_self_", libc_extra::mach_task_self_var as *const () as usize));
+    t.push(("___stack_chk_guard", &raw mut libc_extra::___stack_chk_guard as *const () as usize));
+    t.push(("__DefaultRuneLocale", &raw const libc_extra::__DefaultRuneLocale as *const () as usize));
+    t.push(("___DefaultRuneLocale", libc_extra::___DefaultRuneLocale.as_ptr() as usize));
+    t.push(("_getenv", libc_extra::_getenv as *const () as usize));
+    t.push(("_stat$INODE64", libc_extra::_stat_ino64 as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc as *const () as usize));
+    t.push(("_malloc_default_zone", libc_extra::_malloc_default_zone as *const () as usize));
+    t.push(("_malloc_good_size", libc_extra::_malloc_good_size as *const () as usize));
+    t.push(("_malloc_size", libc_extra::_malloc_size as *const () as usize));
+    t.push(("_malloc_zone_from_ptr", libc_extra::_malloc_zone_from_ptr as *const () as usize));
+    t.push(("_posix_memalign", libc_extra::_posix_memalign as *const () as usize));
+    t.push(("_getline", libc_extra::_getline as *const () as usize));
+    t.push(("_strtod_l", libc_extra::_strtod_l as *const () as usize));
+    t.push(("_strtof_l", libc_extra::_strtof_l as *const () as usize));
+    t.push(("_strtold_l", libc_extra::_strtold_l as *const () as usize));
+    t.push(("__NSGetMachExecuteHeader", libc_extra::__NSGetMachExecuteHeader as *const () as usize));
+    t.push(("__availability_version_check", libc_extra::__availability_version_check as *const () as usize));
+    t.push(("__dyld_is_objc_constant", libc_extra::__dyld_is_objc_constant as *const () as usize));
+    t.push(("__os_system_version_get_current_version", libc_extra::__os_system_version_get_current_version as *const () as usize));
+    t.push(("_ZNSt3__112__next_primeEm", libc_extra::_ZNSt3__112__next_primeEm as *const () as usize));
+    t.push(("_ZNSt3__16thread20hardware_concurrencyEv", libc_extra::_ZNSt3__16thread20hardware_concurrencyEv as *const () as usize));
+    t.push(("_ZNSt3__19to_stringEi", libc_extra::_ZNSt3__19to_stringEi as *const () as usize));
+    t.push(("_ZNSt3__19to_stringEj", libc_extra::_ZNSt3__19to_stringEj as *const () as usize));
+    t.push(("_ZNSt3__19to_stringEm", libc_extra::_ZNSt3__19to_stringEm as *const () as usize));
+    t.push(("_ZNSt3__19to_stringEy", libc_extra::_ZNSt3__19to_stringEy as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEmc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEmc as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEm", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEm as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKc as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKcm", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKcm as *const () as usize));
+    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_ as *const () as usize));
+    t.push(("_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_", libc_extra::_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_ as *const () as usize));
+    t.push(("__ZdlPvmSt11align_val_t", libc_extra::__ZdlPvmSt11align_val_t as *const () as usize));
+    t.push(("__ZnwmSt11align_val_t", libc_extra::__ZnwmSt11align_val_t as *const () as usize));
+    t.push(("__ZnamSt11align_val_t", libc_extra::__ZnamSt11align_val_t as *const () as usize));
+    t.push(("___truncsfhf2", libc_extra::___truncsfhf2 as *const () as usize));
+    t.push(("_os_system_version_get_current_version", &raw const libc_extra::_os_system_version_get_current_version as *const () as usize));
+    t.push(("_dispatch_once_f", libc_extra::_dispatch_once_f as *const () as usize));
+    t.push(("_fma", libc_extra::_fma as *const () as usize));
+    t.push(("_fmaf", libc_extra::_fmaf as *const () as usize));
+    t.push(("_fmal", libc_extra::_fmal as *const () as usize));
+    t.push(("_vfprintf", libc_extra::_vfprintf as *const () as usize));
+    t.push(("_vsnprintf", libc_extra::_vsnprintf as *const () as usize));
+    t.push(("__os_signpost_emit_with_name_impl", libc_extra::__os_signpost_emit_with_name_impl as *const () as usize));
+    t
 }

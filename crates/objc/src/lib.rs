@@ -514,6 +514,134 @@ core::arch::global_asm!(
     "jmp r11",
 );
 
+// ---- extended objc4 API used by libswiftCore -----------------------------
+
+fn class_ptr(c: *const Class) -> *const Class { (c as usize & !7usize) as *const Class }
+fn class_ro(c: *const Class) -> *const ClassRO {
+    let c = class_ptr(c);
+    if c.is_null() { return core::ptr::null(); }
+    unsafe { ((*c).data as usize & !7) as *const ClassRO }
+}
+
+#[no_mangle] pub extern "C" fn _class_getName(c: *const Class) -> *const u8 {
+    let ro = class_ro(c);
+    if ro.is_null() { return core::ptr::null(); }
+    unsafe { (*ro).name }
+}
+#[no_mangle] pub extern "C" fn _class_getSuperclass(c: *const Class) -> *const Class {
+    let c = class_ptr(c);
+    if c.is_null() { return core::ptr::null(); }
+    unsafe { (*c).superclass }
+}
+#[no_mangle] pub extern "C" fn _class_isMetaClass(_c: *const Class) -> i8 { 0 }
+#[no_mangle] pub extern "C" fn _class_getInstanceSize(c: *const Class) -> usize {
+    let c = class_ptr(c);
+    if c.is_null() { return 0; }
+    unsafe {
+        let data = (*c).data as usize;
+        if data & 2 != 0 {
+            return *(c as *const u8).add(0x48).cast::<u32>() as usize;
+        }
+        let ro = (data & !7) as *const ClassRO;
+        if ro.is_null() { 0 } else { (*ro).instance_size as usize }
+    }
+}
+#[no_mangle] pub extern "C" fn _class_getMethodImplementation(c: *const Class, sel: *const u8) -> usize {
+    unsafe { lookup_method(c, sel).unwrap_or(0) }
+}
+#[no_mangle] pub extern "C" fn _class_respondsToSelector(c: *const Class, sel: *const u8) -> i8 {
+    unsafe { if lookup_method(c, sel).is_some() { 1 } else { 0 } }
+}
+#[no_mangle] pub extern "C" fn _class_getClassMethod(c: *const Class, sel: *const u8) -> *const u8 {
+    let c = class_ptr(c);
+    if c.is_null() { return core::ptr::null(); }
+    unsafe {
+        let meta = (*c).isa;
+        if lookup_method(meta, sel).is_some() { meta as *const u8 } else { core::ptr::null() }
+    }
+}
+#[no_mangle] pub extern "C" fn _class_setSuperclass(_c: *const Class, _s: *const Class) -> *const Class { core::ptr::null() }
+#[no_mangle] pub extern "C" fn _class_conformsToProtocol(_c: *const Class, _p: *const u8) -> i8 { 0 }
+#[no_mangle] pub extern "C" fn _class_copyIvarList(_c: *const Class, out: *mut u32) -> *mut u8 {
+    if !out.is_null() { unsafe { *out = 0; } }
+    core::ptr::null_mut()
+}
+#[no_mangle] pub extern "C" fn _class_createInstance(c: *const Class, extra: usize) -> *mut u8 {
+    let p = objc_allocWithZone(c);
+    if p.is_null() { return p; }
+    if extra == 0 { return p; }
+    unsafe {
+        let c2 = class_ptr(c);
+        let data = (*c2).data as usize;
+        let size = if data & 2 != 0 { *(c2 as *const u8).add(0x48).cast::<u32>() as usize }
+                   else { let ro = (data & !7) as *const ClassRO; if ro.is_null() { 8 } else { (*ro).instance_size as usize } };
+        let np = calloc(1, size + extra + 8);
+        if np.is_null() { return p; }
+        *(np as *mut u64) = 1;
+        let obj = np.add(8);
+        core::ptr::copy_nonoverlapping(p, obj, size);
+        *(obj as *mut *const Class) = c;
+        free(p.sub(8));
+        obj
+    }
+}
+#[no_mangle] pub extern "C" fn _method_getImplementation(_m: *const u8) -> usize { 0 }
+#[no_mangle] pub extern "C" fn _ivar_getOffset(_ivar: *const u8) -> usize { 0 }
+#[no_mangle] pub extern "C" fn _sel_getName(sel: *const u8) -> *const u8 { sel }
+#[no_mangle] pub extern "C" fn _object_getClass(obj: *mut u8) -> *const Class {
+    if obj.is_null() { return core::ptr::null(); }
+    unsafe { (*(obj as *const *const Class) as usize & !7usize) as *const Class }
+}
+#[no_mangle] pub extern "C" fn _object_setClass(obj: *mut u8, c: *const Class) -> *const Class {
+    if obj.is_null() { return core::ptr::null(); }
+    unsafe { let old = *(obj as *const *const Class); *(obj as *mut *const Class) = c; old }
+}
+#[no_mangle] pub extern "C" fn _object_dispose(obj: *mut u8) -> *mut u8 {
+    if !obj.is_null() { objc_release(obj); }
+    core::ptr::null_mut()
+}
+#[no_mangle] pub extern "C" fn _objc_constructInstance(c: *const Class, bytes: *mut u8) -> *mut u8 {
+    if bytes.is_null() { return core::ptr::null_mut(); }
+    unsafe { *(bytes as *mut *const Class) = c; }
+    bytes
+}
+#[no_mangle] pub extern "C" fn _objc_destructInstance(obj: *mut u8) -> *mut u8 { obj }
+#[no_mangle] pub extern "C" fn _objc_alloc_init(c: *const Class) -> *mut u8 {
+    let obj = objc_allocWithZone(c);
+    if obj.is_null() { return obj; }
+    let sel = b"init\0".as_ptr();
+    unsafe {
+        if lookup_method(c, sel).is_some() {
+            let f: extern "C" fn(*mut u8, *const u8) -> *mut u8 = core::mem::transmute(dw_objc_lookup(c, sel));
+            return f(obj, sel);
+        }
+    }
+    obj
+}
+#[no_mangle] pub extern "C" fn _objc_addLoadImageFunc(_f: usize) -> i32 { 0 }
+#[no_mangle] pub extern "C" fn _objc_readClassPair(c: *const Class, _hdr: *const u8) -> *const Class { c }
+#[no_mangle] pub extern "C" fn __objc_realizeClassFromSwift(c: *const Class, _prev: *mut u8) -> *const Class { c }
+#[no_mangle] pub extern "C" fn __objc_rootAutorelease(obj: *mut u8) -> *mut u8 { obj }
+#[no_mangle] pub extern "C" fn _objc_getProtocol(_name: *const u8) -> *const u8 { core::ptr::null() }
+#[no_mangle] pub extern "C" fn _protocol_getName(_p: *const u8) -> *const u8 { core::ptr::null() }
+#[no_mangle] pub extern "C" fn _protocol_conformsToProtocol(_a: *const u8, _b: *const u8) -> i8 { 0 }
+#[no_mangle] pub extern "C" fn _objc_setHook_getClass(_h: usize, _out: *mut u8) -> i32 { 0 }
+#[no_mangle] pub extern "C" fn _objc_setHook_getImageName(_h: usize, _out: *mut u8) -> i32 { 0 }
+#[no_mangle] pub extern "C" fn _objc_setHook_lazyClassNamer(_h: usize, _out: *mut u8) -> i32 { 0 }
+#[no_mangle] pub extern "C" fn _objc_initWeak(dst: *mut *mut u8, obj: *mut u8) -> *mut *mut u8 { unsafe { *dst = obj; } dst }
+#[no_mangle] pub extern "C" fn _objc_destroyWeak(dst: *mut *mut u8) { unsafe { *dst = core::ptr::null_mut(); } }
+#[no_mangle] pub extern "C" fn _objc_storeWeak(dst: *mut *mut u8, obj: *mut u8) -> *mut u8 { unsafe { *dst = obj; } obj }
+#[no_mangle] pub extern "C" fn _objc_loadWeakRetained(dst: *mut *mut u8) -> *mut u8 {
+    unsafe { let o = *dst; if !o.is_null() { objc_retain(o) } else { o } }
+}
+#[no_mangle] pub extern "C" fn _objc_copyWeak(dst: *mut *mut u8, src: *mut *mut u8) { unsafe { *dst = *src; } }
+#[no_mangle] pub extern "C" fn _objc_moveWeak(dst: *mut *mut u8, src: *mut *mut u8) { unsafe { *dst = *src; *src = core::ptr::null_mut(); } }
+#[no_mangle] pub extern "C" fn _objc_sync_enter(_obj: *mut u8) -> i32 { 0 }
+#[no_mangle] pub extern "C" fn _objc_sync_exit(_obj: *mut u8) -> i32 { 0 }
+#[no_mangle] pub extern "C" fn _objc_getAssociatedObject(_obj: *mut u8, _key: *const u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub extern "C" fn _objc_setAssociatedObject(_obj: *mut u8, _key: *const u8, _val: *mut u8, _pol: usize) {}
+#[no_mangle] pub extern "C" fn _objc_retainBlock_fn(_b: *mut c_void) -> *mut c_void { _b }
+
 /// Mach-O symbol names exported by the ObjC runtime.
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
     vec![
@@ -541,6 +669,46 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("$sBOWV", &raw mut BOWV as *const () as usize),
         ("_$ss17_assertionFailure__4file4line5flagss5NeverOs12StaticStringV_A2HSus6UInt32VtF", dw_assertion_failure as *const () as usize),
         ("_$ss18_fatalErrorMessage__4file4line5flagss5NeverOs12StaticStringV_A2HSus6UInt32VtF", dw_assertion_failure as *const () as usize),
+        ("__objc_realizeClassFromSwift", __objc_realizeClassFromSwift as *const () as usize),
+        ("__objc_rootAutorelease", __objc_rootAutorelease as *const () as usize),
+        ("_class_conformsToProtocol", _class_conformsToProtocol as *const () as usize),
+        ("_class_copyIvarList", _class_copyIvarList as *const () as usize),
+        ("_class_createInstance", _class_createInstance as *const () as usize),
+        ("_class_getClassMethod", _class_getClassMethod as *const () as usize),
+        ("_class_getInstanceSize", _class_getInstanceSize as *const () as usize),
+        ("_class_getMethodImplementation", _class_getMethodImplementation as *const () as usize),
+        ("_class_getName", _class_getName as *const () as usize),
+        ("_class_getSuperclass", _class_getSuperclass as *const () as usize),
+        ("_class_isMetaClass", _class_isMetaClass as *const () as usize),
+        ("_class_respondsToSelector", _class_respondsToSelector as *const () as usize),
+        ("_class_setSuperclass", _class_setSuperclass as *const () as usize),
+        ("_ivar_getOffset", _ivar_getOffset as *const () as usize),
+        ("_method_getImplementation", _method_getImplementation as *const () as usize),
+        ("_objc_addLoadImageFunc", _objc_addLoadImageFunc as *const () as usize),
+        ("_objc_alloc_init", _objc_alloc_init as *const () as usize),
+        ("_objc_constructInstance", _objc_constructInstance as *const () as usize),
+        ("_objc_copyWeak", _objc_copyWeak as *const () as usize),
+        ("_objc_destroyWeak", _objc_destroyWeak as *const () as usize),
+        ("_objc_destructInstance", _objc_destructInstance as *const () as usize),
+        ("_objc_getAssociatedObject", _objc_getAssociatedObject as *const () as usize),
+        ("_objc_getProtocol", _objc_getProtocol as *const () as usize),
+        ("_objc_initWeak", _objc_initWeak as *const () as usize),
+        ("_objc_loadWeakRetained", _objc_loadWeakRetained as *const () as usize),
+        ("_objc_moveWeak", _objc_moveWeak as *const () as usize),
+        ("_objc_readClassPair", _objc_readClassPair as *const () as usize),
+        ("_objc_setAssociatedObject", _objc_setAssociatedObject as *const () as usize),
+        ("_objc_setHook_getClass", _objc_setHook_getClass as *const () as usize),
+        ("_objc_setHook_getImageName", _objc_setHook_getImageName as *const () as usize),
+        ("_objc_setHook_lazyClassNamer", _objc_setHook_lazyClassNamer as *const () as usize),
+        ("_objc_storeWeak", _objc_storeWeak as *const () as usize),
+        ("_objc_sync_enter", _objc_sync_enter as *const () as usize),
+        ("_objc_sync_exit", _objc_sync_exit as *const () as usize),
+        ("_object_dispose", _object_dispose as *const () as usize),
+        ("_object_getClass", _object_getClass as *const () as usize),
+        ("_object_setClass", _object_setClass as *const () as usize),
+        ("_protocol_conformsToProtocol", _protocol_conformsToProtocol as *const () as usize),
+        ("_protocol_getName", _protocol_getName as *const () as usize),
+        ("_sel_getName", _sel_getName as *const () as usize),
     ]
 }
 

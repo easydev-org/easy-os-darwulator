@@ -80,3 +80,39 @@ declare `@objc` classes; our Phase 1 needs a Rust-defined `NSObject` root class
   via `_OBJC_CLASS_$_NSObject` / `_OBJC_METACLASS_$_NSObject`.
 * Result: `tests/hello/run_objc.sh` runs `objc.swift.macho`; `MyThing().ping()`
   dispatches through `objc_msgSend` and prints `dw_report=7` → `PHASE0_OBJC_PASS`.
+
+## Loading the real libswiftCore.dylib (Phase 0, 2026-12-22)
+
+* The macOS stdlib dylibs in swift-6.3.3-RELEASE-osx.pkg are **universal**
+  (`0xcafebabe`) with an x86_64 slice at `cpu=0x01000007`; loader now slices
+  fat binaries (`x86_64_slice`).
+* Dynamic fixups for dylibs use `DYLD_CHAINED_PTR_64_OFFSET` (format 6): rebase
+  targets are offsets from the image base; we load each dylib at a distinct
+  4 GiB-aligned base (`__TEXT` vmaddr 0) and add `base + slide`. Bind addends
+  are the 8-bit signed field bits 24..32.
+* Exports: `LC_DYLD_EXPORTS_TRIE` is a ULEB128 trie (child count + edges),
+  regular exports give `address = offset_from_base`; needed to resolve
+  cross-dylib Swift symbols (`libswiftCore` -> `libswiftSwiftOnoneSupport` ->
+  `libswiftCore`).
+* Initializers: `__TEXT,__init_offsets` is an array of u32 offsets from
+  `__TEXT` to `void(void)` constructors; run after fixups in dependency order
+  (libswiftCore has 5, including `_swift_initRuntimePath`).
+* Symbols libswiftCore needs: ObjC (~55, extended `class_*`/`object_*`/weak/
+  associated/sync stubs added), libc/stdio/strings/math/pthread-TLS/Mach
+  port stubs (~148), libc++ (~20: `std::__1::basic_string` append/assign/
+  insert/push_back/operator+, `to_string`, `__next_prime`,
+  `thread::hardware_concurrency`, cxa guard/demangle, new/delete), blocks
+  (`__Block_copy/__Block_release`), C++/compiler builtins (`__udivti3`,
+  `__gxx_personality_v0`), `_dispatch_once_f`, `dladdr` (needs a registry of
+  loaded images; `_swift_initRuntimePath` calls it and aborts otherwise),
+  `_environ` (must point at a valid NULL-terminated envp array, not NULL).
+* C variadic printf/scanf (`fprintf`, `snprintf`, `asprintf`, `sscanf`) are
+  implemented with an x86_64 SysV `va_list` prologue in `global_asm!` and
+  formatted through host glibc `vsnprintf`; Rust can't define C-variadic fns on
+  stable.
+* libc++ `std::string` ABI shim assumes the libc++ v1 layout
+  `{cap_and_flags, size, data}` with the short-string bit in the first byte; the
+  shims only cover crash-path/demangler formatting in libswiftCore.
+* Result: `tests/hello/run_print.sh` runs `print("hello swift stdlib")` from
+  `tests/hello/print.swift.macho` on the real `libswiftCore.dylib` ->
+  `PHASE0_SWIFTLIB_PASS`.
