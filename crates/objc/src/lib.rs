@@ -460,6 +460,30 @@ pub extern "C" fn dw_objc_class_name_by_name(name: *const u8) -> *const u8 {
     }
 }
 
+
+/// Test/bridge helpers: invoke a zero-/one-argument Objective-C method by
+/// selector name string (selector = C string, as in our runtime).
+#[no_mangle]
+pub extern "C" fn dw_objc_msg0(obj: *mut u8, sel: *const u8) -> usize {
+    unsafe {
+        if obj.is_null() { return 0; }
+        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
+        let imp = dw_objc_lookup(isa, sel);
+        let f: extern "C" fn(*mut u8, *const u8) -> usize = core::mem::transmute(imp);
+        f(obj, sel)
+    }
+}
+#[no_mangle]
+pub extern "C" fn dw_objc_msg1(obj: *mut u8, sel: *const u8, a0: usize) -> usize {
+    unsafe {
+        if obj.is_null() { return 0; }
+        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
+        let imp = dw_objc_lookup(isa, sel);
+        let f: extern "C" fn(*mut u8, *const u8, usize) -> usize = core::mem::transmute(imp);
+        f(obj, sel, a0)
+    }
+}
+
 /// Swift's value witness table for Builtin.UnknownObject (`$sBOWV`).
 #[repr(C)]
 pub struct ValueWitnessTable {
@@ -735,6 +759,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_lookUpClass", objc_lookUpClass as *const () as usize),
         ("dw_objc_register_class", dw_objc_register_class as *const () as usize),
         ("dw_objc_class_name_by_name", dw_objc_class_name_by_name as *const () as usize),
+        ("dw_objc_msg0", dw_objc_msg0 as *const () as usize),
+        ("dw_objc_msg1", dw_objc_msg1 as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),
         ("_OBJC_METACLASS_$_NSObject", &raw const OBJC_METACLASS_NSOBJECT as *const () as usize),
         ("__objc_empty_cache", &raw mut __objc_empty_cache as *const () as usize),
