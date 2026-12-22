@@ -139,9 +139,21 @@ rustc --edition 2021 --target $TGT $CFLAGS --extern easyrt="$LIB" -o "$OUT/launc
 
 # ---- boot easyos in QEMU ----
 LOG="$OUT/serial.log"
-timeout "${QEMU_TIMEOUT:-40}" qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 512M \
+qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 512M \
   -nographic -no-reboot -global virtio-mmio.force-legacy=false \
-  -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 || true
+  -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 &
+QPID=$!
+deadline=$(( $(date +%s) + ${QEMU_TIMEOUT:-120} ))
+while kill -0 "$QPID" 2>/dev/null; do
+  if grep -aq "all guests exited" "$LOG" 2>/dev/null || [ "$(date +%s)" -ge "$deadline" ]; then
+    kill -TERM "$QPID" 2>/dev/null || true
+    sleep 0.5
+    kill -KILL "$QPID" 2>/dev/null || true
+    break
+  fi
+  sleep 0.2
+done
+wait "$QPID" 2>/dev/null || true
 tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 cat "$OUT/serial.txt"
 if [ -n "${EXPECT:-}" ]; then

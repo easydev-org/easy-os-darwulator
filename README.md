@@ -558,4 +558,6 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   virtual `_VNode` tree -> CGContext recording + NSWindow/NSView snapshot with
   layout, text/button collection and stats). Test: `tests/ui/run.sh` ->
   `PHASE2_UI_PASS` (47/47 host, easyos QEMU `PHASE1_EASYOS_QEMU_PASS`).
-  `tests/run_all.sh`: 47 tests.
+  `tests/run_all.sh`: 47 tests. `tests/easyos_qemu/matrix.sh` now covers 32
+  tests (foundation + ui), 32 passed; QEMU is stopped as soon as the guest
+  batch reports `all guests exited`.

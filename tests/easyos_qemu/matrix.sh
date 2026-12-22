@@ -36,11 +36,13 @@ else
   for d in $(find tests/foundation -name app.swift.macho | sort); do
     if [ "$d" = "tests/foundation/app.swift.macho" ]; then NAMES+=("main"); else NAMES+=("$(basename "$(dirname "$d")")"); fi
   done
+  [ -f tests/ui/app.swift.macho ] && NAMES+=("ui")
 fi
 
 rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
 python3 "$CUBE_SRC/tests/rootfs_min.py" / "$OUT/rootfs" bin/dash bin/cat >/dev/null
 mkdir -p "$OUT/rootfs/dw/tests/machos" "$OUT/rootfs/dw/tests/swiftlibs" "$OUT/rootfs/dw/tests/foundation" "$OUT/rootfs/etc/cube"
+if [ -d tests/ui/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/ui/libs"; cp tests/ui/libs/*.dylib "$OUT/rootfs/dw/tests/ui/libs/"; fi
 cp target/release/darwulator-rt "$OUT/rootfs/dw/"
 cp tests/foundation/libFoundation.dylib tests/foundation/libObjectiveC.dylib "$OUT/rootfs/dw/tests/foundation/"
 cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
@@ -48,12 +50,12 @@ cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 BATCH="$OUT/rootfs/dw/run_batch.sh"
 : > "$BATCH"
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
+  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
   [ -f "$src" ] || { echo "missing $src"; exit 1; }
   cp "$src" "$OUT/rootfs/dw/tests/machos/$n.macho"
   cat >> "$BATCH" <<EOF
 echo "==BEGIN $n=="
-DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation TZ=UTC /dw/darwulator-rt /dw/tests/machos/$n.macho 2>/dev/null
+DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs TZ=UTC /dw/darwulator-rt /dw/tests/machos/$n.macho 2>/dev/null
 echo "==END $n== rc=\$?"
 EOF
 done
@@ -124,15 +126,27 @@ rustc --edition 2021 --target $TGT $CFLAGS --extern easyrt="$LIB" -o "$OUT/launc
 
 # ---- boot easyos in QEMU ----
 LOG="$OUT/serial.log"
-timeout "${QEMU_TIMEOUT:-120}" qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 512M \
+qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 512M \
   -nographic -no-reboot -global virtio-mmio.force-legacy=false \
-  -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 || true
+  -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 &
+QPID=$!
+deadline=$(( $(date +%s) + ${QEMU_TIMEOUT:-120} ))
+while kill -0 "$QPID" 2>/dev/null; do
+  if grep -aq "all guests exited" "$LOG" 2>/dev/null || [ "$(date +%s)" -ge "$deadline" ]; then
+    kill -TERM "$QPID" 2>/dev/null || true
+    sleep 0.5
+    kill -KILL "$QPID" 2>/dev/null || true
+    break
+  fi
+  sleep 0.2
+done
+wait "$QPID" 2>/dev/null || true
 tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 
 # ---- compare guest output against host run.sh output ----
 pass=0; fail=0
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; else t="tests/foundation/$n/run.sh"; fi
+  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; else t="tests/foundation/$n/run.sh"; fi
   host_out="$(timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"
   guest_out="$(awk -v n="$n" '$0=="==BEGIN "n"=="{f=1; next} /^==END /{f=0} f{print}' "$OUT/serial.txt")"
   if [ "$host_out" = "$guest_out" ] && [ -n "$guest_out" ]; then
