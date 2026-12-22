@@ -162,6 +162,13 @@ extern "C" fn ns_class_alloc(_self: *const Class, _sel: *const u8) -> *mut u8 {
     objc_allocWithZone(_self)
 }
 
+extern "C" fn generic_class_imp(self_: *mut Class, _sel: *const u8) -> *mut Class {
+    unsafe {
+        let isa = *(self_ as *const *const Class);
+        if (isa as usize & !7usize) == (self_ as usize & !7usize) { self_ } else { isa as *mut Class }
+    }
+}
+
 fn set_sel(dst: &mut [u8; 24], s: &[u8]) {
     let n = core::cmp::min(s.len(), 23);
     dst[..n].copy_from_slice(&s[..n]);
@@ -289,6 +296,28 @@ pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize
 pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
     unsafe {
         if let Some(imp) = lookup_method(start, sel) { return imp; }
+        if std::env::var("DW_OBJC_DEBUG").is_ok() {
+            let c = (start as usize & !7usize) as *const Class;
+            let ro = if c.is_null() { core::ptr::null() } else { (((*c).data as usize) & !7) as *const ClassRO };
+            let ro2 = if c.is_null() { core::ptr::null() } else { (*c).data as *const ClassRO };
+            eprintln!("[objc] no method sel={:?} start={:p} isa={:p} data={:p} ro_flags={:#x} name={:?}", std::ffi::CStr::from_ptr(sel as *const i8), start, if c.is_null(){core::ptr::null()} else {(*c).isa}, if c.is_null(){core::ptr::null()} else {(*c).data}, if ro.is_null(){0}else{(*ro).flags}, if ro2.is_null(){ "?".to_string() } else { std::ffi::CStr::from_ptr((*ro2).name as *const i8).to_string_lossy().into_owned() });
+        }
+        // Universal fallbacks for Swift root classes (_TtCs12_SwiftObject) whose
+        // metaclass chain has no NSObject root: `class` is sent during metadata
+        // setup.
+        {
+            let mut i = 0usize;
+            let want = b"class";
+            let mut eq = true;
+            while i <= want.len() {
+                let c = *sel.add(i);
+                let w = if i < want.len() { want[i] } else { 0 };
+                if c != w { eq = false; break; }
+                if w == 0 { break; }
+                i += 1;
+            }
+            if eq { return generic_class_imp as *const () as usize; }
+        }
         // Method not found: report and abort.
         let mut msg = [0u8; 128];
         let pfx = b"[objc] unrecognized selector: ";
