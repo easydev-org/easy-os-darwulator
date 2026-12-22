@@ -133,3 +133,28 @@ declare `@objc` classes; our Phase 1 needs a Rust-defined `NSObject` root class
 * Dynamic linking is now in `crates/dyld` behind `dyld::Host` so the same graph
   loader/fixup engine runs on the easyos `darwinserver` (frames + vspace maps)
   without duplicating code.
+
+## Phase 1 CoreFoundation + ObjC dispatch (2026-12-22)
+
+* CoreFoundation objects are Rust boxes with a common `{type_id, refcount}`
+  header; CFString keeps UTF-8 bytes plus a NUL-terminated C buffer so
+  `CFStringGetCStringPtr` returns a stable pointer. Strings are compared and
+  hashed by content.
+* `CFNumberCreate` kind 6/16 must store `f64::to_bits()`, not a numeric cast to
+  u64 (otherwise 1.5 round-trips as bits=1).
+* CFString formatting uses Darwin's `CFStringCreateWithFormatAndArguments` /
+  `CFStringAppendFormatAndArguments` (`va_list` ABI) driven from Swift via
+  `withVaList([..] as [CVarArg])`; Swift marks direct C variadic functions
+  unavailable.
+* ObjC class names live in `__objc_classlist` entries; the runner registers each
+  class's `class_ro_t.name` to `dw_objc_register_class` for every image so
+  `objc_getClass`/`class_getName`/`class_getSuperclass` work across images.
+  Swift `@objc` classes keep InstanceSize at class+0x48 only once the runtime has
+  instantiated metadata; fall back to `class_ro_t.instance_size` when it is 0.
+* Selectors are C strings in this runtime; `dw_objc_msg0/msg1` dispatch by
+  selector-name string for tests/bridges and also work on classes whose methods
+  are pure ObjC (no Swift runtime dependency).
+* `CFPropertyList` XML parse/serialize supports dict/array/string/integer/real/
+  true/false/data and round-trips through CFEqual; multi-line Swift string
+  literals pull in `libswift_StringProcessing.dylib` (+ `libswift_RegexParser`),
+  which our dyld host loads from `tests/swiftlibs`.

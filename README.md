@@ -24,9 +24,10 @@ crates/dyld        minimal dynamic linker: dylib dependency graph, fixups, initi
                    host now; easyos `VSPACE_MAP`/`FRAME_MAP` host in `darwinserver`)
 crates/libsystem   Darwin libc ABI on top of a PlatformBackend (write/mmap/pthread/...)
 crates/objc        objc4 ABI runtime (objc_msgSend, classes, selectors, ARC)
-crates/rt          guest runtime + doorbell/trap glue (easyos supervisor later)
+crates/corefoundation  Rust CoreFoundation (CFString/Array/Dictionary/Number/Data/URL/PropertyList, CFRunLoop, CFNotificationCenter)
+crates/rt          base-linux runner: dyld::LinuxHost + Rust libSystem/objc/CF tables
 swift/             Swift modules (NS*/AppKit/SwiftUI/Metal ObjC surfaces)
-tests/hello        Phase 0: Swift -> x86_64 Mach-O -> run via our loader
+tests/hello        Phase 0/1: Swift + @objc + real libswiftCore + CoreFoundation tests
 tests/abi          ABI contract checks against Apple SDK metadata
 tools/sdkgen       generates our MacOSX.sdk (headers/modulemaps/tbd) from Rust exports
 docs/              plan, status, findings
@@ -74,3 +75,16 @@ The runner's dynamic-linking logic moved into `crates/dyld` behind a
 segments with `UNTYPED_RETYPE(Frame)` + `VSPACE_MAP`. All five Phase 0 tests
 still pass (`PHASE0_PASS`, `PHASE0_OBJC_PASS`, `PHASE0_SWIFTLIB_PASS`,
 `PHASE0_RICH_PASS`, `PHASE0_OBJC2_PASS`).
+
+### Phase 1 CoreFoundation + ObjC runtime (2026-12-22)
+
+* `crates/corefoundation` (Rust, C ABI): CFString (UTF-8 store + C-string cache,
+  mutable/append/format va_list), CFArray, CFDictionary (pointer + string keys),
+  CFNumber, CFBoolean, CFNull, CFData, CFURL, CFPropertyList XML parse/serialize,
+  CFRunLoop timers/sources, CFAbsoluteTime/CFDate, CFNotificationCenter local
+  delivery, CFEqual/CFHash/CFShow.
+* `crates/objc`: class registry fed from evevery loaded image's
+  `__objc_classlist` (`objc_getClass`, `class_getName/Superclass/InstanceSize`,
+  `dw_objc_msg0/msg1` selector-name dispatch), Swift class InstanceSize fallback.
+* Tests: `run_cf`, `run_cf2`, `run_cf3`, `run_cf4`, `run_fmt`, `run_plist`,
+  `run_objcmap`, `run_objcdispatch` all pass on the real libswiftCore.
