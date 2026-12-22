@@ -371,3 +371,11 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   `spirv=vertex_magic=7230203 words=29 fragment_words=52 kernel_words=35`
   -> `PHASE13_VK_BACKEND_PASS`. Host suite 59/59; easyos `p13` and
   `vector_text` still PASS, `run_ring3.sh` PASS.
+
+## Final verification (P12/P13 completion)
+- Host suite: `tests/run_all.sh` -> 59 passed, 0 failed.
+- Full `EASYOS_TESTS=1 bash tests/run_all.sh` -> **61 passed, 0 failed**
+  (59 host tests + easyos QEMU matrix 42/42 + `run_ring3.sh`
+  `PHASE12_RING3_DARWINSERVER_EASYOS_PASS`).
+- All planned items from the original Phase 0–5 list and P8–P14 are now
+  implemented and covered by host + easyos QEMU E2E tests.
