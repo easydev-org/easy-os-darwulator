@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Run every darwulator E2E test in the repo. Requires tests/swiftlibs/ to hold
+# the x86_64 slices of libswiftCore.dylib, libswiftSwiftOnoneSupport.dylib
+# (and libswift_StringProcessing.dylib + libswift_RegexParser.dylib for the
+# plist test). Set DARWULATOR_LIBDIRS to override the directory.
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+pass=0; fail=0
+for t in \
+  hello/run.sh hello/run_objc.sh hello/run_objc2.sh hello/run_objc3.sh \
+  hello/run_print.sh hello/run_rich.sh \
+  hello/run_cf.sh hello/run_cf2.sh hello/run_cf3.sh hello/run_cf4.sh \
+  hello/run_fmt.sh hello/run_plist.sh hello/run_objcmap.sh hello/run_objcdispatch.sh \
+  kit/run.sh
+do
+  out="$("$HERE/$t" 2>/dev/null | tail -1)"
+  printf '%-32s %s\n' "$t" "$out"
+  case "$out" in *_PASS) pass=$((pass+1));; *) fail=$((fail+1));; esac
+done
+echo "summary: $pass passed, $fail failed"
+[ "$fail" -eq 0 ]
