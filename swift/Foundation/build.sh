@@ -6,19 +6,19 @@
 #           (SWIFTC, default /root/work/swift-toolchain/usr/bin/swiftc),
 #           the macOS stdlib resource dir (SWIFT_RESOURCE_DIR),
 #           the ld64.lld linker (LD64_LLD, default /usr/bin/ld64.lld) and
-#           the ObjC root-class header shim directory (OBJC_SHIM, default
-#           /root/work/t/fnd) used by `import Foundation`'s C module.
+#           the Foundation module include dir (swift/Foundation/include, which
+#           has Foundation/Foundation.h + module.modulemap with the ObjC root
+#           class declaration)
 set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SWIFTC="${SWIFTC:-/root/work/swift-toolchain/usr/bin/swiftc}"
 RES="${SWIFT_RESOURCE_DIR:-/root/work/swift-osx/payload/usr/lib/swift}"
 LD="${LD64_LLD:-/usr/bin/ld64.lld}"
-OBJC_SHIM="${OBJC_SHIM:-/root/work/t/fnd}"
+INC="$HERE/include"
+OBJ_DIR="$(cd "$HERE/../ObjectiveC" && pwd)"
 SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
 OUT="$HERE/build"
 mkdir -p "$OUT"
-mkdir -p "$HERE/../ObjectiveC"
-OBJ_DIR="$(cd "$HERE/../ObjectiveC" && pwd)"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
   -parse-as-library -I "$OBJ_DIR" \
   -emit-object -emit-module -emit-module-path "$OBJ_DIR/ObjectiveC.swiftmodule" \
@@ -28,7 +28,7 @@ OBJ_DIR="$(cd "$HERE/../ObjectiveC" && pwd)"
   "$OUT/ObjectiveC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -lSystem -lswiftCore
 cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule" 2>/dev/null || true
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-  -parse-as-library -I "$OBJC_SHIM" -I "$HERE" -I "$OBJ_DIR" \
+  -parse-as-library -I "$INC" -I "$HERE" -I "$OBJ_DIR" \
   -emit-object -emit-module -emit-module-path "$OUT/Foundation.swiftmodule" \
   -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift"
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \

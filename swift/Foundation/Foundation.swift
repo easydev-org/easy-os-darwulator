@@ -1,5 +1,5 @@
 import ObjectiveC
-@_exported import DarwulatorObjC
+@_exported import Foundation
 
 // Rust CoreFoundation C ABI (symbols provided by the host runtime).
 @_silgen_name("CFStringCreateWithCString")
