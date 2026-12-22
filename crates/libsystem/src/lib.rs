@@ -216,5 +216,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_vfprintf", libc_extra::_vfprintf as *const () as usize));
     t.push(("_vsnprintf", libc_extra::_vsnprintf as *const () as usize));
     t.push(("__os_signpost_emit_with_name_impl", libc_extra::__os_signpost_emit_with_name_impl as *const () as usize));
+    t.push(("_getsectiondata", libc_extra::_getsectiondata as *const () as usize));
+    t.push(("_objc_addLoadImageFunc", libc_extra::_objc_addLoadImageFunc as *const () as usize));
     t
 }

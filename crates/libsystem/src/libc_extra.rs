@@ -162,11 +162,10 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 
 // ---- dl ----
 
-#[no_mangle] pub extern "C" fn _getsectiondata() -> *mut u8 { core::ptr::null_mut() }
 
 // ---- pthread TLS ----
 
-const MAX_KEYS: usize = 64;
+const MAX_KEYS: usize = 512;
 static mut KEY_VALS: [usize; MAX_KEYS] = [0; MAX_KEYS];
 #[no_mangle] pub extern "C" fn _pthread_self() -> usize { unsafe { pthread_self() } }
 #[no_mangle] pub extern "C" fn _pthread_getspecific(key: u32) -> usize {
@@ -486,3 +485,85 @@ static DL_ERR: [u8; 1] = [0];
 #[no_mangle] pub extern "C" fn _dlopen(_path: *const u8, _mode: i32) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub extern "C" fn _dlsym(_h: *mut u8, _name: *const u8) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub extern "C" fn _dlerror() -> *mut u8 { DL_ERR.as_ptr() as *mut u8 }
+
+// ---- Mach-O image inspection: getsectiondata + objc_addLoadImageFunc ------
+
+#[repr(C)]
+struct MachHeader64 {
+    magic: u32, cputype: u32, cpusubtype: u32, filetype: u32,
+    ncmds: u32, sizeofcmds: u32, flags: u32, reserved: u32,
+}
+
+unsafe fn cstr16(p: *const u8) -> *const u8 { p }
+
+/// Find a section in the Mach-O image at `base` and return its mapped
+/// address; `*size` receives its size. Returns NULL when not present.
+#[no_mangle] pub unsafe extern "C" fn _getsectiondata(mh: *const u8, segname: *const u8, sectname: *const u8, size: *mut usize) -> *mut u8 {
+    if mh.is_null() { if !size.is_null() { *size = 0; } return core::ptr::null_mut(); }
+    let h = mh as *const MachHeader64;
+    if (*h).magic != 0xfeed_facf { if !size.is_null() { *size = 0; } return core::ptr::null_mut(); }
+    let ncmds = (*h).ncmds as usize;
+    let mut p = mh.add(32);
+    let mut text_vmaddr = 0u64;
+    for _ in 0..ncmds {
+        let cmd = *(p as *const u32);
+        let cmdsize = *(p.add(4) as *const u32) as usize;
+        if cmdsize < 8 { break; }
+        if cmd == 0x19 { // LC_SEGMENT_64
+            let sname = p.add(8);
+            let vmaddr = *(p.add(24) as *const u64);
+            let nsects = *(p.add(64) as *const u32) as usize;
+            if cstr16_eq(sname, b"__TEXT\0".as_ptr()) { text_vmaddr = vmaddr; }
+            let mut so = p.add(72);
+            for _ in 0..nsects {
+                let sect_name = so;
+                let seg_name = so.add(16);
+                let addr = *(so.add(32) as *const u64);
+                let ssize = *(so.add(40) as *const u64);
+                if cstr16_eq(seg_name, segname) && cstr16_eq(sect_name, sectname) {
+                    if !size.is_null() { *size = ssize as usize; }
+                    let slide = (mh as usize) as u64;
+                    return (addr + slide - text_vmaddr) as *mut u8;
+                }
+                so = so.add(80);
+            }
+        }
+        p = p.add(cmdsize);
+    }
+    if !size.is_null() { *size = 0; }
+    core::ptr::null_mut()
+}
+
+/// Compare a 16-byte fixed Mach-O name with either another fixed name pointer
+/// (if `want` is a 16-byte name) or a C string.
+unsafe fn cstr16_eq(p: *const u8, want: *const u8) -> bool { cstr16_eq_bytes(p, want) }
+
+unsafe fn cstr16_eq_bytes(a: *const u8, b: *const u8) -> bool {
+    // Find the NUL-terminated length of b (bounded to 16 bytes), then compare.
+    let mut blen = 0usize;
+    while blen < 16 && *b.add(blen) != 0 { blen += 1; }
+    for i in 0..16 {
+        let x = *a.add(i);
+        let y = if i < blen { *b.add(i) } else { 0 };
+        if x != y { return false; }
+        if i >= blen { return true; }
+    }
+    true
+}
+
+// Load-image callbacks registered by the Swift runtime (objc_addLoadImageFunc).
+const MAX_IMG_FUNCS: usize = 16;
+static mut IMG_FUNCS: [usize; MAX_IMG_FUNCS] = [0; MAX_IMG_FUNCS];
+static mut IMG_FUNC_COUNT: usize = 0;
+
+#[no_mangle] pub unsafe extern "C" fn _objc_addLoadImageFunc(f: usize) {
+    if f == 0 { return; }
+    if IMG_FUNC_COUNT < MAX_IMG_FUNCS {
+        IMG_FUNCS[IMG_FUNC_COUNT] = f;
+        IMG_FUNC_COUNT += 1;
+    }
+    let cb: extern "C" fn(*const u8) = core::mem::transmute(f);
+    for i in 0..IMAGE_COUNT {
+        cb(IMAGES[i].base as *const u8);
+    }
+}

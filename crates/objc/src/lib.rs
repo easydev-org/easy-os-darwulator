@@ -647,7 +647,6 @@ fn class_ro(c: *const Class) -> *const ClassRO {
     }
     obj
 }
-#[no_mangle] pub extern "C" fn _objc_addLoadImageFunc(_f: usize) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _objc_readClassPair(c: *const Class, _hdr: *const u8) -> *const Class { c }
 #[no_mangle] pub extern "C" fn __objc_realizeClassFromSwift(c: *const Class, _prev: *mut u8) -> *const Class { c }
 #[no_mangle] pub extern "C" fn __objc_rootAutorelease(obj: *mut u8) -> *mut u8 { obj }
@@ -713,7 +712,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_class_setSuperclass", _class_setSuperclass as *const () as usize),
         ("_ivar_getOffset", _ivar_getOffset as *const () as usize),
         ("_method_getImplementation", _method_getImplementation as *const () as usize),
-        ("_objc_addLoadImageFunc", _objc_addLoadImageFunc as *const () as usize),
         ("_objc_alloc_init", _objc_alloc_init as *const () as usize),
         ("_objc_constructInstance", _objc_constructInstance as *const () as usize),
         ("_objc_copyWeak", _objc_copyWeak as *const () as usize),
