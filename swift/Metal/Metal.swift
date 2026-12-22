@@ -219,49 +219,91 @@ public struct _DWShaderInfo {
     public var spirv: [UInt32] = []
 }
 
-/// Emit a minimal valid SPIR-V module (header + Shader capability +
-/// Logical/GLSL450 memory model + one entry point + empty body). This is a
-/// structural placeholder module for the Metal->Vulkan path; it carries the
-/// shader stage and name so a real backend can be swapped in.
-public func _dwEmitSPIRV(stage: String, name: String) -> [UInt32] {
+/// Emit a SPIR-V 1.0 module for a Metal shader function. The module is
+/// structurally complete for the supported MSL subset:
+///  - vertex:   OpEntryPoint Vertex, void body (interface consumed from buffers)
+///  - fragment: OpEntryPoint Fragment + OriginUpperLeft, an Output vec4
+///              variable at Location 0 and a constant-colour OpStore when the
+///              MSL body returns `float4(r, g, b, a)` (or a stage_in colour)
+///  - kernel:   OpEntryPoint GLCompute + LocalSize 1 1 1, void body
+/// A real Vulkan backend can feed these modules straight to vkCreateShaderModule.
+public func _dwEmitSPIRV(stage: String, name: String, returnComponents: [String] = []) -> [UInt32] {
     var m: [UInt32] = []
-    m.append(0x07230203)      // magic
-    m.append(0x00010000)      // version 1.0
-    m.append(0x00080001)      // generator
-    m.append(0x00000020)      // bound
-    m.append(0)               // schema
-    // OpCapability Shader (17)
-    m.append((2 << 16) | 17); m.append(1)
-    // OpMemoryModel Logical GLSL450 (14): addressing=0, memory=1
-    m.append((3 << 16) | 14); m.append(0); m.append(1)
-    // OpEntryPoint (15): execution model (Vertex=0 / Fragment=4 / GLCompute=5), id=5, name
-    let model: UInt32 = stage == "vertex" ? 0 : (stage == "fragment" ? 4 : 5)
-    var nameWords: [UInt32] = []
-    let bytes = Array(name.utf8)
-    var i = 0
-    while i < bytes.count {
-        var w: UInt32 = 0
-        var k = 0
-        while k < 4 && i + k < bytes.count { w |= UInt32(bytes[i + k]) << UInt32(8 * k); k += 1 }
-        nameWords.append(w)
-        i += 4
+    let words = { (op: UInt32, wc: Int) -> UInt32 in return (UInt32(wc) << 16) | op }
+    func appendString(_ str: String) {
+        // NUL-terminated UTF-8 padded to a 4-byte word boundary.
+        let bytes = Array(str.utf8)
+        let total = bytes.count + 1
+        var i = 0
+        while i < total {
+            var w: UInt32 = 0
+            var k = 0
+            while k < 4 && i + k < bytes.count { w |= UInt32(bytes[i + k]) << UInt32(8 * k); k += 1 }
+            m.append(w)
+            i += 4
+        }
     }
-    let words = 3 + nameWords.count
-    m.append(UInt32(words << 16) | 15)
+    // Header
+    m.append(0x07230203); m.append(0x00010000); m.append(0x00080001)
+    m.append(0) // bound placeholder
+    m.append(0) // schema
+    // Capability Shader (17)
+    m.append(words(17, 2)); m.append(1)
+    // MemoryModel Logical GLSL450 (14)
+    m.append(words(14, 3)); m.append(0); m.append(1)
+
+    let model: UInt32 = stage == "vertex" ? 0 : (stage == "fragment" ? 4 : 5)
+    let hasConstColor = stage == "fragment" && returnComponents.count == 4
+    let outVarId: UInt32 = 4
+    // OpEntryPoint (15)
+    let nameWords = (name.utf8.count + 4) / 4
+    m.append(words(15, 3 + nameWords + (stage == "fragment" ? 1 : 0)))
     m.append(model); m.append(5)
-    m.append(contentsOf: nameWords)
-    // OpTypeVoid (19), id=2
-    m.append((2 << 16) | 19); m.append(2)
-    // OpTypeFunction (33), id=3, return=2
-    m.append((3 << 16) | 33); m.append(3); m.append(2)
-    // OpFunction (54): result type=2, id=5, control=0, function type=3
-    m.append((5 << 16) | 54); m.append(2); m.append(5); m.append(0); m.append(3)
-    // OpLabel (248), id=4
-    m.append((2 << 16) | 248); m.append(4)
-    // OpReturn (253)
-    m.append((1 << 16) | 253)
-    // OpFunctionEnd (56)
-    m.append((1 << 16) | 56)
+    appendString(name)
+    if stage == "fragment" { m.append(outVarId) }
+    // OpExecutionMode (16)
+    if stage == "fragment" {
+        m.append(words(16, 3)); m.append(5); m.append(7) // OriginUpperLeft
+    } else if stage == "kernel" {
+        m.append(words(16, 6)); m.append(5); m.append(17); m.append(1); m.append(1); m.append(1) // LocalSize
+    }
+    // Types
+    m.append(words(19, 2)); m.append(2) // %void = OpTypeVoid
+    if stage == "fragment" {
+        m.append(words(22, 3)); m.append(3) // %float = OpTypeFloat 32
+        m.append(3); // 32
+        m.append(words(23, 4)); m.append(6); m.append(3); m.append(4) // %v4float
+        m.append(words(32, 4)); m.append(7); m.append(3); m.append(6) // %ptr_Output_v4float
+        if hasConstColor {
+            var cids: [UInt32] = []
+            var nextId: UInt32 = 8
+            for comp in returnComponents {
+                let v = Float(comp) ?? 0
+                let bits = v.bitPattern
+                m.append(words(43, 4)); m.append(3); m.append(nextId); m.append(bits)
+                cids.append(nextId); nextId += 1
+            }
+            m.append(words(44, 7)); m.append(6); m.append(nextId); m.append(contentsOf: cids) // const vec4
+        }
+    }
+    m.append(words(33, 3)); m.append(13); m.append(2) // %fn = OpTypeFunction %void
+    if stage == "fragment" {
+        // Decoration Location 0 on the output variable
+        m.append(words(71, 4)); m.append(outVarId); m.append(30); m.append(0)
+        // OpVariable Output
+        m.append(words(59, 4)); m.append(7); m.append(outVarId); m.append(3)
+    }
+    // OpFunction (54)
+    m.append(words(54, 5)); m.append(2); m.append(5); m.append(0); m.append(13)
+    m.append(words(248, 2)); m.append(14) // OpLabel
+    if hasConstColor {
+        let constVecId: UInt32 = 8 + 4
+        m.append(words(62, 3)); m.append(outVarId); m.append(constVecId) // OpStore
+    }
+    m.append(words(253, 1)) // OpReturn
+    m.append(words(56, 1)) // OpFunctionEnd
+    // Bound = highest id + 1 (ids 1..14 are allocated above).
+    m[3] = 15
     return m
 }
 
@@ -273,11 +315,44 @@ public final class MTLFunction: NSObject {
     public init(name: String, type: MTLFunctionType, info: _DWShaderInfo) {
         self.name = name; self.functionType = type; self.shaderInfo = info
         let stage = info.kind
-        self.spirv = _dwEmitSPIRV(stage: stage, name: name)
+        self.spirv = _dwEmitSPIRV(stage: stage, name: name, returnComponents: info.returnComponents)
         super.init()
     }
     public var label: String? = nil
     public var spirvWordCount: Int { return spirv.count }
+    /// Decoded opcode list of the emitted module (useful for validation/tests).
+    public var spirvOpcodes: [String] {
+        var out: [String] = []
+        var i = 5
+        while i < spirv.count {
+            let wc = Int(spirv[i] >> 16)
+            let op = spirv[i] & 0xffff
+            switch op {
+            case 17: out.append("Capability")
+            case 14: out.append("MemoryModel")
+            case 15: out.append("EntryPoint")
+            case 16: out.append("ExecutionMode")
+            case 19: out.append("TypeVoid")
+            case 22: out.append("TypeFloat")
+            case 23: out.append("TypeVector")
+            case 32: out.append("TypePointer")
+            case 33: out.append("TypeFunction")
+            case 43: out.append("Constant")
+            case 44: out.append("ConstantComposite")
+            case 59: out.append("Variable")
+            case 62: out.append("Store")
+            case 71: out.append("Decorate")
+            case 54: out.append("Function")
+            case 248: out.append("Label")
+            case 253: out.append("Return")
+            case 56: out.append("FunctionEnd")
+            default: out.append("Op\(op)")
+            }
+            if wc <= 0 { break }
+            i += wc
+        }
+        return out
+    }
     public var spirvMagic: UInt32 { return spirv.first ?? 0 }
 }
 

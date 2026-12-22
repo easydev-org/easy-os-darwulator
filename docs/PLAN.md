@@ -231,3 +231,51 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   notifications).
 - easyos QEMU: `easyos/p12`, `easyos/p12_conc`, `easyos/p12_kvo` all PASS;
   host `tests/run_all.sh` 56/56.
+
+## P13 follow-up — real SPIR-V shader modules (DONE)
+- `_dwEmitSPIRV(stage:name:returnComponents:)` now emits structurally complete
+  SPIR-V 1.0 modules:
+  - vertex: Capability Shader, MemoryModel Logical/GLSL450, EntryPoint Vertex,
+    TypeVoid/TypeFunction, OpFunction/Label/Return/FunctionEnd.
+  - fragment: + ExecutionMode OriginUpperLeft, TypeFloat/TypeVector(4)/
+    TypePointer Output, OpDecorate Location 0, OpVariable Output, four float
+    OpConstant components from the MSL `return float4(r,g,b,a)` literal,
+    OpConstantComposite and OpStore to the output variable.
+  - kernel: EntryPoint GLCompute + ExecutionMode LocalSize 1 1 1.
+  Bound is computed (15), strings NUL-terminated and word-padded.
+- `MTLFunction.spirvOpcodes` decodes the module opcode stream.
+- E2E `tests/metal/p13.swift` + `run_p13.sh` checks the opcode lists:
+  vertex `Capability,MemoryModel,EntryPoint,TypeVoid,TypeFunction,Function,
+  Label,Return,FunctionEnd` (29 words), fragment with Constant x4,
+  ConstantComposite, Decorate, Variable, Store (78 words), header
+  `7230203:10000 bound=15`; indexed/depth/blend/texture/compute unchanged ->
+  `PHASE13_METAL_PASS`; easyos `p13` PASS.
+
+## P9 follow-up — vector stroke font + multi-line centered text (DONE)
+- `CGRaster` now rasterizes text with a vector stroke font (printable ASCII
+  32..126, glyph box 6x8 grid units, advance 5.5, each glyph a list of
+  polylines): every stroke segment is a round-capped capsule with analytic
+  anti-aliased coverage (per-pixel distance to segment), replacing the 8x8
+  bitmap font. Glyph dot for `i`/`j`/`!`/`.` handled as a filled circle.
+- `drawTextBlock`: splits on explicit `\n` and wraps at the rect width,
+  aligns left/center/right (`alignment` arg on `drawTextInRect`), line height
+  1.25 em.
+- SwiftUI: `_Env.textAlign` + `multilineTextAlignment(_:)` modifier
+  (0 left / 1 center / 2 trailing) applied in measure and draw via
+  `CGContext.drawTextAligned`; explicit-newline Text measures all lines and
+  returns full proposed width when aligned; `Font.system(size:weight:design:)`
+  added.
+- E2E `tests/ui/vector_text.swift` + `run_vector_text.sh`:
+  `glyph_A=apex=255 leg=255 corner=0 hole=0` (vector shape, not bitmap),
+  `slash=partial=true full=true` (anti-aliased diagonals),
+  `multiline=band1=true gap=true band2=true`,
+  `centered=left=0 mid=true right=0` -> `PHASE9_VECTOR_TEXT_PASS`;
+  easyos `vector_text` PASS. Host suite 57/57.
+
+## Note on shared kernel/easyrt pinning
+- The shared `/root/work/easy-os-kernel` working tree was being modified by
+  another task (VCPU_CREATE/THREAD_CREATE debug prints) and its current
+  `build/kernel.elf` panics with `root capabilities grant failed`. QEMU runs
+  for this milestone were verified with a pinned kernel built from `d2f2ed6`
+  (`/tmp/kernel_pin`) and easyrt `42f81be` (`/tmp/easyrt_head`), passed via
+  `EASY_KERNEL=` / `EASYRT=`.

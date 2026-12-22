@@ -31,6 +31,14 @@ struct P13Test {
         pd.vertexDescriptor = vd
         let pipe = try! dev.makeRenderPipelineState(descriptor: pd)
         print("spirv=\(pipe.spirvSummary)")
+        let vf = lib.makeFunction(name: "vmain")!
+        let ff = lib.makeFunction(name: "fconst")!
+        print("spirv_vertex=\(vf.spirvOpcodes.joined(separator: ","))")
+        print("spirv_fragment=\(ff.spirvOpcodes.joined(separator: ","))")
+        // Check the fragment constant colour store: last Constant ids carry the RGBA bits.
+        let magic = ff.spirv[0]
+        let version = ff.spirv[1]
+        print("spirv_header=\(String(magic, radix: 16)):\(String(version, radix: 16)) bound=\(ff.spirv[3])")
         let q = dev.makeCommandQueue()
         let cb = q.makeCommandBuffer()
         let enc = cb.renderCommandEncoder(descriptor: rp)

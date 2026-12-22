@@ -351,52 +351,147 @@ public final class _CGRaster {
         }
     }
 
-    private func drawGlyphs(_ text: String, _ x: Double, _ y: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
-        // Match the layout engine's 0.55 em character advance so text fits the
-        // frame it was measured into.
-        let advance = fontSize * 0.55
-        let scale = max(1, Int(fontSize / 10.0))
-        var cx = x
-        for ch in text {
-            let code = Int(ch.unicodeScalars.first?.value ?? 32)
-            if code == 10 { cx = x; continue }
-            if code >= 32 && code <= 126 {
-                let glyph = _dwFont8x8[code - 32]
-                let gy = Int(y)
-                // Horizontal sub-pixel position: the glyph's left edge falls at
-                // fractional cx; split coverage between adjacent pixels.
-                let fx = cx - _rFloor(cx)
-                let gx = Int(_rFloor(cx))
-                var row = 0
-                while row < 8 {
-                    let bits = glyph[row]
-                    var col = 0
-                    while col < 8 {
-                        if (bits & (1 << UInt8(col))) != 0 {
-                            var sy = 0
-                            while sy < scale {
-                                var sx = 0
-                                while sx < scale {
-                                    let px = gx + col * scale + sx
-                                    let py = gy + row * scale + sy
-                                    // left part shifted in by fx
-                                    if fx > 0.001 {
-                                        blend(px - 1, py, c, alpha * fx)
-                                        blend(px, py, c, alpha * (1 - fx))
-                                    } else {
-                                        blend(px, py, c, alpha)
-                                    }
-                                    sx += 1
-                                }
-                                sy += 1
-                            }
-                        }
-                        col += 1
-                    }
-                    row += 1
+    private func _rParseDouble(_ str: String) -> Double {
+        let ch = Array(str)
+        var i = 0, neg = false
+        if i < ch.count && ch[i] == "-" { neg = true; i += 1 }
+        var v: Double = 0
+        while i < ch.count, let a = ch[i].asciiValue, a >= 48 && a <= 57 {
+            v = v * 10 + Double(a - 48); i += 1
+        }
+        if i < ch.count && ch[i] == "." {
+            i += 1
+            var frac = 0.1
+            while i < ch.count, let a = ch[i].asciiValue, a >= 48 && a <= 57 {
+                v += Double(a - 48) * frac; frac *= 0.1; i += 1
+            }
+        }
+        return neg ? -v : v
+    }
+
+    /// Parse a vector glyph polyline string into grid-space points.
+    private func _parseGlyph(_ spec: String) -> [[(Double, Double)]] {
+        var out: [[(Double, Double)]] = []
+        for stroke in spec.split(separator: ";") {
+            var pts: [(Double, Double)] = []
+            for tok in stroke.split(separator: " ") {
+                let xy = tok.split(separator: ",")
+                if xy.count == 2 {
+                    pts.append((_rParseDouble(String(xy[0])), _rParseDouble(String(xy[1]))))
                 }
             }
+            if !pts.isEmpty { out.append(pts) }
+        }
+        return out
+    }
+
+    /// Distance from point to a segment.
+    private func _segDist(_ px: Double, _ py: Double, _ ax: Double, _ ay: Double, _ bx: Double, _ by: Double) -> Double {
+        let dx = bx - ax, dy = by - ay
+        let l2 = dx * dx + dy * dy
+        if l2 <= 1e-12 { return _rSqrt((px - ax) * (px - ax) + (py - ay) * (py - ay)) }
+        var t = ((px - ax) * dx + (py - ay) * dy) / l2
+        if t < 0 { t = 0 } else if t > 1 { t = 1 }
+        let cx = ax + t * dx, cy = ay + t * dy
+        return _rSqrt((px - cx) * (px - cx) + (py - cy) * (py - cy))
+    }
+
+    /// Vector glyph rasterizer: each stroke is a capsule with a round cap,
+    /// anti-aliased by analytic coverage (smoothstep over the pixel).
+    private func drawVectorGlyph(_ code: Int, _ gx: Double, _ gy: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        let idx = code - 32
+        if idx < 0 || idx >= _dwVectorFont.count { return }
+        let strokes = _parseGlyph(_dwVectorFont[idx])
+        if strokes.isEmpty { return }
+        let unit = fontSize / 10.0
+        let radius = max(0.45, fontSize * 0.045)
+        for pts in strokes {
+            let n = pts.count
+            if n == 1 {
+                // dot
+                let x = gx + pts[0].0 * unit, y = gy + pts[0].1 * unit
+                let r = max(radius * 0.9, fontSize * 0.05)
+                let x0 = Int(_rFloor(x - r - 1)), x1 = Int(_rCeil(x + r + 1))
+                let y0 = Int(_rFloor(y - r - 1)), y1 = Int(_rCeil(y + r + 1))
+                var yy = max(0, y0)
+                while yy <= min(height - 1, y1) {
+                    var xx = max(0, x0)
+                    while xx <= min(width - 1, x1) {
+                        let d = _rSqrt((Double(xx) + 0.5 - x) * (Double(xx) + 0.5 - x) + (Double(yy) + 0.5 - y) * (Double(yy) + 0.5 - y))
+                        let cov = max(0, min(1, r + 0.5 - d))
+                        if cov > 0 { blend(xx, yy, c, alpha * cov) }
+                        xx += 1
+                    }
+                    yy += 1
+                }
+                continue
+            }
+            var seg = 0
+            while seg + 1 < n {
+                let ax = gx + pts[seg].0 * unit, ay = gy + pts[seg].1 * unit
+                let bx = gx + pts[seg + 1].0 * unit, by = gy + pts[seg + 1].1 * unit
+                let minX = max(0, Int(_rFloor(min(ax, bx) - radius - 1)))
+                let maxX = min(width - 1, Int(_rCeil(max(ax, bx) + radius + 1)))
+                let minY = max(0, Int(_rFloor(min(ay, by) - radius - 1)))
+                let maxY = min(height - 1, Int(_rCeil(max(ay, by) + radius + 1)))
+                var yy = minY
+                while yy <= maxY {
+                    var xx = minX
+                    while xx <= maxX {
+                        let d = _segDist(Double(xx) + 0.5, Double(yy) + 0.5, ax, ay, bx, by)
+                        let cov = max(0, min(1, radius + 0.5 - d))
+                        if cov > 0 { blend(xx, yy, c, alpha * cov) }
+                        xx += 1
+                    }
+                    yy += 1
+                }
+                seg += 1
+            }
+        }
+    }
+
+    private func drawGlyphs(_ text: String, _ x: Double, _ y: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        // Vector stroke font; advance matches the layout engine's 0.55 em.
+        let advance = fontSize * 0.55
+        let unit = fontSize / 10.0
+        var cx = x
+        var cy = y
+        for ch in text {
+            let code = Int(ch.unicodeScalars.first?.value ?? 32)
+            if code == 10 { cx = x; cy += fontSize * 1.25; continue }
+            if code >= 32 && code <= 126 {
+                drawVectorGlyph(code, cx, cy, fontSize, c, alpha, clip)
+            }
             cx += advance
+        }
+    }
+
+    /// Draw possibly multi-line text clipped/aligned inside `rect`.
+    private func drawTextBlock(_ text: String, _ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ align: Int, _ clip: CGRect?) {
+        let advance = fontSize * 0.55
+        let lineH = fontSize * 1.25
+        let maxChars = rw > 0 ? max(1, Int(rw / advance)) : Int.max
+        var lines: [String] = []
+        for para in text.split(separator: "\n", omittingEmptySubsequences: false) {
+            var cur = ""
+            var count = 0
+            for ch in para {
+                if count >= maxChars {
+                    lines.append(cur); cur = ""; count = 0
+                }
+                cur.append(ch); count += 1
+            }
+            lines.append(cur)
+        }
+        var ly = ry
+        for line in lines {
+            let lw = Double(line.count) * advance
+            var lx = rx
+            if align == 1 { lx = rx + max(0, (rw - lw) / 2) }
+            else if align == 2 { lx = rx + max(0, rw - lw) }
+            if rh > 0 && ly >= ry + rh { break }
+            drawGlyphs(line, lx, ly, fontSize, c, alpha, clip)
+            ly += lineH
         }
     }
 
@@ -720,7 +815,8 @@ public final class _CGRaster {
             case "drawTextInRect":
                 if a.count >= 5 {
                     let col = a.count >= 9 ? _RColor(r: a[5], g: a[6], b: a[7], a: a[8]) : st.fill
-                    drawGlyphs(op.label, a[0] + st.tx, a[1] + st.ty, a[4], col, st.alpha, st.clip)
+                    let align = a.count >= 10 ? Int(a[9]) : 0
+                    drawTextBlock(op.label, a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], col, st.alpha, align, st.clip)
                 }
             default:
                 break
@@ -851,3 +947,104 @@ extension CGContext {
         return r.pixel(x: x, y: y)
     }
 }
+
+/// Vector stroke font: printable ASCII 32..126, glyph box 6x8 grid units
+/// (advance 5.5), y down. Each glyph is a list of polylines `x,y x,y ...`
+/// separated by `;`. Rendered with anti-aliased round-capped strokes.
+private let _dwVectorFont: [String] = [
+    "",
+    "3,0 3,5.5;3,7 3,8",
+    "2,0 2,2.5;4,0 4,2.5",
+    "2,0 2,8;4,0 4,8;0,2.5 6,2.5;0,5.5 6,5.5",
+    "6,1 5,0 1,0 0,1 0,3 1,4 5,4 6,5 6,7 5,8 1,8 0,7;3,-0.5 3,8.5",
+    "0,8 6,0;0,0 2,0 2,2 0,2 0,0;4,6 6,6 6,8 4,8 4,6",
+    "6,8 1,2 1,0 4,0 4,2 0,5 0,7 1,8 3,8 6,4",
+    "3,0 3,2.5",
+    "4,0 2,2 2,6 4,8",
+    "2,0 4,2 4,6 2,8",
+    "3,2 3,6;1,3 5,5;5,3 1,5",
+    "0,4 6,4;3,1 3,7",
+    "3,7 2,9",
+    "1,4 5,4",
+    "3,7.5 3,8",
+    "0,8 6,0",
+    "1,0 5,0 6,1 6,7 5,8 1,8 0,7 0,1 1,0;2,6 4,2",
+    "1,2 3,0 3,8;1,8 5,8",
+    "0,2 1,0 5,0 6,1 6,3 0,8 6,8",
+    "0,0 6,0 3,3 5,3 6,4 6,7 5,8 1,8 0,7",
+    "5,8 5,0 0,6 6,6",
+    "6,0 0,0 0,3 5,3 6,4 6,7 5,8 1,8 0,7",
+    "5,0 1,0 0,1 0,7 1,8 5,8 6,7 6,4 5,3 0,3",
+    "0,0 6,0 2,8",
+    "1,0 5,0 6,1 6,3 5,4 1,4 0,3 0,1 1,0;1,4 0,5 0,7 1,8 5,8 6,7 6,5 5,4",
+    "6,5 5,4 1,4 0,5 0,1 1,0 5,0 6,1 6,7 5,8 1,8",
+    "3,2.5 3,3;3,6.5 3,7",
+    "3,2.5 3,3;3,6.5 2,9",
+    "6,1 0,4 6,7",
+    "0,3 6,3;0,5 6,5",
+    "0,1 6,4 0,7",
+    "0,1 1,0 5,0 6,1 6,3 3,4.5 3,5.5;3,7 3,8",
+    "6,4 4,4 4,6 2,6 2,3 4,3 4,5;6,4 6,7 5,8 1,8 0,7 0,1 1,0 5,0 6,1",
+    "0,8 3,0 6,8;1,5 5,5",
+    "0,8 0,0 4,0 6,1 6,3 4,4 0,4;4,4 6,5 6,7 4,8 0,8",
+    "6,1 5,0 1,0 0,1 0,7 1,8 5,8 6,7",
+    "0,8 0,0 4,0 6,2 6,6 4,8 0,8",
+    "6,0 0,0 0,8 6,8;0,4 4,4",
+    "6,0 0,0 0,8;0,4 4,4",
+    "6,1 5,0 1,0 0,1 0,7 1,8 5,8 6,7 6,4 3,4",
+    "0,0 0,8;6,0 6,8;0,4 6,4",
+    "1,0 5,0;3,0 3,8;1,8 5,8",
+    "6,0 6,7 5,8 1,8 0,7",
+    "0,0 0,8;6,0 0,5;2,4 6,8",
+    "0,0 0,8 6,8",
+    "0,8 0,0 3,4 6,0 6,8",
+    "0,8 0,0 6,8 6,0",
+    "1,0 5,0 6,1 6,7 5,8 1,8 0,7 0,1 1,0",
+    "0,8 0,0 5,0 6,1 6,3 5,4 0,4",
+    "1,0 5,0 6,1 6,7 5,8 1,8 0,7 0,1 1,0;3,6 6,9",
+    "0,8 0,0 5,0 6,1 6,3 5,4 0,4;3,4 6,8",
+    "6,1 5,0 1,0 0,1 0,3 1,4 5,4 6,5 6,7 5,8 1,8 0,7",
+    "0,0 6,0;3,0 3,8",
+    "0,0 0,7 1,8 5,8 6,7 6,0",
+    "0,0 3,8 6,0",
+    "0,0 1,8 3,3 5,8 6,0",
+    "0,0 6,8;6,0 0,8",
+    "0,0 3,4 6,0;3,4 3,8",
+    "0,0 6,0 0,8 6,8",
+    "4,0 2,0 2,8 4,8",
+    "0,0 6,8",
+    "2,0 4,0 4,8 2,8",
+    "0,4 3,0 6,4",
+    "0,8.5 6,8.5",
+    "1,0 3,2",
+    "1,3 5,3 6,4 6,8;6,5 1,5 0,6 0,7 1,8 5,8 6,7",
+    "0,0 0,8;0,4 1,3 5,3 6,4 6,7 5,8 1,8 0,7",
+    "6,4 5,3 1,3 0,4 0,7 1,8 5,8 6,7",
+    "6,0 6,8;6,4 5,3 1,3 0,4 0,7 1,8 5,8 6,7",
+    "0,5 6,5 6,4 5,3 1,3 0,4 0,7 1,8 5,8 6,7",
+    "5,0 4,0 3,1 3,8;1,3 5,3",
+    "6,3 6,9 5,10 1,10 0,9;6,4 5,3 1,3 0,4 0,7 1,8 5,8 6,7",
+    "0,0 0,8;0,4 1,3 5,3 6,4 6,8",
+    "3,3 3,8;3,1 3,1.4",
+    "4,3 4,9 3,10 1,10;4,1 4,1.4",
+    "0,0 0,8;5,3 0,6;2,5 6,8",
+    "3,0 3,8",
+    "0,3 0,8;0,4 1,3 2,3 3,4 3,8;3,4 4,3 5,3 6,4 6,8",
+    "0,3 0,8;0,4 1,3 5,3 6,4 6,8",
+    "1,3 5,3 6,4 6,7 5,8 1,8 0,7 0,4 1,3",
+    "0,3 0,10;0,4 1,3 5,3 6,4 6,7 5,8 1,8 0,7",
+    "6,3 6,10;6,4 5,3 1,3 0,4 0,7 1,8 5,8 6,7",
+    "0,3 0,8;0,4 1,3 4,3 5,4",
+    "6,4 5,3 1,3 0,4 0,5 1,6 5,6 6,7 6,7.5 5,8 1,8 0,7",
+    "3,1 3,7 4,8 6,8;1,3 5,3",
+    "0,3 0,7 1,8 5,8 6,7;6,3 6,8",
+    "0,3 3,8 6,3",
+    "0,3 1,8 3,5 5,8 6,3",
+    "0,3 6,8;6,3 0,8",
+    "0,3 3,8;6,3 2,10 1,10",
+    "0,3 6,3 0,8 6,8",
+    "5,0 3,1 3,3 1,4 3,5 3,7 5,8",
+    "3,0 3,8",
+    "1,0 3,1 3,3 5,4 3,5 3,7 1,8",
+    "0,4 1,3 3,4 5,5 6,4",
+]

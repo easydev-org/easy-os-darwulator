@@ -206,6 +206,11 @@ public struct Font: Equatable {
     }
     public init(_ name: String, size: CGFloat) { self.size = size; self.weight = .regular; self.design = name }
     public init(_ style: TextStyle) { self = style.font }
+    public static func system(size: CGFloat, weight: Weight = .regular, design: Design = .default) -> Font {
+        var f = Font(size: size, weight: weight)
+        f.design = design.rawValue
+        return f
+    }
     public static let largeTitle = Font(size: 34, weight: .bold)
     public static let title = Font(size: 28, weight: .regular)
     public static let title2 = Font(size: 22, weight: .regular)
@@ -2346,6 +2351,7 @@ struct _Env {
     var opacity: Double = 1
     var isEnabled: Bool = true
     var lineLimit: Int? = nil
+    var textAlign: Int = 0
     var inHorizontalStack: Bool = false
     var shapeStyle: String = "fill"
     var lineWidth: CGFloat = 1
@@ -2630,6 +2636,13 @@ public final class _SwiftUIRenderer {
             let size = env.fontSize
             let natural = _swTextWidth(t, size)
             let lineH = size * 1.3
+            if t.contains("\n") {
+                let lines = t.split(separator: "\n", omittingEmptySubsequences: false)
+                let widest = lines.map { _swTextWidth(String($0), size) }.max() ?? 0
+                var w = widest
+                if env.textAlign != 0 && pw >= 0 { w = pw }
+                return CGSize(width: w, height: CGFloat(lines.count) * lineH)
+            }
             if pw >= 0 && pw > 0 && natural > pw && t.count > 1 {
                 let maxChars = max(1, Int(pw / (size * 0.55)))
                 var lines = 0, cur = 0
@@ -2640,7 +2653,8 @@ public final class _SwiftUIRenderer {
                 }
                 if cur > 0 { lines += 1 }
                 if let ll = env.lineLimit, ll > 0 { lines = min(lines, ll) }
-                return CGSize(width: pw, height: CGFloat(max(1, lines)) * lineH)
+                let w = env.textAlign != 0 ? pw : natural
+                return CGSize(width: w, height: CGFloat(max(1, lines)) * lineH)
             }
             return CGSize(width: natural, height: lineH)
         case "Image", "Image.symbol":
@@ -2820,6 +2834,9 @@ public final class _SwiftUIRenderer {
         case "lineLimit":
             cenv.lineLimit = Int(_swDouble(m.args["n"] ?? "0"))
             return _measure(child, proposed: proposed, env: cenv)
+        case "textAlign":
+            cenv.textAlign = Int(_swDouble(m.args["a"] ?? "0"))
+            return _measure(child, proposed: proposed, env: cenv)
         case "environment":
             if let set = m.keyPathSet { set(&cenv.envValues) }
             return _measure(child, proposed: proposed, env: cenv)
@@ -2990,10 +3007,10 @@ public final class _SwiftUIRenderer {
         case "Text":
             let t = n.props["text"] ?? ""
             stats.texts.append(t)
-            ctx.drawText(t, in: rect, fontSize: env.fontSize, color: env.foreground.cgColor)
+            ctx.drawTextAligned(t, in: rect, fontSize: env.fontSize, color: env.foreground.cgColor, alignment: env.textAlign)
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
                 // Faux bold: draw the glyphs once more shifted right by 1px.
-                ctx.drawText(t, in: rect.offsetBy(dx: 1, dy: 0), fontSize: env.fontSize, color: env.foreground.cgColor)
+                ctx.drawTextAligned(t, in: rect.offsetBy(dx: 1, dy: 0), fontSize: env.fontSize, color: env.foreground.cgColor, alignment: env.textAlign)
             }
             return
         case "Image", "Image.symbol":
@@ -3636,6 +3653,12 @@ public final class _SwiftUIRenderer {
         case "lineLimit":
             var cenv = env
             cenv.lineLimit = Int(_swDouble(m.args["n"] ?? "0"))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "textAlign":
+            var cenv = env
+            cenv.textAlign = Int(_swDouble(m.args["a"] ?? "0"))
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return
