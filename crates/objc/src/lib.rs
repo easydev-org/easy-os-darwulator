@@ -273,6 +273,8 @@ pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize
     let mut cls = (start as usize & !7usize) as *const Class;
     let mut depth = 0;
     while !cls.is_null() && depth < 64 {
+        // Dynamic methods (class_addMethod / swizzling) take precedence.
+        if let Some(imp) = unsafe { dyn_find(cls, sel) } { return Some(imp); }
         // Category methods (compiled extensions) take precedence per class.
         for i in 0..unsafe { CAT_COUNT } {
             let c = unsafe { CATS[i] };
@@ -565,6 +567,38 @@ const MAX_CATS: usize = 256;
 struct CatEnt { cls: *const Class, methods: *const MethodList }
 static mut CATS: [CatEnt; MAX_CATS] = [CatEnt { cls: core::ptr::null(), methods: core::ptr::null() }; MAX_CATS];
 static mut CAT_COUNT: usize = 0;
+
+// ---- dynamic method table (class_addMethod / class_replaceMethod / swizzling) ----
+const MAX_DYN_METHODS: usize = 256;
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct DynMethod { cls: *const Class, sel: *const u8, imp: usize }
+static mut DYN_METHODS: [DynMethod; MAX_DYN_METHODS] = [DynMethod { cls: core::ptr::null(), sel: core::ptr::null(), imp: 0 }; MAX_DYN_METHODS];
+static mut DYN_COUNT: usize = 0;
+
+unsafe fn dyn_find(cls: *const Class, sel: *const u8) -> Option<usize> {
+    for i in 0..DYN_COUNT {
+        if DYN_METHODS[i].cls == cls && cstr_eq(DYN_METHODS[i].sel, sel) { return Some(DYN_METHODS[i].imp); }
+    }
+    None
+}
+unsafe fn dyn_set(cls: *const Class, sel: *const u8, imp: usize) -> bool {
+    for i in 0..DYN_COUNT {
+        if DYN_METHODS[i].cls == cls && cstr_eq(DYN_METHODS[i].sel, sel) { DYN_METHODS[i].imp = imp; return true; }
+    }
+    if DYN_COUNT >= MAX_DYN_METHODS { return false; }
+    DYN_METHODS[DYN_COUNT] = DynMethod { cls, sel, imp };
+    DYN_COUNT += 1;
+    true
+}
+
+// ---- associated objects (retained by the runtime for the process lifetime) ----
+const MAX_ASSOC: usize = 256;
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct AssocEntry { obj: usize, key: usize, val: usize }
+static mut ASSOCS: [AssocEntry; MAX_ASSOC] = [AssocEntry { obj: 0, key: 0, val: 0 }; MAX_ASSOC];
+static mut ASSOC_COUNT: usize = 0;
 
 /// Register a category's instance method list for a class (called by the
 /// loader for every entry in `__objc_catlist`).
@@ -929,9 +963,89 @@ fn class_ro(c: *const Class) -> *const ClassRO {
         obj
     }
 }
-#[no_mangle] pub extern "C" fn _method_getImplementation(_m: *const u8) -> usize { 0 }
+#[no_mangle] pub extern "C" fn _method_getImplementation(m: *const u8) -> usize {
+    if m.is_null() { return 0; }
+    unsafe { (*(m as *const Method)).imp }
+}
+#[no_mangle] pub extern "C" fn _method_setImplementation(m: *mut u8, imp: usize) -> usize {
+    if m.is_null() { return 0; }
+    unsafe { let old = (*(m as *const Method)).imp; (*(m as *mut Method)).imp = imp; old }
+}
+#[no_mangle] pub extern "C" fn _class_getInstanceMethod(c: *const Class, sel: *const u8) -> *const u8 {
+    // Return the method struct pointer when the method lives in a static list;
+    // otherwise synthesize a stable dynamic slot in a small side table.
+    unsafe {
+        let mut cls = (c as usize & !7usize) as *const Class;
+        while !cls.is_null() {
+            let data = ((*cls).data as usize & !7) as *const ClassRO;
+            if !data.is_null() {
+                let ml = (*data).base_methods;
+                if !ml.is_null() {
+                    let entsize = ((*ml).entsize_flags & !0xffff_0003) as usize;
+                    if entsize >= 24 {
+                        let count = (*ml).count as usize;
+                        for i in 0..count.min(4096) {
+                            let mp = (ml as *const u8).add(8 + i * entsize) as *const Method;
+                            if !(*mp).name.is_null() && cstr_eq((*mp).name, sel) { return mp as *const u8; }
+                        }
+                    }
+                }
+            }
+            if let Some(imp) = dyn_find(cls, sel) { return dyn_slot(cls, sel, imp); }
+            cls = (*cls).superclass;
+        }
+        core::ptr::null()
+    }
+}
+static mut DYN_METHOD_SLOTS: [DynMethod; MAX_DYN_METHODS] = [DynMethod { cls: core::ptr::null(), sel: core::ptr::null(), imp: 0 }; MAX_DYN_METHODS];
+static mut DYN_SLOT_COUNT: usize = 0;
+unsafe fn dyn_slot(cls: *const Class, sel: *const u8, imp: usize) -> *const u8 {
+    for i in 0..DYN_SLOT_COUNT {
+        if DYN_METHOD_SLOTS[i].cls == cls && cstr_eq(DYN_METHOD_SLOTS[i].sel, sel) {
+            DYN_METHOD_SLOTS[i].imp = imp;
+            return &DYN_METHOD_SLOTS[i] as *const DynMethod as *const u8;
+        }
+    }
+    if DYN_SLOT_COUNT >= MAX_DYN_METHODS { return core::ptr::null(); }
+    DYN_METHOD_SLOTS[DYN_SLOT_COUNT] = DynMethod { cls, sel, imp };
+    DYN_SLOT_COUNT += 1;
+    &DYN_METHOD_SLOTS[DYN_SLOT_COUNT - 1] as *const DynMethod as *const u8
+}
+#[no_mangle] pub extern "C" fn _class_addMethod(c: *const Class, sel: *const u8, imp: usize, _types: *const u8) -> i8 {
+    unsafe {
+        if c.is_null() || sel.is_null() || imp == 0 { return 0; }
+        let cls = (c as usize & !7usize) as *const Class;
+        // Only add when the class itself doesn't already implement the selector.
+        if let Some(_) = lookup_method(cls, sel) { return 0; }
+        if dyn_set(cls, sel, imp) { 1 } else { 0 }
+    }
+}
+#[no_mangle] pub extern "C" fn _class_replaceMethod(c: *const Class, sel: *const u8, imp: usize, _types: *const u8) -> usize {
+    unsafe {
+        if c.is_null() || sel.is_null() { return 0; }
+        let cls = (c as usize & !7usize) as *const Class;
+        let old = lookup_method(cls, sel).unwrap_or(0);
+        let _ = dyn_set(cls, sel, imp);
+        old
+    }
+}
+#[no_mangle] pub extern "C" fn _method_exchangeImplementations(m1: *mut u8, m2: *mut u8) {
+    if m1.is_null() || m2.is_null() { return; }
+    unsafe {
+        let a = (*(m1 as *const Method)).imp;
+        let b = (*(m2 as *const Method)).imp;
+        (*(m1 as *mut Method)).imp = b;
+        (*(m2 as *mut Method)).imp = a;
+    }
+}
+#[no_mangle] pub extern "C" fn _method_getName(m: *const u8) -> *const u8 {
+    if m.is_null() { return core::ptr::null(); }
+    unsafe { (*(m as *const Method)).name }
+}
 #[no_mangle] pub extern "C" fn _ivar_getOffset(_ivar: *const u8) -> usize { 0 }
 #[no_mangle] pub extern "C" fn _sel_getName(sel: *const u8) -> *const u8 { sel }
+#[no_mangle] pub extern "C" fn _sel_registerName(name: *const u8) -> *const u8 { name }
+#[no_mangle] pub extern "C" fn _sel_isEqual(a: *const u8, b: *const u8) -> i8 { if unsafe { cstr_eq(a, b) } { 1 } else { 0 } }
 #[no_mangle] pub extern "C" fn _object_getClass(obj: *mut u8) -> *const Class {
     if obj.is_null() { return core::ptr::null(); }
     unsafe { (*(obj as *const *const Class) as usize & !7usize) as *const Class }
@@ -981,8 +1095,35 @@ fn class_ro(c: *const Class) -> *const ClassRO {
 #[no_mangle] pub extern "C" fn _objc_moveWeak(dst: *mut *mut u8, src: *mut *mut u8) { unsafe { *dst = *src; *src = core::ptr::null_mut(); } }
 #[no_mangle] pub extern "C" fn _objc_sync_enter(_obj: *mut u8) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _objc_sync_exit(_obj: *mut u8) -> i32 { 0 }
-#[no_mangle] pub extern "C" fn _objc_getAssociatedObject(_obj: *mut u8, _key: *const u8) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub extern "C" fn _objc_setAssociatedObject(_obj: *mut u8, _key: *const u8, _val: *mut u8, _pol: usize) {}
+#[no_mangle] pub extern "C" fn _objc_getAssociatedObject(obj: *mut u8, key: *const u8) -> *mut u8 {
+    if obj.is_null() || key.is_null() { return core::ptr::null_mut(); }
+    unsafe {
+        for i in 0..ASSOC_COUNT {
+            if ASSOCS[i].obj == obj as usize && ASSOCS[i].key == key as usize { return ASSOCS[i].val as *mut u8; }
+        }
+    }
+    core::ptr::null_mut()
+}
+#[no_mangle] pub extern "C" fn _objc_setAssociatedObject(obj: *mut u8, key: *const u8, val: *mut u8, policy: usize) {
+    if obj.is_null() || key.is_null() { return; }
+    unsafe {
+        // OBJC_ASSOCIATION_RETAIN / RETAIN_NONATOMIC = 1 or 0x301: retain.
+        if !val.is_null() && (policy == 1 || policy == 0x301) { let _ = objc_retain(val); }
+        for i in 0..ASSOC_COUNT {
+            if ASSOCS[i].obj == obj as usize && ASSOCS[i].key == key as usize { ASSOCS[i].val = val as usize; return; }
+        }
+        if ASSOC_COUNT < MAX_ASSOC {
+            ASSOCS[ASSOC_COUNT] = AssocEntry { obj: obj as usize, key: key as usize, val: val as usize };
+            ASSOC_COUNT += 1;
+        }
+    }
+}
+#[no_mangle] pub extern "C" fn _objc_removeAssociatedObjects(obj: *mut u8) {
+    if obj.is_null() { return; }
+    unsafe {
+        for i in 0..ASSOC_COUNT { if ASSOCS[i].obj == obj as usize { ASSOCS[i].val = 0; } }
+    }
+}
 #[no_mangle] pub extern "C" fn _objc_retainBlock_fn(_b: *mut c_void) -> *mut c_void { _b }
 
 /// Mach-O symbol names exported by the ObjC runtime.
@@ -1035,6 +1176,12 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_class_setSuperclass", _class_setSuperclass as *const () as usize),
         ("_ivar_getOffset", _ivar_getOffset as *const () as usize),
         ("_method_getImplementation", _method_getImplementation as *const () as usize),
+        ("_method_setImplementation", _method_setImplementation as *const () as usize),
+        ("_method_exchangeImplementations", _method_exchangeImplementations as *const () as usize),
+        ("_method_getName", _method_getName as *const () as usize),
+        ("_class_getInstanceMethod", _class_getInstanceMethod as *const () as usize),
+        ("_class_addMethod", _class_addMethod as *const () as usize),
+        ("_class_replaceMethod", _class_replaceMethod as *const () as usize),
         ("_objc_alloc_init", _objc_alloc_init as *const () as usize),
         ("_objc_constructInstance", _objc_constructInstance as *const () as usize),
         ("_objc_copyWeak", _objc_copyWeak as *const () as usize),
@@ -1047,6 +1194,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_moveWeak", _objc_moveWeak as *const () as usize),
         ("_objc_readClassPair", _objc_readClassPair as *const () as usize),
         ("_objc_setAssociatedObject", _objc_setAssociatedObject as *const () as usize),
+        ("_objc_removeAssociatedObjects", _objc_removeAssociatedObjects as *const () as usize),
         ("_objc_setHook_getClass", _objc_setHook_getClass as *const () as usize),
         ("_objc_setHook_getImageName", _objc_setHook_getImageName as *const () as usize),
         ("_objc_setHook_lazyClassNamer", _objc_setHook_lazyClassNamer as *const () as usize),
@@ -1059,6 +1207,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_protocol_conformsToProtocol", _protocol_conformsToProtocol as *const () as usize),
         ("_protocol_getName", _protocol_getName as *const () as usize),
         ("_sel_getName", _sel_getName as *const () as usize),
+        ("_sel_registerName", _sel_registerName as *const () as usize),
+        ("_sel_isEqual", _sel_isEqual as *const () as usize),
     ]
 }
 

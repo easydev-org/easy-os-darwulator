@@ -166,3 +166,33 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   `[gpud] res=1 200x140 pages create=1 attach=1`, `[gpud] scanout res=1 set=1
   present=1`, `[displaysrv] show zone=a res=1 ok=1`, `[disp] guest=0
   scanout_res=1` -> `PHASE11_DISPLAY_EASYOS_PASS`.
+
+## P12 — runtime/system (DONE, partial)
+- ObjC runtime: dynamic method table (`class_addMethod`, `class_replaceMethod`,
+  `class_getInstanceMethod` with dynamic slots, `method_getImplementation`,
+  `method_setImplementation`, `method_exchangeImplementations`, `method_getName`),
+  associated objects (`objc_getAssociatedObject`/`objc_setAssociatedObject` with
+  retain policy, `objc_removeAssociatedObjects`), selector registry
+  (`sel_registerName`/`sel_getName`/`sel_isEqual`), `class_getName`,
+  `class_respondsToSelector`; exported in the public `ObjectiveC/objc.h`
+  header (BOOL, id/SEL/IMP/Method/Class, OBJC_ASSOCIATION_* policies).
+- E2E `tests/ui/p12.swift` + `tests/ui/run_p12.sh` -> `PHASE12_OBJC_PASS`.
+
+## P13 — Metal->Vulkan real backend progress (DONE, partial)
+- Minimal SPIR-V module emission per shader (`_dwEmitSPIRV`: header,
+  Shader capability, Logical/GLSL450 memory model, entry point with stage,
+  empty function); `MTLFunction.spirv`/`spirvWordCount`/`spirvMagic`,
+  `MTLRenderPipelineState.spirvModules`/`spirvSummary`,
+  `MTLComputePipelineState.spirvModule`/`spirvWordCount`.
+- `MTLRenderCommandEncoder.drawIndexedPrimitives` (uint16/uint32 indices,
+  triangle + triangleStrip) with `vkCmdDrawIndexed` recording.
+- Depth: `MTLTexture.depth` (depth32Float), depth clear, compare functions
+  (`MTLCompareFunction`), depth write, `setDepthStencilState`.
+- Blending: source/destination blend factors + add/subtract/min/max,
+  RGB/alpha operations on `MTLRenderPipelineColorAttachmentDescriptor`.
+- Texture sampling: `MTLTexture.sample(u:v:linear:)` (nearest/linear),
+  `setFragmentSamplerState`, MSL `sample(...)` detection, `setFragmentTexture`
+  in the rasterizer; cull mode (none/front/back).
+- E2E `tests/metal/p13.swift` + `tests/metal/run_p13.sh` -> `PHASE13_METAL_PASS`
+  (SPIR-V counts, indexed draw, depth rejection, 50% blend, texture sampling,
+  compute shader module).

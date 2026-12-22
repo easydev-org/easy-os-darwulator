@@ -159,6 +159,9 @@ public final class MTLVertexDescriptor {
 public enum MTLPrimitiveType: UInt {
     case point = 0, line = 1, lineStrip = 2, triangle = 3, triangleStrip = 4
 }
+public enum MTLIndexType: UInt { case uint16 = 0, uint32 = 1 }
+public enum MTLCullMode: UInt { case none = 0, front = 1, back = 2 }
+public enum MTLWinding: UInt { case clockwise = 0, counterClockwise = 1 }
 public enum MTLLoadAction: UInt { case dontCare = 0, load = 1, clear = 2 }
 public enum MTLStoreAction: UInt { case dontCare = 0, store = 1, multisampleResolve = 2, storeAndMultisampleResolve = 3 }
 public enum MTLBlendFactor: UInt {
@@ -210,18 +213,72 @@ public struct _DWShaderInfo {
     public var returnComponents: [String] = []   // parsed "return float4(...)" constant
     public var usesVertexColor: Bool = false
     public var usesTexcoord: Bool = false
+    public var usesTextureSample: Bool = false
     public var kernelCalls: [String] = []
+    /// Minimal SPIR-V module emitted for this shader function.
+    public var spirv: [UInt32] = []
+}
+
+/// Emit a minimal valid SPIR-V module (header + Shader capability +
+/// Logical/GLSL450 memory model + one entry point + empty body). This is a
+/// structural placeholder module for the Metal->Vulkan path; it carries the
+/// shader stage and name so a real backend can be swapped in.
+public func _dwEmitSPIRV(stage: String, name: String) -> [UInt32] {
+    var m: [UInt32] = []
+    m.append(0x07230203)      // magic
+    m.append(0x00010000)      // version 1.0
+    m.append(0x00080001)      // generator
+    m.append(0x00000020)      // bound
+    m.append(0)               // schema
+    // OpCapability Shader (17)
+    m.append((2 << 16) | 17); m.append(1)
+    // OpMemoryModel Logical GLSL450 (14): addressing=0, memory=1
+    m.append((3 << 16) | 14); m.append(0); m.append(1)
+    // OpEntryPoint (15): execution model (Vertex=0 / Fragment=4 / GLCompute=5), id=5, name
+    let model: UInt32 = stage == "vertex" ? 0 : (stage == "fragment" ? 4 : 5)
+    var nameWords: [UInt32] = []
+    let bytes = Array(name.utf8)
+    var i = 0
+    while i < bytes.count {
+        var w: UInt32 = 0
+        var k = 0
+        while k < 4 && i + k < bytes.count { w |= UInt32(bytes[i + k]) << UInt32(8 * k); k += 1 }
+        nameWords.append(w)
+        i += 4
+    }
+    let words = 3 + nameWords.count
+    m.append(UInt32(words << 16) | 15)
+    m.append(model); m.append(5)
+    m.append(contentsOf: nameWords)
+    // OpTypeVoid (19), id=2
+    m.append((2 << 16) | 19); m.append(2)
+    // OpTypeFunction (33), id=3, return=2
+    m.append((3 << 16) | 33); m.append(3); m.append(2)
+    // OpFunction (54): result type=2, id=5, control=0, function type=3
+    m.append((5 << 16) | 54); m.append(2); m.append(5); m.append(0); m.append(3)
+    // OpLabel (248), id=4
+    m.append((2 << 16) | 248); m.append(4)
+    // OpReturn (253)
+    m.append((1 << 16) | 253)
+    // OpFunctionEnd (56)
+    m.append((1 << 16) | 56)
+    return m
 }
 
 public final class MTLFunction: NSObject {
     public let name: String
     public let functionType: MTLFunctionType
     public let shaderInfo: _DWShaderInfo
+    public let spirv: [UInt32]
     public init(name: String, type: MTLFunctionType, info: _DWShaderInfo) {
         self.name = name; self.functionType = type; self.shaderInfo = info
+        let stage = info.kind
+        self.spirv = _dwEmitSPIRV(stage: stage, name: name)
         super.init()
     }
     public var label: String? = nil
+    public var spirvWordCount: Int { return spirv.count }
+    public var spirvMagic: UInt32 { return spirv.first ?? 0 }
 }
 
 public final class MTLLibrary: NSObject {
@@ -288,6 +345,7 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
                 }
                 if tail.contains("color") { info.usesVertexColor = true }
                 if tail.contains("tex") || tail.contains("uv") { info.usesTexcoord = true }
+                if body.contains("sample(") { info.usesTextureSample = true }
             }
             if kind == "kernel" {
                 // collect called function names `name(`
@@ -376,11 +434,38 @@ public final class MTLTexture: NSObject {
     public let usage: MTLTextureUsage
     public var label: String
     public var storage: [UInt8]
+    /// Depth values (for depth formats), one Float per pixel.
+    public var depth: [Float] = []
     public init(width: Int, height: Int, pixelFormat: MTLPixelFormat, usage: MTLTextureUsage = [.shaderRead], label: String = "") {
         self.width = width; self.height = height; self.pixelFormat = pixelFormat
         self.textureType = .type2D; self.usage = usage; self.label = label
         self.storage = [UInt8](repeating: 0, count: max(1, width * height * pixelFormat.bytesPerPixel))
+        if pixelFormat.isDepthFormat {
+            self.depth = [Float](repeating: 1.0, count: max(1, width * height))
+        }
         super.init()
+    }
+    /// Nearest/linear sample at normalized (u, v) with top-left origin.
+    public func sample(u: Float, v: Float, linear: Bool = false) -> (Float, Float, Float, Float) {
+        if pixelFormat.isDepthFormat { return (0, 0, 0, 0) }
+        let fx = max(0, min(Float(width) - 0.0001, u * Float(width)))
+        let fy = max(0, min(Float(height) - 0.0001, v * Float(height)))
+        let bpp = pixelFormat.bytesPerPixel
+        func texel(_ x: Int, _ y: Int) -> (Float, Float, Float, Float) {
+            let xx = max(0, min(width - 1, x)), yy = max(0, min(height - 1, y))
+            let i = (yy * width + xx) * bpp
+            if bpp >= 4 { return (Float(storage[i]) / 255, Float(storage[i+1]) / 255, Float(storage[i+2]) / 255, Float(storage[i+3]) / 255) }
+            if bpp == 2 { return (Float(storage[i]) / 255, Float(storage[i]) / 255, Float(storage[i]) / 255, 1) }
+            return (0, 0, 0, 1)
+        }
+        if !linear { return texel(Int(fx), Int(fy)) }
+        let x0 = Int(fx), y0 = Int(fy)
+        let tx = fx - Float(x0), ty = fy - Float(y0)
+        let a = texel(x0, y0), b = texel(x0 + 1, y0), c = texel(x0, y0 + 1), d = texel(x0 + 1, y0 + 1)
+        func lerp(_ p: Float, _ q: Float, _ t: Float) -> Float { return p + (q - p) * t }
+        let top = (lerp(a.0, b.0, tx), lerp(a.1, b.1, tx), lerp(a.2, b.2, tx), lerp(a.3, b.3, tx))
+        let bot = (lerp(c.0, d.0, tx), lerp(c.1, d.1, tx), lerp(c.2, d.2, tx), lerp(c.3, d.3, tx))
+        return (lerp(top.0, bot.0, ty), lerp(top.1, bot.1, ty), lerp(top.2, bot.2, ty), lerp(top.3, bot.3, ty))
     }
     public func replace(region: MTLRegion, mipmapLevel: Int, withBytes bytes: UnsafeRawPointer, bytesPerRow: Int) {
         guard mipmapLevel == 0 else { return }
@@ -485,8 +570,12 @@ public final class MTLRenderPipelineDescriptor: NSObject {
 public final class MTLRenderPipelineState: NSObject {
     public let descriptor: MTLRenderPipelineDescriptor
     public let label: String
+    public var spirvModules: [(String, Int)] = []
     public init(descriptor: MTLRenderPipelineDescriptor, label: String) {
         self.descriptor = descriptor; self.label = label; super.init()
+    }
+    public var spirvSummary: String {
+        return spirvModules.map { "\($0.0)=\($0.1)" }.joined(separator: ",")
     }
 }
 
@@ -497,6 +586,8 @@ public final class MTLComputePipelineDescriptor: NSObject {
 }
 public final class MTLComputePipelineState: NSObject {
     public let descriptor: MTLComputePipelineDescriptor
+    public var spirvModule: String = ""
+    public var spirvWordCount: Int = 0
     public init(descriptor: MTLComputePipelineDescriptor) { self.descriptor = descriptor; super.init() }
     public var maxTotalThreadsPerThreadgroup: Int { return 512 }
 }
@@ -569,6 +660,9 @@ public final class _VKCommandRecorder {
     public func bindVertexBuffer(index: Int, offset: Int) { record("vkCmdBindVertexBuffers", "first=\(index)", "offset=\(offset)") }
     public func draw(vertexStart: Int, vertexCount: Int, primitive: MTLPrimitiveType) {
         record("vkCmdDraw", "first=\(vertexStart)", "count=\(vertexCount)", "primitive=\(primitive.rawValue)")
+    }
+    public func drawIndexed(vertexStart: Int, vertexCount: Int, primitive: MTLPrimitiveType, indexType: Int) {
+        record("vkCmdDrawIndexed", "first=\(vertexStart)", "count=\(vertexCount)", "primitive=\(primitive.rawValue)", "indexType=\(indexType)")
     }
     public func dispatch(x: Int, y: Int, z: Int) { record("vkCmdDispatch", "\(x)", "\(y)", "\(z)") }
     public func copyBuffer(src: String, srcOffset: Int, dst: String, dstOffset: Int, size: Int) {
@@ -670,15 +764,23 @@ public final class _DWSoftwareDevice: NSObject, MTLDevice {
     }
     public func makeDefaultLibrary() -> MTLLibrary? { return defaultLibrary }
     public func makeRenderPipelineState(descriptor: MTLRenderPipelineDescriptor) throws -> MTLRenderPipelineState {
-        guard descriptor.vertexFunction != nil else { throw MTLPipelineError.invalidDescriptor("missing vertex function") }
+        guard let vf = descriptor.vertexFunction else { throw MTLPipelineError.invalidDescriptor("missing vertex function") }
         guard descriptor.colorAttachments[0].pixelFormat != .invalid else { throw MTLPipelineError.invalidDescriptor("missing color attachment pixel format") }
         eventLog.append("vkCreateGraphicsPipelines")
-        return MTLRenderPipelineState(descriptor: descriptor, label: descriptor.label ?? "pipeline")
+        let st = MTLRenderPipelineState(descriptor: descriptor, label: descriptor.label ?? "pipeline")
+        st.spirvModules.append(("vkShaderModule(vertex):" + vf.name, vf.spirvWordCount))
+        if let ff = descriptor.fragmentFunction {
+            st.spirvModules.append(("vkShaderModule(fragment):" + ff.name, ff.spirvWordCount))
+        }
+        return st
     }
     public func makeComputePipelineState(descriptor: MTLComputePipelineDescriptor) throws -> MTLComputePipelineState {
-        guard descriptor.computeFunction != nil else { throw MTLPipelineError.invalidDescriptor("missing compute function") }
+        guard let cf = descriptor.computeFunction else { throw MTLPipelineError.invalidDescriptor("missing compute function") }
         eventLog.append("vkCreateComputePipelines")
-        return MTLComputePipelineState(descriptor: descriptor)
+        let st = MTLComputePipelineState(descriptor: descriptor)
+        st.spirvModule = "vkShaderModule(kernel):" + cf.name
+        st.spirvWordCount = cf.spirvWordCount
+        return st
     }
     public func newBufferWithBytes(_ bytes: UnsafeRawPointer, length: Int, options: MTLResourceOptions) -> MTLBuffer? {
         return createBuffer(bytes: bytes, length: length, options: options)
@@ -780,6 +882,10 @@ public final class MTLRenderCommandEncoder: NSObject {
                 for y in 0..<tex.height { for x in 0..<tex.width { tex.setPixel(x: x, y: y, r: r, g: g, b: b, a: a) } }
             }
         }
+        if let dtex = descriptor.depthAttachment.texture, descriptor.depthAttachment.loadAction == .clear {
+            let dv = Float(descriptor.depthAttachment.clearDepth)
+            for i in 0..<dtex.depth.count { dtex.depth[i] = dv }
+        }
         recorder.renderPassBegin(width: w, height: h, clear: ca.clearColor, hasDepth: descriptor.depthAttachment.texture != nil)
     }
 
@@ -793,6 +899,10 @@ public final class MTLRenderCommandEncoder: NSObject {
     }
     public func setFragmentTexture(_ texture: MTLTexture?, index: Int) {
         if let texture { fragmentTextures[index] = texture }
+    }
+    public var fragmentSamplers: [Int: MTLSamplerState] = [:]
+    public func setFragmentSamplerState(_ sampler: MTLSamplerState?, index: Int) {
+        if let sampler { fragmentSamplers[index] = sampler }
     }
     public func setVertexTexture(_ texture: MTLTexture?, index: Int) {
         if let texture { vertexTextures[index] = texture }
@@ -841,6 +951,13 @@ public final class MTLRenderCommandEncoder: NSObject {
         }
         let vp = viewport ?? MTLViewport(originX: 0, originY: 0, width: Double(target.width), height: Double(target.height))
         let frag = pipe.descriptor.fragmentFunction?.shaderInfo
+        let ca = pipe.descriptor.colorAttachments[0]
+        let sampler = fragmentSamplers[0]
+        let tex = fragmentTextures[0]
+        let depthTex = descriptor.depthAttachment.texture
+        let depthCmp = depthStencil?.descriptor.depthCompareFunction ?? .always
+        let depthWrite = depthStencil?.descriptor.isDepthWriteEnabled ?? false
+        let cull = cullMode
         for (ia, ib, ic) in tris {
             let fa = strideUse / 4
             let useColor = frag?.usesVertexColor ?? false
@@ -848,12 +965,80 @@ public final class MTLRenderCommandEncoder: NSObject {
             func vert(_ idx: Int) -> (Float, Float, Float, Float, Float, Float, Float, Float) {
                 let o = idx * fa
                 let x = floats[o], y = floats[o + 1]
+                let z: Float = fa > 2 ? floats[o + 2] : 0
                 if useColor && fa >= colorOff + 4 {
-                    return (x, y, floats[o + colorOff], floats[o + colorOff + 1], floats[o + colorOff + 2], floats[o + colorOff + 3], 0, 0)
+                    return (x, y, z, floats[o + colorOff], floats[o + colorOff + 1], floats[o + colorOff + 2], floats[o + colorOff + 3], 0)
                 }
-                return (x, y, 1, 1, 1, 1, 0, 0)
+                return (x, y, z, 1, 1, 1, 1, 0)
             }
-            _rasterTriangle(target, vert(ia), vert(ib), vert(ic), vp: vp, fragment: frag, scissor: scissor)
+            _rasterTriangle(target, vert(ia), vert(ib), vert(ic), vp: vp, fragment: frag, scissor: scissor,
+                            ca: ca, sampler: sampler, texBound: tex, depthTex: depthTex,
+                            depthCmp: depthCmp, depthWrite: depthWrite, cull: cull)
+        }
+    }
+
+    public func drawIndexedPrimitives(type: MTLPrimitiveType, indexCount: Int, indexType: MTLIndexType,
+                                      indexBuffer: MTLBuffer, indexBufferOffset: Int,
+                                      instanceCount: Int = 1, baseVertex: Int = 0, baseInstance: Int = 0) {
+        recorder.drawIndexed(vertexStart: baseVertex, vertexCount: indexCount, primitive: type,
+                             indexType: indexType == .uint16 ? 16 : 32)
+        drawCalls += 1
+        drawnVertices += indexCount
+        guard let target = descriptor.colorAttachments[0].texture, let pipe = pipeline else { return }
+        guard let vb0 = vertexBuffers[0] else { return }
+        let buffer = vb0.0, base = vb0.1
+        let stride = pipe.descriptor.vertexDescriptor?.layouts[0].stride ?? 16
+        let strideUse = stride > 0 ? stride : 16
+        let floats = buffer.readFloats(count: (buffer.length - base) / 4, at: base)
+        let vCount = floats.count / max(1, strideUse / 4)
+        // Decode indices
+        var indices: [Int] = []
+        let raw = indexBuffer.contents().advanced(by: indexBufferOffset)
+        if indexType == .uint16 {
+            let p = raw.assumingMemoryBound(to: UInt16.self)
+            for i in 0..<indexCount { indices.append(Int(p[i]) + baseVertex) }
+        } else {
+            let p = raw.assumingMemoryBound(to: UInt32.self)
+            for i in 0..<indexCount { indices.append(Int(p[i]) + baseVertex) }
+        }
+        var tris: [(Int, Int, Int)] = []
+        if type == .triangle {
+            var i = 0
+            while i + 2 < indices.count { tris.append((indices[i], indices[i + 1], indices[i + 2])); i += 3 }
+        } else if type == .triangleStrip {
+            var i = 0
+            var flip = false
+            while i + 2 < indices.count {
+                if flip { tris.append((indices[i + 1], indices[i + 2], indices[i])) } else { tris.append((indices[i], indices[i + 1], indices[i + 2])) }
+                flip.toggle(); i += 1
+            }
+        }
+        let vp = viewport ?? MTLViewport(originX: 0, originY: 0, width: Double(target.width), height: Double(target.height))
+        let frag = pipe.descriptor.fragmentFunction?.shaderInfo
+        let ca = pipe.descriptor.colorAttachments[0]
+        let sampler = fragmentSamplers[0]
+        let tex = fragmentTextures[0]
+        let depthTex = descriptor.depthAttachment.texture
+        let depthCmp = depthStencil?.descriptor.depthCompareFunction ?? .always
+        let depthWrite = depthStencil?.descriptor.isDepthWriteEnabled ?? false
+        let cull = cullMode
+        let fa = strideUse / 4
+        for (ia, ib, ic) in tris {
+            guard ia < vCount && ib < vCount && ic < vCount else { continue }
+            let useColor = frag?.usesVertexColor ?? false
+            let colorOff = 4
+            func vert(_ idx: Int) -> (Float, Float, Float, Float, Float, Float, Float, Float) {
+                let o = idx * fa
+                let x = floats[o], y = floats[o + 1]
+                let z: Float = fa > 2 ? floats[o + 2] : 0
+                if useColor && fa >= colorOff + 4 {
+                    return (x, y, z, floats[o + colorOff], floats[o + colorOff + 1], floats[o + colorOff + 2], floats[o + colorOff + 3], 0)
+                }
+                return (x, y, z, 1, 1, 1, 1, 0)
+            }
+            _rasterTriangle(target, vert(ia), vert(ib), vert(ic), vp: vp, fragment: frag, scissor: scissor,
+                            ca: ca, sampler: sampler, texBound: tex, depthTex: depthTex,
+                            depthCmp: depthCmp, depthWrite: depthWrite, cull: cull)
         }
     }
 
@@ -891,10 +1076,27 @@ private func _evalFragColor(_ frag: _DWShaderInfo?, _ vc: (Float, Float, Float, 
     return (q(r), q(g), q(b), q(a))
 }
 
-private func _rasterTriangle(_ tex: MTLTexture, _ a: (Float, Float, Float, Float, Float, Float, Float, Float),
+private func _depthPass(_ cmp: MTLCompareFunction, _ src: Float, _ dst: Float) -> Bool {
+    switch cmp {
+    case .never: return false
+    case .less: return src < dst
+    case .equal: return src == dst
+    case .lessEqual: return src <= dst
+    case .greater: return src > dst
+    case .notEqual: return src != dst
+    case .greaterEqual: return src >= dst
+    case .always: return true
+    }
+}
+
+private func _rasterTriangle(_ tex: MTLTexture,
+                             _ a: (Float, Float, Float, Float, Float, Float, Float, Float),
                              _ b: (Float, Float, Float, Float, Float, Float, Float, Float),
                              _ c: (Float, Float, Float, Float, Float, Float, Float, Float),
-                             vp: MTLViewport, fragment: _DWShaderInfo?, scissor: MTLScissorRect?) {
+                             vp: MTLViewport, fragment: _DWShaderInfo?, scissor: MTLScissorRect?,
+                             ca: MTLRenderPipelineColorAttachmentDescriptor, sampler: MTLSamplerState?,
+                             texBound: MTLTexture?, depthTex: MTLTexture?,
+                             depthCmp: MTLCompareFunction, depthWrite: Bool, cull: UInt) {
     // NDC -> framebuffer (y down like Metal's viewport y-flip convention).
     func toPx(_ v: (Float, Float, Float, Float, Float, Float, Float, Float)) -> (Double, Double) {
         let x = Double(v.0)
@@ -913,6 +1115,35 @@ private func _rasterTriangle(_ tex: MTLTexture, _ a: (Float, Float, Float, Float
     if maxX < minX || maxY < minY { return }
     let area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
     if abs(area) < 1e-9 { return }
+    // Cull mode: front = 1, back = 2 (area sign determines facing in y-down space).
+    if cull == 1 && area > 0 { return }
+    if cull == 2 && area < 0 { return }
+    let linear = sampler?.descriptor.minFilter == .linear || sampler?.descriptor.magFilter == .linear
+    let blend = ca.isBlendingEnabled
+    func factor(_ f: MTLBlendFactor, _ src: (Float, Float, Float, Float), _ dst: (Float, Float, Float, Float)) -> (Float, Float, Float, Float) {
+        switch f {
+        case .zero: return (0, 0, 0, 0)
+        case .one: return (1, 1, 1, 1)
+        case .sourceColor: return (src.0, src.1, src.2, src.3)
+        case .oneMinusSourceColor: return (1 - src.0, 1 - src.1, 1 - src.2, 1 - src.3)
+        case .sourceAlpha: return (src.3, src.3, src.3, src.3)
+        case .oneMinusSourceAlpha: return (1 - src.3, 1 - src.3, 1 - src.3, 1 - src.3)
+        case .destinationColor: return (dst.0, dst.1, dst.2, dst.3)
+        case .oneMinusDestinationColor: return (1 - dst.0, 1 - dst.1, 1 - dst.2, 1 - dst.3)
+        case .destinationAlpha: return (dst.3, dst.3, dst.3, dst.3)
+        case .oneMinusDestinationAlpha: return (1 - dst.3, 1 - dst.3, 1 - dst.3, 1 - dst.3)
+        default: return (1, 1, 1, 1)
+        }
+    }
+    func combine(_ op: MTLBlendOperation, _ s: Float, _ d: Float) -> Float {
+        switch op {
+        case .add: return s + d
+        case .subtract: return s - d
+        case .reverseSubtract: return d - s
+        case .min: return min(s, d)
+        case .max: return max(s, d)
+        }
+    }
     var y = minY
     while y <= maxY {
         var x = minX
@@ -923,11 +1154,45 @@ private func _rasterTriangle(_ tex: MTLTexture, _ a: (Float, Float, Float, Float
             let w2 = 1.0 - w0 - w1
             if w0 >= 0 && w1 >= 0 && w2 >= 0 {
                 let fi = Float(w0), fj = Float(w1), fk = Float(w2)
-                let col = (fi * a.2 + fj * b.2 + fk * c.2,
-                           fi * a.3 + fj * b.3 + fk * c.3,
+                // Depth test (NDC z in 0..1; compare against stored depth).
+                let z = fi * a.2 + fj * b.2 + fk * c.2
+                if let dt = depthTex, dt.depth.count == dt.width * dt.height {
+                    let idx = Int(y) * dt.width + Int(x)
+                    if !_depthPass(depthCmp, z, dt.depth[idx]) { x += 1; continue }
+                    if depthWrite { dt.depth[idx] = z }
+                }
+                var col: (Float, Float, Float, Float)
+                if let frag = fragment, frag.usesTextureSample, let t = texBound {
+                    // Sample texture at the interpolated vertex position mapped
+                    // to UV (position in NDC -> 0..1, y flipped).
+                    let nx = fi * a.0 + fj * b.0 + fk * c.0
+                    let ny = fi * a.1 + fj * b.1 + fk * c.1
+                    let u = nx * 0.5 + 0.5
+                    let v = 0.5 - ny * 0.5
+                    let s = t.sample(u: u, v: v, linear: linear)
+                    col = (s.0, s.1, s.2, s.3)
+                } else {
+                    col = (fi * a.3 + fj * b.3 + fk * c.3,
                            fi * a.4 + fj * b.4 + fk * c.4,
-                           fi * a.5 + fj * b.5 + fk * c.5)
-                let rgba = _evalFragColor(fragment, col)
+                           fi * a.5 + fj * b.5 + fk * c.5,
+                           fi * a.6 + fj * b.6 + fk * c.6)
+                }
+                var rgba = _evalFragColor(fragment, col)
+                if blend {
+                    let sr = Float(rgba.0) / 255, sg = Float(rgba.1) / 255, sb = Float(rgba.2) / 255, sa = Float(rgba.3) / 255
+                    let d = tex.getPixel(x: Int(x), y: Int(y))
+                    let dr = Float(d.r) / 255, dg = Float(d.g) / 255, db = Float(d.b) / 255, da = Float(d.a) / 255
+                    let sf = factor(ca.sourceRGBBlendFactor, (sr, sg, sb, sa), (dr, dg, db, da))
+                    let df = factor(ca.destinationRGBBlendFactor, (sr, sg, sb, sa), (dr, dg, db, da))
+                    let sfa = factor(ca.sourceAlphaBlendFactor, (sr, sg, sb, sa), (dr, dg, db, da))
+                    let dfa = factor(ca.destinationAlphaBlendFactor, (sr, sg, sb, sa), (dr, dg, db, da))
+                    let rr = combine(ca.rgbBlendOperation, sr * sf.0, dr * df.0)
+                    let rg = combine(ca.rgbBlendOperation, sg * sf.1, dg * df.1)
+                    let rb = combine(ca.rgbBlendOperation, sb * sf.2, db * df.2)
+                    let ra = combine(ca.alphaBlendOperation, sa * sfa.3, da * dfa.3)
+                    func q(_ v: Float) -> UInt8 { return UInt8(max(0, min(255, Int((v * 255).rounded())))) }
+                    rgba = (q(rr), q(rg), q(rb), q(ra))
+                }
                 tex.setPixel(x: Int(x), y: Int(y), r: rgba.0, g: rgba.1, b: rgba.2, a: rgba.3)
             }
             x += 1

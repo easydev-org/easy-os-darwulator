@@ -40,7 +40,9 @@ else
   [ -f tests/ui/app2.swift.macho ] && NAMES+=("ui2")
   [ -f tests/ui/fb.swift.macho ] && NAMES+=("fb")
   [ -f tests/ui/input.swift.macho ] && NAMES+=("input")
+  [ -f tests/ui/p12.swift.macho ] && NAMES+=("p12")
   [ -f tests/metal/app.swift.macho ] && NAMES+=("metal")
+  [ -f tests/metal/p13.swift.macho ] && NAMES+=("p13")
 fi
 
 rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
@@ -55,7 +57,7 @@ cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 BATCH="$OUT/rootfs/dw/run_batch.sh"
 : > "$BATCH"
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; elif [ "$n" = "ui2" ]; then src="tests/ui/app2.swift.macho"; elif [ "$n" = "fb" ]; then src="tests/ui/fb.swift.macho"; elif [ "$n" = "input" ]; then src="tests/ui/input.swift.macho"; elif [ "$n" = "metal" ]; then src="tests/metal/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
+  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; elif [ "$n" = "ui2" ]; then src="tests/ui/app2.swift.macho"; elif [ "$n" = "fb" ]; then src="tests/ui/fb.swift.macho"; elif [ "$n" = "input" ]; then src="tests/ui/input.swift.macho"; elif [ "$n" = "p12" ]; then src="tests/ui/p12.swift.macho"; elif [ "$n" = "metal" ]; then src="tests/metal/app.swift.macho"; elif [ "$n" = "p13" ]; then src="tests/metal/p13.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
   [ -f "$src" ] || { echo "missing $src"; exit 1; }
   cp "$src" "$OUT/rootfs/dw/tests/machos/$n.macho"
   cat >> "$BATCH" <<EOF
@@ -151,7 +153,7 @@ tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 # ---- compare guest output against host run.sh output ----
 pass=0; fail=0
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "ui2" ]; then t="tests/ui/run2.sh"; elif [ "$n" = "fb" ]; then t="tests/ui/run_fb.sh"; elif [ "$n" = "input" ]; then t="tests/ui/run_input.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; else t="tests/foundation/$n/run.sh"; fi
+  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "ui2" ]; then t="tests/ui/run2.sh"; elif [ "$n" = "fb" ]; then t="tests/ui/run_fb.sh"; elif [ "$n" = "input" ]; then t="tests/ui/run_input.sh"; elif [ "$n" = "p12" ]; then t="tests/ui/run_p12.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; elif [ "$n" = "p13" ]; then t="tests/metal/run_p13.sh"; else t="tests/foundation/$n/run.sh"; fi
   host_out="$(timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"
   guest_out="$(awk -v n="$n" '$0=="==BEGIN "n"=="{f=1; next} /^==END /{f=0} f{print}' "$OUT/serial.txt")"
   if [ "$host_out" = "$guest_out" ] && [ -n "$guest_out" ]; then
