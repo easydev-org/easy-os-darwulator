@@ -294,3 +294,23 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   swap only writes the 20x10 region) -> `PHASE6_FB_PASS`; easyos
   `run_fb.sh`, `matrix.sh fb ui ui2`, `run_display.sh`,
   `run_input_fb.sh` all PASS (verified with pinned kernel/easyrt).
+
+## P12 follow-up — block-backed IMPs (DONE)
+- ObjC runtime: `imp_implementationWithBlock` allocates an executable
+  trampoline (mmap PROT_EXEC) that shifts the ObjC IMP ABI into the block
+  invoke ABI (block, self, _cmd, args...), tail-calls `block->invoke`;
+  `imp_getBlock`/`imp_removeBlock` map IMPs back to blocks. Exported in
+  Foundation as `imp_implementationWithBlock(_ block: UnsafeRawPointer?) ->
+  IMP?`, `imp_getBlock(_:) -> UnsafeRawPointer?`, `imp_removeBlock(_:) -> Bool`.
+- E2E `tests/ui/p12_blocks.swift` (+ a C invoke stub linked in) +
+  `run_p12_blocks.sh`: trampoline direct call 777, `class_replaceMethod` +
+  `objc_msgSend` dispatch 777 (was 1), restore 1, block roundtrip and removal
+  -> `PHASE12_BLOCKS_PASS`; easyos `p12_blocks` PASS. Host suite 58/58.
+
+## P12 remaining
+- The easyos ring-3 `darwinserver` binary (`crates/darwinserver`) exists and
+  its `--selftest` / `--selftest-easyrt` / `--selftest-guest` / `--fs-image`
+  paths pass on the base-linux easyrt backend (dyld through the easyrt
+  VSpace/Frame Vmm + real easyrt FsSession wire protocol + guest fault
+  dispatch), but it is not yet booted as a native ring-3 task inside the
+  easyos microkernel; that remains the open P12 item.

@@ -46,6 +46,12 @@ public func object_getClass(_ obj: AnyObject?) -> UnsafeRawPointer?
 public func class_getName(_ cls: UnsafeRawPointer?) -> UnsafePointer<CChar>?
 @_silgen_name("class_respondsToSelector")
 public func class_respondsToSelector(_ cls: UnsafeRawPointer?, _ sel: UnsafeRawPointer?) -> Bool
+@_silgen_name("imp_implementationWithBlock")
+public func imp_implementationWithBlock(_ block: UnsafeRawPointer?) -> IMP?
+@_silgen_name("imp_getBlock")
+public func imp_getBlock(_ imp: IMP?) -> UnsafeRawPointer?
+@_silgen_name("imp_removeBlock")
+public func imp_removeBlock(_ imp: IMP?) -> Bool
 @_silgen_name("objc_getClass")
 public func objc_getClass(_ name: UnsafePointer<CChar>?) -> UnsafeRawPointer?
 

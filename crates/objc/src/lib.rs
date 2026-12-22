@@ -1057,6 +1057,79 @@ unsafe fn dyn_slot(cls: *const Class, sel: *const u8, imp: usize) -> *const u8 {
     if m.is_null() { return core::ptr::null(); }
     unsafe { (*(m as *const Method)).name }
 }
+// ---- block-backed IMPs (imp_implementationWithBlock / imp_getBlock /
+// imp_removeBlock) -----------------------------------------------------------
+// A block's invoke function has the ABI `(block, self, _cmd, args...)`, one
+// register slot wider than an ObjC IMP `(self, _cmd, args...)`. Each IMP is a
+// tiny executable trampoline that shifts the argument registers, pushes the
+// 4th integer argument (r9) to become the first stack argument, and calls the
+// block's invoke pointer.
+const MAX_IMP_BLOCKS: usize = 128;
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct ImpBlock { imp: usize, block: *mut u8 }
+static mut IMP_BLOCKS: [ImpBlock; MAX_IMP_BLOCKS] = [ImpBlock { imp: 0, block: core::ptr::null_mut() }; MAX_IMP_BLOCKS];
+static mut IMP_BLOCK_COUNT: usize = 0;
+
+#[no_mangle] pub extern "C" fn _imp_implementationWithBlock(block: *mut u8) -> usize {
+    if block.is_null() { return 0; }
+    extern "C" {
+        fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
+    }
+    let code = unsafe { mmap(core::ptr::null_mut(), 64, 7, 0x22, -1, 0) };
+    if code as isize == -1 || code.is_null() { return 0; }
+    // Block invoke ABI: rdi = block, rsi = self, rdx = _cmd, rcx.. = args.
+    // ObjC IMP ABI:     rdi = self,  rsi = _cmd, rdx.. = args.
+    // Trampoline shifts the argument registers (and moves IMP r9 to the stack
+    // as the block's first stack argument), then calls block->invoke:
+    //   49 89 fb        mov r11, rdi     ; self
+    //   49 89 f2        mov r10, rsi     ; _cmd
+    //   48 89 d0        mov rax, rdx     ; arg0
+    //   41 51           push r9          ; IMP r9 -> block stack arg0
+    //   4d 89 c1        mov r9, r8       ; arg3
+    //   49 89 c8        mov r8, rcx      ; arg2
+    //   48 89 c1        mov rcx, rax     ; arg0
+    //   4c 89 d2        mov rdx, r10     ; _cmd
+    //   4c 89 de        mov rsi, r11     ; self
+    //   48 bf <imm64>   mov rdi, block
+    //   ff 57 10        call qword ptr [rdi+0x10]
+    //   48 83 c4 08     add rsp, 8
+    //   c3              ret
+    let mut b: [u8; 48] = [0; 48];
+    let pre: [u8; 26] = [0x49,0x89,0xfb, 0x49,0x89,0xf2, 0x48,0x89,0xd0, 0x41,0x51, 0x4d,0x89,0xc1, 0x49,0x89,0xc8, 0x48,0x89,0xc1, 0x4c,0x89,0xd2, 0x4c,0x89,0xde];
+    b[..pre.len()].copy_from_slice(&pre);
+    b[26] = 0x48; b[27] = 0xbf;
+    let bp = block as u64;
+    b[28..36].copy_from_slice(&bp.to_le_bytes());
+    let post: [u8; 8] = [0xff,0x57,0x10, 0x48,0x83,0xc4,0x08, 0xc3];
+    b[36..44].copy_from_slice(&post);
+    unsafe { core::ptr::copy_nonoverlapping(b.as_ptr(), code, 44); }
+    let imp = code as usize;
+    unsafe {
+        if IMP_BLOCK_COUNT < MAX_IMP_BLOCKS {
+            IMP_BLOCKS[IMP_BLOCK_COUNT] = ImpBlock { imp, block };
+            IMP_BLOCK_COUNT += 1;
+        }
+    }
+    imp
+}
+#[no_mangle] pub extern "C" fn _imp_getBlock(imp: usize) -> *mut u8 {
+    unsafe {
+        for i in 0..IMP_BLOCK_COUNT {
+            if IMP_BLOCKS[i].imp == imp { return IMP_BLOCKS[i].block; }
+        }
+    }
+    core::ptr::null_mut()
+}
+#[no_mangle] pub extern "C" fn _imp_removeBlock(imp: usize) -> i8 {
+    unsafe {
+        for i in 0..IMP_BLOCK_COUNT {
+            if IMP_BLOCKS[i].imp == imp { IMP_BLOCKS[i].imp = 0; IMP_BLOCKS[i].block = core::ptr::null_mut(); return 1; }
+        }
+    }
+    0
+}
+
 #[no_mangle] pub extern "C" fn _ivar_getOffset(_ivar: *const u8) -> usize { 0 }
 #[no_mangle] pub extern "C" fn _sel_getName(sel: *const u8) -> *const u8 { sel }
 #[no_mangle] pub extern "C" fn _sel_registerName(name: *const u8) -> *const u8 { name }
@@ -1198,6 +1271,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_class_setSuperclass", _class_setSuperclass as *const () as usize),
         ("_ivar_getOffset", _ivar_getOffset as *const () as usize),
         ("_method_getImplementation", _method_getImplementation as *const () as usize),
+        ("_imp_implementationWithBlock", _imp_implementationWithBlock as *const () as usize),
+        ("_imp_getBlock", _imp_getBlock as *const () as usize),
+        ("_imp_removeBlock", _imp_removeBlock as *const () as usize),
         ("_method_setImplementation", _method_setImplementation as *const () as usize),
         ("_method_exchangeImplementations", _method_exchangeImplementations as *const () as usize),
         ("_method_getName", _method_getName as *const () as usize),
