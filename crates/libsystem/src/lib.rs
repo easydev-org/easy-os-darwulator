@@ -158,8 +158,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::__Znwm => "__Znwm", libc_extra::__Znam => "__Znam", libc_extra::__ZdlPvm => "__ZdlPvm", libc_extra::__ZdlPv => "__ZdlPv", libc_extra::__ZdaPv => "__ZdaPv",
     );
     // variadic trampolines
-    extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); }
+    extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); fn dw_printf_tramp(); }
     t.push(("_fprintf", dw_fprintf_tramp as *const () as usize));
+    t.push(("_printf", dw_printf_tramp as *const () as usize));
     t.push(("_snprintf", dw_snprintf_tramp as *const () as usize));
     t.push(("_asprintf", dw_asprintf_tramp as *const () as usize));
     t.push(("_sscanf", dw_sscanf_tramp as *const () as usize));

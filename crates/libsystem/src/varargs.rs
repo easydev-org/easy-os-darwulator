@@ -75,6 +75,13 @@ core::arch::global_asm!(
     "mov rdx, rsp",
     "call dw_sscanf_impl",
     "DW_VA_EPILOGUE",
+
+    ".globl dw_printf_tramp",
+    "dw_printf_tramp:",
+    "DW_VA_PROLOGUE 1",
+    "mov rsi, rsp",
+    "call dw_printf_impl",
+    "DW_VA_EPILOGUE",
 );
 
 extern "C" {
@@ -82,6 +89,7 @@ extern "C" {
     pub fn dw_fprintf_tramp();
     pub fn dw_asprintf_tramp();
     pub fn dw_sscanf_tramp();
+    pub fn dw_printf_tramp();
 }
 
 pub fn fd_of(stream: *mut u8) -> i32 {
@@ -142,6 +150,16 @@ pub unsafe extern "C" fn dw_sscanf_impl(s: *const u8, fmt: *const u8, va: *mut c
     let mut copy = [0u8; 24];
     core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24);
     vsscanf(s, fmt, copy.as_mut_ptr() as *mut c_void)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_printf_impl(fmt: *const u8, va: *mut c_void) -> i32 {
+    let mut copy = [0u8; 24];
+    core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24);
+    match format_to(fmt, copy.as_mut_ptr() as *mut c_void) {
+        Some((p, n)) => { write(1, p, n); free(p); n as i32 }
+        None => -1,
+    }
 }
 
 #[no_mangle]

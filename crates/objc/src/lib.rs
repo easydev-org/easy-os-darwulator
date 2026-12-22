@@ -346,6 +346,21 @@ pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
 
 // ---- runtime API ---------------------------------------------------------
 
+/// `objc_alloc` — clang emits this for `[[Class alloc] init]` (it forwards to
+/// the class's `alloc` method when present; otherwise allocWithZone:nil).
+#[no_mangle]
+pub extern "C" fn objc_alloc(cls0: *const Class) -> *mut u8 {
+    unsafe {
+        if cls0.is_null() { return core::ptr::null_mut(); }
+        let cls = (cls0 as usize & !7usize) as *const Class;
+        if let Some(imp) = lookup_method(cls, b"alloc\0".as_ptr()) {
+            let f: extern "C" fn(*const Class) -> *mut u8 = core::mem::transmute(imp);
+            return f(cls);
+        }
+        objc_allocWithZone(cls)
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
     unsafe {
@@ -786,6 +801,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     vec![
         ("_objc_msgSend", objc_msgSend_addr() as usize),
         ("_objc_msgSendSuper2", objc_msgSendSuper2_addr() as usize),
+        ("_objc_alloc", objc_alloc as *const () as usize),
         ("_objc_allocWithZone", objc_allocWithZone as *const () as usize),
         ("_objc_opt_self", objc_opt_self as *const () as usize),
         ("_objc_retain", objc_retain as *const () as usize),

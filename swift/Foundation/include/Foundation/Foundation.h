@@ -2,6 +2,32 @@
 #define DARWULATOR_FOUNDATION_H
 
 #import <Foundation/NSObject.h>
+#import <Foundation/NSValue.h>
+#import <Foundation/NSString.h>
+#import <Foundation/NSArray.h>
+#import <Foundation/NSDictionary.h>
+#import <Foundation/NSData.h>
+#import <Foundation/NSURL.h>
+#import <Foundation/NSDate.h>
+#import <Foundation/NSError.h>
+#import <Foundation/NSFileManager.h>
+#import <Foundation/NSNotification.h>
+#import <Foundation/NSJSONSerialization.h>
+#import <Foundation/NSRunLoop.h>
+#import <Foundation/NSUserDefaults.h>
+#import <Foundation/NSFileHandle.h>
+#import <Foundation/NSFormatter.h>
+#import <Foundation/NSStream.h>
+#import <Foundation/NSSet.h>
+#import <Foundation/NSBundle.h>
+#import <Foundation/NSProcessInfo.h>
+#import <Foundation/NSThread.h>
+#import <Foundation/NSException.h>
+#import <Foundation/NSCharacterSet.h>
+#import <Foundation/NSEnumerator.h>
+#import <Foundation/NSUUID.h>
+#import <Foundation/NSIndexPath.h>
+#import <Foundation/NSNull.h>
 
 /* Darwin Foundation C-ABI bridge symbols exported by the Rust runtime
  * (libsystem + corefoundation crates). Declared for C/ObjC callers. */

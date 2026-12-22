@@ -74,13 +74,13 @@ public class NSString: NSObject {
         cf = CFStringCreateWithCString(nil, "", 0x08000100)
     }
 
-    @objc public init(utf8String: UnsafePointer<CChar>?) {
+    @objc(initWithUTF8String:) public init(utf8String: UnsafePointer<CChar>?) {
         super.init()
         cf = CFStringCreateWithCString(nil, utf8String, 0x08000100)
     }
 
     @objc public func length() -> Int { CFStringGetLength(cf) }
-    @objc public func utf8String() -> UnsafePointer<CChar>? { CFStringGetCStringPtr(cf, 0x08000100) }
+    @objc(UTF8String) public func utf8String() -> UnsafePointer<CChar>? { CFStringGetCStringPtr(cf, 0x08000100) }
     @objc public func isEqual(_ other: UnsafeRawPointer?) -> Int32 { CFEqual(cf, other) ? 1 : 0 }
     @objc public func copy() -> NSString {
         let o = NSString()
@@ -89,7 +89,7 @@ public class NSString: NSObject {
     }
 
     /// `NSString(contentsOfFile:)` — nil when the file cannot be read.
-    public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
+    @objc(initWithContentsOfFile:) public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
         var len = 0
         guard let p = dw_fs_read_file(path, &len) else { return nil }
         let buf = p.assumingMemoryBound(to: CChar.self)
@@ -250,7 +250,7 @@ public class NSDictionary: NSObject {
 public class NSData: NSObject {
     var cf: UnsafeRawPointer?
 
-    @objc public init(bytes: UnsafePointer<UInt8>?, count: Int) {
+    @objc(initWithBytes:length:) public init(bytes: UnsafePointer<UInt8>?, count: Int) {
         super.init()
         cf = CFDataCreate(nil, bytes, count)
     }
@@ -259,7 +259,7 @@ public class NSData: NSObject {
     @objc public func bytes() -> UnsafePointer<UInt8>? { CFDataGetBytePtr(cf) }
 
     /// `NSData(contentsOfFile:)` — nil when the file cannot be read.
-    public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
+    @objc(initWithContentsOfFile:) public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
         var len = 0
         guard let p = dw_fs_read_file(path, &len) else { return nil }
         self.init(bytes: p.assumingMemoryBound(to: UInt8.self), count: len)
@@ -707,7 +707,7 @@ func unwrapCF(_ obj: NSObject) -> UnsafeRawPointer? {
 
 @objc(NSJSONSerialization)
 public class NSJSONSerialization: NSObject {
-    @objc public class func JSONObject(with data: NSData, options: Int) -> NSObject? {
+    @objc(JSONObjectWithData:options:) public class func JSONObject(with data: NSData, options: Int) -> NSObject? {
         guard let bytes = data.bytes(), data.length() > 0 else { return nil }
         guard let root = dw_cf_json_parse(bytes, data.length()) else { return nil }
         let wrapped = wrapCF(root)
@@ -715,7 +715,7 @@ public class NSJSONSerialization: NSObject {
         return wrapped
     }
 
-    @objc public class func data(withJSONObject obj: NSObject, options: Int) -> NSData? {
+    @objc(dataWithJSONObject:options:) public class func data(withJSONObject obj: NSObject, options: Int) -> NSData? {
         guard let cf = unwrapCF(obj) else { return nil }
         var len = 0
         guard let p = dw_cf_json_serialize(cf, &len) else { return nil }
@@ -1269,7 +1269,7 @@ public class NSDateFormatter: NSObject {
     /// `date(from:)` — parses a string according to `dateFormat` (numeric
     /// fields yyyy/yy/MM/M/dd/d/HH/H/mm/m/ss/s, plus MMM/MMMM and EEE/EEEE
     /// which are matched and skipped). Returns nil on mismatch.
-    @objc public func date(from string: NSString) -> NSDate? {
+    @objc(dateFromString:) public func date(from string: NSString) -> NSDate? {
         guard let sp = string.utf8String() else { return nil }
         let src = Array(String(cString: sp))
         let pat = Array(fmt)
