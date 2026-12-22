@@ -49,6 +49,14 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
         img.macho.dylibs
     );
 
+    // Register Objective-C / Swift classes from every loaded image's
+    // __objc_classlist so objc_getClass/NSClassFromString can find them.
+    for (file, macho, slide) in std::iter::once((img.file.clone(), img.macho.clone(), img.slide))
+        .chain(libs.iter().map(|l| (l.file.clone(), l.macho.clone(), l.slide)))
+    {
+        register_objc_classes(&file, &macho, slide);
+    }
+
     // Run dylib initializers (dependency order) before the main entry.
     for lib in &libs {
         let n = darwulator_loader::run_init_offsets(&lib.file, &lib.macho, lib.slide)?;
@@ -57,6 +65,29 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     let entry = img.macho.entry.ok_or("no entry point")?;
     let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
     Ok(f())
+}
+
+/// Walk __objc_classlist and register each class's name -> class pointer.
+fn register_objc_classes(file: &[u8], macho: &darwulator_loader::MachO, slide: u64) {
+    for seg in ["__DATA_CONST", "__DATA"] {
+        let Some(sec) = macho.section(seg, "__objc_classlist") else { continue; };
+        if sec.size == 0 || sec.offset == 0 { continue; }
+        let n = (sec.size / 8) as usize;
+        for i in 0..n {
+            let p = (sec.addr + slide + (i as u64) * 8) as *const u64;
+            let cls = unsafe { *p } as usize;
+            if cls == 0 { continue; }
+            unsafe {
+                let data = *((cls + 32) as *const u64) as usize & !7usize;
+                if data == 0 { continue; }
+                let name = *((data + 0x18) as *const u64) as *const u8;
+                if !name.is_null() {
+                    darwulator_objc::dw_objc_register_class(name, cls as *const darwulator_objc::Class);
+                }
+            }
+        }
+        let _ = file;
+    }
 }
 
 fn main() {

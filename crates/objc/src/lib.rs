@@ -345,10 +345,11 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
         let cls = (cls0 as usize & !7usize) as *const Class;
         let data = ((*cls).data as usize & !7) as *const ClassRO;
         let is_swift = ((*cls).data as usize & 2) != 0;
-        let size = if is_swift {
+        let mut size = if is_swift {
             // Swift class metadata: InstanceSize at class + 0x48
             *(cls as *const u8).add(0x48).cast::<u32>() as usize
         } else if !data.is_null() { (*data).instance_size as usize } else { 8 };
+        if size == 0 && !data.is_null() { size = (*data).instance_size as usize; }
         let size = size.max(8);
         // 8-byte refcount header before the object
         let p = calloc(1, size + 8);
@@ -405,17 +406,59 @@ pub extern "C" fn objc_storeStrong(dst: *mut *mut u8, obj: *mut u8) {
 }
 #[no_mangle]
 pub extern "C" fn objc_retainBlock(b: *mut c_void) -> *mut c_void { b }
+// ---- class registry (populated from loaded images' __objc_classlist) -----
+
+const MAX_CLASSES: usize = 512;
+static mut CLASS_NAMES: [*const u8; MAX_CLASSES] = [core::ptr::null(); MAX_CLASSES];
+static mut CLASS_PTRS: [*const Class; MAX_CLASSES] = [core::ptr::null(); MAX_CLASSES];
+static mut CLASS_COUNT: usize = 0;
+
+/// Register a class by name pointer (the name is stored in the image and
+/// lives as long as the image). Called by the loader for every entry of a
+/// Mach-O `__objc_classlist` section.
+#[no_mangle]
+pub extern "C" fn dw_objc_register_class(name: *const u8, cls: *const Class) {
+    if name.is_null() || cls.is_null() { return; }
+    unsafe {
+        for i in 0..CLASS_COUNT {
+            if cstr_eq(CLASS_NAMES[i], name) { CLASS_PTRS[i] = cls; return; }
+        }
+        if CLASS_COUNT < MAX_CLASSES {
+            CLASS_NAMES[CLASS_COUNT] = name;
+            CLASS_PTRS[CLASS_COUNT] = cls;
+            CLASS_COUNT += 1;
+        }
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn objc_getClass(name: *const u8) -> *const Class {
+    if name.is_null() { return core::ptr::null(); }
     unsafe {
         let ns = &raw const NS as *const NSObjectStorage;
         let cname = (*ns).name.as_ptr();
         if cstr_eq(name, cname) { return &raw const OBJC_CLASS_NSOBJECT; }
+        for i in 0..CLASS_COUNT {
+            if cstr_eq(CLASS_NAMES[i], name) { return CLASS_PTRS[i]; }
+        }
     }
     core::ptr::null()
 }
 #[no_mangle]
 pub extern "C" fn objc_lookUpClass(name: *const u8) -> *const Class { objc_getClass(name) }
+
+/// Helper for tests / bridging: look up a class by C-string name and return
+/// its class_ro name pointer (NULL when unknown).
+#[no_mangle]
+pub extern "C" fn dw_objc_class_name_by_name(name: *const u8) -> *const u8 {
+    let c = objc_getClass(name);
+    if c.is_null() { return core::ptr::null(); }
+    let c = class_ptr(c);
+    unsafe {
+        let ro = ((*c).data as usize & !7) as *const ClassRO;
+        if ro.is_null() { core::ptr::null() } else { (*ro).name }
+    }
+}
 
 /// Swift's value witness table for Builtin.UnknownObject (`$sBOWV`).
 #[repr(C)]
@@ -569,7 +612,9 @@ fn class_ro(c: *const Class) -> *const ClassRO {
     unsafe {
         let data = (*c).data as usize;
         if data & 2 != 0 {
-            return *(c as *const u8).add(0x48).cast::<u32>() as usize;
+            // Swift class metadata: InstanceSize at +0x48.
+            let v = *(c as *const u8).add(0x48).cast::<u32>() as usize;
+            if v != 0 { return v; }
         }
         let ro = (data & !7) as *const ClassRO;
         if ro.is_null() { 0 } else { (*ro).instance_size as usize }
@@ -688,6 +733,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_retainBlock", objc_retainBlock as *const () as usize),
         ("_objc_getClass", objc_getClass as *const () as usize),
         ("_objc_lookUpClass", objc_lookUpClass as *const () as usize),
+        ("dw_objc_register_class", dw_objc_register_class as *const () as usize),
+        ("dw_objc_class_name_by_name", dw_objc_class_name_by_name as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),
         ("_OBJC_METACLASS_$_NSObject", &raw const OBJC_METACLASS_NSOBJECT as *const () as usize),
         ("__objc_empty_cache", &raw mut __objc_empty_cache as *const () as usize),
