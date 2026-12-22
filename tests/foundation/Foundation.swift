@@ -1847,3 +1847,337 @@ private struct _SingleDecoder: SingleValueDecodingContainer {
     func decode(_ type: UInt64.Type) throws -> UInt64 { return UInt64(try intValue()) }
     func decode<T: Decodable>(_ type: T.Type) throws -> T { return try T(from: _Decoder(value)) }
 }
+
+// =====================================================================
+// swift-foundation style value types: URLComponents, Calendar, TimeZone,
+// Locale, Date.FormatStyle
+// =====================================================================
+
+/// `URLComponents` — RFC 3986 components of a URL string (value type).
+public struct URLComponents: Equatable {
+    public var scheme: String?
+    public var host: String?
+    public var port: Int?
+    public var path: String
+    public var query: String?
+    public var fragment: String?
+    public var user: String?
+    public var password: String?
+
+    public init() { self.path = "" }
+
+    public init?(string: String) {
+        guard let parts = URLComponents.parse(string) else { return nil }
+        self = parts
+    }
+
+    public init?(url: URL) { self.init(string: url.absoluteString) }
+
+    private static func findSep(_ s: String, _ sep: String) -> (String, String)? {
+        let b = Array(s.utf8)
+        let p = Array(sep.utf8)
+        if p.isEmpty || b.count < p.count { return nil }
+        var i = 0
+        while i + p.count <= b.count {
+            var ok = true
+            for j in 0..<p.count { if b[i + j] != p[j] { ok = false; break } }
+            if ok { return (String(decoding: b[0..<i], as: UTF8.self), String(decoding: b[i + p.count..<b.count], as: UTF8.self)) }
+            i += 1
+        }
+        return nil
+    }
+
+    private static func parse(_ s: String) -> URLComponents? {
+        if s.contains(" ") { return nil }
+        var rest = s
+        var comp = URLComponents()
+        if let (schemePart, after) = findSep(rest, "://") {
+            if schemePart.isEmpty { return nil }
+            comp.scheme = schemePart
+            rest = after
+            // authority ends at '/', '?' or '#'
+            let end = rest.firstIndex(where: { $0 == "/" || $0 == "?" || $0 == "#" }) ?? rest.endIndex
+            var authority = String(rest[rest.startIndex..<end])
+            rest = String(rest[end...])
+            if let at = authority.lastIndex(of: "@") {
+                let userinfo = String(authority[authority.startIndex..<at])
+                authority = String(authority[authority.index(after: at)...])
+                if let c = userinfo.firstIndex(of: ":") {
+                    comp.user = String(userinfo[..<c])
+                    comp.password = String(userinfo[userinfo.index(after: c)...])
+                } else { comp.user = userinfo }
+            }
+            if let colon = authority.lastIndex(of: ":") {
+                comp.host = String(authority[..<colon])
+                comp.port = Int(authority[authority.index(after: colon)...])
+            } else if !authority.isEmpty { comp.host = authority }
+        }
+        if let hash = rest.firstIndex(of: "#") {
+            comp.fragment = String(rest[rest.index(after: hash)...])
+            rest = String(rest[..<hash])
+        }
+        if let q = rest.firstIndex(of: "?") {
+            comp.query = String(rest[rest.index(after: q)...])
+            rest = String(rest[..<q])
+        }
+        comp.path = rest
+        if comp.scheme == nil && rest.isEmpty && !s.isEmpty { return nil }
+        return comp
+    }
+
+    public var string: String? {
+        var out = ""
+        if let s = scheme { out += s + "://" }
+        if let u = user {
+            out += u
+            if let p = password { out += ":" + p }
+            out += "@"
+        }
+        if let h = host { out += h }
+        if let p = port { out += ":\(p)" }
+        if !path.isEmpty {
+            out += path.hasPrefix("/") || scheme == nil ? path : "/" + path
+        }
+        if let q = query { out += "?" + q }
+        if let f = fragment { out += "#" + f }
+        return out
+    }
+}
+
+/// `TimeZone` — seconds from GMT and identifier (value type).
+public struct TimeZone: Equatable {
+    public var secondsFromGMT: Int
+    public var identifier: String
+    public init(secondsFromGMT: Int) {
+        self.secondsFromGMT = secondsFromGMT
+        if secondsFromGMT == 0 { identifier = "GMT" } else { identifier = "GMT\(secondsFromGMT >= 0 ? "+" : "")\(secondsFromGMT / 3600)" }
+    }
+    public init?(identifier: String) {
+        self.identifier = identifier
+        switch identifier {
+        case "UTC", "GMT", "Etc/UTC", "Etc/GMT": secondsFromGMT = 0
+        case "America/New_York": secondsFromGMT = -5 * 3600
+        case "America/Los_Angeles": secondsFromGMT = -8 * 3600
+        case "Europe/London": secondsFromGMT = 0
+        case "Europe/Berlin": secondsFromGMT = 3600
+        case "Asia/Shanghai", "Asia/Tokyo": secondsFromGMT = 8 * 3600
+        case "Asia/Kolkata": secondsFromGMT = 5 * 3600 + 1800
+        default:
+            if identifier.hasPrefix("GMT+") || identifier.hasPrefix("UTC+") {
+                secondsFromGMT = (Int(identifier.dropFirst(4)) ?? 0) * 3600
+            } else if identifier.hasPrefix("GMT-") || identifier.hasPrefix("UTC-") {
+                secondsFromGMT = -(Int(identifier.dropFirst(4)) ?? 0) * 3600
+            } else { return nil }
+        }
+    }
+    public static var current: TimeZone { TimeZone(secondsFromGMT: 0) }
+    public static var gmt: TimeZone { TimeZone(secondsFromGMT: 0) }
+    public func identifier0() -> String { return identifier }
+}
+
+/// `Locale` — language / region / identifier (value type).
+public struct Locale: Equatable {
+    public var identifier: String
+    public var languageCode: String?
+    public var regionCode: String?
+    public init(identifier: String) {
+        self.identifier = identifier
+        let parts = identifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).map(String.init)
+        languageCode = parts.first?.lowercased()
+        regionCode = parts.count > 1 ? parts[1].uppercased() : nil
+    }
+    public static var current: Locale { Locale(identifier: "en_US") }
+    public static var currentLanguage: Locale { Locale(identifier: "en") }
+}
+
+public struct Calendar: Equatable {
+    public var identifier: String
+    public var timeZone: TimeZone = .gmt
+    public var firstWeekday: Int = 1
+    public init(identifier: String) { self.identifier = identifier }
+    public static var current: Calendar { Calendar(identifier: "gregorian") }
+    public static var gregorian: Calendar { Calendar(identifier: "gregorian") }
+
+    public struct DateComponents: Equatable {
+        public var year: Int?
+        public var month: Int?
+        public var day: Int?
+        public var hour: Int?
+        public var minute: Int?
+        public var second: Int?
+        public var weekday: Int?
+        public init() {}
+    }
+
+    /// Components of a date converted to this calendar's time zone (UTC-based
+    /// in the current implementation).
+    public func dateComponents(_ comps: Set<Component>, from date: Date) -> DateComponents {
+        var raw = [Int32](repeating: 0, count: 7)
+        dw_time_components(date.timeIntervalSince1970 + Double(timeZone.secondsFromGMT), &raw)
+        var out = DateComponents()
+        if comps.contains(.year) { out.year = Int(raw[0]) }
+        if comps.contains(.month) { out.month = Int(raw[1]) }
+        if comps.contains(.day) { out.day = Int(raw[2]) }
+        if comps.contains(.hour) { out.hour = Int(raw[3]) }
+        if comps.contains(.minute) { out.minute = Int(raw[4]) }
+        if comps.contains(.second) { out.second = Int(raw[5]) }
+        if comps.contains(.weekday) { out.weekday = Int(raw[6]) + 1 } // 1 = Sunday
+        return out
+    }
+
+    public func date(from comps: DateComponents) -> Date? {
+        let y = comps.year ?? 1970, m = comps.month ?? 1, d = comps.day ?? 1
+        let h = comps.hour ?? 0, mi = comps.minute ?? 0, s = comps.second ?? 0
+        let t = dw_epoch_from_civil(Int32(y), Int32(m), Int32(d), Int32(h), Int32(mi), Int32(s))
+        return Date(timeIntervalSince1970: t - Double(timeZone.secondsFromGMT))
+    }
+
+    public func dateInterval(of comps: Set<Component>, for date: Date) -> (start: Date, duration: Double)? {
+        return nil
+    }
+
+    public enum Component: String { case year, month, day, hour, minute, second, weekday }
+}
+
+/// `Date.FormatStyle` — simple date formatting with configuration (value type).
+extension Date {
+    public struct FormatStyle: Equatable {
+        public var dateStyle: DateStyle = .numeric
+        public var timeStyle: TimeStyle = .short
+        public var timeZone: TimeZone = .gmt
+        public var separator = " "
+
+        public enum DateStyle: String { case numeric, abbreviated, long, iso8601 }
+        public enum TimeStyle: String { case none, short, medium, long, full }
+
+        public init() {}
+        public init(date: DateStyle = .numeric, time: TimeStyle = .short) {
+            dateStyle = date; timeStyle = time
+        }
+
+        public func format(_ d: Date) -> String {
+            var raw = [Int32](repeating: 0, count: 7)
+            dw_time_components(d.timeIntervalSince1970 + Double(timeZone.secondsFromGMT), &raw)
+            let y = Int(raw[0]), mo = Int(raw[1]), da = Int(raw[2])
+            let h = Int(raw[3]), mi = Int(raw[4]), se = Int(raw[5])
+            let pad2: (Int) -> String = { $0 < 10 ? "0\($0)" : "\($0)" }
+            var datePart: String
+            switch dateStyle {
+            case .numeric: datePart = "\(y)-\(pad2(mo))-\(pad2(da))"
+            case .abbreviated: datePart = "\(y)-\(pad2(mo))-\(pad2(da))"
+            case .long:
+                let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+                datePart = "\(months[max(0, min(11, mo - 1))]) \(da), \(y)"
+            case .iso8601: datePart = "\(y)-\(pad2(mo))-\(pad2(da))"
+            }
+            if timeStyle == .none { return datePart }
+            let timePart = "\(pad2(h)):\(pad2(mi)):\(pad2(se))"
+            if dateStyle == .iso8601 { return datePart + "T" + timePart + "Z" }
+            return datePart + separator + timePart
+        }
+    }
+
+    public func formatted(_ style: FormatStyle) -> String { return style.format(self) }
+    public func formatted() -> String { return FormatStyle(date: .numeric, time: .short).format(self) }
+    public func formatted(date: FormatStyle.DateStyle, time: FormatStyle.TimeStyle) -> String {
+        return FormatStyle(date: date, time: time).format(self)
+    }
+    public func formatted(_ style: ISO8601DateFormatter) -> String { return style.string(from: self) }
+}
+
+/// `ISO8601DateFormatter` (minimal)
+@objc(ISO8601DateFormatter)
+public class ISO8601DateFormatter: NSObject {
+    @objc public override init() { super.init() }
+    public func string(from date: Date) -> String {
+        return date.formatted(date: .iso8601, time: .short)
+    }
+    public func date(from string: NSString) -> Date? {
+        // Accepts "YYYY-MM-DDTHH:MM:SSZ" or "YYYY-MM-DD"
+        guard let p = string.utf8String() else { return nil }
+        let s = String(cString: p)
+        var parts: [Int] = []
+        var cur = ""
+        for ch in s {
+            if ch == "-" || ch == "T" || ch == ":" || ch == "Z" {
+                if !cur.isEmpty { parts.append(Int(cur) ?? 0); cur = "" }
+            } else { cur.append(ch) }
+        }
+        if !cur.isEmpty { parts.append(Int(cur) ?? 0) }
+        if parts.count >= 3 {
+            let h = parts.count > 3 ? parts[3] : 0, mi = parts.count > 4 ? parts[4] : 0, se = parts.count > 5 ? parts[5] : 0
+            return Date(timeIntervalSince1970: dw_epoch_from_civil(Int32(parts[0]), Int32(parts[1]), Int32(parts[2]), Int32(h), Int32(mi), Int32(se)))
+        }
+        return nil
+    }
+    @objc public func stringFromDate(_ date: NSDate) -> NSString {
+        return NSString(utf8String: Date(date).formatted(date: .iso8601, time: .short))
+    }
+}
+
+// =====================================================================
+// NSStream / InputStream / OutputStream (minimal memory + file-backed)
+// =====================================================================
+
+@objc(NSStream)
+public class NSStream: NSObject {
+    var data: NSMutableData = NSMutableData()
+    var readPos = 0
+    var status: Int32 = 0
+
+    @objc public override init() { super.init() }
+    @objc public func open() { status = 2 } // NSStreamStatusOpen
+    @objc public func close() { status = 0 }
+    @objc public func streamStatus() -> Int32 { return status }
+    @objc public func streamError() -> NSError? { return nil }
+    @objc public func writeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int) -> Int64 {
+        if let bytes, length > 0 { data.appendBytes(bytes, length: length) }
+        return Int64(length)
+    }
+    @objc public func readInto(_ buf: UnsafeMutablePointer<UInt8>?, maxLength: Int) -> Int64 {
+        let total = data.length()
+        if readPos >= total { return 0 }
+        let n = min(maxLength, total - readPos)
+        if let buf { for i in 0..<n { buf[i] = data.bytes()![readPos + i] } }
+        readPos += n
+        return Int64(n)
+    }
+    @objc public func propertyForKey(_ key: NSString) -> NSObject? {
+        if key.utf8String().map { String(cString: $0) } == "NSStreamData" { return data }
+        return nil
+    }
+}
+
+@objc(NSInputStream)
+public class NSInputStream: NSStream {
+    @objc public class func inputStreamWithData(_ d: NSData) -> NSInputStream {
+        let s = NSInputStream()
+        s.data.appendBytes(d.bytes(), length: d.length())
+        return s
+    }
+    @objc public class func inputStreamWithFileAtPath(_ p: UnsafePointer<CChar>?) -> NSInputStream? {
+        guard let d = NSData(contentsOfFile: p) else { return nil }
+        return inputStreamWithData(d)
+    }
+    @objc public class func inputStreamWithBytes(_ bytes: UnsafePointer<UInt8>?, length: Int) -> NSInputStream {
+        let s = NSInputStream()
+        if let bytes { s.data.appendBytes(bytes, length: length) }
+        return s
+    }
+    @objc public func hasBytesAvailable() -> Int32 {
+        return readPos < data.length() ? 1 : 0
+    }
+}
+
+@objc(NSOutputStream)
+public class NSOutputStream: NSStream {
+    @objc public class func outputStreamToMemory() -> NSOutputStream {
+        return NSOutputStream()
+    }
+    @objc public class func outputStreamToFileAtPath(_ p: UnsafePointer<CChar>?) -> NSOutputStream {
+        let s = NSOutputStream()
+        _ = p
+        return s
+    }
+    @objc public func hasSpaceAvailable() -> Int32 { return 1 }
+}
