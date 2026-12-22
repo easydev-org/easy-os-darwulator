@@ -140,3 +140,26 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   (Rust civil-time shims `dw_time_components`/`dw_epoch_from_civil`).
   Test: `tests/foundation/values/run.sh` -> `PHASE1_VALUES_PASS`.
 * `tests/run_all.sh`: 18 tests (16 + codable + values).
+
+### Foundation update 2 (2026-12-22)
+
+* **Real Foundation module interface**: `swift/Foundation/include/Foundation/{Foundation,NSObject}.h`
+  + umbrella `module.modulemap` (`module Foundation { umbrella header ... }`); the
+  `DarwulatorObjC.h` prototype shim was removed and `Foundation.swift` now does
+  `@_exported import Foundation`.  `swift/Foundation/build.sh` builds both the
+  `ObjectiveC` and `Foundation` modules.
+* **ObjCBool bridge** (`swift/ObjectiveC`): `ObjCBool` struct + `_convertBoolToObjCBool` /
+  `_convertObjCBoolToBool`, so `@objc` methods can take/return Swift `Bool`
+  (`tests/foundation/objcbridge`).
+* **NSNotification / NSNotificationCenter**: object API (`NSNotification(name:object:userInfo:)`)
+  + `addObserver(_:selector:name:object:)`, `removeObserver`, `postNotificationName`/
+  `postNotification`, and block-based `addObserverForName(_:object:queue:usingBlock:)`
+  with `NSOperationQueue.mainQueue()` (`tests/foundation/notify`, `notifyblock`).
+* **Block ABI** (`crates/libsystem/src/libc_extra.rs`): `__NSConcreteStackBlock`/
+  `GlobalBlock`/`MallocBlock` symbols, `__Block_copy` heap-copies stack blocks and
+  runs descriptor copy/dispose helpers, `__Block_release` drops heap refcounts.
+* **FsSession** (`crates/libsystem/src/fs_session.rs`): file-system backend trait;
+  `HostFs` (base-linux host fs) is the default, an easyos FsSession backend can be
+  installed via `fs_session::install`; all `dw_fs_*` shims route through it
+  (`tests/foundation/fssession` installs an in-memory session to prove routing).
+* `tests/run_all.sh`: 22 tests.
