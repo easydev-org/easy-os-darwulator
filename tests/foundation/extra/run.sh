@@ -23,7 +23,7 @@ df3=1714539600.0
 df4=2024-122
 df5=AD 2024 week 18
 df6=12 AM
-cmp=-1 0
+cmp=-1 0 true
 ip=4 1 3 4 lt=true
 di=15.0 true true inter=12.0-15.0
 date=105.0 5.0 3.5 ref=978307200.0

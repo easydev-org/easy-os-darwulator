@@ -28,9 +28,10 @@ mkdir -p "$OUT"
   "$OUT/ObjectiveC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -lSystem -lswiftCore
 cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule" 2>/dev/null || true
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-  -parse-as-library -I "$INC" -I "$HERE" -I "$OBJ_DIR" \
+  -parse-as-library -whole-module-optimization -I "$INC" -I "$HERE" -I "$OBJ_DIR" \
   -emit-object -emit-module -emit-module-path "$OUT/Foundation.swiftmodule" \
-  -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift"
+  -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" \
+  "$HERE"/vendor/*.swift
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -dylib -install_name @rpath/libFoundation.dylib -o "$HERE/libFoundation.dylib" \
   "$OUT/Foundation.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -lSystem -lswiftCore -lObjectiveC

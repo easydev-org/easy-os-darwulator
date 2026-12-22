@@ -55,8 +55,8 @@ struct App {
         print("df6=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
 
         // ---- Vendored value types: ComparisonResult / IndexPath / DateInterval ----
-        let cmp = ComparisonResult(2, 5)
-        print("cmp=\(cmp.rawValue) \(ComparisonResult(5, 5).rawValue)")
+        let cmp: ComparisonResult = .orderedAscending
+        print("cmp=\(cmp.rawValue) \(ComparisonResult.orderedSame.rawValue) \(cmp == .orderedAscending)")
         let ip = IndexPath(indexes: [1, 2]).appending(3).appending(IndexPath(index: 4))
         print("ip=\(ip.count) \(ip[0]) \(ip[2]) \(ip[3]) lt=\(IndexPath(index: 1) < ip)")
         let di = DateInterval(start: Date(timeIntervalSince1970: 10), duration: 5)
