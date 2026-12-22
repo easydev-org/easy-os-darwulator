@@ -155,3 +155,14 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   (recorded), `ViewDimensions`.
 - New E2E `tests/ui/p9.swift` + `tests/ui/p10.swift` + `tests/ui/run_p9.sh`
   -> `PHASE9_P10_PASS`; host 52/52.
+
+## P11 — real display output (DONE)
+- easyos QEMU E2E `tests/easyos_qemu/run_display.sh`: boots with
+  `-device virtio-gpu-device`; launcher grants a 200x140 zone framebuffer as
+  `fb-zone-a` SharedPages (+ `fb0-buf` for /dev/fb0), spawns `gpud` (virtio-gpu
+  owner from easy-os-cube) and `displaysrv` (display front-end), guest runs
+  `darwulator-rt tests/ui/fb.swift.macho` presenting the SwiftUI view to the
+  same pages, then requests scanout through displaysrv. Output:
+  `[gpud] res=1 200x140 pages create=1 attach=1`, `[gpud] scanout res=1 set=1
+  present=1`, `[displaysrv] show zone=a res=1 ok=1`, `[disp] guest=0
+  scanout_res=1` -> `PHASE11_DISPLAY_EASYOS_PASS`.
