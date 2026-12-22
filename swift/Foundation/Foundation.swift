@@ -473,6 +473,77 @@ public class NSFileManager: NSObject {
         for i in 0..<a.length() { if pa[i] != pb[i] { return 0 } }
         return 1
     }
+    // ---- error-out variants (NSError** semantics; NSCocoaErrorDomain codes) ----
+
+    private func setError(_ out: UnsafeMutablePointer<UnsafeRawPointer?>?, _ code: Int64, _ desc: String) {
+        guard let out else { return }
+        let ui = NSDictionary()
+        ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: desc))
+        let e = NSError(domain: "NSCocoaErrorDomain", code: code, userInfo: ui)
+        out.pointee = UnsafeRawPointer(Unmanaged.passRetained(e).toOpaque())
+    }
+
+    @objc(removeItemAtPath:error:)
+    public func removeItem(atPath path: UnsafePointer<CChar>?, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        if dw_fs_remove(path) == 0 { return 1 }
+        if dw_fs_exists(path) == 0 {
+            setError(error, 4, "The file \"\(path.map { String(cString: $0) } ?? "")\" doesn\'t exist.") // NSFileNoSuchFileError
+        } else {
+            setError(error, 513, "You don\'t have permission to save the file.") // NSFileWriteNoPermissionError
+        }
+        return 0
+    }
+
+    @objc(createDirectoryAtPath:withIntermediateDirectories:attributes:error:)
+    public func createDirectory(atPath path: UnsafePointer<CChar>?, withIntermediateDirectories flag: Int32,
+                                attributes attrs: NSDictionary?, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        if dw_fs_mkdir(path, flag) == 0 { return 1 }
+        if dw_fs_exists(path) != 0 {
+            setError(error, 516, "The file already exists.") // NSFileWriteFileExistsError
+        } else {
+            setError(error, 513, "You don\'t have permission to create the directory.")
+        }
+        return 0
+    }
+
+    @objc(copyItemAtPath:toPath:error:)
+    public func copyItem(atPath src: UnsafePointer<CChar>?, toPath dst: UnsafePointer<CChar>?,
+                         error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        if dw_fs_exists(src) == 0 {
+            setError(error, 4, "The file doesn\'t exist.")
+            return 0
+        }
+        if dw_fs_copy(src, dst) == 0 { return 1 }
+        setError(error, 513, "The file couldn\'t be copied.")
+        return 0
+    }
+
+    @objc(moveItemAtPath:toPath:error:)
+    public func moveItem(atPath src: UnsafePointer<CChar>?, toPath dst: UnsafePointer<CChar>?,
+                         error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        if dw_fs_exists(src) == 0 {
+            setError(error, 4, "The file doesn\'t exist.")
+            return 0
+        }
+        if dw_fs_move(src, dst) == 0 { return 1 }
+        setError(error, 513, "The file couldn\'t be moved.")
+        return 0
+    }
+
+    @objc(contentsOfDirectoryAtPath:error:)
+    public func contentsOfDirectory(atPath path: UnsafePointer<CChar>?,
+                                    error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSArray? {
+        if dw_fs_exists(path) == 0 {
+            setError(error, 4, "The file doesn\'t exist.")
+            return nil
+        }
+        if dw_fs_is_dir(path) == 0 {
+            setError(error, 256, "The file couldn\'t be opened because it isn\'t in the correct format.") // NSFileReadUnknownError
+            return nil
+        }
+        return contentsOfDirectory(atPath: path)
+    }
+
     @objc public func currentDirectoryPath() -> UnsafePointer<CChar>? {
         var buf = [CChar](repeating: 0, count: 4096)
         if dw_getcwd(&buf, buf.count) < 0 { return nil }
@@ -862,6 +933,30 @@ public class NSError: NSObject {
         }
         return nil
     }
+    @objc public func localizedRecoverySuggestion() -> NSString? {
+        if let ui = userInfo {
+            let k = NSString(utf8String: "NSLocalizedRecoverySuggestion")
+            return ui.stringForKey(k)
+        }
+        return nil
+    }
+    @objc public func helpAnchor() -> NSString? {
+        if let ui = userInfo {
+            return ui.stringForKey(NSString(utf8String: "NSHelpAnchor"))
+        }
+        return nil
+    }
+    /// `NSUnderlyingErrorKey` — the wrapped error (stored as its CFString domain
+    /// + code via userInfo) when present.
+    @objc public func underlyingError() -> NSError? {
+        guard let ui = userInfo else { return nil }
+        let k = NSString(utf8String: "NSUnderlyingErrorDomain")
+        let ck = NSString(utf8String: "NSUnderlyingErrorCode")
+        if let d = ui.stringForKey(k), let c = ui.numberForKey(ck) {
+            return NSError(domain: d.utf8String(), code: c.intValue(), userInfo: nil)
+        }
+        return nil
+    }
     @objc public class func errorWithDomain(_ domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?) -> NSError {
         return NSError(domain: domain, code: code, userInfo: userInfo)
     }
@@ -985,10 +1080,39 @@ public class NSNotificationCenter: NSObject {
 public class NSOperationQueue: NSObject {
     private static let _main: NSOperationQueue? = NSOperationQueue()
     private static let _current: NSOperationQueue? = NSOperationQueue()
+    public var label: String = "main"
+    public var maxConcurrentOperationCount: Int = 1
+    public var pending: [() -> Void] = []
+    public var suspended: Bool = false
+    public var ranCount: Int = 0
+
     @objc public class func mainQueue() -> NSOperationQueue { return _main! }
     @objc public class func currentQueue() -> NSOperationQueue { return _current! }
     @objc public override init() { super.init() }
-    @objc public func name() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup("main")!) }
+    @objc public func name() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(label)!) }
+    @objc public func setName(_ n: UnsafePointer<CChar>?) { if let n { label = String(cString: n) } }
+    @objc public func setSuspended(_ s: Int32) { suspended = s != 0 }
+    @objc public func isSuspended() -> Int32 { return suspended ? 1 : 0 }
+    @objc public func setMaxConcurrentOperationCount(_ n: Int) { maxConcurrentOperationCount = n }
+    @objc public func operationCount() -> Int { return pending.count }
+    @objc public func addOperation(_ block: @escaping @convention(block) () -> Void) {
+        pending.append { block() }
+    }
+    /// Run queued blocks (single-threaded Phase 1: drain in FIFO order).
+    @objc public func runPending() -> Int {
+        var n = 0
+        while !suspended && !pending.isEmpty {
+            let b = pending.removeFirst()
+            b()
+            ranCount += 1
+            n += 1
+        }
+        return n
+    }
+    @objc public func waitUntilAllOperationsAreFinished() -> Int32 {
+        _ = runPending()
+        return 1
+    }
 }
 
 // Run loop wrapper.

@@ -192,3 +192,15 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   app under it: `tests/foundation/darwinserver/app/run.sh` runs the Swift
   Foundation app (NSFileManager/NSString/NSData/NSJSONSerialization) against
   the image through the protocol client -> `PHASE1_DARWINSERVER_APP_PASS`.
+
+* **NSOperationQueue** now queues `addOperation(_:)` blocks (`runPending` /
+  `waitUntilAllOperationsAreFinished` drain FIFO, `setSuspended`, `setName`,
+  `operationCount`). **NSError** gained `localizedRecoverySuggestion`,
+  `helpAnchor`, `underlyingError` (NSUnderlyingErrorDomain/Code). **NSFileManager**
+  gained the error-out variants (`removeItemAtPath:error:`,
+  `createDirectoryAtPath:withIntermediateDirectories:attributes:error:`,
+  `copyItemAtPath:toPath:error:`, `moveItemAtPath:toPath:error:`,
+  `contentsOfDirectoryAtPath:error:`) filling `NSError**` with
+  `NSCocoaErrorDomain` codes (4 no-such-file, 516 file-exists, 513 no-permission,
+  256 read-unknown). Test: `tests/foundation/ops/run.sh` -> `PHASE1_OPS_PASS`.
+* `tests/run_all.sh`: 31 tests.
