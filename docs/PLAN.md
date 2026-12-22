@@ -314,3 +314,26 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   VSpace/Frame Vmm + real easyrt FsSession wire protocol + guest fault
   dispatch), but it is not yet booted as a native ring-3 task inside the
   easyos microkernel; that remains the open P12 item.
+
+## P12 follow-up — native easyos ring-3 darwinserver (DONE)
+- `tests/easyos_qemu/ring3_darwinserver.rs`: a `#![no_std]` easyos ring-3 task
+  built against easyrt and launched as a native task (not base-linux). It:
+  * opens a real FsSession against `imagefs` (`fs-open` endpoint, per-client
+    session, SharedBuffer RPC) and stats/reads files through it
+    (`/etc/motd`, `/etc`, missing path);
+  * reads a static Mach-O guest image from the FsSession, parses its
+    `LC_SEGMENT_64`/`LC_MAIN` commands and maps every segment page into a fresh
+    VSpace built from `frame_create` + `map_frame` + `vspace_map_rights`
+    (plus a 2-page stack);
+  * creates a TCB in that VSpace (`create_task_in_vspace`), wires a fault
+    endpoint + syscall delegation (`set_fault_endpoint`/`set_delegate`), starts
+    the guest and answers its delegated syscalls from ring 3 (reads/writes the
+    guest register context, detects `sys_exit`), then kills the guest.
+- `tests/easyos_qemu/ring3_launch.rs` + `run_ring3.sh`: launcher packs the
+  CUBEIMG1 rootfs (`/etc/motd` + guest Mach-O), spawns imagefs and the ring-3
+  darwinserver, and checks the output. Verified:
+  `[ds3] fs_session=open`, `motd=hello from ring3 imagefs`,
+  `fs_ok=1 dir=1 missing=1`, `macho_segs=2 pages=3 entry=0x10000000370
+  mapped=1`, `guest_syscall nr=33554436/33554433`, `guest_syscalls=2 exit=1`
+  -> `PHASE12_RING3_DARWINSERVER_PASS` / `PHASE12_RING3_DARWINSERVER_EASYOS_PASS`.
+  Wired into `tests/run_all.sh` under `EASYOS_TESTS=1`.

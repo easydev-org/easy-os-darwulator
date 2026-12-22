@@ -21,6 +21,11 @@ if [ "${EASYOS_TESTS:-0}" = "1" ] && [ -f "$HERE/easyos_qemu/matrix.sh" ]; then
   out="$("$HERE/easyos_qemu/matrix.sh" 2>/dev/null | tail -1)"
   printf '%-32s %s\n' "easyos_qemu/matrix.sh" "$out"
   case "$out" in *" 0 failed") pass=$((pass+1));; *) fail=$((fail+1));; esac
+  if [ -f "$HERE/easyos_qemu/run_ring3.sh" ]; then
+    out="$("$HERE/easyos_qemu/run_ring3.sh" 2>/dev/null | tail -1)"
+    printf '%-32s %s\n' "easyos_qemu/run_ring3.sh" "$out"
+    case "$out" in *_PASS) pass=$((pass+1));; *) fail=$((fail+1));; esac
+  fi
 fi
 echo "summary: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
