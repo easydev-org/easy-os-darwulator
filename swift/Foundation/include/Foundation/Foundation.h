@@ -29,6 +29,22 @@
 #import <Foundation/NSIndexPath.h>
 #import <Foundation/NSNull.h>
 
+#import <Foundation/NSLock.h>
+#import <Foundation/NSURLComponents.h>
+#import <Foundation/NSKeyedArchiver.h>
+#import <Foundation/NSAttributedString.h>
+#import <Foundation/NSRegularExpression.h>
+#import <Foundation/NSOperation.h>
+#import <Foundation/NSScanner.h>
+#import <Foundation/NSPredicate.h>
+#import <Foundation/NSIndexSet.h>
+#import <Foundation/NSOrderedSet.h>
+#import <Foundation/NSByteCountFormatter.h>
+#import <Foundation/NSDateComponents.h>
+#import <Foundation/NSLocale.h>
+#import <Foundation/NSFileCoordinator.h>
+#import <Foundation/NSURLSession.h>
+
 /* Darwin Foundation C-ABI bridge symbols exported by the Rust runtime
  * (libsystem + corefoundation crates). Declared for C/ObjC callers. */
 typedef const void *CFTypeRef;

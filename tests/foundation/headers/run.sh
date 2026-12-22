@@ -14,6 +14,8 @@ want="$(cat <<'EXP'
 hdrC=hdr-decl len=8 n=42 arr=2
 hdrD=2024-05-01
 hdrE=hdr-decl
+hdrF=https example.com /p 8443
+hdrG=1 1
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "PHASE1_HEADERS_PASS"; else echo "PHASE1_HEADERS_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

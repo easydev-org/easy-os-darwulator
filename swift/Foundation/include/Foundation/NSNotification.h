@@ -24,5 +24,10 @@
 + (instancetype)mainQueue;
 + (instancetype)currentQueue;
 - (const char *)name;
+- (void)addOperationWithBlock:(void (^)(void))block;
+- (void)addOperation:(id)op;
+- (long)operationCount;
+- (void)cancelAllOperations;
+- (void)waitUntilAllOperationsAreFinished;
 @end
 #endif

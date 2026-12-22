@@ -17,5 +17,16 @@ int main(void) {
     NSDictionary *dict = [[NSDictionary alloc] init];
     [dict setString:s :s];
     printf("hdrE=%s\n", [[dict stringForKey:s] UTF8String]);
+
+    // Newly declared headers: NSLock, NSURLComponents, NSIndexSet, NSByteCountFormatter
+    NSLock *lock = [[NSLock alloc] init];
+    [lock lock];
+    [lock unlock];
+    NSString *us = [[NSString alloc] initWithUTF8String:"https://example.com:8443/p?x=1&y=2"];
+    NSURLComponents *uc = [NSURLComponents componentsWithString:us];
+    printf("hdrF=%s %s %s %ld\n", [[uc scheme] UTF8String], [[uc host] UTF8String],
+           [[uc path] UTF8String], (long)[[uc port] intValue]);
+    NSIndexSet *is = [NSIndexSet indexSetWithIndex:3];
+    printf("hdrG=%d %d\n", (int)[is containsIndex:3], (int)[lock tryLock]);
     return 0;
 }
