@@ -173,17 +173,24 @@ public class NSArray: NSObject {
         cf = CFArrayCreateMutable(nil, 0, nil)
     }
 
-    @objc public func count() -> Int { CFArrayGetCount(cf) }
+    @objc public func count() -> Int { CFArrayGetCount(cf) + extras.count }
     @objc public func addString(_ s: NSString) { CFArrayAppendValue(cf, s.cfValue()) }
     @objc public func addNumber(_ n: NSNumber) { CFArrayAppendValue(cf, n.cfValue()) }
+    var extras: [NSObject] = []
     @objc public func addObject(_ obj: NSObject) {
         if let p = obj as? NSString { CFArrayAppendValue(cf, p.cfValue()) }
         else if let p = obj as? NSNumber { CFArrayAppendValue(cf, p.cfValue()) }
         else if let p = obj as? NSArray { CFArrayAppendValue(cf, p.cfValue()) }
         else if let p = obj as? NSDictionary { CFArrayAppendValue(cf, p.cfValue()) }
         else if let p = obj as? NSData { CFArrayAppendValue(cf, p.cfValue()) }
+        else { extras.append(obj) }
     }
     @objc public func objectAt(_ i: Int) -> NSObject? {
+        let cfCount = CFArrayGetCount(cf)
+        if i >= cfCount {
+            let j = i - cfCount
+            return j >= 0 && j < extras.count ? extras[j] : nil
+        }
         guard let p = CFArrayGetValueAtIndex(cf, i) else { return nil }
         return wrapCF(p)
     }
@@ -1075,7 +1082,55 @@ public class NSNotificationCenter: NSObject {
     @objc public static func resetForTests() { entries.removeAll() }
 }
 
-// NSOperationQueue (minimal: main queue token; blocks execute inline).
+// NSOperation / NSBlockOperation (single-threaded cooperative operations).
+@objc(NSOperation)
+public class NSOperation: NSObject {
+    public var cancelled: Bool = false
+    public var finishedFlag: Bool = false
+    public var startedFlag: Bool = false
+    public var completion: (() -> Void)? = nil
+    public var queuePriority: Int = 0
+    public var qualityOfService: Int = 0
+    public var threadPriority: Double = 0.5
+
+    @objc public override init() { super.init() }
+    @objc public func start() {
+        if cancelled || finishedFlag { return }
+        startedFlag = true
+        main()
+        finishedFlag = true
+        if let c = completion { c() }
+    }
+    @objc public func main() {}
+    @objc public func cancel() { cancelled = true }
+    @objc public func isCancelled() -> Int32 { return cancelled ? 1 : 0 }
+    @objc public func isFinished() -> Int32 { return finishedFlag ? 1 : 0 }
+    @objc public func isExecuting() -> Int32 { return (startedFlag && !finishedFlag) ? 1 : 0 }
+    @objc public func isReady() -> Int32 { return 1 }
+    @objc public func setCompletionBlock(_ b: @escaping @convention(block) () -> Void) { completion = { b() } }
+    @objc public func waitUntilFinished() -> Int32 { return 1 }
+    @objc public func setQueuePriority(_ p: Int) { queuePriority = p }
+    @objc public func queuePriorityValue() -> Int { return queuePriority }
+}
+
+@objc(NSBlockOperation)
+public class NSBlockOperation: NSOperation {
+    public var blocks: [() -> Void] = []
+    @objc public class func blockOperationWithBlock(_ b: @escaping @convention(block) () -> Void) -> NSBlockOperation {
+        let o = NSBlockOperation()
+        o.blocks.append { b() }
+        return o
+    }
+    @objc public func addExecutionBlock(_ b: @escaping @convention(block) () -> Void) {
+        blocks.append { b() }
+    }
+    @objc public override func main() {
+        for b in blocks { if cancelled { break }; b() }
+    }
+    @objc public func executionBlockCount() -> Int { return blocks.count }
+}
+
+// NSOperationQueue (single-threaded Phase 1: FIFO drain on runPending).
 @objc(NSOperationQueue)
 public class NSOperationQueue: NSObject {
     private static let _main: NSOperationQueue? = NSOperationQueue()
@@ -1098,6 +1153,22 @@ public class NSOperationQueue: NSObject {
     @objc public func addOperation(_ block: @escaping @convention(block) () -> Void) {
         pending.append { block() }
     }
+    @objc(addOperationWithOperation:)
+    public func addOperationObjC(_ op: NSOperation) {
+        operations.append(op)
+        pending.append { op.start() }
+    }
+    @objc public func addOperations(_ ops: NSArray, waitUntilFinished wait: Int32) {
+        let n = ops.count()
+        for i in 0..<n {
+            if let o = ops.objectAt(i) as? NSOperation { pending.append { o.start() } }
+        }
+        if wait != 0 { _ = runPending() }
+    }
+    @objc public func cancelAllOperations() {
+        for op in operations { op.cancel() }
+    }
+    public var operations: [NSOperation] = []
     /// Run queued blocks (single-threaded Phase 1: drain in FIFO order).
     @objc public func runPending() -> Int {
         var n = 0
@@ -1920,23 +1991,197 @@ public class NSCharacterSet: NSObject {
 
 // ---- NSNumberFormatter / NSDecimalNumber (minimal) ----
 
-@objc(NSNumberFormatter)
-public class NSNumberFormatter: NSObject {
-    var grouping = 0
-    @objc public override init() { super.init() }
-    @objc public func setUsesGroupingSeparator(_ v: Int32) { grouping = Int(v) }
-    @objc public func stringFromNumber(_ n: NSNumber) -> NSString {
-        var buf = [CChar](repeating: 0, count: 64)
-        let v = n.intValue()
-        let s = String(v)
-        _ = s.withCString { cs in dw_memcpy(UnsafeMutableRawPointer(mutating: buf), cs, s.utf8.count + 1) }
-        return NSString(utf8String: buf)
+
+/// Parse a decimal number string ("-123.45", "1e-3") without relying on
+/// Double(String) (which needs locale-aware runtime support).
+func _dwParseDouble(_ str: String) -> Double? {
+    let chars = Array(str)
+    var i = 0
+    var neg = false
+    if i < chars.count && (chars[i] == "-" || chars[i] == "+") { neg = chars[i] == "-"; i += 1 }
+    var intPart: Double = 0
+    var digits = 0
+    while i < chars.count && chars[i].isNumber {
+        intPart = intPart * 10 + Double(Int(String(chars[i]))!)
+        i += 1; digits += 1
     }
-    @objc public func numberFromString(_ s: NSString) -> NSNumber? {
-        return NSNumber(int64: Int64(s.intValue()))
+    var frac: Double = 0
+    var scale: Double = 1
+    if i < chars.count && chars[i] == "." {
+        i += 1
+        while i < chars.count && chars[i].isNumber {
+            frac = frac * 10 + Double(Int(String(chars[i]))!)
+            scale *= 10
+            i += 1; digits += 1
+        }
     }
+    if digits == 0 { return nil }
+    var v = intPart + frac / scale
+    if i < chars.count && (chars[i] == "e" || chars[i] == "E") {
+        i += 1
+        var eneg = false
+        if i < chars.count && (chars[i] == "-" || chars[i] == "+") { eneg = chars[i] == "-"; i += 1 }
+        var exp = 0
+        var ed = 0
+        while i < chars.count && chars[i].isNumber { exp = exp * 10 + Int(String(chars[i]))!; i += 1; ed += 1 }
+        if ed == 0 { return nil }
+        var mult = 1.0
+        for _ in 0..<exp { mult *= 10 }
+        v = eneg ? v / mult : v * mult
+    }
+    if i != chars.count { return nil }
+    return neg ? -v : v
 }
 
+@objc(NSNumberFormatter)
+public class NSNumberFormatter: NSObject {
+    // NumberStyle raw values match Foundation's NSNumberFormatterStyle.
+    // 0 none, 1 decimal, 2 currency, 3 percent, 4 scientific, 5 spellOut, 6 ordinal, 7 currencyISOCode, 8 currencyPlural, 9 currencyAccounting
+    public var style: Int = 1
+    public var grouping: Bool = false
+    public var minFraction: Int = 0
+    public var maxFraction: Int = 3
+    public var localeIdentifier: String = "en_US"
+    public var currencyCode: String = "USD"
+    public var minusSign: String = "-"
+    public var groupingSeparator: String? = nil
+    public var decimalSeparator: String? = nil
+
+    @objc public override init() { super.init() }
+
+    @objc public func setNumberStyle(_ s: Int) { style = s }
+    @objc public func numberStyle() -> Int { return style }
+    @objc public func setUsesGroupingSeparator(_ v: Int32) { grouping = v != 0 }
+    @objc public func usesGroupingSeparator() -> Int32 { return grouping ? 1 : 0 }
+    @objc public func setMinimumFractionDigits(_ n: Int) { minFraction = n }
+    @objc public func setMaximumFractionDigits(_ n: Int) { maxFraction = n }
+    @objc public func minimumFractionDigits() -> Int { return minFraction }
+    @objc public func maximumFractionDigits() -> Int { return maxFraction }
+    @objc public func setLocaleIdentifier(_ id: UnsafePointer<CChar>?) { if let id { localeIdentifier = String(cString: id) } }
+    @objc public func localeIdentifierString() -> NSString { return NSString(utf8String: localeIdentifier) }
+    @objc public func setCurrencyCode(_ c: UnsafePointer<CChar>?) { if let c { currencyCode = String(cString: c) } }
+    @objc public func currencyCodeString() -> NSString { return NSString(utf8String: currencyCode) }
+
+    private func lang() -> String {
+        return localeIdentifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).first.map(String.init)?.lowercased() ?? "en"
+    }
+    private func symbols() -> (group: String, decimal: String) {
+        if let g = groupingSeparator, let d = decimalSeparator { return (g, d) }
+        switch lang() {
+        case "de", "es": return (".", ",")
+        case "fr": return (" ", ",")
+        case "ja", "zh": return (",", ".")
+        default: return (",", ".")
+        }
+    }
+    private func currencySymbol() -> String {
+        if currencyCode == "EUR" { return "€" }
+        if currencyCode == "JPY" { return "¥" }
+        if currencyCode == "GBP" { return "£" }
+        if currencyCode == "CNY" { return "¥" }
+        return "$"
+    }
+    private func pad(_ v: Int, _ n: Int) -> String {
+        var s = String(v); while s.count < n { s = "0" + s }; return s
+    }
+
+    /// Formats an integer/double value according to style/locale.
+    private func format(_ value: Double, isFloat: Bool) -> String {
+        let (groupSep, decSep) = symbols()
+        let neg = value < 0
+        let av = abs(value)
+        var intPart: Int64
+        var frac: Int
+        let fracDigits = max(minFraction, min(maxFraction, 3))
+        if isFloat && fracDigits > 0 {
+            let scale = pow10(fracDigits)
+            let scaled = (av * Double(scale)).rounded()
+            intPart = Int64(scaled) / Int64(scale)
+            frac = Int(scaled) % scale
+        } else {
+            intPart = Int64(av.rounded())
+            frac = 0
+        }
+        var intStr = String(intPart)
+        if grouping && intStr.count > 3 {
+            var out = ""
+            let chars = Array(intStr)
+            for (i, ch) in chars.enumerated() {
+                if i > 0 && (chars.count - i) % 3 == 0 { out += groupSep }
+                out.append(ch)
+            }
+            intStr = out
+        }
+        var numStr = intStr
+        if fracDigits > 0 && (frac != 0 || minFraction > 0) {
+            let f = pad(frac, fracDigits)
+            // trim trailing zeros beyond minFraction
+            var trimmed = f
+            while trimmed.count > minFraction && trimmed.hasSuffix("0") { trimmed.removeLast() }
+            numStr += decSep + trimmed
+        }
+        switch style {
+        case 2, 7, 9: // currency
+            if lang() == "de" || lang() == "fr" { return (neg ? "-" : "") + numStr + " " + currencySymbol() }
+            if lang() == "ja" || lang() == "zh" { return (neg ? "-" : "") + currencySymbol() + numStr }
+            return (neg ? "-" : "") + currencySymbol() + numStr
+        case 3: // percent
+            let pv = av * 100.0
+            var ps: String
+            if fracDigits > 0 && isFloat {
+                let scale = pow10(fracDigits)
+                let scaled = (pv * Double(scale)).rounded()
+                ps = String(Int64(scaled) / Int64(scale))
+                let fr = Int(scaled) % scale
+                if fr != 0 || minFraction > 0 { ps += decSep + pad(fr, fracDigits) }
+            } else { ps = String(Int64(pv.rounded())) }
+            if lang() == "de" || lang() == "fr" { return (neg ? "-" : "") + ps + " %" }
+            return (neg ? "-" : "") + ps + "%"
+        default:
+            return (neg ? minusSign : "") + numStr
+        }
+    }
+
+    private func pow10(_ n: Int) -> Int { var r = 1; for _ in 0..<n { r *= 10 }; return r }
+
+    @objc public func stringFromNumber(_ n: NSNumber) -> NSString {
+        let isFloat = n.isFloat() != 0
+        let v = isFloat ? n.doubleValue() : Double(n.intValue())
+        return NSString(utf8String: format(v, isFloat: isFloat))
+    }
+
+    @objc public func stringFromInt(_ v: Int64) -> NSString {
+        return NSString(utf8String: format(Double(v), isFloat: false))
+    }
+    @objc public func stringFromDouble(_ v: Double) -> NSString {
+        return NSString(utf8String: format(v, isFloat: true))
+    }
+
+    @objc public func numberFromString(_ s: NSString) -> NSNumber? {
+        guard let sp = s.utf8String() else { return nil }
+        let raw = String(cString: sp)
+        let (groupSep, decSep) = symbols()
+        let cur = currencySymbol()
+        var t = ""
+        for ch in raw {
+            let cs = String(ch)
+            if cs == " " || cs == "\t" || cs == "\n" { continue }
+            if cs == "%" { continue }
+            if cs == cur { continue }
+            if cs == groupSep { continue }
+            if cs == decSep { t += "."; continue }
+            t.append(ch)
+        }
+        if style == 3 { // percent: divide by 100
+            if let v = _dwParseDouble(t) { return NSNumber(double: v / 100.0) }
+            return nil
+        }
+        if t.contains(".") { if let v = _dwParseDouble(t) { return NSNumber(double: v) }; return nil }
+        if let v = Int64(t) { return NSNumber(int64: v) }
+        if let v = _dwParseDouble(t) { return NSNumber(double: v) }
+        return nil
+    }
+}
 
 // =====================================================================
 // Codable: JSONEncoder / JSONDecoder over the Rust CF JSON codec
@@ -2575,6 +2820,28 @@ public struct TimeZone: Equatable {
     public func identifier0() -> String { return identifier }
 }
 
+/// `NSLocale` — ObjC wrapper over the `Locale` value type.
+@objc(NSLocale)
+public class NSLocale: NSObject {
+    private static let _current: NSLocale? = NSLocale(identifier: "en_US")
+    public var locale: Locale
+    public init(identifier: String) { self.locale = Locale(identifier: identifier); super.init() }
+    @objc public override init() { self.locale = Locale(identifier: "en_US"); super.init() }
+    @objc public class func currentLocale() -> NSLocale { return _current! }
+    @objc public class func localeWithLocaleIdentifier(_ id: UnsafePointer<CChar>?) -> NSLocale {
+        return NSLocale(identifier: id == nil ? "en_US" : String(cString: id!))
+    }
+    @objc public func localeIdentifier() -> NSString { return NSString(utf8String: locale.identifier) }
+    @objc public func languageCode() -> NSString { return NSString(utf8String: locale.languageCode ?? "en") }
+    @objc public func regionCode() -> NSString { return NSString(utf8String: locale.regionCode ?? "US") }
+    @objc public func objectForKey(_ key: NSString) -> NSString? {
+        let k = String(cString: key.utf8String()!)
+        if k == "NSLocaleLanguageCode" { return languageCode() }
+        if k == "NSLocaleCountryCode" { return regionCode() }
+        return nil
+    }
+}
+
 /// `Locale` — language / region / identifier (value type).
 public struct Locale: Equatable {
     public var identifier: String
@@ -3016,5 +3283,669 @@ public class NSCalendar: NSObject {
             return leap ? 29 : 28
         default: return 0
         }
+    }
+}
+
+// =====================================================================
+// NSPredicate — format parser + evaluator (subset of Cocoa NSPredicate)
+// =====================================================================
+//
+// Supported format syntax:
+//   comparisons: ==, =, !=, <>, <, <=, >, >=, BETWEEN, IN, CONTAINS,
+//                BEGINSWITH, ENDSWITH, LIKE, MATCHES
+//   logic:       AND, OR, NOT, parentheses
+//   literals:    numbers (int/float), "strings" / 'strings', YES/NO/TRUE/FALSE,
+//                nil/NULL, arrays (a, b), {a, b} for BETWEEN
+//   key paths:   identifier(.identifier)* ; %@ %d %f %K argument substitution
+//   functions:   count(x), length(x), lowercase(x), uppercase(x), abs(x),
+//                now(), floor(x), ceiling(x)
+//   options:     [c] case-insensitive, [d] diacritic-insensitive
+//   constants:   TRUEPREDICATE, FALSEPREDICATE
+// Evaluation resolves keys against NSDictionary (objectForKey:) or, for other
+// NSObjects, via a KVC-style lookup of common accessors.
+
+public indirect enum _PVal {
+    case null
+    case bool(Bool)
+    case int(Int64)
+    case double(Double)
+    case string(String)
+    case array([_PVal])
+    case key([String])
+    case funcCall(String, [_PVal])
+}
+
+struct _PredArg {
+    var key: [String]
+    var value: _PVal
+}
+
+final class _PredContext {
+    var args: [_PVal] = []
+}
+
+// ---- tokenizer ----
+
+enum _PTok {
+    case ident(String)
+    case num(String)
+    case str(String)
+    case op(String)
+    case lparen, rparen, comma, lbrace, rbrace, lbracket, rbracket, percent
+}
+
+func _pTokenize(_ s: String) -> [_PTok] {
+    var out: [_PTok] = []
+    let chars = Array(s)
+    var i = 0
+    while i < chars.count {
+        let c = chars[i]
+        if c == " " || c == "\t" || c == "\n" || c == "\r" { i += 1; continue }
+        switch c {
+        case "(": out.append(.lparen); i += 1
+        case ")": out.append(.rparen); i += 1
+        case ",": out.append(.comma); i += 1
+        case "{": out.append(.lbrace); i += 1
+        case "}": out.append(.rbrace); i += 1
+        case "[": out.append(.lbracket); i += 1
+        case "]": out.append(.rbracket); i += 1
+        case "%":
+            i += 1
+            var spec = "%"
+            while i < chars.count && chars[i].isNumber { spec.append(chars[i]); i += 1 }
+            if i < chars.count { spec.append(chars[i]); i += 1 }
+            out.append(.ident(spec))
+        case "=":
+            if i + 1 < chars.count && chars[i + 1] == "=" { out.append(.op("==")); i += 2 }
+            else { out.append(.op("==")); i += 1 }
+        case "!":
+            if i + 1 < chars.count && chars[i + 1] == "=" { out.append(.op("!=")); i += 2 }
+            else { out.append(.op("!")); i += 1 }
+        case "<":
+            if i + 1 < chars.count && chars[i + 1] == "=" { out.append(.op("<=")); i += 2 }
+            else if i + 1 < chars.count && chars[i + 1] == ">" { out.append(.op("!=")); i += 2 }
+            else { out.append(.op("<")); i += 1 }
+        case ">":
+            if i + 1 < chars.count && chars[i + 1] == "=" { out.append(.op(">=")); i += 2 }
+            else { out.append(.op(">")); i += 1 }
+        case "\"", "'":
+            let q = c
+            i += 1
+            var str = ""
+            while i < chars.count && chars[i] != q {
+                if chars[i] == "\\" && i + 1 < chars.count {
+                    i += 1
+                    switch chars[i] {
+                    case "n": str.append("\n")
+                    case "t": str.append("\t")
+                    case "r": str.append("\r")
+                    case "\\": str.append("\\")
+                    case "\"": str.append("\"")
+                    case "'": str.append("'")
+                    default: str.append(chars[i])
+                    }
+                    i += 1
+                } else { str.append(chars[i]); i += 1 }
+            }
+            if i < chars.count { i += 1 }
+            out.append(.str(str))
+        case "-", "+":
+            if i + 1 < chars.count && (chars[i + 1].isNumber || chars[i + 1] == ".") {
+                var t = String(c); i += 1
+                while i < chars.count && (chars[i].isNumber || chars[i] == "." || chars[i] == "e" || chars[i] == "E") { t.append(chars[i]); i += 1 }
+                out.append(.num(t))
+            } else { out.append(.op(String(c))); i += 1 }
+        default:
+            if c.isNumber {
+                var t = ""
+                while i < chars.count && (chars[i].isNumber || chars[i] == "." || chars[i] == "e" || chars[i] == "E" || ((chars[i] == "+" || chars[i] == "-") && i > 0 && (chars[i - 1] == "e" || chars[i - 1] == "E"))) { t.append(chars[i]); i += 1 }
+                out.append(.num(t))
+            } else if c.isLetter || c == "_" || c == "@" || c == "$" || c == "#" {
+                var t = ""
+                while i < chars.count && (chars[i].isLetter || chars[i].isNumber || chars[i] == "_" || chars[i] == "." || chars[i] == "@" || chars[i] == "$" || chars[i] == "#") {
+                    // stop at dot followed by non-letter (e.g. "1.5" handled as num)
+                    t.append(chars[i]); i += 1
+                }
+                out.append(.ident(t))
+            } else {
+                out.append(.op(String(c))); i += 1
+            }
+        }
+    }
+    return out
+}
+
+// ---- parser ----
+
+struct _PParser {
+    let toks: [_PTok]
+    var pos: Int = 0
+    var args: [_PVal] = []
+    var argCursor: Int = 0
+
+    init(_ fmt: String, args: [_PVal]) {
+        self.toks = _pTokenize(fmt)
+        self.args = args
+    }
+
+    mutating func peek() -> _PTok? { return pos < toks.count ? toks[pos] : nil }
+    mutating func next() -> _PTok? { defer { pos += 1 }; return pos < toks.count ? toks[pos] : nil }
+    mutating func isIdent(_ s: String) -> Bool {
+        if let t = peek(), case .ident(let id) = t, id.uppercased() == s { return true }
+        return false
+    }
+    mutating func isOp(_ s: String) -> Bool {
+        if let t = peek(), case .op(let o) = t, o == s { return true }
+        return false
+    }
+
+    mutating func parseExpr() -> _PVal? { return parseOr() }
+
+    mutating func parseOr() -> _PVal? {
+        guard var left = parseAnd() else { return nil }
+        while isIdent("OR") {
+            _ = next()
+            guard let right = parseAnd() else { return nil }
+            left = .funcCall("__or", [left, right])
+        }
+        return left
+    }
+    mutating func parseAnd() -> _PVal? {
+        guard var left = parseNot() else { return nil }
+        while isIdent("AND") {
+            _ = next()
+            guard let right = parseNot() else { return nil }
+            left = .funcCall("__and", [left, right])
+        }
+        return left
+    }
+    mutating func parseNot() -> _PVal? {
+        if isIdent("NOT") { _ = next(); guard let e = parseNot() else { return nil }; return .funcCall("__not", [e]) }
+        if isOp("!") { _ = next(); guard let e = parseNot() else { return nil }; return .funcCall("__not", [e]) }
+        if let t = peek(), case .lparen = t {
+            _ = next()
+            guard let e = parseOr() else { return nil }
+            if let t2 = peek(), case .rparen = t2 { _ = next() }
+            return e
+        }
+        return parseComparison()
+    }
+
+    mutating func parseValue() -> _PVal? {
+        guard let t = peek() else { return nil }
+        switch t {
+        case .num(let s):
+            _ = next()
+            if let i = Int64(s) { return .int(i) }
+            if let d = _dwParseDouble(s) { return .double(d) }
+            return .null
+        case .str(let s):
+            _ = next()
+            return .string(s)
+        case .lparen:
+            _ = next()
+            // parenthesised expression OR array literal
+            var items: [_PVal] = []
+            var isExpr = false
+            if let first = parseOr() {
+                if let p = peek(), case .comma = p {
+                    items.append(first)
+                    while let p2 = peek(), case .comma = p2 {
+                        _ = next()
+                        if let v = parseOr() { items.append(v) }
+                    }
+                } else { isExpr = true; items.append(first) }
+            }
+            if let p3 = peek(), case .rparen = p3 { _ = next() }
+            return isExpr ? items[0] : .array(items)
+        case .lbrace:
+            _ = next()
+            var items: [_PVal] = []
+            while let p = peek(), !(isRbrace(p)) {
+                if let v = parseValue() { items.append(v) }
+                if let p2 = peek(), case .comma = p2 { _ = next() }
+            }
+            if let p3 = peek(), case .rbrace = p3 { _ = next() }
+            return .array(items)
+        case .percent:
+            _ = next()
+            guard let n = next(), case .ident(let spec) = n else { return .null }
+            let s = spec.uppercased()
+            let idx: Int
+            if let v = Int(s.dropFirst()) { idx = v - 1 } else { idx = 0 }
+            if idx >= 0 && idx < args.count { return args[idx] }
+            return .null
+        case .ident(let id):
+            if id.hasPrefix("%") && id.count >= 2 {
+                _ = next()
+                let spec = id.dropFirst()
+                let last = spec.last!
+                let numPart = String(spec.dropLast())
+                let idx: Int
+                if let n = Int(numPart) { idx = n - 1 }
+                else { idx = argCursor; argCursor += 1 }
+                let v: _PVal = (idx >= 0 && idx < args.count) ? args[idx] : .null
+                return v
+            }
+            let up = id.uppercased()
+            if up == "YES" || up == "TRUE" { _ = next(); return .bool(true) }
+            if up == "NO" || up == "FALSE" { _ = next(); return .bool(false) }
+            if up == "AND" || up == "OR" || up == "NOT" { return nil }
+            if up == "NIL" || up == "NULL" { _ = next(); return .null }
+            if up == "TRUEPREDICATE" { _ = next(); return .bool(true) }
+            if up == "FALSEPREDICATE" { _ = next(); return .bool(false) }
+            _ = next()
+            // function call?
+            if let p = peek(), case .lparen = p {
+                _ = next()
+                var args2: [_PVal] = []
+                if let p2 = peek(), case .rparen = p2 {
+                    _ = next()
+                } else {
+                    while let v = parseValue() {
+                        args2.append(v)
+                        if let p3 = peek(), case .comma = p3 { _ = next(); continue }
+                        break
+                    }
+                    if let p4 = peek(), case .rparen = p4 { _ = next() }
+                }
+                return .funcCall(id.lowercased(), args2)
+            }
+            if id.hasPrefix("@") { return .key([String(id.dropFirst())]) }
+            if id.hasPrefix("$") { return .key([String(id.dropFirst())]) }
+            return .key(id.split(separator: ".").map(String.init))
+        default:
+            return nil
+        }
+    }
+    func isRbrace(_ t: _PTok) -> Bool { if case .rbrace = t { return true }; return false }
+
+    mutating func parseComparison() -> _PVal? {
+        guard let lhs = parseValue() else { return nil }
+        guard let t = peek() else { return lhs }
+        var op = ""
+        if case .op(let o) = t { op = o }
+        else if case .ident(let id) = t { op = id.uppercased() }
+        let known: Set<String> = ["==", "!=", "<", "<=", ">", ">=", "BETWEEN", "IN", "CONTAINS", "BEGINSWITH", "ENDSWITH", "LIKE", "MATCHES"]
+        if !known.contains(op) { return lhs }
+        _ = next()
+        var options = ""
+        // Cocoa allows OP[c] rhs (options immediately after the operator).
+        if let p = peek(), case .lbracket = p {
+            _ = next()
+            while let q = peek(), !isRBracket(q) {
+                if case .ident(let o) = q { options += o.lowercased() + " " }
+                _ = next()
+            }
+            if let p2 = peek(), isRBracket(p2) { _ = next() }
+        }
+        var rhs = parseValue() ?? .null
+        if op == "BETWEEN" {
+            // BETWEEN expects {a, b}; parseValue already returns .array
+        }
+        if isIdent("OPTIONS") {
+            _ = next()
+            if let p = peek(), case .lbracket = p {
+                _ = next()
+                while let q = peek(), !isRBracket(q) {
+                    if case .ident(let o) = q { options += o.lowercased() + " " }
+                    _ = next()
+                }
+                if let p2 = peek(), isRBracket(p2) { _ = next() }
+            }
+        }
+        return .funcCall("__cmp", [.string(op), .string(options), lhs, rhs])
+    }
+    func isRBracket(_ t: _PTok) -> Bool { if case .rbracket = t { return true }; return false }
+}
+
+// ---- evaluation ----
+
+func _pResolveKey(_ path: [String], _ obj: AnyObject?) -> _PVal {
+    guard let obj else { return .null }
+    if let d = obj as? NSDictionary {
+        var cur: NSObject? = d
+        for comp in path {
+            guard let c = cur else { return .null }
+            if let dd = c as? NSDictionary {
+                cur = dd.objectForKey(NSString(utf8String: comp))
+            } else { return .null }
+        }
+        return _pFromObj(cur)
+    }
+    // Generic NSObject: try accessors (intValue, doubleValue, length, utf8String)
+    if path.count == 1 {
+        let key = path[0]
+        let sel = key + "\0"
+        let p = Unmanaged.passUnretained(obj).toOpaque()
+        let r = sel.withCString { s in dw_objc_msg0(UnsafeRawPointer(p), s) }
+        if r != nil { return _pFromObj(Unmanaged<AnyObject>.fromOpaque(UnsafeRawPointer(r)!).takeUnretainedValue()) }
+    }
+    return .null
+}
+
+func _pFromObj(_ o: AnyObject?) -> _PVal {
+    guard let o else { return .null }
+    if let s = o as? NSString { return .string(String(cString: s.utf8String()!)) }
+    if let n = o as? NSNumber {
+        if n.isFloat() != 0 { return .double(n.doubleValue()) }
+        return .int(n.intValue())
+    }
+    if let a = o as? NSArray {
+        var items: [_PVal] = []
+        for i in 0..<a.count() { if let v = a.objectAt(i) { items.append(_pFromObj(v)) } }
+        return .array(items)
+    }
+    if o is NSNull { return .null }
+    if let s = o as? NSString { return .string(String(cString: s.utf8String()!)) }
+    return .null
+}
+
+func _pNum(_ v: _PVal) -> Double? {
+    switch v {
+    case .int(let i): return Double(i)
+    case .double(let d): return d
+    case .string(let s): return _dwParseDouble(s)
+    case .bool(let b): return b ? 1 : 0
+    default: return nil
+    }
+}
+
+func _pStr(_ v: _PVal) -> String? {
+    switch v {
+    case .string(let s): return s
+    case .int(let i): return String(i)
+    case .double(let d): return String(d)
+    case .bool(let b): return b ? "1" : "0"
+    default: return nil
+    }
+}
+
+func _pTruth(_ v: _PVal) -> Bool {
+    switch v {
+    case .bool(let b): return b
+    case .int(let i): return i != 0
+    case .double(let d): return d != 0
+    case .string(let s): return !s.isEmpty
+    case .array(let a): return !a.isEmpty
+    case .null: return false
+    default: return true
+    }
+}
+
+func _pWildcard(_ pattern: String, _ s: String, caseInsensitive: Bool) -> Bool {
+    let p = Array(pattern), t = Array(s)
+    var dp = [Bool](repeating: false, count: t.count + 1)
+    dp[0] = true
+    for pc in p {
+        var ndp = [Bool](repeating: false, count: t.count + 1)
+        if pc == "*" {
+            var seen = false
+            for j in 0...t.count { if dp[j] { seen = true }; ndp[j] = seen }
+        } else if pc == "?" {
+            for j in 1...t.count { ndp[j] = dp[j - 1] }
+        } else {
+            for j in 1...t.count {
+                let a = caseInsensitive ? String(pc).lowercased() : String(pc)
+                let b = caseInsensitive ? String(t[j - 1]).lowercased() : String(t[j - 1])
+                ndp[j] = dp[j - 1] && a == b
+            }
+        }
+        dp = ndp
+    }
+    return dp[t.count]
+}
+
+func _pEval(_ e: _PVal, _ obj: AnyObject?, _ ctx: _PredContext) -> _PVal {
+    switch e {
+    case .key(let path):
+        if path.count == 1 && path[0] == "SELF" { return _pFromObj(obj) }
+        if path.count == 1 && path[0] == "self" { return _pFromObj(obj) }
+        return _pResolveKey(path, obj)
+    case .funcCall(let name, let args):
+        switch name {
+        case "__or":
+            if args.count == 2 { return .bool(_pTruth(_pEval(args[0], obj, ctx)) || _pTruth(_pEval(args[1], obj, ctx))) }
+            return .bool(false)
+        case "__and":
+            if args.count == 2 { return .bool(_pTruth(_pEval(args[0], obj, ctx)) && _pTruth(_pEval(args[1], obj, ctx))) }
+            return .bool(false)
+        case "__not":
+            if args.count == 1 { return .bool(!_pTruth(_pEval(args[0], obj, ctx))) }
+            return .bool(false)
+        case "__cmp":
+            guard args.count == 4, case .string(let op) = args[0], case .string(let opts) = args[1] else { return .bool(false) }
+            let ci = opts.contains("c")
+            let l = _pEval(args[2], obj, ctx)
+            let r = _pEval(args[3], obj, ctx)
+            return .bool(_pCompare(op, ci, l, r))
+        case "count":
+            let v = args.count > 0 ? _pEval(args[0], obj, ctx) : .null
+            switch v {
+            case .array(let a): return .int(Int64(a.count))
+            case .string(let s): return .int(Int64(s.count))
+            case .null: return .int(0)
+            default: return .int(1)
+            }
+        case "length":
+            if case .string(let s) = _pEval(args[0], obj, ctx) { return .int(Int64(s.count)) }
+            return .int(0)
+        case "lowercase":
+            if case .string(let s) = _pEval(args[0], obj, ctx) { return .string(s.lowercased()) }
+            return .null
+        case "uppercase":
+            if case .string(let s) = _pEval(args[0], obj, ctx) { return .string(s.uppercased()) }
+            return .null
+        case "abs":
+            if let d = _pNum(_pEval(args[0], obj, ctx)) { return .double(Swift.abs(d)) }
+            return .null
+        case "floor":
+            if let d = _pNum(_pEval(args[0], obj, ctx)) { return .double(d.rounded(.down)) }
+            return .null
+        case "ceiling":
+            if let d = _pNum(_pEval(args[0], obj, ctx)) { return .double(d.rounded(.up)) }
+            return .null
+        case "now":
+            return .double(dw_time_interval_since_1970())
+        default:
+            return .null
+        }
+    default:
+        return e
+    }
+}
+
+func _pCompare(_ op: String, _ ci: Bool, _ l: _PVal, _ r: _PVal) -> Bool {
+    switch op {
+    case "==": return _pEqual(l, r, ci)
+    case "!=": return !_pEqual(l, r, ci)
+    case "<", "<=", ">", ">=":
+        if let a = _pNum(l), let b = _pNum(r) {
+            switch op {
+            case "<": return a < b
+            case "<=": return a <= b
+            case ">": return a > b
+            default: return a >= b
+            }
+        }
+        let a = _pStr(l) ?? "", b = _pStr(r) ?? ""
+        let x = ci ? a.lowercased() : a, y = ci ? b.lowercased() : b
+        switch op {
+        case "<": return x < y
+        case "<=": return x <= y
+        case ">": return x > y
+        default: return x >= y
+        }
+    case "BETWEEN":
+        if case .array(let a) = r, a.count == 2, let v = _pNum(l), let lo = _pNum(a[0]), let hi = _pNum(a[1]) {
+            return v >= lo && v <= hi
+        }
+        return false
+    case "IN":
+        if case .array(let a) = r {
+            for item in a { if _pEqual(l, item, ci) { return true } }
+            return false
+        }
+        if let ls = _pStr(l), let rs = _pStr(r) {
+            let x = ci ? ls.lowercased() : ls, y = ci ? rs.lowercased() : rs
+            return y.contains(x)
+        }
+        return false
+    case "CONTAINS":
+        if let ls = _pStr(l), let rs = _pStr(r) {
+            let x = ci ? ls.lowercased() : ls, y = ci ? rs.lowercased() : rs
+            return x.contains(y)
+        }
+        if case .array(let a) = l, let rs = _pStr(r) {
+            for item in a { if let s = _pStr(item), (ci ? s.lowercased() == rs.lowercased() : s == rs) { return true } }
+        }
+        return false
+    case "BEGINSWITH":
+        guard let ls = _pStr(l), let rs = _pStr(r) else { return false }
+        return ci ? ls.lowercased().hasPrefix(rs.lowercased()) : ls.hasPrefix(rs)
+    case "ENDSWITH":
+        guard let ls = _pStr(l), let rs = _pStr(r) else { return false }
+        return ci ? ls.lowercased().hasSuffix(rs.lowercased()) : ls.hasSuffix(rs)
+    case "LIKE":
+        guard let ls = _pStr(l), let rs = _pStr(r) else { return false }
+        return _pWildcard(rs, ls, caseInsensitive: ci)
+    case "MATCHES":
+        guard let ls = _pStr(l), let rs = _pStr(r) else { return false }
+        // Full-string match; supports regex-ish ^...$ and .* as a subset.
+        var pat = rs
+        if pat.hasPrefix("^") { pat.removeFirst() }
+        if pat.hasSuffix("$") { pat.removeLast() }
+        // translate simple regex to wildcard form when it only uses .* and .+
+        var w = ""
+        var i = pat.startIndex
+        while i < pat.endIndex {
+            let c = pat[i]
+            if c == "." && pat.index(after: i) < pat.endIndex {
+                let n = pat[pat.index(after: i)]
+                if n == "*" { w += "*"; i = pat.index(i, offsetBy: 2); continue }
+                if n == "+" { w += "?"; w += "*"; i = pat.index(i, offsetBy: 2); continue }
+                if n == "?" { w += "?"; i = pat.index(i, offsetBy: 2); continue }
+            }
+            if c == "\\" && pat.index(after: i) < pat.endIndex { i = pat.index(after: i); w.append(pat[i]); i = pat.index(after: i); continue }
+            w.append(c); i = pat.index(after: i)
+        }
+        return _pWildcard(w, ls, caseInsensitive: ci)
+    default:
+        return false
+    }
+}
+
+func _pEqual(_ l: _PVal, _ r: _PVal, _ ci: Bool) -> Bool {
+    switch (l, r) {
+    case (.null, .null): return true
+    case (.null, _), (_, .null): return false
+    case (.int(let a), .int(let b)): return a == b
+    case (.double(let a), .double(let b)): return a == b
+    case (.int(let a), .double(let b)): return Double(a) == b
+    case (.double(let a), .int(let b)): return a == Double(b)
+    case (.bool(let a), .bool(let b)): return a == b
+    case (.string(let a), .string(let b)): return ci ? a.lowercased() == b.lowercased() : a == b
+    default:
+        if let a = _pNum(l), let b = _pNum(r) { return a == b }
+        if let a = _pStr(l), let b = _pStr(r) { return ci ? a.lowercased() == b.lowercased() : a == b }
+        return false
+    }
+}
+
+// ---- public NSPredicate / NSCompoundPredicate ----
+
+@objc(NSPredicate)
+public class NSPredicate: NSObject {
+    var root: _PVal = .bool(true)
+    var ctx: _PredContext = _PredContext()
+    var formatString: String = ""
+
+    @objc public override init() { super.init() }
+
+    public class func predicateWithFormat(_ fmt: String, args: [_PVal]) -> NSPredicate {
+        let p = NSPredicate()
+        p.formatString = fmt
+        let c = _PredContext()
+        c.args = args
+        p.ctx = c
+        var parser = _PParser(fmt, args: args)
+        p.root = parser.parseExpr() ?? .bool(false)
+        return p
+    }
+
+    @objc public class func predicateWithValue(_ v: Int32) -> NSPredicate {
+        let p = NSPredicate()
+        p.root = .bool(v != 0)
+        return p
+    }
+
+    /// `predicateWithFormat:` with a C format string and no arguments.
+    @objc(predicateWithFormat:)
+    public class func predicateWithFormatC(_ fmt: UnsafePointer<CChar>?) -> NSPredicate {
+        return predicateWithFormat(fmt == nil ? "TRUEPREDICATE" : String(cString: fmt!), args: [])
+    }
+
+    @objc public func evaluateWithObject(_ obj: NSObject?) -> Int32 {
+        let v = _pEval(root, obj, ctx)
+        return _pTruth(v) ? 1 : 0
+    }
+
+    @objc public func predicateFormat() -> NSString { return NSString(utf8String: formatString) }
+
+    @objc public func compoundPredicateType() -> Int { return 0 }
+}
+
+@objc(NSCompoundPredicate)
+public class NSCompoundPredicate: NSPredicate {
+    // 0 = And, 1 = Or, 2 = Not
+    public var kind: Int = 0
+    public var subpredicates: [NSPredicate] = []
+
+    public init(type: Int, subpredicates: [NSPredicate]) {
+        super.init()
+        self.kind = type
+        self.subpredicates = subpredicates
+    }
+    @objc public class func andPredicateWithSubpredicates(_ ps: NSArray) -> NSCompoundPredicate {
+        return NSCompoundPredicate(type: 0, subpredicates: NSPredicate.list(ps))
+    }
+    @objc public class func orPredicateWithSubpredicates(_ ps: NSArray) -> NSCompoundPredicate {
+        return NSCompoundPredicate(type: 1, subpredicates: NSPredicate.list(ps))
+    }
+    @objc public class func notPredicateWithSubpredicate(_ p: NSPredicate) -> NSCompoundPredicate {
+        return NSCompoundPredicate(type: 2, subpredicates: [p])
+    }
+    @objc public override func evaluateWithObject(_ obj: NSObject?) -> Int32 {
+        switch kind {
+        case 0:
+            for p in subpredicates { if p.evaluateWithObject(obj) == 0 { return 0 } }
+            return 1
+        case 1:
+            for p in subpredicates { if p.evaluateWithObject(obj) != 0 { return 1 } }
+            return 0
+        default:
+            return subpredicates.first?.evaluateWithObject(obj) == 0 ? 1 : 0
+        }
+    }
+}
+
+extension NSPredicate {
+    static func list(_ a: NSArray) -> [NSPredicate] {
+        var out: [NSPredicate] = []
+        for i in 0..<a.count() { if let p = a.objectAt(i) as? NSPredicate { out.append(p) } }
+        return out
+    }
+    /// Helper for Swift callers: builds a predicate with typed args.
+    public class func predicate(_ fmt: String, _ args: [Any]) -> NSPredicate {
+        var vals: [_PVal] = []
+        for a in args {
+            if let s = a as? String { vals.append(.string(s)) }
+            else if let i = a as? Int { vals.append(.int(Int64(i))) }
+            else if let i = a as? Int64 { vals.append(.int(i)) }
+            else if let d = a as? Double { vals.append(.double(d)) }
+            else if let b = a as? Bool { vals.append(.bool(b)) }
+            else { vals.append(.null) }
+        }
+        return predicateWithFormat(fmt, args: vals)
     }
 }

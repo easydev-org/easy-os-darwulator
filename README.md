@@ -204,3 +204,17 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `NSCocoaErrorDomain` codes (4 no-such-file, 516 file-exists, 513 no-permission,
   256 read-unknown). Test: `tests/foundation/ops/run.sh` -> `PHASE1_OPS_PASS`.
 * `tests/run_all.sh`: 31 tests.
+
+* **NSPredicate / NSCompoundPredicate**: format parser + evaluator (comparisons,
+  AND/OR/NOT, BETWEEN, IN, CONTAINS, BEGINSWITH, ENDSWITH, LIKE, MATCHES,
+  `[c]` case-insensitive options, `%@` argument substitution, count/length/
+  lowercase/uppercase/abs/floor/ceiling/now functions, TRUEPREDICATE/
+  FALSEPREDICATE, and/or/not compound predicates). **NSOperation /
+  NSBlockOperation** (start/main/cancel/isFinished/setCompletionBlock,
+  addExecutionBlock) integrated with `NSOperationQueue.addOperation`. **NSLocale**
+  ObjC wrapper (localeIdentifier/languageCode/regionCode/objectForKey).
+  **NSNumberFormatter** localized: per-locale grouping/decimal separators
+  (en/de/fr/ja/zh), decimal/currency/percent styles, currency code/symbol,
+  min/max fraction digits, numberFromString parsing. Test:
+  `tests/foundation/predicate/run.sh` -> `PHASE1_PREDICATE_PASS`.
+* `tests/run_all.sh`: 32 tests.
