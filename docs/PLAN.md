@@ -23,9 +23,11 @@
   `@rpath`, bridging a Swift class to Rust CoreFoundation.
 - [x] Foundation classes in `libFoundation.dylib` (Swift `@objc` NSObject
   subclasses backed by Rust CF): `NSString`, `NSNumber` (Int64/Double),
-  `NSArray`, `NSDictionary`, `NSData`, `NSURL`; imported with plain
+  `NSArray`, `NSDictionary`, `NSData`, `NSURL`, `NSFileManager`, `NSDate`,
+  `NSProcessInfo`; file I/O via host fs shims (`dw_fs_*`); imported with plain
   `import Foundation`, callable from Swift API and the ObjC runtime.
-- [ ] `NSFileManager`/`NSStream` over VFS, vendor `swift-foundation` value types.
+- [ ] Vendor `swift-foundation` value types (JSON/Date/URL/Formatting) behind
+  the Foundation module; `NSStream`/`NSBundle`; route fs shims to `FsSession`.
 - [ ] Swift runtime gaps: Swift Concurrency (`_Concurrency`), Foundation
   `Bundle`/`FileManager`/`UserDefaults`/`JSONEncoder` over CF/VFS.
 - [ ] easyos `darwinserver` skeleton: easyrt-backed `dyld::Host` (frames +

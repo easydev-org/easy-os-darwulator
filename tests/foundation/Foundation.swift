@@ -87,6 +87,23 @@ public class NSString: NSObject {
         return o
     }
 
+    /// `NSString(contentsOfFile:)` — nil when the file cannot be read.
+    public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
+        var len = 0
+        guard let p = dw_fs_read_file(path, &len) else { return nil }
+        let buf = p.assumingMemoryBound(to: CChar.self)
+        let tmp = dw_malloc(len + 1)!.assumingMemoryBound(to: CChar.self)
+        _ = dw_memcpy(UnsafeMutableRawPointer(tmp), UnsafeRawPointer(buf), len)
+        tmp[len] = 0
+        self.init(utf8String: tmp)
+        dw_free_raw(UnsafeMutableRawPointer(tmp))
+        dw_fs_free(p)
+    }
+
+    @objc public func writeToFile(_ path: UnsafePointer<CChar>?) -> Int32 {
+        guard let s = utf8String() else { return 0 }
+        return dw_fs_write_file(path, s, dw_strlen_c(s)) == 0 ? 1 : 0
+    }
     func setCF(_ p: UnsafeRawPointer?) {
         if let old = cf { CFRelease(old) }
         cf = p
@@ -211,6 +228,21 @@ public class NSData: NSObject {
 
     @objc public func length() -> Int { CFDataGetLength(cf) }
     @objc public func bytes() -> UnsafePointer<UInt8>? { CFDataGetBytePtr(cf) }
+
+    /// `NSData(contentsOfFile:)` — nil when the file cannot be read.
+    public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
+        var len = 0
+        guard let p = dw_fs_read_file(path, &len) else { return nil }
+        self.init(bytes: p.assumingMemoryBound(to: UInt8.self), count: len)
+        dw_fs_free(p)
+    }
+
+    /// `data.writeToFile(path)` — 1 on success, 0 on failure.
+    @objc public func writeToFile(_ path: UnsafePointer<CChar>?) -> Int32 {
+        let n = length()
+        let r = dw_fs_write_file(path, bytes(), n)
+        return r == 0 ? 1 : 0
+    }
     func cfValue() -> UnsafeRawPointer? { cf }
     deinit { if let c = cf { CFRelease(c) } }
 }
@@ -262,4 +294,147 @@ public func dw_nsstring_cstr(_ p: UnsafeMutableRawPointer) -> UnsafePointer<CCha
 @_cdecl("dw_nsurl_new")
 public func dw_nsurl_new(_ path: UnsafePointer<CChar>) -> UnsafeMutableRawPointer {
     return Unmanaged.passRetained(NSURL(filePath: path)).toOpaque()
+}
+// ---- file system / process / time symbols ----
+@_silgen_name("dw_malloc")
+func dw_malloc(_ n: Int) -> UnsafeMutableRawPointer?
+@_silgen_name("dw_memcpy")
+func dw_memcpy(_ d: UnsafeMutableRawPointer?, _ s: UnsafeRawPointer?, _ n: Int) -> UnsafeMutableRawPointer?
+@_silgen_name("dw_strlen")
+func dw_strlen_c(_ s: UnsafePointer<CChar>?) -> Int
+
+@_silgen_name("dw_fs_read_file")
+func dw_fs_read_file(_ path: UnsafePointer<CChar>?, _ outLen: UnsafeMutablePointer<Int>?) -> UnsafeMutableRawPointer?
+@_silgen_name("dw_fs_write_file")
+func dw_fs_write_file(_ path: UnsafePointer<CChar>?, _ data: UnsafeRawPointer?, _ len: Int) -> Int32
+@_silgen_name("dw_fs_exists")
+func dw_fs_exists(_ path: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_is_dir")
+func dw_fs_is_dir(_ path: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_remove")
+func dw_fs_remove(_ path: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_mkdir")
+func dw_fs_mkdir(_ path: UnsafePointer<CChar>?, _ recursive: Int32) -> Int32
+@_silgen_name("dw_fs_listdir")
+func dw_fs_listdir(_ path: UnsafePointer<CChar>?, _ outLen: UnsafeMutablePointer<Int>?) -> UnsafeMutableRawPointer?
+@_silgen_name("dw_fs_size")
+func dw_fs_size(_ path: UnsafePointer<CChar>?) -> Int64
+@_silgen_name("dw_fs_free")
+func dw_fs_free(_ p: UnsafeMutableRawPointer?)
+@_silgen_name("dw_argc")
+func dw_argc() -> Int32
+@_silgen_name("dw_argv")
+func dw_argv(_ i: Int32) -> UnsafePointer<CChar>?
+@_silgen_name("dw_time_interval_since_1970")
+func dw_time_interval_since_1970() -> Double
+@_silgen_name("dw_getcwd")
+func dw_getcwd(_ buf: UnsafeMutablePointer<CChar>?, _ len: Int) -> Int32
+@_silgen_name("dw_fs_free")
+func dw_free_raw(_ p: UnsafeMutableRawPointer?)
+
+// ---- NSFileManager ----
+
+@objc(NSFileManager)
+public class NSFileManager: NSObject {
+    private static var _shared: NSFileManager?
+    @objc public class func defaultManager() -> NSFileManager {
+        if let s = _shared { return s }
+        let s = NSFileManager()!
+        _shared = s
+        return s
+    }
+
+    @objc public func fileExists(atPath path: UnsafePointer<CChar>?) -> Int32 { dw_fs_exists(path) }
+    @objc public func isDirectory(atPath path: UnsafePointer<CChar>?) -> Int32 { dw_fs_is_dir(path) }
+
+    @objc public func createDirectory(atPath path: UnsafePointer<CChar>?, withIntermediateDirectories flag: Int32) -> Int32 {
+        return dw_fs_mkdir(path, flag) == 0 ? 1 : 0
+    }
+
+    @objc public func removeItem(atPath path: UnsafePointer<CChar>?) -> Int32 {
+        return dw_fs_remove(path) == 0 ? 1 : 0
+    }
+
+    @objc public func currentDirectoryPath() -> UnsafePointer<CChar>? {
+        var buf = [CChar](repeating: 0, count: 4096)
+        if dw_getcwd(&buf, buf.count) < 0 { return nil }
+        return UnsafePointer(dw_strdup(buf))
+    }
+
+    /// `contentsOfDirectory(atPath:)` — NSArray of NSString names, or nil on error.
+    @objc public func contentsOfDirectory(atPath path: UnsafePointer<CChar>?) -> NSArray? {
+        var len = 0
+        guard let p = dw_fs_listdir(path, &len) else { return nil }
+        let arr = NSArray()
+        let bytes = p.assumingMemoryBound(to: UInt8.self)
+        var start = 0
+        for i in 0..<len {
+            if bytes[i] == 10 { // '\n'
+                let n = i - start
+                let tmp = dw_malloc(n + 1)!.assumingMemoryBound(to: CChar.self)
+                _ = dw_memcpy(UnsafeMutableRawPointer(tmp), UnsafeRawPointer(bytes + start), n)
+                tmp[n] = 0
+                arr.addString(NSString(utf8String: tmp))
+                dw_free_raw(UnsafeMutableRawPointer(tmp))
+                start = i + 1
+            }
+        }
+        dw_fs_free(p)
+        return arr
+    }
+}
+
+// ---- NSDate ----
+
+@objc(NSDate)
+public class NSDate: NSObject {
+    var t: Double = 0
+
+    @objc public override init() {
+        super.init()
+        t = dw_time_interval_since_1970()
+    }
+
+    @objc public init(timeIntervalSince1970 v: Double) {
+        super.init()
+        t = v
+    }
+
+    @objc public class func date() -> NSDate { return NSDate() }
+
+    @objc public func timeIntervalSince1970() -> Double { return t }
+
+    @objc public func compare(_ other: NSDate) -> Int32 {
+        if t < other.t { return -1 }
+        if t > other.t { return 1 }
+        return 0
+    }
+}
+
+// ---- NSProcessInfo ----
+
+@objc(NSProcessInfo)
+public class NSProcessInfo: NSObject {
+    private static let shared: NSProcessInfo? = NSProcessInfo()
+
+    @objc public class func processInfo() -> NSProcessInfo { return shared! }
+
+    @objc public func processName() -> NSString {
+        let a0 = dw_argv(0)
+        if let a0 { return NSString(utf8String: a0) }
+        return NSString(utf8String: "darwulator")
+    }
+
+    @objc public func argumentCount() -> Int { return Int(dw_argc()) }
+
+    @objc public func arguments() -> NSArray {
+        let arr = NSArray()
+        let n = dw_argc()
+        var i: Int32 = 0
+        while i < n {
+            if let a = dw_argv(i) { arr.addString(NSString(utf8String: a)) }
+            i += 1
+        }
+        return arr
+    }
 }

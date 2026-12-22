@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Phase 1: official-named Foundation module (libFoundation.dylib):
-#   NSString / NSNumber / NSArray / NSDictionary / NSData / NSURL as Swift
-#   `@objc` NSObject subclasses backed by Rust CoreFoundation, imported with
-#   plain `import Foundation` and called via Swift API + ObjC runtime.
+# Phase 1: Foundation module (libFoundation.dylib):
+#   NSString / NSNumber / NSArray / NSDictionary / NSData / NSURL /
+#   NSFileManager / NSDate / NSProcessInfo as Swift `@objc` NSObject subclasses
+#   backed by Rust CoreFoundation + host fs/process/time shims.
+#   Imported with plain `import Foundation`, called via Swift API + ObjC runtime.
 set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -10,5 +11,19 @@ cd "$ROOT"
 cargo build --release -q 2>/dev/null
 out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE}" ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
-expected="$(printf 'app=42\ns=via Foundation module len=21\nnum=-42 dbl=2.5 isf=0\narr=2 s0=via Foundation module n1=-42\ndict=2 answer=42 name=via Foundation module missing=true\ndata=4 ok=true\nurl=/usr/local/bin/tool.swift last=tool.swift ext=swift app=file:///usr/local/bin/tool.swift/data.bin\nclass=NSString')"
+expected="$(cat <<'EXP'
+app=42
+s=via Foundation module len=21
+num=-42 dbl=2.5 isf=0
+arr=2 s0=via Foundation module n1=-42
+dict=2 answer=42 name=via Foundation module missing=true
+data=4 ok=true
+url=/usr/local/bin/tool.swift last=tool.swift ext=swift app=file:///usr/local/bin/tool.swift/data.bin
+fs=1 1 file io works 13 1 second hello.txt dir=1 exists=1
+time=true cmp=1 t42=42.0
+proc=true args=true name=true
+removed=1 gone=true
+class=NSFileManager
+EXP
+)"
 if [ "$out" = "$expected" ]; then echo "PHASE1_FOUNDATION_PASS"; else echo "PHASE1_FOUNDATION_FAIL"; exit 1; fi

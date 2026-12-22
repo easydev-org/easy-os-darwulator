@@ -10,6 +10,7 @@
 
 mod varargs;
 mod libc_extra;
+mod fs_shims;
 pub use libc_extra::{init_args, dw_register_image};
 
 use core::ffi::c_void;
@@ -218,5 +219,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__os_signpost_emit_with_name_impl", libc_extra::__os_signpost_emit_with_name_impl as *const () as usize));
     t.push(("_getsectiondata", libc_extra::_getsectiondata as *const () as usize));
     t.push(("_objc_addLoadImageFunc", libc_extra::_objc_addLoadImageFunc as *const () as usize));
+    t.extend(fs_shims::symbol_table());
     t
 }

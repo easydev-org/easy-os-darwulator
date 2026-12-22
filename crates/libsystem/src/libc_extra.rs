@@ -97,6 +97,13 @@ extern "C" {
 
 static mut ARGC: i32 = 0;
 static mut ARGV: *mut *mut u8 = core::ptr::null_mut();
+pub fn argc() -> i32 { unsafe { ARGC } }
+pub fn argv(i: i32) -> *const u8 {
+    unsafe {
+        if i < 0 || i >= ARGC { return core::ptr::null(); }
+        *ARGV.offset(i as isize) as *const u8
+    }
+}
 #[no_mangle] pub static mut ___progname: *mut u8 = b"darwulator\0".as_ptr() as *mut u8;
 #[no_mangle] pub static mut _environ: *mut *mut u8 = core::ptr::null_mut();
 #[no_mangle] pub static mut __NSGetArgc: *mut i32 = &raw mut ARGC;

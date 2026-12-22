@@ -49,7 +49,35 @@ struct App {
         let u2 = url.appendingPathComponent("data.bin")
         print("url=\(String(cString: url.path()!)) last=\(String(cString: url.lastPathComponent()!)) ext=\(String(cString: url.pathExtension()!)) app=\(String(cString: u2.absoluteString()!))")
 
-        let c = objc_getClass("NSString")
+        // ---- file system / process / time ----
+        let dir = "/tmp/dw_foundation_test"
+        let fm = NSFileManager.defaultManager()
+        _ = fm.removeItem(atPath: dir)
+        let mk = fm.createDirectory(atPath: dir, withIntermediateDirectories: 1)
+        let path = dir + "/hello.txt"
+        let nsPath = NSString(utf8String: path)
+        let okW = NSString(utf8String: "file io works").writeToFile(nsPath.utf8String())
+        let back = NSString(contentsOfFile: nsPath.utf8String())
+        let dataBack = NSData(contentsOfFile: nsPath.utf8String())
+        let nsD2 = "second".withCString { sp in
+            NSString(utf8String: sp).writeToFile(nsPath.utf8String())
+        }
+        let after = NSData(contentsOfFile: nsPath.utf8String())!
+        let raw = after.bytes()!
+        let afterStr = String(decoding: (0..<after.length()).map { raw[$0] }, as: UTF8.self)
+        let list = fm.contentsOfDirectory(atPath: dir)!
+        let listStr = list.stringAt(0)!.utf8String()!
+        print("fs=\(mk) \(okW) \(String(cString: back!.utf8String()!)) \(dataBack!.length()) \(nsD2) \(afterStr) \(String(cString: listStr)) dir=\(fm.isDirectory(atPath: dir)) exists=\(fm.fileExists(atPath: path))")
+
+        let date = NSDate()
+        let d2 = NSDate(timeIntervalSince1970: 42)
+        print("time=\(date.timeIntervalSince1970() > 0) cmp=\(date.compare(d2)) t42=\(d2.timeIntervalSince1970())")
+        let pi = NSProcessInfo.processInfo()
+        print("proc=\(pi.argumentCount() >= 1) args=\(pi.arguments().count() >= 1) name=\(String(cString: pi.processName().utf8String()!).hasSuffix("darwulator-rt"))")
+        let rm = fm.removeItem(atPath: dir)
+        print("removed=\(rm) gone=\(fm.fileExists(atPath: path) == 0)")
+
+        let c = objc_getClass("NSFileManager")
         print("class=\(c.flatMap { class_getName($0) }.map { String(cString: $0) } ?? "nil")")
     }
 }
