@@ -13,6 +13,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 mod runloop;
 mod format;
+mod plist;
 
 // ---- type IDs ------------------------------------------------------------
 
@@ -413,7 +414,7 @@ fn dict_find_val(keys: &[*const c_void], key: *const c_void) -> Option<usize> {
     let bits: u64 = unsafe {
         match kind {
             5 => (*(value as *const f32) as f64).to_bits(),
-            6 | 16 => *(value as *const f64) as u64,
+            6 | 16 => (*(value as *const f64)).to_bits(),
             1 | 7 => (*(value as *const i8)) as i64 as u64,
             2 | 8 => (*(value as *const i16)) as i64 as u64,
             3 | 9 => (*(value as *const i32)) as i64 as u64,
@@ -723,5 +724,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_kCFNull", &raw const kCFNull as *const () as usize));
     t.extend(runloop::symbol_table());
     t.extend(format::symbol_table());
+    t.extend(plist::symbol_table());
     t
 }
