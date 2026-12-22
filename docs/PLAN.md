@@ -379,3 +379,374 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   `PHASE12_RING3_DARWINSERVER_EASYOS_PASS`).
 - All planned items from the original Phase 0–5 list and P8–P14 are now
   implemented and covered by host + easyos QEMU E2E tests.
+
+---
+
+# Roadmap to full SwiftUI + macOS bidirectional compatibility (P15+)
+
+## 0. What "bidirectional compatibility" means
+
+Three levels, each with an explicit test gate:
+
+- **L1 — Source portability**: the same `.swift` source (using `import SwiftUI`,
+  `import AppKit`, `import Foundation`) compiles unchanged against the Apple SDK
+  (macOS 26) and against our SDK (`/root/work/sdk/MacOSX.sdk` + our
+  `.swiftmodule`s), and behaves the same.
+- **L2 — Binary portability**: a Mach-O built against the Apple SDK runs on
+  `darwulator-rt` / easyos (Apple-SDK ABI for ObjC classes, Swift value types,
+  Foundation/AppKit/SwiftUI symbols); a Mach-O built against our SDK runs on
+  real macOS (no non-Apple symbols leaked, Apple-compatible install names and
+  ABI).
+- **L3 — Behavioral/visual parity**: identical layout, pixels (screenshot
+  diff), event handling, lifecycle (launch/activation/quit/menu), animations
+  and accessibility for a corpus of reference apps.
+
+Today we have a **self-consistent L1 subset** (our own SwiftUI/AppKit/Foundation
+built as Swift modules; 59 host + 42 easyos tests). L2 and most of L3 are open.
+
+## 1. Gap analysis (verified against the tree, 2026-12-22)
+
+### 1.1 ABI / SDK / toolchain (blocks L2)
+- `swift/SwiftUI`, `swift/AppKit`, `swift/Foundation`, `swift/CoreGraphics`,
+  `swift/QuartzCore` are **our own Swift structs/classes**, not Apple's ABI.
+  SwiftUI value types (`Text`, `VStack`, `Color`, `Binding`, `State`, …) are
+  fragile-layout structs whose layout/metadata differ from Apple's; an
+  Apple-SDK-built app's `SwiftUI.View` conformances cannot bind to ours.
+- No Apple `.swiftinterface`-driven ABI alignment; no `@_spi`/`@frozen`
+  attributes; no `SwiftUI` module map/ABI JSON checks (`ObjectiveC.abi.json`
+  exists, nothing for SwiftUI/AppKit).
+- `libsystem` lacks real `pthread_create` (single-threaded only), real
+  `dlopen/dlsym` for arbitrary dylibs, `NSObject` ObjC runtime gaps (weak
+  refs, `objc_msgSend_stret`/floating-point/vector arg variants, exceptions
+  `@try/@catch`, `+load`, `NSInvocation`, `NSMethodSignature`).
+- No `CoreText`/`ImageIO`/`CoreImage`/`UniformTypeIdentifiers`/`Combine`/
+  `OSLog`/`Network` modules; `Darwin`/`Dispatch` only partially shimmed.
+- SDK is a hand-built header set: no generated `.tbd`/`.swiftmodule` for the
+  full Apple surface; no `xcrun`-style toolchain driver for cross builds.
+- `NSKeyedArchiver`/`NSKeyedUnarchiver` and `Codable` cover our types, not
+  Apple's keyed archive format for NIBs/storyboards.
+
+### 1.2 SwiftUI engine (largest L3 gap)
+- Layout: ad-hoc `_measure`/`_draw` switch over ~72 node kinds; no real
+  proposal/ideal/min/max negotiation, no alignment guides, no `layoutPriority`
+  effect, no `ViewThatFits`, no `Grid` track algorithm, no `Layout` protocol
+  with real subview placement (`_LayoutContainer` only special-cases
+  HStackLayout/VStackLayout), no `GeometryReader` propagation to children.
+- Rendering: everything rasterized by `CGRaster` from a recorded op list; no
+  display list caching, no dirty-rect invalidation in SwiftUI, no `Canvas`
+  context state isolation, no compositing layers, no blur/blend modes/masks
+  (shadow is 3 rounded rects), no `.drawingGroup`.
+- State/lifecycle: `@State/@Binding/@StateObject/@ObservedObject/@EnvironmentObject/
+  @AppStorage/@FocusState` exist, but no real dependency graph; `onAppear/
+  onDisappear/onChange/task` are partial; no `withAnimation` timing curve (the
+  modifier records but frames are not tweened); no transitions (insert/remove
+  animations), no `matchedGeometryEffect`.
+- Controls: `TextField/SecureField/Slider/Stepper/Picker/ColorPicker/ProgressView/
+  Link/Toggle/Button` exist in minimal form; no real text input editing, caret,
+  selection, IME, keyboard focus ring, formatters, validation.
+- Navigation: `NavigationStack` path works for `String` destinations only;
+  `NavigationSplitView` is a fixed 35% split; no toolbar/title/menu commands,
+  no `NavigationPath` typed values, no `TabView` with `Tab` builder/tab items.
+- Modifiers missing: `.gesture(DragGesture/TapGesture/LongPressGesture/
+  MagnificationGesture/RotationGesture)`, `.onHover`, `.keyboardShortcut`,
+  `.focused`, `.submitLabel`, `.safeAreaInset`, `.ignoresSafeArea`,
+  `.coordinateSpace`, `.scrollPosition`, `.scrollTargetBehavior`,
+  `.containerRelativeFrame`, `.visualEffect`, `.blendMode`, `.compositingGroup`,
+  `.mask`, `.overlay(alignment:)` variants, `.contextMenu`, `.help`,
+  `.accessibility*`, `.preferredColorScheme`, `.dynamicTypeSize`, `.redacted`,
+  `.privacySensitive`, `.inspector`, `.popover`, `.confirmationDialog`,
+  `.fileImporter/.fileExporter`, `.onDrop/.onDrag`, `.refreshable`, `.searchable`.
+- App/scene: `App`, `WindowGroup`, `Settings`, `MenuBarExtra` exist; no
+  `DocumentGroup`, `Window`, `WindowGroup(for:)`, `Commands`/`CommandGroup`
+  (menu bar wiring), `@NSApplicationDelegateAdaptor`, `openWindow`,
+  `dismiss`, `openURL`, `handlesExternalEvents`, multi-window.
+- Missing views: `Table`, `OutlineGroup`, `DisclosureGroup`, `ViewThatFits`,
+  `AnyView` performance, `AsyncImage`, `TimelineView`, `PhaseAnimator`,
+  `KeyframeAnimator`, `ShareLink`, `Charts`-like primitives (out of scope),
+  `ToolbarItem`, `Label` styling, `Menu`/`MenuButton`.
+
+### 1.3 AppKit (L3 + bridge)
+- Missing classes: `NSViewController` (and `presentAsSheet`/`presentAsModalWindow`/
+  `dismiss`), `NSTableView`/`NSOutlineView`/`NSCollectionView` (data source +
+  delegate + cells + reuse), `NSHostingView`/`NSHostingController` (SwiftUI↔
+  AppKit bridge), `NSPasteboard` (copy/paste/drag), `NSOpenPanel`/`NSSavePanel`,
+  `NSStatusBar`/`NSStatusItem`, `NSMenu` validation/key equivalents, `NSToolbar`,
+  `NSTrackingArea`, `NSUndoManager`, `NSDocument`/`NSDocumentController`,
+  `NSImageRep`/`NSBitmapImageRep`, `NSGraphicsContext` PDF/bitmap contexts,
+  `NSFontManager`, `NSAccessibility`, `NSDraggingDestination`, `NSPrintOperation`,
+  `NSColorPanel`, `NSSpellChecker`, `NSAnimationContext`.
+- Responder chain: mouse/key events work for views and buttons; no
+  `keyDown` default handling (beep/arrow navigation), no `interpretKeyEvents`
+  text editing, no menu key equivalents, no modal loops/`NSApplication.runModal`
+  beyond a stub, no `NSWindow` sheets/panels, no window restoration/state.
+- Auto Layout: small subset (constraints/anchors on a few classes); no real
+  Cassowary solver, no intrinsic content size negotiation, no priorities beyond
+  recording, no `NSStackView` distribution, no layout guides.
+- `NSView` drawing: `draw(_:)` + `NSGraphicsContext.current()` work; no
+  `needsDisplay`/dirty-rect scheduling, no layer-backed views, no `wantsLayer`/
+  `CALayer` delegate, no `NSView` animations.
+
+### 1.4 CoreGraphics / QuartzCore / text
+- Text is a built-in vector stroke font (ASCII only); no CoreText, no system
+  font loading/fallback, no Unicode shaping/kerning/ligatures, no attributed
+  runs with different fonts/paragraph styles, no bidi, no truncation/ellipsis
+  rules beyond a simple char count, no `NSAttributedString` line breaking.
+- `CGPath` is not a public type (`Path`/subpaths are private to `CGRaster`);
+  no `CGPath` API, no `CGShading`/`CGGradient` objects, no `CGImage` decode/encode
+  (PNG decode lives in `NSImage` only), no `CGImageDestination`, no PDF.
+- `CGRaster` has AA fills, path clipping, alpha, gradients, shadows, images;
+  missing: blend modes, masks, blurs, color spaces (sRGB/Display P3), gamma,
+  subpixel LCD text, stroke joins/caps for arbitrary paths (partial), dashing.
+- QuartzCore: `CALayer` tree + `CATransaction` exist; no real animation timing
+  (`CABasicAnimation`/`CAKeyframeAnimation`/`CAAnimationGroup`), no
+  `CAShapeLayer`/`CAGradientLayer`/`CATextLayer`/`CAMetalLayer`, no
+  `CAEmitterLayer`, no display-link driven frame scheduling, no implicit
+  animations, no `CAReplicatorLayer`.
+
+### 1.5 Metal
+- API surface + software rasterizer + Metal→Vulkan recorder; SPIR-V emitter
+  produces valid modules for constant-colour fragments and empty
+  vertex/kernel bodies only (no vertex transforms, varyings, texture sampling,
+  uniforms, arithmetic, control flow).
+- `vulkan_shims` creates real lavapipe pipelines and dispatches compute, but
+  rendering still goes through the CPU rasterizer; no real Vulkan render pass
+  for Metal draws, no buffer/descriptor-set binding, no MSL→SPIR-V compiler for
+  general shaders, no `MTLComputeCommandEncoder` real buffer binding for
+  dispatch, no `MTKView`/`CAMetalLayer` presentation path.
+
+### 1.6 Platform integration (macOS-like environment)
+- No window server protocol (only `/dev/fb0` presentation + a single
+  `NSApplication` window list); no multi-window compositor, no cursor, no
+  clipboard, no drag-and-drop, no menu bar (system/global menu), no Dock/app
+  switcher, no app bundles (`Info.plist`, `Resources`, `.app` discovery), no
+  `NSWorkspace`, no `NSDistributedNotificationCenter`, no `NSAppleEventManager`
+  / URL opening, no `NSApplication` activation policy behavior.
+- easyos: ring-3 `darwinserver` can load a Mach-O into a Frame-built VSpace and
+  delegate syscalls; the guest syscall ABI is not yet the Darwin BSD/Mach ABI
+  (`open/read/write/mmap/mach_msg/thread_create/...`) and there is no per-zone
+  window server or Mach port namespace.
+
+### 1.7 Testing / oracle
+- No macOS oracle harness (run the same binary/source on a real macOS or a
+  golden corpus and diff screenshots/logs); no pixel-diff tool; no SwiftUI
+  snapshot corpus; no fuzzing of Mach-O/fixups; no ABI conformance tests
+  against Apple `.swiftinterface`/headers; no performance budget tests.
+
+## 2. Milestones
+
+Each milestone: implement, add host E2E + easyos QEMU E2E, update PLAN/README,
+commit + push. Order chosen so each step unblocks the next and is testable.
+
+### P15 — Bidirectional ABI foundation (L1/L2)
+- Define and freeze the **public module ABI** for CoreGraphics/QuartzCore/
+  AppKit/Foundation/SwiftUI: emit `*.abi.json` for each module (type layout,
+  vtable/witness-table shape, symbol list) and a checker against Apple's
+  `.swiftinterface`/SDK headers; add `@frozen` where Apple's structs are frozen.
+- Make our `.swiftmodule`s usable by `swiftc -target x86_64-apple-macosx26.0`
+  in both link modes: (a) our runtime dylibs, (b) Apple's system frameworks
+  (symbol-name/install-name parity), proven by building one sample app twice.
+- ObjC runtime: FP/vector `objc_msgSend` variants (`_fpret`, `_stret`), weak
+  references (`objc_storeWeak`/`objc_loadWeakRetained`), `@try/@catch` via
+  `objc_exception_*`, `+load`, `NSInvocation`/`NSMethodSignature` minimal,
+  `objc_msgSendSuper2` FP variant.
+- libsystem: real `pthread_create`/mutex/cond (backed by easyrt threads or
+  host threads), real `dlopen/dlsym` for our dylibs, `NSObject` weak table.
+- E2E: `tests/abi/` — one Swift source compiled against both SDKs, run under
+  `darwulator-rt` and (when available) compared with a macOS oracle dump;
+  ABI JSON diff gate in `tests/run_all.sh`.
+
+### P16 — CoreText + full text pipeline
+- New `swift/CoreText` module (`CTFont`, `CTFontDescriptor`, `CTLine`,
+  `CTRun`, `CTFrame`, `CTFramesetter`, `CTTypesetter`, `CTParagraphStyle`)
+  with a real font backend: load TTF/OTF (parse `head/hhea/hmtx/cmap/glyf/
+  loca/kern/GSUB/GPOS`), rasterize outlines to `CGRaster` (quadratic/cubic
+  Béziers with AA), glyph cache, fallback chain, kerning, ligatures, bidi
+  (Arabic/Hebrew), combining marks, line breaking (UAX #14), truncation/
+  ellipsis, baseline/leading.
+- `NSAttributedString`/`NSMutableAttributedString` become CoreText-backed;
+  SwiftUI `Text` uses CoreText for measurement and drawing (drop the 0.55 em
+  stroke-font advance); `NSFont` wraps `CTFont`; `Font.custom/system/design`
+  map to real fonts.
+- E2E: `tests/text/` — render Latin/CJK/Arabic/mixed-script/emoji-fallback
+  samples, compare glyph coverage + advances + line breaks against golden
+  values; screenshot diff.
+
+### P17 — CoreGraphics / QuartzCore completeness
+- Public `CGPath`/`CGMutablePath` (with `apply`, `contains`, `boundingBox`,
+  `copy(dashingWithPhase:lengths:)`, `copy(strokingWithWidth:...)`), `CGGradient`,
+  `CGShading`, `CGColorSpace` (sRGB/P3/gray), `CGPattern`, `CGImage` from
+  PNG/JPEG (add decoders), `CGImageDestination` (PNG/JPEG encode), PDF context
+  (write a minimal PDF; render PDF pages).
+- `CGRaster`: blend modes (`normal/multiply/screen/overlay/...`), masks,
+  Gaussian blur, color-space conversion, LCD subpixel text, dashed strokes,
+  line joins/caps on all paths, clipping stacks with arbitrary paths,
+  `CGContext.drawLinearGradient` with extend modes, `CGContext.setShadow`.
+- QuartzCore: real animation engine driven by a frame clock (60 Hz): `CABasic/
+  CAKeyframe/CAAnimationGroup/CAPropertyAnimation`, timing functions, implicit
+  animations, `CAShapeLayer`/`CAGradientLayer`/`CATextLayer`/`CAMetalLayer`/
+  `CAReplicatorLayer`, `CATransaction` commit, `CADisplayLink`.
+- E2E: raster golden-image tests (hash/diff), animation frame-stepping test
+  (deterministic clock), PDF round-trip.
+
+### P18 — AppKit completeness
+- `NSViewController` (lifecycle, `loadView`, `presentAsSheet`,
+  `presentAsModalWindow`, `dismiss`, `viewWillAppear/DidAppear`), `NSWindowController`
+  completion, `NSWindow` sheets/panels/miniaturize/zoom/fullscreen, window
+  restoration, `NSApplication` real event loop (run loop + timers + display
+  link + event queue), activation policy, `terminate`, `NSApp.sendAction`.
+- `NSTableView`/`NSOutlineView`/`NSCollectionView` with data source/delegate,
+  cells/views reuse, selection, sorting, editable cells; `NSStackView`
+  distribution; `NSGridView`; `NSScrollView` with scrollers/elastic scrolling;
+  `NSTextView`/`NSTextField` full editing (caret, selection, clipboard,
+  undo, `NSTextFieldDelegate`, formatters, secure entry, IME hook).
+- Auto Layout: real Cassowary solver (constraints, priorities, intrinsic
+  content size, hugging/compression, `NSLayoutGuide`, `NSStackView` layout,
+  `updateConstraints`, `layoutSubtreeIfNeeded`), with `NSView` frame updates.
+- `NSPasteboard` (general/pasteboard types, copy/paste/drag), `NSOpenPanel`/
+  `NSSavePanel` (model + modal result), `NSStatusBar`/`NSStatusItem`, `NSToolbar`,
+  `NSMenu` validation/key equivalents, `NSUndoManager`, `NSTrackingArea`,
+  `NSImage`/`NSBitmapImageRep`/`NSImageRep`, `NSDocument`/`NSDocumentController`
+  (minimal), `NSAccessibility` traits/roles, `NSDraggingDestination`.
+- `NSHostingView`/`NSHostingController` (SwiftUI inside AppKit) and
+  `NSViewRepresentable`/`NSViewControllerRepresentable` (AppKit inside
+  SwiftUI), `NSApplicationDelegateAdaptor`, `NSWindow` hosted content.
+- E2E: AppKit sample apps (list/table/split/text editor/menus/sheets) with
+  event injection + snapshot diff; Auto Layout solver unit tests.
+
+### P19 — SwiftUI engine v2
+- Replace ad-hoc measure/draw with a real layout engine: `Layout` protocol
+  honoring `sizeThatFits`/`placeSubviews` for any custom layout; proposal
+  negotiation (ideal/min/max/unspecified), alignment guides, `layoutPriority`,
+  `ViewThatFits`, `Grid`/`GridRow` track algorithm, `LazyVGrid`/`LazyHGrid`
+  columns, `GeometryReader` + `GeometryProxy` (size/coordinate space/safe
+  area), `ViewDimensions`.
+- State graph: dependency tracking for `@State/@Binding/@StateObject/
+  @ObservedObject/@EnvironmentObject/@AppStorage/@FocusState/@Observable`,
+  efficient re-render, `onAppear/onDisappear/onChange/task`, `withAnimation`
+  + transitions (`opacity/scale/move/offset/combined`, `AnyTransition`,
+  `matchedGeometryEffect`), animation timing curves, `Transaction`.
+- Views/modifiers: `DragGesture/TapGesture/LongPressGesture/Magnification/
+  Rotation`, `onHover`, `focused`, `keyboardShortcut`, `contextMenu`,
+  `confirmationDialog`, `popover`, `toolbar`/`ToolbarItem`, `searchable`,
+  `refreshable`, `safeAreaInset`, `ignoresSafeArea`, `coordinateSpace`,
+  `scrollPosition`, `containerRelativeFrame`, `visualEffect`, `blendMode`,
+  `mask`, `overlay(alignment:)`, `background(alignment:)`, `Table`,
+  `OutlineGroup`, `DisclosureGroup`, `AsyncImage`, `TimelineView`,
+  `PhaseAnimator`, `KeyframeAnimator`, `ShareLink`, `Menu`, `MenuButton`,
+  `ViewThatFits`, `AnyView`, `Canvas` with full `GraphicsContext` API
+  (`fill/stroke/clip/blendMode/shadow/filter/transform/draw(image/text/…`).
+- Navigation: typed `NavigationPath`/`NavigationStack(path:)`, `NavigationLink`
+  with selection, `NavigationSplitView` three-column with visibility binding,
+  `TabView` with `Tab` builder + selection, `NavigationTitle`/toolbar.
+- Scenes/app: `DocumentGroup`, `Window`, `WindowGroup(for:)`, `Commands`/
+  `CommandGroup`/`CommandMenu`, `Settings`, `MenuBarExtra`, `openWindow`,
+  `dismiss`, `openURL`, `@NSApplicationDelegateAdaptor`, multi-window.
+- E2E: SwiftUI conformance corpus (10–15 apps: forms, lists, navigation,
+  split view, tabs, canvas, animations, gestures) with snapshot tests and
+  interaction scripts; pixel-diff thresholds.
+
+### P20 — Metal → Vulkan real rendering + MSL compiler
+- MSL front end: parse the supported subset into an AST (types: float/float2-4/
+  int/uint/bool, structs, arrays, buffers/textures/samplers, `[[stage_in]]`,
+  vertex/fragment/kernel attributes, `constant`/`device` qualifiers, functions,
+  `if/else`, loops, arithmetic, swizzles, constructors, `sample`, `mix`,
+  `dot`, `normalize`, `texture2d`), and a real SPIR-V emitter: vertex
+  transforms + varyings (Location decorations), `OpLoad/OpStore/OpAccessChain`
+  for buffers, `OpImageSample*` for textures, arithmetic/control flow, entry
+  interfaces, `LocalSize`.
+- Vulkan renderer: `MTLBuffer`/`MTLTexture` → `VkBuffer`/`VkImage` with
+  memory, descriptor sets, render pass/framebuffer from `MTLRenderPassDescriptor`,
+  `vkCmdBindPipeline/BindDescriptorSets/BindVertexBuffers/DrawIndexed/
+  SetViewport/SetScissor`, depth/stencil, blending, `MTLBlitCommandEncoder`
+  (copy/fill), `MTLComputeCommandEncoder` dispatch with real SSBO/UBO binding,
+  readback to `MTLTexture`; lavapipe default, software rasterizer fallback.
+- `CAMetalLayer`/`MTKView` present path to the framebuffer/window server.
+- E2E: MSL→SPIR-V `spirv-val` gate; render triangles/textured quads/instanced
+  draws/compute on lavapipe and compare pixels with the software rasterizer.
+
+### P21 — Window server / desktop integration
+- A real window server protocol (own, SwiftUI/AppKit-facing): windows with
+  frames/levels/z-order, title bars, traffic lights, focus/key/main, resize,
+  move, minimize/zoom, fullscreen, multi-display geometry, cursor, clipboard
+  (text/image), drag-and-drop, menu bar + global menu, Dock-like app list,
+  app bundles (`*.app/Contents/{Info.plist,MacOS,Resources}`) and
+  `NSWorkspace`/`NSRunningApplication`, `NSAppleEventManager` URL open,
+  `NSDistributedNotificationCenter`.
+- easyos: per-zone compositor + window server as ring-3 tasks using
+  `displaysrv`/`gpud` scanout; input routing (evdev → focused window);
+  Darwin-compatible guest syscall layer in `darwinserver` (BSD `open/read/
+  write/stat/mmap/munmap/ioctl/fcntl/select/poll/pthread_*`, Mach
+  `mach_msg/mach_port_allocate/mach_task_self`, `thread_create` via
+  `TCB_THREAD_CREATE`) so real Mach-O apps (not just our test Mach-Os) run.
+- E2E: multi-window desktop scenario under easyos QEMU (two apps, focus
+  switching, clipboard, menu action, scanout readback); host window-server
+  tests.
+
+### P22 — Foundation / system framework completeness
+- Full Foundation surface needed by apps: `NSBundle` (bundle layout,
+  resources, localized strings), `NSFileManager` (attributes, links, streams,
+  URLs), `NSURLSession`/`URLSession` over a socket shim, `NSNotificationCenter`
+  + `NSDistributedNotificationCenter`, `NSUserDefaults` plist persistence,
+  `NSKeyedArchiver/Unarchiver` Apple-compatible format, `NSCoder`, `NSValue`/
+  `NSNumber`/`NSDecimalNumber`, `NSDate`/`Calendar`/`TimeZone`/`Locale`/
+  `DateFormatter`/`ISO8601`, `NSAttributedString` (CoreText), `NSPredicate`/
+  `NSExpression`, `NSRegularExpression`, `NSJSONSerialization`, `NSPropertyList`,
+  `NSOperation`/`NSOperationQueue`, `NSThread` (real threads), `NSRunLoop`
+  modes/sources/timers, `NSMachPort`, `NSProcessInfo`, `NSException` (`@throw`/
+  `@catch`), `NSUndoManager`, `NSFormatter`, `NSMeasurement`, `NSNotification`.
+- `Combine` subset (`Publisher`/`Subscriber`/`Subject`/`AnyCancellable`/
+  `@Published`) and `SwiftUI` integration; `OSLog`/`Logger`; `UniformTypeIdentifiers`;
+  `UserNotifications` (in-process model).
+- E2E: per-class Foundation suites with Apple-format fixtures (plists, keyed
+  archives, dates/locales, JSON) verified against golden outputs.
+
+### P23 — macOS oracle + bidirectional conformance suite
+- Build a macOS-oracle harness: for each corpus app, record (a) host macOS
+  stdout/event log, (b) screenshot PNG; run the same binary/source under
+  darwulator + easyos and diff with tolerance; CI-style report.
+- ABI conformance: parse Apple `.swiftinterface`/SDK headers for every public
+  symbol we ship; assert presence/signature/layout; fail on drift.
+- Mach-O/fixups fuzz corpus; dyld feature matrix (`@rpath/@loader_path/@executable_path`,
+  weak dylibs, re-exports, two-level namespaces, `dlopen`/`dlsym`,
+  `NSClassFromString`, categories, `+load`).
+- Cross-build checks: sample apps compiled against Apple SDK run on ours and
+  vice versa; symbol-leak check (our dylibs must not export non-Apple names to
+  apps).
+- E2E: `tests/oracle/` runner integrated into `tests/run_all.sh` and easyos
+  matrix.
+
+### P24 — Performance, robustness, docs
+- Rendering performance budget (frame time < 16 ms for reference views on
+  host; easyos scanout latency), layout/render caching, glyph atlas, dirty
+  rects, memory budgets.
+- Crash/exception handling, assertion diagnostics, leak checks for objc/CF
+  objects, `NSZombie`-style debugging hooks.
+- Documentation: compatibility matrix (API × status × test), developer guide
+  (building apps against our SDK, porting macOS apps), ABI notes.
+
+## 3. Exit criteria for "full bidirectional compatibility"
+
+1. A corpus of ≥ 20 real macOS SwiftUI/AppKit apps (source) compiles unchanged
+   against both SDKs and produces pixel-equivalent (≤ 1% diff) output and
+   identical interaction logs on macOS and darwulator/easyos.
+2. An Apple-SDK-built Mach-O (no rebuild) runs on darwulator and easyos with
+   correct ObjC/Swift ABI, and our-SDK-built Mach-O runs on macOS.
+3. The full public surface of the supported framework subset is ABI-checked
+   against the macOS 26 SDK; no non-Apple symbols are required by apps.
+4. easyos desktop: multiple windows/apps with window server, input routing,
+   clipboard, menus, Metal/Vulkan rendering via lavapipe, all in QEMU E2E.
+5. `EASYOS_TESTS=1 tests/run_all.sh` includes the oracle/conformance suites
+   and passes from a clean checkout.
+
+## 4. Suggested execution order & effort
+
+P15 (ABI/runtime) → P16 (text) → P17 (CG/CA) → P18 (AppKit) → P19 (SwiftUI v2)
+→ P20 (Metal/Vulkan) → P21 (window server + easyos Darwin syscalls) →
+P22 (Foundation/system) → P23 (oracle) → P24 (perf/docs).
+
+Rationale: ABI + text + raster/CA are prerequisites for both AppKit and
+SwiftUI fidelity; AppKit must be solid before `NSHostingView` and SwiftUI
+lifecycle can be tested; the window server and Darwin syscall layer unlock
+real macOS binaries on easyos; the oracle suite locks in bidirectional parity.
+Each milestone lands independently with its own E2E so progress stays
+verifiable at every step.
