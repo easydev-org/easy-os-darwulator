@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# tests/easyos_qemu/matrix.sh — run every Foundation Mach-O test inside one
+# real easyos QEMU boot and compare guest output with host expectations.
+#
+# One rootfs image embeds all test Mach-Os plus a /dw/run_batch.sh script; the
+# guest linuxserver runs /bin/dash /dw/run_batch.sh, which invokes
+# darwulator-rt for each test between BEGIN/END markers. The host runs each
+# test's run.sh for the expected stdout and diffs it against the guest output.
+#
+# Usage: matrix.sh [test...]   (default: all tests/foundation tests)
+set -eu
+export PATH="/root/work/rust/bin:/root/work/swift-toolchain/usr/bin:${HOME}/.cargo/bin:/root/.cargo/bin:$PATH"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+EASYRT="${EASYRT:-/root/work/easy-os-easyrt}"
+EASY_KERNEL="${EASY_KERNEL:-/root/work/easy-os-kernel}"
+CUBE_SRC="${CUBE_SRC:-/root/work/easy-os-cube}"
+LSRV_SRC="${LSRV_SRC:-/root/work/unixulator}"
+ACCEL="${QEMU_ACCEL:-kvm}"
+CPU="${QEMU_CPU:-host}"
+if [ "$ACCEL" != "kvm" ]; then CPU="${QEMU_CPU:-max}"; fi
+KERNEL="$EASY_KERNEL/build/kernel.elf"
+OUT="${CUBE_OUT:-/tmp/dw_easyos_matrix}"
+TGT=x86_64-unknown-none
+CFLAGS="-C panic=abort -C relocation-model=pic -C opt-level=2 -C debuginfo=0 -C link-arg=-nostdlib -C link-arg=-static -C link-arg=-no-pie -C link-arg=--image-base=0x8000000000 -C link-arg=--build-id=none"
+
+cd "$ROOT"
+cargo build --release -q 2>/dev/null || true
+[ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL"; exit 1; }
+
+# ---- collect tests ----
+if [ "$#" -gt 0 ]; then
+  NAMES=("$@")
+else
+  NAMES=()
+  for d in $(find tests/foundation -name app.swift.macho | sort); do
+    if [ "$d" = "tests/foundation/app.swift.macho" ]; then NAMES+=("main"); else NAMES+=("$(basename "$(dirname "$d")")"); fi
+  done
+fi
+
+rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
+python3 "$CUBE_SRC/tests/rootfs_min.py" / "$OUT/rootfs" bin/dash bin/cat >/dev/null
+mkdir -p "$OUT/rootfs/dw/tests/machos" "$OUT/rootfs/dw/tests/swiftlibs" "$OUT/rootfs/dw/tests/foundation" "$OUT/rootfs/etc/cube"
+cp target/release/darwulator-rt "$OUT/rootfs/dw/"
+cp tests/foundation/libFoundation.dylib tests/foundation/libObjectiveC.dylib "$OUT/rootfs/dw/tests/foundation/"
+cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
+
+BATCH="$OUT/rootfs/dw/run_batch.sh"
+: > "$BATCH"
+for n in "${NAMES[@]}"; do
+  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
+  [ -f "$src" ] || { echo "missing $src"; exit 1; }
+  cp "$src" "$OUT/rootfs/dw/tests/machos/$n.macho"
+  cat >> "$BATCH" <<EOF
+echo "==BEGIN $n=="
+DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation TZ=UTC /dw/darwulator-rt /dw/tests/machos/$n.macho 2>/dev/null
+echo "==END $n== rc=\$?"
+EOF
+done
+chmod +x "$BATCH"
+# imagefs test: pre-generate the CUBEIMG1 image the Mach-O installs via
+# dw_fs_install_image (host run.sh does `python3 mkimg.py /tmp/dw_cubeimg1.img`).
+if printf '%s\n' "${NAMES[@]}" | grep -qx imagefs; then
+  mkdir -p "$OUT/rootfs/tmp"
+  python3 tests/foundation/imagefs/mkimg.py "$OUT/rootfs/tmp/dw_cubeimg1.img" >/dev/null
+fi
+printf '%s\0' "/bin/dash" "/dw/run_batch.sh" > "$OUT/rootfs/etc/cube/cmd"
+printf 'TZ=UTC\0' > "$OUT/rootfs/etc/cube/env"
+printf '/dw\0' > "$OUT/rootfs/etc/cube/workdir"
+python3 "$CUBE_SRC/tools/cubepack.py" "$OUT/rootfs" "$OUT/rootfs.img" >/dev/null
+
+# ---- build easyos userland pieces ----
+( cd "$EASYRT" && RUSTFLAGS="$CFLAGS" cargo build --target $TGT --release --offline >/dev/null 2>&1 || true )
+LIB="$EASYRT/target/$TGT/release/libeasyrt.rlib"
+[ -f "$LIB" ] || LIB="$EASYRT/target/$TGT/debug/libeasyrt.rlib"
+[ -f "$LIB" ] || { echo "easyrt build failed"; exit 1; }
+rustc --edition 2021 --target $TGT $CFLAGS --extern easyrt="$LIB" -o "$OUT/imagefs" "$CUBE_SRC/imagefs_rs/src/main.rs" 2>&1 | grep -E "^error" -A6 | head -20 || true
+[ -x "$OUT/imagefs" ] || { echo "imagefs build failed"; exit 1; }
+cp "$LSRV_SRC/build.rs" "$OUT/w/build.rs"
+cp "$LSRV_SRC/src/"*.rs "$OUT/w/"
+mkdir -p "$OUT/w/vdso" "$OUT/w/fastlib" "$OUT/w/.cargo"
+cp "$LSRV_SRC/vdso/"* "$OUT/w/vdso/" 2>/dev/null || true
+cp "$LSRV_SRC/fastlib/"* "$OUT/w/fastlib/" 2>/dev/null || true
+cat > "$OUT/w/Cargo.toml" <<CEOF
+[package]
+name = "linuxserver"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+[[bin]]
+name = "linuxserver"
+path = "main.rs"
+[dependencies]
+easyrt = { path = "$EASYRT" }
+[profile.release]
+opt-level = 2
+CEOF
+cat > "$OUT/w/.cargo/config.toml" <<'CEOF'
+[build]
+target = "x86_64-unknown-none"
+[target.x86_64-unknown-none]
+rustflags = ["-C","panic=abort","-C","relocation-model=pic","-C","opt-level=2","-C","debuginfo=0","-C","link-arg=-nostdlib","-C","link-arg=-static","-C","link-arg=-no-pie","-C","link-arg=--image-base=0x8000000000","-C","link-arg=--build-id=none"]
+CEOF
+( cd "$OUT/w" && LSRV_PROG=/bin/sh LSRV_ARGV=/dev/null LSRV_FILES="" LSRV_DIRS="" cargo build --release --offline 2>&1 | grep -E "^error" -A6 | head -20 || true )
+LSO="$OUT/w/target/$TGT/release/linuxserver"
+[ -x "$LSO" ] || { echo "linuxserver build failed"; exit 1; }
+# reuse launcher source from run.sh
+python3 - "$HERE/run.sh" "$OUT/launch.rs" <<'PY'
+import sys
+s=open(sys.argv[1]).read()
+a=s.index("cat > \"$OUT/launch.rs\" <<'RS'\n")+len("cat > \"$OUT/launch.rs\" <<'RS'\n")
+b=s.index("\nRS\n", a)
+open(sys.argv[2],"w").write(s[a:b]+"\n")
+PY
+for pair in "$OUT/imagefs IMAGEFS_ELF" "$LSO LINUXSERVER_ELF" "$OUT/rootfs.img ROOTFS_IMG"; do
+  set -- $pair
+  python3 - "$1" "$OUT/embed/$2.rs" "$2" <<'PY'
+import sys; d=open(sys.argv[1],"rb").read()
+open(sys.argv[2],"w").write("const %s: &[u8] = &[" % sys.argv[3] + ",".join(str(b) for b in d) + "];\n")
+PY
+done
+rustc --edition 2021 --target $TGT $CFLAGS --extern easyrt="$LIB" -o "$OUT/launch" "$OUT/launch.rs" 2>&1 | grep -E "^error" -A6 | head -20 || true
+[ -x "$OUT/launch" ] || { echo "launcher build failed"; exit 1; }
+
+# ---- boot easyos in QEMU ----
+LOG="$OUT/serial.log"
+timeout "${QEMU_TIMEOUT:-120}" qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 512M \
+  -nographic -no-reboot -global virtio-mmio.force-legacy=false \
+  -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 || true
+tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
+
+# ---- compare guest output against host run.sh output ----
+pass=0; fail=0
+for n in "${NAMES[@]}"; do
+  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; else t="tests/foundation/$n/run.sh"; fi
+  host_out="$(timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"
+  guest_out="$(awk -v n="$n" '$0=="==BEGIN "n"=="{f=1; next} /^==END /{f=0} f{print}' "$OUT/serial.txt")"
+  if [ "$host_out" = "$guest_out" ] && [ -n "$guest_out" ]; then
+    printf '%-24s %s\n' "easyos/$n" "PASS"
+    pass=$((pass+1))
+  else
+    printf '%-24s %s\n' "easyos/$n" "FAIL"
+    diff <(printf '%s\n' "$host_out") <(printf '%s\n' "$guest_out") | head -12 || true
+    fail=$((fail+1))
+  fi
+done
+echo "easyos matrix: $pass passed, $fail failed"
+[ "$fail" -eq 0 ]

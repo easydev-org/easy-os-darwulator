@@ -515,3 +515,16 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `locale`) with `Int`/`Int64`/`Double.formatted()`. Test:
   `tests/foundation/plcodable/run.sh` -> `PHASE1_PLCODABLE_PASS`.
   `tests/run_all.sh`: 46 tests.
+
+* **P2 easyos QEMU verification matrix**: `tests/easyos_qemu/matrix.sh` boots
+  easyos once (kernel.elf + imagefs_rs + linuxserver) with all 31 Foundation
+  Mach-O tests embedded in a `/dw/run_batch.sh` guest script, runs each test
+  between `==BEGIN/==END` markers, and diffs guest stdout against each test's
+  host `run.sh` output. Result: `easyos matrix: 31 passed, 0 failed`.
+  Fixes found by the matrix: (1) `unixulator` linuxserver `statx` did not
+  populate `stx_mtime`/`stx_atime`/`stx_ctime` (`struct statx_timestamp` at
+  offsets 64/96/112), so `NSFileModificationDate > 0` was false in the guest
+  (`foundation/urlattr`); (2) `matrix.sh` pre-generates
+  `/tmp/dw_cubeimg1.img` inside the guest rootfs for the imagefs test.
+  `EASYOS_TESTS=1 tests/run_all.sh` now runs the matrix and requires
+  `0 failed`.
