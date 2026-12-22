@@ -142,6 +142,12 @@ public class NSNumber: NSObject {
     }
 
     @objc public func isFloat() -> Int32 { CFNumberIsFloatType(cf) ? 1 : 0 }
+    @objc public init(bool value: Int32) {
+        super.init()
+        var v = Int64(value != 0 ? 1 : 0)
+        cf = CFNumberCreate(nil, 4, &v)
+    }
+    @objc public func boolValue() -> Int32 { return intValue() != 0 ? 1 : 0 }
     func cfValue() -> UnsafeRawPointer? { cf }
     deinit { if let c = cf { CFRelease(c) } }
 }
@@ -169,6 +175,17 @@ public class NSArray: NSObject {
     @objc public func count() -> Int { CFArrayGetCount(cf) }
     @objc public func addString(_ s: NSString) { CFArrayAppendValue(cf, s.cfValue()) }
     @objc public func addNumber(_ n: NSNumber) { CFArrayAppendValue(cf, n.cfValue()) }
+    @objc public func addObject(_ obj: NSObject) {
+        if let p = obj as? NSString { CFArrayAppendValue(cf, p.cfValue()) }
+        else if let p = obj as? NSNumber { CFArrayAppendValue(cf, p.cfValue()) }
+        else if let p = obj as? NSArray { CFArrayAppendValue(cf, p.cfValue()) }
+        else if let p = obj as? NSDictionary { CFArrayAppendValue(cf, p.cfValue()) }
+        else if let p = obj as? NSData { CFArrayAppendValue(cf, p.cfValue()) }
+    }
+    @objc public func objectAt(_ i: Int) -> NSObject? {
+        guard let p = CFArrayGetValueAtIndex(cf, i) else { return nil }
+        return wrapCF(p)
+    }
 
     @objc public func stringAt(_ i: Int) -> NSString? {
         guard let p = CFArrayGetValueAtIndex(cf, i) else { return nil }
@@ -199,6 +216,17 @@ public class NSDictionary: NSObject {
     @objc public func count() -> Int { CFDictionaryGetCount(cf) }
     @objc public func setString(_ key: NSString, _ value: NSString) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
     @objc public func setNumber(_ key: NSString, _ value: NSNumber) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
+    @objc public func setObject(_ obj: NSObject, forKey key: NSString) {
+        if let p = obj as? NSString { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
+        else if let p = obj as? NSNumber { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
+        else if let p = obj as? NSArray { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
+        else if let p = obj as? NSDictionary { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
+        else if let p = obj as? NSData { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
+    }
+    @objc public func objectForKey(_ key: NSString) -> NSObject? {
+        guard let p = CFDictionaryGetValue(cf, key.cfValue()) else { return nil }
+        return wrapCF(p)
+    }
 
     @objc public func stringForKey(_ key: NSString) -> NSString? {
         guard let p = CFDictionaryGetValue(cf, key.cfValue()) else { return nil }
@@ -437,4 +465,237 @@ public class NSProcessInfo: NSObject {
         }
         return arr
     }
+}
+
+// ---- JSON / plist helpers (C entry points) ----
+
+@_silgen_name("CFPropertyListCreateWithData")
+func CFPropertyListCreateWithData(_ alloc: UnsafeRawPointer?, _ data: UnsafeRawPointer?, _ options: UInt64, _ format: UnsafeMutablePointer<UInt64>?, _ error: UnsafeMutableRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFPropertyListCreateData")
+func CFPropertyListCreateData(_ alloc: UnsafeRawPointer?, _ plist: UnsafeRawPointer?, _ format: UInt64, _ options: UInt64, _ error: UnsafeMutableRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("CFArrayRemoveAllValues")
+func CFArrayRemoveAllValues(_ a: UnsafeRawPointer?)
+@_silgen_name("CFDictionaryRemoveValue")
+func CFDictionaryRemoveValue(_ d: UnsafeRawPointer?, _ k: UnsafeRawPointer?)
+@_silgen_name("CFStringAppend")
+func CFStringAppend(_ s: UnsafeRawPointer?, _ other: UnsafeRawPointer?)
+@_silgen_name("CFStringCreateMutable")
+func CFStringCreateMutable(_ alloc: UnsafeRawPointer?, _ cap: Int) -> UnsafeRawPointer?
+@_silgen_name("CFStringAppendCString")
+func CFStringAppendCString(_ s: UnsafeRawPointer?, _ c: UnsafePointer<CChar>?, _ enc: UInt32)
+@_silgen_name("CFStringGetIntValue")
+func CFStringGetIntValue(_ s: UnsafeRawPointer?) -> Int32
+@_silgen_name("CFStringGetDoubleValue")
+func CFStringGetDoubleValue(_ s: UnsafeRawPointer?) -> Double
+
+extension NSData {
+    @objc public static func dataWithBytes(_ bytes: UnsafePointer<UInt8>?, length: Int) -> NSData {
+        return NSData(bytes: bytes, count: length)
+    }
+}
+
+extension NSString {
+    @objc public func appendString(_ other: NSString) {
+        CFStringAppend(cfValue(), other.cfValue())
+    }
+    @objc public func intValue() -> Int32 { CFStringGetIntValue(cfValue()) }
+    @objc public func doubleValue() -> Double { CFStringGetDoubleValue(cfValue()) }
+}
+
+extension NSArray {
+    @objc public func removeAll() { CFArrayRemoveAllValues(cfValue()) }
+}
+
+extension NSDictionary {
+    @objc public func removeObjectForKey(_ key: NSString) { CFDictionaryRemoveValue(cfValue(), key.cfValue()) }
+}
+
+// ---- NSMutableString / NSMutableArray / NSMutableDictionary / NSMutableData ----
+
+@objc(NSMutableString)
+public class NSMutableString: NSString {
+    @objc public override init() {
+        super.init()
+    }
+}
+
+// ---- C helpers for JSON/plist round-trip from the app ----
+
+@_cdecl("dw_foundation_plist_roundtrip")
+public func dw_foundation_plist_roundtrip(_ xml: UnsafePointer<CChar>, _ outLen: UnsafeMutablePointer<Int>) -> UnsafeMutableRawPointer? {
+    let len = dw_strlen_c(xml)
+    let data = CFDataCreate(nil, UnsafeRawPointer(xml).assumingMemoryBound(to: UInt8.self), len)
+    let root = CFPropertyListCreateWithData(nil, data, 0, nil, nil)
+    if let data { CFRelease(data) }
+    guard let root else { outLen.pointee = 0; return nil }
+    let out = CFPropertyListCreateData(nil, root, 0, 0, nil)
+    CFRelease(root)
+    guard let out else { outLen.pointee = 0; return nil }
+    let n = CFDataGetLength(out)
+    let p = dw_malloc(n)
+    if let p { _ = dw_memcpy(p, UnsafeRawPointer(CFDataGetBytePtr(out)), n) }
+    dw_fs_free(UnsafeMutableRawPointer(p))
+    outLen.pointee = n
+    CFRelease(out)
+    return p
+}
+
+// ---- JSON (via Rust CF JSON codec) ----
+
+@_silgen_name("dw_cf_json_parse")
+func dw_cf_json_parse(_ ptr: UnsafePointer<UInt8>?, _ len: Int) -> UnsafeRawPointer?
+@_silgen_name("dw_cf_json_serialize")
+func dw_cf_json_serialize(_ obj: UnsafeRawPointer?, _ outLen: UnsafeMutablePointer<Int>?) -> UnsafeMutableRawPointer?
+@_silgen_name("CFGetTypeID")
+func CFGetTypeID(_ p: UnsafeRawPointer?) -> UInt64
+@_silgen_name("CFBooleanGetValue")
+func CFBooleanGetValue(_ b: UnsafeRawPointer?) -> Int32
+@_silgen_name("CFDictionaryGetKeysAndValues")
+func CFDictionaryGetKeysAndValues(_ d: UnsafeRawPointer?, _ keys: UnsafeMutablePointer<UnsafeRawPointer?>?, _ vals: UnsafeMutablePointer<UnsafeRawPointer?>?)
+
+let CF_TYPE_STRING: UInt64 = 1
+let CF_TYPE_ARRAY: UInt64 = 2
+let CF_TYPE_DICTIONARY: UInt64 = 3
+let CF_TYPE_NUMBER: UInt64 = 4
+let CF_TYPE_BOOLEAN: UInt64 = 5
+let CF_TYPE_NULL: UInt64 = 6
+let CF_TYPE_DATA: UInt64 = 7
+let CF_TYPE_URL: UInt64 = 8
+
+/// Wrap a CF object pointer into the matching Foundation object class.
+func wrapCF(_ p: UnsafeRawPointer) -> NSObject {
+    switch CFGetTypeID(p) {
+    case CF_TYPE_STRING:
+        let s = NSString()
+        s.setCF(CFRetain(p))
+        return s
+    case CF_TYPE_NUMBER:
+        return NSNumber(int64: 0).adopt(p)
+    case CF_TYPE_BOOLEAN:
+        return NSNumber(int64: Int64(CFBooleanGetValue(p)))
+    case CF_TYPE_NULL:
+        return NSNumber(int64: 0)
+    case CF_TYPE_DATA:
+        return NSData(bytes: CFDataGetBytePtr(p), count: CFDataGetLength(p))
+    case CF_TYPE_ARRAY:
+        let a = NSArray()
+        let n = CFArrayGetCount(p)
+        for i in 0..<n {
+            if let v = CFArrayGetValueAtIndex(p, i) { a.addObject(wrapCF(v)) }
+        }
+        return a
+    case CF_TYPE_DICTIONARY:
+        let d = NSDictionary()
+        let n = CFDictionaryGetCount(p)
+        var keys = [UnsafeRawPointer?](repeating: nil, count: n)
+        var vals = [UnsafeRawPointer?](repeating: nil, count: n)
+        CFDictionaryGetKeysAndValues(p, &keys, &vals)
+        for i in 0..<n {
+            if let k = keys[i], let v = vals[i] {
+                let ks = NSString()
+                ks.setCF(CFRetain(k))
+                d.setObject(wrapCF(v), forKey: ks)
+            }
+        }
+        return d
+    default:
+        let s = NSString()
+        s.setCF(CFRetain(p))
+        return s
+    }
+}
+
+func unwrapCF(_ obj: NSObject) -> UnsafeRawPointer? {
+    if let s = obj as? NSString { return s.cfValue() }
+    if let n = obj as? NSNumber { return n.cfValue() }
+    if let a = obj as? NSArray { return a.cfValue() }
+    if let d = obj as? NSDictionary { return d.cfValue() }
+    if let d = obj as? NSData { return d.cfValue() }
+    if let u = obj as? NSURL { return u.cfValue() }
+    return nil
+}
+
+@objc(NSJSONSerialization)
+public class NSJSONSerialization: NSObject {
+    @objc public class func JSONObject(with data: NSData, options: Int) -> NSObject? {
+        guard let bytes = data.bytes(), data.length() > 0 else { return nil }
+        guard let root = dw_cf_json_parse(bytes, data.length()) else { return nil }
+        let wrapped = wrapCF(root)
+        CFRelease(root)
+        return wrapped
+    }
+
+    @objc public class func data(withJSONObject obj: NSObject, options: Int) -> NSData? {
+        guard let cf = unwrapCF(obj) else { return nil }
+        var len = 0
+        guard let p = dw_cf_json_serialize(cf, &len) else { return nil }
+        let d = NSData(bytes: p.assumingMemoryBound(to: UInt8.self), count: len)
+        dw_fs_free(p)
+        return d
+    }
+}
+
+// ---- C-callable JSON accessors (key = C string) ----
+
+@_cdecl("dw_foundation_json_parse")
+public func dw_foundation_json_parse(_ ptr: UnsafePointer<UInt8>?, _ len: Int) -> UnsafeRawPointer? {
+    return dw_cf_json_parse(ptr, len)
+}
+
+@_cdecl("dw_foundation_json_serialize")
+public func dw_foundation_json_serialize(_ obj: UnsafeRawPointer?, _ outLen: UnsafeMutablePointer<Int>?) -> UnsafeMutableRawPointer? {
+    return dw_cf_json_serialize(obj, outLen)
+}
+
+@_cdecl("dw_foundation_json_free")
+public func dw_foundation_json_free(_ p: UnsafeRawPointer?) { if let p { CFRelease(p) } }
+
+private func jsonKey(_ key: UnsafePointer<CChar>?) -> UnsafeRawPointer? {
+    return CFStringCreateWithCString(nil, key, 0x08000100)
+}
+
+@_cdecl("dw_foundation_json_dict_str")
+public func dw_foundation_json_dict_str(_ d: UnsafeRawPointer?, _ key: UnsafePointer<CChar>?) -> UnsafePointer<CChar>? {
+    let k = jsonKey(key)
+    let v = CFDictionaryGetValue(d, k)
+    if let k { CFRelease(k) }
+    return dupCString(v)
+}
+
+@_cdecl("dw_foundation_json_dict_int")
+public func dw_foundation_json_dict_int(_ d: UnsafeRawPointer?, _ key: UnsafePointer<CChar>?) -> Int64 {
+    let k = jsonKey(key)
+    let v = CFDictionaryGetValue(d, k)
+    if let k { CFRelease(k) }
+    guard let v else { return 0 }
+    return NSNumber(int64: 0).adopt(v).intValue()
+}
+
+@_cdecl("dw_foundation_json_dict_get")
+public func dw_foundation_json_dict_get(_ d: UnsafeRawPointer?, _ key: UnsafePointer<CChar>?) -> UnsafeRawPointer? {
+    let k = jsonKey(key)
+    let v = CFDictionaryGetValue(d, k)
+    if let k { CFRelease(k) }
+    return v
+}
+
+@_cdecl("dw_foundation_json_dict_count")
+public func dw_foundation_json_dict_count(_ d: UnsafeRawPointer?) -> Int { return CFDictionaryGetCount(d) }
+
+@_cdecl("dw_foundation_json_set_int")
+public func dw_foundation_json_set_int(_ d: UnsafeRawPointer?, _ key: UnsafePointer<CChar>?, _ v: Int64) -> UnsafeRawPointer? {
+    let k = jsonKey(key)
+    let n = NSNumber(int64: v)
+    CFDictionarySetValue(d, k, n.cfValue())
+    if let k { CFRelease(k) }
+    return d
+}
+
+@_cdecl("dw_foundation_json_arr_count")
+public func dw_foundation_json_arr_count(_ a: UnsafeRawPointer?) -> Int { return CFArrayGetCount(a) }
+
+@_cdecl("dw_foundation_json_arr_num")
+public func dw_foundation_json_arr_num(_ a: UnsafeRawPointer?, _ i: Int) -> Double {
+    guard let v = CFArrayGetValueAtIndex(a, i) else { return 0 }
+    return NSNumber(int64: 0).adopt(v).doubleValue()
 }

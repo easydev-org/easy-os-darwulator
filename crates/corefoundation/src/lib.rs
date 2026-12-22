@@ -14,6 +14,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 mod runloop;
 mod format;
 mod plist;
+mod json;
 
 // ---- type IDs ------------------------------------------------------------
 
@@ -26,12 +27,12 @@ pub const CF_TYPE_NULL: u64 = 6;
 pub const CF_TYPE_DATA: u64 = 7;
 
 #[repr(C)]
-struct Header {
-    type_id: u64,
-    rc: AtomicUsize,
+pub(crate) struct Header {
+    pub(crate) type_id: u64,
+    pub(crate) rc: AtomicUsize,
 }
 
-enum Obj {
+pub(crate) enum Obj {
     String { utf8: Vec<u8>, cstr: Vec<u8>, utf16_len: usize },
     Array { items: Vec<*const c_void> },
     Dict { keys: Vec<*const c_void>, vals: Vec<*const c_void> },
@@ -43,9 +44,9 @@ enum Obj {
 }
 
 #[repr(C)]
-struct CfObj {
-    hdr: Header,
-    obj: Obj,
+pub(crate) struct CfObj {
+    pub(crate) hdr: Header,
+    pub(crate) obj: Obj,
 }
 
 pub(crate) unsafe fn obj_of<'a>(p: *const c_void) -> Option<&'a CfObj> {
@@ -725,5 +726,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.extend(runloop::symbol_table());
     t.extend(format::symbol_table());
     t.extend(plist::symbol_table());
+    t.extend(json::symbol_table());
     t
 }

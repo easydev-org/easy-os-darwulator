@@ -23,7 +23,10 @@ fs=1 1 file io works 13 1 second hello.txt dir=1 exists=1
 time=true cmp=1 t42=42.0
 proc=true args=true name=true
 removed=1 gone=true
-class=NSFileManager
+json=darw 7 3 2.5 nested=1
+jsonOut=true true
+badJson=true
+class=NSJSONSerialization
 EXP
 )"
 if [ "$out" = "$expected" ]; then echo "PHASE1_FOUNDATION_PASS"; else echo "PHASE1_FOUNDATION_FAIL"; exit 1; fi
