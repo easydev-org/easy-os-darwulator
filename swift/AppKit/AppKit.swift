@@ -550,6 +550,137 @@ func _nsNote(_ name: String, _ object: AnyObject?) -> NSNotification {
 }
 
 // =====================================================================
+// Input pump: Linux evdev /dev/input/event0 (keyboard) & event1 (mouse)
+// =====================================================================
+
+@_silgen_name("dw_input_open")
+func _dwInputOpen(_ isMouse: Int32) -> Int32
+@_silgen_name("dw_input_read")
+func _dwInputRead(_ fd: Int32, _ buf: UnsafeMutablePointer<UInt8>?, _ len: Int) -> Int
+@_silgen_name("dw_input_close")
+func _dwInputClose(_ fd: Int32) -> Int32
+
+/// Translates Linux evdev input_event records into NSEvents and posts them to
+/// the application. Headless-friendly: the device fds can be regular files.
+public final class _DWInputPump {
+    public let keyFD: Int32
+    public let mouseFD: Int32
+    public var mousePosition: CGPoint
+    public var screenSize: CGSize
+    public var keyMap: [UInt16: (String, String)] = _dwDefaultKeyMap()
+    private var pendingMouseButtons: UInt32 = 0
+    private var lastMouseButtons: UInt32 = 0
+    private var lastMouseTime: Double = 0
+
+    public init(keyFD: Int32 = -1, mouseFD: Int32 = -1, mousePosition: CGPoint = CGPoint(x: 40, y: 40),
+                screenSize: CGSize = CGSize(width: 1024, height: 768)) {
+        self.keyFD = keyFD
+        self.mouseFD = mouseFD
+        self.mousePosition = mousePosition
+        self.screenSize = screenSize
+    }
+
+    public class func openDefault(mousePosition: CGPoint = CGPoint(x: 40, y: 40)) -> _DWInputPump {
+        let k = _dwInputOpen(0)
+        let m = _dwInputOpen(1)
+        return _DWInputPump(keyFD: k, mouseFD: m, mousePosition: mousePosition)
+    }
+
+    deinit {
+        if keyFD >= 0 { _ = _dwInputClose(keyFD) }
+        if mouseFD >= 0 { _ = _dwInputClose(mouseFD) }
+    }
+
+    private func readRecords(_ fd: Int32) -> [(type: UInt16, code: UInt16, value: Int32)] {
+        if fd < 0 { return [] }
+        var buf = [UInt8](repeating: 0, count: 24 * 64)
+        let n = buf.withUnsafeMutableBytes { raw in
+            _dwInputRead(fd, raw.bindMemory(to: UInt8.self).baseAddress, raw.count)
+        }
+        if n <= 0 { return [] }
+        var out: [(UInt16, UInt16, Int32)] = []
+        var off = 0
+        while off + 24 <= n {
+            let ty = UInt16(buf[off + 16]) | (UInt16(buf[off + 17]) << 8)
+            let code = UInt16(buf[off + 18]) | (UInt16(buf[off + 19]) << 8)
+            let v = Int32(bitPattern: UInt32(buf[off + 20]) | (UInt32(buf[off + 21]) << 8) | (UInt32(buf[off + 22]) << 16) | (UInt32(buf[off + 23]) << 24))
+            out.append((ty, code, v))
+            off += 24
+        }
+        return out
+    }
+
+    /// Read all pending evdev events and post translated NSEvents to `app`.
+    @discardableResult
+    public func pump(into app: NSApplication, window: NSWindow? = nil) -> Int {
+        var count = 0
+        let winNum = window?.windowNumber ?? app.keyWindow?.windowNumber ?? 0
+        // ---- keyboard ----
+        for r in readRecords(keyFD) {
+            if r.type == 1 { // EV_KEY
+                let mapped = keyMap[r.code] ?? ("", "")
+                if r.value == 1 {
+                    app.postEvent(NSEvent(type: .keyDown, location: .zero, windowNumber: winNum, characters: mapped.0, charactersIgnoringModifiers: mapped.1, keyCode: r.code))
+                    count += 1
+                } else if r.value == 0 {
+                    app.postEvent(NSEvent(type: .keyUp, location: .zero, windowNumber: winNum, characters: mapped.0, charactersIgnoringModifiers: mapped.1, keyCode: r.code))
+                    count += 1
+                }
+            }
+        }
+        // ---- mouse ----
+        for r in readRecords(mouseFD) {
+            if r.type == 2 { // EV_REL
+                if r.code == 0 { mousePosition.x += CGFloat(r.value) } else if r.code == 1 { mousePosition.y += CGFloat(r.value) }
+                let p = _clampedMouse()
+                app.postEvent(NSEvent(type: .mouseMoved, location: p, windowNumber: winNum))
+                count += 1
+            } else if r.type == 3 { // EV_ABS
+                if r.code == 0 { mousePosition.x = CGFloat(r.value) } else if r.code == 1 { mousePosition.y = CGFloat(r.value) }
+                let p = _clampedMouse()
+                app.postEvent(NSEvent(type: .mouseMoved, location: p, windowNumber: winNum))
+                count += 1
+            } else if r.type == 1 { // EV_KEY (buttons)
+                let p = _clampedMouse()
+                let isLeft = r.code == 0x110
+                let isRight = r.code == 0x111
+                if isLeft || isRight {
+                    if r.value == 1 {
+                        let e = NSEvent(type: isLeft ? .leftMouseDown : .rightMouseDown, location: p, windowNumber: winNum, clickCount: 1)
+                        app.postEvent(e)
+                    } else if r.value == 0 {
+                        let e = NSEvent(type: isLeft ? .leftMouseUp : .rightMouseUp, location: p, windowNumber: winNum, clickCount: 1)
+                        app.postEvent(e)
+                    }
+                    count += 1
+                }
+            }
+        }
+        return count
+    }
+
+    private func _clampedMouse() -> CGPoint {
+        return CGPoint(x: max(0, min(screenSize.width - 1, mousePosition.x)),
+                       y: max(0, min(screenSize.height - 1, mousePosition.y)))
+    }
+}
+
+private func _dwDefaultKeyMap() -> [UInt16: (String, String)] {
+    // Linux evdev key codes (include/uapi/linux/input-event-codes.h)
+    var m: [UInt16: (String, String)] = [:]
+    let letters: [(UInt16, String)] = [
+        (30, "a"), (48, "b"), (46, "c"), (32, "d"), (18, "e"), (33, "f"), (34, "g"),
+        (35, "h"), (23, "i"), (36, "j"), (37, "k"), (38, "l"), (50, "m"), (49, "n"),
+        (24, "o"), (25, "p"), (16, "q"), (19, "r"), (31, "s"), (20, "t"), (22, "u"),
+        (47, "v"), (17, "w"), (45, "x"), (21, "y"), (44, "z"),
+        (2, "1"), (3, "2"), (4, "3"), (5, "4"), (6, "5"), (7, "6"), (8, "7"), (9, "8"),
+        (10, "9"), (11, "0"), (57, " "), (28, "\r"), (14, "\u{7f}"), (1, "\u{1b}"),
+    ]
+    for (code, ch) in letters { m[code] = (ch, ch) }
+    return m
+}
+
+// =====================================================================
 // NSApplication
 // =====================================================================
 
@@ -591,6 +722,10 @@ open class NSApplication: NSResponder {
     public var stopWhenQueueEmpty: Bool = true
     public var beepCount: Int = 0
     public var sentActions: [String] = []
+    public var inputPump: _DWInputPump? = nil
+    public var eventHandler: ((NSEvent) -> Void)? = nil
+    public var runIterations: Int = 0
+    public var maxRunIterations: Int = 0
 
     public class func sharedApplication() -> NSApplication {
         if let s = _shared { return s }
@@ -619,13 +754,29 @@ open class NSApplication: NSResponder {
             dd.applicationDidBecomeActive(_nsNote("NSApplicationDidBecomeActiveNotification", self))
         }
         while isRunning {
+            if let p = inputPump { _ = p.pump(into: self) }
             guard let e = nextEventMatchingMask(Int.max, until: nil, inMode: nil, dequeue: 1) else {
                 if stopWhenQueueEmpty { break }
                 break
             }
+            runIterations += 1
+            if let h = eventHandler { h(e) }
             sendEvent(e)
+            if maxRunIterations > 0 && runIterations >= maxRunIterations { break }
         }
         isRunning = false
+    }
+    /// Pump pending input-device events and dispatch them once.
+    @discardableResult
+    open func pumpAndDispatch(window: NSWindow? = nil) -> Int {
+        var n = 0
+        if let p = inputPump { n += p.pump(into: self, window: window) }
+        while let e = nextEventMatchingMask(Int.max, until: nil, inMode: nil, dequeue: 1) {
+            runIterations += 1
+            if let h = eventHandler { h(e) }
+            sendEvent(e)
+        }
+        return n
     }
     public func stop() { isRunning = false }
     open func terminate(_ sender: AnyObject?) {
@@ -1117,6 +1268,10 @@ open class NSControl: NSView {
         if !isEnabled { return }
         sendAction(action, to: target)
     }
+    open override func mouseDown(with event: NSEvent) {
+        performClick(self)
+    }
+    open override func mouseUp(with event: NSEvent) {}
     open func sendAction(_ action: String?, to target: AnyObject?) -> Bool {
         if let a = action ?? self.action {
             return NSApplication.sharedApplication().sendAction(a, to: target, from: self)
@@ -1192,6 +1347,10 @@ open class NSButton: NSControl {
         }
         super.performClick(sender)
     }
+    open override func mouseDown(with event: NSEvent) {
+        performClick(self)
+    }
+    open override func mouseUp(with event: NSEvent) {}
     open override func draw(_ dirtyRect: CGRect) {
         guard let ctx = NSGraphicsContext.current()?.cg else { return }
         if isBordered {

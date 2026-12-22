@@ -11,6 +11,7 @@
 mod varargs;
 mod libc_extra;
 mod fb_shims;
+mod input_shims;
 pub mod fs_session;
 pub mod fs_shims;
 pub use libc_extra::{init_args, dw_register_image};
@@ -128,6 +129,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::_fwrite => "_fwrite", libc_extra::_fread => "_fread", libc_extra::_fflush => "_fflush", libc_extra::_flockfile => "_flockfile",
         libc_extra::_funlockfile => "_funlockfile", libc_extra::_fclose => "_fclose", libc_extra::_fseek => "_fseek", libc_extra::_ftell => "_ftell",
         libc_extra::_rewind => "_rewind", libc_extra::_fopen => "_fopen", libc_extra::_fputs => "_fputs", libc_extra::_putc => "_putc",
+        libc_extra::_open => "_open", libc_extra::_close => "_close", libc_extra::_read => "_read",
         libc_extra::_memchr => "_memchr", libc_extra::_strcmp => "_strcmp", libc_extra::_strncmp => "_strncmp", libc_extra::_strchr => "_strchr",
         libc_extra::_strrchr => "_strrchr", libc_extra::_strdup => "_strdup", libc_extra::_strtol => "_strtol", libc_extra::_strtoll => "_strtoll",
         libc_extra::_bzero => "___bzero", libc_extra::_getenv => "_getenv", libc_extra::_isatty => "_isatty", libc_extra::_issetugid => "_issetugid",
@@ -227,5 +229,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__NSConcreteMallocBlock", &raw mut libc_extra::__NSConcreteMallocBlock as *const () as usize));
     t.extend(fs_shims::symbol_table());
     t.extend(fb_shims::symbol_table());
+    t.extend(input_shims::symbol_table());
     t
 }

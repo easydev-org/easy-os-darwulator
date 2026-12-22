@@ -110,3 +110,26 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   draw, depth/blend/texture sampling, broader MSL subset.
 - **P14 — matrix stability**: batch `matrix.sh` or raise `QEMU_TIMEOUT` so
   `EASYOS_TESTS=1 tests/run_all.sh` reports 35/35; keep README/PLAN in sync.
+
+## P8 — interactive event loop (DONE)
+- Rust `crates/libsystem/src/input_shims.rs`: `dw_input_open/read/close`
+  (Linux evdev `/dev/input/event0` keyboard, `event1` mouse; host tests can
+  redirect via `DW_INPUT_FILE`/`DW_INPUT_FILE_MOUSE`). `_open/_read/_close`
+  libc exports added.
+- AppKit `_DWInputPump`: decodes 24-byte `input_event` records into `NSEvent`s
+  (keyDown/keyUp with a default evdev keymap, mouseMoved from REL/ABS deltas,
+  left/right mouseDown/mouseUp from BTN_LEFT/BTN_RIGHT), tracks mouse position
+  clamped to the screen. `NSApplication.inputPump` + `pumpAndDispatch(window:)`
+  + `run()` pumping; `eventHandler` hook; `NSControl`/`NSButton` `mouseDown`
+  perform click (target-action).
+- Host E2E `tests/ui/input.swift` + `tests/ui/run_input.sh`:
+  `PHASE8_INPUT_PASS` (evdev key/mouse -> responder chain click; evdev click on
+  NSButton hits action; evdev click on SwiftUI Button increments @State and
+  re-render shows `count=1`).
+- easyos QEMU E2E `tests/easyos_qemu/run_input_fb.sh` + `input_fb_verify.c`:
+  launcher grants 120x80 fb0-buf + `input-page` ring, injector task pushes
+  mouse REL moves + BTN_LEFT click, guest `tests/ui/input_fb.swift.macho`
+  opens `/dev/fb0` + `/dev/input/event1`, pumps events, clicks the SwiftUI
+  Button (count 0 -> 1), re-renders and presents to `/dev/fb0`; verifier reads
+  the framebuffer back -> `PHASE8_INPUT_FB_EASYOS_PASS`.
+- `CGRaster` gained `drawPixels` (RGBA8 scaled blit into a rect) for images.

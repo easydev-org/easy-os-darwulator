@@ -254,6 +254,12 @@ public class CGContext: NSObject {
     public func draw(_ image: CGImage, in rect: CGRect) {
         emit("drawImage", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height], image.label)
     }
+    /// Draw a pixel buffer (RGBA8, row-major, top-left origin) scaled into `rect`.
+    public func drawPixels(_ rgba: [UInt8], width: Int, height: Int, in rect: CGRect) {
+        var args: [CGFloat] = [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, CGFloat(width), CGFloat(height)]
+        args.append(contentsOf: rgba.map { CGFloat($0) / 255.0 })
+        emit("drawPixels", args, "")
+    }
     public func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat) {
         emit("addRoundedRect", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, cornerWidth, cornerHeight])
     }

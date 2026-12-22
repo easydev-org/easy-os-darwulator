@@ -35,6 +35,12 @@ extern "C" {
     fn clock_gettime(clk: i32, ts: *mut c_void) -> i32;
 }
 
+extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32) -> i32; fn read(fd: i32, buf: *mut u8, len: usize) -> isize; }
+
+#[no_mangle] pub unsafe extern "C" fn _open(path: *const u8, flags: i32, mode: i32) -> i32 { open(path, flags, mode) }
+#[no_mangle] pub unsafe extern "C" fn _close(fd: i32) -> i32 { close(fd) }
+#[no_mangle] pub unsafe extern "C" fn _read(fd: i32, buf: *mut u8, len: usize) -> isize { read(fd, buf, len) }
+
 // ---- stdio (streams are encoded as their fd: stdout=1, stderr=2, stdin=0) ----
 
 #[no_mangle] pub static mut __stdoutp: *mut u8 = 1 as *mut u8;

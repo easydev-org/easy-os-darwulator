@@ -607,6 +607,33 @@ public final class _CGRaster {
                         }
                     }
                 }
+            case "drawPixels":
+                if a.count >= 6 {
+                    let rx = a[0] + st.tx, ry = a[1] + st.ty, rw = a[2], rh = a[3]
+                    let sw = max(1, Int(a[4])), sh = max(1, Int(a[5]))
+                    let base = 6
+                    if a.count >= base + sw * sh * 4 {
+                        let x0 = max(0, Int(_rFloor(rx))), y0 = max(0, Int(_rFloor(ry)))
+                        let x1 = min(width, Int(_rCeil(rx + rw))), y1 = min(height, Int(_rCeil(ry + rh)))
+                        if x1 > x0 && y1 > y0 && rw > 0 && rh > 0 {
+                            var yy = y0
+                            while yy < y1 {
+                                var xx = x0
+                                while xx < x1 {
+                                    let u = max(0, min(1, (Double(xx) + 0.5 - rx) / rw))
+                                    let v = max(0, min(1, (Double(yy) + 0.5 - ry) / rh))
+                                    let sx = min(sw - 1, Int(u * Double(sw)))
+                                    let sy = min(sh - 1, Int(v * Double(sh)))
+                                    let o = base + (sy * sw + sx) * 4
+                                    let c = _RColor(r: Double(a[o]), g: Double(a[o + 1]), b: Double(a[o + 2]), a: Double(a[o + 3]))
+                                    blend(xx, yy, c, st.alpha)
+                                    xx += 1
+                                }
+                                yy += 1
+                            }
+                        }
+                    }
+                }
             case "drawText", "drawAttributedText":
                 if a.count >= 3 {
                     let col = a.count >= 7 ? _RColor(r: a[3], g: a[4], b: a[5], a: a[6]) : st.fill
