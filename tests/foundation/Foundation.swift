@@ -1099,6 +1099,36 @@ public class NSJSONSerialization: NSObject {
         dw_fs_free(p)
         return d
     }
+    @objc public class func isValidJSONObject(_ obj: NSObject) -> Int32 {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+        if dw_objc_isKindOf(raw, "NSString") || dw_objc_isKindOf(raw, "NSNumber") || dw_objc_isKindOf(raw, "NSNull") { return 1 }
+        if dw_objc_isKindOf(raw, "NSArray") {
+            let a = obj as! NSArray
+            for i in 0..<a.count() {
+                if let o = a.objectAt(i), isValidJSONObject(o) == 0 { return 0 }
+            }
+            return 1
+        }
+        if dw_objc_isKindOf(raw, "NSDictionary") {
+            let d = obj as! NSDictionary
+            let keys = d.allKeys()
+            for i in 0..<keys.count() {
+                guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { return 0 }
+                let ks = k as! NSString
+                guard let v = d.objectForKey(ks) else { return 0 }
+                if isValidJSONObject(v) == 0 { return 0 }
+            }
+            return 1
+        }
+        return 0
+    }
+    @objc public class func writeJSONObject(_ obj: NSObject, toBuffer buffer: UnsafeMutablePointer<UInt8>?, maxLength: Int) -> Int {
+        guard let d = data(withJSONObject: obj, options: 0), let p = d.bytes() else { return -1 }
+        let n = d.length()
+        if n > maxLength { return -1 }
+        if let buffer { for i in 0..<n { buffer[i] = p[i] } }
+        return n
+    }
 }
 
 // ---- C-callable JSON accessors (key = C string) ----
@@ -2568,12 +2598,34 @@ public class NSCharacterSet: NSObject {
     @objc public class func letterCharacterSet() -> NSCharacterSet { return _letters! }
     @objc public class func alphanumericCharacterSet() -> NSCharacterSet { return _alphanumerics! }
     @objc public class func whitespaceCharacterSet() -> NSCharacterSet { return _whitespace! }
+    @objc public class func urlHostAllowedCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 5) }
+    @objc public class func urlPathAllowedCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 6) }
+    @objc public class func urlQueryAllowedCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 7) }
+    @objc public class func urlFragmentAllowedCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 7) }
+    @objc public class func newlineCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 8) }
+    @objc public class func punctuationCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 9) }
+    @objc public class func uppercaseLetterCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 10) }
+    @objc public class func lowercaseLetterCharacterSet() -> NSCharacterSet { return NSCharacterSet(kind: 11) }
     @objc public func contains(_ c: UInt8) -> Int32 {
         switch kind {
         case 1: return (c >= 48 && c <= 57) ? 1 : 0
         case 2: return ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) ? 1 : 0
         case 3: return ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122)) ? 1 : 0
         case 4: return (c == 32 || c == 9 || c == 10 || c == 13) ? 1 : 0
+        case 5: // host: alnum + - . _ ~
+            return ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 45 || c == 46 || c == 95 || c == 126) ? 1 : 0
+        case 6: // path: unreserved + sub-delims + : @ / % + - . _ ~
+            if (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) { return 1 }
+            let extra: [UInt8] = [45, 46, 95, 126, 33, 36, 38, 39, 40, 41, 42, 43, 44, 59, 61, 58, 64, 47, 37]
+            return extra.contains(c) ? 1 : 0
+        case 7: // query/fragment: unreserved + sub-delims + : @ / ? %
+            if (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) { return 1 }
+            let extra: [UInt8] = [45, 46, 95, 126, 33, 36, 38, 39, 40, 41, 42, 43, 44, 59, 61, 58, 64, 47, 63, 37]
+            return extra.contains(c) ? 1 : 0
+        case 8: return (c == 10 || c == 13) ? 1 : 0
+        case 9: return ((c >= 33 && c <= 47) || (c >= 58 && c <= 64) || (c >= 91 && c <= 96) || (c >= 123 && c <= 126)) ? 1 : 0
+        case 10: return (c >= 65 && c <= 90) ? 1 : 0
+        case 11: return (c >= 97 && c <= 122) ? 1 : 0
         default: return 0
         }
     }
@@ -7568,7 +7620,8 @@ extension NSDictionary {
         let arr = NSArray()
         let keys = allKeys()
         for i in 0..<keys.count() {
-            if let k = keys.objectAt(i) as? NSString, let v = objectForKey(k) { arr.addObject(v) }
+            guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { continue }
+            if let v = objectForKey(k as! NSString) { arr.addObject(v) }
         }
         return arr
     }
@@ -7584,7 +7637,7 @@ extension NSDictionary {
     @objc public func objectsForKeys(_ keys: NSArray, notFoundMarker marker: NSObject) -> NSArray {
         let arr = NSArray()
         for i in 0..<keys.count() {
-            if let k = keys.objectAt(i) as? NSString, let v = objectForKey(k) { arr.addObject(v) }
+            if let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString"), let v = objectForKey(k as! NSString) { arr.addObject(v) }
             else { arr.addObject(marker) }
         }
         return arr
@@ -7594,7 +7647,7 @@ extension NSDictionary {
         var stop: Int32 = 0
         for i in 0..<keys.count() {
             if stop != 0 { break }
-            guard let k = keys.objectAt(i), let ks = k as? NSString, let v = objectForKey(ks) else { continue }
+            guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString"), let v = objectForKey(k as! NSString) else { continue }
             var s: Int32 = 0
             block(k, v, &s)
             stop = s
@@ -7610,8 +7663,9 @@ extension NSMutableDictionary {
     @objc public func addEntriesFromDictionary(_ other: NSDictionary) {
         let keys = other.allKeys()
         for i in 0..<keys.count() {
-            if let k = keys.objectAt(i) as? NSString, let v = other.objectForKey(k) {
-                setObject(v, forKey: k)
+            guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { continue }
+            if let v = other.objectForKey(k as! NSString) {
+                setObject(v, forKey: k as! NSString)
             }
         }
     }
@@ -7621,7 +7675,8 @@ extension NSMutableDictionary {
     }
     @objc public func removeObjectsForKeys(_ keys: NSArray) {
         for i in 0..<keys.count() {
-            if let k = keys.objectAt(i) as? NSString { removeObjectForKey(k) }
+            guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { continue }
+            removeObjectForKey(k as! NSString)
         }
     }
 }
@@ -7636,8 +7691,9 @@ extension NSUserDefaults {
     @objc public func registerDefaults(_ d: NSDictionary) {
         let keys = d.allKeys()
         for i in 0..<keys.count() {
-            guard let k = keys.objectAt(i) as? NSString else { continue }
-            if values.objectForKey(k) == nil, let v = d.objectForKey(k) { values.setObject(v, forKey: k) }
+            guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { continue }
+            let ks = k as! NSString
+            if values.objectForKey(ks) == nil, let v = d.objectForKey(ks) { values.setObject(v, forKey: ks) }
         }
     }
     @objc public func stringForKey(_ key: NSString) -> NSString? { return string(key) }
@@ -8365,3 +8421,114 @@ public class NSURLComponentsObjC: NSObject {
         comp.queryItems = out
     }
 }
+
+// =====================================================================
+// Percent-encoding, NSMutableSet operations, JSON validation
+// =====================================================================
+
+private func _dwPercentEncode(_ s: String, allowed: (UInt8) -> Bool) -> String {
+    let hex = Array("0123456789ABCDEF".utf8)
+    var out: [UInt8] = []
+    for b in Array(s.utf8) {
+        if allowed(b) { out.append(b) }
+        else {
+            out.append(37)
+            out.append(hex[Int(b >> 4)])
+            out.append(hex[Int(b & 0x0f)])
+        }
+    }
+    return String(decoding: out, as: UTF8.self)
+}
+
+private func _dwPercentDecode(_ s: String) -> String? {
+    let b = Array(s.utf8)
+    var out: [UInt8] = []
+    var i = 0
+    func hv(_ c: UInt8) -> UInt8? {
+        if c >= 48 && c <= 57 { return c - 48 }
+        if c >= 65 && c <= 70 { return c - 55 }
+        if c >= 97 && c <= 102 { return c - 87 }
+        return nil
+    }
+    while i < b.count {
+        if b[i] == 37 {
+            guard i + 2 < b.count, let h = hv(b[i + 1]), let l = hv(b[i + 2]) else { return nil }
+            out.append((h << 4) | l)
+            i += 3
+        } else { out.append(b[i]); i += 1 }
+    }
+    return String(decoding: out, as: UTF8.self)
+}
+
+extension NSString {
+    @objc public func stringByAddingPercentEncodingWithAllowedCharacters(_ set: NSCharacterSet) -> NSString? {
+        let s = String(cString: utf8String()!)
+        return NSString(utf8String: _dwPercentEncode(s) { set.contains($0) != 0 })
+    }
+    @objc public func stringByRemovingPercentEncoding() -> NSString? {
+        guard let d = _dwPercentDecode(String(cString: utf8String()!)) else { return nil }
+        return NSString(utf8String: d)
+    }
+    @objc public func stringByAddingPercentEscapesUsingEncoding(_ enc: Int) -> NSString? {
+        let s = String(cString: utf8String()!)
+        return NSString(utf8String: _dwPercentEncode(s) { b in
+            (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 45 || b == 46 || b == 95 || b == 126 || b == 47 || b == 58 || b == 63 || b == 38 || b == 61
+        })
+    }
+}
+
+extension String {
+    public func addingPercentEncoding(withAllowedCharacters set: NSCharacterSet) -> String? {
+        return _dwPercentEncode(self) { set.contains($0) != 0 }
+    }
+    public func removingPercentEncoding() -> String? {
+        return _dwPercentDecode(self)
+    }
+    public var isPercentEncoded: Bool { return false }
+}
+
+
+extension NSMutableSet {
+    @objc public func addObject(_ o: NSObject) { add(o) }
+    @objc public func removeObject(_ o: NSObject) {
+        let k = NSSet.keyOf(o)
+        items.removeAll { NSSet.keyOf($0) == k }
+    }
+    @objc public func removeAllObjects() { items.removeAll() }
+    @objc public func addObjectsFromArray(_ a: NSArray) {
+        for i in 0..<a.count() { if let o = a.objectAt(i) { add(o) } }
+    }
+    @objc public func setSet(_ other: NSSet) {
+        items = other.items
+    }
+    @objc public func unionSet(_ other: NSSet) {
+        for o in other.items { add(o) }
+    }
+    @objc public func minusSet(_ other: NSSet) {
+        let keys = other.items.map { NSSet.keyOf($0) }
+        items.removeAll { keys.contains(NSSet.keyOf($0)) }
+    }
+    @objc public func intersectSet(_ other: NSSet) {
+        let keys = other.items.map { NSSet.keyOf($0) }
+        items.removeAll { !keys.contains(NSSet.keyOf($0)) }
+    }
+}
+
+extension NSSet {
+    @objc public func allObjects() -> NSArray {
+        let a = NSArray()
+        for o in items { a.addObject(o) }
+        return a
+    }
+    @objc public func anyObject() -> NSObject? { return items.first }
+    @objc public func isEqualToSet(_ other: NSSet) -> Int32 {
+        if items.count != other.items.count { return 0 }
+        for o in items { if contains(o) == 0 { return 0 } }
+        return 1
+    }
+    @objc public func isSubsetOfSet(_ other: NSSet) -> Int32 {
+        for o in items { if other.contains(o) == 0 { return 0 } }
+        return 1
+    }
+}
+
