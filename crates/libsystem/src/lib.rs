@@ -13,6 +13,7 @@ mod libc_extra;
 mod fb_shims;
 mod input_shims;
 mod concurrency_shims;
+mod pthread_shim;
 mod vulkan_shims;
 pub mod fs_session;
 pub mod fs_shims;
@@ -157,11 +158,11 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::_remainderf => "_remainderf", libc_extra::_remainderl => "_remainderl",
         libc_extra::__Block_copy => "__Block_copy", libc_extra::__Block_release => "__Block_release",
         libc_extra::___udivti3 => "___udivti3", libc_extra::___umodti3 => "___umodti3", libc_extra::___divti3 => "___divti3", libc_extra::___modti3 => "___modti3",
-        libc_extra::__Unwind_Resume => "__Unwind_Resume", libc_extra::___gxx_personality_v0 => "___gxx_personality_v0",
         libc_extra::___cxa_guard_acquire => "___cxa_guard_acquire", libc_extra::___cxa_guard_release => "___cxa_guard_release",
         libc_extra::___cxa_demangle => "___cxa_demangle",
         libc_extra::__Znwm => "__Znwm", libc_extra::__Znam => "__Znam", libc_extra::__ZdlPvm => "__ZdlPvm", libc_extra::__ZdlPv => "__ZdlPv", libc_extra::__ZdaPv => "__ZdaPv",
     );
+    t.extend(pthread_shim::symbol_table());
     // variadic trampolines
     extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); fn dw_printf_tramp(); }
     t.push(("_fprintf", dw_fprintf_tramp as *const () as usize));

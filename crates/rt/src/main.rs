@@ -56,7 +56,16 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
         .chain(libs.iter().map(|l| (l.file.clone(), l.macho.clone(), l.slide)))
     {
         register_objc_classes(&file, &macho, slide);
+        register_unwind_image(&macho, slide);
     }
+
+    // Invoke +load on every registered class (after all classes are known,
+    // before dylib initializers and the main entry).
+    darwulator_objc::dw_objc_call_all_loads();
+
+    // Install the ObjC exception personality hooks (NSException EHTYPE class,
+    // +[NSException raise:format:]) once all images' classes are registered.
+    darwulator_objc::dw_objc_install_exceptions();
 
     // Run dylib initializers (dependency order) before the main entry.
     for lib in &libs {
@@ -66,6 +75,24 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     let entry = img.macho.entry.ok_or("no entry point")?;
     let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
     Ok(f())
+}
+
+/// Register an image's compact-unwind / eh_frame sections with the unwinder.
+fn register_unwind_image(macho: &darwulator_loader::MachO, slide: u64) {
+    let ui = macho.section("__TEXT", "__unwind_info");
+    let eh = macho.section("__TEXT", "__eh_frame");
+    let (uip, uil) = match ui {
+        Some(s) if s.size > 0 => ((s.addr + slide) as *const u8, s.size as usize),
+        _ => (std::ptr::null(), 0),
+    };
+    let (ehp, ehl) = match eh {
+        Some(s) if s.size > 0 => ((s.addr + slide) as *const u8, s.size as usize),
+        _ => (std::ptr::null(), 0),
+    };
+    let end = macho.segments.iter().map(|s| s.vmaddr + s.vmsize).max().unwrap_or(macho.base) + slide;
+    unsafe {
+        darwulator_objc::dw_register_unwind_image(macho.base as usize + slide as usize, end as usize, uip, uil, ehp, ehl);
+    }
 }
 
 /// Walk __objc_classlist and register each class's name -> class pointer.

@@ -42,6 +42,20 @@ fn base_name(name: &str) -> String {
     Path::new(name).file_name().and_then(|s| s.to_str()).unwrap_or(name).to_string()
 }
 
+/// Apple framework install names -> our replacement dylib names (for binaries
+/// built against the Apple SDK, e.g. ObjC/Clang-built apps).
+pub fn framework_alias(name: &str) -> Option<&'static str> {
+    if name.starts_with("/System/Library/Frameworks/Foundation.framework/") { return Some("libFoundation.dylib"); }
+    if name.starts_with("/System/Library/Frameworks/AppKit.framework/") { return Some("libAppKit.dylib"); }
+    if name.starts_with("/System/Library/Frameworks/CoreGraphics.framework/") { return Some("libCoreGraphics.dylib"); }
+    if name.starts_with("/System/Library/Frameworks/QuartzCore.framework/") { return Some("libQuartzCore.dylib"); }
+    if name.starts_with("/System/Library/Frameworks/SwiftUI.framework/") { return Some("libSwiftUI.dylib"); }
+    if name.starts_with("/System/Library/Frameworks/Metal.framework/") { return Some("libMetal.dylib"); }
+    if name.starts_with("/System/Library/Frameworks/Foundation.framework/") { return Some("libFoundation.dylib"); }
+    if name.starts_with("/System/Library/Frameworks/Observation.framework/") { return Some("libObservation.dylib"); }
+    None
+}
+
 /// Guest address-space backend (segment mapping / protection / copy).
 ///
 /// Separate from [`Host`] so the same loader/dyld runs over different memory
@@ -115,10 +129,17 @@ impl Host for VmmHost {
         std::fs::read(path).ok()
     }
     fn is_host_lib(&self, name: &str) -> bool {
+        if name.contains("CoreFoundation.framework") { return true; }
         let b = base_name(name);
         matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib" | "libc++.1.dylib" | "libc++abi.dylib")
     }
     fn find_lib(&self, name: &str) -> Option<String> {
+        if let Some(mapped) = framework_alias(name) {
+            for d in &self.lib_dirs {
+                let p = d.join(mapped);
+                if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+            }
+        }
         if let Some(rest) = name.strip_prefix("@rpath/").or_else(|| name.strip_prefix("@loader_path/")) {
             for d in &self.lib_dirs {
                 let p = d.join(rest);
@@ -201,10 +222,17 @@ impl Host for LinuxHost {
         std::fs::read(path).ok()
     }
     fn is_host_lib(&self, name: &str) -> bool {
+        if name.contains("CoreFoundation.framework") { return true; }
         let b = base_name(name);
         matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib" | "libc++.1.dylib" | "libc++abi.dylib")
     }
     fn find_lib(&self, name: &str) -> Option<String> {
+        if let Some(mapped) = framework_alias(name) {
+            for d in &self.lib_dirs {
+                let p = d.join(mapped);
+                if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+            }
+        }
         if let Some(rest) = name.strip_prefix("@rpath/").or_else(|| name.strip_prefix("@loader_path/")) {
             for d in &self.lib_dirs {
                 let p = d.join(rest);

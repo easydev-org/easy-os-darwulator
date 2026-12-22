@@ -750,3 +750,81 @@ lifecycle can be tested; the window server and Darwin syscall layer unlock
 real macOS binaries on easyos; the oracle suite locks in bidirectional parity.
 Each milestone lands independently with its own E2E so progress stays
 verifiable at every step.
+
+## P15 — Bidirectional ABI foundation (IN PROGRESS / core landed)
+
+### P15.1 ObjC runtime: exceptions, compact-unwind, +load, msgSend variants (DONE)
+- `crates/objc/src/unwind.rs` (new): full Itanium level-1 unwinder for
+  x86_64 Mach-O with **real `__TEXT,__unwind_info` compact-unwind parsing**
+  (first-level index, regular and compressed second-level pages, common/page
+  encodings, LSDA index, personality array) plus an RBP frame-pointer fallback;
+  x86_64 compact unwinding for RBP-frame and frameless (STACK_IMMD/STACK_IND)
+  encodings with register permutation decoding; LSDA parsing
+  (`__gcc_except_tab`: LPStart/TType/call-site/action/type tables, pcrel
+  indirect sdata4 type info); `___objc_personality_v0` matching
+  `_OBJC_EHTYPE_$_*` type infos against the thrown object's class chain;
+  `_Unwind_RaiseException`/`_Unwind_Resume`/`_objc_exception_throw`/
+  `_objc_exception_rethrow`/`_objc_begin_catch`/`_objc_end_catch`/
+  `_objc_terminate`/`_objc_retainAutorelease`; `_objc_ehtype_vtable` +
+  `_OBJC_EHTYPE_$_NSException`; `NSConstantString` class with
+  `length`/`UTF8String`/`class`/`retain`/`release`/`autorelease`/`copy`/
+  `isEqual:` and `___CFConstantStringClassReference`.
+- `+[NSException raise:format:]` installed as a varargs trampoline that builds
+  the exception object (`exceptionWithName:reason:userInfo:` -> Swift
+  `initWithName:reason:`), formats `%d %i %u %x %c %s %@ %%` with a real SysV
+  va_list, and raises with the caller's register state.
+- `objc_msgSend_stret`/`_fpret`/`_fpret2`/`Super2_stret`/`Super2_fpret` exported
+  as aliases of the general dispatch (x86_64 SysV sret is preserved by the
+  prologue).
+- `+load` invocation: `dw_objc_call_load`/`dw_objc_call_all_loads` called by
+  the runner after all images' classes are registered, before dylib
+  initializers and `main`.
+- Relative (small) method lists (`__TEXT,__objc_methlist`, entsize 12,
+  `METHOD_LIST_IS_RELATIVE`) supported: name field is a selref slot holding a
+  pointer to the selector C string, IMP is a pcrel offset.
+- Class/category registration walks every segment's `__objc_classlist`/
+  `__objc_catlist` (clang's older non-chained layout: isa@0, superclass@8).
+- Runner registers each image's `__unwind_info`/`__eh_frame` with the
+  unwinder; `crates/rt/src/main.rs` calls `dw_objc_install_exceptions()`.
+
+### P15.2 libsystem: real pthreads (DONE)
+- `crates/libsystem/src/pthread_shim.rs` (new): real `pthread_create`/`join`/
+  `detach`/`exit` backed by host pthreads (with a guest thread control block),
+  mutex init/destroy/lock/unlock/trylock/attr, cond init/destroy/wait/
+  timedwait/signal/broadcast/attr, semaphores, `pthread_once`, rwlock stubs.
+  Darwin static initializer signatures (`_PTHREAD_MUTEX_SIG_init` 0x32AAABA7,
+  `_PTHREAD_COND_SIG_init` 0x3CB0B1BB) are detected and re-initialized to
+  glibc's zero state on first use. `pthread_getspecific`/`setspecific` are now
+  per-host-thread (`thread_local!`), not global.
+
+### P15.3 dyld / loader (DONE)
+- `crates/dyld`: `framework_alias()` maps Apple framework install names
+  (`/System/Library/Frameworks/{Foundation,AppKit,CoreGraphics,QuartzCore,
+  SwiftUI,Metal,Observation}.framework/...`) onto our `lib*.dylib`;
+  `CoreFoundation.framework` is treated as a host lib. Apple-SDK-built clang
+  binaries now load our Foundation directly.
+
+### P15.4 Tests (DONE)
+- `tests/abi/`:
+  - `objc_exc.m` (clang + Apple SDK, `-fobjc-arc -fobjc-exceptions`):
+    `@autoreleasepool`, `[NSString stringWithUTF8String:]`, `+load`,
+    `@try/@catch/@finally`, `@throw`/rethrow to outer handler, sibling-class
+    catch fall-through, `+[NSException raise:format:]` with `%@`/`%d`.
+  - `pthread.m`: pthread_create + mutex + cond wait/signal + join.
+  - `abi_probe.swift`: L1 source-portability probe compiled+run against our
+    modules and `-typecheck`ed against the Apple SDK.
+  - `gen_symbolgraphs.sh` + `check_abi.py` + `baseline.json`: ABI surface gate
+    (9903 public symbols across ObjectiveC/Observation/CoreGraphics/
+    QuartzCore/Foundation/AppKit/SwiftUI/Metal; fails on removed/changed
+    declarations).
+  - `build.sh` rebuilds the Mach-Os with the Apple SDK.
+- Host E2E `tests/abi/run.sh` -> `PHASE15_ABI_PASS` (objc 9 lines + swift 5
+  lines + ABI surface pass); easyos `matrix.sh abi` -> `easyos/abi PASS`.
+- Full suites: host 60/60; `EASYOS_TESTS=1` 62/62 (easyos matrix 43/43 +
+  ring3 PASS).
+
+### P15 remaining
+- `dlopen`/`dlsym` for our own dylibs (currently stubs); `NSInvocation`/
+  `NSMethodSignature`; weak-reference zeroing on dealloc; C++ `__cxa_*`
+  personality/throw helpers; Swift module `.swiftinterface` ABI checks beyond
+  the symbol-graph surface gate.

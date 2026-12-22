@@ -17,6 +17,9 @@
 
 #![allow(non_snake_case)]
 
+mod unwind;
+pub use unwind::dw_register_unwind_image;
+
 use core::ffi::c_void;
 
 #[repr(C)]
@@ -47,6 +50,30 @@ struct ClassRO {
     ivars: *const u8,
     weak_ivar_layout: *const u8,
     base_properties: *const u8,
+}
+
+#[repr(C)]
+pub struct RawClassRO {
+    pub flags: u32,
+    pub instance_start: u32,
+    pub instance_size: u32,
+    pub reserved: u32,
+    pub ivar_layout: *const u8,
+    pub name: *const u8,
+    pub base_methods: *const MethodList,
+    pub base_protocols: *const u8,
+    pub ivars: *const u8,
+    pub weak_ivar_layout: *const u8,
+    pub base_properties: *const u8,
+}
+impl RawClassRO {
+    pub const fn zeroed() -> Self {
+        RawClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0,
+            ivar_layout: core::ptr::null(), name: core::ptr::null(),
+            base_methods: core::ptr::null(), base_protocols: core::ptr::null(),
+            ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(),
+            base_properties: core::ptr::null() }
+    }
 }
 
 #[repr(C)]
@@ -245,7 +272,9 @@ pub fn objc_init() {
         OBJC_METACLASS_NSOBJECT.superclass = cls;
         OBJC_METACLASS_NSOBJECT.data = (*meta).data;
     }
+    unwind::init_constant_string();
 }
+
 
 impl Clone for Class {
     fn clone(&self) -> Self {
@@ -286,17 +315,7 @@ pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize
         if !data.is_null() {
             let ml = (*data).base_methods;
             if !ml.is_null() {
-                let entsize = ((*ml).entsize_flags & !0xffff_0003) as usize;
-                if entsize >= 24 {
-                    let count = (*ml).count as usize;
-                    for i in 0..count.min(4096) {
-                        let m = (ml as *const u8).add(8 + i * entsize) as *const Method;
-                        let name = (*m).name;
-                        if !name.is_null() && cstr_eq(name, sel) {
-                            return Some((*m).imp);
-                        }
-                    }
-                }
+                if let Some(imp) = lookup_in_list(ml, sel) { return Some(imp); }
             }
         }
         cls = (*cls).superclass;
@@ -620,9 +639,36 @@ pub extern "C" fn dw_objc_register_category(cls: *const Class, methods: *const M
 
 fn lookup_in_list(ml: *const MethodList, sel: *const u8) -> Option<usize> {
     unsafe {
-        let entsize = ((*ml).entsize_flags & !0xffff_0003) as usize;
-        if entsize < 24 { return None; }
+        let flags = (*ml).entsize_flags;
+        let relative = (flags & 0x8000_0000) != 0;
+        let entsize = (flags & 0x0000_ffff) as usize;
         let count = (*ml).count as usize;
+        if relative {
+            // Relative (small) method list: 12-byte entries with int32
+            // offsets relative to the address of each field.
+            if entsize < 12 { return None; }
+            for i in 0..count.min(4096) {
+                let e = (ml as *const u8).add(8 + i * entsize);
+                let name_off = *(e as *const i32) as isize;
+                // Relative method lists store the name as a selref slot
+                // holding a pointer to the selector's C string.
+                let slot = e.offset(name_off) as *const u64;
+                let mut name = if !slot.is_null() && *slot > 0x10000 {
+                    *slot as *const u8
+                } else {
+                    slot as *const u8
+                };
+                if name.is_null() { continue; }
+                if !name.is_null() && cstr_eq(name, sel) {
+                    let imp_off = *(e.add(8) as *const i32) as isize;
+                    let imp = e.add(8).offset(imp_off) as usize;
+                    return Some(imp);
+                }
+            }
+            return None;
+        }
+        let entsize = (flags & !0xffff_0003) as usize;
+        if entsize < 24 { return None; }
         for i in 0..count.min(4096) {
             let m = (ml as *const u8).add(8 + i * entsize) as *const Method;
             let name = (*m).name;
@@ -876,6 +922,26 @@ core::arch::global_asm!(
     "pop rsi",
     "pop rdi",
     "jmp r11",
+
+    // x86_64 uses objc_msgSend for all argument/return classes; the
+    // _stret/_fpret symbols are exported for ABI completeness and alias the
+    // general entry point (SysV sret passes the hidden pointer in rdi, which
+    // our prologue preserves).
+    ".globl objc_msgSend_stret",
+    "objc_msgSend_stret:",
+    "jmp objc_msgSend",
+    ".globl objc_msgSend_fpret",
+    "objc_msgSend_fpret:",
+    "jmp objc_msgSend",
+    ".globl objc_msgSend_fpret2",
+    "objc_msgSend_fpret2:",
+    "jmp objc_msgSend",
+    ".globl objc_msgSendSuper2_stret",
+    "objc_msgSendSuper2_stret:",
+    "jmp objc_msgSendSuper2",
+    ".globl objc_msgSendSuper2_fpret",
+    "objc_msgSendSuper2_fpret:",
+    "jmp objc_msgSendSuper2",
 
     ".globl objc_msgSendSuper2",
     "objc_msgSendSuper2:",
@@ -1225,6 +1291,13 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     vec![
         ("_objc_msgSend", objc_msgSend_addr() as usize),
         ("_objc_msgSendSuper2", objc_msgSendSuper2_addr() as usize),
+        ("_objc_msgSend_stret", objc_msgSend_stret as *const () as usize),
+        ("_objc_msgSend_fpret", objc_msgSend_fpret as *const () as usize),
+        ("_objc_msgSend_fpret2", objc_msgSend_fpret2 as *const () as usize),
+        ("_objc_msgSendSuper2_stret", objc_msgSendSuper2_stret as *const () as usize),
+        ("_objc_msgSendSuper2_fpret", objc_msgSendSuper2_fpret as *const () as usize),
+        ("dw_objc_call_load", dw_objc_call_load as *const () as usize),
+        ("dw_objc_call_all_loads", dw_objc_call_all_loads as *const () as usize),
         ("_objc_alloc", objc_alloc as *const () as usize),
         ("_objc_allocWithZone", objc_allocWithZone as *const () as usize),
         ("_objc_opt_self", objc_opt_self as *const () as usize),
@@ -1309,12 +1382,72 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_sel_getName", _sel_getName as *const () as usize),
         ("_sel_registerName", _sel_registerName as *const () as usize),
         ("_sel_isEqual", _sel_isEqual as *const () as usize),
+        ("dw_objc_add_method", dw_objc_add_method as *const () as usize),
     ]
+    .into_iter()
+    .chain(unwind::symbol_table())
+    .collect()
+}
+
+/// Force-add (or replace) a method on a class/metaclass (used by the ObjC
+/// exception machinery to install +[NSException raise:format:]).
+#[no_mangle]
+pub extern "C" fn dw_objc_add_method(c: *const u8, sel: *const u8, imp: usize) -> i32 {
+    unsafe {
+        if c.is_null() || sel.is_null() || imp == 0 { return 0; }
+        let cls = (c as usize & !7usize) as *const Class;
+        if dyn_set(cls, sel, imp) { 1 } else { 0 }
+    }
+}
+
+/// Called by the runner after all images' classes are registered.
+#[no_mangle]
+pub extern "C" fn dw_objc_install_exceptions() {
+    unsafe {
+        let cls = objc_getClass(b"NSException\0".as_ptr());
+        if !cls.is_null() {
+            unwind::dw_objc_set_ehtype_class(cls as *const u8);
+        }
+    }
+    unwind::install_objc_exceptions();
 }
 
 extern "C" {
     fn objc_msgSend();
     fn objc_msgSendSuper2();
+    fn objc_msgSend_stret();
+    fn objc_msgSend_fpret();
+    fn objc_msgSend_fpret2();
+    fn objc_msgSendSuper2_stret();
+    fn objc_msgSendSuper2_fpret();
 }
 fn objc_msgSend_addr() -> *const () { objc_msgSend as *const () }
 fn objc_msgSendSuper2_addr() -> *const () { objc_msgSendSuper2 as *const () }
+
+/// Call `+load` on `cls` (if implemented) with self=class, _cmd="load".
+#[no_mangle]
+pub extern "C" fn dw_objc_call_load(cls: *const Class) {
+    unsafe {
+        if cls.is_null() { return; }
+        let meta = (*cls).isa;
+        let sel = b"load\0".as_ptr();
+        if let Some(imp) = lookup_method(meta, sel) {
+            let f: extern "C" fn(*const Class, *const u8) = core::mem::transmute(imp);
+            f(cls, sel);
+        }
+    }
+}
+
+/// Invoke +load on every registered class (once).
+#[no_mangle]
+pub extern "C" fn dw_objc_call_all_loads() {
+    static mut DONE: bool = false;
+    unsafe {
+        if DONE { return; }
+        DONE = true;
+        let n = CLASS_COUNT;
+        for i in 0..n {
+            dw_objc_call_load(CLASS_PTRS[i]);
+        }
+    }
+}

@@ -176,16 +176,23 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 // ---- dl ----
 
 
-// ---- pthread TLS ----
+// ---- pthread TLS (per-host-thread) ----
 
 const MAX_KEYS: usize = 512;
-static mut KEY_VALS: [usize; MAX_KEYS] = [0; MAX_KEYS];
+thread_local! {
+    static KEY_VALS: core::cell::RefCell<[usize; MAX_KEYS]> = const { core::cell::RefCell::new([0; MAX_KEYS]) };
+}
 #[no_mangle] pub extern "C" fn _pthread_self() -> usize { unsafe { pthread_self() } }
 #[no_mangle] pub extern "C" fn _pthread_getspecific(key: u32) -> usize {
-    if (key as usize) < MAX_KEYS { unsafe { KEY_VALS[key as usize] } } else { 0 }
+    if (key as usize) < MAX_KEYS {
+        KEY_VALS.with(|k| k.borrow()[key as usize])
+    } else { 0 }
 }
 #[no_mangle] pub extern "C" fn _pthread_setspecific(key: u32, v: usize) -> i32 {
-    if (key as usize) < MAX_KEYS { unsafe { KEY_VALS[key as usize] = v; } 0 } else { -1 }
+    if (key as usize) < MAX_KEYS {
+        KEY_VALS.with(|k| { k.borrow_mut()[key as usize] = v; });
+        0
+    } else { -1 }
 }
 #[no_mangle] pub extern "C" fn _pthread_key_init_np(_key: u32, _destructor: usize) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _pthread_get_stackaddr_np(_p: usize) -> *mut u8 {
@@ -310,8 +317,6 @@ unsafe fn block_is_heap(b: *const BlockHeader) -> bool {
 #[no_mangle] pub extern "C" fn ___umodti3(a: u128, b: u128) -> u128 { a % b }
 #[no_mangle] pub extern "C" fn ___divti3(a: i128, b: i128) -> i128 { a / b }
 #[no_mangle] pub extern "C" fn ___modti3(a: i128, b: i128) -> i128 { a % b }
-#[no_mangle] pub extern "C" fn __Unwind_Resume() -> ! { unsafe { abort() } }
-#[no_mangle] pub extern "C" fn ___gxx_personality_v0() -> i32 { 0 }
 #[no_mangle] pub extern "C" fn ___cxa_guard_acquire(_g: *mut u8) -> i32 { 1 }
 #[no_mangle] pub extern "C" fn ___cxa_guard_release(_g: *mut u8) {}
 #[no_mangle] pub extern "C" fn ___cxa_demangle(_s: *const u8, _buf: *mut u8, _n: *mut usize, _st: *mut i32) -> *mut u8 { core::ptr::null_mut() }
