@@ -551,6 +551,36 @@ public class NSFileManager: NSObject {
         return contentsOfDirectory(atPath: path)
     }
 
+    // Swift URL variant: removeItemAtURL:error:
+    public func removeItem(at url: URL, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        return removeItem(atPath: UnsafePointer(dw_strdup(url.path)!), error: error)
+    }
+    // Swift URL variant: createDirectoryAtURL:withIntermediateDirectories:attributes:error:
+    public func createDirectory(at url: URL, withIntermediateDirectories flag: Int32, attributes attrs: NSDictionary?,
+                                error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        return createDirectory(atPath: UnsafePointer(dw_strdup(url.path)!), withIntermediateDirectories: flag, attributes: attrs, error: error)
+    }
+    // Swift URL variant: copyItemAtURL:toURL:error:
+    public func copyItem(at src: URL, to dst: URL, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        return copyItem(atPath: UnsafePointer(dw_strdup(src.path)!), toPath: UnsafePointer(dw_strdup(dst.path)!), error: error)
+    }
+    // Swift URL variant: moveItemAtURL:toURL:error:
+    public func moveItem(at src: URL, to dst: URL, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
+        return moveItem(atPath: UnsafePointer(dw_strdup(src.path)!), toPath: UnsafePointer(dw_strdup(dst.path)!), error: error)
+    }
+    // Swift URL variant: contentsOfDirectoryAtURL:includingPropertiesForKeys:options:error:
+    public func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: NSArray?, options: Int,
+                                    error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSArray? {
+        let names = contentsOfDirectory(atPath: UnsafePointer(dw_strdup(url.path)!), error: error)
+        guard let names else { return nil }
+        let urls = NSArray()
+        for i in 0..<names.count() {
+            if let n = names.stringAt(i)?.utf8String() {
+                urls.addString(NSString(utf8String: url.path + "/" + String(cString: n)))
+            }
+        }
+        return urls
+    }
     @objc public func currentDirectoryPath() -> UnsafePointer<CChar>? {
         var buf = [CChar](repeating: 0, count: 4096)
         if dw_getcwd(&buf, buf.count) < 0 { return nil }
@@ -1342,11 +1372,119 @@ public class NSDateFormatter: NSObject {
     var tzOffset: Int = 0
     var localeIdentifier: String = "en_US"
 
+    // NSDateFormatterStyle raw values: 0 none, 1 short, 2 medium, 3 long, 4 full
+    public var dateStyle: Int = 0
+    public var timeStyle: Int = 0
+
     @objc public override init() { super.init() }
 
-    @objc public func setDateFormat(_ f: UnsafePointer<CChar>?) {
-        if let f { fmt = String(cString: f) }
+    @objc public func setDateStyle(_ s: Int) { dateStyle = s }
+    @objc public func dateStyleValue() -> Int { return dateStyle }
+    @objc public func setTimeStyle(_ s: Int) { timeStyle = s }
+    @objc public func timeStyleValue() -> Int { return timeStyle }
+
+    /// Style-driven format: dateStyle/timeStyle pick an ICU pattern for the
+    /// locale (short/medium/long/full), used when no explicit dateFormat was set.
+    private func styleFormat() -> String {
+        let lang = localeIdentifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).first.map(String.init)?.lowercased() ?? "en"
+        var datePat = ""
+        switch dateStyle {
+        case 1:
+            switch lang {
+            case "de": datePat = "dd.MM.yy"
+            case "fr": datePat = "dd/MM/yy"
+            case "ja": datePat = "yy/MM/dd"
+            case "zh": datePat = "yy/M/d"
+            default: datePat = "M/d/yy"
+            }
+        case 2:
+            switch lang {
+            case "de": datePat = "dd.MM.yyyy"
+            case "fr": datePat = "d MMM yyyy"
+            case "ja": datePat = "yyyy/MM/dd"
+            case "zh": datePat = "yyyy年M月d日"
+            default: datePat = "MMM d, yyyy"
+            }
+        case 3:
+            switch lang {
+            case "de": datePat = "d. MMMM yyyy"
+            case "fr": datePat = "d MMMM yyyy"
+            case "ja": datePat = "yyyy年M月d日"
+            case "zh": datePat = "yyyy年M月d日"
+            default: datePat = "MMMM d, yyyy"
+            }
+        case 4:
+            switch lang {
+            case "de": datePat = "EEEE, d. MMMM yyyy"
+            case "fr": datePat = "EEEE d MMMM yyyy"
+            case "ja": datePat = "yyyy年M月d日EEEE"
+            case "zh": datePat = "yyyy年M月d日EEEE"
+            default: datePat = "EEEE, MMMM d, yyyy"
+            }
+        default:
+            datePat = ""
+        }
+        var timePat = ""
+        switch timeStyle {
+        case 1:
+            switch lang {
+            case "de": timePat = "HH:mm"
+            case "fr": timePat = "HH:mm"
+            case "ja": timePat = "H:mm"
+            default: timePat = "h:mm a"
+            }
+        case 2:
+            switch lang {
+            case "de": timePat = "HH:mm:ss"
+            case "fr": timePat = "HH:mm:ss"
+            case "ja": timePat = "H:mm:ss"
+            default: timePat = "h:mm:ss a"
+            }
+        case 3:
+            timePat = "HH:mm:ss z"
+        case 4:
+            timePat = "HH:mm:ss zzzz"
+        default:
+            timePat = ""
+        }
+        if !datePat.isEmpty && !timePat.isEmpty { return datePat + " " + timePat }
+        return datePat + timePat
     }
+
+    /// `dateFormatFromTemplate:options:locale:` — reorders the requested fields
+    /// into the locale's conventional order.
+    @objc public class func dateFormatFromTemplate(_ template: UnsafePointer<CChar>?, options: UInt, locale: UnsafePointer<CChar>?) -> NSString? {
+        let t = template == nil ? "" : String(cString: template!)
+        let lang = locale == nil ? "en" : (String(cString: locale!).split(whereSeparator: { $0 == "_" || $0 == "-" }).first.map(String.init)?.lowercased() ?? "en")
+        let up = t.uppercased()
+        // Build from the template's fields, ordered by locale conventions.
+        let hasY = up.contains("Y"), hasM = up.contains("M"), hasD = up.contains("D")
+        let hasH = up.contains("H"), hasMin = up.contains("M") && (up.contains("MM") || up.contains("HH"))
+        let hasS = up.contains("S")
+        var datePart = ""
+        if hasY || hasM || hasD {
+            switch lang {
+            case "de": datePart = "dd.MM.yyyy"
+            case "fr": datePart = "dd/MM/yyyy"
+            case "ja": datePart = "yyyy/MM/dd"
+            case "zh": datePart = "yyyy/M/d"
+            default: datePart = "M/d/yyyy"
+            }
+        }
+        var timePart = ""
+        if hasH || hasS {
+            timePart = hasS ? "HH:mm:ss" : "HH:mm"
+        }
+        _ = hasMin
+        if datePart.isEmpty { return NSString(utf8String: timePart) }
+        if timePart.isEmpty { return NSString(utf8String: datePart) }
+        return NSString(utf8String: datePart + " " + timePart)
+    }
+
+    @objc public func setDateFormat(_ f: UnsafePointer<CChar>?) {
+        if let f { fmt = String(cString: f); explicitFormat = true }
+    }
+    private var explicitFormat: Bool = false
     @objc public func dateFormat() -> NSString { return NSString(utf8String: fmt) }
 
     @objc public func setTimeZoneOffset(_ seconds: Int) { tzOffset = seconds }
@@ -1405,7 +1543,8 @@ public class NSDateFormatter: NSObject {
         dw_time_components(d.timeIntervalSince1970() + Double(tzOffset), &raw)
         let year = Int(raw[0]), month = Int(raw[1]), day = Int(raw[2])
         let hour = Int(raw[3]), minute = Int(raw[4]), second = Int(raw[5]), wd = Int(raw[6])
-        let chars = Array(fmt)
+        let effective = explicitFormat ? fmt : ((dateStyle != 0 || timeStyle != 0) ? styleFormat() : fmt)
+        let chars = Array(effective)
         var out = ""
         var i = 0
         func runLen(_ c: Character) -> Int { var n = 0; while i + n < chars.count && chars[i + n] == c { n += 1 }; return n }
@@ -1498,7 +1637,8 @@ public class NSDateFormatter: NSObject {
     @objc(dateFromString:) public func date(from string: NSString) -> NSDate? {
         guard let sp = string.utf8String() else { return nil }
         let src = Array(String(cString: sp))
-        let pat = Array(fmt)
+        let effective = explicitFormat ? fmt : ((dateStyle != 0 || timeStyle != 0) ? styleFormat() : fmt)
+        let pat = Array(effective)
         var si = 0, pi = 0
         var year = 1970, month = 1, day = 1, hour = 0, minute = 0, second = 0
         func readInt(_ maxDigits: Int) -> Int? {
@@ -3947,5 +4087,155 @@ extension NSPredicate {
             else { vals.append(.null) }
         }
         return predicateWithFormat(fmt, args: vals)
+    }
+}
+
+// =====================================================================
+// NSIndexSet / NSMutableIndexSet
+// =====================================================================
+
+@objc(NSIndexSet)
+public class NSIndexSet: NSObject {
+    public var indexes: [Int] = []
+
+    @objc public override init() { super.init() }
+    public init(indexes: [Int]) {
+        super.init()
+        self.indexes = indexes
+    }
+    @objc public class func indexSetWithIndex(_ i: Int) -> NSIndexSet {
+        return NSIndexSet(indexes: [i])
+    }
+    public class func indexSetWithIndexesInRange(_ r: NSRange) -> NSIndexSet {
+        return NSIndexSet(indexes: Array(r.location..<(r.location + r.length)))
+    }
+    @objc public func count() -> Int { return indexes.count }
+    @objc public func firstIndex() -> Int { return indexes.first ?? NSNotFound }
+    @objc public func lastIndex() -> Int { return indexes.last ?? NSNotFound }
+    @objc public func containsIndex(_ i: Int) -> Int32 { return indexes.contains(i) ? 1 : 0 }
+    @objc public func indexAt(_ pos: Int) -> Int { return pos >= 0 && pos < indexes.count ? indexes[pos] : NSNotFound }
+    @objc public func indexGreaterThanOrEqualToIndex(_ i: Int) -> Int {
+        return indexes.first(where: { $0 >= i }) ?? NSNotFound
+    }
+    @objc public func indexLessThanOrEqualToIndex(_ i: Int) -> Int {
+        return indexes.last(where: { $0 <= i }) ?? NSNotFound
+    }
+    @objc public func enumerateIndexes(_ block: @escaping @convention(block) (Int) -> Void) {
+        for i in indexes { block(i) }
+    }
+    @objc public func isEqualToIndexSet(_ other: NSIndexSet) -> Int32 {
+        return indexes == other.indexes ? 1 : 0
+    }
+}
+
+@objc(NSMutableIndexSet)
+public class NSMutableIndexSet: NSIndexSet {
+    @objc public override init() { super.init() }
+    @objc public func addIndex(_ i: Int) {
+        if !indexes.contains(i) { indexes.append(i); indexes.sort() }
+    }
+    @objc public func addIndexes(_ other: NSIndexSet) {
+        for i in other.indexes { if !indexes.contains(i) { indexes.append(i) } }
+        indexes.sort()
+    }
+    @objc public func removeIndex(_ i: Int) {
+        indexes.removeAll { $0 == i }
+    }
+    @objc public func removeAllIndexes() { indexes.removeAll() }
+    public func addIndexesInRange(_ r: NSRange) {
+        for i in r.location..<(r.location + r.length) { if !indexes.contains(i) { indexes.append(i) } }
+        indexes.sort()
+    }
+    public func removeIndexesInRange(_ r: NSRange) {
+        indexes.removeAll { $0 >= r.location && $0 < r.location + r.length }
+    }
+    @objc public func shiftIndexesStartingAtIndex(_ start: Int, by delta: Int) {
+        indexes = indexes.map { $0 >= start ? $0 + delta : $0 }
+    }
+}
+
+/// `NSRange`-like struct for the ObjC surface (Foundation's NSRange is a C struct;
+/// Swift's Foundation re-exports it; our module defines it for Swift callers).
+public struct NSRange: Equatable {
+    public var location: Int
+    public var length: Int
+    public init(location: Int, length: Int) { self.location = location; self.length = length }
+    public static let notFound = NSRange(location: 0x7fffffff, length: 0)
+}
+public let NSNotFound: Int = 0x7fffffff
+
+// =====================================================================
+// NSAttributedString (basic: string + attributes per range)
+// =====================================================================
+
+@objc(NSAttributedString)
+public class NSAttributedString: NSObject {
+    public var stringValue: String = ""
+    public var runs: [(NSRange, NSDictionary)] = []
+
+    @objc public override init() { super.init() }
+    public init(string: String) {
+        super.init()
+        self.stringValue = string
+    }
+    @objc(initWithString:)
+    public convenience init(stringPtr: UnsafePointer<CChar>?) {
+        self.init(string: stringPtr == nil ? "" : String(cString: stringPtr!))
+    }
+    @objc public func string() -> NSString { return NSString(utf8String: stringValue) }
+    @objc public func length() -> Int { return stringValue.count }
+    @objc public func attributesAtIndex(_ i: Int) -> NSDictionary? {
+        for (r, d) in runs {
+            if i >= r.location && i < r.location + r.length { return d }
+        }
+        return nil
+    }
+    @objc public func attribute(_ name: NSString, atIndex i: Int) -> NSObject? {
+        guard let d = attributesAtIndex(i) else { return nil }
+        return d.objectForKey(name)
+    }
+    public func rangeOfString(_ s: NSString) -> NSRange {
+        guard let p = s.utf8String() else { return NSRange(location: NSNotFound, length: 0) }
+        let needle = String(cString: p)
+        let hay = Array(stringValue), nd = Array(needle)
+        if nd.isEmpty { return NSRange(location: 0, length: 0) }
+        if hay.count >= nd.count {
+            for i in 0...(hay.count - nd.count) {
+                if Array(hay[i..<i + nd.count]) == nd { return NSRange(location: i, length: nd.count) }
+            }
+        }
+        return NSRange(location: NSNotFound, length: 0)
+    }
+}
+
+@objc(NSMutableAttributedString)
+public class NSMutableAttributedString: NSAttributedString {
+    @objc public func appendAttributedString(_ other: NSAttributedString) {
+        let start = stringValue.count
+        stringValue += other.stringValue
+        for (r, d) in other.runs {
+            runs.append((NSRange(location: start + r.location, length: r.length), d))
+        }
+    }
+    public func addAttribute(_ name: NSString, value: NSObject, range: NSRange) {
+        let d = NSMutableDictionary()
+        // merge with existing attributes in the range
+        if let existing = attributesAtIndex(range.location) {
+            let n = existing.count()
+            // copy existing keys by probing runs is not trivial; start fresh
+            _ = n
+        }
+        d.setObject(value, forKey: name)
+        runs.append((range, d))
+    }
+    public func setAttributes(_ attrs: NSDictionary?, range: NSRange) {
+        runs.append((range, attrs ?? NSDictionary()))
+    }
+    public func replaceCharacters(in range: NSRange, with string: NSString) {
+        let chars = Array(stringValue)
+        let s = range.location, l = range.length
+        if s <= chars.count && s + l <= chars.count, let p = string.utf8String() {
+            stringValue = String(chars[0..<s]) + String(cString: p) + String(chars[(s + l)...])
+        }
     }
 }

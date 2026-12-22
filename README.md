@@ -218,3 +218,17 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   min/max fraction digits, numberFromString parsing. Test:
   `tests/foundation/predicate/run.sh` -> `PHASE1_PREDICATE_PASS`.
 * `tests/run_all.sh`: 32 tests.
+
+* **NSDateFormatter** style-based formatting (`setDateStyle`/`setTimeStyle`
+  short/medium/long/full per locale, used when no explicit dateFormat is set) and
+  `dateFormatFromTemplate(_:options:locale:)`. **NSFileManager** Swift URL
+  error-out variants (remove/createDirectory/copy/move/contentsOfDirectory with
+  URL + NSError**). **NSIndexSet / NSMutableIndexSet** (with, firstIndex,
+  lastIndex, containsIndex, indexAt, indexGreaterThanOrEqualToIndex,
+  indexLessThanOrEqualToIndex, enumerateIndexes, addIndexes/removeIndexes/
+  addIndexesInRange/removeIndexesInRange/shiftIndexesStartingAtIndex,
+  isEqualToIndexSet). **NSAttributedString / NSMutableAttributedString**
+  (string/length/attributesAtIndex/attribute/rangeOfString, appendAttributedString,
+  addAttribute/setAttributes, replaceCharacters). Test:
+  `tests/foundation/style/run.sh` -> `PHASE1_STYLE_PASS`.
+* `tests/run_all.sh`: 33 tests.
