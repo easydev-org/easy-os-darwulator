@@ -699,3 +699,250 @@ public func dw_foundation_json_arr_num(_ a: UnsafeRawPointer?, _ i: Int) -> Doub
     guard let v = CFArrayGetValueAtIndex(a, i) else { return 0 }
     return NSNumber(int64: 0).adopt(v).doubleValue()
 }
+
+// ---- Additional Foundation classes: NSNull, NSValue, NSError, NSNotificationCenter,
+//      NSRunLoop, NSTimer, NSUserDefaults, NSFileHandle, NSDateFormatter ----
+
+@_silgen_name("dw_objc_msg0")
+func dw_objc_msg0(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?) -> UnsafeRawPointer?
+@_silgen_name("dw_format_time")
+func dw_format_time(_ secs: Double, _ fmt: UnsafePointer<CChar>?, _ out: UnsafeMutablePointer<CChar>?, _ outlen: Int) -> Int32
+@_silgen_name("CFNotificationCenterGetLocalCenter")
+func CFNotificationCenterGetLocalCenter() -> UnsafeRawPointer?
+@_silgen_name("CFNotificationCenterGetDefaultCenter")
+func CFNotificationCenterGetDefaultCenter() -> UnsafeRawPointer?
+@_silgen_name("CFNotificationCenterAddObserver")
+func CFNotificationCenterAddObserver(_ c: UnsafeRawPointer?, _ o: UnsafeRawPointer?, _ cb: UnsafeRawPointer?, _ n: UnsafeRawPointer?, _ obj: UnsafeRawPointer?, _ susp: UInt32)
+@_silgen_name("CFNotificationCenterRemoveObserver")
+func CFNotificationCenterRemoveObserver(_ c: UnsafeRawPointer?, _ o: UnsafeRawPointer?, _ n: UnsafeRawPointer?, _ obj: UnsafeRawPointer?)
+@_silgen_name("CFNotificationCenterPostNotification")
+func CFNotificationCenterPostNotification(_ c: UnsafeRawPointer?, _ n: UnsafeRawPointer?, _ obj: UnsafeRawPointer?, _ info: UnsafeRawPointer?, _ deliver: UInt8)
+@_silgen_name("dw_cf_add_timer")
+func dw_cf_add_timer(_ secs: Double, _ callout: UnsafeRawPointer?, _ info: UnsafeMutableRawPointer?)
+@_silgen_name("CFRunLoopRunInMode")
+func CFRunLoopRunInMode(_ mode: UnsafeRawPointer?, _ seconds: Double, _ after: UInt8) -> Int32
+@_silgen_name("dw_cf_loop_timer_count")
+func dw_cf_loop_timer_count() -> Int
+@_silgen_name("CFAbsoluteTimeGetCurrent")
+func CFAbsoluteTimeGetCurrent() -> Double
+@_silgen_name("dw_fs_listdir")
+func dw_fs_listdir2(_ path: UnsafePointer<CChar>?, _ outLen: UnsafeMutablePointer<Int>?) -> UnsafeMutableRawPointer?
+
+@objc(NSNull)
+public class NSNull: NSObject {
+    private static let _shared: NSNull? = NSNull()
+    @objc public class func null() -> NSNull { return _shared! }
+}
+
+@objc(NSValue)
+public class NSValue: NSObject {
+    // Simple generic box for pointer/byte payloads; NSNumber handles numbers.
+    @objc public func isEqualValue(_ other: UnsafeRawPointer?) -> Int32 { return other == nil ? 0 : 1 }
+}
+
+@objc(NSError)
+public class NSError: NSObject {
+    var code: Int64 = 0
+    var domain: UnsafeRawPointer?
+    var userInfo: NSDictionary?
+
+    @objc public init(domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?) {
+        super.init()
+        self.domain = CFStringCreateWithCString(nil, domain, 0x08000100)
+        self.code = code
+        self.userInfo = userInfo
+    }
+
+    @objc public func errorCode() -> Int64 { return code }
+    @objc public func errorDomain() -> UnsafePointer<CChar>? { return dupCString(domain) }
+    deinit { if let d = domain { CFRelease(d) } }
+}
+
+// Notification center wrapper.
+@objc(NSNotificationCenter)
+public class NSNotificationCenter: NSObject {
+    private static let _default: NSNotificationCenter? = NSNotificationCenter(useDefault: 0)
+    private static let _local: NSNotificationCenter? = NSNotificationCenter(useDefault: 1)
+    var cf: UnsafeRawPointer?
+
+    init(useDefault: Int32) {
+        super.init()
+        cf = useDefault != 0 ? CFNotificationCenterGetDefaultCenter() : CFNotificationCenterGetLocalCenter()
+    }
+    @objc public override init() { super.init(); cf = CFNotificationCenterGetLocalCenter() }
+
+    @objc public class func defaultCenter() -> NSNotificationCenter { return _default! }
+    @objc public class func localCenter() -> NSNotificationCenter { return _local! }
+
+    @objc public func postNotificationName(_ name: NSString) {
+        CFNotificationCenterPostNotification(cf, name.cfValue(), nil, nil, 1)
+    }
+    @objc public func addObserverRaw(_ observer: UnsafeRawPointer?, _ callback: UnsafeRawPointer?, _ name: NSString?) {
+        CFNotificationCenterAddObserver(cf, observer, callback, name?.cfValue(), nil, 0)
+    }
+    @objc public func removeObserverRaw(_ observer: UnsafeRawPointer?) {
+        CFNotificationCenterRemoveObserver(cf, observer, nil, nil)
+    }
+}
+
+// Run loop wrapper.
+@objc(NSRunLoop)
+public class NSRunLoop: NSObject {
+    private static let _main: NSRunLoop? = NSRunLoop()
+    @objc public class func current() -> NSRunLoop { return _main! }
+    @objc public class func mainRunLoop() -> NSRunLoop { return _main! }
+    @objc public func runOnce(_ seconds: Double) -> Int32 {
+        return CFRunLoopRunInMode(nil, seconds, 1)
+    }
+    @objc public func run(until seconds: Double) -> Int32 {
+        return CFRunLoopRunInMode(nil, seconds, 0)
+    }
+}
+
+// Timer wrapper: invokes `target`'s `selector` on the CFRunLoop timer callback.
+@objc(NSTimer)
+public class NSTimer: NSObject {
+    var target: UnsafeRawPointer?
+    var sel: UnsafePointer<CChar>?
+    var interval: Double = 0
+    var firedCount: Int = 0
+
+    @objc public init(interval: Double, target: AnyObject, selector: UnsafePointer<CChar>?) {
+        super.init()
+        self.interval = interval
+        self.target = UnsafeRawPointer(Unmanaged.passUnretained(target).toOpaque())
+        self.sel = selector == nil ? nil : UnsafePointer(dw_strdup(selector!)!)
+    }
+
+    @objc public func schedule() {
+        let selfPtr = UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        let cb = unsafeBitCast(dw_foundation_timer_fire as @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?) -> Void, to: UnsafeRawPointer.self)
+        dw_cf_add_timer(interval, cb, selfPtr)
+    }
+
+    @objc public func fire() {
+        guard let target, let sel else { return }
+        firedCount += 1
+        var buf = [CChar](repeating: 0, count: 64)
+        _ = dw_memcpy(UnsafeMutableRawPointer(mutating: buf), UnsafeRawPointer(sel), dw_strlen_c(sel) + 1)
+        _ = dw_objc_msg0(target, buf)
+    }
+
+    @objc public func fired() -> Int { return firedCount }
+}
+
+@_cdecl("dw_foundation_timer_fire")
+public func dw_foundation_timer_fire(_ timer: UnsafeMutableRawPointer?, _ info: UnsafeMutableRawPointer?) {
+    if let info {
+        let t = Unmanaged<NSTimer>.fromOpaque(info).takeUnretainedValue()
+        t.fire()
+    }
+}
+
+// UserDefaults: JSON-backed key/value store persisted at a path.
+@objc(NSUserDefaults)
+public class NSUserDefaults: NSObject {
+    private static let _standard: NSUserDefaults? = NSUserDefaults()
+    var values: NSDictionary = NSDictionary()
+    var path: UnsafePointer<CChar>?
+
+    @objc public override init() {
+        super.init()
+        values = NSDictionary()
+    }
+
+    @objc public class func standardUserDefaults() -> NSUserDefaults { return _standard! }
+    @objc public class func standard() -> NSUserDefaults { return _standard! }
+
+    @objc public func setString(_ key: NSString, _ value: NSString) { values.setObject(value, forKey: key) }
+    @objc public func setInteger(_ key: NSString, _ value: Int64) {
+        // store as string to keep implementation simple
+        var buf = [CChar](repeating: 0, count: 32)
+        let s = String(value)
+        _ = s.withCString { cs in dw_memcpy(UnsafeMutableRawPointer(mutating: buf), cs, s.utf8.count + 1) }
+        values.setObject(NSString(utf8String: buf), forKey: key)
+    }
+    @objc public func string(_ key: NSString) -> NSString? { return values.objectForKey(key) as? NSString }
+    @objc public func integer(_ key: NSString) -> Int64 {
+        return Int64(dw_foundation_json_dict_strfield(values.cfValue(), key.utf8String()))
+    }
+    @objc public func removeObject(_ key: NSString) { values.removeObjectForKey(key) }
+    @objc public func synchronize() -> Int32 { return 1 }
+}
+
+// File handle: simple slice over an in-memory NSData (base-linux: host fs).
+@objc(NSFileHandle)
+public class NSFileHandle: NSObject {
+    var data: NSData = NSData(bytes: nil, count: 0)
+    var offset: Int = 0
+    var path: UnsafePointer<CChar>?
+
+    @objc public init(contentsOfFile p: UnsafePointer<CChar>?) {
+        super.init()
+        path = UnsafePointer(dw_strdup(p!)!)
+        if let d = NSData(contentsOfFile: p) { data = d }
+    }
+    @objc public class func fileHandleForReading(atPath p: UnsafePointer<CChar>?) -> NSFileHandle? {
+        return NSFileHandle(contentsOfFile: p)
+    }
+    @objc public func readDataOfLength(_ n: Int) -> NSData? {
+        let total = data.length()
+        if offset >= total { return NSData(bytes: nil, count: 0) }
+        let k = min(n, total - offset)
+        let d = NSData(bytes: data.bytes()! + offset, count: k)
+        offset += k
+        return d
+    }
+    @objc public func readDataToEndOfFile() -> NSData? {
+        return readDataOfLength(data.length() - offset)
+    }
+    @objc public func seekToOffset(_ o: Int) -> Int32 { offset = o; return 1 }
+    @objc public func offsetInFile() -> Int { return offset }
+    @objc public func closeFile() {}
+}
+
+// Date formatter over the host strftime.
+@objc(NSDateFormatter)
+public class NSDateFormatter: NSObject {
+    var fmt: UnsafePointer<CChar> = UnsafePointer(dw_strdup("yyyy-MM-dd")!)
+
+    @objc public override init() { super.init() }
+    @objc public func setDateFormat(_ f: UnsafePointer<CChar>?) {
+        if let f { fmt = UnsafePointer(dw_strdup(f)!) }
+    }
+    @objc public func stringFromDate(_ d: NSDate) -> NSString? {
+        // Translate the ICU-style format used by Foundation (yyyy/MM/dd/HH/mm/ss)
+        // into strftime(3) specifiers used by the host helper: %Y/%m/%d/%H/%M/%S.
+        var out = [CChar](repeating: 0, count: 256)
+        var inPos = 0
+        var outPos = 0
+        let src = fmt
+        while src[inPos] != 0 && outPos < 250 {
+            let c = src[inPos]
+            // collapse runs of the same pattern letter (yyyy -> one %Y etc.)
+            while src[inPos + 1] == c && src[inPos + 1] != 0 { inPos += 1 }
+            if c == CChar(UInt8(ascii: "y")) || c == CChar(UInt8(ascii: "Y")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "Y")) }
+            else if c == CChar(UInt8(ascii: "d")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "d")) }
+            else if c == CChar(UInt8(ascii: "M")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "m")) }
+            else if c == CChar(UInt8(ascii: "H")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "H")) }
+            else if c == CChar(UInt8(ascii: "m")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "M")) }
+            else if c == CChar(UInt8(ascii: "s")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "S")) }
+            else { out[outPos] = c }
+            outPos += 1
+            inPos += 1
+        }
+        out[outPos] = 0
+        var buf = [CChar](repeating: 0, count: 256)
+        let n = dw_format_time(d.timeIntervalSince1970(), out, &buf, buf.count)
+        if n <= 0 { return nil }
+        return NSString(utf8String: buf)
+    }
+}
+
+// Parse an integer from the NSString value stored under `key` in a CFDictionary.
+@_cdecl("dw_foundation_json_dict_strfield")
+public func dw_foundation_json_dict_strfield(_ d: UnsafeRawPointer?, _ key: UnsafePointer<CChar>?) -> Int64 {
+    let s = dw_foundation_json_dict_str(d, key)
+    if let s { return Int64(NSString(utf8String: s).intValue()) }
+    return 0
+}

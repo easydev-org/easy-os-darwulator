@@ -120,6 +120,25 @@ fn to_malloc(data: &[u8], out_len: *mut usize) -> *mut u8 {
     }
 }
 
+
+// ---- time formatting ----
+
+extern "C" {
+    fn localtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
+    fn strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize;
+}
+
+/// Format a Unix timestamp with a strftime(3) format string into `out`
+/// (NUL-terminated). Returns the written length or -1.
+#[no_mangle] pub unsafe extern "C" fn dw_format_time(secs: f64, fmt: *const u8, out: *mut u8, outlen: usize) -> i32 {
+    if fmt.is_null() || out.is_null() || outlen == 0 { return -1; }
+    let t = secs as i64;
+    let mut tm = [0u8; 128];
+    if localtime_r(&t, tm.as_mut_ptr()).is_null() { return -1; }
+    let n = strftime(out, outlen, fmt, tm.as_ptr());
+    n as i32
+}
+
 #[no_mangle] pub extern "C" fn dw_fs_free(p: *mut u8) { if !p.is_null() { unsafe { free(p); } } }
 #[no_mangle] pub extern "C" fn dw_malloc(n: usize) -> *mut u8 { unsafe { malloc(n) } }
 #[no_mangle] pub extern "C" fn dw_memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { unsafe { memcpy(d, s, n) } }
@@ -146,5 +165,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_malloc", dw_malloc as *const () as usize),
         ("dw_memcpy", dw_memcpy as *const () as usize),
         ("dw_strlen", dw_strlen as *const () as usize),
+        ("dw_format_time", dw_format_time as *const () as usize),
     ]
 }

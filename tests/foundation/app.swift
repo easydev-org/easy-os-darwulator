@@ -13,6 +13,24 @@ func iv(_ sel: String, _ obj: AnyObject) -> Int {
     }
 }
 
+var noteCbCount = 0
+@_silgen_name("CFAbsoluteTimeGetCurrent")
+func CFAbsoluteTimeGetCurrent() -> Double
+@_silgen_name("strdup")
+func dw_strdup(_ s: UnsafePointer<CChar>?) -> UnsafeMutablePointer<CChar>?
+
+let noteCb: @convention(c) (UnsafeRawPointer?, UnsafeMutableRawPointer?, UnsafeRawPointer?, UnsafeRawPointer?, UnsafeRawPointer?) -> Void = { _, _, _, _, _ in
+    noteCbCount += 1
+}
+func noteCbHook() {}
+
+@objc(TimerTarget)
+public class TimerTarget: NSObject {
+    var count: Int32 = 0
+    @objc public func tick() -> Int32 { count += 1; return count }
+    public override init() { super.init() }
+}
+
 @main
 struct App {
     static func main() {
@@ -91,6 +109,50 @@ struct App {
         let bad = NSData(bytes: Array("not json".utf8), count: 8)
         print("badJson=\(dw_foundation_json_parse(bad.bytes(), bad.length()) == nil)")
 
+
+        // ---- NSNull / NSError / NSDateFormatter / NSFileHandle / NSUserDefaults ----
+        let nl = NSNull.null()
+        print("null=\(iv("class", nl) != 0)")
+        let err = NSError(domain: "com.example", code: 7, userInfo: nil)
+        print("err=\(err.errorCode()) \(String(cString: err.errorDomain()!))")
+        let df = NSDateFormatter()
+        df.setDateFormat("yyyy-MM-dd HH:mm:ss")
+        let fs2 = df.stringFromDate(NSDate(timeIntervalSince1970: 0))
+        print("fmt=\(String(cString: fs2!.utf8String()!))")
+
+        let fhPath = "/tmp/dw_foundation_fh.txt"
+        _ = NSString(utf8String: "abcdefghij").writeToFile(UnsafePointer(dw_strdup(fhPath)!))
+        let fh = NSFileHandle(contentsOfFile: fhPath)
+        let c1 = fh.readDataOfLength(4)!
+        let c2 = fh.readDataToEndOfFile()!
+        let s1 = String(decoding: (0..<c1.length()).map { c1.bytes()![$0] }, as: UTF8.self)
+        let s2 = String(decoding: (0..<c2.length()).map { c2.bytes()![$0] }, as: UTF8.self)
+        print("fh=\(s1)-\(s2) off=\(fh.offsetInFile())")
+
+        let ud = NSUserDefaults.standardUserDefaults()
+        ud.setString(NSString(utf8String: "user"), NSString(utf8String: "alice"))
+        ud.setInteger(NSString(utf8String: "count"), 42)
+        print("ud=\(ud.synchronize()) \(String(cString: ud.string(NSString(utf8String: "user"))!.utf8String()!)) \(ud.integer(NSString(utf8String: "count")))")
+
+        // ---- NSNotificationCenter ----
+        let nc = NSNotificationCenter.defaultCenter()
+        let noteName = NSString(utf8String: "com.darw.ping")
+        var observed = 0
+        noteCbHook()
+        nc.addObserverRaw(nil, unsafeBitCast(noteCb, to: UnsafeRawPointer.self), noteName)
+        nc.postNotificationName(noteName)
+        observed = noteCbCount
+        print("note=\(observed)")
+
+        // ---- NSRunLoop / NSTimer (CFRunLoop timer) ----
+        let rl = NSRunLoop.current()
+        let t0 = CFAbsoluteTimeGetCurrent()
+        let tt = TimerTarget()
+        let timer = NSTimer(interval: 0.02, target: tt, selector: "tick")
+        timer.schedule()
+        _ = rl.run(until: 0.12)
+        let dt = CFAbsoluteTimeGetCurrent() - t0
+        print("loop=\(dt >= 0.015) timer=\(timer.fired()) tick=\(tt.count > 0)")
         let c = objc_getClass("NSJSONSerialization")
         print("class=\(c.flatMap { class_getName($0) }.map { String(cString: $0) } ?? "nil")")
     }

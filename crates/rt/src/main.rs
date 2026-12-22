@@ -4,6 +4,7 @@
 //! easyrt-backed `dyld::Host` inside the ring-3 `darwinserver`.
 
 use std::collections::HashMap;
+use core::ffi::c_void;
 
 fn host_symbols() -> HashMap<String, u64> {
     darwulator_objc::objc_init();
@@ -87,6 +88,23 @@ fn register_objc_classes(file: &[u8], macho: &darwulator_loader::MachO, slide: u
             }
         }
         let _ = file;
+        // Categories: __objc_catlist entries are category_t pointers:
+        // { name, cls, instanceMethods, classMethods, protocols, ... }.
+        let Some(csec) = macho.section(seg, "__objc_catlist") else { continue; };
+        if csec.size == 0 { continue; }
+        let cn = (csec.size / 8) as usize;
+        for i in 0..cn {
+            let p = (csec.addr + slide + (i as u64) * 8) as *const u64;
+            let cat = unsafe { *p } as *const u64;
+            if cat.is_null() { continue; }
+            unsafe {
+                let cls = *cat.add(1) as usize;
+                let methods = *cat.add(2) as usize;
+                if cls != 0 && methods != 0 {
+                    darwulator_objc::dw_objc_register_category(cls as *const darwulator_objc::Class, methods as *const darwulator_objc::MethodList);
+                }
+            }
+        }
     }
 }
 

@@ -9,7 +9,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
-out="$(DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE}" ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE}" ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 expected="$(cat <<'EXP'
 app=42
@@ -26,6 +26,13 @@ removed=1 gone=true
 json=darw 7 3 2.5 nested=1
 jsonOut=true true
 badJson=true
+null=true
+err=7 com.example
+fmt=1970-01-01 00:00:00
+fh=abcd-efghij off=10
+ud=1 alice 42
+note=1
+loop=true timer=1 tick=true
 class=NSJSONSerialization
 EXP
 )"

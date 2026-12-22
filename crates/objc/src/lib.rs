@@ -46,7 +46,7 @@ struct ClassRO {
 }
 
 #[repr(C)]
-struct MethodList {
+pub struct MethodList {
     entsize_flags: u32,
     count: u32,
 }
@@ -269,6 +269,13 @@ pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize
     let mut cls = (start as usize & !7usize) as *const Class;
     let mut depth = 0;
     while !cls.is_null() && depth < 64 {
+        // Category methods (compiled extensions) take precedence per class.
+        for i in 0..unsafe { CAT_COUNT } {
+            let c = unsafe { CATS[i] };
+            if c.cls == cls {
+                if let Some(imp) = lookup_in_list(c.methods, sel) { return Some(imp); }
+            }
+        }
         let data = ((*cls).data as usize & !7) as *const ClassRO;
         if !data.is_null() {
             let ml = (*data).base_methods;
@@ -406,6 +413,41 @@ pub extern "C" fn objc_storeStrong(dst: *mut *mut u8, obj: *mut u8) {
 }
 #[no_mangle]
 pub extern "C" fn objc_retainBlock(b: *mut c_void) -> *mut c_void { b }
+// ---- categories (__objc_catlist) -----------------------------------------
+
+const MAX_CATS: usize = 256;
+#[derive(Clone, Copy)]
+struct CatEnt { cls: *const Class, methods: *const MethodList }
+static mut CATS: [CatEnt; MAX_CATS] = [CatEnt { cls: core::ptr::null(), methods: core::ptr::null() }; MAX_CATS];
+static mut CAT_COUNT: usize = 0;
+
+/// Register a category's instance method list for a class (called by the
+/// loader for every entry in `__objc_catlist`).
+#[no_mangle]
+pub extern "C" fn dw_objc_register_category(cls: *const Class, methods: *const MethodList) {
+    if cls.is_null() || methods.is_null() { return; }
+    unsafe {
+        if CAT_COUNT < MAX_CATS {
+            CATS[CAT_COUNT] = CatEnt { cls: (cls as usize & !7usize) as *const Class, methods };
+            CAT_COUNT += 1;
+        }
+    }
+}
+
+fn lookup_in_list(ml: *const MethodList, sel: *const u8) -> Option<usize> {
+    unsafe {
+        let entsize = ((*ml).entsize_flags & !0xffff_0003) as usize;
+        if entsize < 24 { return None; }
+        let count = (*ml).count as usize;
+        for i in 0..count.min(4096) {
+            let m = (ml as *const u8).add(8 + i * entsize) as *const Method;
+            let name = (*m).name;
+            if !name.is_null() && cstr_eq(name, sel) { return Some((*m).imp); }
+        }
+    }
+    None
+}
+
 // ---- class registry (populated from loaded images' __objc_classlist) -----
 
 const MAX_CLASSES: usize = 512;
@@ -761,6 +803,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_objc_class_name_by_name", dw_objc_class_name_by_name as *const () as usize),
         ("dw_objc_msg0", dw_objc_msg0 as *const () as usize),
         ("dw_objc_msg1", dw_objc_msg1 as *const () as usize),
+        ("dw_objc_register_category", dw_objc_register_category as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),
         ("_OBJC_METACLASS_$_NSObject", &raw const OBJC_METACLASS_NSOBJECT as *const () as usize),
         ("__objc_empty_cache", &raw mut __objc_empty_cache as *const () as usize),
