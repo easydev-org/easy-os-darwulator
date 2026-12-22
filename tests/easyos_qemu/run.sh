@@ -147,7 +147,7 @@ qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 512M \
   -nographic -no-reboot -global virtio-mmio.force-legacy=false \
   -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 &
 QPID=$!
-deadline=$(( $(date +%s) + ${QEMU_TIMEOUT:-120} ))
+deadline=$(( $(date +%s) + ${QEMU_TIMEOUT:-600} ))
 while kill -0 "$QPID" 2>/dev/null; do
   if grep -aq "all guests exited" "$LOG" 2>/dev/null || [ "$(date +%s)" -ge "$deadline" ]; then
     kill -TERM "$QPID" 2>/dev/null || true

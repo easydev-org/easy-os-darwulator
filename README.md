@@ -665,3 +665,16 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   bounds, Button labels drawn white/centered with stats preserved. New demo
   `tests/ui/shot.swift` + `tests/ui/run_shot.sh` renders a SwiftUI window with
   traffic lights to a 360x248 PNG. Host tests 50/50.
+
+* **P8–P14 summary**: evdev input pump (`_DWInputPump` -> `NSEvent` ->
+  AppKit/SwiftUI state -> re-render/present, easyos `run_input_fb.sh` PASS);
+  rasterizer quality (anti-aliasing, path clipping, image/PNG drawing,
+  NSImage/NSImageView, List separators, ScrollView clipping, shadows);
+  AppKit/SwiftUI breadth (`standardWindowButton` traffic lights,
+  NavigationSplitView, TabView selection, Canvas, Layout protocol,
+  HStackLayout/VStackLayout, CGImage Image); real display output on easyos
+  virtio-gpu (gpud + displaysrv scanout of the SwiftUI framebuffer,
+  `run_display.sh` PASS); ObjC runtime dynamic methods/associated objects/
+  selectors + public ObjectiveC header; Metal indexed draw/depth/blend/
+  texture sampling + minimal SPIR-V module emission; full easyos matrix
+  38/38 in one boot (`QEMU_TIMEOUT=600`), host tests 54/54.

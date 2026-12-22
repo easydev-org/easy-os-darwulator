@@ -196,3 +196,9 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
 - E2E `tests/metal/p13.swift` + `tests/metal/run_p13.sh` -> `PHASE13_METAL_PASS`
   (SPIR-V counts, indexed draw, depth rejection, 50% blend, texture sampling,
   compute shader module).
+
+## P14 — matrix stability (DONE)
+- `tests/easyos_qemu/matrix.sh` and `run.sh` default `QEMU_TIMEOUT` raised to
+  600s so all tests run in one QEMU boot: full easyos matrix
+  `38 passed, 0 failed` (~2m5s), including main + all Foundation tests +
+  ui/ui2/fb/input/p12/metal/p13.
