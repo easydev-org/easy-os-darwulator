@@ -8,19 +8,19 @@ import Observation
 struct DemoView: View {
     @State var count = 3
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
             Text("Hello Framebuffer")
-                .font(.title)
+                .font(.headline)
                 .fontWeight(.bold)
                 .foregroundColor(.white)
             HStack(spacing: 6) {
-                Color.red.frame(width: 30, height: 30)
-                Color.green.frame(width: 30, height: 30)
-                Color.blue.frame(width: 30, height: 30)
-                Text("count=\(count)").foregroundColor(.black)
+                Color.red.frame(width: 24, height: 24)
+                Color.green.frame(width: 24, height: 24)
+                Color.blue.frame(width: 24, height: 24)
+                Text("count=\(count)").foregroundColor(.white)
             }
             Button("Tap") { count += 1 }
-            Text("Second line")
+            Text("Second line").foregroundColor(.white)
         }
         .padding(10)
         .frame(width: 200, height: 140)
