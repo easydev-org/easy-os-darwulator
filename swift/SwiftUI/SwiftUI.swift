@@ -2397,9 +2397,7 @@ func _dwObservationIsTrackingRaw() -> Bool
 func _dwObservationIsTrackingPublic() -> Bool { return _dwObservationIsTrackingRaw() }
 
 func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
-    var w: CGFloat = 0
-    for ch in text { w += ch.unicodeScalars.first!.value < 128 ? fontSize * 0.55 : fontSize }
-    return w
+    return CGTextWidth(text, fontSize)
 }
 
 private func _flatten(_ nodes: [_VNode]) -> [_VNode] {
@@ -2644,14 +2642,23 @@ public final class _SwiftUIRenderer {
                 return CGSize(width: w, height: CGFloat(lines.count) * lineH)
             }
             if pw >= 0 && pw > 0 && natural > pw && t.count > 1 {
-                let maxChars = max(1, Int(pw / (size * 0.55)))
-                var lines = 0, cur = 0
-                for ch in t {
-                    if ch == "\n" { lines += 1; cur = 0; continue }
-                    cur += 1
-                    if cur >= maxChars { lines += 1; cur = 0 }
+                // Greedy word/char wrap using real glyph advances.
+                var lines = 0
+                for para in t.split(separator: "\n", omittingEmptySubsequences: false) {
+                    var curW: CGFloat = 0
+                    var lineOpen = false
+                    for ch in para {
+                        let cw = _swTextWidth(String(ch), size)
+                        if lineOpen && curW + cw > pw {
+                            lines += 1
+                            curW = cw
+                        } else {
+                            curW += cw
+                            lineOpen = true
+                        }
+                    }
+                    lines += 1
                 }
-                if cur > 0 { lines += 1 }
                 if let ll = env.lineLimit, ll > 0 { lines = min(lines, ll) }
                 let w = env.textAlign != 0 ? pw : natural
                 return CGSize(width: w, height: CGFloat(max(1, lines)) * lineH)

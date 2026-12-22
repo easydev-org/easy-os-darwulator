@@ -36,21 +36,24 @@ func countInk(_ ctx: CGContext, _ rect: CGRect) -> Int {
 @main
 struct VectorTextTest {
     static func main() {
-        // ---- vector glyph strokes: 'A' has an apex at the top centre and
-        // two legs at the bottom; an 8x8 bitmap glyph would be blocky, so check
-        // the vector shape via diagonal coverage: the top-middle pixel is inked
-        // while the top-left corner is empty.
+        // ---- TrueType outlines (DejaVuSans): 'A' is a filled outline with an
+        // apex near the top, two legs at the bottom and a triangular counter
+        // (hole) in the middle.  A bitmap 8x8 glyph would be blocky, so check
+        // the shape via ink distribution rather than exact pixels.
         let c = CGContext(width: 60, height: 60)
         c.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
         c.drawText("A", at: CGPoint(x: 10, y: 10), fontSize: 40, color: CGColor(red: 1, green: 1, blue: 1, alpha: 1))
-        let apex = c.rasterPixel(x: 21, y: 12)
-        let leftLeg = c.rasterPixel(x: 11, y: 38)
-        let corner = c.rasterPixel(x: 10, y: 10)
-        let counter = c.rasterPixel(x: 21, y: 38) // interior hole of 'A'
-        print("glyph_A=apex=\(apex.a) leg=\(leftLeg.a) corner=\(corner.a) hole=\(counter.a)")
+        let total = countInk(c, CGRect(x: 0, y: 0, width: 60, height: 60))
+        // top band (apex), bottom-left and bottom-right leg regions
+        let top = countInk(c, CGRect(x: 15, y: 8, width: 20, height: 12))
+        let legL = countInk(c, CGRect(x: 10, y: 32, width: 10, height: 12))
+        let legR = countInk(c, CGRect(x: 30, y: 32, width: 10, height: 12))
+        // the triangular counter between the legs is empty
+        let counter = countInk(c, CGRect(x: 21, y: 25, width: 4, height: 4))
+        let corner = countInk(c, CGRect(x: 0, y: 0, width: 6, height: 6))
+        print("glyph_A=ink=\(total > 100) top=\(top > 10) legL=\(legL > 10) legR=\(legR > 10) hole=\(counter == 0) corner=\(corner == 0)")
 
-        // ---- diagonal stroke anti-aliasing: the slash '/' covers a diagonal,
-        // so at the centre of the cell there should be partial coverage values.
+        // ---- anti-aliased diagonal: '/' has partial coverage values ----
         let d = CGContext(width: 40, height: 40)
         d.drawText("/", at: CGPoint(x: 5, y: 5), fontSize: 30, color: CGColor(red: 1, green: 1, blue: 1, alpha: 1))
         var partial = 0, full = 0
@@ -64,14 +67,13 @@ struct VectorTextTest {
         let m = CGContext(width: 100, height: 80)
         m.drawText("AB\nCD", in: CGRect(x: 0, y: 0, width: 100, height: 80), fontSize: 16, color: CGColor(red: 1, green: 1, blue: 1, alpha: 1))
         let band1 = countInk(m, CGRect(x: 0, y: 0, width: 100, height: 14))
-        let gap = countInk(m, CGRect(x: 0, y: 14, width: 100, height: 3))
-        let band2 = countInk(m, CGRect(x: 0, y: 17, width: 100, height: 14))
+        let gap = countInk(m, CGRect(x: 0, y: 15, width: 100, height: 2))
+        let band2 = countInk(m, CGRect(x: 0, y: 18, width: 100, height: 14))
         print("multiline=band1=\(band1 > 50) gap=\(gap == 0) band2=\(band2 > 50)")
 
         // ---- SwiftUI multilineTextAlignment(.center) centers each line ----
         let r = _SwiftUIRenderer(width: 120, height: 60)
         let ctx = r.render(AlignedText())
-        // "Line1" at size 16: width ~ 5*16*0.55=44 -> centered starts around x=38
         let leftInk = countInk(ctx, CGRect(x: 2, y: 2, width: 30, height: 16))
         let midInk = countInk(ctx, CGRect(x: 36, y: 2, width: 48, height: 16))
         let rightInk = countInk(ctx, CGRect(x: 90, y: 2, width: 28, height: 16))

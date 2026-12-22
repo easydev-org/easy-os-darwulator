@@ -220,8 +220,8 @@ open class NSFont: NSObject {
     }
     public var isBold: Bool { return fontName.contains("Bold") || traits.contains("bold") }
     public var isItalic: Bool { return traits.contains("italic") }
-    public var ascender: CGFloat { return pointSize * 0.8 }
-    public var descender: CGFloat { return -pointSize * 0.2 }
+    public var ascender: CGFloat { return CGTextAscent(pointSize) }
+    public var descender: CGFloat { return -CGTextDescent(pointSize) }
     public var leading: CGFloat { return pointSize * 0.1 }
     public var capHeight: CGFloat { return pointSize * 0.7 }
     public var xHeight: CGFloat { return pointSize * 0.5 }
@@ -229,10 +229,7 @@ open class NSFont: NSObject {
     public var boundingRectForFont: CGRect { return CGRect(x: 0, y: descender, width: 0, height: lineHeight) }
     public var maximumAdvancement: CGSize { return CGSize(width: width(of: "M"), height: lineHeight) }
     public func width(of text: String) -> CGFloat {
-        // Rough proportional estimate: 0.55 em for ASCII, 1 em otherwise.
-        var w: CGFloat = 0
-        for ch in text { w += ch.unicodeScalars.first!.value < 128 ? pointSize * 0.55 : pointSize }
-        return w
+        return CGTextWidth(text, pointSize)
     }
     public func size(of text: String) -> CGSize {
         return CGSize(width: width(of: text), height: lineHeight)

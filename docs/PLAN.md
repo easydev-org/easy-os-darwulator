@@ -840,3 +840,73 @@ verifiable at every step.
   `__cxa_*` personality/throw helpers; Swift module `.swiftinterface` ABI
   checks beyond the symbol-graph surface gate; dlopen on the easyos
   darwinserver backend (host runner only today).
+
+## P16 — CoreText + real TrueType text pipeline (DONE, core)
+
+### P16.1 TrueType/OpenType backend (DONE)
+- `crates/libsystem/src/text_shims.rs` (new): real sfnt parser — table
+  directory, `head` (unitsPerEm, indexToLocFormat), `hhea` (ascent/descent/
+  lineGap, numberOfHMetrics), `maxp` (numGlyphs), `hmtx` (advances), `cmap`
+  (format 12 full Unicode preferred, format 4 BMP fallback), `loca` (short +
+  long), `glyf` (simple glyphs: contour ends, flags with repeat, delta-encoded
+  x/y coordinates, on/off-curve points), `kern` (format 0 pairs), `name`
+  (family name). Composite glyphs are skipped (empty outline).
+- Glyph outlines are flattened quadratic Béziers into closed polygons; the
+  rasterizer scans-converts with non-zero winding and analytic coverage
+  (fractional left/right pixel coverage, 8-bit blend into RGBA8).
+- C ABI `dw_ct_font_create`/`_create_path`/`_default_font`/`_destroy`/`_units`/
+  `_ascent`/`_descent`/`_linegap`/`_num_glyphs`/`_glyph_id`/`_has_glyph`/
+  `_advance`/`_kern`/`_name`/`_rasterize`/`_outline`. Font files are read
+  through the installed `FsSession` (`dw_fs_read_file`), so bundled fonts work
+  on base-linux and on easyos imagefs; `dw_ct_default_font` searches
+  `/dw/fonts/DejaVuSans.ttf`, the host DejaVu path, and repo fallbacks.
+- DejaVuSans + DejaVuSans-Bold bundled in `swift/CoreText/` (free fonts) and
+  installed into the easyos rootfs at `/dw/fonts/`.
+
+### P16.2 New `swift/CoreText` module (DONE)
+- `CTFontDescriptor`, `CTFont` (handle, pointSize, fontName, ascent/descent/
+  leading/capHeight/xHeight, numberOfGlyphs, glyphID, hasGlyph, advance(forGlyph),
+  kerning, advance(forText)/width(of:), copy(withSize/withName), font(name:size:),
+  systemFont/boldSystemFont/monospacedSystemFont/fontWithName, outline(forGlyph),
+  rasterizeGlyph); `CTFontCreateWithName`/`WithFontDescriptor`/
+  `CreateUIFontForLanguage`, `CTFontGetSize/Ascent/Descent/Leading/CapHeight/
+  XHeight/GlyphCount`, `CTFontGetGlyphsForCharacters`, `CTFontGetAdvancesForGlyphs`.
+- `CTRun`, `CTLine` (`CTLineCreateWithString`, `CTLineCreateWithAttributedString`
+  with per-run font/colour/kern/paragraph style, `CTLineDraw` into CGContext,
+  `CTLineGetTypographicBounds/Width/GlyphCount/GlyphRuns`, offset/stringIndex
+  mapping), `CTParagraphStyle` (+ `CTParagraphStyleCreate`, alignments
+  left/right/center/justified/natural, line spacing, indents, break mode).
+- `CTTypesetter` (word-wrap with char fallback, explicit newlines, `line(at:)`),
+  `CTFramesetter` + `CTFrame` (`CTFramesetterCreateWithAttributedString`,
+  `CreateFrame`, `SuggestFrameSizeWithConstraints`, `CTFrameDraw`,
+  `CTFrameGetLines`, `CTFrameGetLineOrigins`, alignment-aware origins).
+- Glyph drawing uses a per-CGContext RGBA buffer (`_rasterBuf`), so CoreText
+  glyphs composite with CGContext fill/stroke ops in order; `rasterPixel`/
+  `rasterize` read that buffer.
+
+### P16.3 CGContext / AppKit / SwiftUI integration (DONE)
+- `CGRaster`'s `drawText`/`drawTextInRect` ops now render with real DejaVuSans
+  outlines via the text backend (baseline = y + 0.8 em, word/char wrapping,
+  alignment), keeping the old vector stroke font as a fallback when no font
+  is found. Public helpers `CGTextWidth`/`CGTextAscent`/`CGTextDescent`.
+- `NSFont.width(of:)` uses real advances; `ascender`/`descender` use font
+  metrics. SwiftUI `_swTextWidth` uses `CGTextWidth` and Text wrapping uses
+  real advances (layout and rendering agree).
+- `tests/ui/vector_text.swift` updated to assert real outline properties
+  (ink, apex, both legs, empty counter/hole, diagonal AA, multiline bands,
+  centered alignment).
+
+### P16.4 Tests (DONE)
+- `tests/text/app.swift` + `run.sh`: font metrics, glyph ids, advances,
+  kerning/measure, line glyph count/width, raster ink + bounding box,
+  attributed multi-colour runs (red/blue pixels), line breaking, framesetter
+  line count/origins/centering, frame draw ink, outline contours -> `PHASE16_CORETEXT_PASS`.
+- Host: 61/61. `EASYOS_TESTS=1`: 63/63 (easyos matrix 44/44 incl. `text`,
+  ring3 PASS). ABI baseline regenerated with CoreText (10059 symbols).
+
+### P16 remaining
+- Composite glyphs, GSUB/GPOS shaping, bidi (Arabic/Hebrew), CJK font
+  fallback (DejaVu has no CJK glyphs), emoji fallback, UAX #14 full line
+  breaking, truncation/ellipsis rules, LCD subpixel text, `NSAttributedString`
+  storage fully CoreText-backed (currently bridged via runs), CoreText
+  `CTLine` truncation tokens.

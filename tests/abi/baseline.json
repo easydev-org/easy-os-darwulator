@@ -7503,6 +7503,14 @@
     "label"
    ]
   },
+  "s:12CoreGraphics11CGTextWidthySdSS_SdtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat",
+   "title": [
+    "CGTextWidth(_:_:)"
+   ]
+  },
   "s:12CoreGraphics12CGColorSpaceC10deviceGrayACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -7546,6 +7554,14 @@
    "title": [
     "CGColorSpace",
     "deviceRGB"
+   ]
+  },
+  "s:12CoreGraphics12CGTextAscentyS2dF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGTextAscent(_ fontSize: CGFloat) -> CGFloat",
+   "title": [
+    "CGTextAscent(_:)"
    ]
   },
   "s:12CoreGraphics13CGDisplayModeV": {
@@ -7760,6 +7776,14 @@
    "title": [
     "CGFramebuffer",
     "swapCount"
+   ]
+  },
+  "s:12CoreGraphics13CGTextDescentyS2dF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGTextDescent(_ fontSize: CGFloat) -> CGFloat",
+   "title": [
+    "CGTextDescent(_:)"
    ]
   },
   "s:12CoreGraphics15CGMainDisplayIDs6UInt32VyF": {
@@ -9199,6 +9223,1337 @@
    "title": [
     "CGVector",
     "!=(_:_:)"
+   ]
+  }
+ },
+ "CoreText": {
+  "c:@M@CoreText@objc(cs)CTFont": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTFont",
+   "title": [
+    "CTFont"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTFontDescriptor": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTFontDescriptor",
+   "title": [
+    "CTFontDescriptor"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTFontDescriptor(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CTFontDescriptor",
+    "init()"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTFrame": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTFrame",
+   "title": [
+    "CTFrame"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTFramesetter": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTFramesetter",
+   "title": [
+    "CTFramesetter"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTLine": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTLine",
+   "title": [
+    "CTLine"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTParagraphStyle": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTParagraphStyle",
+   "title": [
+    "CTParagraphStyle"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTParagraphStyle(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CTParagraphStyle",
+    "init()"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTRun": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTRun",
+   "title": [
+    "CTRun"
+   ]
+  },
+  "c:@M@CoreText@objc(cs)CTTypesetter": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CTTypesetter",
+   "title": [
+    "CTTypesetter"
+   ]
+  },
+  "s:8CoreText10CTLineDraw_2in2at7optionsyAA0C0C_0A8Graphics9CGContextCAH7CGPointVAA0cD7OptionsVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineDraw(_ line: CTLine, in context: CGContext, at point: CGPoint, options: CTLineDrawOptions = CTLineDrawOptions())",
+   "title": [
+    "CTLineDraw(_:in:at:options:)"
+   ]
+  },
+  "s:8CoreText10CTLineDraw_2in2atyAA0C0C_0A8Graphics9CGContextCAG7CGPointVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineDraw(_ line: CTLine, in context: CGContext, at point: CGPoint)",
+   "title": [
+    "CTLineDraw(_:in:at:)"
+   ]
+  },
+  "s:8CoreText10CTLineDraw_2inyAA0C0C_0A8Graphics9CGContextCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineDraw(_ line: CTLine, in context: CGContext)",
+   "title": [
+    "CTLineDraw(_:in:)"
+   ]
+  },
+  "s:8CoreText11CTAttributeO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CTAttribute",
+   "title": [
+    "CTAttribute"
+   ]
+  },
+  "s:8CoreText11CTAttributeO14baselineOffsetSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let baselineOffset: String",
+   "title": [
+    "CTAttribute",
+    "baselineOffset"
+   ]
+  },
+  "s:8CoreText11CTAttributeO14paragraphStyleSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let paragraphStyle: String",
+   "title": [
+    "CTAttribute",
+    "paragraphStyle"
+   ]
+  },
+  "s:8CoreText11CTAttributeO15foregroundColorSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let foregroundColor: String",
+   "title": [
+    "CTAttribute",
+    "foregroundColor"
+   ]
+  },
+  "s:8CoreText11CTAttributeO4fontSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let font: String",
+   "title": [
+    "CTAttribute",
+    "font"
+   ]
+  },
+  "s:8CoreText11CTAttributeO4kernSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kern: String",
+   "title": [
+    "CTAttribute",
+    "kern"
+   ]
+  },
+  "s:8CoreText11CTFrameDraw_2inyAA0C0C_0A8Graphics9CGContextCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFrameDraw(_ frame: CTFrame, in context: CGContext)",
+   "title": [
+    "CTFrameDraw(_:in:)"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC10breakLines_4font8maxWidth0D4ModeSaySSGSS_AA6CTFontCSdSitFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func breakLines(_ string: String, font: CTFont, maxWidth: CGFloat, breakMode: Int = 0) -> [String]",
+   "title": [
+    "CTTypesetter",
+    "breakLines(_:font:maxWidth:breakMode:)"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC16attributedString10Foundation012NSAttributedE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let attributedString: NSAttributedString",
+   "title": [
+    "CTTypesetter",
+    "attributedString"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC16attributedString4font5widthAC10Foundation012NSAttributedE0C_AA6CTFontCSdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(attributedString: NSAttributedString, font: CTFont, width: CGFloat)",
+   "title": [
+    "CTTypesetter",
+    "init(attributedString:font:width:)"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC4fontAA6CTFontCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let font: CTFont",
+   "title": [
+    "CTTypesetter",
+    "font"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC4line2atAA6CTLineCSgSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func line(at index: Int) -> CTLine?",
+   "title": [
+    "CTTypesetter",
+    "line(at:)"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC5widthSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let width: CGFloat",
+   "title": [
+    "CTTypesetter",
+    "width"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC9lineCountSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lineCount() -> Int",
+   "title": [
+    "CTTypesetter",
+    "lineCount()"
+   ]
+  },
+  "s:8CoreText13CTFontGetSizeySdAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetSize(_ font: CTFont) -> CGFloat",
+   "title": [
+    "CTFontGetSize(_:)"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC16attributedString10Foundation012NSAttributedE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let attributedString: NSAttributedString",
+   "title": [
+    "CTFramesetter",
+    "attributedString"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC16attributedString4fontAC10Foundation012NSAttributedE0C_AA6CTFontCtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(attributedString: NSAttributedString, font: CTFont)",
+   "title": [
+    "CTFramesetter",
+    "init(attributedString:font:)"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC16suggestFrameSize015withConstrainedF014paragraphStyle0A8Graphics6CGSizeVAI_AA011CTParagraphJ0CtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suggestFrameSize(withConstrainedSize size: CGSize, paragraphStyle: CTParagraphStyle) -> CGSize",
+   "title": [
+    "CTFramesetter",
+    "suggestFrameSize(withConstrainedSize:paragraphStyle:)"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC4fontAA6CTFontCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let font: CTFont",
+   "title": [
+    "CTFramesetter",
+    "font"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC5frame2at2in14paragraphStyleAA7CTFrameC10Foundation7NSRangeV_0A8Graphics6CGRectVAA011CTParagraphH0CtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func frame(at range: NSRange, in rect: CGRect, paragraphStyle: CTParagraphStyle) -> CTFrame",
+   "title": [
+    "CTFramesetter",
+    "frame(at:in:paragraphStyle:)"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC6create16attributedString4fontAC10Foundation012NSAttributedF0C_AA6CTFontCtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func create(attributedString: NSAttributedString, font: CTFont) -> CTFramesetter",
+   "title": [
+    "CTFramesetter",
+    "create(attributedString:font:)"
+   ]
+  },
+  "s:8CoreText14CTLineGetWidthySdAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetWidth(_ line: CTLine) -> CGFloat",
+   "title": [
+    "CTLineGetWidth(_:)"
+   ]
+  },
+  "s:8CoreText15CTFontGetAscentySdAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetAscent(_ font: CTFont) -> CGFloat",
+   "title": [
+    "CTFontGetAscent(_:)"
+   ]
+  },
+  "s:8CoreText15CTFrameGetLinesySayAA6CTLineCGAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFrameGetLines(_ frame: CTFrame) -> [CTLine]",
+   "title": [
+    "CTFrameGetLines(_:)"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CTTextAlignment",
+   "title": [
+    "CTTextAlignment"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV4leftACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let left: CTTextAlignment",
+   "title": [
+    "CTTextAlignment",
+    "left"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV5rightACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let right: CTTextAlignment",
+   "title": [
+    "CTTextAlignment",
+    "right"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV6centerACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let center: CTTextAlignment",
+   "title": [
+    "CTTextAlignment",
+    "center"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV7naturalACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let natural: CTTextAlignment",
+   "title": [
+    "CTTextAlignment",
+    "natural"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV8rawValueACs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int32)",
+   "title": [
+    "CTTextAlignment",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV8rawValues5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int32",
+   "title": [
+    "CTTextAlignment",
+    "rawValue"
+   ]
+  },
+  "s:8CoreText15CTTextAlignmentV9justifiedACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let justified: CTTextAlignment",
+   "title": [
+    "CTTextAlignment",
+    "justified"
+   ]
+  },
+  "s:8CoreText16CTFontDescriptorC10attributesSDySSypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributes: [String : Any]",
+   "title": [
+    "CTFontDescriptor",
+    "attributes"
+   ]
+  },
+  "s:8CoreText16CTFontDescriptorC4copy8withName4sizeACSS_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(withName newName: String, size newSize: CGFloat) -> CTFontDescriptor",
+   "title": [
+    "CTFontDescriptor",
+    "copy(withName:size:)"
+   ]
+  },
+  "s:8CoreText16CTFontDescriptorC4name4sizeACSS_Sdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(name: String = \"Helvetica\", size: CGFloat = 12)",
+   "title": [
+    "CTFontDescriptor",
+    "init(name:size:)"
+   ]
+  },
+  "s:8CoreText16CTFontDescriptorC4nameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var name: String",
+   "title": [
+    "CTFontDescriptor",
+    "name"
+   ]
+  },
+  "s:8CoreText16CTFontDescriptorC4sizeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var size: CGFloat",
+   "title": [
+    "CTFontDescriptor",
+    "size"
+   ]
+  },
+  "s:8CoreText16CTFontGetDescentySdAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetDescent(_ font: CTFont) -> CGFloat",
+   "title": [
+    "CTFontGetDescent(_:)"
+   ]
+  },
+  "s:8CoreText16CTFontGetLeadingySdAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetLeading(_ font: CTFont) -> CGFloat",
+   "title": [
+    "CTFontGetLeading(_:)"
+   ]
+  },
+  "s:8CoreText16CTFontGetXHeightySdAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetXHeight(_ font: CTFont) -> CGFloat",
+   "title": [
+    "CTFontGetXHeight(_:)"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC10headIndentSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var headIndent: CGFloat",
+   "title": [
+    "CTParagraphStyle",
+    "headIndent"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC10tailIndentSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tailIndent: CGFloat",
+   "title": [
+    "CTParagraphStyle",
+    "tailIndent"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC11lineSpacingSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lineSpacing: CGFloat",
+   "title": [
+    "CTParagraphStyle",
+    "lineSpacing"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC13lineBreakModeSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lineBreakMode: Int",
+   "title": [
+    "CTParagraphStyle",
+    "lineBreakMode"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC16paragraphSpacingSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var paragraphSpacing: CGFloat",
+   "title": [
+    "CTParagraphStyle",
+    "paragraphSpacing"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC17maximumLineHeightSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maximumLineHeight: CGFloat",
+   "title": [
+    "CTParagraphStyle",
+    "maximumLineHeight"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC17minimumLineHeightSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minimumLineHeight: CGFloat",
+   "title": [
+    "CTParagraphStyle",
+    "minimumLineHeight"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC19firstLineHeadIndentSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var firstLineHeadIndent: CGFloat",
+   "title": [
+    "CTParagraphStyle",
+    "firstLineHeadIndent"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC9alignment11lineSpacingAcA15CTTextAlignmentV_Sdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(alignment: CTTextAlignment, lineSpacing: CGFloat = 0)",
+   "title": [
+    "CTParagraphStyle",
+    "init(alignment:lineSpacing:)"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC9alignmentAA15CTTextAlignmentVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var alignment: CTTextAlignment",
+   "title": [
+    "CTParagraphStyle",
+    "alignment"
+   ]
+  },
+  "s:8CoreText17CTLineDrawOptionsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CTLineDrawOptions",
+   "title": [
+    "CTLineDrawOptions"
+   ]
+  },
+  "s:8CoreText17CTLineDrawOptionsV4clip0A8Graphics6CGRectVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var clip: CGRect?",
+   "title": [
+    "CTLineDrawOptions",
+    "clip"
+   ]
+  },
+  "s:8CoreText17CTLineDrawOptionsV5alphaSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var alpha: CGFloat",
+   "title": [
+    "CTLineDrawOptions",
+    "alpha"
+   ]
+  },
+  "s:8CoreText17CTLineDrawOptionsV5color5alpha4clipACSd_S3dt_Sd0A8Graphics6CGRectVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(color: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 1), alpha: CGFloat = 1, clip: CGRect? = nil)",
+   "title": [
+    "CTLineDrawOptions",
+    "init(color:alpha:clip:)"
+   ]
+  },
+  "s:8CoreText17CTLineDrawOptionsV5colorSd_S3dtvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var color: (CGFloat, CGFloat, CGFloat, CGFloat)",
+   "title": [
+    "CTLineDrawOptions",
+    "color"
+   ]
+  },
+  "s:8CoreText18CTFontCopyFullNameySSAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyFullName(_ font: CTFont) -> String",
+   "title": [
+    "CTFontCopyFullName(_:)"
+   ]
+  },
+  "s:8CoreText18CTFontGetCapHeightySdAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetCapHeight(_ font: CTFont) -> CGFloat",
+   "title": [
+    "CTFontGetCapHeight(_:)"
+   ]
+  },
+  "s:8CoreText18CTLineGetGlyphRunsySayAA5CTRunCGAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetGlyphRuns(_ line: CTLine) -> [CTRun]",
+   "title": [
+    "CTLineGetGlyphRuns(_:)"
+   ]
+  },
+  "s:8CoreText19CTFontGetGlyphCountySiAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetGlyphCount(_ font: CTFont) -> Int",
+   "title": [
+    "CTFontGetGlyphCount(_:)"
+   ]
+  },
+  "s:8CoreText19CTLineGetGlyphCountySiAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetGlyphCount(_ line: CTLine) -> Int",
+   "title": [
+    "CTLineGetGlyphCount(_:)"
+   ]
+  },
+  "s:8CoreText20CTFontCopyFamilyNameySSAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyFamilyName(_ font: CTFont) -> String",
+   "title": [
+    "CTFontCopyFamilyName(_:)"
+   ]
+  },
+  "s:8CoreText20CTFontCreateWithNameyAA0C0CSS_SdSPy0A8Graphics17CGAffineTransformVGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithName(_ name: String, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?) -> CTFont",
+   "title": [
+    "CTFontCreateWithName(_:_:_:)"
+   ]
+  },
+  "s:8CoreText20CTFontCreateWithNameyAA0C0CSS_SdtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithName(_ name: String, _ size: CGFloat) -> CTFont",
+   "title": [
+    "CTFontCreateWithName(_:_:)"
+   ]
+  },
+  "s:8CoreText21CTFrameGetLineOriginsySay0A8Graphics7CGPointVGAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFrameGetLineOrigins(_ frame: CTFrame) -> [CGPoint]",
+   "title": [
+    "CTFrameGetLineOrigins(_:)"
+   ]
+  },
+  "s:8CoreText22CTLineCreateWithString__5colorAA0C0CSS_AA6CTFontCSd_S3dttF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineCreateWithString(_ string: String, _ font: CTFont, color: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 1)) -> CTLine",
+   "title": [
+    "CTLineCreateWithString(_:_:color:)"
+   ]
+  },
+  "s:8CoreText22CTParagraphStyleCreateyAA0cD0CSayAA0cD7SettingVG_SitF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTParagraphStyleCreate(_ settings: [CTParagraphStyleSetting], _ count: Int) -> CTParagraphStyle",
+   "title": [
+    "CTParagraphStyleCreate(_:_:)"
+   ]
+  },
+  "s:8CoreText23CTParagraphStyleSettingV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CTParagraphStyleSetting",
+   "title": [
+    "CTParagraphStyleSetting"
+   ]
+  },
+  "s:8CoreText23CTParagraphStyleSettingV4spec5valueACSi_Sdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(spec: Int, value: CGFloat)",
+   "title": [
+    "CTParagraphStyleSetting",
+    "init(spec:value:)"
+   ]
+  },
+  "s:8CoreText23CTParagraphStyleSettingV4specSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var spec: Int",
+   "title": [
+    "CTParagraphStyleSetting",
+    "spec"
+   ]
+  },
+  "s:8CoreText23CTParagraphStyleSettingV5valueSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: CGFloat",
+   "title": [
+    "CTParagraphStyleSetting",
+    "value"
+   ]
+  },
+  "s:8CoreText24CTFontCopyPostScriptNameySSAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyPostScriptName(_ font: CTFont) -> String",
+   "title": [
+    "CTFontCopyPostScriptName(_:)"
+   ]
+  },
+  "s:8CoreText24CTFramesetterCreateFrameyAA7CTFrameCAA0C0C_10Foundation7NSRangeV0A8Graphics6CGRectVAA16CTParagraphStyleCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFramesetterCreateFrame(_ fs: CTFramesetter, _ range: NSRange, _ rect: CGRect, _ style: CTParagraphStyle?) -> CTFrame",
+   "title": [
+    "CTFramesetterCreateFrame(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText26CTFontGetAdvancesForGlyphsySdAA0C0C_SiSays6UInt16VGSay0A8Graphics6CGSizeVGzSitF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetAdvancesForGlyphs(_ font: CTFont, _ orientation: Int, _ glyphs: [CGGlyph], _ advances: inout [CGSize], _ count: Int) -> Double",
+   "title": [
+    "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText26CTLineGetTypographicBoundsySd6ascent_Sd7descentSd7leadingSd5widthtAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetTypographicBounds(_ line: CTLine) -> (ascent: CGFloat, descent: CGFloat, leading: CGFloat, width: CGFloat)",
+   "title": [
+    "CTLineGetTypographicBounds(_:)"
+   ]
+  },
+  "s:8CoreText28CTFontGetGlyphsForCharactersySbAA0C0C_Says6UInt16VGAGzSitF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetGlyphsForCharacters(_ font: CTFont, _ chars: [UniChar], _ glyphs: inout [CGGlyph], _ count: Int) -> Bool",
+   "title": [
+    "CTFontGetGlyphsForCharacters(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText29CTFontCreateUIFontForLanguageyAA0C0CSgSi_SdSSSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateUIFontForLanguage(_ uiType: Int, _ size: CGFloat, _ language: String?) -> CTFont?",
+   "title": [
+    "CTFontCreateUIFontForLanguage(_:_:_:)"
+   ]
+  },
+  "s:8CoreText30CTFontCreateWithFontDescriptoryAA0C0CAA0cG0C_SdSPy0A8Graphics17CGAffineTransformVGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithFontDescriptor(_ desc: CTFontDescriptor, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?) -> CTFont",
+   "title": [
+    "CTFontCreateWithFontDescriptor(_:_:_:)"
+   ]
+  },
+  "s:8CoreText32CTLineCreateWithAttributedString_11defaultFont0H5ColorAA0C0C10Foundation012NSAttributedG0C_AA6CTFontCSgSd_S3dttF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineCreateWithAttributedString(_ attr: NSAttributedString, defaultFont: CTFont? = nil, defaultColor: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 1)) -> CTLine",
+   "title": [
+    "CTLineCreateWithAttributedString(_:defaultFont:defaultColor:)"
+   ]
+  },
+  "s:8CoreText39CTFramesetterCreateWithAttributedString_4fontAA0C0C10Foundation012NSAttributedG0C_AA6CTFontCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFramesetterCreateWithAttributedString(_ attr: NSAttributedString, font: CTFont? = nil) -> CTFramesetter",
+   "title": [
+    "CTFramesetterCreateWithAttributedString(_:font:)"
+   ]
+  },
+  "s:8CoreText44CTFramesetterSuggestFrameSizeWithConstraintsy0A8Graphics6CGSizeVAA0C0C_10Foundation7NSRangeVAA16CTParagraphStyleCSgAEtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFramesetterSuggestFrameSizeWithConstraints(_ fs: CTFramesetter, _ range: NSRange, _ style: CTParagraphStyle?, _ size: CGSize) -> CGSize",
+   "title": [
+    "CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText5CTRunC10attributesSDySSypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let attributes: [String : Any]",
+   "title": [
+    "CTRun",
+    "attributes"
+   ]
+  },
+  "s:8CoreText5CTRunC10glyphCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var glyphCount: Int { get }",
+   "title": [
+    "CTRun",
+    "glyphCount"
+   ]
+  },
+  "s:8CoreText5CTRunC11stringRange10Foundation7NSRangeVyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stringRange() -> NSRange",
+   "title": [
+    "CTRun",
+    "stringRange()"
+   ]
+  },
+  "s:8CoreText5CTRunC13stringIndicesSaySiGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let stringIndices: [Int]",
+   "title": [
+    "CTRun",
+    "stringIndices"
+   ]
+  },
+  "s:8CoreText5CTRunC4font6glyphs9positions8advances13stringIndices10attributes4textAcA6CTFontC_Says6UInt16VGSay0A8Graphics7CGPointVGSayAP6CGSizeVGSaySiGSDySSypGSStcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(font: CTFont, glyphs: [CGGlyph], positions: [CGPoint], advances: [CGSize], stringIndices: [Int], attributes: [String : Any], text: String)",
+   "title": [
+    "CTRun",
+    "init(font:glyphs:positions:advances:stringIndices:attributes:text:)"
+   ]
+  },
+  "s:8CoreText5CTRunC4fontAA6CTFontCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let font: CTFont",
+   "title": [
+    "CTRun",
+    "font"
+   ]
+  },
+  "s:8CoreText5CTRunC4textSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let text: String",
+   "title": [
+    "CTRun",
+    "text"
+   ]
+  },
+  "s:8CoreText5CTRunC5widthSdyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func width() -> CGFloat",
+   "title": [
+    "CTRun",
+    "width()"
+   ]
+  },
+  "s:8CoreText5CTRunC6glyphsSays6UInt16VGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let glyphs: [CGGlyph]",
+   "title": [
+    "CTRun",
+    "glyphs"
+   ]
+  },
+  "s:8CoreText5CTRunC8advancesSay0A8Graphics6CGSizeVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let advances: [CGSize]",
+   "title": [
+    "CTRun",
+    "advances"
+   ]
+  },
+  "s:8CoreText5CTRunC9positionsSay0A8Graphics7CGPointVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let positions: [CGPoint]",
+   "title": [
+    "CTRun",
+    "positions"
+   ]
+  },
+  "s:8CoreText6CTFontC10descriptorAA0C10DescriptorCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let descriptor: CTFontDescriptor",
+   "title": [
+    "CTFont",
+    "descriptor"
+   ]
+  },
+  "s:8CoreText6CTFontC10fontHandle4nameSiSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func fontHandle(name: String) -> Int",
+   "title": [
+    "CTFont",
+    "fontHandle(name:)"
+   ]
+  },
+  "s:8CoreText6CTFontC10systemFont6ofSizeACSd_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func systemFont(ofSize size: CGFloat) -> CTFont",
+   "title": [
+    "CTFont",
+    "systemFont(ofSize:)"
+   ]
+  },
+  "s:8CoreText6CTFontC10unitsPerEmSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var unitsPerEm: CGFloat { get }",
+   "title": [
+    "CTFont",
+    "unitsPerEm"
+   ]
+  },
+  "s:8CoreText6CTFontC11boundingBox0A8Graphics6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var boundingBox: CGRect { get }",
+   "title": [
+    "CTFont",
+    "boundingBox"
+   ]
+  },
+  "s:8CoreText6CTFontC12fontWithName_4sizeACSgSS_SdtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func fontWithName(_ name: String, size: CGFloat) -> CTFont?",
+   "title": [
+    "CTFont",
+    "fontWithName(_:size:)"
+   ]
+  },
+  "s:8CoreText6CTFontC14boldSystemFont6ofSizeACSd_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func boldSystemFont(ofSize size: CGFloat) -> CTFont",
+   "title": [
+    "CTFont",
+    "boldSystemFont(ofSize:)"
+   ]
+  },
+  "s:8CoreText6CTFontC14numberOfGlyphsSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var numberOfGlyphs: Int { get }",
+   "title": [
+    "CTFont",
+    "numberOfGlyphs"
+   ]
+  },
+  "s:8CoreText6CTFontC14rasterizeGlyph3gid7originX9baselineY5width6height4rgba5color5alpha4clipys6UInt16V_S2dS2iSays5UInt8VGzSd1r_Sd1gSd1bSd1atSd0A8Graphics6CGRectVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rasterizeGlyph(gid: UInt16, originX: CGFloat, baselineY: CGFloat, width: Int, height: Int, rgba: inout [UInt8], color: (r: CGFloat, g: CGFloat, b: CGFloat, a: CGFloat), alpha: CGFloat = 1, clip: CGRect? = nil)",
+   "title": [
+    "CTFont",
+    "rasterizeGlyph(gid:originX:baselineY:width:height:rgba:color:alpha:clip:)"
+   ]
+  },
+  "s:8CoreText6CTFontC20monospacedSystemFont6ofSizeACSd_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func monospacedSystemFont(ofSize size: CGFloat) -> CTFont",
+   "title": [
+    "CTFont",
+    "monospacedSystemFont(ofSize:)"
+   ]
+  },
+  "s:8CoreText6CTFontC4copy8withNameACSgSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(withName name: String) -> CTFont?",
+   "title": [
+    "CTFont",
+    "copy(withName:)"
+   ]
+  },
+  "s:8CoreText6CTFontC4copy8withSizeACSd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(withSize size: CGFloat) -> CTFont",
+   "title": [
+    "CTFont",
+    "copy(withSize:)"
+   ]
+  },
+  "s:8CoreText6CTFontC4font4name4sizeACSS_SdtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func font(name: String, size: CGFloat) -> CTFont",
+   "title": [
+    "CTFont",
+    "font(name:size:)"
+   ]
+  },
+  "s:8CoreText6CTFontC5width2ofSdSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func width(of text: String) -> CGFloat",
+   "title": [
+    "CTFont",
+    "width(of:)"
+   ]
+  },
+  "s:8CoreText6CTFontC6ascentSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var ascent: CGFloat { get }",
+   "title": [
+    "CTFont",
+    "ascent"
+   ]
+  },
+  "s:8CoreText6CTFontC6handle9pointSize4name10descriptorACSi_SdSSAA0C10DescriptorCtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(handle: Int, pointSize: CGFloat, name: String, descriptor: CTFontDescriptor)",
+   "title": [
+    "CTFont",
+    "init(handle:pointSize:name:descriptor:)"
+   ]
+  },
+  "s:8CoreText6CTFontC6handleSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let handle: Int",
+   "title": [
+    "CTFont",
+    "handle"
+   ]
+  },
+  "s:8CoreText6CTFontC6matrix0A8Graphics17CGAffineTransformVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var matrix: CGAffineTransform",
+   "title": [
+    "CTFont",
+    "matrix"
+   ]
+  },
+  "s:8CoreText6CTFontC7advance03forB0SdSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func advance(forText text: String) -> CGFloat",
+   "title": [
+    "CTFont",
+    "advance(forText:)"
+   ]
+  },
+  "s:8CoreText6CTFontC7advance8forGlyphSds6UInt16V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func advance(forGlyph gid: UInt16) -> CGFloat",
+   "title": [
+    "CTFont",
+    "advance(forGlyph:)"
+   ]
+  },
+  "s:8CoreText6CTFontC7descentSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var descent: CGFloat { get }",
+   "title": [
+    "CTFont",
+    "descent"
+   ]
+  },
+  "s:8CoreText6CTFontC7glyphID12forCharacters6UInt16Vs6UInt32V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func glyphID(forCharacter ch: UInt32) -> UInt16",
+   "title": [
+    "CTFont",
+    "glyphID(forCharacter:)"
+   ]
+  },
+  "s:8CoreText6CTFontC7kerningySds6UInt16V_AFtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func kerning(_ a: UInt16, _ b: UInt16) -> CGFloat",
+   "title": [
+    "CTFont",
+    "kerning(_:_:)"
+   ]
+  },
+  "s:8CoreText6CTFontC7leadingSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var leading: CGFloat { get }",
+   "title": [
+    "CTFont",
+    "leading"
+   ]
+  },
+  "s:8CoreText6CTFontC7outline8forGlyphSaySay0A8Graphics7CGPointVGGs6UInt16V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func outline(forGlyph gid: UInt16) -> [[CGPoint]]",
+   "title": [
+    "CTFont",
+    "outline(forGlyph:)"
+   ]
+  },
+  "s:8CoreText6CTFontC7xHeightSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var xHeight: CGFloat { get }",
+   "title": [
+    "CTFont",
+    "xHeight"
+   ]
+  },
+  "s:8CoreText6CTFontC8fontNameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let fontName: String",
+   "title": [
+    "CTFont",
+    "fontName"
+   ]
+  },
+  "s:8CoreText6CTFontC8hasGlyph12forCharacterSbs6UInt32V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hasGlyph(forCharacter ch: UInt32) -> Bool",
+   "title": [
+    "CTFont",
+    "hasGlyph(forCharacter:)"
+   ]
+  },
+  "s:8CoreText6CTFontC9capHeightSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var capHeight: CGFloat { get }",
+   "title": [
+    "CTFont",
+    "capHeight"
+   ]
+  },
+  "s:8CoreText6CTFontC9pointSizeSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let pointSize: CGFloat",
+   "title": [
+    "CTFont",
+    "pointSize"
+   ]
+  },
+  "s:8CoreText6CTLineC10glyphCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var glyphCount: Int { get }",
+   "title": [
+    "CTLine",
+    "glyphCount"
+   ]
+  },
+  "s:8CoreText6CTLineC11stringIndex11forPositionSi0A8Graphics7CGPointV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stringIndex(forPosition p: CGPoint) -> Int",
+   "title": [
+    "CTLine",
+    "stringIndex(forPosition:)"
+   ]
+  },
+  "s:8CoreText6CTLineC17typographicBoundsSd6ascent_Sd7descentSd7leadingSd5widthtvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let typographicBounds: (ascent: CGFloat, descent: CGFloat, leading: CGFloat, width: CGFloat)",
+   "title": [
+    "CTLine",
+    "typographicBounds"
+   ]
+  },
+  "s:8CoreText6CTLineC4runs6string6ascent7descent7leading5widthACSayAA5CTRunCG_SSS4dtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(runs: [CTRun], string: String, ascent: CGFloat, descent: CGFloat, leading: CGFloat, width: CGFloat)",
+   "title": [
+    "CTLine",
+    "init(runs:string:ascent:descent:leading:width:)"
+   ]
+  },
+  "s:8CoreText6CTLineC4runsSayAA5CTRunCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let runs: [CTRun]",
+   "title": [
+    "CTLine",
+    "runs"
+   ]
+  },
+  "s:8CoreText6CTLineC5widthSdyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func width() -> CGFloat",
+   "title": [
+    "CTLine",
+    "width()"
+   ]
+  },
+  "s:8CoreText6CTLineC6offset14forStringIndexSdSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func offset(forStringIndex idx: Int) -> CGFloat",
+   "title": [
+    "CTLine",
+    "offset(forStringIndex:)"
+   ]
+  },
+  "s:8CoreText6CTLineC6stringSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let string: String",
+   "title": [
+    "CTLine",
+    "string"
+   ]
+  },
+  "s:8CoreText6CTLineC9glyphRunsSayAA5CTRunCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var glyphRuns: [CTRun] { get }",
+   "title": [
+    "CTLine",
+    "glyphRuns"
+   ]
+  },
+  "s:8CoreText7CGGlypha": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGGlyph = UInt16",
+   "title": [
+    "CGGlyph"
+   ]
+  },
+  "s:8CoreText7CTFrameC11lineOriginsSay0A8Graphics7CGPointVGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lineOrigins() -> [CGPoint]",
+   "title": [
+    "CTFrame",
+    "lineOrigins()"
+   ]
+  },
+  "s:8CoreText7CTFrameC12visibleLinesSayAA6CTLineCGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func visibleLines() -> [CTLine]",
+   "title": [
+    "CTFrame",
+    "visibleLines()"
+   ]
+  },
+  "s:8CoreText7CTFrameC14paragraphStyleAA011CTParagraphE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let paragraphStyle: CTParagraphStyle",
+   "title": [
+    "CTFrame",
+    "paragraphStyle"
+   ]
+  },
+  "s:8CoreText7CTFrameC5frame0A8Graphics6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let frame: CGRect",
+   "title": [
+    "CTFrame",
+    "frame"
+   ]
+  },
+  "s:8CoreText7CTFrameC5lines5frame14paragraphStyleACSayAA6CTLineCG_0A8Graphics6CGRectVAA011CTParagraphG0Ctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lines: [CTLine], frame: CGRect, paragraphStyle: CTParagraphStyle)",
+   "title": [
+    "CTFrame",
+    "init(lines:frame:paragraphStyle:)"
+   ]
+  },
+  "s:8CoreText7CTFrameC5linesSayAA6CTLineCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let lines: [CTLine]",
+   "title": [
+    "CTFrame",
+    "lines"
+   ]
+  },
+  "s:8CoreText7UniChara": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias UniChar = UInt16",
+   "title": [
+    "UniChar"
+   ]
+  },
+  "s:8CoreText9CTFontRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTFontRef = CTFont",
+   "title": [
+    "CTFontRef"
+   ]
+  },
+  "s:8CoreText9CTLineRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTLineRef = CTLine",
+   "title": [
+    "CTLineRef"
    ]
   }
  },

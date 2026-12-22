@@ -241,7 +241,10 @@ public class CGContext: NSObject {
     public func addEllipse(in r: CGRect) { emit("addEllipse", [r.origin.x, r.origin.y, r.size.width, r.size.height]) }
     public func fillPath() { emit("fillPath", []) }
     public func strokePath() { emit("strokePath", []) }
-    public func clip(to rect: CGRect) { emit("clip", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height]) }
+    public func clip(to rect: CGRect) {
+        if let old = _clipRect { _clipRect = old.intersection(rect) } else { _clipRect = rect }
+        emit("clip", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
+    }
     public func clipPath() { emit("clip", []) }
     public func translateBy(x: CGFloat, y: CGFloat) {
         userSpaceTransform = userSpaceTransform.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: x, ty: y))
@@ -324,6 +327,26 @@ public class CGContext: NSObject {
     public func makeImage() -> CGImage? {
         return CGImage(width: width, height: height, label: "context")
     }
+
+    // ---- raster buffer shared with CoreText glyph drawing ----
+    var _rasterBuf: [UInt8]? = nil
+    var _clipRect: CGRect? = nil
+
+    /// Current rasterized pixels (cached buffer if CoreText drew into it,
+    /// otherwise a fresh rasterization of the recorded ops).
+    public func _rasterBuffer() -> [UInt8] {
+        if let b = _rasterBuf, b.count == width * height * 4 { return b }
+        let r = _CGRaster(width: width, height: height)
+        r.render(ops: ops)
+        let b = r.rgbaBytes()
+        _rasterBuf = b
+        return b
+    }
+    public func _setRasterBuffer(_ b: [UInt8]) {
+        if b.count == width * height * 4 { _rasterBuf = b }
+    }
+    public func _invalidateRasterBuffer() { _rasterBuf = nil }
+    public func _currentClipRect() -> CGRect? { return _clipRect }
 }
 
 @objc(CGImage)

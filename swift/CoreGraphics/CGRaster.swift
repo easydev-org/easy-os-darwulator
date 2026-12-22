@@ -5,6 +5,29 @@
 // AppKit windows can be presented on a framebuffer (e.g. /dev/fb0).
 // =====================================================================
 
+
+@_silgen_name("dw_ct_default_font")
+private func _cgDefaultFont() -> Int
+@_silgen_name("dw_ct_font_units")
+private func _cgFontUnits(_ h: Int) -> Double
+@_silgen_name("dw_ct_font_ascent")
+private func _cgFontAscent(_ h: Int) -> Double
+@_silgen_name("dw_ct_font_descent")
+private func _cgFontDescent(_ h: Int) -> Double
+@_silgen_name("dw_ct_font_glyph_id")
+private func _cgGlyphID(_ h: Int, _ cp: UInt32) -> UInt16
+@_silgen_name("dw_ct_font_advance")
+private func _cgGlyphAdvance(_ h: Int, _ gid: UInt16) -> Double
+@_silgen_name("dw_ct_font_kern")
+private func _cgGlyphKern(_ h: Int, _ a: UInt16, _ b: UInt16) -> Double
+@_silgen_name("dw_ct_font_rasterize")
+private func _cgRasterizeGlyph(_ h: Int, _ gid: UInt16, _ size: Double, _ ox: Double, _ by: Double,
+                               _ w: Int, _ hgt: Int, _ rgba: UnsafeMutablePointer<UInt8>?,
+                               _ r: Double, _ g: Double, _ b: Double, _ a: Double, _ alphaMul: Double,
+                               _ clip: UnsafePointer<Double>?)
+
+private var _cgCachedFont: Int = -1
+
 private struct _RColor {
     var r: Double, g: Double, b: Double, a: Double
 }
@@ -122,6 +145,45 @@ private let _dwFont8x8: [[UInt8]] = [
     [0x07,0x0C,0x0C,0x38,0x0C,0x0C,0x07,0x00], // }
     [0x6E,0x3B,0x00,0x00,0x00,0x00,0x00,0x00], // ~
 ]
+
+
+
+/// Measure text width using the TrueType font backend (falls back to the
+/// legacy 0.55 em ASCII metric when no font is available).
+public func CGTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
+    let h = _cgDefaultFont()
+    if h == 0 {
+        var w: CGFloat = 0
+        for ch in text { w += ch.unicodeScalars.first!.value < 128 ? fontSize * 0.55 : fontSize }
+        return w
+    }
+    let s = fontSize / CGFloat(_cgFontUnits(h) > 0 ? _cgFontUnits(h) : 1000)
+    var w: CGFloat = 0
+    var prev: UInt16 = 0
+    var hasPrev = false
+    for ch in text {
+        let cp = ch.unicodeScalars.first?.value ?? 32
+        let g = _cgGlyphID(h, cp)
+        if hasPrev { w += CGFloat(_cgGlyphKern(h, prev, g)) * s }
+        w += CGFloat(_cgGlyphAdvance(h, g)) * s
+        prev = g; hasPrev = true
+    }
+    return w
+}
+
+public func CGTextAscent(_ fontSize: CGFloat) -> CGFloat {
+    let h = _cgDefaultFont()
+    if h == 0 { return fontSize * 0.8 }
+    let u = _cgFontUnits(h)
+    return CGFloat(_cgFontAscent(h)) * fontSize / CGFloat(u > 0 ? u : 1000)
+}
+
+public func CGTextDescent(_ fontSize: CGFloat) -> CGFloat {
+    let h = _cgDefaultFont()
+    if h == 0 { return fontSize * 0.2 }
+    let u = _cgFontUnits(h)
+    return CGFloat(-_cgFontDescent(h)) * fontSize / CGFloat(u > 0 ? u : 1000)
+}
 
 public final class _CGRaster {
     public let width: Int
@@ -450,8 +512,104 @@ public final class _CGRaster {
         }
     }
 
+
+    // ---- TrueType text via CoreText backend (text_shims) ----
+    private func _ttfFont() -> Int {
+        if _cgCachedFont >= 0 { return _cgCachedFont }
+        _cgCachedFont = _cgDefaultFont()
+        return _cgCachedFont
+    }
+    private func _ttfScale(_ h: Int, _ size: Double) -> Double {
+        let u = _cgFontUnits(h)
+        return size / (u > 0 ? u : 1000.0)
+    }
+    func _ttfTextWidth(_ text: String, _ size: Double) -> Double {
+        let h = _ttfFont()
+        if h == 0 { return 0 }
+        let s = _ttfScale(h, size)
+        var w = 0.0
+        var prev: UInt16 = 0
+        var hasPrev = false
+        for ch in text {
+            let cp = ch.unicodeScalars.first?.value ?? 32
+            let g = _cgGlyphID(h, cp)
+            if hasPrev { w += _cgGlyphKern(h, prev, g) * s }
+            w += _cgGlyphAdvance(h, g) * s
+            prev = g; hasPrev = true
+        }
+        return w
+    }
+    private func _ttfDrawLine(_ text: String, _ x: Double, _ baseline: Double, _ size: Double,
+                              _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        let h = _ttfFont()
+        if h == 0 { return }
+        let s = _ttfScale(h, size)
+        var clipArr: [Double] = []
+        if let cl = clip { clipArr = [Double(cl.minX), Double(cl.minY), Double(cl.width), Double(cl.height)] }
+        let w = width, ht = height
+        if pixels.count < w * ht * 4 { return }
+        pixels.withUnsafeMutableBufferPointer { buf in
+            let base = buf.baseAddress
+            let cp = clipArr.isEmpty ? nil : clipArr.withUnsafeBufferPointer { $0.baseAddress }
+            var cx = x
+            var prev: UInt16 = 0
+            var hasPrev = false
+            for ch in text {
+                let code = ch.unicodeScalars.first?.value ?? 32
+                let g = _cgGlyphID(h, code)
+                if hasPrev { cx += _cgGlyphKern(h, prev, g) * s }
+                _cgRasterizeGlyph(h, g, size, cx, baseline, w, ht, base,
+                                  c.r, c.g, c.b, c.a, alpha, cp)
+                cx += _cgGlyphAdvance(h, g) * s
+                prev = g; hasPrev = true
+            }
+        }
+    }
+    private func _ttfBreakLines(_ text: String, _ size: Double, _ maxWidth: Double) -> [String] {
+        var out: [String] = []
+        for para in text.split(separator: "\n", omittingEmptySubsequences: false) {
+            let p = String(para)
+            if p.isEmpty { out.append(""); continue }
+            if maxWidth <= 0 { out.append(p); continue }
+            var cur = ""
+            var lastSpace: String.Index? = nil
+            var i = p.startIndex
+            while i < p.endIndex {
+                let ch = p[i]
+                let cand = cur + String(ch)
+                if _ttfTextWidth(cand, size) > maxWidth && !cur.isEmpty {
+                    if let sp = lastSpace, sp > p.startIndex {
+                        out.append(String(p[p.startIndex..<sp]))
+                        let restStart = p.index(after: sp)
+                        let rest = String(p[restStart...])
+                        let sub = _ttfBreakLines(rest, size, maxWidth)
+                        out.append(contentsOf: sub)
+                        cur = ""
+                        lastSpace = nil
+                        i = p.endIndex
+                        break
+                    }
+                    out.append(cur)
+                    cur = String(ch)
+                    lastSpace = nil
+                } else {
+                    cur = cand
+                    if ch == " " { lastSpace = i }
+                }
+                i = p.index(after: i)
+            }
+            if !cur.isEmpty || (p.count > 0 && out.isEmpty) { out.append(cur) }
+        }
+        return out
+    }
+
     private func drawGlyphs(_ text: String, _ x: Double, _ y: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
-        // Vector stroke font; advance matches the layout engine's 0.55 em.
+        // Real TrueType outlines when the font backend is available.
+        if _ttfFont() != 0 {
+            _ttfDrawLine(text, x, y + fontSize * 0.8, fontSize, c, alpha, clip)
+            return
+        }
+        // Vector stroke font fallback; advance matches the layout engine 0.55 em.
         let advance = fontSize * 0.55
         let unit = fontSize / 10.0
         var cx = x
@@ -468,6 +626,21 @@ public final class _CGRaster {
 
     /// Draw possibly multi-line text clipped/aligned inside `rect`.
     private func drawTextBlock(_ text: String, _ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ align: Int, _ clip: CGRect?) {
+        if _ttfFont() != 0 {
+            let lines = _ttfBreakLines(text, fontSize, rw)
+            let lineH = fontSize * 1.25
+            var ly = ry
+            for line in lines {
+                let lw = _ttfTextWidth(line, fontSize)
+                var lx = rx
+                if align == 1 { lx = rx + max(0, (rw - lw) / 2) }
+                else if align == 2 { lx = rx + max(0, rw - lw) }
+                if rh > 0 && ly >= ry + rh { break }
+                _ttfDrawLine(line, lx, ly + fontSize * 0.8, fontSize, c, alpha, clip)
+                ly += lineH
+            }
+            return
+        }
         let advance = fontSize * 0.55
         let lineH = fontSize * 1.25
         let maxChars = rw > 0 ? max(1, Int(rw / advance)) : Int.max
@@ -928,6 +1101,7 @@ private func _rSampleColors(_ colors: [_RColor], _ t: Double) -> _RColor {
 extension CGContext {
     /// Rasterize the recorded command list into an RGBA8 pixel buffer.
     public func rasterize() -> [UInt8] {
+        if let b = _rasterBuf, b.count == width * height * 4 { return b }
         let r = _CGRaster(width: width, height: height)
         r.render(ops: ops)
         return r.rgbaBytes()
@@ -942,6 +1116,11 @@ extension CGContext {
 
     /// Pixel readback from the rasterized command list.
     public func rasterPixel(x: Int, y: Int) -> (r: UInt8, g: UInt8, b: UInt8, a: UInt8) {
+        if x < 0 || y < 0 || x >= width || y >= height { return (0, 0, 0, 0) }
+        if let b = _rasterBuf, b.count == width * height * 4 {
+            let i = (y * width + x) * 4
+            return (b[i], b[i + 1], b[i + 2], b[i + 3])
+        }
         let r = _CGRaster(width: width, height: height)
         r.render(ops: ops)
         return r.pixel(x: x, y: y)

@@ -48,6 +48,7 @@ else
   [ -f tests/metal/app.swift.macho ] && NAMES+=("metal")
   [ -f tests/metal/p13.swift.macho ] && NAMES+=("p13")
   [ -f tests/abi/objc_exc.macho ] && NAMES+=("abi")
+  [ -f tests/text/app.swift.macho ] && NAMES+=("text")
 fi
 
 rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
@@ -55,6 +56,8 @@ python3 "$CUBE_SRC/tests/rootfs_min.py" / "$OUT/rootfs" bin/dash bin/cat >/dev/n
 mkdir -p "$OUT/rootfs/dw/tests/machos" "$OUT/rootfs/dw/tests/swiftlibs" "$OUT/rootfs/dw/tests/foundation" "$OUT/rootfs/etc/cube"
 if [ -d tests/ui/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/ui/libs"; cp tests/ui/libs/*.dylib "$OUT/rootfs/dw/tests/ui/libs/"; fi
 if [ -d tests/metal/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/metal/libs"; cp tests/metal/libs/*.dylib "$OUT/rootfs/dw/tests/metal/libs/"; fi
+if [ -d tests/text/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/text/libs"; cp tests/text/libs/*.dylib "$OUT/rootfs/dw/tests/text/libs/"; fi
+if [ -f swift/CoreText/DejaVuSans.ttf ]; then mkdir -p "$OUT/rootfs/dw/fonts"; cp swift/CoreText/DejaVuSans.ttf "$OUT/rootfs/dw/fonts/"; fi
 cp target/release/darwulator-rt "$OUT/rootfs/dw/"
 cp tests/foundation/libFoundation.dylib tests/foundation/libObjectiveC.dylib "$OUT/rootfs/dw/tests/foundation/"
 cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
@@ -62,9 +65,19 @@ cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 BATCH="$OUT/rootfs/dw/run_batch.sh"
 : > "$BATCH"
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; elif [ "$n" = "ui2" ]; then src="tests/ui/app2.swift.macho"; elif [ "$n" = "fb" ]; then src="tests/ui/fb.swift.macho"; elif [ "$n" = "input" ]; then src="tests/ui/input.swift.macho"; elif [ "$n" = "p12" ]; then src="tests/ui/p12.swift.macho"; elif [ "$n" = "vector_text" ]; then src="tests/ui/vector_text.swift.macho"; elif [ "$n" = "p12_conc" ]; then src="tests/ui/p12_conc.swift.macho"; elif [ "$n" = "p12_kvo" ]; then src="tests/ui/p12_kvo.swift.macho"; elif [ "$n" = "p12_blocks" ]; then src="tests/ui/p12_blocks.swift.macho"; elif [ "$n" = "metal" ]; then src="tests/metal/app.swift.macho"; elif [ "$n" = "p13" ]; then src="tests/metal/p13.swift.macho"; elif [ "$n" = "abi" ]; then src="tests/abi/objc_exc.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
+  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; elif [ "$n" = "ui2" ]; then src="tests/ui/app2.swift.macho"; elif [ "$n" = "fb" ]; then src="tests/ui/fb.swift.macho"; elif [ "$n" = "input" ]; then src="tests/ui/input.swift.macho"; elif [ "$n" = "p12" ]; then src="tests/ui/p12.swift.macho"; elif [ "$n" = "vector_text" ]; then src="tests/ui/vector_text.swift.macho"; elif [ "$n" = "p12_conc" ]; then src="tests/ui/p12_conc.swift.macho"; elif [ "$n" = "p12_kvo" ]; then src="tests/ui/p12_kvo.swift.macho"; elif [ "$n" = "p12_blocks" ]; then src="tests/ui/p12_blocks.swift.macho"; elif [ "$n" = "metal" ]; then src="tests/metal/app.swift.macho"; elif [ "$n" = "p13" ]; then src="tests/metal/p13.swift.macho"; elif [ "$n" = "abi" ]; then src="tests/abi/objc_exc.macho"; elif [ "$n" = "text" ]; then src="tests/text/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
   [ -f "$src" ] || { echo "missing $src"; exit 1; }
-  if [ "$n" = "abi" ]; then
+  if [ "$n" = "text" ]; then
+    mkdir -p "$OUT/rootfs/dw/tests/machos" "$OUT/rootfs/dw/tests/text/libs" "$OUT/rootfs/dw/fonts"
+    cp tests/text/app.swift.macho "$OUT/rootfs/dw/tests/machos/text.macho"
+    cp tests/text/libs/*.dylib "$OUT/rootfs/dw/tests/text/libs/" 2>/dev/null || true
+    cp swift/CoreText/DejaVuSans.ttf "$OUT/rootfs/dw/fonts/" 2>/dev/null || true
+    cat >> "$BATCH" <<EOF
+echo "==BEGIN $n=="
+DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/text/libs TZ=UTC /dw/darwulator-rt /dw/tests/machos/text.macho 2>/dev/null
+echo "==END $n== rc=\$?"
+EOF
+  elif [ "$n" = "abi" ]; then
     mkdir -p "$OUT/rootfs/dw/tests/abi"
     cp tests/abi/objc_exc.macho tests/abi/pthread.macho tests/abi/abi_probe.macho tests/abi/dl.macho "$OUT/rootfs/dw/tests/abi/"
     cat >> "$BATCH" <<EOF
@@ -79,7 +92,7 @@ EOF
   cp "$src" "$OUT/rootfs/dw/tests/machos/$n.macho"
   cat >> "$BATCH" <<EOF
 echo "==BEGIN $n=="
-DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs:/dw/tests/metal/libs TZ=UTC DW_FB_PATH=/dw/fb.bin DW_FB_W=200 DW_FB_H=140 /dw/darwulator-rt /dw/tests/machos/$n.macho 2>/dev/null
+DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs:/dw/tests/metal/libs:/dw/tests/text/libs TZ=UTC DW_FB_PATH=/dw/fb.bin DW_FB_W=200 DW_FB_H=140 /dw/darwulator-rt /dw/tests/machos/$n.macho 2>/dev/null
 echo "==END $n== rc=\$?"
 EOF
   fi
@@ -171,7 +184,7 @@ tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 # ---- compare guest output against host run.sh output ----
 pass=0; fail=0
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "ui2" ]; then t="tests/ui/run2.sh"; elif [ "$n" = "fb" ]; then t="tests/ui/run_fb.sh"; elif [ "$n" = "input" ]; then t="tests/ui/run_input.sh"; elif [ "$n" = "p12" ]; then t="tests/ui/run_p12.sh"; elif [ "$n" = "vector_text" ]; then t="tests/ui/run_vector_text.sh"; elif [ "$n" = "p12_conc" ]; then t="tests/ui/run_p12_conc.sh"; elif [ "$n" = "p12_kvo" ]; then t="tests/ui/run_p12_kvo.sh"; elif [ "$n" = "p12_blocks" ]; then t="tests/ui/run_p12_blocks.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; elif [ "$n" = "p13" ]; then t="tests/metal/run_p13.sh"; elif [ "$n" = "abi" ]; then t="tests/abi/run.sh"; else t="tests/foundation/$n/run.sh"; fi
+  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "ui2" ]; then t="tests/ui/run2.sh"; elif [ "$n" = "fb" ]; then t="tests/ui/run_fb.sh"; elif [ "$n" = "input" ]; then t="tests/ui/run_input.sh"; elif [ "$n" = "p12" ]; then t="tests/ui/run_p12.sh"; elif [ "$n" = "vector_text" ]; then t="tests/ui/run_vector_text.sh"; elif [ "$n" = "p12_conc" ]; then t="tests/ui/run_p12_conc.sh"; elif [ "$n" = "p12_kvo" ]; then t="tests/ui/run_p12_kvo.sh"; elif [ "$n" = "p12_blocks" ]; then t="tests/ui/run_p12_blocks.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; elif [ "$n" = "p13" ]; then t="tests/metal/run_p13.sh"; elif [ "$n" = "abi" ]; then t="tests/abi/run.sh"; elif [ "$n" = "text" ]; then t="tests/text/run.sh"; else t="tests/foundation/$n/run.sh"; fi
   host_out="$(timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"
   guest_out="$(awk -v n="$n" '$0=="==BEGIN "n"=="{f=1; next} /^==END /{f=0} f{print}' "$OUT/serial.txt")"
   if [ "$host_out" = "$guest_out" ] && [ -n "$guest_out" ]; then

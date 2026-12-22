@@ -12,7 +12,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SYM_DIR = os.path.join(HERE, "symbolgraphs")
-MODULES = ["ObjectiveC", "Observation", "CoreGraphics", "QuartzCore",
+MODULES = ["ObjectiveC", "Observation", "CoreGraphics", "QuartzCore", "CoreText",
            "Foundation", "AppKit", "SwiftUI", "Metal"]
 
 
