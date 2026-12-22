@@ -133,3 +133,25 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   Button (count 0 -> 1), re-renders and presents to `/dev/fb0`; verifier reads
   the framebuffer back -> `PHASE8_INPUT_FB_EASYOS_PASS`.
 - `CGRaster` gained `drawPixels` (RGBA8 scaled blit into a rect) for images.
+
+## P9/P10 — 2D rasterizer quality + AppKit/SwiftUI breadth (DONE)
+- `CGRaster`: anti-aliased rectangle/ellipse/rounded-rect/polygon fills
+  (fractional edge coverage), true path clipping (`clipPath()` -> point-in-path
+  test, rounded `cornerRadius` clips corners), `drawPixels` RGBA blit for
+  images, sub-pixel horizontal text AA, soft drop shadows, ScrollView
+  horizontal/vertical clipping, List white background + hairline separators,
+  GroupBox rounded border.
+- `CGImage` holds RGBA8 pixels; `CGContext.draw(image,in:)` routes to
+  `drawPixels`; SwiftUI `Image(CGImage)` renders real pixels.
+- AppKit `NSImage` (minimal PNG decoder: zlib/DEFLATE stored+fixed+dynamic
+  Huffman, filters 0-4, RGB/RGBA) + `NSImage(contentsOfFile:)` +
+  `NSImageView`; `NSWindow.standardWindowButton(.closeButton/.miniaturizeButton/
+  .zoomButton)` creates real clickable traffic-light buttons wired to
+  close/miniaturize/zoom.
+- SwiftUI `NavigationSplitView` (sidebar 35% + detail), `TabView(selection:)`
+  real tab switching, `Canvas` (CGContext drawing callback replayed),
+  `Layout` protocol + `LayoutSubviews`/`LayoutSubview`/`ProposedViewSize` +
+  `VStackLayout`/`HStackLayout` + `_LayoutContainer`, `alignmentGuide`
+  (recorded), `ViewDimensions`.
+- New E2E `tests/ui/p9.swift` + `tests/ui/p10.swift` + `tests/ui/run_p9.sh`
+  -> `PHASE9_P10_PASS`; host 52/52.

@@ -76,6 +76,10 @@ public final class _VNode {
     public var toggleAction: (() -> Void)? = nil
     public var setDouble: ((Double) -> Void)? = nil
     public var setString: ((String) -> Void)? = nil
+    public var cgImage: CGImage? = nil
+    public var tabSelection: Binding<Int>? = nil
+    public var canvasRenderer: ((CGContext, CGSize) -> Void)? = nil
+    public var layout: Any? = nil
 
     public init(kind: String, props: [String: String] = [:], children: [_VNode] = []) {
         self.kind = kind
@@ -965,9 +969,12 @@ public struct Image: View, _SwiftUIViewNode {
     public var name: String
     public var symbol: Bool
     public var sizing: Int = 0
+    public var cgImage: CGImage? = nil
     public init(_ name: String) { self.name = name; self.symbol = false }
     public init(systemName: String) { self.name = systemName; self.symbol = true }
     public init(decorative name: String) { self.name = name; self.symbol = false }
+    public init(_ cgImage: CGImage) { self.name = "cgimage"; self.symbol = false; self.cgImage = cgImage }
+    public init(decorative cgImage: CGImage) { self.name = "cgimage"; self.symbol = false; self.cgImage = cgImage }
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Int = 0) -> Image { var c = self; c.sizing = 1; return c }
     public func aspectRatio(_ r: CGFloat? = nil, contentMode: Int = 0) -> Image { return self }
     public func scaledToFit() -> Image { return self }
@@ -979,7 +986,11 @@ public struct Image: View, _SwiftUIViewNode {
     public enum TemplateRenderingMode { case template, original }
     public func renderingMode(_ m: TemplateRenderingMode) -> Image { return self }
     public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: symbol ? "Image.symbol" : "Image", props: ["name": name, "resizable": sizing == 1 ? "1" : "0"]) }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: symbol ? "Image.symbol" : "Image", props: ["name": name, "resizable": sizing == 1 ? "1" : "0"])
+        n.cgImage = cgImage
+        return n
+    }
 }
 
 public enum ContentMode { case fit, fill }
@@ -1352,6 +1363,143 @@ public struct LazyHGrid<Content: View>: View, _SwiftUIViewNode {
     }
 }
 
+// MARK: - Layout protocol
+
+public protocol Layout {
+    associatedtype Cache = Void
+    typealias Subviews = LayoutSubviews
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) -> CGSize
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache)
+    func makeCache(subviews: Subviews) -> Cache
+    func updateCache(_ cache: inout Cache, subviews: Subviews)
+}
+public extension Layout where Cache == Void {
+    func makeCache(subviews: Subviews) -> Void { return () }
+    func updateCache(_ cache: inout Void, subviews: Subviews) {}
+}
+
+public struct ProposedViewSize: Equatable {
+    public var width: CGFloat?
+    public var height: CGFloat?
+    public init(width: CGFloat? = nil, height: CGFloat? = nil) { self.width = width; self.height = height }
+    public static let unspecified = ProposedViewSize()
+    public static let zero = ProposedViewSize(width: 0, height: 0)
+    public static let infinity = ProposedViewSize(width: .infinity, height: .infinity)
+}
+
+public struct LayoutSubviews {
+    public var nodes: [_VNode]
+    public var sizes: [CGSize]
+    public init(nodes: [_VNode], sizes: [CGSize]) { self.nodes = nodes; self.sizes = sizes }
+    public var count: Int { return nodes.count }
+    public subscript(i: Int) -> LayoutSubview { return LayoutSubview(node: nodes[i], size: sizes[i]) }
+}
+
+public struct LayoutSubview {
+    public var node: _VNode
+    public var size: CGSize
+    public func sizeThatFits(_ proposal: ProposedViewSize) -> CGSize {
+        if proposal.width == nil && proposal.height == nil { return size }
+        return CGSize(width: proposal.width ?? size.width, height: proposal.height ?? size.height)
+    }
+    public func place(at position: CGPoint, proposal: ProposedViewSize = .unspecified) {
+        node.props["_place"] = "\(position.x),\(position.y),\(proposal.width.map { "\($0)" } ?? "nil"),\(proposal.height.map { "\($0)" } ?? "nil")"
+    }
+}
+
+public struct AnyLayout {
+    public var _size: (ProposedViewSize, [CGSize]) -> CGSize
+    public var _place: (CGRect, [CGSize]) -> [CGRect]
+    public init<L: Layout>(_ layout: L) {
+        _size = { proposal, sizes in
+            var total = CGSize.zero
+            var subviews: [LayoutSubview] = []
+            for sz in sizes { subviews.append(LayoutSubview(node: _VNode(kind: "Empty"), size: sz)) }
+            var cache = layout.makeCache(subviews: LayoutSubviews(nodes: subviews.map { $0.node }, sizes: sizes))
+            return layout.sizeThatFits(proposal: proposal, subviews: LayoutSubviews(nodes: subviews.map { $0.node }, sizes: sizes), cache: &cache)
+        }
+        _place = { bounds, sizes in
+            return sizes.map { sz in CGRect(x: bounds.minX, y: bounds.minY, width: sz.width, height: sz.height) }
+        }
+        _ = layout
+    }
+}
+
+public struct _LayoutContainer<L: Layout, Content: View>: View, _SwiftUIViewNode {
+    public var layout: L
+    public var content: Content
+    public init(_ layout: L, @ViewBuilder content: () -> Content) {
+        self.layout = layout; self.content = content()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "LayoutContainer")
+        n.layout = layout
+        n.add(_renderAny(content))
+        return n
+    }
+}
+public struct VStackLayout: Layout {
+    public var alignment: HorizontalAlignment
+    public var spacing: CGFloat?
+    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil) { self.alignment = alignment; self.spacing = spacing }
+    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        var w: CGFloat = 0, h: CGFloat = 0
+        for i in 0..<subviews.count { w = max(w, subviews[i].size.width); h += subviews[i].size.height }
+        h += (spacing ?? 8) * CGFloat(max(0, subviews.count - 1))
+        return CGSize(width: proposal.width ?? w, height: proposal.height ?? h)
+    }
+    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        var y = bounds.minY
+        for i in 0..<subviews.count {
+            let s = subviews[i].size
+            var x = bounds.minX
+            if alignment == .center { x = bounds.minX + (bounds.width - s.width) / 2 }
+            else if alignment == .trailing { x = bounds.minX + bounds.width - s.width }
+            subviews[i].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(width: s.width, height: s.height))
+            y += s.height + (spacing ?? 8)
+        }
+    }
+}
+public struct HStackLayout: Layout {
+    public var alignment: VerticalAlignment
+    public var spacing: CGFloat?
+    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil) { self.alignment = alignment; self.spacing = spacing }
+    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        var w: CGFloat = 0, h: CGFloat = 0
+        for i in 0..<subviews.count { w += subviews[i].size.width; h = max(h, subviews[i].size.height) }
+        w += (spacing ?? 8) * CGFloat(max(0, subviews.count - 1))
+        return CGSize(width: proposal.width ?? w, height: proposal.height ?? h)
+    }
+    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        var x = bounds.minX
+        for i in 0..<subviews.count {
+            let s = subviews[i].size
+            var y = bounds.minY
+            if alignment == .center { y = bounds.minY + (bounds.height - s.height) / 2 }
+            else if alignment == .bottom { y = bounds.minY + bounds.height - s.height }
+            subviews[i].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(width: s.width, height: s.height))
+            x += s.width + (spacing ?? 8)
+        }
+    }
+}
+
+extension View {
+    public func alignmentGuide(_ g: HorizontalAlignment, computeValue: @escaping (ViewDimensions) -> CGFloat) -> some View {
+        return _ModifiedView(self, _Mod(name: "alignmentGuide", args: ["guide": g.raw]))
+    }
+    public func alignmentGuide(_ g: VerticalAlignment, computeValue: @escaping (ViewDimensions) -> CGFloat) -> some View {
+        return _ModifiedView(self, _Mod(name: "alignmentGuide", args: ["guide": g.raw]))
+    }
+}
+public struct ViewDimensions {
+    public var width: CGFloat
+    public var height: CGFloat
+    public init(width: CGFloat = 0, height: CGFloat = 0) { self.width = width; self.height = height }
+    public subscript(_ g: HorizontalAlignment) -> CGFloat { return width / 2 }
+    public subscript(_ g: VerticalAlignment) -> CGFloat { return height / 2 }
+}
+
 // MARK: - Controls
 
 public struct Button<Label: View>: View, _SwiftUIViewNode {
@@ -1551,6 +1699,29 @@ extension Label where Title == Text, Icon == Image {
     }
 }
 
+public struct Canvas<Symbols: View>: View, _SwiftUIViewNode {
+    public var renderer: (CGContext, CGSize) -> Void
+    public var symbols: Symbols?
+    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
+                renderer: @escaping (CGContext, CGSize) -> Void) where Symbols == EmptyView {
+        self.renderer = renderer; self.symbols = nil
+    }
+    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
+                renderer: @escaping (CGContext, CGSize) -> Void, @ViewBuilder symbols: () -> Symbols) {
+        self.renderer = renderer; self.symbols = symbols()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Canvas")
+        n.canvasRenderer = renderer
+        return n
+    }
+}
+
+public struct CanvasProxy {
+    public var size: CGSize
+}
+
 public struct Link<Label: View>: View, _SwiftUIViewNode {
     public var destination: String
     public var label: Label
@@ -1659,6 +1830,29 @@ extension NavigationLink where Destination == EmptyView, Label == Text {
     }
 }
 
+public struct NavigationSplitView<Sidebar: View, Detail: View>: View, _SwiftUIViewNode {
+    public var sidebar: Sidebar
+    public var detail: Detail
+    public var columnVisibility: String
+    public init(columnVisibility: String = "all", @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder detail: () -> Detail) {
+        self.sidebar = sidebar(); self.detail = detail(); self.columnVisibility = columnVisibility
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "NavigationSplitView", props: ["visibility": columnVisibility])
+        n.add(_renderAny(sidebar)); n.add(_renderAny(detail))
+        return n
+    }
+}
+
+public struct NavigationSplitViewVisibility: Equatable {
+    public let raw: String
+    public static let automatic = NavigationSplitViewVisibility(raw: "automatic")
+    public static let all = NavigationSplitViewVisibility(raw: "all")
+    public static let doubleColumn = NavigationSplitViewVisibility(raw: "doubleColumn")
+    public static let detailOnly = NavigationSplitViewVisibility(raw: "detailOnly")
+}
+
 public struct NavigationView<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
@@ -1672,7 +1866,12 @@ public struct TabView<Content: View>: View, _SwiftUIViewNode {
     public init(@ViewBuilder content: () -> Content) { self.content = content(); self.selection = nil }
     public init(selection: Binding<Int>, @ViewBuilder content: () -> Content) { self.content = content(); self.selection = selection }
     public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { let n = _VNode(kind: "TabView"); n.add(_renderAny(content)); return n }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "TabView")
+        n.tabSelection = selection
+        n.add(_renderAny(content))
+        return n
+    }
 }
 
 public struct Section<Content: View, Header: View>: View, _SwiftUIViewNode {
@@ -2446,6 +2645,7 @@ public final class _SwiftUIRenderer {
             return CGSize(width: natural, height: lineH)
         case "Image", "Image.symbol":
             if n.props["resizable"] == "1", pw >= 0, ph >= 0 { return CGSize(width: pw, height: ph) }
+            if let img = n.cgImage { return CGSize(width: CGFloat(img.width), height: CGFloat(img.height)) }
             return CGSize(width: 24, height: 24)
         case "Color":
             let w = pw >= 0 ? pw : 10
@@ -2464,13 +2664,21 @@ public final class _SwiftUIRenderer {
         case "ZStack":
             return _measureZStack(n, proposed: proposed, env: env)
         case "List", "Form", "GroupBox", "Section":
-            return _measureVStackLike(n, proposed: proposed, env: env, spacing: n.kind == "List" ? 0 : 8)
+            var sz = _measureVStackLike(n, proposed: proposed, env: env, spacing: n.kind == "List" ? 0 : 8)
+            if n.kind == "List" && proposed.height >= 0 {
+                sz.height = min(proposed.height, sz.height)
+            }
+            return sz
         case "ScrollView":
             let content = _flatten(n.children).first
             if let c = content {
                 var p = proposed
                 if n.props["axes"] == "1" { p = CGSize(width: pw, height: -1) }
+                else if n.props["axes"] == "0" { p = CGSize(width: -1, height: ph) }
                 let cs = _measure(c, proposed: p, env: env)
+                if n.props["axes"] == "0" {
+                    return CGSize(width: pw >= 0 ? min(pw, cs.width) : cs.width, height: ph >= 0 ? ph : cs.height)
+                }
                 return CGSize(width: pw >= 0 ? pw : cs.width, height: ph >= 0 ? min(ph, cs.height) : cs.height)
             }
             return CGSize(width: pw >= 0 ? pw : 0, height: ph >= 0 ? ph : 0)
@@ -2492,6 +2700,15 @@ public final class _SwiftUIRenderer {
             let kids = _flatten(n.children)
             if let k = kids.first { return _measure(k, proposed: proposed, env: env) }
             return CGSize(width: pw >= 0 ? pw : 0, height: ph >= 0 ? ph : 0)
+        case "NavigationSplitView":
+            let kids = _flatten(n.children)
+            let s = kids.count > 0 ? _measure(kids[0], proposed: CGSize(width: 120, height: proposed.height), env: env) : .zero
+            let d = kids.count > 1 ? _measure(kids[1], proposed: CGSize(width: (pw >= 0 ? pw : 300) - 120, height: proposed.height), env: env) : .zero
+            return CGSize(width: pw >= 0 ? pw : 120 + d.width, height: ph >= 0 ? ph : max(s.height, d.height))
+        case "Canvas":
+            return CGSize(width: pw >= 0 ? pw : 100, height: ph >= 0 ? ph : 100)
+        case "LayoutContainer":
+            return _measureLayoutContainer(n, proposed: proposed, env: env)
         case "NavigationLink":
             let label = n.children.last
             var ls = CGSize(width: 80, height: 32)
@@ -2782,11 +2999,15 @@ public final class _SwiftUIRenderer {
         case "Image", "Image.symbol":
             let name = n.props["name"] ?? ""
             stats.texts.append("[img:\(name)]")
-            ctx.setFillColor(_swCGColor(env.foreground.hexString == "000000" ? "888888" : env.foreground.hexString))
-            if n.kind == "Image.symbol" {
-                ctx.fillEllipse(in: rect)
+            if let img = n.cgImage, !img.pixels.isEmpty {
+                ctx.drawPixels(img.pixels, width: img.width, height: img.height, in: rect)
             } else {
-                ctx.fill(rect)
+                ctx.setFillColor(_swCGColor(env.foreground.hexString == "000000" ? "888888" : env.foreground.hexString))
+                if n.kind == "Image.symbol" {
+                    ctx.fillEllipse(in: rect)
+                } else {
+                    ctx.fill(rect)
+                }
             }
             return
         case "Color":
@@ -2848,15 +3069,49 @@ public final class _SwiftUIRenderer {
             n.childRects = rects
             return
         case "List", "Form", "GroupBox", "Section":
+            if n.kind == "GroupBox" {
+                ctx.saveGState()
+                ctx.setStrokeColor(CGColor(red: 0.75, green: 0.75, blue: 0.75, alpha: 1))
+                ctx.setLineWidth(1)
+                ctx.addRoundedRect(in: rect, cornerWidth: 6, cornerHeight: 6)
+                ctx.strokePath()
+                ctx.restoreGState()
+            } else if n.kind == "List" {
+                ctx.saveGState()
+                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                ctx.fill(rect)
+                ctx.restoreGState()
+            }
+            let before = n.childRects.count
             _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: n.kind == "List" ? 0 : 8)
+            if n.kind == "List" && n.childRects.count > before {
+                // Hairline separators between rows.
+                ctx.saveGState()
+                ctx.setFillColor(CGColor(red: 0.85, green: 0.85, blue: 0.85, alpha: 1))
+                var i = 1
+                while i < n.childRects.count {
+                    let r = n.childRects[i]
+                    ctx.fill(CGRect(x: r.minX, y: r.minY, width: r.width, height: 1))
+                    i += 1
+                }
+                ctx.restoreGState()
+            }
             return
         case "ScrollView":
             let kids = _flatten(n.children)
             if let c = kids.first {
-                let cs = _measure(c, proposed: CGSize(width: rect.width, height: -1), env: env)
-                let r = CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: cs.height)
+                let horizontal = n.props["axes"] == "0"
+                let cs = horizontal
+                    ? _measure(c, proposed: CGSize(width: -1, height: rect.height), env: env)
+                    : _measure(c, proposed: CGSize(width: rect.width, height: -1), env: env)
+                let r = horizontal
+                    ? CGRect(x: rect.minX, y: rect.minY, width: cs.width, height: rect.height)
+                    : CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: cs.height)
                 n.childRects = [r]
+                ctx.saveGState()
+                ctx.clip(to: rect)
                 _draw(c, rect: r, env: env, ctx: ctx)
+                ctx.restoreGState()
             }
             return
         case "Group":
@@ -2894,6 +3149,33 @@ public final class _SwiftUIRenderer {
             return
         case "NavigationStack", "NavigationView", "TabView":
             _drawNavigation(n, rect: rect, env: env, ctx: ctx)
+            return
+        case "NavigationSplitView":
+            let kids = _flatten(n.children)
+            let sideW: CGFloat = min(120, rect.width * 0.35)
+            if kids.count > 0 {
+                let sr = CGRect(x: rect.minX, y: rect.minY, width: sideW, height: rect.height)
+                ctx.saveGState()
+                ctx.setFillColor(CGColor(red: 0.94, green: 0.94, blue: 0.94, alpha: 1))
+                ctx.fill(sr)
+                ctx.restoreGState()
+                _draw(kids[0], rect: sr, env: env, ctx: ctx)
+            }
+            if kids.count > 1 {
+                let dr = CGRect(x: rect.minX + sideW, y: rect.minY, width: rect.width - sideW, height: rect.height)
+                _draw(kids[1], rect: dr, env: env, ctx: ctx)
+            }
+            return
+        case "Canvas":
+            if let rend = n.canvasRenderer {
+                let cctx = CGContext(width: Int(rect.width), height: Int(rect.height))
+                rend(cctx, rect.size)
+                // replay the canvas context's ops into the target context
+                for op in cctx.ops { ctx.ops.append(op) }
+            }
+            return
+        case "LayoutContainer":
+            _drawLayoutContainer(n, rect: rect, env: env, ctx: ctx)
             return
         case "NavigationLink":
             let label = n.children.last ?? n
@@ -3014,6 +3296,55 @@ public final class _SwiftUIRenderer {
                 _draw(c, rect: CGRect(origin: rect.origin, size: cs), env: env, ctx: ctx)
             }
         }
+    }
+
+    private func _layoutSizes(_ n: _VNode, proposed: CGSize, env: _Env) -> [CGSize] {
+        return _flatten(n.children).map { c in _measure(c, proposed: CGSize(width: proposed.width, height: proposed.height), env: env) }
+    }
+    private func _measureLayoutContainer(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+        let sizes = _layoutSizes(n, proposed: proposed, env: env)
+        if let lay = n.layout as? VStackLayout {
+            var cache: Void = ()
+            return lay.sizeThatFits(proposal: ProposedViewSize(width: proposed.width >= 0 ? proposed.width : nil, height: proposed.height >= 0 ? proposed.height : nil), subviews: LayoutSubviews(nodes: _flatten(n.children), sizes: sizes), cache: &cache)
+        }
+        if let lay = n.layout as? HStackLayout {
+            var cache: Void = ()
+            return lay.sizeThatFits(proposal: ProposedViewSize(width: proposed.width >= 0 ? proposed.width : nil, height: proposed.height >= 0 ? proposed.height : nil), subviews: LayoutSubviews(nodes: _flatten(n.children), sizes: sizes), cache: &cache)
+        }
+        var w: CGFloat = 0, h: CGFloat = 0
+        for s in sizes { w = max(w, s.width); h = max(h, s.height) }
+        return CGSize(width: proposed.width >= 0 ? proposed.width : w, height: proposed.height >= 0 ? proposed.height : h)
+    }
+    private func _drawLayoutContainer(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
+        let kids = _flatten(n.children)
+        let sizes = _layoutSizes(n, proposed: rect.size, env: env)
+        let subviews = LayoutSubviews(nodes: kids, sizes: sizes)
+        let prop = ProposedViewSize(width: rect.width, height: rect.height)
+        if let lay = n.layout as? VStackLayout {
+            var cache: Void = ()
+            lay.placeSubviews(in: rect, proposal: prop, subviews: subviews, cache: &cache)
+        } else if let lay = n.layout as? HStackLayout {
+            var cache: Void = ()
+            lay.placeSubviews(in: rect, proposal: prop, subviews: subviews, cache: &cache)
+        }
+        // placeSubviews() writes _place on every child; collect positions
+        // first (they are set per child), then draw each at its placed rect.
+        var rects: [CGRect] = []
+        for (i, c) in kids.enumerated() {
+            var r = CGRect(origin: rect.origin, size: sizes[i])
+            if let pl = c.props["_place"] {
+                let parts = pl.split(separator: ",")
+                if parts.count >= 2 {
+                    let x = _swDouble(String(parts[0])), y = _swDouble(String(parts[1]))
+                    r.origin = CGPoint(x: CGFloat(x), y: CGFloat(y))
+                }
+            }
+            rects.append(r)
+        }
+        for (i, c) in kids.enumerated() {
+            _draw(c, rect: rects[i], env: env, ctx: ctx)
+        }
+        n.childRects = rects
     }
 
     private func _parsePoint(_ s: String) -> CGPoint {
@@ -3216,7 +3547,11 @@ public final class _SwiftUIRenderer {
                 return
             }
         }
-        let kids = _flatten(n.children)
+        var kids = _flatten(n.children)
+        if n.kind == "TabView", let sel = n.tabSelection, !kids.isEmpty {
+            let idx = max(0, min(kids.count - 1, sel.wrappedValue))
+            kids = [kids[idx]]
+        }
         if let k = kids.first {
             n.childRects = [rect]
             _draw(k, rect: rect, env: cenv, ctx: ctx)
@@ -3348,7 +3683,7 @@ public final class _SwiftUIRenderer {
             let r = CGFloat(_swDouble(m.args["r"] ?? "0"))
             ctx.saveGState()
             ctx.addRoundedRect(in: rect, cornerWidth: r, cornerHeight: r)
-            ctx.clip(to: rect)
+            ctx.clipPath()
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             ctx.restoreGState()
@@ -3369,6 +3704,20 @@ public final class _SwiftUIRenderer {
             ctx.restoreGState()
             return
         case "shadow":
+            let rad = CGFloat(_swDouble(m.args["radius"] ?? "2", 2))
+            let sx = CGFloat(_swDouble(m.args["x"] ?? "0")), sy = CGFloat(_swDouble(m.args["y"] ?? "0"))
+            let col = m.color ?? Color(red: 0, green: 0, blue: 0, opacity: 0.33)
+            // Soft drop shadow: translucent rounded rects fading outward.
+            var i = 0
+            while i < 3 {
+                let grow = rad * CGFloat(i + 1) * 0.6
+                ctx.saveGState()
+                ctx.setAlpha(0.12)
+                ctx.setFillColor(col.cgColor)
+                ctx.fillRoundedRect(rect.offsetBy(dx: sx, dy: sy).insetBy(dx: -grow, dy: -grow), cornerRadius: 6 + grow)
+                ctx.restoreGState()
+                i += 1
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
@@ -3658,6 +4007,27 @@ public final class _SwiftUIRenderer {
                 let cr = n.childRects.first ?? rect
                 return _buildAppKitView(child, rect: CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height), env: env)
             }
+        case "NavigationSplitView", "Canvas", "LayoutContainer":
+            let v = NSView(frame: rect)
+            if n.kind == "NavigationSplitView" {
+                let kids = _flatten(n.children)
+                let sideW: CGFloat = min(120, rect.width * 0.35)
+                if kids.count > 0 {
+                    let cv = _buildAppKitView(kids[0], rect: CGRect(x: 0, y: 0, width: sideW, height: rect.height), env: env)
+                    v.addSubview(cv)
+                }
+                if kids.count > 1 {
+                    let cv = _buildAppKitView(kids[1], rect: CGRect(x: sideW, y: 0, width: rect.width - sideW, height: rect.height), env: env)
+                    v.addSubview(cv)
+                }
+            } else if n.kind == "LayoutContainer" {
+                for (i, c) in _flatten(n.children).enumerated() {
+                    let cr = i < n.childRects.count ? n.childRects[i] : rect
+                    let rel = CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height)
+                    v.addSubview(_buildAppKitView(c, rect: rel, env: env))
+                }
+            }
+            return v
         case "VStack", "HStack", "ZStack", "List", "Form", "GroupBox", "Section", "Group", "ScrollView", "LazyVGrid", "LazyHGrid", "NavigationStack", "NavigationView", "TabView", "Grid", "GridRow", "Label":
             let v = NSView(frame: rect)
             var cenv = env
@@ -3668,8 +4038,11 @@ public final class _SwiftUIRenderer {
                 _collectNavDestinations(n, into: &dests)
                 cenv.navDestinations = dests
             }
-            let kids: [_VNode]
+            var kids: [_VNode]
             if n.kind == "Group", let only = _flatten(n.children).first { kids = [only] } else { kids = _flatten(n.children) }
+            if n.kind == "TabView", let sel = n.tabSelection, !kids.isEmpty {
+                kids = [kids[max(0, min(kids.count - 1, sel.wrappedValue))]]
+            }
             for (i, c) in kids.enumerated() {
                 let cr = i < n.childRects.count ? n.childRects[i] : CGRect(origin: .zero, size: rect.size)
                 let rel = CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height)

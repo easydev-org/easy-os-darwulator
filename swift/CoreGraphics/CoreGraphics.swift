@@ -242,6 +242,7 @@ public class CGContext: NSObject {
     public func fillPath() { emit("fillPath", []) }
     public func strokePath() { emit("strokePath", []) }
     public func clip(to rect: CGRect) { emit("clip", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height]) }
+    public func clipPath() { emit("clip", []) }
     public func translateBy(x: CGFloat, y: CGFloat) {
         userSpaceTransform = userSpaceTransform.concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: x, ty: y))
         emit("translate", [x, y])
@@ -252,7 +253,11 @@ public class CGContext: NSObject {
     }
     public func rotate(by angle: CGFloat) { emit("rotate", [angle]) }
     public func draw(_ image: CGImage, in rect: CGRect) {
-        emit("drawImage", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height], image.label)
+        if !image.pixels.isEmpty && image.pixels.count >= image.width * image.height * 4 {
+            drawPixels(image.pixels, width: image.width, height: image.height, in: rect)
+        } else {
+            emit("drawImage", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height], image.label)
+        }
     }
     /// Draw a pixel buffer (RGBA8, row-major, top-left origin) scaled into `rect`.
     public func drawPixels(_ rgba: [UInt8], width: Int, height: Int, in rect: CGRect) {
@@ -324,9 +329,20 @@ public class CGImage: NSObject {
     public var bitsPerComponent: Int = 8
     public var bitsPerPixel: Int = 32
     public var label: String
+    /// Optional RGBA8 pixel data (row-major, top-left origin).
+    public var pixels: [UInt8] = []
     public init(width: Int, height: Int, label: String = "image") {
         self.width = width; self.height = height; self.label = label
         super.init()
+    }
+    public init(width: Int, height: Int, rgba: [UInt8], label: String = "image") {
+        self.width = width; self.height = height; self.label = label
+        self.pixels = rgba
+        super.init()
+    }
+    public convenience init?(data: [UInt8], width: Int, height: Int) {
+        if data.count < width * height * 4 { return nil }
+        self.init(width: width, height: height, rgba: data)
     }
     public var bytesPerRow: Int { return width * 4 }
 }

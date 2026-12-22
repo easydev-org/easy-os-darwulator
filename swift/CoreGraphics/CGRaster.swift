@@ -17,6 +17,7 @@ private struct _RState {
     var tx: Double = 0
     var ty: Double = 0
     var clip: CGRect? = nil
+    var clipPath: [_RSubpath]? = nil
 }
 
 private struct _RPoint { var x: Double; var y: Double }
@@ -135,8 +136,30 @@ public final class _CGRaster {
     }
 
     // ---- pixel helpers ----
+    private var _activeClipPath: [_RSubpath]? = nil
+
+    private func pointInClipPath(_ x: Double, _ y: Double, _ subs: [_RSubpath]) -> Bool {
+        var inside = false
+        for sp in subs {
+            let pts = sp.points
+            let n = pts.count
+            if n < 3 { continue }
+            var i = 0
+            var j = n - 1
+            while i < n {
+                let a = pts[i], b = pts[j]
+                if ((a.y > y) != (b.y > y)) && (x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) { inside.toggle() }
+                j = i; i += 1
+            }
+        }
+        return inside
+    }
+
     private func blend(_ x: Int, _ y: Int, _ c: _RColor, _ alphaMul: Double) {
         if x < 0 || y < 0 || x >= width || y >= height { return }
+        if let cp = _activeClipPath {
+            if !pointInClipPath(Double(x) + 0.5, Double(y) + 0.5, cp) { return }
+        }
         let a = max(0, min(1, c.a * alphaMul))
         if a <= 0 { return }
         let i = (y * width + x) * 4
@@ -169,16 +192,49 @@ public final class _CGRaster {
         while x <= b { blend(x, y, c, alpha); x += 1 }
     }
 
-    private func fillRectRaw(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+    /// Anti-aliased horizontal span: fractional coverage at both edges.
+    private func fillSpanAA(_ xa: Double, _ xb: Double, _ y: Int, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        if xb <= xa { return }
+        var y0 = y
+        if let cl = clip {
+            if Double(y) < Double(cl.minY) || Double(y) >= Double(cl.maxY) { return }
+            if xb <= Double(cl.minX) || xa >= Double(cl.maxX) { return }
+        }
+        let x0 = _rFloor(xa), x1 = _rCeil(xb)
+        var x = Int(x0)
+        let end = Int(x1)
+        while x < end {
+            let l = max(xa, Double(x)), r = min(xb, Double(x) + 1)
+            let cov = r - l
+            if cov > 0 {
+                var px = x
+                if let cl = clip { if Double(px) < Double(cl.minX) || Double(px) >= Double(cl.maxX) { x += 1; continue } }
+                if px >= 0 && px < width { blend(px, y, c, alpha * cov) }
+                _ = px
+            }
+            x += 1
+        }
+        y0 = y
+        _ = y0
+    }
+
+    /// Anti-aliased filled rectangle: full-coverage interior rows, fractional
+    /// top/bottom rows and left/right edges.
+    private func fillRectAA(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
         if w <= 0 || h <= 0 { return }
-        let x0 = Int(_rFloor(x)), x1 = Int(_rCeil(x + w)) - 1
-        let y0 = Int(_rFloor(y)), y1 = Int(_rCeil(y + h)) - 1
-        if y1 < 0 || y0 >= height { return }
-        var yy = max(0, y0)
-        while yy <= min(height - 1, y1) {
-            fillSpan(x0, x1, yy, c, alpha, clip)
+        let y0 = _rFloor(y), y1 = _rCeil(y + h)
+        var yy = Int(y0)
+        let yEnd = Int(y1)
+        while yy < yEnd {
+            let top = Double(yy), bot = top + 1
+            let covY = max(0, min(y + h, bot) - max(y, top))
+            if covY > 0 { fillSpanAA(x, x + w, yy, c, alpha * covY, clip) }
             yy += 1
         }
+    }
+
+    private func fillRectRaw(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        fillRectAA(x, y, w, h, c, alpha, clip)
     }
 
     private func fillEllipseRaw(_ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
@@ -193,8 +249,7 @@ public final class _CGRaster {
             let t = 1 - dy * dy
             if t >= 0 {
                 let dx = ax * _rSqrt(t)
-                let x0 = Int(_rFloor(cx - dx)), x1 = Int(_rCeil(cx + dx)) - 1
-                fillSpan(x0, x1, yy, c, alpha, clip)
+                fillSpanAA(cx - dx, cx + dx, yy, c, alpha, clip)
             }
             yy += 1
         }
@@ -226,7 +281,7 @@ public final class _CGRaster {
                     x1 = x + w - r + dx
                 }
             }
-            fillSpan(Int(_rFloor(x0)), Int(_rCeil(x1)) - 1, yy, c, alpha, clip)
+            fillSpanAA(x0, x1, yy, c, alpha, clip)
             yy += 1
         }
     }
@@ -267,7 +322,7 @@ public final class _CGRaster {
                 var k = 0
                 while k + 1 < xs.count {
                     let xa = xs[k], xb = xs[k + 1]
-                    fillSpan(Int(_rFloor(xa)), Int(_rCeil(xb)) - 1, y, c, alpha, clip)
+                    fillSpanAA(xa, xb, y, c, alpha, clip)
                     k += 2
                 }
             }
@@ -307,8 +362,11 @@ public final class _CGRaster {
             if code == 10 { cx = x; continue }
             if code >= 32 && code <= 126 {
                 let glyph = _dwFont8x8[code - 32]
-                let gx = Int(cx)
                 let gy = Int(y)
+                // Horizontal sub-pixel position: the glyph's left edge falls at
+                // fractional cx; split coverage between adjacent pixels.
+                let fx = cx - _rFloor(cx)
+                let gx = Int(_rFloor(cx))
                 var row = 0
                 while row < 8 {
                     let bits = glyph[row]
@@ -319,7 +377,15 @@ public final class _CGRaster {
                             while sy < scale {
                                 var sx = 0
                                 while sx < scale {
-                                    blend(gx + col * scale + sx, gy + row * scale + sy, c, alpha)
+                                    let px = gx + col * scale + sx
+                                    let py = gy + row * scale + sy
+                                    // left part shifted in by fx
+                                    if fx > 0.001 {
+                                        blend(px - 1, py, c, alpha * fx)
+                                        blend(px, py, c, alpha * (1 - fx))
+                                    } else {
+                                        blend(px, py, c, alpha)
+                                    }
                                     sx += 1
                                 }
                                 sy += 1
@@ -426,8 +492,8 @@ public final class _CGRaster {
         for op in ops {
             let a = op.args.map { Double($0) }
             switch op.name {
-            case "saveGState": stack.append(st)
-            case "restoreGState": if let s = stack.popLast() { st = s }
+            case "saveGState": st.clipPath = _activeClipPath; stack.append(st)
+            case "restoreGState": if let s = stack.popLast() { st = s; _activeClipPath = s.clipPath }
             case "setFillColor": st.fill = colorFrom(op.args)
             case "setStrokeColor": st.stroke = colorFrom(op.args)
             case "setAlpha": st.alpha = a.count > 0 ? a[0] : 1
@@ -439,6 +505,18 @@ public final class _CGRaster {
                 if a.count >= 4 {
                     let r = CGRect(x: CGFloat(a[0] + st.tx), y: CGFloat(a[1] + st.ty), width: CGFloat(a[2]), height: CGFloat(a[3]))
                     if let old = st.clip { st.clip = old.intersection(r) } else { st.clip = r }
+                } else if a.isEmpty {
+                    // Clip to the current path (true path clip for rounded rects/shapes).
+                    commitCur()
+                    var minX = Double.infinity, minY = Double.infinity, maxX = -Double.infinity, maxY = -Double.infinity
+                    for sp in subs { for p in sp.points { minX = min(minX, p.x); minY = min(minY, p.y); maxX = max(maxX, p.x); maxY = max(maxY, p.y) } }
+                    if !minX.isInfinite {
+                        let r = CGRect(x: CGFloat(minX), y: CGFloat(minY), width: CGFloat(maxX - minX), height: CGFloat(maxY - minY))
+                        if let old = st.clip { st.clip = old.intersection(r) } else { st.clip = r }
+                        st.clipPath = subs
+                        _activeClipPath = subs
+                    }
+                    subs = []
                 }
             case "fill":
                 if a.count >= 4 { fillRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip) }

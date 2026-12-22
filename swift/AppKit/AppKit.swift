@@ -1688,8 +1688,278 @@ open class NSGridView: NSView {
 }
 
 // =====================================================================
+// NSImage / NSImageView
+// =====================================================================
+
+@objc(NSImage)
+open class NSImage: NSObject {
+    public var size: CGSize
+    public var cgImage: CGImage?
+    public var name: String
+    public init(size: CGSize) { self.size = size; self.name = ""; super.init() }
+    public override init() { self.size = CGSize(width: 24, height: 24); self.name = ""; super.init() }
+    public init?(named name: String) { self.size = CGSize(width: 24, height: 24); self.name = name; super.init() }
+    public init(cgImage: CGImage) {
+        self.cgImage = cgImage
+        self.size = CGSize(width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
+        self.name = cgImage.label
+        super.init()
+    }
+    public convenience init?(contentsOfFile path: String) {
+        guard let d = NSData(contentsOfFile: path) else { return nil }
+        let n = d.length()
+        guard n >= 24, let p = d.bytes(), p[0] == 0x89, p[1] == 0x50, p[2] == 0x4E, p[3] == 0x47 else { return nil }
+        // Copy into a native array (the NSData buffer may be a CF pointer).
+        let bytes = Array(UnsafeBufferPointer(start: p, count: n))
+        func be32(_ o: Int) -> Int { return (Int(bytes[o]) << 24) | (Int(bytes[o+1]) << 16) | (Int(bytes[o+2]) << 8) | Int(bytes[o+3]) }
+        let w = be32(16), h = be32(20)
+        if w <= 0 || h <= 0 || w > 4096 || h > 4096 { return nil }
+        // Minimal PNG decoder: supports 8-bit RGB/RGBA, non-interlaced, filters 0-4.
+        var pos = 8
+        var idat: [UInt8] = []
+        var colorType = 0
+        while pos + 8 <= n {
+            let len = (Int(bytes[pos]) << 24) | (Int(bytes[pos+1]) << 16) | (Int(bytes[pos+2]) << 8) | Int(bytes[pos+3])
+            let type = String(decoding: bytes[pos+4..<pos+8], as: UTF8.self)
+            if type == "IHDR" { colorType = Int(bytes[pos+8+9]) }
+            if type == "IDAT" { idat.append(contentsOf: bytes[pos+8..<min(n, pos+8+len)]) }
+            if type == "IEND" { break }
+            pos += 12 + len
+        }
+        let bpp = colorType == 6 ? 4 : (colorType == 2 ? 3 : 0)
+        if bpp == 0 { return nil }
+        let inflated = _dwInflate(idat)
+        let stride = w * bpp
+        if inflated.count < (stride + 1) * h { return nil }
+        var out = [UInt8](repeating: 0, count: w * h * 4)
+        var prev = [UInt8](repeating: 0, count: stride)
+        var cur = [UInt8](repeating: 0, count: stride)
+        var off = 0
+        var y = 0
+        while y < h {
+            let f = inflated[off]; off += 1
+            var i = 0
+            while i < stride {
+                let x = Int(inflated[off + i])
+                let a = i >= bpp ? Int(cur[i - bpp]) : 0
+                let b = Int(prev[i])
+                let c = i >= bpp ? Int(prev[i - bpp]) : 0
+                var v = x
+                switch f {
+                case 1: v = (x + a) & 0xff
+                case 2: v = (x + b) & 0xff
+                case 3: v = (x + (a + b) / 2) & 0xff
+                case 4:
+                    let pp = a + b - c
+                    let pa = abs(pp - a), pb = abs(pp - b), pc = abs(pp - c)
+                    let pr = (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c)
+                    v = (x + pr) & 0xff
+                default: break
+                }
+                cur[i] = UInt8(v)
+                i += 1
+            }
+            var x = 0
+            while x < w {
+                let si = x * bpp
+                let di = (y * w + x) * 4
+                out[di] = cur[si]
+                out[di + 1] = cur[si + 1]
+                out[di + 2] = cur[si + 2]
+                out[di + 3] = bpp == 4 ? cur[si + 3] : 255
+                x += 1
+            }
+            swap(&prev, &cur)
+            off += stride
+            y += 1
+        }
+        let cg = CGImage(width: w, height: h, rgba: out, label: path)
+        self.init(cgImage: cg)
+    }
+    public func draw(in rect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        if let cg = cgImage { ctx.draw(cg, in: rect) }
+        else {
+            ctx.setFillColor(CGColor(red: 0.6, green: 0.6, blue: 0.6, alpha: 1))
+            ctx.fill(rect)
+        }
+    }
+    public func draw(at point: CGPoint) { draw(in: CGRect(origin: point, size: size)) }
+    public var isValid: Bool { return true }
+}
+
+/// Tiny DEFLATE (RFC 1951) decompressor for PNG IDAT (stored + fixed + dynamic Huffman).
+public func _dwInflate(_ input: [UInt8]) -> [UInt8] {
+    var out: [UInt8] = []
+    // Skip the 2-byte zlib header (CMF/FLG) when present.
+    var bitPos = (input.count >= 2 && (Int(input[0]) & 0x0f) == 8) ? 16 : 0
+    let totalBits = input.count * 8
+    func bit() -> Int {
+        if bitPos >= totalBits { return 0 }
+        let v = (Int(input[bitPos >> 3]) >> (bitPos & 7)) & 1
+        bitPos += 1
+        return v
+    }
+    func bits(_ n: Int) -> Int {
+        var v = 0, i = 0
+        while i < n { v |= bit() << i; i += 1 }
+        return v
+    }
+    func build(_ lengths: [Int]) -> [(Int, Int)] {
+        // Returns code -> (symbol, length) via canonical decode table.
+        var maxLen = 0
+        for l in lengths { if l > maxLen { maxLen = l } }
+        var blCount = [Int](repeating: 0, count: maxLen + 1)
+        for l in lengths { if l > 0 { blCount[l] += 1 } }
+        var nextCode = [Int](repeating: 0, count: maxLen + 2)
+        var code = 0
+        var b = 1
+        while b <= maxLen { code = (code + blCount[b - 1]) << 1; nextCode[b] = code; b += 1 }
+        var table = [(Int, Int)](repeating: (0, 0), count: 1 << maxLen)
+        for sym in 0..<lengths.count {
+            let l = lengths[sym]
+            if l == 0 { continue }
+            let c = nextCode[l]; nextCode[l] += 1
+            var idx = 0, i = 0
+            while i < l { idx |= ((c >> i) & 1) << (l - 1 - i); i += 1 }
+            // fill table entries with reversed-bit prefix: simpler decode below
+            _ = idx
+            table[0] = table[0]
+        }
+        // Use simple bit-by-bit canonical decode instead of table.
+        _ = table
+        return []
+    }
+    // Canonical Huffman decoder helper.
+    func makeCodes(_ lengths: [Int]) -> ([Int], [Int], Int) {
+        var maxLen = 0
+        for l in lengths { if l > maxLen { maxLen = l } }
+        var blCount = [Int](repeating: 0, count: maxLen + 1)
+        for l in lengths { if l > 0 { blCount[l] += 1 } }
+        var nextCode = [Int](repeating: 0, count: maxLen + 1)
+        var code = 0
+        var b = 1
+        while b <= maxLen { code = (code + blCount[b - 1]) << 1; nextCode[b] = code; b += 1 }
+        var codes = [Int](repeating: 0, count: lengths.count)
+        for sym in 0..<lengths.count {
+            let l = lengths[sym]
+            if l > 0 { codes[sym] = nextCode[l]; nextCode[l] += 1 }
+        }
+        return (codes, lengths, maxLen)
+    }
+    func decode(_ h: ([Int], [Int], Int)) -> Int {
+        let (codes, lengths, maxLen) = h
+        var code = 0
+        var len = 1
+        while len <= maxLen {
+            code = (code << 1) | bit()
+            for sym in 0..<lengths.count {
+                if lengths[sym] == len && codes[sym] == code { return sym }
+            }
+            len += 1
+        }
+        return -1
+    }
+    var fixedLit: ([Int], [Int], Int)? = nil
+    var fixedDist: ([Int], [Int], Int)? = nil
+    func ensureFixed() {
+        if fixedLit != nil { return }
+        var lit = [Int](repeating: 0, count: 288)
+        var i = 0
+        while i <= 143 { lit[i] = 8; i += 1 }
+        while i <= 255 { lit[i] = 9; i += 1 }
+        while i <= 279 { lit[i] = 7; i += 1 }
+        while i <= 287 { lit[i] = 8; i += 1 }
+        fixedLit = makeCodes(lit)
+        fixedDist = makeCodes([Int](repeating: 5, count: 32))
+    }
+    var final = false
+    while !final {
+        final = bit() == 1
+        let btype = bits(2)
+        if btype == 0 {
+            // stored
+            bitPos = (bitPos + 7) & ~7
+            let len = bits(16), nlen = bits(16)
+            if (len ^ 0xffff) != nlen { break }
+            var i = 0
+            while i < len { out.append(UInt8(bits(8))); i += 1 }
+        } else if btype == 1 || btype == 2 {
+            var litH: ([Int], [Int], Int)
+            var distH: ([Int], [Int], Int)
+            if btype == 1 {
+                ensureFixed()
+                litH = fixedLit!; distH = fixedDist!
+            } else {
+                let hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4
+                let order = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
+                var clen = [Int](repeating: 0, count: 19)
+                var i = 0
+                while i < hclen { clen[order[i]] = bits(3); i += 1 }
+                let clH = makeCodes(clen)
+                var lens = [Int]()
+                while lens.count < hlit + hdist {
+                    let sym = decode(clH)
+                    if sym < 16 { lens.append(sym) }
+                    else if sym == 16 { let prev = lens.last ?? 0; let r = bits(2) + 3; var k = 0; while k < r { lens.append(prev); k += 1 } }
+                    else if sym == 17 { let r = bits(3) + 3; var k = 0; while k < r { lens.append(0); k += 1 } }
+                    else if sym == 18 { let r = bits(7) + 11; var k = 0; while k < r { lens.append(0); k += 1 } }
+                    else { break }
+                }
+                var lit = [Int](repeating: 0, count: hlit)
+                for i in 0..<min(hlit, lens.count) { lit[i] = lens[i] }
+                var dist = [Int](repeating: 0, count: hdist)
+                for i in 0..<hdist { let idx = hlit + i; dist[i] = idx < lens.count ? lens[idx] : 0 }
+                litH = makeCodes(lit); distH = makeCodes(dist)
+            }
+            let lenBase = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258]
+            let lenExtra = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0]
+            let distBase = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577]
+            let distExtra = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13]
+            while true {
+                let sym = decode(litH)
+                if sym < 0 { break }
+                if sym < 256 { out.append(UInt8(sym)) }
+                else if sym == 256 { break }
+                else {
+                    let li = sym - 257
+                    if li >= lenBase.count { break }
+                    let length = lenBase[li] + (lenExtra[li] > 0 ? bits(lenExtra[li]) : 0)
+                    let ds = decode(distH)
+                    if ds < 0 || ds >= distBase.count { break }
+                    let distance = distBase[ds] + (distExtra[ds] > 0 ? bits(distExtra[ds]) : 0)
+                    var k = 0
+                    while k < length {
+                        let src = out.count - distance
+                        if src < 0 { break }
+                        out.append(out[src])
+                        k += 1
+                    }
+                }
+            }
+        } else { break }
+    }
+    return out
+}
+
+@objc(NSImageView)
+open class NSImageView: NSView {
+    public var image: NSImage? = nil
+    public var imageScaling: Int = 0
+    public var isEditable: Bool = false
+    public func setImage(_ i: NSImage?) { image = i }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let img = image else { return }
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        if let cg = img.cgImage { ctx.draw(cg, in: bounds) }
+    }
+}
+
+// =====================================================================
 // NSWindow
 // =====================================================================
+
+public typealias NSWindowButton = NSWindow.ButtonKind
 
 public protocol NSWindowDelegate: AnyObject {
     func windowWillClose(_ notification: NSNotification)
@@ -1741,6 +2011,7 @@ open class NSWindow: NSResponder {
     public var hasShadow: Bool = true
     public var titleVisibility: Int = 0
     public var titlebarAppearsTransparent: Bool = false
+    private var _standardButtons: [NSWindow.ButtonKind: NSButton] = [:]
 
     public init(contentRect: CGRect, styleMask: Int, backing: Int, defer flag: Bool) {
         self.frame = contentRect
@@ -1927,6 +2198,41 @@ open class NSWindow: NSResponder {
         return ctx
     }
 
+    public enum ButtonKind: Int {
+        case closeButton = 0, miniaturizeButton = 1, zoomButton = 2
+    }
+    /// Standard window buttons (close/minimize/zoom). Created lazily and laid
+    /// out over the drawn traffic lights so they are real, clickable controls.
+    public func standardWindowButton(_ kind: NSWindow.ButtonKind) -> NSButton? {
+        if _standardButtons.isEmpty {
+            let specs: [(NSWindow.ButtonKind, String, String)] = [
+                (.closeButton, "close", "_trafficClose:"),
+                (.miniaturizeButton, "miniaturize", "_trafficMiniaturize:"),
+                (.zoomButton, "zoom", "_trafficZoom:"),
+            ]
+            let titleH: CGFloat = 28.0
+            let d: CGFloat = 12.0
+            for (i, spec) in specs.enumerated() {
+                let b = NSButton()
+                b.title = ""
+                b.isBordered = false
+                b.bezelStyle = 0
+                let x = 10.0 + CGFloat(i) * (d + 6.0)
+                b.frame = CGRect(x: x - 2.0, y: frame.size.height - titleH + (titleH - d) / 2.0 - 2.0, width: d + 4.0, height: d + 4.0)
+                b.target = self
+                b.action = spec.2
+                _standardButtons[spec.0] = b
+            }
+        }
+        return _standardButtons[kind]
+    }
+    public var standardButtons: [NSButton] {
+        return [NSWindow.ButtonKind.closeButton, .miniaturizeButton, .zoomButton].compactMap { standardWindowButton($0) }
+    }
+    @objc public func _trafficClose(_ sender: AnyObject?) { close() }
+    @objc public func _trafficMiniaturize(_ sender: AnyObject?) { miniaturize(sender) }
+    @objc public func _trafficZoom(_ sender: AnyObject?) { toggleFullScreen(sender) }
+
     /// Classic macOS window chrome: title bar with the three traffic-light
     /// buttons (close = red, minimize = yellow, zoom = green).
     public func drawTitleBar(in ctx: CGContext, titleBarHeight: CGFloat = 28) {
@@ -1947,7 +2253,7 @@ open class NSWindow: NSResponder {
             (0.157, 0.784, 0.251), // #28C840
         ]
         for (i, c) in colors.enumerated() {
-            let x = 10 + CGFloat(i) * (d + 6)
+            let x = 10.0 + CGFloat(i) * (d + 6.0)
             ctx.setFillColor(CGColor(red: c.0, green: c.1, blue: c.2, alpha: 1))
             ctx.fillEllipse(in: CGRect(x: x, y: cy, width: d, height: d))
             // Subtle darker rim for the glass-button look.
