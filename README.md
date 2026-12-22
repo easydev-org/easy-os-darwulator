@@ -123,3 +123,20 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   copies are kept in sync (tests/foundation is the one run by `tests/run_all.sh`).
 * `crates/objc` now also processes `__objc_catlist` (categories compiled from
   Swift extensions) so ObjC dispatch finds category methods.
+
+### Foundation capability update (2026-12-22)
+
+* **Codable**: `JSONEncoder` / `JSONDecoder` implemented in `swift/Foundation/Foundation.swift`
+  over the Rust CF JSON codec (encode/decode structs, nested objects, optionals,
+  arrays, Int/Double/Float/Bool/String, prettyPrinted/sortedKeys formatting,
+  error on invalid JSON). Test: `tests/foundation/codable/run.sh` ->
+  `PHASE1_CODABLE_PASS`.
+* **NSError**: `userInfo`, `localizedDescription`, `localizedFailureReason`,
+  `errorWithDomain`; **NSFileManager**: `copyItem`, `moveItem`, `fileSize`,
+  `modificationDate`, `fileAttributes` (Rust fs shims `dw_fs_copy/move/mtime/mode`).
+* **NSStream / NSInputStream / NSOutputStream** (memory + file-backed) and
+  swift-foundation style value types: `URLComponents`, `Calendar`,
+  `TimeZone`, `Locale`, `Date.FormatStyle`, `ISO8601DateFormatter`
+  (Rust civil-time shims `dw_time_components`/`dw_epoch_from_civil`).
+  Test: `tests/foundation/values/run.sh` -> `PHASE1_VALUES_PASS`.
+* `tests/run_all.sh`: 18 tests (16 + codable + values).
