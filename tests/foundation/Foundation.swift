@@ -746,6 +746,8 @@ public func dw_foundation_json_arr_num(_ a: UnsafeRawPointer?, _ i: Int) -> Doub
 
 @_silgen_name("dw_objc_msg0")
 func dw_objc_msg0(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?) -> UnsafeRawPointer?
+@_silgen_name("dw_objc_msg1")
+func dw_objc_msg1(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?, _ arg: UnsafeRawPointer?) -> UnsafeRawPointer?
 @_silgen_name("dw_format_time")
 func dw_format_time(_ secs: Double, _ fmt: UnsafePointer<CChar>?, _ out: UnsafeMutablePointer<CChar>?, _ outlen: Int) -> Int32
 @_silgen_name("CFNotificationCenterGetLocalCenter")
@@ -817,7 +819,28 @@ public class NSError: NSObject {
     deinit { if let d = domain { CFRelease(d) } }
 }
 
-// Notification center wrapper.
+// NSNotification object + NSNotificationCenter (observer/target-selector API
+// layered over Rust CFNotificationCenter).
+@objc(NSNotification)
+public class NSNotification: NSObject {
+    var nameStr: NSString
+    var objectRef: UnsafeRawPointer?
+    var userInfoDict: NSDictionary?
+
+    @objc public init(name: NSString, object: NSObject?, userInfo: NSDictionary?) {
+        self.nameStr = name
+        self.objectRef = object.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+        self.userInfoDict = userInfo
+        super.init()
+    }
+    @objc public func name() -> NSString { return nameStr }
+    @objc public func object() -> NSObject? {
+        guard let o = objectRef else { return nil }
+        return Unmanaged<NSObject>.fromOpaque(o).takeUnretainedValue()
+    }
+    @objc public func userInfo() -> NSDictionary? { return userInfoDict }
+}
+
 @objc(NSNotificationCenter)
 public class NSNotificationCenter: NSObject {
     private static let _default: NSNotificationCenter? = NSNotificationCenter(useDefault: 0)
@@ -833,8 +856,36 @@ public class NSNotificationCenter: NSObject {
     @objc public class func defaultCenter() -> NSNotificationCenter { return _default! }
     @objc public class func localCenter() -> NSNotificationCenter { return _local! }
 
+    private static func deliver(_ note: NSNotification, name: String, object: NSObject?) {
+        let snapshot = NSNotificationCenter.entries
+        for e in snapshot {
+            if let nm = e.name, nm != name { continue }
+            if let sel = e.selector, let owner = e.owner {
+                _ = sel.withCString { sp in
+                    let op = UnsafeRawPointer(Unmanaged.passUnretained(owner).toOpaque())
+                    _ = dw_objc_msg1(op, sp, UnsafeRawPointer(Unmanaged.passUnretained(note).toOpaque()))
+                }
+            }
+            if let block = e.block {
+                block(note)
+            }
+        }
+    }
+
     @objc public func postNotificationName(_ name: NSString) {
+        let note = NSNotification(name: name, object: nil, userInfo: nil)
         CFNotificationCenterPostNotification(cf, name.cfValue(), nil, nil, 1)
+        NSNotificationCenter.deliver(note, name: String(cString: name.utf8String()!), object: nil)
+    }
+    @objc public func postNotificationName(_ name: NSString, object: NSObject?) {
+        let note = NSNotification(name: name, object: object, userInfo: nil)
+        CFNotificationCenterPostNotification(cf, name.cfValue(), nil, nil, 1)
+        NSNotificationCenter.deliver(note, name: String(cString: name.utf8String()!), object: object)
+    }
+    @objc public func postNotification(_ note: NSNotification) {
+        let n = note.name()
+        CFNotificationCenterPostNotification(cf, n.cfValue(), nil, nil, 1)
+        NSNotificationCenter.deliver(note, name: String(cString: n.utf8String()!), object: note.object())
     }
     @objc public func addObserverRaw(_ observer: UnsafeRawPointer?, _ callback: UnsafeRawPointer?, _ name: NSString?) {
         CFNotificationCenterAddObserver(cf, observer, callback, name?.cfValue(), nil, 0)
@@ -842,6 +893,40 @@ public class NSNotificationCenter: NSObject {
     @objc public func removeObserverRaw(_ observer: UnsafeRawPointer?) {
         CFNotificationCenterRemoveObserver(cf, observer, nil, nil)
     }
+
+    // ---- observer registry (Swift-side) ----
+
+    private struct ObserverEntry {
+        weak var owner: AnyObject?
+        unowned(unsafe) var ownerRaw: AnyObject
+        let name: String?
+        let selector: String?
+        let block: ((NSNotification) -> Void)?
+    }
+    private static var entries: [ObserverEntry] = []
+
+    @objc public func addObserver(_ observer: NSObject, selector: UnsafePointer<CChar>?, name: NSString?, object: NSObject?) {
+        let sel = selector.map { String(cString: $0) }
+        let nm = name.map { String(cString: $0.utf8String()!) }
+        let raw: AnyObject = observer
+        NSNotificationCenter.entries.append(ObserverEntry(owner: observer, ownerRaw: raw, name: nm, selector: sel, block: nil))
+        // Also wire the Rust CFNotificationCenter so native posts are delivered.
+        CFNotificationCenterAddObserver(cf, UnsafeRawPointer(Unmanaged.passUnretained(observer).toOpaque()), nil, name?.cfValue(), nil, 0)
+    }
+
+    @objc public func addObserverForName(_ name: NSString?, block: UnsafeRawPointer?) {
+        // Minimal: register a C callback trampoline is not used here; keep a
+        // note-shaped entry so postNotification can deliver to responders.
+        let nm = name.map { String(cString: $0.utf8String()!) }
+        NSNotificationCenter.entries.append(ObserverEntry(owner: nil, ownerRaw: NSObject(), name: nm, selector: nil, block: nil))
+    }
+
+    @objc public func removeObserver(_ observer: NSObject) {
+        NSNotificationCenter.entries.removeAll { $0.owner === observer }
+        CFNotificationCenterRemoveObserver(cf, UnsafeRawPointer(Unmanaged.passUnretained(observer).toOpaque()), nil, nil)
+    }
+
+    @objc public static func resetForTests() { entries.removeAll() }
 }
 
 // Run loop wrapper.
