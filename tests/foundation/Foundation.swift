@@ -1162,10 +1162,39 @@ public class NSDateFormatter: NSObject {
     }
     @objc public func localeIdentifierString() -> NSString { return NSString(utf8String: localeIdentifier) }
 
-    private static let shortMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    private static let longMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    private static let shortWeekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-    private static let longWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    // Locale tables: language -> (shortMonths, longMonths, shortWeekdays, longWeekdays).
+    // Fallback is English; supported locales: en, de, fr, es, ja, zh (zh_CN).
+    private static let localeData: [String: ([String], [String], [String], [String])] = [
+        "en": (["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+               ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+               ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+               ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]),
+        "de": (["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+               ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+               ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
+               ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]),
+        "fr": (["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+               ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+               ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."],
+               ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]),
+        "es": (["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+               ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+               ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"],
+               ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]),
+        "ja": (["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+               ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+               ["日", "月", "火", "水", "木", "金", "土"],
+               ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"]),
+        "zh": (["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+               ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+               ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+               ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]),
+    ]
+
+    private func localeNames() -> ([String], [String], [String], [String]) {
+        let lang = localeIdentifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).first.map(String.init)?.lowercased() ?? "en"
+        return Self.localeData[lang] ?? Self.localeData["en"]!
+    }
 
     private static func pad(_ v: Int, _ n: Int) -> String {
         var s = String(v)
@@ -1204,14 +1233,16 @@ public class NSDateFormatter: NSObject {
             case "y":
                 out += n >= 4 ? Self.pad(year, 4) : Self.pad(year % 100, 2)
             case "M":
-                if n >= 4 { out += Self.longMonths[max(0, min(11, month - 1))] }
-                else if n == 3 { out += Self.shortMonths[max(0, min(11, month - 1))] }
+                let names = self.localeNames()
+                if n >= 4 { out += names.1[max(0, min(11, month - 1))] }
+                else if n == 3 { out += names.0[max(0, min(11, month - 1))] }
                 else if n >= 2 { out += Self.pad(month, 2) }
                 else { out += String(month) }
             case "d":
                 out += n >= 2 ? Self.pad(day, 2) : String(day)
             case "E":
-                out += n >= 4 ? Self.longWeekdays[wd] : Self.shortWeekdays[wd]
+                let names = self.localeNames()
+                out += n >= 4 ? names.3[wd] : names.2[wd]
             case "H":
                 out += n >= 2 ? Self.pad(hour, 2) : String(hour)
             case "h":
@@ -1307,7 +1338,8 @@ public class NSDateFormatter: NSObject {
                 year = n >= 4 ? v : (v < 70 ? 2000 + v : 1900 + v)
             case "M":
                 if n >= 3 {
-                    let names = n >= 4 ? Self.longMonths : Self.shortMonths
+                    let loc = self.localeNames()
+                    let names = n >= 4 ? loc.1 : loc.0
                     var found = 0
                     for (idx, nm) in names.enumerated() {
                         let nc = Array(nm)
@@ -1325,7 +1357,8 @@ public class NSDateFormatter: NSObject {
                 guard let v = readInt(2), v >= 1 && v <= 31 else { return nil }
                 day = v
             case "E":
-                let names = n >= 4 ? Self.longWeekdays : Self.shortWeekdays
+                let loc = self.localeNames()
+                let names = n >= 4 ? loc.3 : loc.2
                 var matched = false
                 for nm in names {
                     let nc = Array(nm)
