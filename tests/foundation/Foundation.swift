@@ -359,6 +359,18 @@ func dw_time_interval_since_1970() -> Double
 func dw_getcwd(_ buf: UnsafeMutablePointer<CChar>?, _ len: Int) -> Int32
 @_silgen_name("dw_fs_free")
 func dw_free_raw(_ p: UnsafeMutableRawPointer?)
+@_silgen_name("dw_fs_copy")
+func dw_fs_copy(_ src: UnsafePointer<CChar>?, _ dst: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_move")
+func dw_fs_move(_ src: UnsafePointer<CChar>?, _ dst: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_fs_mtime")
+func dw_fs_mtime(_ path: UnsafePointer<CChar>?) -> Double
+@_silgen_name("dw_fs_mode")
+func dw_fs_mode(_ path: UnsafePointer<CChar>?) -> UInt32
+@_silgen_name("dw_time_components")
+func dw_time_components(_ secs: Double, _ out: UnsafeMutablePointer<Int32>?)
+@_silgen_name("dw_epoch_from_civil")
+func dw_epoch_from_civil(_ y: Int32, _ mo: Int32, _ d: Int32, _ h: Int32, _ mi: Int32, _ s: Int32) -> Double
 
 // ---- NSFileManager ----
 
@@ -383,6 +395,34 @@ public class NSFileManager: NSObject {
         return dw_fs_remove(path) == 0 ? 1 : 0
     }
 
+    @objc public func copyItem(atPath src: UnsafePointer<CChar>?, toPath dst: UnsafePointer<CChar>?) -> Int32 {
+        return dw_fs_copy(src, dst) == 0 ? 1 : 0
+    }
+    @objc public func moveItem(atPath src: UnsafePointer<CChar>?, toPath dst: UnsafePointer<CChar>?) -> Int32 {
+        return dw_fs_move(src, dst) == 0 ? 1 : 0
+    }
+    @objc public func fileSize(atPath path: UnsafePointer<CChar>?) -> Int64 { return dw_fs_size(path) }
+    @objc public func modificationDate(atPath path: UnsafePointer<CChar>?) -> NSDate? {
+        let t = dw_fs_mtime(path)
+        if t < 0 { return nil }
+        return NSDate(timeIntervalSince1970: t)
+    }
+    @objc public func fileAttributes(atPath path: UnsafePointer<CChar>?) -> NSDictionary? {
+        guard dw_fs_exists(path) != 0 else { return nil }
+        let d = NSDictionary()
+        let kSize = NSString(utf8String: "NSFileSize")
+        let kType = NSString(utf8String: "NSFileType")
+        let kMod = NSString(utf8String: "NSFileModificationDate")
+        d.setNumber(kSize, NSNumber(int64: dw_fs_size(path)))
+        d.setString(kType, NSString(utf8String: dw_fs_is_dir(path) != 0 ? "NSFileTypeDirectory" : "NSFileTypeRegular"))
+        let t = dw_fs_mtime(path)
+        if t >= 0 {
+            let str = NSDate(timeIntervalSince1970: t)
+            _ = str
+            d.setNumber(kMod, NSNumber(double: t))
+        }
+        return d
+    }
     @objc public func currentDirectoryPath() -> UnsafePointer<CChar>? {
         var buf = [CChar](repeating: 0, count: 4096)
         if dw_getcwd(&buf, buf.count) < 0 { return nil }
@@ -755,6 +795,24 @@ public class NSError: NSObject {
 
     @objc public func errorCode() -> Int64 { return code }
     @objc public func errorDomain() -> UnsafePointer<CChar>? { return dupCString(domain) }
+    @objc public func userInfoDict() -> NSDictionary? { return userInfo }
+    @objc public func localizedDescription() -> NSString {
+        if let ui = userInfo {
+            let k = NSString(utf8String: "NSLocalizedDescription")
+            if let s = ui.stringForKey(k) { return s }
+        }
+        return NSString(utf8String: "The operation could not be completed")
+    }
+    @objc public func localizedFailureReason() -> NSString? {
+        if let ui = userInfo {
+            let k = NSString(utf8String: "NSLocalizedFailureReason")
+            return ui.stringForKey(k)
+        }
+        return nil
+    }
+    @objc public class func errorWithDomain(_ domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?) -> NSError {
+        return NSError(domain: domain, code: code, userInfo: userInfo)
+    }
     deinit { if let d = domain { CFRelease(d) } }
 }
 
@@ -1273,4 +1331,519 @@ public class NSNumberFormatter: NSObject {
     @objc public func numberFromString(_ s: NSString) -> NSNumber? {
         return NSNumber(int64: Int64(s.intValue()))
     }
+}
+
+
+// =====================================================================
+// Codable: JSONEncoder / JSONDecoder over the Rust CF JSON codec
+// =====================================================================
+
+@_silgen_name("kCFNull")
+var kCFNullRef: UnsafeRawPointer?
+@_silgen_name("kCFBooleanTrue")
+var kCFBooleanTrueRef: UnsafeRawPointer?
+@_silgen_name("kCFBooleanFalse")
+var kCFBooleanFalseRef: UnsafeRawPointer?
+
+/// Internal JSON value tree used by both directions of Codable support.
+public indirect enum _JSONValue {
+    case null
+    case bool(Bool)
+    case int(Int64)
+    case double(Double)
+    case string(String)
+    case array([_JSONValue])
+    case object([String: _JSONValue])
+}
+
+public struct EncodingError: Error {
+    public let message: String
+    public init(_ m: String) { message = m }
+}
+public struct DecodingError: Error {
+    public let message: String
+    public init(_ m: String) { message = m }
+}
+
+private func cfToJSONValue(_ cf: UnsafeRawPointer) -> _JSONValue {
+    switch CFGetTypeID(cf) {
+    case CF_TYPE_STRING:
+        if let p = CFStringGetCStringPtr(cf, 0x08000100) { return .string(String(cString: p)) }
+        return .string("")
+    case CF_TYPE_NUMBER:
+        if CFNumberIsFloatType(cf) {
+            var d = 0.0
+            _ = CFNumberGetValue(cf, 6, &d)
+            return .double(d)
+        }
+        var i: Int64 = 0
+        _ = CFNumberGetValue(cf, 4, &i)
+        return .int(i)
+    case CF_TYPE_BOOLEAN:
+        return .bool(CFBooleanGetValue(cf) != 0)
+    case CF_TYPE_NULL:
+        return .null
+    case CF_TYPE_ARRAY:
+        let n = CFArrayGetCount(cf)
+        var out: [_JSONValue] = []
+        out.reserveCapacity(n)
+        for i in 0..<n {
+            if let v = CFArrayGetValueAtIndex(cf, i) { out.append(cfToJSONValue(v)) }
+        }
+        return .array(out)
+    case CF_TYPE_DICTIONARY:
+        let n = CFDictionaryGetCount(cf)
+        var keys = [UnsafeRawPointer?](repeating: nil, count: n)
+        var vals = [UnsafeRawPointer?](repeating: nil, count: n)
+        CFDictionaryGetKeysAndValues(cf, &keys, &vals)
+        var out: [String: _JSONValue] = [:]
+        for i in 0..<n {
+            guard let k = keys[i], let v = vals[i] else { continue }
+            let ks: String
+            if let p = CFStringGetCStringPtr(k, 0x08000100) { ks = String(cString: p) } else { ks = "" }
+            out[ks] = cfToJSONValue(v)
+        }
+        return .object(out)
+    default:
+        return .null
+    }
+}
+
+/// Convert a `_JSONValue` tree into CF objects (owned by the returned retained
+/// container; caller must CFRelease the returned container root).
+private func jsonValueToCF(_ v: _JSONValue) -> UnsafeRawPointer {
+    switch v {
+    case .null:
+        return CFRetain(kCFNullRef)!
+    case .bool(let b):
+        return CFRetain(b ? kCFBooleanTrueRef! : kCFBooleanFalseRef!)!
+    case .int(let i):
+        return NSNumber(int64: i).cfValue()!
+    case .double(let d):
+        return NSNumber(double: d).cfValue()!
+    case .string(let s):
+        return NSString(utf8String: s.withCString { p in dw_strdup(p)! }).cfValue()!
+    case .array(let a):
+        let arr = NSMutableArray()
+        for e in a {
+            let cf = jsonValueToCF(e)
+            CFArrayAppendValue(arr.cfValue(), cf)
+            CFRelease(cf)
+        }
+        return arr.cfValue()!
+    case .object(let o):
+        let d = NSMutableDictionary()
+        for (k, val) in o.sorted(by: { $0.key < $1.key }) {
+            let key = NSString(utf8String: k.withCString { p in dw_strdup(p)! })
+            let cf = jsonValueToCF(val)
+            CFDictionarySetValue(d.cfValue(), key.cfValue(), cf)
+            CFRelease(cf)
+        }
+        return d.cfValue()!
+    }
+}
+
+private func escapeJSONString(_ s: String) -> String {
+    var out = "\""
+    for u in s.utf8 {
+        switch u {
+        case 34: out += "\\\""
+        case 92: out += "\\\\"
+        case 8: out += "\\b"
+        case 12: out += "\\f"
+        case 10: out += "\\n"
+        case 13: out += "\\r"
+        case 9: out += "\\t"
+        case 0..<32: out += "\\u00" + String(u >> 4 < 10 ? 48 + (u >> 4) : 87 + (u >> 4)).unicodeScalars.first!.escaped(asASCII: false) + String(u & 15 < 10 ? 48 + (u & 15) : 87 + (u & 15)).unicodeScalars.first!.escaped(asASCII: false)
+        default: out.append(Character(UnicodeScalar(u)))
+        }
+    }
+    out += "\""
+    return out
+}
+
+private func prettyJSON(_ v: _JSONValue, _ depth: Int, _ sorted: Bool) -> String {
+    let pad = String(repeating: "  ", count: depth)
+    let padIn = String(repeating: "  ", count: depth + 1)
+    switch v {
+    case .null: return "null"
+    case .bool(let b): return b ? "true" : "false"
+    case .int(let i): return String(i)
+    case .double(let d):
+        if d == d.rounded() && abs(d) < 1e15 { return String(Int64(d)) }
+        return String(d)
+    case .string(let s): return escapeJSONString(s)
+    case .array(let a):
+        if a.isEmpty { return "[]" }
+        let items = a.map { padIn + prettyJSON($0, depth + 1, sorted) }.joined(separator: ",\n")
+        return "[\n" + items + "\n" + pad + "]"
+    case .object(let o):
+        if o.isEmpty { return "{}" }
+        let ks = sorted ? o.keys.sorted() : Array(o.keys)
+        let items = ks.map { k in padIn + escapeJSONString(k) + ": " + prettyJSON(o[k]!, depth + 1, sorted) }.joined(separator: ",\n")
+        return "{\n" + items + "\n" + pad + "}"
+    }
+}
+
+// ---------- Encoder ----------
+
+private final class _EncBox {
+    var value: _JSONValue = .null
+}
+
+public final class JSONEncoder {
+    public struct OutputFormatting: OptionSet {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let prettyPrinted = OutputFormatting(rawValue: 1)
+        public static let sortedKeys = OutputFormatting(rawValue: 2)
+    }
+    public var outputFormatting: OutputFormatting = []
+
+    public init() {}
+
+    public func encode<T: Encodable>(_ value: T) throws -> Data {
+        let enc = _Encoder()
+        try value.encode(to: enc)
+        let tree = enc.box.value
+        if outputFormatting.contains(.prettyPrinted) {
+            let s = prettyJSON(tree, 0, outputFormatting.contains(.sortedKeys)) + "\n"
+            return Data(Array(s.utf8))
+        }
+        let cf = jsonValueToCF(tree)
+        defer { CFRelease(cf) }
+        var len = 0
+        guard let p = dw_cf_json_serialize(cf, &len) else { throw EncodingError("serialize failed") }
+        let d = NSData(bytes: p.assumingMemoryBound(to: UInt8.self), count: len)
+        dw_fs_free(p)
+        return Data(d)
+    }
+}
+
+private final class _Encoder: Encoder {
+    let box = _EncBox()
+    var codingPath: [CodingKey] = []
+    var userInfo: [CodingUserInfoKey: Any] = [:]
+
+    func container<Key: CodingKey>(keyedBy type: Key.Type) -> KeyedEncodingContainer<Key> {
+        box.value = .object([:])
+        return KeyedEncodingContainer(_KeyedEncoder<Key>(box))
+    }
+    func unkeyedContainer() -> UnkeyedEncodingContainer {
+        box.value = .array([])
+        return _UnkeyedEncoder(box)
+    }
+    func singleValueContainer() -> SingleValueEncodingContainer { _SingleEncoder(box) }
+}
+
+private struct _KeyedEncoder<Key: CodingKey>: KeyedEncodingContainerProtocol {
+    let box: _EncBox
+    var codingPath: [CodingKey] = []
+    init(_ b: _EncBox) { box = b }
+
+    private func set(_ key: Key, _ v: _JSONValue) {
+        if case .object(var o) = box.value { o[key.stringValue] = v; box.value = .object(o) }
+    }
+    mutating func encodeNil(forKey key: Key) throws { set(key, .null) }
+    mutating func encode(_ value: Bool, forKey key: Key) throws { set(key, .bool(value)) }
+    mutating func encode(_ value: String, forKey key: Key) throws { set(key, .string(value)) }
+    mutating func encode(_ value: Double, forKey key: Key) throws { set(key, .double(value)) }
+    mutating func encode(_ value: Float, forKey key: Key) throws { set(key, .double(Double(value))) }
+    mutating func encode(_ value: Int, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: Int8, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: Int16, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: Int32, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: Int64, forKey key: Key) throws { set(key, .int(value)) }
+    mutating func encode(_ value: UInt, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: UInt8, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: UInt16, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: UInt32, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode(_ value: UInt64, forKey key: Key) throws { set(key, .int(Int64(value))) }
+    mutating func encode<T: Encodable>(_ value: T, forKey key: Key) throws {
+        let sub = _Encoder(); try value.encode(to: sub); set(key, sub.box.value)
+    }
+    mutating func encodeIfPresent<T: Encodable>(_ value: T?, forKey key: Key) throws {
+        if let v = value { try encode(v, forKey: key) }
+    }
+    mutating func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type, forKey key: Key) -> KeyedEncodingContainer<NestedKey> {
+        set(key, .object([:]))
+        return KeyedEncodingContainer(_KeyedEncoder<NestedKey>(box))
+    }
+    mutating func nestedUnkeyedContainer(forKey key: Key) -> UnkeyedEncodingContainer {
+        set(key, .array([]))
+        return _UnkeyedEncoder(box)
+    }
+    mutating func superEncoder() -> Encoder { _Encoder() }
+    mutating func superEncoder(forKey key: Key) -> Encoder { _Encoder() }
+}
+
+private struct _UnkeyedEncoder: UnkeyedEncodingContainer {
+    let box: _EncBox
+    var codingPath: [CodingKey] = []
+    var count: Int = 0
+    init(_ b: _EncBox) { box = b }
+
+    private mutating func push(_ v: _JSONValue) {
+        if case .array(var a) = box.value { a.append(v); box.value = .array(a) }
+        count += 1
+    }
+    mutating func encodeNil() throws { push(.null) }
+    mutating func encode(_ value: Bool) throws { push(.bool(value)) }
+    mutating func encode(_ value: String) throws { push(.string(value)) }
+    mutating func encode(_ value: Double) throws { push(.double(value)) }
+    mutating func encode(_ value: Float) throws { push(.double(Double(value))) }
+    mutating func encode(_ value: Int) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: Int8) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: Int16) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: Int32) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: Int64) throws { push(.int(value)) }
+    mutating func encode(_ value: UInt) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: UInt8) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: UInt16) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: UInt32) throws { push(.int(Int64(value))) }
+    mutating func encode(_ value: UInt64) throws { push(.int(Int64(value))) }
+    mutating func encode<T: Encodable>(_ value: T) throws {
+        let sub = _Encoder(); try value.encode(to: sub); push(sub.box.value)
+    }
+    mutating func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type) -> KeyedEncodingContainer<NestedKey> {
+        return KeyedEncodingContainer(_KeyedEncoder<NestedKey>(box))
+    }
+    mutating func nestedUnkeyedContainer() -> UnkeyedEncodingContainer { _UnkeyedEncoder(box) }
+    mutating func superEncoder() -> Encoder { _Encoder() }
+}
+
+private struct _SingleEncoder: SingleValueEncodingContainer {
+    let box: _EncBox
+    var codingPath: [CodingKey] = []
+    init(_ b: _EncBox) { box = b }
+    mutating func encodeNil() throws { box.value = .null }
+    mutating func encode(_ value: Bool) throws { box.value = .bool(value) }
+    mutating func encode(_ value: String) throws { box.value = .string(value) }
+    mutating func encode(_ value: Double) throws { box.value = .double(value) }
+    mutating func encode(_ value: Float) throws { box.value = .double(Double(value)) }
+    mutating func encode(_ value: Int) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: Int8) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: Int16) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: Int32) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: Int64) throws { box.value = .int(value) }
+    mutating func encode(_ value: UInt) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: UInt8) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: UInt16) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: UInt32) throws { box.value = .int(Int64(value)) }
+    mutating func encode(_ value: UInt64) throws { box.value = .int(Int64(value)) }
+    mutating func encode<T: Encodable>(_ value: T) throws {
+        let sub = _Encoder(); try value.encode(to: sub); box.value = sub.box.value
+    }
+}
+
+// ---------- Decoder ----------
+
+public final class JSONDecoder {
+    public init() {}
+    public func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+        guard data.count > 0, let bytes = data.ns.bytes() else { throw DecodingError("empty data") }
+        guard let root = dw_cf_json_parse(bytes, data.count) else { throw DecodingError("invalid JSON") }
+        let tree = cfToJSONValue(root)
+        CFRelease(root)
+        let dec = _Decoder(tree)
+        return try T(from: dec)
+    }
+}
+
+private final class _DecBox {
+    let value: _JSONValue
+    init(_ v: _JSONValue) { value = v }
+}
+
+private final class _Decoder: Decoder {
+    let box: _DecBox
+    var codingPath: [CodingKey] = []
+    var userInfo: [CodingUserInfoKey: Any] = [:]
+    init(_ v: _JSONValue) { box = _DecBox(v) }
+
+    func container<Key: CodingKey>(keyedBy type: Key.Type) throws -> KeyedDecodingContainer<Key> {
+        if case .object(let o) = box.value { return KeyedDecodingContainer(_KeyedDecoder<Key>(o)) }
+        throw DecodingError("not an object")
+    }
+    func unkeyedContainer() throws -> UnkeyedDecodingContainer {
+        if case .array(let a) = box.value { return _UnkeyedDecoder(a) }
+        throw DecodingError("not an array")
+    }
+    func singleValueContainer() throws -> SingleValueDecodingContainer { _SingleDecoder(box.value) }
+}
+
+private struct _DKey: CodingKey {
+    var stringValue: String
+    var intValue: Int? { nil }
+    init(_ s: String) { stringValue = s }
+    init?(stringValue s: String) { stringValue = s }
+    init?(intValue: Int) { return nil }
+}
+
+private struct _KeyedDecoder<Key: CodingKey>: KeyedDecodingContainerProtocol {
+    let object: [String: _JSONValue]
+    var codingPath: [CodingKey] = []
+    init(_ o: [String: _JSONValue]) { object = o }
+
+    var allKeys: [Key] { return object.keys.compactMap { Key(stringValue: $0) } }
+    func contains(_ key: Key) -> Bool { return object[key.stringValue] != nil }
+    func decodeNil(forKey key: Key) throws -> Bool {
+        guard let v = object[key.stringValue] else { return true }
+        if case .null = v { return true }
+        return false
+    }
+    private func get(_ key: Key) throws -> _JSONValue {
+        guard let v = object[key.stringValue] else { throw DecodingError("missing key \(key.stringValue)") }
+        return v
+    }
+    func decode(_ type: Bool.Type, forKey key: Key) throws -> Bool {
+        let v = try get(key); if case .bool(let b) = v { return b }; throw DecodingError("type mismatch")
+    }
+    func decode(_ type: String.Type, forKey key: Key) throws -> String {
+        let v = try get(key); if case .string(let s) = v { return s }; throw DecodingError("type mismatch")
+    }
+    func decode(_ type: Double.Type, forKey key: Key) throws -> Double {
+        let v = try get(key)
+        switch v { case .double(let d): return d; case .int(let i): return Double(i); default: throw DecodingError("type mismatch") }
+    }
+    func decode(_ type: Float.Type, forKey key: Key) throws -> Float { return Float(try decode(Double.self, forKey: key)) }
+    private func intValue(_ key: Key) throws -> Int64 {
+        let v = try get(key)
+        switch v { case .int(let i): return i; case .double(let d): return Int64(d); default: throw DecodingError("type mismatch") }
+    }
+    func decode(_ type: Int.Type, forKey key: Key) throws -> Int { return Int(try intValue(key)) }
+    func decode(_ type: Int8.Type, forKey key: Key) throws -> Int8 { return Int8(try intValue(key)) }
+    func decode(_ type: Int16.Type, forKey key: Key) throws -> Int16 { return Int16(try intValue(key)) }
+    func decode(_ type: Int32.Type, forKey key: Key) throws -> Int32 { return Int32(try intValue(key)) }
+    func decode(_ type: Int64.Type, forKey key: Key) throws -> Int64 { return try intValue(key) }
+    func decode(_ type: UInt.Type, forKey key: Key) throws -> UInt { return UInt(try intValue(key)) }
+    func decode(_ type: UInt8.Type, forKey key: Key) throws -> UInt8 { return UInt8(try intValue(key)) }
+    func decode(_ type: UInt16.Type, forKey key: Key) throws -> UInt16 { return UInt16(try intValue(key)) }
+    func decode(_ type: UInt32.Type, forKey key: Key) throws -> UInt32 { return UInt32(try intValue(key)) }
+    func decode(_ type: UInt64.Type, forKey key: Key) throws -> UInt64 { return UInt64(try intValue(key)) }
+    func decode<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> T {
+        let v = try get(key)
+        let dec = _Decoder(v)
+        return try T(from: dec)
+    }
+    func decodeIfPresent<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> T? {
+        if try decodeNil(forKey: key) { return nil }
+        return try decode(type, forKey: key)
+    }
+    func decodeIfPresent(_ type: String.Type, forKey key: Key) throws -> String? {
+        if try decodeNil(forKey: key) { return nil }
+        return try decode(type, forKey: key)
+    }
+    func decodeIfPresent(_ type: Int.Type, forKey key: Key) throws -> Int? {
+        if try decodeNil(forKey: key) { return nil }
+        return try decode(type, forKey: key)
+    }
+    func decodeIfPresent(_ type: Bool.Type, forKey key: Key) throws -> Bool? {
+        if try decodeNil(forKey: key) { return nil }
+        return try decode(type, forKey: key)
+    }
+    func decodeIfPresent(_ type: Double.Type, forKey key: Key) throws -> Double? {
+        if try decodeNil(forKey: key) { return nil }
+        return try decode(type, forKey: key)
+    }
+    func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type, forKey key: Key) throws -> KeyedDecodingContainer<NestedKey> {
+        let v = try get(key)
+        if case .object(let o) = v { return KeyedDecodingContainer(_KeyedDecoder<NestedKey>(o)) }
+        throw DecodingError("not an object")
+    }
+    func nestedUnkeyedContainer(forKey key: Key) throws -> UnkeyedDecodingContainer {
+        let v = try get(key)
+        if case .array(let a) = v { return _UnkeyedDecoder(a) }
+        throw DecodingError("not an array")
+    }
+    func superDecoder() throws -> Decoder { _Decoder(.null) }
+    func superDecoder(forKey key: Key) throws -> Decoder { _Decoder(try get(key)) }
+}
+
+private struct _UnkeyedDecoder: UnkeyedDecodingContainer {
+    let array: [_JSONValue]
+    var codingPath: [CodingKey] = []
+    var currentIndex: Int = 0
+    init(_ a: [_JSONValue]) { array = a }
+    var count: Int? { return array.count }
+    var isAtEnd: Bool { return currentIndex >= array.count }
+    mutating func next() throws -> _JSONValue {
+        guard currentIndex < array.count else { throw DecodingError("out of bounds") }
+        let v = array[currentIndex]; currentIndex += 1; return v
+    }
+    mutating func decodeNil() throws -> Bool {
+        guard currentIndex < array.count else { return true }
+        if case .null = array[currentIndex] { currentIndex += 1; return true }
+        return false
+    }
+    mutating func decode(_ type: Bool.Type) throws -> Bool {
+        let v = try next(); if case .bool(let b) = v { return b }; throw DecodingError("type mismatch")
+    }
+    mutating func decode(_ type: String.Type) throws -> String {
+        let v = try next(); if case .string(let s) = v { return s }; throw DecodingError("type mismatch")
+    }
+    mutating func decode(_ type: Double.Type) throws -> Double {
+        let v = try next()
+        switch v { case .double(let d): return d; case .int(let i): return Double(i); default: throw DecodingError("type mismatch") }
+    }
+    mutating func decode(_ type: Float.Type) throws -> Float { return Float(try decode(Double.self)) }
+    private mutating func intValue() throws -> Int64 {
+        let v = try next()
+        switch v { case .int(let i): return i; case .double(let d): return Int64(d); default: throw DecodingError("type mismatch") }
+    }
+    mutating func decode(_ type: Int.Type) throws -> Int { return Int(try intValue()) }
+    mutating func decode(_ type: Int8.Type) throws -> Int8 { return Int8(try intValue()) }
+    mutating func decode(_ type: Int16.Type) throws -> Int16 { return Int16(try intValue()) }
+    mutating func decode(_ type: Int32.Type) throws -> Int32 { return Int32(try intValue()) }
+    mutating func decode(_ type: Int64.Type) throws -> Int64 { return try intValue() }
+    mutating func decode(_ type: UInt.Type) throws -> UInt { return UInt(try intValue()) }
+    mutating func decode(_ type: UInt8.Type) throws -> UInt8 { return UInt8(try intValue()) }
+    mutating func decode(_ type: UInt16.Type) throws -> UInt16 { return UInt16(try intValue()) }
+    mutating func decode(_ type: UInt32.Type) throws -> UInt32 { return UInt32(try intValue()) }
+    mutating func decode(_ type: UInt64.Type) throws -> UInt64 { return UInt64(try intValue()) }
+    mutating func decode<T: Decodable>(_ type: T.Type) throws -> T {
+        let v = try next(); return try T(from: _Decoder(v))
+    }
+    mutating func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type) throws -> KeyedDecodingContainer<NestedKey> {
+        let v = try next()
+        if case .object(let o) = v { return KeyedDecodingContainer(_KeyedDecoder<NestedKey>(o)) }
+        throw DecodingError("not an object")
+    }
+    mutating func nestedUnkeyedContainer() throws -> UnkeyedDecodingContainer {
+        let v = try next()
+        if case .array(let a) = v { return _UnkeyedDecoder(a) }
+        throw DecodingError("not an array")
+    }
+    mutating func superDecoder() throws -> Decoder { _Decoder(try next()) }
+}
+
+private struct _SingleDecoder: SingleValueDecodingContainer {
+    let value: _JSONValue
+    var codingPath: [CodingKey] = []
+    init(_ v: _JSONValue) { value = v }
+    func decodeNil() -> Bool { if case .null = value { return true }; return false }
+    func decode(_ type: Bool.Type) throws -> Bool {
+        if case .bool(let b) = value { return b }; throw DecodingError("type mismatch")
+    }
+    func decode(_ type: String.Type) throws -> String {
+        if case .string(let s) = value { return s }; throw DecodingError("type mismatch")
+    }
+    func decode(_ type: Double.Type) throws -> Double {
+        switch value { case .double(let d): return d; case .int(let i): return Double(i); default: throw DecodingError("type mismatch") }
+    }
+    func decode(_ type: Float.Type) throws -> Float { return Float(try decode(Double.self)) }
+    private func intValue() throws -> Int64 {
+        switch value { case .int(let i): return i; case .double(let d): return Int64(d); default: throw DecodingError("type mismatch") }
+    }
+    func decode(_ type: Int.Type) throws -> Int { return Int(try intValue()) }
+    func decode(_ type: Int8.Type) throws -> Int8 { return Int8(try intValue()) }
+    func decode(_ type: Int16.Type) throws -> Int16 { return Int16(try intValue()) }
+    func decode(_ type: Int32.Type) throws -> Int32 { return Int32(try intValue()) }
+    func decode(_ type: Int64.Type) throws -> Int64 { return try intValue() }
+    func decode(_ type: UInt.Type) throws -> UInt { return UInt(try intValue()) }
+    func decode(_ type: UInt8.Type) throws -> UInt8 { return UInt8(try intValue()) }
+    func decode(_ type: UInt16.Type) throws -> UInt16 { return UInt16(try intValue()) }
+    func decode(_ type: UInt32.Type) throws -> UInt32 { return UInt32(try intValue()) }
+    func decode(_ type: UInt64.Type) throws -> UInt64 { return UInt64(try intValue()) }
+    func decode<T: Decodable>(_ type: T.Type) throws -> T { return try T(from: _Decoder(value)) }
 }
