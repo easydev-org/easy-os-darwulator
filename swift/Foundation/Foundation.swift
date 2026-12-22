@@ -419,6 +419,14 @@ public class NSURL: NSObject {
         return nil
     }
     @objc public func portNumber() -> Int { return URL(self).port ?? -1 }
+    @objc public func userString() -> NSString? {
+        if let u = URL(self).user { return NSString(utf8String: u) }
+        return nil
+    }
+    @objc public func passwordString() -> NSString? {
+        if let p = URL(self).password { return NSString(utf8String: p) }
+        return nil
+    }
     public var absoluteURLValue: URL? { return URL(self) }
     public var baseURL: URL? { return nil }
     @objc public func standardizedURL() -> NSURL {
@@ -1772,6 +1780,30 @@ public class NSDateFormatter: NSObject {
 
     @objc public func setTimeZoneOffset(_ seconds: Int) { tzOffset = seconds }
     @objc public func timeZoneOffset() -> Int { return tzOffset }
+    /// `setTimeZone:` / `timeZoneName` (NSTimeZone-like: identifier + offset).
+    private var tzName: String = "GMT"
+    @objc public func setTimeZone(_ id: UnsafePointer<CChar>?) {
+        guard let id else { return }
+        let s = String(cString: id)
+        tzName = s
+        if s == "UTC" || s == "GMT" { tzOffset = 0; return }
+        if s == "America/New_York" { tzOffset = -5 * 3600; return }
+        if s == "America/Los_Angeles" { tzOffset = -8 * 3600; return }
+        if s == "Europe/Berlin" || s == "Europe/Paris" { tzOffset = 3600; return }
+        if s == "Asia/Tokyo" { tzOffset = 9 * 3600; return }
+        if s == "Asia/Shanghai" { tzOffset = 8 * 3600; return }
+        if s.hasPrefix("GMT+") || s.hasPrefix("GMT-") {
+            let neg = s.hasPrefix("GMT-")
+            let rest = String(s.dropFirst(4))
+            let parts = rest.split(separator: ":")
+            let hh = Int(parts[0]) ?? 0
+            let mm = parts.count > 1 ? (Int(parts[1]) ?? 0) : 0
+            let off = hh * 3600 + mm * 60
+            tzOffset = neg ? -off : off
+        }
+    }
+    @objc public func timeZoneName() -> NSString { return NSString(utf8String: tzName) }
+    @objc public func setTimeZoneName(_ id: UnsafePointer<CChar>?) { setTimeZone(id) }
 
     @objc public func setLocaleIdentifier(_ id: UnsafePointer<CChar>?) {
         if let id { localeIdentifier = String(cString: id) }
@@ -2345,6 +2377,21 @@ public struct URL: Equatable, Hashable, Codable {
         if let at = auth.lastIndex(of: "@") { auth = String(auth[auth.index(after: at)...]) }
         if let c = auth.lastIndex(of: ":") { return Int(String(auth[auth.index(after: c)...])) }
         return nil
+    }
+    private func userinfoPart() -> String? {
+        guard let auth0 = authorityPart() else { return nil }
+        guard let at = auth0.lastIndex(of: "@") else { return nil }
+        return String(auth0[auth0.startIndex..<at])
+    }
+    public var user: String? {
+        guard let ui = userinfoPart() else { return nil }
+        if let c = ui.firstIndex(of: ":") { return String(ui[ui.startIndex..<c]) }
+        return ui
+    }
+    public var password: String? {
+        guard let ui = userinfoPart() else { return nil }
+        guard let c = ui.firstIndex(of: ":") else { return nil }
+        return String(ui[ui.index(after: c)...])
     }
     public var hasDirectoryPath: Bool { return path.hasSuffix("/") }
     public func appendingPathComponent(_ c: String) -> URL {
@@ -4582,6 +4629,28 @@ public class NSAttributedString: NSObject {
         return 0
     }
     @objc public func lengthInUTF16() -> Int { return stringValue.utf16.count }
+    /// `enumerateAttributesInRange:options:usingBlock:` — invokes the block for
+    /// each run intersecting `range` (clipped to the range).
+    public func enumerateAttributes(in range: NSRange, options: Int, usingBlock block: @escaping (NSDictionary, NSRange, UnsafeMutablePointer<Int32>) -> Void) {
+        let end = min(stringValue.count, range.location + range.length)
+        var stop: Int32 = 0
+        for (r, d) in runs {
+            if stop != 0 { break }
+            let lo = max(r.location, range.location)
+            let hi = min(r.location + r.length, end)
+            if lo < hi {
+                var s: Int32 = 0
+                block(d, NSRange(location: lo, length: hi - lo), &s)
+                stop = s
+            }
+        }
+    }
+    /// `enumerateAttribute:inRange:options:usingBlock:`
+    public func enumerateAttribute(_ name: NSString, in range: NSRange, options: Int, usingBlock block: @escaping (NSObject?, NSRange, UnsafeMutablePointer<Int32>) -> Void) {
+        enumerateAttributes(in: range, options: options) { d, r, stop in
+            block(d.objectForKey(name), r, stop)
+        }
+    }
 
     /// Attribute dictionary covering `i` (nil when no attributes at that index).
     @objc public func attributesAtIndex(_ i: Int) -> NSDictionary? {
@@ -6074,6 +6143,20 @@ public class NSKeyedArchiver: NSObject {
     @objc public class func archivedDataWithRootObject(_ root: NSObject) -> NSData {
         return archivedData(withRootObject: root)
     }
+    /// `requiresSecureCoding` / `setRequiresSecureCoding:` / `encodeObject:forKey:requiringSecureCoding:`
+    public var requiresSecureCoding: Int32 = 0
+    @objc public func setRequiresSecureCoding(_ v: Int32) { requiresSecureCoding = v }
+    @objc public func requiresSecureCodingValue() -> Int32 { return requiresSecureCoding }
+    @objc public func encodeObject(_ obj: NSObject?, forKey key: NSString, requiringSecureCoding: Int32) {
+        encodeObject(obj, forKey: key)
+    }
+    @objc public class func archivedData(withRootObject root: NSObject, requiringSecureCoding: Int32) -> NSData {
+        let a = NSKeyedArchiver()
+        a.setRequiresSecureCoding(requiringSecureCoding)
+        a.encodeObject(root, forKey: keyedKey("root"))
+        a.finishEncoding()
+        return a.data ?? NSData(bytes: nil, count: 0)
+    }
 }
 
 @objc(NSKeyedUnarchiver)
@@ -6097,6 +6180,40 @@ public class NSKeyedUnarchiver: NSObject {
     }
     public class func unarchiveObject(with data: NSData) -> NSObject? {
         return unarchiveTopLevelObjectWithData(data)
+    }
+    /// `requiresSecureCoding`, `decodeObjectOfClass:forKey:`, `unarchiveObject(ofClasses:from:)`
+    public var requiresSecureCoding: Int32 = 0
+    @objc public func setRequiresSecureCoding(_ v: Int32) { requiresSecureCoding = v }
+    @objc public func requiresSecureCodingValue() -> Int32 { return requiresSecureCoding }
+    public class func unarchiveTopLevelObjectWithData(_ data: NSData, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSObject? {
+        let u = NSKeyedUnarchiver(forReadingWith: data)
+        return u.decodeTopLevelObject()
+    }
+    public class func unarchiveObject(ofClasses classes: NSArray, from data: NSData) -> NSObject? {
+        let u = NSKeyedUnarchiver(forReadingWith: data)
+        guard let obj = u.decodeTopLevelObject() else { return nil }
+        if u.allowedClasses(classes, object: obj) { return obj }
+        return nil
+    }
+    public func decodeObject(of classNames: NSArray, forKey key: NSString) -> NSObject? {
+        guard let obj = decodeObject(forKey: key) else { return nil }
+        return allowedClasses(classNames, object: obj) ? obj : nil
+    }
+    public func decodeObject(ofClass clsName: NSString, forKey key: NSString) -> NSObject? {
+        let arr = NSArray()
+        arr.addString(clsName)
+        return decodeObject(of: arr, forKey: key)
+    }
+    func allowedClasses(_ classes: NSArray, object: NSObject) -> Bool {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(object).toOpaque())
+        let n = classes.count()
+        if n == 0 { return true }
+        for i in 0..<n {
+            if let name = classes.stringAt(i), let p = name.utf8String() {
+                if dw_objc_isKindOf(raw, String(cString: p)) { return true }
+            }
+        }
+        return false
     }
     @objc public func decodeTopLevelObject() -> NSObject? {
         if let r = top.objectForKey(keyedKey("root")) {
@@ -6915,6 +7032,16 @@ extension NSFileManager {
     public func enumerator(at url: URL, includingPropertiesForKeys keys: NSArray?, options: Int,
                            errorHandler handler: (@convention(block) (NSURL, NSError) -> Int32)?) -> NSEnumerator? {
         let p = UnsafePointer(dw_strdup(url.path)!)
+        if dw_fs_exists(p) == 0 {
+            if let handler {
+                let d = NSDictionary()
+                d.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file \"\(url.path)\" doesn't exist."))
+                d.setString(NSString(utf8String: "NSFilePath"), NSString(utf8String: url.path))
+                let e = NSError(domain: "NSCocoaErrorDomain", code: 260, userInfo: d)
+                _ = handler(url.ns, e)
+            }
+            return nil
+        }
         return enumerator(atPath: p, options: options)
     }
     @objc public func enumerator(atPath path: UnsafePointer<CChar>?, options: Int) -> NSEnumerator? {
