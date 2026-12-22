@@ -64,6 +64,15 @@ private func dupCString(_ cfString: UnsafeRawPointer?) -> UnsafePointer<CChar>? 
     return UnsafePointer(dw_strdup(p))
 }
 
+
+// ---- ObjC class-name check (avoids Swift `as?` dynamic casts on @objc classes) ----
+@_silgen_name("dw_objc_isKindOf")
+func dw_objc_isKindOf_c(_ obj: UnsafeRawPointer?, _ name: UnsafePointer<CChar>?) -> Int32
+
+func dw_objc_isKindOf(_ obj: UnsafeRawPointer?, _ name: String) -> Bool {
+    return name.withCString { n in dw_objc_isKindOf_c(obj, n) != 0 }
+}
+
 /// `NSString` — Swift `@objc` reference-type string backed by Rust CFString.
 @objc(NSString)
 public class NSString: NSObject {
@@ -178,11 +187,12 @@ public class NSArray: NSObject {
     @objc public func addNumber(_ n: NSNumber) { CFArrayAppendValue(cf, n.cfValue()) }
     var extras: [NSObject] = []
     @objc public func addObject(_ obj: NSObject) {
-        if let p = obj as? NSString { CFArrayAppendValue(cf, p.cfValue()) }
-        else if let p = obj as? NSNumber { CFArrayAppendValue(cf, p.cfValue()) }
-        else if let p = obj as? NSArray { CFArrayAppendValue(cf, p.cfValue()) }
-        else if let p = obj as? NSDictionary { CFArrayAppendValue(cf, p.cfValue()) }
-        else if let p = obj as? NSData { CFArrayAppendValue(cf, p.cfValue()) }
+        let raw = Unmanaged.passUnretained(obj).toOpaque()
+        if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSString") { CFArrayAppendValue(cf, (obj as! NSString).cfValue()) }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSNumber") { CFArrayAppendValue(cf, (obj as! NSNumber).cfValue()) }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSArray") { CFArrayAppendValue(cf, (obj as! NSArray).cfValue()) }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSDictionary") { CFArrayAppendValue(cf, (obj as! NSDictionary).cfValue()) }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSData") { CFArrayAppendValue(cf, (obj as! NSData).cfValue()) }
         else { extras.append(obj) }
     }
     @objc public func objectAt(_ i: Int) -> NSObject? {
@@ -227,11 +237,12 @@ public class NSDictionary: NSObject {
     @objc public func setString(_ key: NSString, _ value: NSString) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
     @objc public func setNumber(_ key: NSString, _ value: NSNumber) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
     @objc public func setObject(_ obj: NSObject, forKey key: NSString) {
-        if let p = obj as? NSString { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
-        else if let p = obj as? NSNumber { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
-        else if let p = obj as? NSArray { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
-        else if let p = obj as? NSDictionary { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
-        else if let p = obj as? NSData { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+        if dw_objc_isKindOf(raw, "NSString") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSString).cfValue()) }
+        else if dw_objc_isKindOf(raw, "NSNumber") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSNumber).cfValue()) }
+        else if dw_objc_isKindOf(raw, "NSArray") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSArray).cfValue()) }
+        else if dw_objc_isKindOf(raw, "NSDictionary") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSDictionary).cfValue()) }
+        else if dw_objc_isKindOf(raw, "NSData") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSData).cfValue()) }
         else if let k = key.utf8String() { extras[String(cString: k)] = obj }
     }
     @objc public func objectForKey(_ key: NSString) -> NSObject? {
@@ -1853,8 +1864,9 @@ public class NSSet: NSObject {
         items.append(o)
     }
     static func keyOf(_ o: NSObject) -> String {
-        if let s = o as? NSString { return "s:" + String(cString: s.utf8String()!) }
-        if let n = o as? NSNumber { return "n:" + String(n.intValue()) }
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(o).toOpaque())
+        if dw_objc_isKindOf(raw, "NSString") { return "s:" + String(cString: (o as! NSString).utf8String()!) }
+        if dw_objc_isKindOf(raw, "NSNumber") { return "n:" + String((o as! NSNumber).intValue()) }
         return "p:\(Unmanaged.passUnretained(o).toOpaque())"
     }
     @objc public func count() -> Int { return items.count }
@@ -4610,4 +4622,512 @@ public class NSDateComponentsFormatter: NSObject {
         f.unitsStyle = style
         return f.stringFromTimeInterval(ti)
     }
+}
+
+// =====================================================================
+// NSRegularExpression — small backtracking regex engine (subset of ICU)
+// =====================================================================
+//
+// Supported syntax: literals, `.` (any except newline), `^` `$` anchors,
+// character classes `[abc]` / `[a-z]` / `[^...]`, escapes `\d \w \s \D \W \S`
+// and `\n \t \r \\ \. \* \+ \? \( \) \[ \] \{ \} \|`, quantifiers `* + ? {n}`
+// `{n,}` `{n,m}` (greedy and lazy with a trailing `?`), alternation `|`,
+// groups `(...)` (capturing) and `(?:...)` (non-capturing).
+// API: matches(in:options:range:), firstMatch(in:options:range:),
+// numberOfMatches(in:options:range:), stringByReplacingMatches(in:options:
+// range:withTemplate:), replacementString(for:in:offset:template:).
+
+@objc(NSTextCheckingResult)
+public class NSTextCheckingResult: NSObject {
+    var _range: NSRange = NSRange(location: 0, length: 0)
+    var _numberOfRanges: Int = 0
+    var _captured: [NSRange] = []
+    // Computed accessors (stored-property field offsets are not used for
+    // @objc Swift classes in our runtime).
+    public var range: NSRange { return _range }
+    public var numberOfRanges: Int { return _numberOfRanges }
+    public var captured: [NSRange] { return _captured }
+    public init(range: NSRange, captured: [NSRange]) {
+        self._range = range
+        self._numberOfRanges = captured.count + 1
+        self._captured = captured
+        super.init()
+    }
+    public func range(at i: Int) -> NSRange {
+        if i == 0 { return range }
+        return i - 1 < captured.count ? captured[i - 1] : NSRange(location: NSNotFound, length: 0)
+    }
+    public func numberOfRangesValue() -> Int { return numberOfRanges }
+}
+
+final class _RegexNode {
+    enum Kind {
+        case empty
+        case literal(Character)
+        case any
+        case classSet([(Character, Character)], Bool) // ranges, negated
+        case anchorStart, anchorEnd
+        case concat([_RegexNode])
+        case alt([_RegexNode])
+        case group(_RegexNode, Int?) // capture index (nil = non-capturing)
+        case repeatNode(_RegexNode, Int, Int?, Bool) // min, max (nil=inf), lazy
+    }
+    let kind: Kind
+    init(_ k: Kind) { kind = k }
+}
+
+struct _RegexParser {
+    let chars: [Character]
+    var pos = 0
+    var captureCount = 0
+
+    init(_ pattern: String) { chars = Array(pattern) }
+
+    mutating func parse() -> _RegexNode? {
+        let n = parseAlt()
+        if pos != chars.count { return nil }
+        return n
+    }
+    mutating func parseAlt() -> _RegexNode? {
+        var alts: [_RegexNode] = []
+        guard let first = parseConcat() else { return nil }
+        alts.append(first)
+        while pos < chars.count && chars[pos] == "|" {
+            pos += 1
+            guard let n = parseConcat() else { return nil }
+            alts.append(n)
+        }
+        return alts.count == 1 ? alts[0] : _RegexNode(.alt(alts))
+    }
+    mutating func parseConcat() -> _RegexNode? {
+        var nodes: [_RegexNode] = []
+        while pos < chars.count {
+            let c = chars[pos]
+            if c == "|" || c == ")" { break }
+            guard let atom = parseAtom() else { return nil }
+            nodes.append(atom)
+        }
+        if nodes.isEmpty { return _RegexNode(.empty) }
+        return nodes.count == 1 ? nodes[0] : _RegexNode(.concat(nodes))
+    }
+    mutating func parseAtom() -> _RegexNode? {
+        let c = chars[pos]
+        var node: _RegexNode
+        switch c {
+        case "(":
+            pos += 1
+            var capture: Int? = nil
+            if pos + 1 < chars.count && chars[pos] == "?" && chars[pos + 1] == ":" {
+                pos += 2
+            } else {
+                captureCount += 1
+                capture = captureCount
+            }
+            guard let inner = parseAlt() else { return nil }
+            guard pos < chars.count && chars[pos] == ")" else { return nil }
+            pos += 1
+            node = _RegexNode(.group(inner, capture))
+        case "[":
+            guard let cls = parseClass() else { return nil }
+            node = cls
+        case ".":
+            pos += 1
+            node = _RegexNode(.any)
+        case "^":
+            pos += 1
+            node = _RegexNode(.anchorStart)
+        case "$":
+            pos += 1
+            node = _RegexNode(.anchorEnd)
+        case "\\":
+            pos += 1
+            guard pos < chars.count else { return nil }
+            let e = chars[pos]; pos += 1
+            switch e {
+            case "d": node = _RegexNode(.classSet([("0", "9")], false))
+            case "D": node = _RegexNode(.classSet([("0", "9")], true))
+            case "w": node = _RegexNode(.classSet([("a", "z"), ("A", "Z"), ("0", "9"), ("_", "_")], false))
+            case "W": node = _RegexNode(.classSet([("a", "z"), ("A", "Z"), ("0", "9"), ("_", "_")], true))
+            case "s": node = _RegexNode(.classSet([(" ", " "), ("\t", "\t"), ("\n", "\n"), ("\r", "\r")], false))
+            case "S": node = _RegexNode(.classSet([(" ", " "), ("\t", "\t"), ("\n", "\n"), ("\r", "\r")], true))
+            case "n": node = _RegexNode(.literal("\n"))
+            case "t": node = _RegexNode(.literal("\t"))
+            case "r": node = _RegexNode(.literal("\r"))
+            default: node = _RegexNode(.literal(e))
+            }
+        default:
+            pos += 1
+            node = _RegexNode(.literal(c))
+        }
+        // quantifier
+        if pos < chars.count {
+            let q = chars[pos]
+            var minN = 0, maxN: Int? = nil
+            var hasQ = true
+            switch q {
+            case "*": minN = 0; maxN = nil; pos += 1
+            case "+": minN = 1; maxN = nil; pos += 1
+            case "?": minN = 0; maxN = 1; pos += 1
+            case "{":
+                let save = pos
+                pos += 1
+                var numStr = ""
+                while pos < chars.count && chars[pos].isNumber { numStr.append(chars[pos]); pos += 1 }
+                if let n = Int(numStr) {
+                    minN = n
+                    if pos < chars.count && chars[pos] == "," {
+                        pos += 1
+                        var mStr = ""
+                        while pos < chars.count && chars[pos].isNumber { mStr.append(chars[pos]); pos += 1 }
+                        maxN = mStr.isEmpty ? nil : Int(mStr)
+                    } else { maxN = n }
+                    if pos < chars.count && chars[pos] == "}" { pos += 1 }
+                } else { pos = save; hasQ = false }
+            default: hasQ = false
+            }
+            if hasQ {
+                var lazy = false
+                if pos < chars.count && chars[pos] == "?" { lazy = true; pos += 1 }
+                node = _RegexNode(.repeatNode(node, minN, maxN, lazy))
+            }
+        }
+        return node
+    }
+    mutating func parseClass() -> _RegexNode? {
+        pos += 1 // [
+        var neg = false
+        if pos < chars.count && chars[pos] == "^" { neg = true; pos += 1 }
+        var ranges: [(Character, Character)] = []
+        while pos < chars.count && chars[pos] != "]" {
+            var lo = chars[pos]
+            pos += 1
+            if lo == "\\" && pos < chars.count {
+                let e = chars[pos]; pos += 1
+                switch e {
+                case "d": ranges.append(("0", "9")); continue
+                case "w": ranges.append(("a", "z")); ranges.append(("A", "Z")); ranges.append(("0", "9")); ranges.append(("_", "_")); continue
+                case "s": ranges.append((" ", " ")); ranges.append(("\t", "\t")); ranges.append(("\n", "\n")); continue
+                case "n": lo = "\n"
+                case "t": lo = "\t"
+                default: lo = e
+                }
+            }
+            if pos + 1 < chars.count && chars[pos] == "-" && chars[pos + 1] != "]" {
+                pos += 1
+                var hi = chars[pos]; pos += 1
+                if hi == "\\" && pos < chars.count { hi = chars[pos]; pos += 1 }
+                ranges.append((lo, hi))
+            } else {
+                ranges.append((lo, lo))
+            }
+        }
+        guard pos < chars.count && chars[pos] == "]" else { return nil }
+        pos += 1
+        return _RegexNode(.classSet(ranges, neg))
+    }
+}
+
+final class _RegexMatcher {
+    let text: [Character]
+    let caps: Int
+    var groups: [NSRange]
+
+    init(text: [Character], captures: Int) {
+        self.text = text
+        self.caps = captures
+        self.groups = [NSRange](repeating: NSRange(location: NSNotFound, length: 0), count: captures)
+    }
+
+    func match(_ node: _RegexNode, _ pos: Int, _ cont: (Int) -> Int?) -> Int? {
+        switch node.kind {
+        case .empty:
+            return cont(pos)
+        case .literal(let c):
+            if pos < text.count && text[pos] == c { return cont(pos + 1) }
+            return nil
+        case .any:
+            if pos < text.count && text[pos] != "\n" { return cont(pos + 1) }
+            return nil
+        case .classSet(let ranges, let neg):
+            if pos >= text.count { return nil }
+            let c = text[pos]
+            var inSet = false
+            for (lo, hi) in ranges where c >= lo && c <= hi { inSet = true; break }
+            if inSet != neg { return cont(pos + 1) }
+            return nil
+        case .anchorStart:
+            return pos == 0 ? cont(pos) : nil
+        case .anchorEnd:
+            return pos == text.count ? cont(pos) : nil
+        case .concat(let nodes):
+            return matchSeq(nodes, 0, pos, cont)
+        case .alt(let alts):
+            for a in alts {
+                if let r = match(a, pos, cont) { return r }
+            }
+            return nil
+        case .group(let inner, let cap):
+            if let ci = cap {
+                let saved = groups[ci - 1]
+                if let r = match(inner, pos) { endPos in
+                    groups[ci - 1] = NSRange(location: pos, length: endPos - pos)
+                    if let out = cont(endPos) { return out }
+                    groups[ci - 1] = saved
+                    return nil
+                } { return r }
+                return nil
+            }
+            return match(inner, pos, cont)
+        case .repeatNode(let inner, let minN, let maxN, let lazy):
+            return matchRepeat(inner, minN, maxN, lazy, pos, 0, cont)
+        }
+    }
+
+    func matchSeq(_ nodes: [_RegexNode], _ idx: Int, _ pos: Int, _ cont: (Int) -> Int?) -> Int? {
+        if idx >= nodes.count { return cont(pos) }
+        return match(nodes[idx], pos) { next in
+            self.matchSeq(nodes, idx + 1, next, cont)
+        }
+    }
+
+    func matchRepeat(_ inner: _RegexNode, _ minN: Int, _ maxN: Int?, _ lazy: Bool, _ pos: Int, _ count: Int, _ cont: (Int) -> Int?) -> Int? {
+        if count < minN {
+            return match(inner, pos) { next in
+                if next == pos && count >= minN { return cont(pos) }
+                return self.matchRepeat(inner, minN, maxN, lazy, next, count + 1, cont)
+            }
+        }
+        if let mx = maxN, count >= mx { return cont(pos) }
+        if lazy {
+            if let r = cont(pos) { return r }
+            return match(inner, pos) { next in
+                if next == pos { return nil }
+                return self.matchRepeat(inner, minN, maxN, lazy, next, count + 1, cont)
+            }
+        } else {
+            if let r = match(inner, pos, { next in
+                if next == pos { return nil }
+                return self.matchRepeat(inner, minN, maxN, lazy, next, count + 1, cont)
+            }) { return r }
+            return cont(pos)
+        }
+    }
+}
+
+@objc(NSRegularExpression)
+public class NSRegularExpression: NSObject {
+    // NSRegularExpressionOptions
+    public var options: UInt = 0
+    public var patternString: String = ""
+    var root: _RegexNode? = nil
+    var captureCount: Int = 0
+
+    @objc public override init() { super.init() }
+
+    public init(pattern: String, options: UInt) {
+        super.init()
+        self.patternString = pattern
+        self.options = options
+        var p = _RegexParser(pattern)
+        self.root = p.parse()
+        self.captureCount = p.captureCount
+    }
+
+    @objc(initWithPattern:options:error:)
+    public convenience init(patternPtr: UnsafePointer<CChar>?, options: UInt, error: UnsafeMutablePointer<UnsafeRawPointer?>?) {
+        self.init(pattern: patternPtr == nil ? "" : String(cString: patternPtr!), options: options)
+        if self.root == nil {
+            let ui = NSDictionary()
+            ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "invalid regular expression"))
+            let e = NSError(domain: "NSCocoaErrorDomain", code: 2048, userInfo: ui)
+            if let error { error.pointee = UnsafeRawPointer(Unmanaged.passRetained(e).toOpaque()) }
+        }
+    }
+
+    @objc public class func regularExpressionWithPattern(_ p: UnsafePointer<CChar>?, options: UInt) -> NSRegularExpression? {
+        let r = NSRegularExpression(pattern: p == nil ? "" : String(cString: p!), options: options)
+        return r.root == nil ? nil : r
+    }
+    @objc public class func escapedPattern(for string: NSString) -> NSString {
+        var out = ""
+        let specials: Set<Character> = ["\\", ".", "*", "+", "?", "[", "]", "(", ")", "{", "}", "^", "$", "|", "-"]
+        let s = String(cString: string.utf8String()!)
+        for c in s { if specials.contains(c) { out.append("\\") }; out.append(c) }
+        return NSString(utf8String: out)
+    }
+
+    private func findAll(_ text: [Character], _ range: NSRange, limit: Int?) -> [NSTextCheckingResult] {
+        guard let root else { return [] }
+        let start = max(0, range.location)
+        let end = min(text.count, range.location + range.length)
+        var out: [NSTextCheckingResult] = []
+        var i = start
+        while i <= end {
+            let matcher = _RegexMatcher(text: text, captures: captureCount)
+            var foundEnd: Int? = nil
+            _ = matcher.match(root, i) { p in
+                if p <= end { foundEnd = p; return p }
+                return nil
+            }
+            if let fe = foundEnd {
+                let r = NSRange(location: i, length: fe - i)
+                out.append(NSTextCheckingResult(range: r, captured: matcher.groups))
+                if let lim = limit, out.count >= lim { break }
+                i = fe > i ? fe : i + 1
+            } else {
+                i += 1
+            }
+        }
+        return out
+    }
+
+    private func textArray(_ s: NSString) -> [Character] {
+        guard let p = s.utf8String() else { return [] }
+        return Array(String(cString: p))
+    }
+
+    public func numberOfMatches(in s: NSString, options: UInt, range: NSRange) -> Int {
+        return findAll(textArray(s), range, limit: nil).count
+    }
+    public func firstMatch(in s: NSString, options: UInt, range: NSRange) -> NSTextCheckingResult? {
+        return findAll(textArray(s), range, limit: 1).first
+    }
+    public func matches(in s: NSString, options: UInt, range: NSRange) -> NSArray {
+        let arr = NSArray()
+        let res = findAll(textArray(s), range, limit: nil)
+        var i = 0
+        while i < res.count {
+            arr.addObject(res[i])
+            i += 1
+        }
+        return arr
+    }
+
+    public func replacementString(for result: NSTextCheckingResult, in s: NSString, offset: Int, template: NSString) -> NSString {
+        let text = textArray(s)
+        let tpl = template.utf8String().map { String(cString: $0) } ?? ""
+        var out = ""
+        var i = tpl.startIndex
+        while i < tpl.endIndex {
+            let c = tpl[i]
+            if c == "$" {
+                i = tpl.index(after: i)
+                var num = ""
+                while i < tpl.endIndex && tpl[i].isNumber { num.append(tpl[i]); i = tpl.index(after: i) }
+                if let n = Int(num) {
+                    let r = result.range(at: n)
+                    if r.location != NSNotFound && r.location + r.length <= text.count {
+                        out += String(text[r.location..<(r.location + r.length)])
+                    }
+                } else { out += "$" }
+                continue
+            }
+            if c == "\\" && tpl.index(after: i) < tpl.endIndex {
+                i = tpl.index(after: i)
+                out.append(tpl[i])
+                i = tpl.index(after: i)
+                continue
+            }
+            out.append(c)
+            i = tpl.index(after: i)
+        }
+        return NSString(utf8String: out)
+    }
+
+    public func stringByReplacingMatches(in s: NSString, options: UInt, range: NSRange, withTemplate template: NSString) -> NSString {
+        let text = textArray(s)
+        let res = findAll(text, range, limit: nil)
+        var out = ""
+        var cursor = 0
+        var ri = 0
+        while ri < res.count {
+            let r = res[ri]
+            ri += 1
+            if r.range.location < cursor { continue }
+            if r.range.location > cursor { out += String(text[cursor..<r.range.location]) }
+            out += String(cString: replacementString(for: r, in: s, offset: 0, template: template).utf8String()!)
+            cursor = r.range.location + r.range.length
+        }
+        if cursor < text.count { out += String(text[cursor...]) }
+        return NSString(utf8String: out)
+    }
+}
+
+// =====================================================================
+// NSNotificationQueue
+// =====================================================================
+
+@objc(NSNotificationQueue)
+public class NSNotificationQueue: NSObject {
+    public var center: NSNotificationCenter
+    public var queue: [NSNotification] = []
+    // PostingStyle: 0 = asap, 1 = whenIdle, 2 = now
+    // CoalescingMask: 0 none, 1 onName, 2 onNameAndObject, 4 onNameAndSenderAndReceiver
+
+    public init(notificationCenter: NSNotificationCenter) {
+        self.center = notificationCenter
+        super.init()
+    }
+    @objc public override init() {
+        self.center = NSNotificationCenter.defaultCenter()
+        super.init()
+    }
+    @objc public class func defaultQueue() -> NSNotificationQueue {
+        if let q = _defaultQueue { return q }
+        let q = NSNotificationQueue(notificationCenter: NSNotificationCenter.defaultCenter())
+        _defaultQueue = q
+        return q
+    }
+    private static var _defaultQueue: NSNotificationQueue? = nil
+
+    @objc public func enqueueNotification(_ note: NSNotification, postingStyle: Int) {
+        enqueue(note, style: postingStyle, coalesceMask: 0)
+    }
+    @objc public func enqueueNotification(_ note: NSNotification, postingStyle: Int, coalesceMask: Int) {
+        enqueue(note, style: postingStyle, coalesceMask: coalesceMask)
+    }
+    private func enqueue(_ note: NSNotification, style: Int, coalesceMask: Int) {
+        let name = String(cString: note.name().utf8String()!)
+        if coalesceMask != 0 {
+            queue.removeAll { existing in
+                let en = String(cString: existing.name().utf8String()!)
+                if en != name { return false }
+                if coalesceMask & 2 != 0 {
+                    let a = existing.object()
+                    let b = note.object()
+                    if (a == nil) != (b == nil) { return false }
+                    if let a, let b, a !== b { return false }
+                }
+                return true
+            }
+        }
+        queue.append(note)
+        if style == 2 { dequeueNotifications(matching: note, coalesceMask: 0); postNow() }
+    }
+    @objc public func enqueueNotification(_ note: NSNotification, postingStyle: Int, coalesceMask: Int, forModes modes: NSArray?) {
+        enqueue(note, style: postingStyle, coalesceMask: coalesceMask)
+    }
+    @objc public func dequeueNotifications(matching note: NSNotification, coalesceMask: Int) {
+        queue.removeAll { existing in
+            let a = existing.name(), b = note.name()
+            if String(cString: a.utf8String()!) != String(cString: b.utf8String()!) { return false }
+            if coalesceMask & 2 != 0 { return existing.object() === note.object() }
+            return true
+        }
+    }
+    /// Post all queued notifications in FIFO order.
+    @objc public func postNow() {
+        while !queue.isEmpty {
+            let n = queue.removeFirst()
+            center.postNotification(n)
+        }
+    }
+    /// Post the first queued notification (asap style).
+    @objc public func postOne() -> Int {
+        if queue.isEmpty { return 0 }
+        let n = queue.removeFirst()
+        center.postNotification(n)
+        return 1
+    }
+    @objc public func pendingCount() -> Int { return queue.count }
 }

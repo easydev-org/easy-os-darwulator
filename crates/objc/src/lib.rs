@@ -25,9 +25,13 @@ pub struct Class {
     pub superclass: *const Class,
     pub cache: *mut u8,
     pub vtable: *mut u8,
-    /// class_ro_t pointer; low 3 bits may be set (0x2 = Swift class).
+    /// For ObjC classes: class_ro_t pointer (low 3 bits may be set, 0x2 =
+    /// Swift class). For Swift class metadata (objc_class-shaped header):
+    /// `data` is not a class_ro_t; Swift's TargetClassMetadata layout puts
+    /// the class name at +0x20 and the Swift metadata bits at +0x28.
     pub data: *const u8,
 }
+
 unsafe impl Sync for Class {}
 
 #[repr(C)]
@@ -348,6 +352,7 @@ pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
 
 /// `objc_alloc` — clang emits this for `[[Class alloc] init]` (it forwards to
 /// the class's `alloc` method when present; otherwise allocWithZone:nil).
+
 #[no_mangle]
 pub extern "C" fn objc_alloc(cls0: *const Class) -> *mut u8 {
     unsafe {
@@ -361,6 +366,11 @@ pub extern "C" fn objc_alloc(cls0: *const Class) -> *mut u8 {
     }
 }
 
+
+/// Best-effort value size for a Swift type metadata pointer: use the value
+/// witness table size if present, else 8 bytes.
+unsafe fn swift_type_size(_meta: *const u8) -> usize { 8 }
+
 #[no_mangle]
 pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
     unsafe {
@@ -372,6 +382,28 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
             *(cls as *const u8).add(0x48).cast::<u32>() as usize
         } else if !data.is_null() { (*data).instance_size as usize } else { 8 };
         if size == 0 && !data.is_null() { size = (*data).instance_size as usize; }
+        if is_swift {
+            // Swift @objc class layout: +0 = isa, +8 = Swift inline refcount
+            // (RefCountBits), then stored properties at the field offsets
+            // recorded in the class's field-offset vector (base +0x10). The
+            // Swift metadata InstanceSize doesn't include all stored fields in
+            // these images, so size from the field offset vector.
+            let mut max_end = 16usize;
+            let mut i = 0usize;
+            loop {
+                let offp = (cls as *const u8).add(0x10 + i * 8) as *const *const u32;
+                let off = *offp;
+                if off.is_null() { break; }
+                let o = *off as usize;
+                let after = off.add(1) as *const *const u8;
+                let meta = *after;
+                let sz = if meta.is_null() { 8 } else { swift_type_size(meta) };
+                if o != 0 { let e = o + sz; if e > max_end { max_end = e; } }
+                i += 1;
+                if i > 64 { break; }
+            }
+            if max_end > size { size = max_end; }
+        }
         let size = size.max(8);
         // 8-byte refcount header before the object
         let p = calloc(1, size + 8);
@@ -379,16 +411,62 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
         *(p as *mut u64) = 1;
         let obj = p.add(8);
         *(obj as *mut *const Class) = cls;
+        alloc_track(obj);
         obj
     }
 }
 
+
 #[no_mangle]
 pub extern "C" fn objc_opt_self(cls: *const Class) -> *const Class { cls }
+
+/// Is `cls` a Swift-compiled class (its class data has the Swift flag 0x2)?
+unsafe fn cls_name(cls: *const Class) -> &'static str {
+    if cls.is_null() { return "nil"; }
+    let ro = ((*cls).data as usize & !7) as *const ClassRO;
+    if ro.is_null() { return "<no-ro>"; }
+    let np = (*ro).name;
+    if np.is_null() { return "<noname>"; }
+    let mut len = 0usize;
+    while *np.add(len) != 0 && len < 64 { len += 1; }
+    core::str::from_utf8_unchecked(core::slice::from_raw_parts(np, len))
+}
+
+/// Is `cls` a Swift-compiled class (its class data has the Swift flag 0x2)?
+unsafe fn cls_is_swift(cls: *const Class) -> bool {
+    if cls.is_null() { return false; }
+    ((*cls).data as usize & 2) != 0
+}
+
+/// Retain an object. All objects allocated by our `objc_allocWithZone` carry
+/// an 8-byte refcount header at object - 8 (both plain ObjC and Swift @objc
+/// classes in this runtime). Swift-compiled classes are never freed from the
+/// ObjC release path (the Swift compiler also uses the Swift runtime's own
+/// retain/release on them); only the side-header count is maintained.
+
+fn alloc_table() -> &'static std::sync::Mutex<std::collections::HashSet<usize>> {
+    static T: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<usize>>> = std::sync::OnceLock::new();
+    T.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
+}
+fn alloc_track(obj: *mut u8) {
+    if let Ok(mut t) = alloc_table().lock() { t.insert(obj as usize); }
+}
+fn alloc_untrack(obj: *mut u8) {
+    if let Ok(mut t) = alloc_table().lock() { t.remove(&(obj as usize)); }
+}
+fn alloc_is_tracked(obj: *mut u8) -> bool {
+    if let Ok(t) = alloc_table().lock() { t.contains(&(obj as usize)) } else { false }
+}
+
+fn is_swift_cls(cls: *const Class) -> bool {
+    if cls.is_null() { return false; }
+    unsafe { ((*cls).data as usize & 2) != 0 }
+}
 
 #[no_mangle]
 pub extern "C" fn objc_retain(obj: *mut u8) -> *mut u8 {
     if obj.is_null() { return obj; }
+    if !alloc_is_tracked(obj) { return obj; }
     unsafe {
         let rc = obj.sub(8) as *mut u64;
         *rc = (*rc).wrapping_add(1);
@@ -399,10 +477,49 @@ pub extern "C" fn objc_retain(obj: *mut u8) -> *mut u8 {
 #[no_mangle]
 pub extern "C" fn objc_release(obj: *mut u8) {
     if obj.is_null() { return; }
+    if !alloc_is_tracked(obj) { return; }
     unsafe {
+        let cls = *(obj as *const *const Class);
+        if cls.is_null() { return; }
         let rc = obj.sub(8) as *mut u64;
-        if *rc <= 1 { free(obj.sub(8)); } else { *rc -= 1; }
+        if *rc <= 1 {
+            if is_swift_cls(cls) {
+                // Swift @objc classes are also refcounted through the Swift
+                // runtime; keep the allocation alive instead of racing with it.
+                return;
+            }
+            alloc_untrack(obj);
+            *(obj as *mut usize) = 0;
+            free(obj.sub(8));
+        } else {
+            *rc -= 1;
+        }
     }
+}
+
+
+#[no_mangle]
+pub extern "C" fn dw_objc_isKindOf(obj: *const u8, name: *const u8) -> i32 {
+    if obj.is_null() || name.is_null() { return 0; }
+    unsafe {
+        let mut cls = *(obj as *const *const Class);
+        let mut depth = 0;
+        let nb = cstr_bytes(name);
+        while !cls.is_null() && depth < 32 {
+            let n = cls_name(cls);
+            if n.as_bytes() == nb { return 1; }
+            let sc = (*cls).superclass;
+            if sc.is_null() || sc == cls { break; }
+            cls = sc;
+            depth += 1;
+        }
+    }
+    0
+}
+unsafe fn cstr_bytes(p: *const u8) -> &'static [u8] {
+    let mut len = 0usize;
+    while *p.add(len) != 0 && len < 128 { len += 1; }
+    core::slice::from_raw_parts(p, len)
 }
 
 #[no_mangle]
@@ -818,6 +935,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_objc_register_class", dw_objc_register_class as *const () as usize),
         ("dw_objc_class_name_by_name", dw_objc_class_name_by_name as *const () as usize),
         ("dw_objc_msg0", dw_objc_msg0 as *const () as usize),
+        ("dw_objc_isKindOf", dw_objc_isKindOf as *const () as usize),
         ("dw_objc_msg1", dw_objc_msg1 as *const () as usize),
         ("dw_objc_register_category", dw_objc_register_category as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),

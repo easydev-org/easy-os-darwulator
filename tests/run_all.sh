@@ -11,7 +11,7 @@ for t in \
   hello/run_print.sh hello/run_rich.sh \
   hello/run_cf.sh hello/run_cf2.sh hello/run_cf3.sh hello/run_cf4.sh \
   hello/run_fmt.sh hello/run_plist.sh hello/run_objcmap.sh hello/run_objcdispatch.sh \
-  kit/run.sh foundation/run.sh foundation/codable/run.sh foundation/values/run.sh foundation/objcbridge/run.sh foundation/notify/run.sh foundation/notifyblock/run.sh foundation/fssession/run.sh foundation/datecal/run.sh foundation/extra/run.sh foundation/imagefs/run.sh foundation/headers/run.sh foundation/locale/run.sh foundation/darwinserver/run.sh foundation/darwinserver/app/run.sh foundation/nscalendar/run.sh foundation/ops/run.sh foundation/predicate/run.sh foundation/style/run.sh foundation/objects/run.sh
+  kit/run.sh foundation/run.sh foundation/codable/run.sh foundation/values/run.sh foundation/objcbridge/run.sh foundation/notify/run.sh foundation/notifyblock/run.sh foundation/fssession/run.sh foundation/datecal/run.sh foundation/extra/run.sh foundation/imagefs/run.sh foundation/headers/run.sh foundation/locale/run.sh foundation/darwinserver/run.sh foundation/darwinserver/app/run.sh foundation/nscalendar/run.sh foundation/ops/run.sh foundation/predicate/run.sh foundation/style/run.sh foundation/objects/run.sh foundation/guest/run.sh foundation/regex/run.sh
 do
   out="$("$HERE/$t" 2>/dev/null | tail -1)"
   printf '%-32s %s\n' "$t" "$out"

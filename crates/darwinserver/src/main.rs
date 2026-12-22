@@ -112,6 +112,10 @@ fn main() {
         let rc = selftest_easyrt(&args[2], &args[3]);
         std::process::exit(rc);
     }
+    if args.len() >= 2 && args[1] == "--selftest-guest" {
+        let rc = selftest_guest();
+        std::process::exit(rc);
+    }
     let mut macho_arg = None;
     let mut i = 1;
     while i < args.len() {
@@ -332,6 +336,56 @@ fn selftest_easyrt(image_path: &str, macho_path: &str) -> i32 {
     }
 }
 
+
+/// Selftest for guest task entry + fault-endpoint dispatch: map a guest stub
+/// page into a VSpace, create a task there, delegate its syscalls to a fault
+/// endpoint, receive the kind-3 Call, read/edit its TCB registers and resume.
+fn selftest_guest() -> i32 {
+    let vs = match easyrt::vspace_create() { Some(v) => v, None => { println!("PHASE1_GUEST_FAIL (vspace)"); return 1; } };
+    // Map a 4 KiB frame at a fixed VA for the guest code.
+    let va: u64 = 0x6000_0000_0000;
+    let frame = match easyrt::frame_create() { Some(f) => f, None => { println!("PHASE1_GUEST_FAIL (frame)"); return 1; } };
+    if !easyrt::vspace_map_rights(vs, frame, va, easyrt::CAP_READ | easyrt::CAP_WRITE | easyrt::CAP_EXEC) {
+        println!("PHASE1_GUEST_FAIL (map)"); return 1;
+    }
+    // Write the guest stub into the frame's backing page.
+    let view = unsafe { easyrt::linux::frame_view(frame) };
+    if view == 0 { println!("PHASE1_GUEST_FAIL (view)"); return 1; }
+    unsafe {
+        core::ptr::write_bytes(view as *mut u8, 0x90, 4096);
+        for (i, b) in vmm::GUEST_STUB.iter().enumerate() { *((view + i as u64) as *mut u8) = *b; }
+    }
+    // Stack page.
+    let stack_frame = match easyrt::frame_create() { Some(f) => f, None => { println!("PHASE1_GUEST_FAIL (stack frame)"); return 1; } };
+    let stack_va: u64 = 0x6000_0000_2000;
+    if !easyrt::vspace_map_rights(vs, stack_frame, stack_va, easyrt::CAP_READ | easyrt::CAP_WRITE) {
+        println!("PHASE1_GUEST_FAIL (stack map)"); return 1;
+    }
+    let (tid, ep_id, _ep) = match vmm::spawn_guest(vs, va, stack_va + 4096 - 16, 0) {
+        Some(t) => t, None => { println!("PHASE1_GUEST_FAIL (spawn)"); return 1; }
+    };
+    let mut kinds: Vec<u64> = Vec::new();
+    let mut saw_tid = false;
+    let mut saw_pc = false;
+    let handled = vmm::dispatch_guest_faults(tid, ep_id, 2, |f, regs| {
+        kinds.push(f.kind);
+        if f.tid == tid { saw_tid = true; }
+        // x86_64 RIP is register 17; RAX (syscall nr) is 14.
+        if regs[17] != 0 { saw_pc = true; }
+        regs[14] = 0x4321;
+        vmm::FaultAction::Resume
+    });
+    // After resume the stub loops on syscall 0xE0 -> a second delegated fault.
+    let _ = easyrt::task_kill(tid);
+    println!("guest=tid={} handled={} kinds={:?} badge_ok={} pc_ok={}", tid, handled, kinds, saw_tid, saw_pc);
+    if handled >= 1 && saw_tid && saw_pc && kinds.iter().all(|&k| k == 1 || k == 2 || k == 3) {
+        println!("PHASE1_GUEST_PASS");
+        0
+    } else {
+        println!("PHASE1_GUEST_FAIL");
+        1
+    }
+}
 /// Self-test: (1) load the Foundation module + a Mach-O through the easyrt
 /// VSpace/Frame Vmm (fixups resolved, initializers run), (2) run the easyos
 /// FsSession wire-protocol client against a CUBEIMG1 image server.

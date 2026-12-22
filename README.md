@@ -265,3 +265,30 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   darwinserver default path is `RealEasyrtSys` + `EasyrtFsTransport` only.
   Test: `tests/foundation/objects/run.sh` -> `PHASE1_OBJECTS_PASS`.
 * `tests/run_all.sh`: 34 tests.
+
+* **NSRegularExpression / NSTextCheckingResult / NSNotificationQueue**:
+  a self-contained backtracking regex engine (classes `[..]`/`[^..]`, escapes
+  `\d\w\s`, anchors `^$`, capturing/non-capturing groups, alternation,
+  quantifiers `* + ? {n} {n,} {n,m}` plus lazy forms), `matches`/
+  `firstMatch`/`numberOfMatches`/`replacementString` (`$1` templates)/
+  `stringByReplacingMatches`/`escapedPattern`/`initWithPattern:options:error:`;
+  `NSNotificationQueue` (`enqueueNotification` with coalescing mask,
+  `dequeueNotifications`, `postNow`, `postOne`, `defaultQueue`).
+  Test: `tests/foundation/regex/run.sh` -> `PHASE1_REGEX_PASS`.
+* **Guest task entry + fault-endpoint dispatch** (`darwinserver
+  --selftest-guest`): `spawn_guest` / `recv_fault` / `guest_regs` /
+  `set_guest_regs` / `resume_guest` / `dispatch_guest_faults` over easyrt's
+  `create_task_in_vspace`, `set_fault_endpoint`, `set_delegate`,
+  `read_regs`/`write_regs`/`reply`; maps a guest stub page, spawns a task,
+  receives the delegated kind-3 Call with the guest tid as badge, edits its
+  TCB registers and resumes it. Test: `tests/foundation/guest/run.sh` ->
+  `PHASE1_GUEST_PASS`.
+* **objc runtime refcount/alloc fixes for Swift `@objc` classes**: objects
+  allocated by `objc_allocWithZone` are tracked (`alloc_table`) so
+  `objc_retain`/`objc_release` only touch our -8 header on objects we
+  allocated (never Swift runtime objects); Swift `@objc` class instances keep
+  their allocation alive on final ObjC release to avoid racing the Swift
+  runtime's own refcounting (fixes `NSTextCheckingResult` use-after-free and
+  heap corruption); `dw_objc_isKindOf` class-name walk replaces unreliable
+  Swift `as?` dynamic casts on `@objc` classes in Foundation.
+* `tests/run_all.sh`: 36 tests.

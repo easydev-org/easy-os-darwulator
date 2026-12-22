@@ -235,3 +235,102 @@ impl EasyrtSys for RealEasyrtSys {
         unsafe { easyrt::linux::frame_view(frame) }
     }
 }
+
+// ---- guest task entry + fault-endpoint dispatch ----------------------------
+//
+// On easyos a loaded Mach-O image runs as a guest task in a VSpace: the TCB is
+// created with `create_task_in_vspace`, its fault endpoint is set with
+// `set_fault_endpoint`, syscall delegation is enabled with `set_delegate`, and
+// every delegated syscall / fault arrives as a Call message on the fault
+// endpoint with the guest tid as badge. The server reads the TCB register
+// context (`read_regs`), handles the fault, writes registers back
+// (`write_regs`) and resumes the guest with `reply`.
+//
+// This dispatch loop is compiled for both backends: on base-linux the same
+// easyrt API is emulated over the v2 trap monitor (Syscall User Dispatch), on
+// the microkernel it is the `int 0x80` path.
+
+/// One fault-endpoint message delivered for a guest task.
+#[derive(Clone, Copy, Debug)]
+pub struct GuestFault {
+    pub kind: u64,      // 1=VM fault, 2=user fault, 3=delegated syscall
+    pub tid: usize,
+    pub words: [u64; 4],
+}
+
+/// What the dispatcher does with a guest fault.
+pub enum FaultAction {
+    /// Resume the guest after editing registers (caller already wrote regs).
+    Resume,
+    /// Kill the guest task.
+    Kill,
+}
+
+/// Minimal guest stub: `mov rax, 0xE0; xor edi, edi; syscall; jmp $`
+/// (issues syscall 0xE0, which the kernel delegates to the fault endpoint).
+pub const GUEST_STUB: [u8; 15] = [0x48, 0xc7, 0xc0, 0xE0, 0, 0, 0, 0x31, 0xff, 0x0f, 0x05, 0xeb, 0xfe, 0x90, 0x90];
+
+/// Spawn `entry` in `vspace` with a fresh stack and delegate its faults to a
+/// new endpoint; returns `(tid, fault_endpoint_objid, endpoint_slot)`.
+pub fn spawn_guest(vspace: usize, entry: u64, stack_top: u64, arg: u64) -> Option<(usize, u64, usize)> {
+    let ep = easyrt::create_endpoint(easyrt::CAP_SEND | easyrt::CAP_RECV | easyrt::CAP_GRANT)?;
+    let ep_id = easyrt::cap_objid(ep)?;
+    let tid = easyrt::create_task_in_vspace(vspace, entry, stack_top, arg)?;
+    if !easyrt::set_fault_endpoint(tid, Some(ep)) { return None; }
+    if !easyrt::set_delegate(tid, true) { return None; }
+    if !easyrt::start_task(tid) { return None; }
+    Some((tid, ep_id, ep))
+}
+
+/// Receive one delegated fault for `ep_id` (blocking). Returns the fault.
+pub fn recv_fault(ep_id: u64) -> Option<GuestFault> {
+    let mut w = [0u64; 4];
+    let n = easyrt::recvv(ep_id, &mut w);
+    if n == 0 { return None; }
+    let tid = easyrt::msg_badge() as usize;
+    Some(GuestFault { kind: w[0], tid, words: w })
+}
+
+/// Read the guest's TCB register context (x86_64: 22 words).
+pub fn guest_regs(tid: usize) -> Option<[u64; 22]> {
+    let mut regs = [0u64; 22];
+    let n = easyrt::read_regs(tid, &mut regs)?;
+    if n < 22 { return None; }
+    Some(regs)
+}
+
+/// Write the guest's TCB register context back.
+pub fn set_guest_regs(tid: usize, regs: &[u64; 22]) -> bool {
+    easyrt::write_regs(tid, regs).is_some()
+}
+
+/// Resume a parked guest (consumes the one-shot reply cap of the fault Call).
+pub fn resume_guest() -> bool {
+    easyrt::reply(0)
+}
+
+/// Run the fault-dispatch loop for one guest until it faults `max_faults` times
+/// or exits. `handler` edits `regs` and returns what to do.
+pub fn dispatch_guest_faults<F: FnMut(&GuestFault, &mut [u64; 22]) -> FaultAction>(
+    tid: usize, ep_id: u64, max_faults: usize, mut handler: F,
+) -> usize {
+    let mut handled = 0usize;
+    while handled < max_faults {
+        let Some(f) = recv_fault(ep_id) else { break; };
+        let mut regs = match guest_regs(tid) { Some(r) => r, None => break };
+        match handler(&f, &mut regs) {
+            FaultAction::Resume => {
+                let _ = set_guest_regs(tid, &regs);
+                let _ = resume_guest();
+                handled += 1;
+            }
+            FaultAction::Kill => {
+                let _ = resume_guest();
+                let _ = easyrt::task_kill(tid);
+                handled += 1;
+                break;
+            }
+        }
+    }
+    handled
+}

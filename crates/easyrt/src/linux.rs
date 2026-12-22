@@ -2939,6 +2939,9 @@ pub fn spawn_with_caps(image: &[u8]) -> Option<isize> {
 
 /// Get the raw fd behind an endpoint slot's "object id" (cap_objid) — the value
 /// `send`/`recv` operate on. Lets a test wire a specific end of a pair to a role.
+/// Server's writable view of a Frame object's backing page (base-linux frame store).
+pub unsafe fn frame_view(slot: usize) -> u64 { v2::frame_view(slot) }
+
 pub fn endpoint_fd(slot: usize) -> Option<u64> {
     unsafe { obj_get(slot as u64).filter(|o| o.kind == K_ENDPOINT).map(|o| o.a) }
 }
