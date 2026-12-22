@@ -41,6 +41,14 @@ enum=true
 uuid=36 true
 ip=3 3 9
 bundle=/ true
+date=1002.5 2.5 true true
+uuidv=16 true
+datav=5 [1, 2, 3, 4, 5] true
+urlv=/tmp/some/dir/file.txt file.txt txt file:///tmp/some/dir/file.txt/x isFile=true
+thread=1
+except=NSException
+charset=1 0
+nf=1234 77
 class=NSJSONSerialization
 EXP
 )"

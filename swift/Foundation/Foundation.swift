@@ -1092,3 +1092,152 @@ public class NSBundle: NSObject {
         return UnsafePointer(dw_strdup(p)!)
     }
 }
+
+// ---- Swift value-type Foundation equivalents (swift-foundation style) ----
+
+/// `Date` — value type wrapping a Unix time interval (like swift-foundation's
+/// `Date` value). Bridges to NSDate for ObjC interop.
+public struct Date: Comparable, Equatable {
+    public var timeIntervalSince1970: Double
+    public init(timeIntervalSince1970: Double) { self.timeIntervalSince1970 = timeIntervalSince1970 }
+    public init() { self.timeIntervalSince1970 = dw_time_interval_since_1970() }
+    public init(timeIntervalSinceReferenceDate: Double) { self.timeIntervalSince1970 = timeIntervalSinceReferenceDate + 978307200.0 }
+    public var timeIntervalSinceReferenceDate: Double { timeIntervalSince1970 - 978307200.0 }
+    public static func < (a: Date, b: Date) -> Bool { a.timeIntervalSince1970 < b.timeIntervalSince1970 }
+    public func addingTimeInterval(_ t: Double) -> Date { Date(timeIntervalSince1970: timeIntervalSince1970 + t) }
+    public func timeIntervalSince(_ d: Date) -> Double { timeIntervalSince1970 - d.timeIntervalSince1970 }
+    public var nsDate: NSDate { NSDate(timeIntervalSince1970: timeIntervalSince1970) }
+    public init(_ ns: NSDate) { self.timeIntervalSince1970 = ns.timeIntervalSince1970() }
+}
+
+/// `UUID` — value type wrapping 16 bytes (bridges to NSUUID).
+public struct UUID: Equatable {
+    public var uuid: [UInt8]
+    public init() {
+        let n = NSUUID()
+        var b = [UInt8](repeating: 0, count: 16)
+        _ = n.getBytes(&b)
+        self.uuid = b
+    }
+    public var uuidString: String { return String(cString: NSUUID().uuidString().utf8String()!) }
+    public static func == (a: UUID, b: UUID) -> Bool { return a.uuid == b.uuid }
+}
+
+/// `Data` — value type byte buffer wrapping NSData.
+public struct Data: Equatable {
+    public var ns: NSData
+    public init() { self.ns = NSData(bytes: nil, count: 0) }
+    public init(_ ns: NSData) { self.ns = ns }
+    public init(count: Int) {
+        let b = [UInt8](repeating: 0, count: count)
+        self.ns = NSData(bytes: b, count: count)
+    }
+    public init(_ bytes: [UInt8]) { self.ns = NSData(bytes: bytes, count: bytes.count) }
+    public var count: Int { ns.length() }
+    public var isEmpty: Bool { ns.length() == 0 }
+    public var bytes: [UInt8] {
+        let p = ns.bytes()!
+        return (0..<ns.length()).map { p[$0] }
+    }
+    public mutating func append(_ other: Data) {
+        let old = ns
+        let nd = NSMutableData()
+        nd.appendBytes(old.bytes(), length: old.length())
+        nd.appendBytes(other.ns.bytes(), length: other.ns.length())
+        ns = nd
+    }
+    public static func == (a: Data, b: Data) -> Bool {
+        if a.count != b.count { return false }
+        let pa = a.ns.bytes()!, pb = b.ns.bytes()!
+        for i in 0..<a.count { if pa[i] != pb[i] { return false } }
+        return true
+    }
+}
+
+/// `URL` — value type wrapper over NSURL.
+public struct URL: Equatable {
+    public var ns: NSURL
+    public init(fileURLWithPath path: String) {
+        self.ns = path.withCString { p in NSURL(filePath: p) }
+    }
+    public init(_ ns: NSURL) { self.ns = ns }
+    public var path: String { String(cString: ns.path()!) }
+    public var lastPathComponent: String { String(cString: ns.lastPathComponent()!) }
+    public var pathExtension: String { String(cString: ns.pathExtension()!) }
+    public var absoluteString: String { String(cString: ns.absoluteString()!) }
+    public func appendingPathComponent(_ c: String) -> URL {
+        return URL(c.withCString { p in ns.appendingPathComponent(p) })
+    }
+    public var isFileURL: Bool { return true }
+    public static func == (a: URL, b: URL) -> Bool { a.absoluteString == b.absoluteString }
+}
+
+// ---- NSThread / NSException / NSCharacterSet (minimal) ----
+
+@objc(NSThread)
+public class NSThread: NSObject {
+    @objc public class func isMainThread() -> Int32 { return 1 }
+    @objc public class func currentThread() -> NSThread { return NSThread() }
+    @objc public func isMain() -> Int32 { return 1 }
+    @objc public class func sleepForTimeInterval(_ s: Double) {
+        // Busy-wait via the run loop (single-threaded Phase 1).
+        _ = CFRunLoopRunInMode(nil, s, 0)
+    }
+}
+
+@objc(NSException)
+public class NSException: NSObject {
+    var nameStr: UnsafePointer<CChar>
+    var reasonStr: UnsafePointer<CChar>
+    @objc public init(name: UnsafePointer<CChar>?, reason: UnsafePointer<CChar>?) {
+        let defName = "NSException".withCString { dw_strdup($0)! }
+        let defReason = "".withCString { dw_strdup($0)! }
+        nameStr = name == nil ? UnsafePointer(defName) : name!
+        reasonStr = reason == nil ? UnsafePointer(defReason) : reason!
+        super.init()
+    }
+    @objc public func name() -> UnsafePointer<CChar>? { return nameStr }
+    @objc public func reason() -> UnsafePointer<CChar>? { return reasonStr }
+}
+
+@objc(NSCharacterSet)
+public class NSCharacterSet: NSObject {
+    private static let _digits: NSCharacterSet? = NSCharacterSet(kind: 1)
+    private static let _letters: NSCharacterSet? = NSCharacterSet(kind: 2)
+    private static let _alphanumerics: NSCharacterSet? = NSCharacterSet(kind: 3)
+    private static let _whitespace: NSCharacterSet? = NSCharacterSet(kind: 4)
+    var kind: Int32 = 0
+    init(kind: Int32) { self.kind = kind; super.init() }
+    @objc public class func decimalDigitCharacterSet() -> NSCharacterSet { return _digits! }
+    @objc public class func letterCharacterSet() -> NSCharacterSet { return _letters! }
+    @objc public class func alphanumericCharacterSet() -> NSCharacterSet { return _alphanumerics! }
+    @objc public class func whitespaceCharacterSet() -> NSCharacterSet { return _whitespace! }
+    @objc public func contains(_ c: UInt8) -> Int32 {
+        switch kind {
+        case 1: return (c >= 48 && c <= 57) ? 1 : 0
+        case 2: return ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) ? 1 : 0
+        case 3: return ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122)) ? 1 : 0
+        case 4: return (c == 32 || c == 9 || c == 10 || c == 13) ? 1 : 0
+        default: return 0
+        }
+    }
+}
+
+// ---- NSNumberFormatter / NSDecimalNumber (minimal) ----
+
+@objc(NSNumberFormatter)
+public class NSNumberFormatter: NSObject {
+    var grouping = 0
+    @objc public override init() { super.init() }
+    @objc public func setUsesGroupingSeparator(_ v: Int32) { grouping = Int(v) }
+    @objc public func stringFromNumber(_ n: NSNumber) -> NSString {
+        var buf = [CChar](repeating: 0, count: 64)
+        let v = n.intValue()
+        let s = String(v)
+        _ = s.withCString { cs in dw_memcpy(UnsafeMutableRawPointer(mutating: buf), cs, s.utf8.count + 1) }
+        return NSString(utf8String: buf)
+    }
+    @objc public func numberFromString(_ s: NSString) -> NSNumber? {
+        return NSNumber(int64: Int64(s.intValue()))
+    }
+}
