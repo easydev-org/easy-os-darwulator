@@ -10,6 +10,7 @@
 
 mod varargs;
 mod libc_extra;
+mod fb_shims;
 pub mod fs_session;
 pub mod fs_shims;
 pub use libc_extra::{init_args, dw_register_image};
@@ -225,5 +226,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__NSConcreteGlobalBlock", &raw mut libc_extra::__NSConcreteGlobalBlock as *const () as usize));
     t.push(("__NSConcreteMallocBlock", &raw mut libc_extra::__NSConcreteMallocBlock as *const () as usize));
     t.extend(fs_shims::symbol_table());
+    t.extend(fb_shims::symbol_table());
     t
 }

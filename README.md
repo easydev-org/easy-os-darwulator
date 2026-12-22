@@ -632,3 +632,25 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   NSView tree builder (buttons/toggles/sliders/steppers/text fields wired to
   SwiftUI actions/state). New E2E: `tests/ui/app2.swift` + `tests/ui/run2.sh`
   -> `PHASE5_UI2_PASS` (49/49 host).
+
+* **P6 framebuffer presentation (SwiftUI/AppKit -> /dev/fb0)**: new
+  `swift/CoreGraphics/CGRaster.swift` software rasterizer turning CGContext's
+  recorded command stream into RGBA8 / XRGB8888 pixels (fills, strokes,
+  rounded rects, ellipses, scanline polygon paths with quad/cubic/arc
+  flattening, linear/radial/angular gradients, alpha blending, rectangular
+  clipping, 8x8 bitmap font text), plus `swift/CoreGraphics/CGFramebuffer.swift`
+  (`CGFramebuffer`: open/present/readPixel/readRow with Y flip and RGBA->XRGB
+  conversion) over new Rust `crates/libsystem/src/fb_shims.rs`
+  (`dw_fb_open/pwrite/pread/close`: fbdev FBIOGET_VSCREENINFO/FSCREENINFO
+  ioctls on /dev/fb0, regular-file fallback with DW_FB_W/DW_FB_H). New host
+  E2E `tests/ui/fb.swift` + `tests/ui/run_fb.sh` -> `PHASE6_FB_PASS` (SwiftUI
+  view and AppKit window snapshot rasterized, presented to a fake fb file,
+  pixels read back: background 26,51,102, red/green swatches, text; 50/50
+  host tests). New easyos QEMU E2E `tests/easyos_qemu/run_fb.sh` +
+  `fb_verify.c`: launcher grants 200x140 fb0-buf SharedPages as the zone
+  framebuffer, guest runs darwulator-rt tests/ui/fb.swift.macho which presents
+  the SwiftUI view to /dev/fb0, then a static verifier preads /dev/fb0 and
+  checks pixels -> `PHASE6_FB_EASYOS_PASS` (probe_bg=0,255,0, red=930,
+  green=3330, bright=460). `matrix.sh` now also runs `fb` and uses
+  `spawn_suspended_chunks` (1 chunk for imagefs, 12 for linuxserver) to match
+  the updated easyrt ABI; `tests/run_all.sh`: 50 tests.

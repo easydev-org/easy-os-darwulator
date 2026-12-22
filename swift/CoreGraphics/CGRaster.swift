@@ -1,0 +1,737 @@
+
+// =====================================================================
+// Software pixel rasterizer for CGContext's recorded command stream.
+// Turns the headless op list into RGBA8 / XRGB8888 pixels so SwiftUI and
+// AppKit windows can be presented on a framebuffer (e.g. /dev/fb0).
+// =====================================================================
+
+private struct _RColor {
+    var r: Double, g: Double, b: Double, a: Double
+}
+
+private struct _RState {
+    var fill: _RColor = _RColor(r: 0, g: 0, b: 0, a: 1)
+    var stroke: _RColor = _RColor(r: 0, g: 0, b: 0, a: 1)
+    var alpha: Double = 1
+    var lineWidth: Double = 1
+    var tx: Double = 0
+    var ty: Double = 0
+    var clip: CGRect? = nil
+}
+
+private struct _RPoint { var x: Double; var y: Double }
+
+private struct _RSubpath { var points: [_RPoint] = []; var closed: Bool = false }
+
+/// Minimal 8x8 bitmap font (public-domain VGA-style glyphs, ASCII 0x20..0x7E).
+private let _dwFont8x8: [[UInt8]] = [
+    [0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00], // space
+    [0x18,0x3C,0x3C,0x18,0x18,0x00,0x18,0x00], // !
+    [0x36,0x36,0x00,0x00,0x00,0x00,0x00,0x00], // "
+    [0x36,0x36,0x7F,0x36,0x7F,0x36,0x36,0x00], // #
+    [0x0C,0x3E,0x03,0x1E,0x30,0x1F,0x0C,0x00], // $
+    [0x00,0x63,0x33,0x18,0x0C,0x66,0x63,0x00], // %
+    [0x1C,0x36,0x1C,0x6E,0x3B,0x33,0x6E,0x00], // &
+    [0x06,0x06,0x03,0x00,0x00,0x00,0x00,0x00], // '
+    [0x18,0x0C,0x06,0x06,0x06,0x0C,0x18,0x00], // (
+    [0x06,0x0C,0x18,0x18,0x18,0x0C,0x06,0x00], // )
+    [0x00,0x66,0x3C,0xFF,0x3C,0x66,0x00,0x00], // *
+    [0x00,0x0C,0x0C,0x3F,0x0C,0x0C,0x00,0x00], // +
+    [0x00,0x00,0x00,0x00,0x00,0x0C,0x0C,0x06], // ,
+    [0x00,0x00,0x00,0x3F,0x00,0x00,0x00,0x00], // -
+    [0x00,0x00,0x00,0x00,0x00,0x0C,0x0C,0x00], // .
+    [0x60,0x30,0x18,0x0C,0x06,0x03,0x01,0x00], // /
+    [0x3E,0x63,0x73,0x7B,0x6F,0x67,0x3E,0x00], // 0
+    [0x0C,0x0E,0x0C,0x0C,0x0C,0x0C,0x3F,0x00], // 1
+    [0x1E,0x33,0x30,0x1C,0x06,0x33,0x3F,0x00], // 2
+    [0x1E,0x33,0x30,0x1C,0x30,0x33,0x1E,0x00], // 3
+    [0x38,0x3C,0x36,0x33,0x7F,0x30,0x78,0x00], // 4
+    [0x3F,0x03,0x1F,0x30,0x30,0x33,0x1E,0x00], // 5
+    [0x1C,0x06,0x03,0x1F,0x33,0x33,0x1E,0x00], // 6
+    [0x3F,0x33,0x30,0x18,0x0C,0x0C,0x0C,0x00], // 7
+    [0x1E,0x33,0x33,0x1E,0x33,0x33,0x1E,0x00], // 8
+    [0x1E,0x33,0x33,0x3E,0x30,0x18,0x0E,0x00], // 9
+    [0x00,0x0C,0x0C,0x00,0x00,0x0C,0x0C,0x00], // :
+    [0x00,0x0C,0x0C,0x00,0x00,0x0C,0x0C,0x06], // ;
+    [0x18,0x0C,0x06,0x03,0x06,0x0C,0x18,0x00], // <
+    [0x00,0x00,0x3F,0x00,0x00,0x3F,0x00,0x00], // =
+    [0x06,0x0C,0x18,0x30,0x18,0x0C,0x06,0x00], // >
+    [0x1E,0x33,0x30,0x18,0x0C,0x00,0x0C,0x00], // ?
+    [0x3E,0x63,0x7B,0x7B,0x7B,0x03,0x1E,0x00], // @
+    [0x0C,0x1E,0x33,0x33,0x3F,0x33,0x33,0x00], // A
+    [0x3F,0x66,0x66,0x3E,0x66,0x66,0x3F,0x00], // B
+    [0x3C,0x66,0x03,0x03,0x03,0x66,0x3C,0x00], // C
+    [0x1F,0x36,0x66,0x66,0x66,0x36,0x1F,0x00], // D
+    [0x7F,0x46,0x16,0x1E,0x16,0x46,0x7F,0x00], // E
+    [0x7F,0x46,0x16,0x1E,0x16,0x06,0x0F,0x00], // F
+    [0x3C,0x66,0x03,0x03,0x73,0x66,0x7C,0x00], // G
+    [0x33,0x33,0x33,0x3F,0x33,0x33,0x33,0x00], // H
+    [0x1E,0x0C,0x0C,0x0C,0x0C,0x0C,0x1E,0x00], // I
+    [0x78,0x30,0x30,0x30,0x33,0x33,0x1E,0x00], // J
+    [0x67,0x66,0x36,0x1E,0x36,0x66,0x67,0x00], // K
+    [0x0F,0x06,0x06,0x06,0x46,0x66,0x7F,0x00], // L
+    [0x63,0x77,0x7F,0x7F,0x6B,0x63,0x63,0x00], // M
+    [0x63,0x67,0x6F,0x7B,0x73,0x63,0x63,0x00], // N
+    [0x1C,0x36,0x63,0x63,0x63,0x36,0x1C,0x00], // O
+    [0x3F,0x66,0x66,0x3E,0x06,0x06,0x0F,0x00], // P
+    [0x1E,0x33,0x33,0x33,0x3B,0x1E,0x38,0x00], // Q
+    [0x3F,0x66,0x66,0x3E,0x36,0x66,0x67,0x00], // R
+    [0x1E,0x33,0x07,0x0E,0x38,0x33,0x1E,0x00], // S
+    [0x3F,0x2D,0x0C,0x0C,0x0C,0x0C,0x1E,0x00], // T
+    [0x33,0x33,0x33,0x33,0x33,0x33,0x3F,0x00], // U
+    [0x33,0x33,0x33,0x33,0x33,0x1E,0x0C,0x00], // V
+    [0x63,0x63,0x63,0x6B,0x7F,0x77,0x63,0x00], // W
+    [0x63,0x63,0x36,0x1C,0x1C,0x36,0x63,0x00], // X
+    [0x33,0x33,0x33,0x1E,0x0C,0x0C,0x1E,0x00], // Y
+    [0x7F,0x63,0x31,0x18,0x4C,0x66,0x7F,0x00], // Z
+    [0x1E,0x06,0x06,0x06,0x06,0x06,0x1E,0x00], // [
+    [0x03,0x06,0x0C,0x18,0x30,0x60,0x40,0x00], // backslash
+    [0x1E,0x18,0x18,0x18,0x18,0x18,0x1E,0x00], // ]
+    [0x08,0x1C,0x36,0x63,0x00,0x00,0x00,0x00], // ^
+    [0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF], // _
+    [0x0C,0x0C,0x18,0x00,0x00,0x00,0x00,0x00], // `
+    [0x00,0x00,0x1E,0x30,0x3E,0x33,0x6E,0x00], // a
+    [0x07,0x06,0x06,0x3E,0x66,0x66,0x3B,0x00], // b
+    [0x00,0x00,0x1E,0x33,0x03,0x33,0x1E,0x00], // c
+    [0x38,0x30,0x30,0x3E,0x33,0x33,0x6E,0x00], // d
+    [0x00,0x00,0x1E,0x33,0x3F,0x03,0x1E,0x00], // e
+    [0x1C,0x36,0x06,0x0F,0x06,0x06,0x0F,0x00], // f
+    [0x00,0x00,0x6E,0x33,0x33,0x3E,0x30,0x1F], // g
+    [0x07,0x06,0x36,0x6E,0x66,0x66,0x67,0x00], // h
+    [0x0C,0x00,0x0E,0x0C,0x0C,0x0C,0x1E,0x00], // i
+    [0x30,0x00,0x30,0x30,0x30,0x33,0x33,0x1E], // j
+    [0x07,0x06,0x66,0x36,0x1E,0x36,0x67,0x00], // k
+    [0x0E,0x0C,0x0C,0x0C,0x0C,0x0C,0x1E,0x00], // l
+    [0x00,0x00,0x33,0x7F,0x7F,0x6B,0x63,0x00], // m
+    [0x00,0x00,0x1F,0x33,0x33,0x33,0x33,0x00], // n
+    [0x00,0x00,0x1E,0x33,0x33,0x33,0x1E,0x00], // o
+    [0x00,0x00,0x3B,0x66,0x66,0x3E,0x06,0x0F], // p
+    [0x00,0x00,0x6E,0x33,0x33,0x3E,0x30,0x78], // q
+    [0x00,0x00,0x3B,0x6E,0x66,0x06,0x0F,0x00], // r
+    [0x00,0x00,0x3E,0x03,0x1E,0x30,0x1F,0x00], // s
+    [0x08,0x0C,0x3E,0x0C,0x0C,0x2C,0x18,0x00], // t
+    [0x00,0x00,0x33,0x33,0x33,0x33,0x6E,0x00], // u
+    [0x00,0x00,0x33,0x33,0x33,0x1E,0x0C,0x00], // v
+    [0x00,0x00,0x63,0x6B,0x7F,0x7F,0x36,0x00], // w
+    [0x00,0x00,0x63,0x36,0x1C,0x36,0x63,0x00], // x
+    [0x00,0x00,0x33,0x33,0x33,0x3E,0x30,0x1F], // y
+    [0x00,0x00,0x3F,0x19,0x0C,0x26,0x3F,0x00], // z
+    [0x38,0x0C,0x0C,0x07,0x0C,0x0C,0x38,0x00], // {
+    [0x18,0x18,0x18,0x00,0x18,0x18,0x18,0x00], // |
+    [0x07,0x0C,0x0C,0x38,0x0C,0x0C,0x07,0x00], // }
+    [0x6E,0x3B,0x00,0x00,0x00,0x00,0x00,0x00], // ~
+]
+
+public final class _CGRaster {
+    public let width: Int
+    public let height: Int
+    /// RGBA8 pixels, row-major (4 bytes per pixel).
+    public var pixels: [UInt8]
+
+    public init(width: Int, height: Int) {
+        self.width = max(1, width)
+        self.height = max(1, height)
+        self.pixels = [UInt8](repeating: 0, count: self.width * self.height * 4)
+    }
+
+    // ---- pixel helpers ----
+    private func blend(_ x: Int, _ y: Int, _ c: _RColor, _ alphaMul: Double) {
+        if x < 0 || y < 0 || x >= width || y >= height { return }
+        let a = max(0, min(1, c.a * alphaMul))
+        if a <= 0 { return }
+        let i = (y * width + x) * 4
+        let dr = Double(pixels[i]) / 255.0, dg = Double(pixels[i + 1]) / 255.0
+        let db = Double(pixels[i + 2]) / 255.0, da = Double(pixels[i + 3]) / 255.0
+        let r = c.r * a + dr * (1 - a)
+        let g = c.g * a + dg * (1 - a)
+        let b = c.b * a + db * (1 - a)
+        let oa = a + da * (1 - a)
+        pixels[i] = UInt8(max(0, min(255, Int((r * 255).rounded()))))
+        pixels[i + 1] = UInt8(max(0, min(255, Int((g * 255).rounded()))))
+        pixels[i + 2] = UInt8(max(0, min(255, Int((b * 255).rounded()))))
+        pixels[i + 3] = UInt8(max(0, min(255, Int((oa * 255).rounded()))))
+    }
+
+    private func inClip(_ x: Double, _ y: Double, _ clip: CGRect?) -> Bool {
+        if let c = clip { return x >= Double(c.minX) && x < Double(c.maxX) && y >= Double(c.minY) && y < Double(c.maxY) }
+        return true
+    }
+
+    private func fillSpan(_ x0: Int, _ x1: Int, _ y: Int, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        var a = x0, b = x1
+        if let cl = clip {
+            a = max(a, Int(cl.minX)); b = min(b, Int(cl.maxX) - 1)
+            if Double(y) < Double(cl.minY) || Double(y) >= Double(cl.maxY) { return }
+        }
+        a = max(a, 0); b = min(b, width - 1)
+        if a > b { return }
+        var x = a
+        while x <= b { blend(x, y, c, alpha); x += 1 }
+    }
+
+    private func fillRectRaw(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        if w <= 0 || h <= 0 { return }
+        let x0 = Int(_rFloor(x)), x1 = Int(_rCeil(x + w)) - 1
+        let y0 = Int(_rFloor(y)), y1 = Int(_rCeil(y + h)) - 1
+        if y1 < 0 || y0 >= height { return }
+        var yy = max(0, y0)
+        while yy <= min(height - 1, y1) {
+            fillSpan(x0, x1, yy, c, alpha, clip)
+            yy += 1
+        }
+    }
+
+    private func fillEllipseRaw(_ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        if rw <= 0 || rh <= 0 { return }
+        let cx = rx + rw / 2, cy = ry + rh / 2
+        let ax = rw / 2, ay = rh / 2
+        let y0 = Int(_rFloor(ry)), y1 = Int(_rCeil(ry + rh)) - 1
+        var yy = max(0, y0)
+        while yy <= min(height - 1, y1) {
+            let py = Double(yy) + 0.5
+            let dy = (py - cy) / ay
+            let t = 1 - dy * dy
+            if t >= 0 {
+                let dx = ax * _rSqrt(t)
+                let x0 = Int(_rFloor(cx - dx)), x1 = Int(_rCeil(cx + dx)) - 1
+                fillSpan(x0, x1, yy, c, alpha, clip)
+            }
+            yy += 1
+        }
+    }
+
+    private func strokeRectRaw(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ lw: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        let t = max(1, lw)
+        fillRectRaw(x, y, w, t, c, alpha, clip)
+        fillRectRaw(x, y + h - t, w, t, c, alpha, clip)
+        fillRectRaw(x, y, t, h, c, alpha, clip)
+        fillRectRaw(x + w - t, y, t, h, c, alpha, clip)
+    }
+
+    private func fillRoundedRaw(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ cw: Double, _ ch: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        if w <= 0 || h <= 0 { return }
+        let r = max(0, min(cw, min(w, h) / 2))
+        let y0 = Int(_rFloor(y)), y1 = Int(_rCeil(y + h)) - 1
+        var yy = max(0, y0)
+        while yy <= min(height - 1, y1) {
+            let py = Double(yy) + 0.5
+            var x0 = x, x1 = x + w
+            if r > 0 {
+                let cy: Double
+                if py < y + r { cy = y + r } else if py > y + h - r { cy = y + h - r } else { cy = py }
+                let dy = py - cy
+                if abs(dy) < r {
+                    let dx = _rSqrt(r * r - dy * dy)
+                    x0 = x + r - dx
+                    x1 = x + w - r + dx
+                }
+            }
+            fillSpan(Int(_rFloor(x0)), Int(_rCeil(x1)) - 1, yy, c, alpha, clip)
+            yy += 1
+        }
+    }
+
+    // ---- polygon fill (even-odd scanline) ----
+    private func fillPolygon(_ subs: [_RSubpath], _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        var minY = Double.infinity, maxY = -Double.infinity
+        var minX = Double.infinity, maxX = -Double.infinity
+        for sp in subs {
+            if sp.points.isEmpty { continue }
+            for p in sp.points {
+                minY = min(minY, p.y); maxY = max(maxY, p.y)
+                minX = min(minX, p.x); maxX = max(maxX, p.x)
+            }
+        }
+        if minY.isInfinite || maxY <= minY { return }
+        var y = max(0, Int(_rFloor(minY)))
+        let yEnd = min(height - 1, Int(_rCeil(maxY)))
+        while y <= yEnd {
+            let sy = Double(y) + 0.5
+            var xs: [Double] = []
+            for sp in subs {
+                let pts = sp.points
+                if pts.count < 2 { continue }
+                let n = pts.count
+                var i = 0
+                while i < n {
+                    let a = pts[i], b = pts[(i + 1) % n]
+                    if (a.y <= sy && b.y > sy) || (b.y <= sy && a.y > sy) {
+                        let t = (sy - a.y) / (b.y - a.y)
+                        xs.append(a.x + t * (b.x - a.x))
+                    }
+                    i += 1
+                }
+            }
+            if xs.count >= 2 {
+                xs.sort()
+                var k = 0
+                while k + 1 < xs.count {
+                    let xa = xs[k], xb = xs[k + 1]
+                    fillSpan(Int(_rFloor(xa)), Int(_rCeil(xb)) - 1, y, c, alpha, clip)
+                    k += 2
+                }
+            }
+            y += 1
+        }
+    }
+
+    private func strokePolyline(_ subs: [_RSubpath], _ lw: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        let t = max(1, lw)
+        for sp in subs {
+            let pts = sp.points
+            if pts.count < 2 { continue }
+            var i = 0
+            while i + 1 < pts.count {
+                let a = pts[i], b = pts[i + 1]
+                let steps = max(1, Int(max(abs(b.x - a.x), abs(b.y - a.y))))
+                var s = 0
+                while s <= steps {
+                    let f = Double(s) / Double(steps)
+                    let px = a.x + (b.x - a.x) * f, py = a.y + (b.y - a.y) * f
+                    fillRectRaw(px - t / 2, py - t / 2, t, t, c, alpha, clip)
+                    s += 1
+                }
+                i += 1
+            }
+        }
+    }
+
+    private func drawGlyphs(_ text: String, _ x: Double, _ y: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+        let scale = max(1, Int((fontSize / 8.0).rounded()))
+        var cx = x
+        for ch in text {
+            let code = Int(ch.unicodeScalars.first?.value ?? 32)
+            if code == 10 { cx = x; continue }
+            if code >= 32 && code <= 126 {
+                let glyph = _dwFont8x8[code - 32]
+                var row = 0
+                while row < 8 {
+                    let bits = glyph[row]
+                    var col = 0
+                    while col < 8 {
+                        if (bits & (1 << UInt8(col))) != 0 {
+                            var sy = 0
+                            while sy < scale {
+                                var sx = 0
+                                while sx < scale {
+                                    blend(Int(cx) + col * scale + sx, Int(y) + row * scale + sy, c, alpha)
+                                    sx += 1
+                                }
+                                sy += 1
+                            }
+                        }
+                        col += 1
+                    }
+                    row += 1
+                }
+            }
+            cx += Double(8 * scale)
+        }
+    }
+
+    // ---- op interpreter ----
+    public func render(ops: [CGContextOp]) {
+        var st = _RState()
+        var stack: [_RState] = []
+        var subs: [_RSubpath] = []
+        var cur = _RSubpath()
+        var curHas = false
+
+        func colorFrom(_ args: [CGFloat]) -> _RColor {
+            if args.count >= 4 { return _RColor(r: Double(args[0]), g: Double(args[1]), b: Double(args[2]), a: Double(args[3])) }
+            if args.count >= 2 { return _RColor(r: Double(args[0]), g: Double(args[0]), b: Double(args[0]), a: Double(args[1])) }
+            if args.count == 1 { return _RColor(r: Double(args[0]), g: Double(args[0]), b: Double(args[0]), a: 1) }
+            return _RColor(r: 0, g: 0, b: 0, a: 1)
+        }
+        func tx(_ x: Double, _ y: Double) -> _RPoint { return _RPoint(x: x + st.tx, y: y + st.ty) }
+        func commitCur() {
+            if curHas && !cur.points.isEmpty { subs.append(cur) }
+            cur = _RSubpath(); curHas = false
+        }
+        func addLineSeg(_ a: _RPoint, _ b: _RPoint) {
+            if !curHas { cur.points.append(a); curHas = true }
+            cur.points.append(b)
+        }
+        func flattenQuad(_ p0: _RPoint, _ c: _RPoint, _ p1: _RPoint, _ depth: Int) {
+            if depth <= 0 { cur.points.append(p1); return }
+            let m1 = _RPoint(x: (p0.x + c.x) / 2, y: (p0.y + c.y) / 2)
+            let m2 = _RPoint(x: (c.x + p1.x) / 2, y: (c.y + p1.y) / 2)
+            let mid = _RPoint(x: (m1.x + m2.x) / 2, y: (m1.y + m2.y) / 2)
+            flattenQuad(p0, m1, mid, depth - 1)
+            flattenQuad(mid, m2, p1, depth - 1)
+        }
+        func flattenCubic(_ p0: _RPoint, _ c1: _RPoint, _ c2: _RPoint, _ p1: _RPoint, _ depth: Int) {
+            if depth <= 0 { cur.points.append(p1); return }
+            let a = _RPoint(x: (p0.x + c1.x) / 2, y: (p0.y + c1.y) / 2)
+            let b = _RPoint(x: (c1.x + c2.x) / 2, y: (c1.y + c2.y) / 2)
+            let c = _RPoint(x: (c2.x + p1.x) / 2, y: (c2.y + p1.y) / 2)
+            let d = _RPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
+            let e = _RPoint(x: (b.x + c.x) / 2, y: (b.y + c.y) / 2)
+            let m = _RPoint(x: (d.x + e.x) / 2, y: (d.y + e.y) / 2)
+            flattenCubic(p0, a, d, m, depth - 1)
+            flattenCubic(m, e, c, p1, depth - 1)
+        }
+        func addEllipsePath(_ x: Double, _ y: Double, _ w: Double, _ h: Double) {
+            let cx = x + w / 2, cy = y + h / 2, rx = w / 2, ry = h / 2
+            let n = 32
+            var first = true
+            var i = 0
+            while i < n {
+                let a = Double(i) * 6.283185307179586 / Double(n)
+                let p = _RPoint(x: cx + _rCos(a) * rx, y: cy + _rSin(a) * ry)
+                if first { cur.points.append(p); first = false } else { cur.points.append(p) }
+                i += 1
+            }
+            cur.closed = true
+            commitCur()
+        }
+        func addRoundedPath(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ cw: Double, _ ch: Double) {
+            let r = max(0, min(cw, min(w, h) / 2))
+            if r <= 0 { addRectPath(x, y, w, h); return }
+            let corners: [(Double, Double, Double)] = [
+                (x + w - r, y + r, -1.5707963267948966),
+                (x + w - r, y + h - r, 0),
+                (x + r, y + h - r, 1.5707963267948966),
+                (x + r, y + r, 3.141592653589793),
+            ]
+            var first = true
+            for (cx, cy, start) in corners {
+                var k = 0
+                while k <= 6 {
+                    let a = start + Double(k) * 1.5707963267948966 / 6.0
+                    let p = _RPoint(x: cx + _rCos(a) * r, y: cy + _rSin(a) * r)
+                    if first { cur.points.append(p); first = false } else { cur.points.append(p) }
+                    k += 1
+                }
+            }
+            cur.closed = true
+            commitCur()
+        }
+        func addRectPath(_ x: Double, _ y: Double, _ w: Double, _ h: Double) {
+            cur.points.append(_RPoint(x: x, y: y))
+            cur.points.append(_RPoint(x: x + w, y: y))
+            cur.points.append(_RPoint(x: x + w, y: y + h))
+            cur.points.append(_RPoint(x: x, y: y + h))
+            cur.closed = true
+            commitCur()
+        }
+        var lastPoint = _RPoint(x: 0, y: 0)
+        var fillRule = 0
+
+        for op in ops {
+            let a = op.args.map { Double($0) }
+            switch op.name {
+            case "saveGState": stack.append(st)
+            case "restoreGState": if let s = stack.popLast() { st = s }
+            case "setFillColor": st.fill = colorFrom(op.args)
+            case "setStrokeColor": st.stroke = colorFrom(op.args)
+            case "setAlpha": st.alpha = a.count > 0 ? a[0] : 1
+            case "setLineWidth": st.lineWidth = a.count > 0 ? a[0] : 1
+            case "translate": if a.count >= 2 { st.tx += a[0]; st.ty += a[1] }
+            case "scale": break
+            case "rotate": break
+            case "clip":
+                if a.count >= 4 {
+                    let r = CGRect(x: CGFloat(a[0] + st.tx), y: CGFloat(a[1] + st.ty), width: CGFloat(a[2]), height: CGFloat(a[3]))
+                    if let old = st.clip { st.clip = old.intersection(r) } else { st.clip = r }
+                }
+            case "fill":
+                if a.count >= 4 { fillRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip) }
+            case "clear":
+                if a.count >= 4 {
+                    let x0 = max(0, Int(a[0])), y0 = max(0, Int(a[1]))
+                    let x1 = min(width, Int(a[0] + a[2])), y1 = min(height, Int(a[1] + a[3]))
+                    var yy = y0
+                    while yy < y1 {
+                        var xx = x0
+                        while xx < x1 {
+                            let i = (yy * width + xx) * 4
+                            pixels[i] = 0; pixels[i + 1] = 0; pixels[i + 2] = 0; pixels[i + 3] = 0
+                            xx += 1
+                        }
+                        yy += 1
+                    }
+                }
+            case "stroke":
+                if a.count >= 4 { strokeRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.lineWidth, st.stroke, st.alpha, st.clip) }
+            case "fillEllipse":
+                if a.count >= 4 { fillEllipseRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip) }
+            case "strokeEllipse":
+                if a.count >= 4 {
+                    let subs2 = [_RSubpath(points: (0..<32).map { i -> _RPoint in
+                        let ang = Double(i) * 6.283185307179586 / 32.0
+                        return _RPoint(x: a[0] + st.tx + a[2] / 2 + _rCos(ang) * a[2] / 2, y: a[1] + st.ty + a[3] / 2 + _rSin(ang) * a[3] / 2)
+                    }, closed: true)]
+                    strokePolyline(subs2, st.lineWidth, st.stroke, st.alpha, st.clip)
+                }
+            case "fillRoundedRect":
+                if a.count >= 5 { fillRoundedRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], a.count > 5 ? a[5] : a[4], st.fill, st.alpha, st.clip) }
+            case "beginPath":
+                subs = []; cur = _RSubpath(); curHas = false
+            case "moveTo":
+                if a.count >= 2 {
+                    commitCur()
+                    let p = tx(a[0], a[1])
+                    cur.points.append(p); curHas = true; lastPoint = p
+                }
+            case "addLineTo":
+                if a.count >= 2 {
+                    let p = tx(a[0], a[1])
+                    addLineSeg(lastPoint, p); lastPoint = p
+                }
+            case "addQuadCurve":
+                if a.count >= 4 {
+                    let c = tx(a[2], a[3]), p = tx(a[0], a[1])
+                    flattenQuad(lastPoint, c, p, 4); lastPoint = p
+                }
+            case "addCurve":
+                if a.count >= 6 {
+                    let c1 = tx(a[2], a[3]), c2 = tx(a[4], a[5]), p = tx(a[0], a[1])
+                    flattenCubic(lastPoint, c1, c2, p, 5); lastPoint = p
+                }
+            case "addRect":
+                if a.count >= 4 {
+                    commitCur()
+                    addRectPath(a[0] + st.tx, a[1] + st.ty, a[2], a[3])
+                }
+            case "addEllipse":
+                if a.count >= 4 {
+                    commitCur()
+                    addEllipsePath(a[0] + st.tx, a[1] + st.ty, a[2], a[3])
+                }
+            case "addRoundedRect":
+                if a.count >= 5 {
+                    commitCur()
+                    addRoundedPath(a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], a.count > 5 ? a[5] : a[4])
+                }
+            case "addArc":
+                if a.count >= 5 {
+                    let cx = a[0] + st.tx, cy = a[1] + st.ty, r = a[2]
+                    let sa = a[3], ea = a[4]
+                    let steps = 24
+                    var first = true
+                    var i = 0
+                    while i <= steps {
+                        let ang = sa + (ea - sa) * Double(i) / Double(steps)
+                        let p = _RPoint(x: cx + _rCos(ang) * r, y: cy + _rSin(ang) * r)
+                        if first { cur.points.append(p); first = false } else { cur.points.append(p) }
+                        i += 1
+                    }
+                    lastPoint = cur.points.last ?? lastPoint
+                }
+            case "closePath":
+                cur.closed = true
+            case "fillPath":
+                commitCur()
+                fillPolygon(subs, st.fill, st.alpha, st.clip)
+                subs = []
+            case "strokePath":
+                commitCur()
+                strokePolyline(subs, st.lineWidth, st.stroke, st.alpha, st.clip)
+                subs = []
+            case "linearGradient":
+                // args: x0,y0,x1,y1,locations... ; colors in label "rrggbb,rrggbb"
+                if a.count >= 4 {
+                    let colors = _rParseColors(op.label)
+                    if !colors.isEmpty {
+                        let x0 = a[0] + st.tx, y0 = a[1] + st.ty, x1 = a[2] + st.tx, y1 = a[3] + st.ty
+                        let dx = x1 - x0, dy = y1 - y0
+                        let len2 = dx * dx + dy * dy
+                        let rx = st.clip.map { Int($0.minX) } ?? 0
+                        let ry = st.clip.map { Int($0.minY) } ?? 0
+                        let rw = st.clip.map { Int($0.maxX) } ?? width
+                        let rh = st.clip.map { Int($0.maxY) } ?? height
+                        var yy = max(0, ry)
+                        while yy < min(height, rh) {
+                            var xx = max(0, rx)
+                            while xx < min(width, rw) {
+                                let px = Double(xx) + 0.5, py = Double(yy) + 0.5
+                                var t = len2 <= 0 ? 0 : ((px - x0) * dx + (py - y0) * dy) / len2
+                                t = max(0, min(1, t))
+                                let c = _rSampleColors(colors, t)
+                                blend(xx, yy, c, st.alpha)
+                                xx += 1
+                            }
+                            yy += 1
+                        }
+                    }
+                }
+            case "radialGradient":
+                if a.count >= 6 {
+                    let colors = _rParseColors(op.label)
+                    if !colors.isEmpty {
+                        let cx = a[0] + st.tx, cy = a[1] + st.ty, r0 = a[2], r1 = a[5]
+                        let rx = st.clip.map { Int($0.minX) } ?? 0
+                        let ry = st.clip.map { Int($0.minY) } ?? 0
+                        let rw = st.clip.map { Int($0.maxX) } ?? width
+                        let rh = st.clip.map { Int($0.maxY) } ?? height
+                        var yy = max(0, ry)
+                        while yy < min(height, rh) {
+                            var xx = max(0, rx)
+                            while xx < min(width, rw) {
+                                let ddx = Double(xx) + 0.5 - cx, ddy = Double(yy) + 0.5 - cy
+                                let d = _rSqrt(ddx * ddx + ddy * ddy)
+                                let t = r1 <= r0 ? 0 : max(0, min(1, (d - r0) / (r1 - r0)))
+                                blend(xx, yy, _rSampleColors(colors, t), st.alpha)
+                                xx += 1
+                            }
+                            yy += 1
+                        }
+                    }
+                }
+            case "angularGradient":
+                if a.count >= 5 {
+                    let colors = _rParseColors(op.label)
+                    if !colors.isEmpty {
+                        let cx = a[0] + st.tx, cy = a[1] + st.ty
+                        let sa = a[3], ea = a[4]
+                        let rx = st.clip.map { Int($0.minX) } ?? 0
+                        let ry = st.clip.map { Int($0.minY) } ?? 0
+                        let rw = st.clip.map { Int($0.maxX) } ?? width
+                        let rh = st.clip.map { Int($0.maxY) } ?? height
+                        var yy = max(0, ry)
+                        while yy < min(height, rh) {
+                            var xx = max(0, rx)
+                            while xx < min(width, rw) {
+                                let ang = _rAtan2(Double(yy) + 0.5 - cy, Double(xx) + 0.5 - cx)
+                                let t = ea <= sa ? 0 : max(0, min(1, (ang - sa) / (ea - sa)))
+                                blend(xx, yy, _rSampleColors(colors, t), st.alpha)
+                                xx += 1
+                            }
+                            yy += 1
+                        }
+                    }
+                }
+            case "drawText", "drawAttributedText":
+                if a.count >= 3 { drawGlyphs(op.label, a[0] + st.tx, a[1] + st.ty, a[2], st.fill, st.alpha, st.clip) }
+            case "drawTextInRect":
+                if a.count >= 5 { drawGlyphs(op.label, a[0] + st.tx, a[1] + st.ty, a[4], st.fill, st.alpha, st.clip) }
+            default:
+                break
+            }
+        }
+    }
+
+    /// RGBA8 buffer (row-major).
+    public func rgbaBytes() -> [UInt8] { return pixels }
+
+    /// XRGB8888 little-endian buffer (B, G, R, 0xFF) as expected by Linux
+    /// fbdev / easyos /dev/fb0.
+    public func xrgbBytes() -> [UInt8] {
+        var out = [UInt8](repeating: 0, count: width * height * 4)
+        var i = 0
+        while i < pixels.count {
+            let r = pixels[i], g = pixels[i + 1], b = pixels[i + 2]
+            out[i] = b; out[i + 1] = g; out[i + 2] = r; out[i + 3] = 0xFF
+            i += 4
+        }
+        return out
+    }
+
+    public func pixel(x: Int, y: Int) -> (r: UInt8, g: UInt8, b: UInt8, a: UInt8) {
+        if x < 0 || y < 0 || x >= width || y >= height { return (0, 0, 0, 0) }
+        let i = (y * width + x) * 4
+        return (pixels[i], pixels[i + 1], pixels[i + 2], pixels[i + 3])
+    }
+}
+
+private func _rFloor(_ v: Double) -> Double { let t = Double(Int64(v)); return t > v ? t - 1 : t }
+private func _rCeil(_ v: Double) -> Double { let t = Double(Int64(v)); return t < v ? t + 1 : t }
+private func _rSqrt(_ v: Double) -> Double {
+    if v <= 0 { return 0 }
+    var x = v
+    var i = 0
+    while i < 24 { x = 0.5 * (x + v / x); i += 1 }
+    return x
+}
+private func _rCos(_ x: Double) -> Double {
+    var v = x
+    let twoPi = 6.283185307179586
+    while v > 3.141592653589793 { v -= twoPi }
+    while v < -3.141592653589793 { v += twoPi }
+    var term = 1.0, sum = 1.0
+    var i = 1
+    while i <= 12 {
+        term *= -v * v / Double((2 * i - 1) * (2 * i))
+        sum += term
+        i += 1
+    }
+    return sum
+}
+private func _rSin(_ x: Double) -> Double { return _rCos(x - 1.5707963267948966) }
+private func _rAtan2(_ y: Double, _ x: Double) -> Double {
+    // Returns an angle in [0, 2*pi).
+    if x == 0 && y == 0 { return 0 }
+    let ax = abs(x), ay = abs(y)
+    let mn = min(ax, ay), mx = max(ax, ay)
+    var z = mn / mx
+    // atan(z) via series after range reduction
+    var a: Double
+    if z > 0.4142135623730950 {
+        let t = (z - 1) / (z + 1)
+        var term = t, sum = t
+        var k = 3
+        while k <= 19 { term *= -t * t; sum += term / Double(k); k += 2 }
+        a = 0.7853981633974483 + sum
+    } else {
+        var term = z, sum = z
+        var k = 3
+        while k <= 21 { term *= -z * z; sum += term / Double(k); k += 2 }
+        a = sum
+    }
+    if x < 0 { a = 3.141592653589793 - a }
+    if y < 0 { a = -a }
+    if a < 0 { a += 6.283185307179586 }
+    _ = ay; _ = mn; _ = mx; _ = z
+    return a
+}
+
+private func _rParseColors(_ label: String) -> [_RColor] {
+    var out: [_RColor] = []
+    for part in label.split(separator: ",") {
+        let s = Array(String(part))
+        if s.count >= 6 {
+            func hex(_ i: Int) -> Double {
+                let str = String(s[i..<i + 2])
+                let v = Int(str, radix: 16) ?? 0
+                return Double(v) / 255.0
+            }
+            var al = 1.0
+            if s.count >= 8 { al = hex(6) }
+            out.append(_RColor(r: hex(0), g: hex(2), b: hex(4), a: al))
+        }
+    }
+    return out
+}
+
+private func _rSampleColors(_ colors: [_RColor], _ t: Double) -> _RColor {
+    if colors.count == 1 { return colors[0] }
+    let pos = max(0, min(1, t)) * Double(colors.count - 1)
+    let i = min(colors.count - 2, Int(_rFloor(pos)))
+    let f = pos - Double(i)
+    let a = colors[i], b = colors[i + 1]
+    return _RColor(r: a.r + (b.r - a.r) * f, g: a.g + (b.g - a.g) * f, b: a.b + (b.b - a.b) * f, a: a.a + (b.a - a.a) * f)
+}
+
+extension CGContext {
+    /// Rasterize the recorded command list into an RGBA8 pixel buffer.
+    public func rasterize() -> [UInt8] {
+        let r = _CGRaster(width: width, height: height)
+        r.render(ops: ops)
+        return r.rgbaBytes()
+    }
+
+    /// Rasterize into XRGB8888 (little-endian B,G,R,0xFF) for fbdev.
+    public func rasterizeXRGB() -> [UInt8] {
+        let r = _CGRaster(width: width, height: height)
+        r.render(ops: ops)
+        return r.xrgbBytes()
+    }
+
+    /// Pixel readback from the rasterized command list.
+    public func rasterPixel(x: Int, y: Int) -> (r: UInt8, g: UInt8, b: UInt8, a: UInt8) {
+        let r = _CGRaster(width: width, height: height)
+        r.render(ops: ops)
+        return r.pixel(x: x, y: y)
+    }
+}

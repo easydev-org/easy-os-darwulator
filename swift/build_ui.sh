@@ -20,7 +20,7 @@ build_mod() {
     -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \
     -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" "$@" \
     -emit-object -emit-module -emit-module-path "$dir/$name.swiftmodule" \
-    -module-name "$name" -o "$OUT/$name.o" "$dir/$name.swift"
+    -module-name "$name" -o "$OUT/$name.o" "$dir"/*.swift
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
     -dylib -install_name @rpath/lib$name.dylib -o "$dir/lib$name.dylib" \
     "$OUT/$name.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
