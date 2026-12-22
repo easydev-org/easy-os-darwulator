@@ -381,3 +381,22 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   URL variant with error handler.
 * Test: `tests/foundation/relfmt/run.sh` -> `PHASE1_RELFMT_PASS`.
 * `tests/run_all.sh`: 38 tests.
+
+* **NSTextAttachment / NSAttributedString keys**: `NSTextAttachment(data:ofType:)`
+  (`contentsData`, `fileType`, `bounds`), `NSAttributedStringKey` constants
+  (NSFont/NSColor/NSAttachment/NSLink/...), `attributedString(with:)`
+  (`attributedStringWithAttachment:`), `attachmentAt(_:)`,
+  `containsAttachments()`, `lengthInUTF16()`.
+* **NSKeyedArchiver `$classes` inheritance chains**: NSString/NSNumber/NSValue/
+  mutable collection subclasses emit full superclass chains
+  (e.g. `NSNumber>NSValue>NSObject`).
+* **CF wrapper identity reuse**: `wrapCF` caches CF pointer -> wrapper and
+  retains the CF object so the same CF pointer always yields the same
+  Foundation wrapper (`===` identity holds for dictionary/array/plist values
+  and keyed-archive references).
+* **NSFileManager enumeration options + attribute edge cases**:
+  `subpaths(atPath:options:)` / `enumerator(atPath:options:)` skip-descendants
+  (bit 0x1) and skip-hidden (bit 0x4); missing path -> nil; directory
+  attributes (NSFileTypeDirectory, non-negative size, no error).
+* Test: `tests/foundation/attach/run.sh` -> `PHASE1_ATTACH_PASS`.
+* `tests/run_all.sh`: 39 tests.

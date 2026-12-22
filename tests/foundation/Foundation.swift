@@ -957,7 +957,25 @@ let CF_TYPE_NULL: UInt64 = 6
 let CF_TYPE_DATA: UInt64 = 7
 let CF_TYPE_URL: UInt64 = 8
 
+/// Wrapper identity cache: the same CF pointer always returns the same
+/// Foundation wrapper object (Apple toll-free bridging identity semantics).
+/// Entries are retained so a wrapper stays alive while the mapping exists.
+final class CFWrapTable {
+    static var map: [UInt: NSObject] = [:]
+}
+
 func wrapCF(_ p: UnsafeRawPointer) -> NSObject {
+    let key = UInt(bitPattern: p)
+    if let existing = CFWrapTable.map[key] { return existing }
+    // Keep the CF object alive for as long as its wrapper is cached so the
+    // same CF pointer maps to the same wrapper and address reuse cannot alias.
+    CFRetain(p)
+    let w = wrapCFNew(p)
+    CFWrapTable.map[key] = w
+    return w
+}
+
+private func wrapCFNew(_ p: UnsafeRawPointer) -> NSObject {
     switch CFGetTypeID(p) {
     case CF_TYPE_STRING:
         let s = NSString()
@@ -4478,6 +4496,45 @@ public let NSNotFound: Int = 0x7fffffff
 // NSAttributedString (basic: string + attributes per range)
 // =====================================================================
 
+/// NSTextAttachment — attachment wrapper used with NSAttachmentAttributeName.
+@objc(NSTextAttachment)
+public class NSTextAttachment: NSObject {
+    public var contents: NSData? = nil
+    public var fileName: String? = nil
+    public var bounds: NSRange = NSRange(location: 0, length: 0)
+
+    @objc public override init() { super.init() }
+    @objc(initWithData:ofType:) public init(data: NSData?, ofType type: NSString?) {
+        super.init()
+        contents = data
+        if let t = type?.utf8String() { fileName = String(cString: t) }
+    }
+    @objc public func contentsData() -> NSData? { return contents }
+    @objc public func fileType() -> NSString? {
+        if let f = fileName { return NSString(utf8String: f) }
+        return nil
+    }
+    @objc public func setBounds(_ loc: Int, _ len: Int) { bounds = NSRange(location: loc, length: len) }
+    @objc public func boundsLocation() -> Int { return bounds.location }
+    @objc public func boundsLength() -> Int { return bounds.length }
+    @objc public class func textAttachment(with data: NSData?, ofType type: NSString?) -> NSTextAttachment {
+        return NSTextAttachment(data: data, ofType: type)
+    }
+}
+
+/// Attributed-string attribute name constants (Apple NSString values).
+public enum NSAttributedStringKey {
+    public static let font = "NSFont"
+    public static let foregroundColor = "NSColor"
+    public static let backgroundColor = "NSBackgroundColor"
+    public static let attachment = "NSAttachment"
+    public static let link = "NSLink"
+    public static let paragraphStyle = "NSParagraphStyle"
+    public static let underlineStyle = "NSUnderline"
+    public static let kern = "NSKern"
+    public static let baselineOffset = "NSBaselineOffset"
+}
+
 @objc(NSAttributedString)
 public class NSAttributedString: NSObject {
     public var stringValue: String = ""
@@ -4506,6 +4563,25 @@ public class NSAttributedString: NSObject {
     }
     @objc public func string() -> NSString { return NSString(utf8String: stringValue) }
     @objc public func length() -> Int { return stringValue.count }
+    /// `attributedStringWithAttachment:` class helper.
+    @objc(attributedStringWithAttachment:)
+    public class func attributedString(with attachment: NSTextAttachment) -> NSAttributedString {
+        let d = NSDictionary()
+        d.setObject(attachment, forKey: NSString(utf8String: "NSAttachment"))
+        let s = NSAttributedString(string: "\u{FFFC}", attributes: d)
+        return s
+    }
+    @objc public func attachmentAt(_ i: Int) -> NSTextAttachment? {
+        if let v = attribute(NSString(utf8String: "NSAttachment"), atIndex: i) {
+            return dwAs(v, "NSTextAttachment", NSTextAttachment.self)
+        }
+        return nil
+    }
+    @objc public func containsAttachments() -> Int32 {
+        for (_, d) in runs { if d.objectForKey(NSString(utf8String: "NSAttachment")) != nil { return 1 } }
+        return 0
+    }
+    @objc public func lengthInUTF16() -> Int { return stringValue.utf16.count }
 
     /// Attribute dictionary covering `i` (nil when no attributes at that index).
     @objc public func attributesAtIndex(_ i: Int) -> NSDictionary? {
@@ -5727,12 +5803,45 @@ public class NSPropertyListSerialization: NSObject {
 
 private func keyedKey(_ s: String) -> NSString { return NSString(utf8String: s) }
 
+/// Map an archived class name to its Apple-style superclass chain (leaf first,
+/// NSObject last), used for the `$classes` array in keyed archives.
+private func keyedSuperclassChain(_ name: String) -> [String] {
+    var chain: [String] = []
+    var cur: String? = name
+    var guardCount = 0
+    while let c = cur, guardCount < 16 {
+        chain.append(c)
+        guardCount += 1
+        switch c {
+        case "NSMutableString", "NSString": cur = "NSObject"
+        case "NSMutableArray", "NSArray": cur = "NSObject"
+        case "NSMutableDictionary", "NSDictionary": cur = "NSObject"
+        case "NSMutableData", "NSData": cur = "NSObject"
+        case "NSMutableSet", "NSSet": cur = "NSObject"
+        case "NSMutableOrderedSet", "NSOrderedSet": cur = "NSObject"
+        case "NSMutableAttributedString", "NSAttributedString": cur = "NSObject"
+        case "NSHTTPURLResponse", "NSURLResponse": cur = "NSObject"
+        case "NSBlockOperation": cur = "NSOperation"
+        case "NSOperation": cur = "NSObject"
+        case "NSDecimalNumber": cur = "NSNumber"
+        case "NSNumber": cur = "NSValue"
+        case "NSValue": cur = "NSObject"
+        case "NSDate": cur = "NSObject"
+        case "NSURL": cur = "NSObject"
+        case "NSTextAttachment": cur = "NSObject"
+        default: cur = "NSObject"
+        }
+        if c == "NSObject" { cur = nil }
+    }
+    if chain.last != "NSObject" { chain.append("NSObject") }
+    return chain
+}
+
 private func keyedClassEntry(_ name: String) -> NSDictionary {
     let d = NSDictionary()
     d.setObject(keyedKey(name), forKey: keyedKey("$classname"))
     let arr = NSArray()
-    arr.addObject(keyedKey("NSObject"))
-    arr.addObject(keyedKey(name))
+    for c in keyedSuperclassChain(name) { arr.addObject(keyedKey(c)) }
     d.setObject(arr, forKey: keyedKey("$classes"))
     return d
 }
