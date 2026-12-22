@@ -195,3 +195,118 @@ pub fn install_memtest() {
     });
     install(fs);
 }
+
+// ---- read-only CUBEIMG1 image backend (easyos imagefs layout) -------------
+//
+// The easyos `imagefs_rs` server serves a `CUBEIMG1` rootfs image over the
+// FsSession protocol (SOP_SIZE/READ/STAT/READDIR/READLINK). `ImageFs` reads
+// the same image bytes directly, so the Foundation layer can be exercised
+// against the easyos rootfs image on base-linux. Writes fail (read-only).
+
+struct ImageEnt {
+    path: String,
+    kind: u8, // 0 file, 1 dir, 2 symlink
+    mode: u32,
+    size: u32,
+    data_off: u32,
+}
+
+pub struct ImageFs {
+    data: Vec<u8>,
+    ents: Vec<ImageEnt>,
+}
+
+fn rd32(b: &[u8], o: usize) -> u32 {
+    u32::from_le_bytes([b[o], b[o + 1], b[o + 2], b[o + 3]])
+}
+
+impl ImageFs {
+    /// Parse a CUBEIMG1 image (header: magic[8], n u32, tbl u32, blob u32;
+    /// entry: path_off u32, path_len u32, kind u8, pad[3], mode u32,
+    /// size u32, data_off u32).
+    pub fn parse(data: Vec<u8>) -> Option<ImageFs> {
+        if data.len() < 32 || &data[0..8] != b"CUBEIMG1" { return None; }
+        let n = rd32(&data, 8) as usize;
+        let tbl = rd32(&data, 12) as usize;
+        if n > 100_000 || tbl < 32 || tbl + n * 24 > data.len() { return None; }
+        let mut ents = Vec::with_capacity(n);
+        for i in 0..n {
+            let o = tbl + i * 24;
+            let po = rd32(&data, o) as usize;
+            let pl = rd32(&data, o + 4) as usize;
+            if po + pl > data.len() { return None; }
+            let path = String::from_utf8_lossy(&data[po..po + pl]).into_owned();
+            ents.push(ImageEnt {
+                path: if path.is_empty() { "/".to_owned() } else { path },
+                kind: data[o + 8],
+                mode: rd32(&data, o + 12),
+                size: rd32(&data, o + 16),
+                data_off: rd32(&data, o + 20),
+            });
+        }
+        Some(ImageFs { data, ents })
+    }
+
+    fn norm(path: &str) -> String {
+        let mut comps: Vec<&str> = Vec::new();
+        for c in path.split('/') {
+            if c.is_empty() || c == "." { continue; }
+            if c == ".." { comps.pop(); continue; }
+            comps.push(c);
+        }
+        if comps.is_empty() { "/".to_owned() } else { format!("/{}", comps.join("/")) }
+    }
+
+    fn find(&self, path: &str) -> Option<&ImageEnt> {
+        let want = Self::norm(path);
+        self.ents.iter().find(|e| e.path == want)
+    }
+}
+
+impl FsSession for ImageFs {
+    fn read_file(&self, path: &str) -> Option<Vec<u8>> {
+        let e = self.find(path)?;
+        if e.kind == 1 { return None; }
+        let o = e.data_off as usize;
+        let sz = e.size as usize;
+        if o + sz > self.data.len() { return None; }
+        Some(self.data[o..o + sz].to_vec())
+    }
+    fn write_file(&self, _path: &str, _data: &[u8]) -> bool { false }
+    fn exists(&self, path: &str) -> bool { self.find(path).is_some() }
+    fn is_dir(&self, path: &str) -> bool { self.find(path).map(|e| e.kind == 1).unwrap_or(false) }
+    fn remove(&self, _path: &str) -> bool { false }
+    fn mkdir(&self, _path: &str, _recursive: bool) -> bool { false }
+    fn listdir(&self, path: &str) -> Option<Vec<String>> {
+        let dir = self.find(path)?;
+        if dir.kind != 1 { return None; }
+        let base = if dir.path == "/" { "/".to_owned() } else { format!("{}/", dir.path) };
+        let mut out = Vec::new();
+        for e in &self.ents {
+            if e.path == dir.path { continue; }
+            if let Some(rest) = e.path.strip_prefix(&base) {
+                if !rest.is_empty() && !rest.contains('/') { out.push(rest.to_owned()); }
+            }
+        }
+        out.sort();
+        Some(out)
+    }
+    fn size(&self, path: &str) -> i64 { self.find(path).map(|e| e.size as i64).unwrap_or(-1) }
+    fn mtime(&self, _path: &str) -> f64 { 0.0 }
+    fn mode(&self, path: &str) -> u32 { self.find(path).map(|e| e.mode).unwrap_or(0) }
+    fn copy(&self, _src: &str, _dst: &str) -> bool { false }
+    fn move_path(&self, _src: &str, _dst: &str) -> bool { false }
+    fn current_dir(&self) -> Option<String> { Some("/".to_owned()) }
+}
+
+static IMAGE: std::sync::OnceLock<ImageFs> = std::sync::OnceLock::new();
+
+/// Install the CUBEIMG1 image at `path` as the active FsSession backend.
+/// Returns false if the image cannot be read/parsed.
+pub fn install_image(path: &str) -> bool {
+    let Ok(data) = std::fs::read(path) else { return false; };
+    let Some(fs) = ImageFs::parse(data) else { return false; };
+    let fs = IMAGE.get_or_init(|| fs);
+    install(fs);
+    true
+}

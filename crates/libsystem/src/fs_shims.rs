@@ -234,6 +234,15 @@ fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
     1
 }
 
+/// Install a CUBEIMG1 rootfs image as the active FsSession backend (the same
+/// image format the easyos `imagefs_rs` server serves). Returns 1 on success.
+#[no_mangle] pub unsafe extern "C" fn dw_fs_install_image(path: *const u8) -> i32 {
+    match cstr(path) {
+        Some(p) => if crate::fs_session::install_image(&p) { 1 } else { 0 },
+        None => 0,
+    }
+}
+
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
     vec![
         ("dw_fs_read_file", dw_fs_read_file as *const () as usize),
@@ -260,5 +269,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_time_components", dw_time_components as *const () as usize),
         ("dw_epoch_from_civil", dw_epoch_from_civil as *const () as usize),
         ("dw_fs_install_memtest", dw_fs_install_memtest as *const () as usize),
+        ("dw_fs_install_image", dw_fs_install_image as *const () as usize),
     ]
 }
