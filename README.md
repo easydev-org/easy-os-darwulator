@@ -186,3 +186,9 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
 * `crates/libsystem`: `fs_session` and `fs_shims` are public; `ImageFs` gained
   `stat`/`kind_of` used by the protocol server.
 * `tests/run_all.sh`: 28 tests.
+
+* `darwinserver --fs-image <CUBEIMG1> <macho>` installs the easyos FsSession
+  wire-protocol client as the Foundation fs backend and runs a normal Mach-O
+  app under it: `tests/foundation/darwinserver/app/run.sh` runs the Swift
+  Foundation app (NSFileManager/NSString/NSData/NSJSONSerialization) against
+  the image through the protocol client -> `PHASE1_DARWINSERVER_APP_PASS`.

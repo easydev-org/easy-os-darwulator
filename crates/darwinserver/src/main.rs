@@ -56,8 +56,20 @@ fn register_images(img: &darwulator_dyld::Lib, libs: &[darwulator_dyld::Lib]) {
 }
 
 fn usage() -> ! {
-    eprintln!("usage: darwinserver [--selftest <image> <macho>] | <macho>");
+    eprintln!("usage: darwinserver [--selftest <image> <macho>] | [--fs-image <image>] <macho>");
     std::process::exit(2);
+}
+
+/// Install the easyos FsSession wire-protocol client (served from a CUBEIMG1
+/// image in-process on base-linux) as the active Foundation fs backend.
+fn install_easyos_fs(image_path: &str) -> bool {
+    let Ok(data) = std::fs::read(image_path) else { return false; };
+    let Some(image) = darwulator_libsystem::fs_session::ImageFs::parse(data) else { return false; };
+    let server = fsproto::InProcImageServer::new(image);
+    let client: &'static fsproto::EasyosFsClient<fsproto::InProcImageServer> =
+        Box::leak(Box::new(fsproto::EasyosFsClient::new(server)));
+    darwulator_libsystem::fs_session::install(client);
+    true
 }
 
 fn main() {
@@ -67,11 +79,25 @@ fn main() {
         let rc = selftest(&args[2], &args[3]);
         std::process::exit(rc);
     }
-    if args.len() < 2 { usage(); }
+    let mut macho_arg = None;
+    let mut i = 1;
+    while i < args.len() {
+        if args[i] == "--fs-image" && i + 1 < args.len() {
+            if !install_easyos_fs(&args[i + 1]) {
+                eprintln!("darwinserver: cannot install fs image {}", args[i + 1]);
+                std::process::exit(1);
+            }
+            i += 2;
+        } else {
+            macho_arg = Some(args[i].clone());
+            i += 1;
+        }
+    }
+    let Some(macho_path) = macho_arg else { usage(); };
     // Normal mode: load the Mach-O through the easyrt-shaped Vmm and run it.
-    let data = match std::fs::read(&args[1]) {
+    let data = match std::fs::read(&macho_path) {
         Ok(d) => d,
-        Err(e) => { eprintln!("darwinserver: read {}: {e}", args[1]); std::process::exit(1); }
+        Err(e) => { eprintln!("darwinserver: read {}: {e}", macho_path); std::process::exit(1); }
     };
     let sys = match vmm::SimEasyrtSys::new() {
         Some(s) => s,
