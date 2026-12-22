@@ -7,11 +7,15 @@ use std::collections::HashMap;
 
 fn host_symbols() -> HashMap<String, u64> {
     darwulator_objc::objc_init();
+    darwulator_corefoundation::init();
     let mut syms: HashMap<String, u64> = HashMap::new();
     for (name, addr) in darwulator_libsystem::symbol_table() {
         syms.insert(name.to_string(), addr as u64);
     }
     for (name, addr) in darwulator_objc::symbol_table() {
+        syms.insert(name.to_string(), addr as u64);
+    }
+    for (name, addr) in darwulator_corefoundation::symbol_table() {
         syms.insert(name.to_string(), addr as u64);
     }
     syms

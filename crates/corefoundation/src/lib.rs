@@ -1,0 +1,638 @@
+//! corefoundation — minimal Rust CoreFoundation (C ABI) for darwulator.
+//!
+//! Phase 1 start: CFType/CFRetain/CFRelease, CFString (UTF-8 storage),
+//! CFArray, CFDictionary (pointer-keyed with CFType callbacks), CFNumber,
+//! CFBoolean, CFNull, CFData. Objects are heap boxes with a common header;
+//! the public CF types are opaque pointers (as on Darwin).
+
+#![allow(non_snake_case)]
+
+use std::collections::HashMap;
+use std::ffi::c_void;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+// ---- type IDs ------------------------------------------------------------
+
+pub const CF_TYPE_STRING: u64 = 1;
+pub const CF_TYPE_ARRAY: u64 = 2;
+pub const CF_TYPE_DICTIONARY: u64 = 3;
+pub const CF_TYPE_NUMBER: u64 = 4;
+pub const CF_TYPE_BOOLEAN: u64 = 5;
+pub const CF_TYPE_NULL: u64 = 6;
+pub const CF_TYPE_DATA: u64 = 7;
+
+#[repr(C)]
+struct Header {
+    type_id: u64,
+    rc: AtomicUsize,
+}
+
+enum Obj {
+    String { utf8: Vec<u8>, cstr: Vec<u8>, utf16_len: usize },
+    Array { items: Vec<*const c_void> },
+    Dict { keys: Vec<*const c_void>, vals: Vec<*const c_void> },
+    Number { kind: i32, bits: u64 },
+    Boolean(bool),
+    Null,
+    Data(Vec<u8>),
+}
+
+#[repr(C)]
+struct CfObj {
+    hdr: Header,
+    obj: Obj,
+}
+
+unsafe fn obj_of<'a>(p: *const c_void) -> Option<&'a CfObj> {
+    if p.is_null() { return None; }
+    Some(&*(p as *const CfObj))
+}
+
+fn str_obj(utf8: Vec<u8>) -> *mut c_void {
+    let utf16_len = { let st = String::from_utf8_lossy(&utf8); utf16_len(&st) };
+    let mut cstr = utf8.clone();
+    cstr.push(0);
+    alloc_obj(CF_TYPE_STRING, Obj::String { utf8, cstr, utf16_len })
+}
+
+fn alloc_obj(type_id: u64, obj: Obj) -> *mut c_void {
+    let b = Box::new(CfObj { hdr: Header { type_id, rc: AtomicUsize::new(1) }, obj });
+    Box::into_raw(b) as *mut c_void
+}
+
+fn type_id_of(p: *const c_void) -> u64 {
+    unsafe { obj_of(p).map(|o| o.hdr.type_id).unwrap_or(0) }
+}
+
+fn is_cfobject(p: *const c_void) -> bool {
+    if p.is_null() { return false; }
+    let t = type_id_of(p);
+    (1..=7).contains(&t) && unsafe { (*obj_of(p).unwrap()).hdr.rc.load(Ordering::Relaxed) } > 0
+}
+
+// ---- lifetime ------------------------------------------------------------
+
+#[no_mangle] pub extern "C" fn CFRetain(p: *const c_void) -> *const c_void {
+    if let Some(o) = unsafe { obj_of(p) } { o.hdr.rc.fetch_add(1, Ordering::Relaxed); }
+    p
+}
+
+#[no_mangle] pub extern "C" fn CFRelease(p: *const c_void) {
+    if p.is_null() { return; }
+    let o = unsafe { obj_of(p).unwrap() };
+    if o.hdr.type_id == 0 { return; }
+    if o.hdr.rc.fetch_sub(1, Ordering::AcqRel) == 1 {
+        // Release children of containers before freeing.
+        unsafe {
+            match &o.obj {
+                Obj::Array { items } => for i in 0..items.len() { CFRelease(items[i]); },
+                Obj::Dict { keys, vals } => {
+                    for i in 0..keys.len() { CFRelease(keys[i]); CFRelease(vals[i]); }
+                }
+                _ => {}
+            }
+            drop(Box::from_raw(p as *mut CfObj));
+        }
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFGetRetainCount(p: *const c_void) -> isize {
+    unsafe { obj_of(p).map(|o| o.hdr.rc.load(Ordering::Relaxed) as isize).unwrap_or(0) }
+}
+
+#[no_mangle] pub extern "C" fn CFGetTypeID(p: *const c_void) -> u64 { type_id_of(p) }
+#[no_mangle] pub extern "C" fn CFStringGetTypeID() -> u64 { CF_TYPE_STRING }
+#[no_mangle] pub extern "C" fn CFArrayGetTypeID() -> u64 { CF_TYPE_ARRAY }
+#[no_mangle] pub extern "C" fn CFDictionaryGetTypeID() -> u64 { CF_TYPE_DICTIONARY }
+#[no_mangle] pub extern "C" fn CFNumberGetTypeID() -> u64 { CF_TYPE_NUMBER }
+#[no_mangle] pub extern "C" fn CFBooleanGetTypeID() -> u64 { CF_TYPE_BOOLEAN }
+#[no_mangle] pub extern "C" fn CFNullGetTypeID() -> u64 { CF_TYPE_NULL }
+#[no_mangle] pub extern "C" fn CFDataGetTypeID() -> u64 { CF_TYPE_DATA }
+
+// ---- CFString ------------------------------------------------------------
+
+fn utf16_len(s: &str) -> usize { s.encode_utf16().count() }
+
+#[no_mangle] pub extern "C" fn CFStringCreateWithCString(_alloc: *const c_void, s: *const u8, _enc: u32) -> *mut c_void {
+    if s.is_null() { return std::ptr::null_mut(); }
+    let bytes = unsafe { std::ffi::CStr::from_ptr(s as *const i8) }.to_bytes().to_vec();
+    str_obj(bytes)
+}
+
+#[no_mangle] pub extern "C" fn CFStringCreateWithBytes(_alloc: *const c_void, bytes: *const u8, len: isize, _enc: u32, _ext: u8) -> *mut c_void {
+    if bytes.is_null() || len < 0 { return std::ptr::null_mut(); }
+    let v = unsafe { std::slice::from_raw_parts(bytes, len as usize) }.to_vec();
+    str_obj(v)
+}
+
+#[no_mangle] pub extern "C" fn CFStringCreateWithSubstring(_alloc: *const c_void, s: *const c_void, start: isize, len: isize) -> *mut c_void {
+    let Some(o) = (unsafe { obj_of(s) }) else { return std::ptr::null_mut(); };
+    if let Obj::String { utf8, .. } = &o.obj {
+        let st = String::from_utf8_lossy(utf8);
+        let units: Vec<u16> = st.encode_utf16().collect();
+        if start < 0 || len < 0 || (start as usize) >= units.len() { return str_obj(Vec::new()); }
+        let end = ((start + len) as usize).min(units.len());
+        let sub = String::from_utf16_lossy(&units[start as usize..end]);
+        return str_obj(sub.as_bytes().to_vec());
+    }
+    std::ptr::null_mut()
+}
+
+#[no_mangle] pub extern "C" fn CFStringGetLength(s: *const c_void) -> isize {
+    match unsafe { obj_of(s) } { Some(o) => match &o.obj { Obj::String { utf16_len, .. } => *utf16_len as isize, _ => 0 }, None => 0 }
+}
+
+/// CFStringGetCString(str, buf, bufsize, encoding): writes NUL-terminated UTF-8.
+#[no_mangle] pub extern "C" fn CFStringGetCString(s: *const c_void, buf: *mut u8, bufsize: isize, _enc: u32) -> bool {
+    let Some(o) = (unsafe { obj_of(s) }) else { return false; };
+    if let Obj::String { utf8, .. } = &o.obj {
+        if buf.is_null() || bufsize <= 0 { return utf8.is_empty(); }
+        let n = (bufsize as usize) - 1;
+        let c = n.min(utf8.len());
+        unsafe {
+            std::ptr::copy_nonoverlapping(utf8.as_ptr(), buf, c);
+            *buf.add(c) = 0;
+        }
+        true
+    } else { false }
+}
+
+/// CFStringGetCStringPtr: our strings are contiguous UTF-8, so return the
+/// internal pointer when the requested encoding is UTF-8 (0x08000100).
+#[no_mangle] pub extern "C" fn CFStringGetCStringPtr(s: *const c_void, _enc: u32) -> *const u8 {
+    let Some(o) = (unsafe { obj_of(s) }) else { return std::ptr::null(); };
+    if let Obj::String { cstr, .. } = &o.obj { cstr.as_ptr() } else { std::ptr::null() }
+}
+
+/// CFStringGetCharactersPtr (UTF-16): not stored natively; null forces the
+/// caller to use CFStringGetCharacters.
+#[no_mangle] pub extern "C" fn CFStringGetCharactersPtr(_s: *const c_void) -> *const u16 { std::ptr::null() }
+
+#[no_mangle] pub extern "C" fn CFStringGetCharacters(s: *const c_void, range: [isize; 2], buf: *mut u16) {
+    let Some(o) = (unsafe { obj_of(s) }) else { return; };
+    if let Obj::String { utf8, .. } = &o.obj {
+        let st = String::from_utf8_lossy(utf8);
+        let units: Vec<u16> = st.encode_utf16().collect();
+        let start = range[0].max(0) as usize;
+        let len = range[1].max(0) as usize;
+        for i in 0..len {
+            if start + i < units.len() { unsafe { *buf.add(i) = units[start + i]; } }
+        }
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFStringGetMaximumSizeForEncoding(length: isize, _enc: u32) -> isize { length * 3 + 1 }
+
+#[no_mangle] pub extern "C" fn CFStringCompare(a: *const c_void, b: *const c_void, _opts: u64) -> i32 {
+    let (sa, sb) = (str_bytes(a), str_bytes(b));
+    match (sa, sb) {
+        (Some(x), Some(y)) => {
+            let x = String::from_utf8_lossy(&x); let y = String::from_utf8_lossy(&y);
+            if x < y { -1 } else if x > y { 1 } else { 0 }
+        }
+        _ => 0,
+    }
+}
+
+fn str_bytes(p: *const c_void) -> Option<Vec<u8>> {
+    let o = unsafe { obj_of(p) }?;
+    if let Obj::String { utf8, .. } = &o.obj { Some(utf8.clone()) } else { None }
+}
+
+#[no_mangle] pub extern "C" fn CFStringCreateCopy(alloc: *const c_void, s: *const c_void) -> *mut c_void {
+    match str_bytes(s) {
+        Some(b) => str_obj(b),
+        None => { let _ = alloc; std::ptr::null_mut() }
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFStringGetUTF8CString(s: *const c_void, buf: *mut u8, size: isize) -> isize {
+    let Some(b) = str_bytes(s) else { return 0; };
+    if buf.is_null() || size <= 0 { return 0; }
+    let n = (size as usize - 1).min(b.len());
+    unsafe { std::ptr::copy_nonoverlapping(b.as_ptr(), buf, n); *buf.add(n) = 0; }
+    (n + 1) as isize
+}
+
+// ---- CFArray -------------------------------------------------------------
+
+#[no_mangle] pub extern "C" fn CFArrayCreate(_alloc: *const c_void, values: *const *const c_void, count: isize, _cb: *const c_void) -> *mut c_void {
+    let mut items = Vec::new();
+    if !values.is_null() && count > 0 {
+        for i in 0..count as usize {
+            let v = unsafe { *values.add(i) };
+            if is_cfobject(v) { CFRetain(v); }
+            items.push(v);
+        }
+    }
+    alloc_obj(CF_TYPE_ARRAY, Obj::Array { items })
+}
+
+#[no_mangle] pub extern "C" fn CFArrayCreateMutable(_alloc: *const c_void, _cap: isize, _cb: *const c_void) -> *mut c_void {
+    alloc_obj(CF_TYPE_ARRAY, Obj::Array { items: Vec::new() })
+}
+
+#[no_mangle] pub extern "C" fn CFArrayCreateCopy(_alloc: *const c_void, a: *const c_void) -> *mut c_void {
+    let Some(o) = (unsafe { obj_of(a) }) else { return std::ptr::null_mut(); };
+    if let Obj::Array { items } = &o.obj {
+        for &it in items { if is_cfobject(it) { CFRetain(it); } }
+        return alloc_obj(CF_TYPE_ARRAY, Obj::Array { items: items.clone() });
+    }
+    std::ptr::null_mut()
+}
+
+#[no_mangle] pub extern "C" fn CFArrayGetCount(a: *const c_void) -> isize {
+    match unsafe { obj_of(a) } { Some(o) => match &o.obj { Obj::Array { items } => items.len() as isize, _ => 0 }, None => 0 }
+}
+
+#[no_mangle] pub extern "C" fn CFArrayGetValueAtIndex(a: *const c_void, idx: isize) -> *const c_void {
+    match unsafe { obj_of(a) } {
+        Some(o) => match &o.obj { Obj::Array { items } => items.get(idx as usize).copied().unwrap_or(std::ptr::null()), _ => std::ptr::null() },
+        None => std::ptr::null(),
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFArrayAppendValue(a: *const c_void, v: *const c_void) {
+    if let Some(m) = unsafe { (a as *mut CfObj).as_mut() } {
+        if let Obj::Array { items } = &mut m.obj {
+            if is_cfobject(v) { CFRetain(v); }
+            items.push(v);
+        }
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFArrayAppendArray(a: *const c_void, b: *const c_void, _range: [isize; 2]) {
+    let Some(ob) = (unsafe { obj_of(b) }) else { return; };
+    if let Obj::Array { items } = &ob.obj {
+        for &it in items { CFArrayAppendValue(a, it); }
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFArrayRemoveAllValues(a: *const c_void) {
+    if let Some(o) = unsafe { obj_of(a) } {
+        let m = unsafe { &mut *(a as *mut CfObj) };
+        if let Obj::Array { items } = &mut m.obj {
+            for i in 0..items.len() { CFRelease(items[i]); }
+            items.clear();
+        }
+        let _ = o;
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFArrayExchangeValuesAtIndices(a: *const c_void, i: isize, j: isize) {
+    if let Some(m) = unsafe { (a as *mut CfObj).as_mut() } {
+        if let Obj::Array { items } = &mut m.obj {
+            if i >= 0 && j >= 0 && (i as usize) < items.len() && (j as usize) < items.len() {
+                items.swap(i as usize, j as usize);
+            }
+        }
+    }
+}
+
+// ---- CFDictionary --------------------------------------------------------
+
+#[no_mangle] pub extern "C" fn CFDictionaryCreate(_alloc: *const c_void, keys: *const *const c_void, vals: *const *const c_void, count: isize, _kcb: *const c_void, _vcb: *const c_void) -> *mut c_void {
+    let mut k = Vec::new();
+    let mut v = Vec::new();
+    if !keys.is_null() && !vals.is_null() && count > 0 {
+        for i in 0..count as usize {
+            let ki = unsafe { *keys.add(i) };
+            let vi = unsafe { *vals.add(i) };
+            if is_cfobject(ki) { CFRetain(ki); }
+            if is_cfobject(vi) { CFRetain(vi); }
+            k.push(ki); v.push(vi);
+        }
+    }
+    alloc_obj(CF_TYPE_DICTIONARY, Obj::Dict { keys: k, vals: v })
+}
+
+#[no_mangle] pub extern "C" fn CFDictionaryCreateMutable(_alloc: *const c_void, _cap: isize, _kcb: *const c_void, _vcb: *const c_void) -> *mut c_void {
+    alloc_obj(CF_TYPE_DICTIONARY, Obj::Dict { keys: Vec::new(), vals: Vec::new() })
+}
+
+fn dict_find(o: &CfObj, key: *const c_void) -> Option<usize> {
+    if let Obj::Dict { keys, .. } = &o.obj {
+        for (i, &k) in keys.iter().enumerate() {
+            if k == key { return Some(i); }
+            if let (Some(a), Some(b)) = (cstr_key(k), cstr_key(key)) {
+                if a == b { return Some(i); }
+            }
+        }
+    }
+    None
+}
+
+fn cstr_key(p: *const c_void) -> Option<Vec<u8>> { str_bytes(p) }
+
+#[no_mangle] pub extern "C" fn CFDictionaryGetValue(d: *const c_void, key: *const c_void) -> *const c_void {
+    let Some(o) = (unsafe { obj_of(d) }) else { return std::ptr::null(); };
+    if let Obj::Dict { vals, .. } = &o.obj {
+        if let Some(i) = dict_find(o, key) { return vals[i]; }
+    }
+    std::ptr::null()
+}
+
+#[no_mangle] pub extern "C" fn CFDictionaryGetCount(d: *const c_void) -> isize {
+    match unsafe { obj_of(d) } { Some(o) => match &o.obj { Obj::Dict { keys, .. } => keys.len() as isize, _ => 0 }, None => 0 }
+}
+
+#[no_mangle] pub extern "C" fn CFDictionarySetValue(d: *const c_void, key: *const c_void, val: *const c_void) {
+    let Some(m) = (unsafe { (d as *mut CfObj).as_mut() }) else { return; };
+    if let Obj::Dict { keys, vals } = &mut m.obj {
+        if is_cfobject(key) { CFRetain(key); }
+        if is_cfobject(val) { CFRetain(val); }
+        if let Some(i) = dict_find_val(keys, key) {
+            let oldv = vals[i];
+            vals[i] = val;
+            CFRelease(oldv);
+        } else {
+            keys.push(key);
+            vals.push(val);
+        }
+    }
+}
+
+fn dict_find_val(keys: &[*const c_void], key: *const c_void) -> Option<usize> {
+    for (i, &k) in keys.iter().enumerate() {
+        if k == key { return Some(i); }
+        if let (Some(a), Some(b)) = (cstr_key(k), cstr_key(key)) { if a == b { return Some(i); } }
+    }
+    None
+}
+
+#[no_mangle] pub extern "C" fn CFDictionaryAddValue(d: *const c_void, key: *const c_void, val: *const c_void) {
+    CFDictionarySetValue(d, key, val);
+}
+
+#[no_mangle] pub extern "C" fn CFDictionaryRemoveValue(d: *const c_void, key: *const c_void) {
+    let Some(m) = (unsafe { (d as *mut CfObj).as_mut() }) else { return; };
+    if let Obj::Dict { keys, vals } = &mut m.obj {
+        if let Some(i) = dict_find_val(keys, key) {
+            let (k, v) = (keys.remove(i), vals.remove(i));
+            CFRelease(k); CFRelease(v);
+        }
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFDictionaryRemoveAllValues(d: *const c_void) {
+    let Some(m) = (unsafe { (d as *mut CfObj).as_mut() }) else { return; };
+    if let Obj::Dict { keys, vals } = &mut m.obj {
+        for i in 0..keys.len() { CFRelease(keys[i]); CFRelease(vals[i]); }
+        keys.clear(); vals.clear();
+    }
+}
+
+/// CFDictionaryGetKeysAndValues(dict, keys, values): fills caller arrays.
+#[no_mangle] pub extern "C" fn CFDictionaryGetKeysAndValues(d: *const c_void, keys_out: *mut *const c_void, vals_out: *mut *const c_void) {
+    let Some(o) = (unsafe { obj_of(d) }) else { return; };
+    if let Obj::Dict { keys, vals } = &o.obj {
+        unsafe {
+            for i in 0..keys.len() {
+                if !keys_out.is_null() { *keys_out.add(i) = keys[i]; }
+                if !vals_out.is_null() { *vals_out.add(i) = vals[i]; }
+            }
+        }
+    }
+}
+
+// ---- CFNumber ------------------------------------------------------------
+
+// kCFNumberSInt8Type=1, SInt16=2, SInt32=3, SInt64=4, Float32=5, Float64=6,
+// Char=7, Short=8, Int=9, Long=10, LongLong=11, Float=12, Double=13,
+// CFIndex=14, NSInteger=15, CGFloat=16
+#[no_mangle] pub extern "C" fn CFNumberCreate(_alloc: *const c_void, kind: i32, value: *const c_void) -> *mut c_void {
+    if value.is_null() { return std::ptr::null_mut(); }
+    let bits: u64 = unsafe {
+        match kind {
+            5 => (*(value as *const f32) as f64).to_bits(),
+            6 | 16 => *(value as *const f64) as u64,
+            1 | 7 => (*(value as *const i8)) as i64 as u64,
+            2 | 8 => (*(value as *const i16)) as i64 as u64,
+            3 | 9 => (*(value as *const i32)) as i64 as u64,
+            _ => *(value as *const i64) as u64,
+        }
+    };
+    alloc_obj(CF_TYPE_NUMBER, Obj::Number { kind, bits })
+}
+
+fn num_i64(o: &CfObj) -> Option<i64> {
+    if let Obj::Number { kind, bits } = &o.obj {
+        let v = match kind {
+            5 => f32::from_bits(*bits as u32) as i64,
+            6 | 16 => f64::from_bits(*bits) as i64,
+            1 | 7 => (*bits as i8) as i64,
+            2 | 8 => (*bits as i16) as i64,
+            3 | 9 => (*bits as i32) as i64,
+            _ => *bits as i64,
+        };
+        Some(v)
+    } else { None }
+}
+
+fn num_f64(o: &CfObj) -> Option<f64> {
+    if let Obj::Number { kind, bits } = &o.obj {
+        let v = match kind {
+            5 => f32::from_bits(*bits as u32) as f64,
+            6 | 16 => f64::from_bits(*bits),
+            1 | 7 => (*bits as i8) as f64,
+            2 | 8 => (*bits as i16) as f64,
+            3 | 9 => (*bits as i32) as f64,
+            _ => *bits as i64 as f64,
+        };
+        Some(v)
+    } else { None }
+}
+
+/// CFNumberGetValue(number, kind, valuePtr): writes the requested C type.
+#[no_mangle] pub extern "C" fn CFNumberGetValue(n: *const c_void, kind: i32, out: *mut c_void) -> bool {
+    let Some(o) = (unsafe { obj_of(n) }) else { return false; };
+    let Some(iv) = num_i64(o) else { return false; };
+    let fv = num_f64(o).unwrap_or(iv as f64);
+    if out.is_null() { return false; }
+    unsafe {
+        match kind {
+            1 | 7 => *(out as *mut i8) = iv as i8,
+            2 | 8 => *(out as *mut i16) = iv as i16,
+            3 | 9 => *(out as *mut i32) = iv as i32,
+            5 => *(out as *mut f32) = fv as f32,
+            6 | 16 => *(out as *mut f64) = fv,
+            _ => *(out as *mut i64) = iv,
+        }
+    }
+    true
+}
+
+#[no_mangle] pub extern "C" fn CFNumberGetByteSize(n: *const c_void) -> isize {
+    let Some(o) = (unsafe { obj_of(n) }) else { return 8; };
+    if let Obj::Number { kind, .. } = &o.obj {
+        return match kind { 1 | 7 => 1, 2 | 8 => 2, 3 | 9 | 5 => 4, _ => 8 };
+    }
+    8
+}
+
+/// CFNumberIsFloatType
+#[no_mangle] pub extern "C" fn CFNumberIsFloatType(n: *const c_void) -> bool {
+    match unsafe { obj_of(n) } { Some(o) => matches!(&o.obj, Obj::Number { kind, .. } if matches!(kind, 5 | 6 | 12 | 13 | 16)), None => false }
+}
+
+// ---- CFBoolean -----------------------------------------------------------
+
+static BOOL_TRUE: u8 = 1;
+static BOOL_FALSE: u8 = 0;
+
+fn bool_obj(v: bool) -> *mut c_void { alloc_obj(CF_TYPE_BOOLEAN, Obj::Boolean(v)) }
+
+#[no_mangle] pub extern "C" fn CFBooleanGetValue(b: *const c_void) -> bool {
+    match unsafe { obj_of(b) } { Some(o) => matches!(&o.obj, Obj::Boolean(true)), None => false }
+}
+
+/// CFBooleanTrue / CFBooleanFalse are data symbols on Darwin. We export
+/// functions `dw_cf_boolean_true()` returning a singleton box; the symbol
+/// table points CFBooleanTrue at a pointer-to-pointer global.
+#[no_mangle] pub static mut kCFBooleanTrue: *const c_void = std::ptr::null();
+#[no_mangle] pub static mut kCFBooleanFalse: *const c_void = std::ptr::null();
+
+#[no_mangle] pub extern "C" fn CFBooleanInit() {
+    unsafe {
+        if kCFBooleanTrue.is_null() { kCFBooleanTrue = bool_obj(true); }
+        if kCFBooleanFalse.is_null() { kCFBooleanFalse = bool_obj(false); }
+    }
+}
+
+// ---- CFNull --------------------------------------------------------------
+
+#[no_mangle] pub static mut kCFNull: *const c_void = std::ptr::null();
+#[no_mangle] pub extern "C" fn CFNullInit() {
+    unsafe { if kCFNull.is_null() { kCFNull = alloc_obj(CF_TYPE_NULL, Obj::Null); } }
+}
+pub fn init() { CFBooleanInit(); CFNullInit(); }
+
+// ---- CFData --------------------------------------------------------------
+
+#[no_mangle] pub extern "C" fn CFDataCreate(_alloc: *const c_void, bytes: *const u8, len: isize) -> *mut c_void {
+    let mut v = Vec::new();
+    if !bytes.is_null() && len > 0 { v.extend_from_slice(unsafe { std::slice::from_raw_parts(bytes, len as usize) }); }
+    alloc_obj(CF_TYPE_DATA, Obj::Data(v))
+}
+
+#[no_mangle] pub extern "C" fn CFDataGetLength(d: *const c_void) -> isize {
+    match unsafe { obj_of(d) } { Some(o) => match &o.obj { Obj::Data(v) => v.len() as isize, _ => 0 }, None => 0 }
+}
+
+#[no_mangle] pub extern "C" fn CFDataGetBytePtr(d: *const c_void) -> *const u8 {
+    match unsafe { obj_of(d) } { Some(o) => match &o.obj { Obj::Data(v) => v.as_ptr(), _ => std::ptr::null() }, None => std::ptr::null() }
+}
+
+#[no_mangle] pub extern "C" fn CFDataGetBytes(d: *const c_void, range: [isize; 2], buf: *mut u8) {
+    let Some(o) = (unsafe { obj_of(d) }) else { return; };
+    if let Obj::Data(v) = &o.obj {
+        let start = range[0].max(0) as usize;
+        let len = range[1].max(0) as usize;
+        let avail = v.len().saturating_sub(start).min(len);
+        if avail > 0 { unsafe { std::ptr::copy_nonoverlapping(v.as_ptr().add(start), buf, avail); } }
+    }
+}
+
+// ---- equality / hash / description --------------------------------------
+
+fn cf_equal(a: *const c_void, b: *const c_void) -> bool {
+    if a == b { return true; }
+    let (Some(x), Some(y)) = (unsafe { obj_of(a) }, unsafe { obj_of(b) }) else { return false; };
+    if x.hdr.type_id != y.hdr.type_id { return false; }
+    match (&x.obj, &y.obj) {
+        (Obj::String { utf8: a, .. }, Obj::String { utf8: b, .. }) => a == b,
+        (Obj::Number { .. }, Obj::Number { .. }) => num_f64(x) == num_f64(y),
+        (Obj::Boolean(a), Obj::Boolean(b)) => a == b,
+        (Obj::Null, Obj::Null) => true,
+        (Obj::Data(a), Obj::Data(b)) => a == b,
+        (Obj::Array { items: a }, Obj::Array { items: b }) => a.len() == b.len() && a.iter().zip(b.iter()).all(|(&p, &q)| cf_equal(p, q)),
+        (Obj::Dict { keys: ka, vals: va }, Obj::Dict { keys: kb, vals: vb }) => {
+            ka.len() == kb.len() && ka.iter().zip(va.iter()).all(|(&k, &v)| {
+                let Some(i) = dict_find(y, k) else { return false; };
+                cf_equal(v, vb[i])
+            })
+        }
+        _ => false,
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFEqual(a: *const c_void, b: *const c_void) -> bool { cf_equal(a, b) }
+
+#[no_mangle] pub extern "C" fn CFHash(p: *const c_void) -> usize {
+    let Some(o) = (unsafe { obj_of(p) }) else { return 0; };
+    match &o.obj {
+        Obj::String { utf8, .. } => {
+            let mut h: u64 = 0xcbf29ce484222325;
+            for &b in utf8 { h ^= b as u64; h = h.wrapping_mul(0x100000001b3); }
+            h as usize
+        }
+        Obj::Number { .. } => num_f64(o).unwrap_or(0.0).to_bits() as usize,
+        Obj::Boolean(b) => *b as usize,
+        _ => p as usize,
+    }
+}
+
+fn desc(p: *const c_void) -> String {
+    let Some(o) = (unsafe { obj_of(p) }) else { return String::new(); };
+    match &o.obj {
+        Obj::String { utf8, .. } => format!("<CFString 0x{:x}>{{length = {}}}", p as usize, utf8.len()),
+        Obj::Array { items } => format!("<CFArray 0x{:x}>{{type = immutable, count = {}}}", p as usize, items.len()),
+        Obj::Dict { keys, .. } => format!("<CFDictionary 0x{:x}>{{type = immutable, count = {}}}", p as usize, keys.len()),
+        Obj::Number { .. } => format!("<CFNumber 0x{:x}>{{value = {}}}", p as usize, num_i64(o).unwrap_or(0)),
+        Obj::Boolean(b) => format!("<CFBoolean 0x{:x}>{{value = {}}}", p as usize, b),
+        Obj::Null => "null".to_string(),
+        Obj::Data(v) => format!("<CFData 0x{:x}>{{length = {}}}", p as usize, v.len()),
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFShow(p: *const c_void) {
+    let s = desc(p);
+    println!("{s}");
+}
+
+#[no_mangle] pub extern "C" fn CFShowStr(p: *const c_void) { CFShow(p); }
+
+/// CFStringGetCString helper that allocates: useful from Swift (returns a
+/// freshly malloc'd C string; free with CFStringFreeCString / free).
+#[no_mangle] pub extern "C" fn dw_cfstring_cstr(p: *const c_void) -> *mut u8 {
+    let Some(b) = str_bytes(p) else { return std::ptr::null_mut(); };
+    let mut v = b.clone();
+    v.push(0);
+    let boxed = v.into_boxed_slice();
+    Box::into_raw(boxed) as *mut u8
+}
+
+// ---- retain/release callbacks (exported for callers) ---------------------
+
+#[no_mangle] pub extern "C" fn dw_cf_retain_cb(p: *const c_void, _info: *const c_void) -> *const c_void { CFRetain(p) }
+#[no_mangle] pub extern "C" fn dw_cf_release_cb(p: *const c_void, _info: *const c_void) { CFRelease(p) }
+
+/// Symbol table for the dyld host resolver.
+pub fn symbol_table() -> Vec<(&'static str, usize)> {
+    let mut t: Vec<(&'static str, usize)> = Vec::new();
+    macro_rules! f { ($($n:ident),* $(,)?) => { $( t.push((concat!("_", stringify!($n)), $n as *const () as usize)); )* } }
+    f!(
+        CFRetain, CFRelease, CFGetRetainCount, CFGetTypeID,
+        CFStringGetTypeID, CFArrayGetTypeID, CFDictionaryGetTypeID, CFNumberGetTypeID,
+        CFBooleanGetTypeID, CFNullGetTypeID, CFDataGetTypeID,
+        CFStringCreateWithCString, CFStringCreateWithBytes, CFStringCreateWithSubstring,
+        CFStringGetLength, CFStringGetCString, CFStringGetCStringPtr, CFStringGetCharactersPtr,
+        CFStringGetCharacters, CFStringGetMaximumSizeForEncoding, CFStringCompare,
+        CFStringCreateCopy, CFStringGetUTF8CString,
+        CFArrayCreate, CFArrayCreateMutable, CFArrayCreateCopy, CFArrayGetCount,
+        CFArrayGetValueAtIndex, CFArrayAppendValue, CFArrayAppendArray,
+        CFArrayRemoveAllValues, CFArrayExchangeValuesAtIndices,
+        CFDictionaryCreate, CFDictionaryCreateMutable, CFDictionaryGetValue, CFDictionaryGetCount,
+        CFDictionarySetValue, CFDictionaryAddValue, CFDictionaryRemoveValue,
+        CFDictionaryRemoveAllValues, CFDictionaryGetKeysAndValues,
+        CFNumberCreate, CFNumberGetValue, CFNumberGetByteSize, CFNumberIsFloatType,
+        CFBooleanInit, CFBooleanGetValue, CFNullInit,
+        CFDataCreate, CFDataGetLength, CFDataGetBytePtr, CFDataGetBytes,
+        CFEqual, CFHash, CFShow, CFShowStr, dw_cfstring_cstr,
+        dw_cf_retain_cb, dw_cf_release_cb,
+    );
+    t.push(("_kCFBooleanTrue", &raw const kCFBooleanTrue as *const () as usize));
+    t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
+    t.push(("_kCFNull", &raw const kCFNull as *const () as usize));
+    t
+}
