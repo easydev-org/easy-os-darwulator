@@ -967,12 +967,13 @@ func wrapCF(_ p: UnsafeRawPointer) -> NSObject {
 }
 
 func unwrapCF(_ obj: NSObject) -> UnsafeRawPointer? {
-    if let s = obj as? NSString { return s.cfValue() }
-    if let n = obj as? NSNumber { return n.cfValue() }
-    if let a = obj as? NSArray { return a.cfValue() }
-    if let d = obj as? NSDictionary { return d.cfValue() }
-    if let d = obj as? NSData { return d.cfValue() }
-    if let u = obj as? NSURL { return u.cfValue() }
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+    if dw_objc_isKindOf(raw, "NSString") { return (obj as! NSString).cfValue() }
+    if dw_objc_isKindOf(raw, "NSNumber") { return (obj as! NSNumber).cfValue() }
+    if dw_objc_isKindOf(raw, "NSArray") { return (obj as! NSArray).cfValue() }
+    if dw_objc_isKindOf(raw, "NSDictionary") { return (obj as! NSDictionary).cfValue() }
+    if dw_objc_isKindOf(raw, "NSData") { return (obj as! NSData).cfValue() }
+    if dw_objc_isKindOf(raw, "NSURL") { return (obj as! NSURL).cfValue() }
     return nil
 }
 
@@ -1299,9 +1300,13 @@ public class NSOperation: NSObject {
     public var qualityOfService: Int = 0
     public var threadPriority: Double = 0.5
 
+    public var dependencies: [NSOperation] = []
+
     @objc public override init() { super.init() }
     @objc public func start() {
         if cancelled || finishedFlag { return }
+        // A dependent operation must not start before its dependencies finish.
+        if isReady() == 0 { return }
         startedFlag = true
         main()
         finishedFlag = true
@@ -1312,11 +1317,42 @@ public class NSOperation: NSObject {
     @objc public func isCancelled() -> Int32 { return cancelled ? 1 : 0 }
     @objc public func isFinished() -> Int32 { return finishedFlag ? 1 : 0 }
     @objc public func isExecuting() -> Int32 { return (startedFlag && !finishedFlag) ? 1 : 0 }
-    @objc public func isReady() -> Int32 { return 1 }
+
+    @objc public func isReady() -> Int32 {
+        if cancelled { return 0 }
+        if dependencies.count == 0 { return 1 }
+        var i = 0
+        while i < dependencies.count {
+            if !dependencies[i].finishedFlag { return 0 }
+            i += 1
+        }
+        return 1
+    }
+    @objc(addDependency:) public func addDependency(_ op: NSOperation) {
+        dependencies.append(op)
+    }
+    @objc(removeDependency:) public func removeDependency(_ op: NSOperation) {
+        dependencies.removeAll { $0 === op }
+    }
+    @objc public func dependencyCount() -> Int { return dependencies.count }
     @objc public func setCompletionBlock(_ b: @escaping @convention(block) () -> Void) { completion = { b() } }
-    @objc public func waitUntilFinished() -> Int32 { return 1 }
+    @objc public func waitUntilFinished() -> Int32 {
+        // single-threaded: run dependencies (in declaration order) then self
+        var i = 0
+        while i < dependencies.count {
+            let d = dependencies[i]
+            if !d.finishedFlag { d.start() }
+            i += 1
+        }
+        if !finishedFlag { start() }
+        return 1
+    }
     @objc public func setQueuePriority(_ p: Int) { queuePriority = p }
     @objc public func queuePriorityValue() -> Int { return queuePriority }
+    @objc public func setQualityOfService(_ q: Int) { qualityOfService = q }
+    @objc public func qualityOfServiceValue() -> Int { return qualityOfService }
+    @objc public func setThreadPriority(_ p: Double) { threadPriority = p }
+    @objc public func threadPriorityValue() -> Double { return threadPriority }
 }
 
 @objc(NSBlockOperation)
@@ -1336,7 +1372,8 @@ public class NSBlockOperation: NSOperation {
     @objc public func executionBlockCount() -> Int { return blocks.count }
 }
 
-// NSOperationQueue (single-threaded Phase 1: FIFO drain on runPending).
+// NSOperationQueue (single-threaded: drain on runPending; operation items whose
+// dependencies are not finished yet are deferred to the next pass).
 @objc(NSOperationQueue)
 public class NSOperationQueue: NSObject {
     private static let _main: NSOperationQueue? = NSOperationQueue()
@@ -1344,8 +1381,11 @@ public class NSOperationQueue: NSObject {
     public var label: String = "main"
     public var maxConcurrentOperationCount: Int = 1
     public var pending: [() -> Void] = []
+    /// Parallel readiness predicates for items added via addOperationObjC.
+    var readyFns: [(() -> Bool)?] = []
     public var suspended: Bool = false
     public var ranCount: Int = 0
+    public var operations: [NSOperation] = []
 
     @objc public class func mainQueue() -> NSOperationQueue { return _main! }
     @objc public class func currentQueue() -> NSOperationQueue { return _current! }
@@ -1358,33 +1398,58 @@ public class NSOperationQueue: NSObject {
     @objc public func operationCount() -> Int { return pending.count }
     @objc public func addOperation(_ block: @escaping @convention(block) () -> Void) {
         pending.append { block() }
+        readyFns.append(nil)
     }
     @objc(addOperationWithOperation:)
     public func addOperationObjC(_ op: NSOperation) {
         operations.append(op)
         pending.append { op.start() }
+        readyFns.append({ op.isCancelled() == 0 && op.isFinished() == 0 && op.isReady() != 0 })
+    }
+    @objc public func addBarrierBlock(_ block: @escaping @convention(block) () -> Void) {
+        pending.append { block() }
+        readyFns.append(nil)
     }
     @objc public func addOperations(_ ops: NSArray, waitUntilFinished wait: Int32) {
         let n = ops.count()
         for i in 0..<n {
-            if let o = ops.objectAt(i) as? NSOperation { pending.append { o.start() } }
+            if let o = ops.objectAt(i) as? NSOperation { addOperationObjC(o) }
         }
         if wait != 0 { _ = runPending() }
     }
     @objc public func cancelAllOperations() {
         for op in operations { op.cancel() }
     }
-    public var operations: [NSOperation] = []
-    /// Run queued blocks (single-threaded Phase 1: drain in FIFO order).
+    /// Run queued items; operations blocked on unfinished dependencies are
+    /// deferred. Returns the number of items that actually ran this call.
     @objc public func runPending() -> Int {
-        var n = 0
-        while !suspended && !pending.isEmpty {
-            let b = pending.removeFirst()
-            b()
-            ranCount += 1
-            n += 1
+        var ran = 0
+        var passes = 0
+        while !suspended && !pending.isEmpty && passes < 64 {
+            passes += 1
+            let batch = pending
+            let batchReady = readyFns
+            pending = []
+            readyFns = []
+            var deferred: [() -> Void] = []
+            var deferredReady: [(() -> Bool)?] = []
+            var ranThisPass = false
+            for i in 0..<batch.count {
+                let fn = batch[i]
+                let rf = i < batchReady.count ? batchReady[i] : nil
+                if let rf, !rf() { deferred.append(fn); deferredReady.append(rf); continue }
+                fn()
+                ran += 1
+                ranCount += 1
+                ranThisPass = true
+            }
+            if !deferred.isEmpty {
+                pending = deferred + pending
+                readyFns = deferredReady + readyFns
+            }
+            if !ranThisPass { break }
         }
-        return n
+        return ran
     }
     @objc public func waitUntilAllOperationsAreFinished() -> Int32 {
         _ = runPending()
@@ -5548,7 +5613,8 @@ public class NSPropertyListSerialization: NSObject {
             }
             return nil
         }
-        let fmt: UInt64 = format == 100 ? 1 : 0 // binary format not supported -> XML
+        // NSPropertyListFormat: 100 = XML, 200 = binary (bplist00)
+        let fmt: UInt64 = format == 200 ? 200 : 0
         guard let out = CFPropertyListCreateData(nil, cf, fmt, UInt64(options), nil) else { return nil }
         let n = CFDataGetLength(out)
         let d = NSData(bytes: CFDataGetBytePtr(out), count: n)
@@ -5559,7 +5625,8 @@ public class NSPropertyListSerialization: NSObject {
         return data(withPropertyList: plist, format: format, options: options, error: nil)
     }
     @objc public class func propertyList(with data: NSData, options: Int, format: UnsafeMutablePointer<Int>?, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSObject? {
-        guard let root = CFPropertyListCreateWithData(nil, data.cfValue(), UInt64(options), nil, nil) else {
+        var fmt: UInt64 = 100
+        guard let root = CFPropertyListCreateWithData(nil, data.cfValue(), UInt64(options), &fmt, nil) else {
             if let format { format.pointee = 100 }
             if let error {
                 let ui = NSDictionary()
@@ -5569,7 +5636,7 @@ public class NSPropertyListSerialization: NSObject {
             }
             return nil
         }
-        if let format { format.pointee = 100 }
+        if let format { format.pointee = Int(fmt) }
         let wrapped = wrapCF(root)
         CFRelease(root)
         return wrapped
@@ -5819,7 +5886,7 @@ public class NSKeyedArchiver: NSObject {
         root.setString(keyedKey("$archiver"), keyedKey("NSKeyedArchiver"))
         root.setObject(top, forKey: keyedKey("$top"))
         root.setObject(objects, forKey: keyedKey("$objects"))
-        data = NSPropertyListSerialization.data(withPropertyList: root, format: 100, options: 0, error: nil)
+        data = NSPropertyListSerialization.data(withPropertyList: root, format: 200, options: 0, error: nil)
     }
     @objc public func archivedData() -> NSData? { return data }
 

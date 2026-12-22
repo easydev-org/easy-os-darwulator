@@ -349,3 +349,16 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `dw_fs_chmod`). Test: `tests/foundation/urlattr/run.sh` ->
   `PHASE1_URLATTR_PASS`.
 * `tests/run_all.sh`: 39 tests.
+
+* **Binary plist (bplist00)**: `CFPropertyListCreateData` format 200 and
+  `CFPropertyListCreateWithData` bplist00 reader (objects: null/bool/int/real/
+  date/data/ascii+UTF-16BE string/array/dict, UID refs, big-endian trailer);
+  `NSPropertyListSerialization` now honours format 200 for writing and reports
+  the detected format (100 XML / 200 binary) on read; corrupt binary returns
+  nil + NSError. `NSKeyedArchiver` emits binary plist (matching Apple).
+* **NSOperation dependencies**: `addDependency`/`removeDependency`/
+  `dependencyCount`/`isReady`, `start` refuses unready ops, `waitUntilFinished`
+  runs dependencies then self, queue defers blocked ops to the next pass and
+  skips cancelled/finished ops; `setQualityOfService`/`threadPriority`.
+  Test: `tests/foundation/opsdep/run.sh` -> `PHASE1_OPSDEP_PASS`.
+* `tests/run_all.sh`: 37 tests.
