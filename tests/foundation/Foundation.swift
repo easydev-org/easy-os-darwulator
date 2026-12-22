@@ -2297,6 +2297,13 @@ public class NSUUID: NSObject {
         if let out { for i in 0..<16 { out[i] = bytes[i] } }
         return 16
     }
+    public init(uuidBytes: [UInt8]) {
+        super.init()
+        if uuidBytes.count == 16 { bytes = uuidBytes }
+    }
+    @objc public class func UUIDWithUUIDString(_ s: NSString?) -> NSUUID? {
+        return NSUUID(uuidString: s)
+    }
 }
 
 @objc(NSIndexPath)
@@ -2308,6 +2315,17 @@ public class NSIndexPath: NSObject {
     }
     @objc public class func indexPathWithIndexes(_ i: Int, _ j: Int) -> NSIndexPath {
         let p = NSIndexPath(); p.indexes = [i, j]; return p
+    }
+    @objc public class func indexPathWithIndexes2(_ indexes: NSArray) -> NSIndexPath {
+        let p = NSIndexPath()
+        var out: [Int] = []
+        for i in 0..<indexes.count() {
+            if let n = indexes.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(n).toOpaque()), "NSNumber") {
+                out.append(Int((n as! NSNumber).intValue()))
+            }
+        }
+        p.indexes = out
+        return p
     }
     @objc public func indexAt(_ pos: Int) -> Int { return pos < indexes.count ? indexes[pos] : 0 }
     @objc public func length() -> Int { return indexes.count }
@@ -3472,6 +3490,16 @@ public class NSLocale: NSObject {
     @objc public class func currentLocale() -> NSLocale { return _current! }
     @objc public class func localeWithLocaleIdentifier(_ id: UnsafePointer<CChar>?) -> NSLocale {
         return NSLocale(identifier: id == nil ? "en_US" : String(cString: id!))
+    }
+    @objc public class func preferredLanguages() -> NSArray {
+        let a = NSArray()
+        a.addString(NSString(utf8String: "en-US"))
+        return a
+    }
+    @objc public class func availableLocaleIdentifiers() -> NSArray {
+        let a = NSArray()
+        for id in ["en_US", "de_DE", "fr_FR", "ja_JP", "zh_CN"] { a.addString(NSString(utf8String: id)) }
+        return a
     }
     @objc public func localeIdentifier() -> NSString { return NSString(utf8String: locale.identifier) }
     @objc public func languageCode() -> NSString { return NSString(utf8String: locale.languageCode ?? "en") }
@@ -8532,3 +8560,249 @@ extension NSSet {
     }
 }
 
+
+// =====================================================================
+// printf-style formatting, NSUUID(string:), NSIndexPath extras, NSLocale
+// localized strings, NSBundle localizedString, NSLog for Swift callers.
+// =====================================================================
+
+private func _dwCStringFromObject(_ o: Any) -> String {
+    if let s = o as? String { return s }
+    return "\(o)"
+}
+
+private func _dwParseWidth(_ spec: String) -> Int? {
+    var beforeDot = spec
+    if let d = spec.firstIndex(of: ".") { beforeDot = String(spec[..<d]) }
+    var digits = ""
+    for c in beforeDot where c.isNumber { digits.append(c) }
+    return digits.isEmpty ? nil : Int(digits)
+}
+
+private func _dwFormatInt(_ v: Int64, _ spec: String) -> String {
+    let neg = v < 0
+    var mag: UInt64 = neg ? UInt64(bitPattern: -v) : UInt64(v)
+    var digits = ""
+    repeat { digits = String(mag % 10) + digits; mag /= 10 } while mag > 0
+    if let dot = spec.firstIndex(of: ".") {
+        var p = ""
+        for c in spec[spec.index(after: dot)...] where c.isNumber { p.append(c) }
+        if let prec = Int(p) { while digits.count < prec { digits = "0" + digits } }
+    }
+    var prefix = neg ? "-" : ""
+    if spec.contains("+") && !neg { prefix = "+" }
+    let body = prefix + digits
+    if let w = _dwParseWidth(spec), w > body.count {
+        let pad = w - body.count
+        if spec.contains("0") { return prefix + String(repeating: "0", count: pad) + digits }
+        return String(repeating: " ", count: pad) + body
+    }
+    return body
+}
+
+private func _dwFormatDoubleScale(_ n: Int) -> Double {
+    var r = 1.0
+    if n > 0 { for _ in 0..<n { r *= 10 } }
+    return r
+}
+
+private func _dwFormatOne(_ spec: String, _ arg: Any) -> String {
+    let conv = spec.last ?? "@"
+    switch conv {
+    case "@": return _dwCStringFromObject(arg)
+    case "d", "i", "u", "D", "U":
+        if let i = arg as? Int { return _dwFormatInt(Int64(i), spec) }
+        if let i = arg as? Int32 { return _dwFormatInt(Int64(i), spec) }
+        if let i = arg as? Int64 { return _dwFormatInt(i, spec) }
+        if let i = arg as? UInt64 { return _dwFormatInt(Int64(bitPattern: i), spec) }
+        return _dwFormatInt(Int64(_dwParseDouble(_dwCStringFromObject(arg)) ?? 0), spec)
+    case "f", "F", "e", "E", "g", "G":
+        let d: Double
+        if let x = arg as? Double { d = x }
+        else if let x = arg as? Float { d = Double(x) }
+        else if let x = arg as? Int { d = Double(x) }
+        else { d = _dwParseDouble(_dwCStringFromObject(arg)) ?? 0 }
+        var prec = 6
+        if let dot = spec.firstIndex(of: ".") {
+            var p = ""
+            for c in spec[spec.index(after: dot)...] where c.isNumber { p.append(c) }
+            if let v = Int(p) { prec = v }
+        }
+        let neg = d < 0
+        let a = abs(d)
+        let scale = _dwFormatDoubleScale(prec)
+        let rounded = (a * scale).rounded()
+        let whole = Int64(rounded / scale)
+        let frac = Int64(rounded - Double(whole) * scale)
+        var fracStr = String(frac)
+        while fracStr.count < prec { fracStr = "0" + fracStr }
+        let out = prec > 0 ? "\(whole).\(fracStr)" : "\(whole)"
+        let body = (neg ? "-" : "") + out
+        if let w = _dwParseWidth(spec), w > body.count {
+            let pad = w - body.count
+            if spec.contains("0") { return (neg ? "-" : "") + String(repeating: "0", count: pad) + out }
+            return String(repeating: " ", count: pad) + body
+        }
+        return body
+    case "s":
+        return _dwCStringFromObject(arg)
+    case "c":
+        if let i = arg as? Int { return String(UnicodeScalar(UInt8(i & 0xff))) }
+        return _dwCStringFromObject(arg)
+    case "x", "X":
+        var v: Int64 = 0
+        if let i = arg as? Int { v = Int64(i) }
+        else if let i = arg as? Int64 { v = i }
+        else { v = Int64(_dwCStringFromObject(arg)) ?? 0 }
+        var out = String(UInt64(bitPattern: v), radix: 16, uppercase: conv == "X")
+        if let w = _dwParseWidth(spec), w > out.count {
+            let pad = w - out.count
+            if spec.contains("0") { out = String(repeating: "0", count: pad) + out }
+            else { out = String(repeating: " ", count: pad) + out }
+        }
+        return out
+    default:
+        return spec
+    }
+}
+
+func _dwFormatString(_ fmt: String, _ args: [Any]) -> String {
+    var out = ""
+    let chars = Array(fmt)
+    var i = 0
+    var ai = 0
+    while i < chars.count {
+        if chars[i] != "%" { out.append(chars[i]); i += 1; continue }
+        i += 1
+        if i < chars.count && chars[i] == "%" { out.append("%"); i += 1; continue }
+        var spec = ""
+        while i < chars.count && "-+ 0#".contains(chars[i]) { spec.append(chars[i]); i += 1 }
+        while i < chars.count && chars[i].isNumber { spec.append(chars[i]); i += 1 }
+        if i < chars.count && chars[i] == "." {
+            spec.append("."); i += 1
+            while i < chars.count && chars[i].isNumber { spec.append(chars[i]); i += 1 }
+        }
+        while i < chars.count && "hlqztjL".contains(chars[i]) { i += 1 }
+        if i < chars.count {
+            let conv = chars[i]; i += 1
+            let arg: Any = ai < args.count ? args[ai] : ""
+            ai += 1
+            out += _dwFormatOne(spec + String(conv), arg)
+        }
+    }
+    return out
+}
+
+extension NSString {
+    public convenience init(format: String, _ args: Any...) {
+        self.init(utf8String: _dwFormatString(format, args))
+    }
+    public func stringByAppendingFormat(_ fmt: String, _ args: Any...) -> NSString {
+        let s = utf8String().map { String(cString: $0) } ?? ""
+        return NSString(utf8String: s + _dwFormatString(fmt, args))
+    }
+}
+
+extension String {
+    public init(format: String, _ args: Any...) {
+        self = _dwFormatString(format, args)
+    }
+    public func write(toFile path: String, atomically: Bool = true, encoding: UInt = 4) throws {
+        let ok = path.withCString { p in NSString(utf8String: self).writeToFile(p) }
+        if ok == 0 {
+            let ui = NSDictionary()
+            ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file couldn't be saved."))
+            throw NSError(domain: "NSCocoaErrorDomain", code: 513, userInfo: ui)
+        }
+    }
+    public init(contentsOfFile path: String, encoding: UInt = 4) throws {
+        guard let s = path.withCString({ p in NSString(contentsOfFile: p) }),
+              let sp = s.utf8String() else {
+            let ui = NSDictionary()
+            ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file doesn't exist."))
+            throw NSError(domain: "NSCocoaErrorDomain", code: 260, userInfo: ui)
+        }
+        self = String(cString: sp)
+    }
+    public init(contentsOf url: URL, encoding: UInt = 4) throws {
+        try self.init(contentsOfFile: url.path, encoding: encoding)
+    }
+}
+
+@_silgen_name("write")
+func _dwWrite(_ fd: Int32, _ buf: UnsafeRawPointer?, _ n: Int) -> Int
+
+/// Swift-callable NSLog (writes the formatted message to stderr).
+public func NSLog(_ format: String, _ args: Any...) {
+    let msg = _dwFormatString(format, args) + "\n"
+    msg.withCString { p in
+        _ = _dwWrite(2, p, dw_strlen_c(p))
+    }
+}
+
+extension NSUUID {
+    @objc(initWithUUIDString:) public convenience init?(uuidString s: NSString?) {
+        guard let sp = s?.utf8String() else { return nil }
+        let raw = Array(String(cString: sp).utf8).filter { $0 != 45 }
+        if raw.count != 32 { return nil }
+        var out: [UInt8] = []
+        var i = 0
+        func hv(_ c: UInt8) -> UInt8? {
+            if c >= 48 && c <= 57 { return c - 48 }
+            if c >= 65 && c <= 70 { return c - 55 }
+            if c >= 97 && c <= 102 { return c - 87 }
+            return nil
+        }
+        while i < 32 {
+            guard let h = hv(raw[i]), let l = hv(raw[i + 1]) else { return nil }
+            out.append((h << 4) | l)
+            i += 2
+        }
+        self.init(uuidBytes: out)
+    }
+}
+
+extension NSIndexPath {
+    @objc public func indexPathByAddingIndex(_ i: Int) -> NSIndexPath {
+        return appendingIndex(i)
+    }
+    @objc public func indexPathByRemovingLastIndex() -> NSIndexPath {
+        let p = NSIndexPath()
+        p.indexes = indexes.count > 0 ? Array(indexes.dropLast()) : []
+        return p
+    }
+    @objc public func isEqualToIndexPath(_ other: NSIndexPath) -> Int32 {
+        return indexes == other.indexes ? 1 : 0
+    }
+}
+
+extension NSLocale {
+    @objc public func localizedString(forKey key: NSString, value: NSString?, table: NSString?) -> NSString {
+        _ = table
+        if let v = value { return v }
+        return key
+    }
+    @objc public func displayName(forKey key: NSString, value: NSString) -> NSString? {
+        _ = key
+        return value
+    }
+}
+
+extension NSBundle {
+    @objc public func localizedString(forKey key: NSString, value: NSString?, table: NSString?) -> NSString {
+        _ = table
+        if let v = value { return v }
+        return key
+    }
+    @objc public func bundleURL() -> NSURL {
+        return NSURL(filePath: path)
+    }
+    @objc public func resourceURL() -> NSURL? {
+        return NSURL(filePath: path)
+    }
+    @objc public func load() -> Int32 { return 1 }
+    @objc public func isLoaded() -> Int32 { return 0 }
+    @objc public func executablePath() -> UnsafePointer<CChar>? {
+        return dw_argv(0)
+    }
+}
