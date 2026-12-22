@@ -5,11 +5,11 @@
 //! same call sequence easyrt's base-linux emulation implements over a backing
 //! memfd. [`EasyrtVmm`] is written against the [`EasyrtSys`] trait so the exact
 //! same Vmm logic runs on:
-//!   * base-linux: [`SimEasyrtSys`] — a faithful model of easyrt's base-linux
-//!     backend (one backing memfd sliced into 4 KiB frames, mapped into a
-//!     "VSpace" with MAP_SHARED|MAP_FIXED at the guest VA).
-//!   * easyos: `easyrt::frame_create` / `vspace_create` / `vspace_map_rights`
-//!     / `vspace_protect` (see the cfg-gated `EasyrtSys` impl in this file).
+//!   * base-linux: [`RealEasyrtSys`] over the vendored `easyrt` crate (its
+//!     linux backend keeps one backing memfd sliced into 4 KiB frames).
+//!   * easyos: the same `RealEasyrtSys` calls the microkernel `int 0x80`
+//!     bodies of `easyrt::frame_create` / `vspace_create` / `vspace_map_rights`
+//!     / `vspace_protect`.
 //!
 //! [`LinuxVmm`] is the plain host-mmap Vmm used by the base-linux runner.
 
@@ -158,77 +158,6 @@ impl<S: EasyrtSys> Vmm for EasyrtVmm<S> {
     }
 }
 
-/// base-linux model of easyrt's VSpace/Frame backend: one backing memfd sliced
-/// into 4 KiB frames (mirrors easyrt::linux::backing_init + frame_view), mapped
-/// into a "VSpace" with MAP_SHARED|MAP_FIXED.
-pub struct SimEasyrtSys {
-    fd: i32,
-    base: u64,
-    next_frame: usize,
-    frames: usize,
-    next_vspace: usize,
-    pub frames_created: usize,
-    pub maps_done: usize,
-    pub protects_done: usize,
-}
-
-const SIM_BACKING_BASE: u64 = 0x5000_0000_0000;
-const SIM_FRAME_PAGES: usize = 32768; // 128 MiB of 4 KiB frames
-
-impl SimEasyrtSys {
-    pub fn new() -> Option<Self> {
-        let fd = unsafe { memfd_create(b"darwulator-easyrt\0".as_ptr(), 0) };
-        if fd < 0 { return None; }
-        let total = (SIM_FRAME_PAGES * 4096) as i64;
-        if unsafe { ftruncate(fd, total) } < 0 { return None; }
-        let base = unsafe { mmap(SIM_BACKING_BASE as *mut u8, total as usize, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, fd, 0) };
-        if base as u64 != SIM_BACKING_BASE { return None; }
-        Some(SimEasyrtSys {
-            fd, base: base as u64, next_frame: 1, frames: SIM_FRAME_PAGES,
-            next_vspace: 1, frames_created: 0, maps_done: 0, protects_done: 0,
-        })
-    }
-}
-
-impl EasyrtSys for SimEasyrtSys {
-    fn frame_create(&mut self) -> Option<usize> {
-        if self.next_frame >= self.frames { return None; }
-        let s = self.next_frame;
-        self.next_frame += 1;
-        self.frames_created += 1;
-        FRAMES_CREATED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        Some(s)
-    }
-    fn vspace_create(&mut self) -> Option<usize> {
-        let v = self.next_vspace;
-        self.next_vspace += 1;
-        Some(v)
-    }
-    fn vspace_map_rights(&mut self, _vspace: usize, frame: usize, va: u64, rights: u8) -> bool {
-        let prot = host_prot(rights_to_macho_prot(rights));
-        let off = (frame as i64) * 4096;
-        let p = unsafe { mmap(va as *mut u8, 4096, prot, MAP_SHARED | MAP_FIXED, self.fd, off) };
-        if p as u64 == va {
-            self.maps_done += 1;
-            MAPS_DONE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-            true
-        } else { false }
-    }
-    fn vspace_protect(&mut self, _vspace: usize, va: u64, rights: u8) -> bool {
-        let prot = host_prot(rights_to_macho_prot(rights));
-        let ok = unsafe { mprotect(va as *mut u8, 4096, prot) == 0 };
-        if ok { self.protects_done += 1; PROTECTS_DONE.fetch_add(1, std::sync::atomic::Ordering::Relaxed); }
-        else { PROTECTS_FAILED.fetch_add(1, std::sync::atomic::Ordering::Relaxed); }
-        ok
-    }
-    fn frame_view(&mut self, frame: usize) -> u64 {
-        self.base + (frame as u64) * 4096
-    }
-    fn frame_unmap(&mut self, frame: usize) {
-        let _ = frame;
-    }
-}
-
 pub fn rights_to_macho_prot(rights: u8) -> u32 {
     let mut p = 0u32;
     if rights & CAP_READ != 0 { p |= VM_PROT_READ; }
@@ -237,15 +166,6 @@ pub fn rights_to_macho_prot(rights: u8) -> u32 {
     p
 }
 
-impl Drop for SimEasyrtSys {
-    fn drop(&mut self) {
-        let total = (SIM_FRAME_PAGES * 4096) as usize;
-        unsafe {
-            munmap(SIM_BACKING_BASE as *mut u8, total);
-            close(self.fd);
-        }
-    }
-}
 
 // ---- real easyrt-backed EasyrtSys (easyos / easyrt targets) ----------------
 //

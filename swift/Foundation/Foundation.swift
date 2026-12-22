@@ -215,13 +215,15 @@ public class NSArray: NSObject {
 @objc(NSDictionary)
 public class NSDictionary: NSObject {
     var cf: UnsafeRawPointer?
+    /// Non-CF NSObjects (NSError, NSPredicate, ...) stored by key string.
+    var extras: [String: NSObject] = [:]
 
     @objc public override init() {
         super.init()
         cf = CFDictionaryCreateMutable(nil, 0, nil, nil)
     }
 
-    @objc public func count() -> Int { CFDictionaryGetCount(cf) }
+    @objc public func count() -> Int { CFDictionaryGetCount(cf) + extras.count }
     @objc public func setString(_ key: NSString, _ value: NSString) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
     @objc public func setNumber(_ key: NSString, _ value: NSNumber) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
     @objc public func setObject(_ obj: NSObject, forKey key: NSString) {
@@ -230,10 +232,12 @@ public class NSDictionary: NSObject {
         else if let p = obj as? NSArray { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
         else if let p = obj as? NSDictionary { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
         else if let p = obj as? NSData { CFDictionarySetValue(cf, key.cfValue(), p.cfValue()) }
+        else if let k = key.utf8String() { extras[String(cString: k)] = obj }
     }
     @objc public func objectForKey(_ key: NSString) -> NSObject? {
-        guard let p = CFDictionaryGetValue(cf, key.cfValue()) else { return nil }
-        return wrapCF(p)
+        if let p = CFDictionaryGetValue(cf, key.cfValue()) { return wrapCF(p) }
+        if let k = key.utf8String() { return extras[String(cString: k)] }
+        return nil
     }
 
     @objc public func stringForKey(_ key: NSString) -> NSString? {
@@ -246,6 +250,20 @@ public class NSDictionary: NSObject {
     @objc public func numberForKey(_ key: NSString) -> NSNumber? {
         guard let p = CFDictionaryGetValue(cf, key.cfValue()) else { return nil }
         return NSNumber(int64: 0).adopt(p)
+    }
+
+    /// All keys (CF keys + extras keys) as an NSArray of NSString.
+    @objc public func allKeys() -> NSArray {
+        let arr = NSArray()
+        let n = CFDictionaryGetCount(cf)
+        if n > 0 {
+            var keys = [UnsafeRawPointer?](repeating: nil, count: n)
+            var vals = [UnsafeRawPointer?](repeating: nil, count: n)
+            CFDictionaryGetKeysAndValues(cf, &keys, &vals)
+            for k in keys { if let k { arr.addObject(wrapCF(k)) } }
+        }
+        for (k, _) in extras { arr.addObject(NSString(utf8String: k)) }
+        return arr
     }
 
     func cfValue() -> UnsafeRawPointer? { cf }
@@ -983,16 +1001,28 @@ public class NSError: NSObject {
         }
         return nil
     }
-    /// `NSUnderlyingErrorKey` — the wrapped error (stored as its CFString domain
-    /// + code via userInfo) when present.
+    /// `NSUnderlyingErrorKey` — the wrapped error. Prefers a real NSError stored
+    /// under NSUnderlyingErrorKey, falling back to NSUnderlyingErrorDomain/Code.
     @objc public func underlyingError() -> NSError? {
         guard let ui = userInfo else { return nil }
+        if let e = ui.objectForKey(NSString(utf8String: "NSUnderlyingErrorKey")) as? NSError { return e }
         let k = NSString(utf8String: "NSUnderlyingErrorDomain")
         let ck = NSString(utf8String: "NSUnderlyingErrorCode")
         if let d = ui.stringForKey(k), let c = ui.numberForKey(ck) {
             return NSError(domain: d.utf8String(), code: c.intValue(), userInfo: nil)
         }
         return nil
+    }
+    @objc public func userInfoValue(_ key: NSString) -> NSObject? {
+        return userInfo?.objectForKey(key)
+    }
+    @objc public func recoveryAttempter() -> NSObject? {
+        return userInfo?.objectForKey(NSString(utf8String: "NSRecoveryAttempter"))
+    }
+    @objc public func descriptionString() -> NSString {
+        let dom: String = errorDomain().map { String(cString: $0) } ?? ""
+        let desc = String(cString: localizedDescription().utf8String()!)
+        return NSString(utf8String: "Error Domain=\(dom) Code=\(code) \"\(desc)\"")
     }
     @objc public class func errorWithDomain(_ domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?) -> NSError {
         return NSError(domain: domain, code: code, userInfo: userInfo)
@@ -4237,5 +4267,347 @@ public class NSMutableAttributedString: NSAttributedString {
         if s <= chars.count && s + l <= chars.count, let p = string.utf8String() {
             stringValue = String(chars[0..<s]) + String(cString: p) + String(chars[(s + l)...])
         }
+    }
+}
+
+// =====================================================================
+// NSOrderedSet / NSMutableOrderedSet
+// =====================================================================
+
+@objc(NSOrderedSet)
+public class NSOrderedSet: NSObject {
+    public var items: [NSObject] = []
+
+    @objc public override init() { super.init() }
+    public init(array: [NSObject]) {
+        super.init()
+        for o in array { appendUnique(o) }
+    }
+    @objc public class func orderedSetWithArray(_ a: NSArray) -> NSOrderedSet {
+        let set = NSOrderedSet()
+        for i in 0..<a.count() { if let o = a.objectAt(i) { set.appendUnique(o) } }
+        return set
+    }
+    @objc public class func orderedSetWithObjects(_ a: NSArray) -> NSOrderedSet {
+        return orderedSetWithArray(a)
+    }
+    func appendUnique(_ o: NSObject) {
+        let key = NSSet.keyOf(o)
+        for x in items { if NSSet.keyOf(x) == key { return } }
+        items.append(o)
+    }
+    @objc public func count() -> Int { return items.count }
+    @objc public func objectAtIndex(_ i: Int) -> NSObject? {
+        return i >= 0 && i < items.count ? items[i] : nil
+    }
+    @objc public func containsObject(_ o: NSObject) -> Int32 {
+        let key = NSSet.keyOf(o)
+        for x in items { if NSSet.keyOf(x) == key { return 1 } }
+        return 0
+    }
+    @objc public func indexOfObject(_ o: NSObject) -> Int {
+        let key = NSSet.keyOf(o)
+        for (i, x) in items.enumerated() { if NSSet.keyOf(x) == key { return i } }
+        return NSNotFound
+    }
+    @objc public func firstObject() -> NSObject? { return items.first }
+    @objc public func lastObject() -> NSObject? { return items.last }
+    @objc public func array() -> NSArray {
+        let a = NSArray()
+        for o in items { a.addObject(o) }
+        return a
+    }
+    @objc public func set() -> NSSet {
+        let s = NSSet()
+        for o in items { s.add(o) }
+        return s
+    }
+    @objc public func isEqualToOrderedSet(_ other: NSOrderedSet) -> Int32 {
+        if items.count != other.items.count { return 0 }
+        for i in 0..<items.count { if NSSet.keyOf(items[i]) != NSSet.keyOf(other.items[i]) { return 0 } }
+        return 1
+    }
+}
+
+@objc(NSMutableOrderedSet)
+public class NSMutableOrderedSet: NSOrderedSet {
+    @objc public override init() { super.init() }
+    @objc public func addObject(_ o: NSObject) { appendUnique(o) }
+    @objc public func addObjects(_ a: NSArray) {
+        for i in 0..<a.count() { if let o = a.objectAt(i) { appendUnique(o) } }
+    }
+    @objc public func removeObject(_ o: NSObject) {
+        let key = NSSet.keyOf(o)
+        items.removeAll { NSSet.keyOf($0) == key }
+    }
+    @objc public func removeObjectAtIndex(_ i: Int) {
+        if i >= 0 && i < items.count { items.remove(at: i) }
+    }
+    @objc public func removeAllObjects() { items.removeAll() }
+    @objc public func insertObject(_ o: NSObject, atIndex i: Int) {
+        let key = NSSet.keyOf(o)
+        for (idx, x) in items.enumerated() where NSSet.keyOf(x) == key {
+            items.remove(at: idx)
+            break
+        }
+        let pos = max(0, min(i, items.count))
+        items.insert(o, at: pos)
+    }
+    @objc public func replaceObjectAtIndex(_ i: Int, withObject o: NSObject) {
+        if i >= 0 && i < items.count {
+            let key = NSSet.keyOf(o)
+            for (idx, x) in items.enumerated() where idx != i && NSSet.keyOf(x) == key {
+                items.remove(at: idx)
+                break
+            }
+            if i < items.count { items[i] = o }
+        }
+    }
+    @objc public func setObject(_ o: NSObject, atIndexedSubscript i: Int) {
+        if i == items.count { items.append(o) }
+        else if i >= 0 && i < items.count { items[i] = o }
+    }
+    @objc public func exchangeObjectAtIndex(_ i: Int, withObjectAtIndex j: Int) {
+        if i >= 0 && i < items.count && j >= 0 && j < items.count {
+            items.swapAt(i, j)
+        }
+    }
+    @objc public func sortUsingComparator(_ cmp: @escaping @convention(block) (NSObject, NSObject) -> Int32) {
+        // insertion sort (stable, small sets)
+        var out: [NSObject] = []
+        for o in items {
+            var pos = out.count
+            for i in 0..<out.count {
+                if cmp(o, out[i]) < 0 { pos = i; break }
+            }
+            out.insert(o, at: pos)
+        }
+        items = out
+    }
+}
+
+// =====================================================================
+// NSByteCountFormatter
+// =====================================================================
+
+@objc(NSByteCountFormatter)
+public class NSByteCountFormatter: NSObject {
+    // CountStyle raw values: 0 = file (1000), 1 = memory (1024)
+    public var countStyle: Int = 0
+    // Formatting options bitmask
+    public var allowedUnits: Int = 0xFFFF
+    public var includesUnit: Bool = true
+    public var includesCount: Bool = true
+    public var allowsNonnumericFormatting: Bool = true
+    public var includesActualByteCount: Bool = false
+    public var adaptive: Bool = false
+    public var zeroPadsFractionDigits: Bool = false
+
+    @objc public override init() { super.init() }
+
+    @objc public func setCountStyle(_ s: Int) { countStyle = s }
+    @objc public func countStyleValue() -> Int { return countStyle }
+    @objc public func setIncludesUnit(_ v: Int32) { includesUnit = v != 0 }
+    @objc public func setIncludesCount(_ v: Int32) { includesCount = v != 0 }
+    @objc public func setIncludesActualByteCount(_ v: Int32) { includesActualByteCount = v != 0 }
+
+    private static let units = ["bytes", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"]
+
+    private func format(_ bytes: Int64, style: Int) -> String {
+        let neg = bytes < 0
+        var v = Double(neg ? -bytes : bytes)
+        if v == 0 { return neg ? "-0 bytes" : "0 bytes" }
+        if v == 1 { return "1 byte" }
+        let base: Double = style == 1 ? 1024.0 : 1000.0
+        var unit = 0
+        while v >= base && unit < Self.units.count - 1 {
+            v /= base
+            unit += 1
+        }
+        var numStr: String
+        if unit == 0 {
+            numStr = String(Int64(v.rounded()))
+        } else {
+            // one decimal place if < 10, else integer (Foundation's default)
+            let rounded: Double
+            let scaled = (v * 10).rounded() / 10
+            if scaled < 10 {
+                let whole = Int64(scaled)
+                let frac = Int((scaled * 10).rounded()) % 10
+                if frac == 0 { numStr = String(whole) }
+                else { numStr = "\(whole).\(frac)" }
+            } else {
+                rounded = v.rounded()
+                numStr = String(Int64(rounded))
+            }
+        }
+        let name = Self.units[unit]
+        let unitName = unit == 0 ? (numStr == "1" ? "byte" : "bytes") : name
+        var out = ""
+        if includesCount { out += numStr }
+        if includesUnit { out += (includesCount ? " " : "") + unitName }
+        if includesActualByteCount {
+            out += " (\(Int64(neg ? -bytes : bytes)) bytes)"
+        }
+        return neg ? "-" + out : out
+    }
+
+    @objc public func stringFromByteCount(_ bytes: Int64) -> NSString {
+        return NSString(utf8String: format(bytes, style: countStyle))
+    }
+    @objc public func stringFromByteCount(_ bytes: Int64, countStyle style: Int) -> NSString {
+        return NSString(utf8String: format(bytes, style: style))
+    }
+    @objc public class func stringFromByteCount(_ bytes: Int64, countStyle style: Int) -> NSString {
+        return NSByteCountFormatter().stringFromByteCount(bytes, countStyle: style)
+    }
+    @objc public class func stringFromByteCount(_ bytes: Int64) -> NSString {
+        return NSByteCountFormatter().stringFromByteCount(bytes)
+    }
+}
+
+// =====================================================================
+// NSDateComponentsFormatter
+// =====================================================================
+
+@objc(NSDateComponentsFormatter)
+public class NSDateComponentsFormatter: NSObject {
+    // UnitsStyle raw values: 0 positional, 1 abbreviated, 2 short, 3 full, 4 spellOut
+    public var unitsStyle: Int = 1
+    // Allowed units bitmask (NSCalendarUnit): year 0x04, month 0x08, day 0x10,
+    // hour 0x20, minute 0x40, second 0x80, week 0x100
+    public var allowedUnits: Int = 0x80
+    // ZeroFormattingBehavior: 0 none, 1 pad, 2 dropTrailing, 4 dropLeading, 8 dropMiddle, 16 dropAll
+    public var zeroFormattingBehavior: Int = 0
+    public var maximumUnitCount: Int = 0
+    public var allowsFractionalUnits: Bool = false
+    public var includesApproximationPhrase: Bool = false
+    public var includesTimeRemainingPhrase: Bool = false
+    public var collapsingSeparateDay: Bool = false
+
+    @objc public override init() { super.init() }
+
+    @objc public func setUnitsStyle(_ s: Int) { unitsStyle = s }
+    @objc public func unitsStyleValue() -> Int { return unitsStyle }
+    @objc public func setAllowedUnits(_ u: Int) { allowedUnits = u }
+    @objc public func allowedUnitsValue() -> Int { return allowedUnits }
+    @objc public func setZeroFormattingBehavior(_ b: Int) { zeroFormattingBehavior = b }
+    @objc public func setMaximumUnitCount(_ n: Int) { maximumUnitCount = n }
+    @objc public func setIncludesApproximationPhrase(_ v: Int32) { includesApproximationPhrase = v != 0 }
+    @objc public func setIncludesTimeRemainingPhrase(_ v: Int32) { includesTimeRemainingPhrase = v != 0 }
+    @objc public func setAllowsFractionalUnits(_ v: Int32) { allowsFractionalUnits = v != 0 }
+
+    private struct Unit {
+        let bit: Int
+        let short: String
+        let full: String
+        let spell: String
+        let seconds: Int64
+    }
+    private static let allUnits: [Unit] = [
+        Unit(bit: 0x04, short: "y", full: "years", spell: "years", seconds: 365 * 86400),
+        Unit(bit: 0x08, short: "mo", full: "months", spell: "months", seconds: 30 * 86400),
+        Unit(bit: 0x100, short: "w", full: "weeks", spell: "weeks", seconds: 7 * 86400),
+        Unit(bit: 0x10, short: "d", full: "days", spell: "days", seconds: 86400),
+        Unit(bit: 0x20, short: "h", full: "hours", spell: "hours", seconds: 3600),
+        Unit(bit: 0x40, short: "m", full: "minutes", spell: "minutes", seconds: 60),
+        Unit(bit: 0x80, short: "s", full: "seconds", spell: "seconds", seconds: 1),
+    ]
+    private static let spellOnes = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+                                    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+                                    "seventeen", "eighteen", "nineteen"]
+    private static let spellTens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+    private func spell(_ n: Int) -> String {
+        if n < 20 { return Self.spellOnes[max(0, n)] }
+        if n < 100 {
+            let t = n / 10, o = n % 10
+            return Self.spellTens[t] + (o == 0 ? "" : "-" + Self.spellOnes[o])
+        }
+        return String(n)
+    }
+
+    private func format(seconds: Int64) -> String {
+        let neg = seconds < 0
+        var rem = neg ? -seconds : seconds
+        var parts: [(String, String, Int64)] = [] // (num, unitName, value)
+        for u in Self.allUnits {
+            if allowedUnits & u.bit == 0 { continue }
+            let n = rem / u.seconds
+            if n == 0 { continue }
+            rem -= n * u.seconds
+            parts.append((String(n), u.full, n))
+        }
+        // drop trailing zero units / handle zero
+        if parts.isEmpty {
+            if zeroFormattingBehavior & 16 != 0 { return "" }
+            // choose smallest allowed unit for zero display
+            let u = Self.allUnits.last(where: { allowedUnits & $0.bit != 0 }) ?? Self.allUnits.last!
+            parts.append(("0", u.full, 0))
+        }
+        if maximumUnitCount > 0 && parts.count > maximumUnitCount {
+            parts = Array(parts.prefix(maximumUnitCount))
+        }
+        var pieces: [String] = []
+        switch unitsStyle {
+        case 0: // positional: "1y 2mo 3d 4h 5m 6s"
+            for (i, p) in parts.enumerated() {
+                let u = Self.allUnits.first(where: { $0.full == p.1 })!
+                pieces.append((i == 0 ? "" : " ") + p.0 + u.short)
+            }
+        case 1, 2: // abbreviated / short: "1y 2mo 3d" / "1y 2mo 3d"
+            for p in parts {
+                let u = Self.allUnits.first(where: { $0.full == p.1 })!
+                pieces.append(p.0 + u.short)
+            }
+        case 3: // full: "1 year, 2 months, 3 days"
+            for p in parts {
+                let u = Self.allUnits.first(where: { $0.full == p.1 })!
+                pieces.append(p.0 + " " + (p.2 == 1 ? String(u.full.dropLast()) : u.full))
+            }
+        case 4: // spellOut: "one year, two months"
+            for p in parts {
+                let u = Self.allUnits.first(where: { $0.full == p.1 })!
+                pieces.append(spell(Int(p.2)) + " " + (p.2 == 1 ? String(u.full.dropLast()) : u.full))
+            }
+        default:
+            for p in parts { pieces.append(p.0 + " " + p.1) }
+        }
+        var out: String
+        if unitsStyle >= 3 { out = pieces.joined(separator: ", ") }
+        else if unitsStyle == 0 { out = pieces.joined(separator: "") }
+        else { out = pieces.joined(separator: " ") }
+        if includesApproximationPhrase { out = "about " + out }
+        if includesTimeRemainingPhrase { out += " remaining" }
+        return (neg ? "-" : "") + out
+    }
+
+    @objc public func stringFromTimeInterval(_ ti: Double) -> NSString? {
+        return NSString(utf8String: format(seconds: Int64(ti.rounded())))
+    }
+    @objc public func stringFromTimeInterval(_ ti: Double, unitsStyle style: Int) -> NSString? {
+        let old = unitsStyle
+        unitsStyle = style
+        let s = format(seconds: Int64(ti.rounded()))
+        unitsStyle = old
+        return NSString(utf8String: s)
+    }
+    @objc public func stringFromDateComponents(_ c: NSDateComponents) -> NSString? {
+        var secs: Int64 = 0
+        secs += Int64(c.year ?? 0) * 365 * 86400
+        secs += Int64(c.month ?? 0) * 30 * 86400
+        secs += Int64(c.day ?? 0) * 86400
+        secs += Int64(c.hour ?? 0) * 3600
+        secs += Int64(c.minute ?? 0) * 60
+        secs += Int64(c.second ?? 0)
+        return NSString(utf8String: format(seconds: secs))
+    }
+    @objc public func stringFromDate(_ from: NSDate, to to: NSDate) -> NSString? {
+        return stringFromTimeInterval(to.timeIntervalSince1970() - from.timeIntervalSince1970())
+    }
+    @objc public class func localizedStringFromTimeInterval(_ ti: Double, unitsStyle style: Int) -> NSString? {
+        let f = NSDateComponentsFormatter()
+        f.unitsStyle = style
+        return f.stringFromTimeInterval(ti)
     }
 }

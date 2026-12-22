@@ -5,18 +5,17 @@
 //! (`vmm::EasyrtVmm`) instead of host `mmap`, and file-system access goes
 //! through the easyos `FsSession` wire protocol (`fsproto::EasyosFsClient`).
 //!
-//! On base-linux this binary runs the whole pipeline with:
-//!   * `vmm::SimEasyrtSys` — a faithful model of easyrt's base-linux
-//!     VSpace/Frame backend (backing memfd sliced into 4 KiB frames, mapped
-//!     with MAP_SHARED|MAP_FIXED into a VSpace);
-//!   * `fsproto::InProcImageServer` — a CUBEIMG1 image server speaking the
-//!     imagefs_rs request/reply envelope and buffer layout;
-//!   * `--selftest`: loads the Foundation module + a test Mach-O through the
-//!     easyrt Vmm, and runs the FsSession client against the image server.
-//!
-//! On easyos the same `EasyrtVmm` / `EasyosFsClient` code is driven by
-//! `easyrt::frame_create`/`vspace_create`/`vspace_map_rights` and the easyrt
-//! `FsSession` transport.
+//! The whole pipeline runs on the vendored `easyrt` crate:
+//!   * `vmm::RealEasyrtSys` — `easyrt::frame_create` / `vspace_create` /
+//!     `vspace_map_rights` / `vspace_protect` per Mach-O page (the same API on
+//!     easyrt's base-linux and microkernel backends);
+//!   * `fsproto::EasyrtFsTransport` — a real easyrt per-client fs session
+//!     (`create_endpoint` + `ClientSession::open` + SharedBuffer RPC) talking to
+//!     an `easyrt::serve_server_session` imagefs server;
+//!   * `--selftest` / `--selftest-easyrt`: load a test Mach-O through the Vmm
+//!     and run the FsSession client against a CUBEIMG1 image;
+//!   * `--fs-image <img> <macho>`: run a Mach-O with the easyrt fs session
+//!     installed as the Foundation fs backend.
 
 mod vmm;
 mod fsproto;

@@ -246,3 +246,22 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   Verified: `PHASE1_DARWINSERVER_PASS` (fsclient via easyrt RPC + dyld through
   RealEasyrtSys) and `PHASE1_DARWINSERVER_APP_PASS` (Foundation app over the
   easyrt fs session).
+
+* **NSOrderedSet / NSMutableOrderedSet** (orderedSetWithArray/Objects, count,
+  objectAtIndex, containsObject, indexOfObject, first/lastObject, array, set,
+  isEqualToOrderedSet; add/remove/insert/replace/exchange/sortUsingComparator).
+* **NSByteCountFormatter** (file=1000/memory=1024 count styles, byte/unit
+  pluralization, 1-decimal under 10, includesUnit/includesCount/
+  includesActualByteCount, class helpers). **NSDateComponentsFormatter**
+  (positional/abbreviated/short/full/spellOut unit styles, allowedUnits bitmask,
+  maximumUnitCount, stringFromTimeInterval/stringFromDateComponents/
+  stringFromDate:to:, approximation/time-remaining phrases).
+* **NSError** fuller userInfo: real NSError under `NSUnderlyingErrorKey`
+  (`underlyingError` prefers it, falls back to domain/code keys),
+  `userInfoValue:`, `recoveryAttempter`, `descriptionString`; `NSDictionary`
+  now stores non-CF NSObjects (NSError/NSPredicate/...) in `extras` with
+  `allKeys`/`count`/`objectForKey` covering both.
+* Removed the residual `SimEasyrtSys` and `InProcImageServer` code: the
+  darwinserver default path is `RealEasyrtSys` + `EasyrtFsTransport` only.
+  Test: `tests/foundation/objects/run.sh` -> `PHASE1_OBJECTS_PASS`.
+* `tests/run_all.sh`: 34 tests.

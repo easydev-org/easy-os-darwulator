@@ -12,9 +12,8 @@
 //!
 //! The client is written against [`FsTransport`] (one request -> one reply
 //! word, plus a buffer) so the same code runs on:
-//!   * base-linux: [`InProcImageServer`] — serves a CUBEIMG1 image with the
-//!     exact same reply envelope and buffer layout as `imagefs_rs`.
-//!   * easyos: the easyrt `FsSession` transport (SharedBuffer + session RPC).
+//!   * [`EasyrtFsTransport`] — a real easyrt per-client fs session
+//!     (`create_endpoint` + `ClientSession::open` + SharedBuffer RPC).
 
 use darwulator_libsystem::fs_session::FsSession;
 
@@ -119,77 +118,6 @@ impl<T: FsTransport> FsSession for EasyosFsClient<T> {
     fn copy(&self, _src: &str, _dst: &str) -> bool { false }
     fn move_path(&self, _src: &str, _dst: &str) -> bool { false }
     fn current_dir(&self) -> Option<String> { Some("/".to_owned()) }
-}
-
-// ---- base-linux in-process server speaking the same protocol --------------
-
-use darwulator_libsystem::fs_session::ImageFs;
-
-/// Serves a CUBEIMG1 image using the exact imagefs_rs reply envelope + buffer
-/// layout, so the client code is exercised end-to-end on base-linux.
-pub struct InProcImageServer {
-    pub image: ImageFs,
-    pub calls: std::sync::atomic::AtomicU32,
-}
-
-impl InProcImageServer {
-    pub fn new(image: ImageFs) -> Self { InProcImageServer { image, calls: std::sync::atomic::AtomicU32::new(0) } }
-
-    fn cstr(buf: &[u8]) -> String {
-        let end = buf.iter().position(|&b| b == 0).unwrap_or(buf.len());
-        String::from_utf8_lossy(&buf[..end]).into_owned()
-    }
-}
-
-impl FsTransport for InProcImageServer {
-    fn call(&self, op: u32, arg: u32, buf: &mut [u8]) -> u64 {
-        self.calls.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        let path = Self::cstr(&buf[..SESS_HDR.min(buf.len())]);
-        match op {
-            SOP_SIZE => {
-                let Some((is_dir, sz)) = self.image.stat(&path) else { return reply_err(ERR_NOENT); };
-                if is_dir { return reply_err(ERR_ISDIR); }
-                reply_ok(sz)
-            }
-            SOP_STAT => {
-                let Some((is_dir, sz)) = self.image.stat(&path) else { return reply_err(ERR_NOENT); };
-                let mut w = reply_ok(sz);
-                if is_dir { w |= STAT_DIR; }
-                w
-            }
-            SOP_READ => {
-                let Some((is_dir, sz)) = self.image.stat(&path) else { return reply_err(ERR_NOENT); };
-                if is_dir { return reply_err(ERR_ISDIR); }
-                let want = core::cmp::min(arg as usize, buf.len().saturating_sub(SESS_HDR));
-                let want = core::cmp::min(want, sz as usize);
-                match self.image.read_file(&path) {
-                    Some(data) => {
-                        buf[SESS_HDR..SESS_HDR + want].copy_from_slice(&data[..want]);
-                        reply_ok(want as u64)
-                    }
-                    None => reply_err(ERR_NOENT),
-                }
-            }
-            SOP_READDIR => {
-                let Some((is_dir, _)) = self.image.stat(&path) else { return reply_err(ERR_NOENT); };
-                if !is_dir { return reply_err(ERR_NOTDIR); }
-                let names = match self.image.listdir(&path) { Some(n) => n, None => return reply_err(ERR_NOENT) };
-                let cap = core::cmp::min(arg as usize, buf.len().saturating_sub(SESS_HDR));
-                let mut off = 0usize;
-                for name in names {
-                    let nb = name.as_bytes();
-                    if nb.is_empty() || nb.len() > 255 { continue; }
-                    if off + 2 + nb.len() > cap { break; }
-                    buf[SESS_HDR + off] = self.image.kind_of(&path, &name);
-                    buf[SESS_HDR + off + 1] = nb.len() as u8;
-                    buf[SESS_HDR + off + 2..SESS_HDR + off + 2 + nb.len()].copy_from_slice(nb);
-                    off += 2 + nb.len();
-                }
-                reply_ok(off as u64)
-            }
-            _ => reply_err(ERR_INVAL),
-        }
-    }
 }
 
 // ---- real easyrt FsSession transport --------------------------------------
