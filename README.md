@@ -42,3 +42,13 @@ Mach-O (`hello.swift.macho`, built with `swiftc -parse-as-library -parse-stdlib
 -nostdimport`, linked with `ld64.lld`) runs under `crates/loader` (Mach-O parse,
 segment mapping, `LC_DYLD_CHAINED_FIXUPS` rebase/bind, `LC_MAIN`) with our Rust
 `crates/libsystem` exporting the `dw_print_hello` symbol.
+
+### ObjC runtime milestone (2026-12-22)
+
+`tests/hello/run_objc.sh` → `PHASE0_OBJC_PASS`: a Swift `@objc class MyThing:
+NSObject` Mach-O (compiled against a minimal Foundation/NSObject shim) runs on
+`crates/objc`, a Rust objc4 ABI runtime: `objc_msgSend`/`objc_msgSendSuper2`
+(x86_64 asm), class/method lookup over Swift/ObjC metadata, `NSObject` root
+class + metaclass, `objc_allocWithZone`/`objc_retain`/`objc_release`, refcount
+header, `swift_isaMask`, `$sBOWV`, and assertion stubs. `MyThing().ping()`
+returns 7 via ObjC dispatch.

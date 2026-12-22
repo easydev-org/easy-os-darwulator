@@ -53,3 +53,30 @@ until then `-parse-stdlib` Swift with only our own symbols runs.
 Swift 6.3 requires `import Foundation` (module) and an `NSObject` base class to
 declare `@objc` classes; our Phase 1 needs a Rust-defined `NSObject` root class
 (ObjC ABI) plus a generated `Foundation` module shim so `@objc` classes compile.
+
+## ObjC runtime (Phase 0)
+
+* Swift `@objc` class metadata (x86_64): `class_t` = `{isa, superclass, cache,
+  vtable, data}`; `data & ~7` is `class_ro_t` `{flags, instanceStart,
+  instanceSize, reserved, ivarLayout, name, baseMethods, baseProtocols, ivars,
+  weakIvarLayout, baseProperties}`. `method_list_t = {entsize_flags u32, count
+  u32}` immediately followed by contiguous 24-byte `{name, types, imp}` entries
+  (the list must be one contiguous object — do not split header and entries).
+* `isa`/`superclass`/`data` carry Swift flag bits in the low 3 bits (0x2 on the
+  class `data` pointer); mask with `& !7` before dereferencing.
+* `swift_isaMask` = `0x00007ffffffffff8` on x86_64 macOS. `$sBOWV` is the Swift
+  value witness table for `Builtin.UnknownObject` (size 8, non-POD/non-inline).
+* `@objc` Swift classes dispatch through `objc_msgSend` (GOT/`__objc_selrefs`;
+  selector = C-string pointer from `__objc_methname`). `super.init()` uses
+  `objc_msgSendSuper2` with `struct objc_super { receiver, current_class }`.
+* Allocation: `objc_allocWithZone` reads InstanceSize at Swift class + 0x48 when
+  `data & 2 != 0`, else `class_ro_t.instanceSize`; we store the refcount in an
+  8-byte header before the object (object pointer = block + 8).
+* x86_64 `objc_msgSend` asm must keep 16-byte stack alignment at the `call`
+  (entry rsp%16==8, six pushes + `sub rsp,8`).
+* Compiling `@objc` Swift requires a `Foundation` module; Phase 0 uses a 25-line
+  `NSObject.h` (`__attribute__((objc_root_class))`) + modulemap shim so Swift
+  emits the ObjC metadata. The real runtime supplies `NSObject`/its metaclass
+  via `_OBJC_CLASS_$_NSObject` / `_OBJC_METACLASS_$_NSObject`.
+* Result: `tests/hello/run_objc.sh` runs `objc.swift.macho`; `MyThing().ping()`
+  dispatches through `objc_msgSend` and prints `dw_report=7` → `PHASE0_OBJC_PASS`.

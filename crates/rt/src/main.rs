@@ -6,7 +6,11 @@ use std::collections::HashMap;
 
 pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     let mut syms: HashMap<String, u64> = HashMap::new();
+    darwulator_objc::objc_init();
     for (name, addr) in darwulator_libsystem::symbol_table() {
+        syms.insert(name.to_string(), addr as u64);
+    }
+    for (name, addr) in darwulator_objc::symbol_table() {
         syms.insert(name.to_string(), addr as u64);
     }
     let img = darwulator_loader::load_in_process(file, &darwulator_loader::resolver(&syms))?;

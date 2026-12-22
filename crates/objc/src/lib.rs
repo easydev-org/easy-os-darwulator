@@ -1,1 +1,552 @@
-//! objc — objc4 ABI runtime (Phase 0 stub; implemented next).
+//! objc — minimal objc4 ABI runtime (Phase 0).
+//!
+//! Exports the ObjC runtime symbols a Swift `@objc` Mach-O needs:
+//!   * `objc_msgSend` / `objc_msgSendSuper2` (x86_64 asm dispatch, integer args)
+//!   * class/method lookup over the Mach-O `class_t` / `class_ro_t` /
+//!     `method_list_t` layout (absolute 24-byte method entries, selector =
+//!     C-string pointer)
+//!   * `objc_allocWithZone`, `objc_opt_self`, `objc_retain`, `objc_release`,
+//!     `objc_retainAutoreleasedReturnValue`, `objc_autoreleaseReturnValue`,
+//!     `objc_autoreleasePoolPush/Pop`, `objc_storeStrong`
+//!   * the `NSObject` root class + metaclass, `__objc_empty_cache`,
+//!     `swift_isaMask`, `$sBOWV` (UnknownObject value witness table)
+//!
+//! Reference counting is a simple atomic counter at object - 8 (the ObjC
+//! "side table" is not needed while everything is in one process and we keep
+//! a header word before the object).
+
+#![allow(non_snake_case)]
+
+use core::ffi::c_void;
+
+#[repr(C)]
+pub struct Class {
+    pub isa: *const Class,
+    pub superclass: *const Class,
+    pub cache: *mut u8,
+    pub vtable: *mut u8,
+    /// class_ro_t pointer; low 3 bits may be set (0x2 = Swift class).
+    pub data: *const u8,
+}
+unsafe impl Sync for Class {}
+
+#[repr(C)]
+struct ClassRO {
+    flags: u32,
+    instance_start: u32,
+    instance_size: u32,
+    reserved: u32,
+    ivar_layout: *const u8,
+    name: *const u8,
+    base_methods: *const MethodList,
+    base_protocols: *const u8,
+    ivars: *const u8,
+    weak_ivar_layout: *const u8,
+    base_properties: *const u8,
+}
+
+#[repr(C)]
+struct MethodList {
+    entsize_flags: u32,
+    count: u32,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct Method {
+    name: *const u8,
+    types: *const u8,
+    imp: usize,
+}
+
+// ---- NSObject root class -------------------------------------------------
+
+// Methods: selector name, types, imp. Built at runtime in `objc_init` so the
+// static can be zero-initialized (no relocations in Rust statics).
+const NS_METHOD_CAP: usize = 16;
+/// Raw method list: 8-byte header followed by `Method` entries (method_list_t
+/// requires the entries to be contiguous with the header).
+const NS_LIST_SIZE: usize = 8 + NS_METHOD_CAP * 24;
+
+#[repr(C)]
+struct NSObjectStorage {
+    class: Class,
+    meta: Class,
+    ro: ClassRO,
+    meta_ro: ClassRO,
+    method_list: [u8; NS_LIST_SIZE],
+    meta_method_list: [u8; NS_LIST_SIZE],
+    name: [u8; 9],
+    sel_names: [[u8; 24]; NS_METHOD_CAP],
+}
+
+static mut NS: NSObjectStorage = NSObjectStorage {
+    class: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
+    meta: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
+    ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
+    meta_ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
+    method_list: [0u8; NS_LIST_SIZE],
+    meta_method_list: [0u8; NS_LIST_SIZE],
+    name: *b"NSObject\0",
+    sel_names: [[0u8; 24]; NS_METHOD_CAP],
+};
+
+unsafe fn write_method(list: &mut [u8; NS_LIST_SIZE], idx: usize, name: *const u8, types: *const u8, imp: usize) {
+    let count = u32::from_le_bytes([list[4], list[5], list[6], list[7]]);
+    let off = 8 + idx * 24;
+    list[off..off+8].copy_from_slice(&(name as usize as u64).to_le_bytes());
+    list[off+8..off+16].copy_from_slice(&(types as usize as u64).to_le_bytes());
+    list[off+16..off+24].copy_from_slice(&(imp as u64).to_le_bytes());
+    let _ = count;
+}
+unsafe fn set_method_count(list: &mut [u8; NS_LIST_SIZE], n: u32) {
+    list[0..4].copy_from_slice(&24u32.to_le_bytes());
+    list[4..8].copy_from_slice(&n.to_le_bytes());
+}
+
+/// Exported class objects (bound by the loader to `_OBJC_CLASS_$_NSObject`).
+#[no_mangle]
+pub static mut OBJC_CLASS_NSOBJECT: Class = Class {
+    isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
+    vtable: core::ptr::null_mut(), data: core::ptr::null(),
+};
+#[no_mangle]
+pub static mut OBJC_METACLASS_NSOBJECT: Class = Class {
+    isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
+    vtable: core::ptr::null_mut(), data: core::ptr::null(),
+};
+
+#[no_mangle]
+pub static mut __objc_empty_cache: [u64; 2] = [0, 0];
+
+#[no_mangle]
+pub static mut swift_isaMask: usize = 0x0000_7fff_ffff_fff8;
+
+// ---- NSObject methods (C ABI) --------------------------------------------
+
+extern "C" {
+    fn calloc(n: usize, sz: usize) -> *mut u8;
+    fn free(p: *mut u8);
+}
+
+extern "C" fn ns_alloc(_self: *mut Class, _sel: *const u8) -> *mut u8 {
+    objc_allocWithZone(_self)
+}
+extern "C" fn ns_init(self_: *mut u8, _sel: *const u8) -> *mut u8 { self_ }
+extern "C" fn ns_dealloc(self_: *mut u8, _sel: *const u8) {
+    objc_release(self_)
+}
+extern "C" fn ns_class(self_: *mut u8, _sel: *const u8) -> *const Class {
+    unsafe { *(self_ as *const *const Class) }
+}
+extern "C" fn ns_retain(self_: *mut u8, _sel: *const u8) -> *mut u8 {
+    objc_retain(self_)
+}
+extern "C" fn ns_release(self_: *mut u8, _sel: *const u8) {
+    objc_release(self_)
+}
+extern "C" fn ns_autorelease(self_: *mut u8, _sel: *const u8) -> *mut u8 { self_ }
+extern "C" fn ns_responds(self_: *mut u8, _sel: *const u8, s: *const u8) -> i8 {
+    let cls = unsafe { *(self_ as *const *const Class) };
+    unsafe { if lookup_method(cls, s).is_some() { 1 } else { 0 } }
+}
+extern "C" fn ns_isKindOf(self_: *mut u8, _sel: *const u8, other: *const Class) -> i8 {
+    let mut cls = unsafe { *(self_ as *const *const Class) };
+    while !cls.is_null() {
+        if cls == other { return 1; }
+        cls = unsafe { (*cls).superclass };
+    }
+    0
+}
+extern "C" fn ns_class_alloc(_self: *const Class, _sel: *const u8) -> *mut u8 {
+    objc_allocWithZone(_self)
+}
+
+fn set_sel(dst: &mut [u8; 24], s: &[u8]) {
+    let n = core::cmp::min(s.len(), 23);
+    dst[..n].copy_from_slice(&s[..n]);
+    dst[n] = 0;
+}
+
+/// Initialize the NSObject root class and metaclass. Called once by the
+/// runner before the guest entry point.
+pub fn objc_init() {
+    unsafe {
+        init_bowv();
+        let ns = &raw mut NS as *mut NSObjectStorage;
+        let cls = &mut (*ns).class as *mut Class;
+        let meta = &mut (*ns).meta as *mut Class;
+        (*ns).name = *b"NSObject\0";
+        (*ns).ro.flags = 2; // RO_ROOT
+        (*ns).ro.instance_size = 8;
+        (*ns).ro.instance_start = 8;
+        (*ns).ro.name = (*ns).name.as_ptr();
+        (*ns).meta_ro.flags = 1 | 2; // RO_META | RO_ROOT
+        (*ns).meta_ro.instance_size = 40;
+        (*ns).meta_ro.instance_start = 40;
+        (*ns).meta_ro.name = (*ns).name.as_ptr();
+
+        let inst: [(&[u8], &[u8], usize); 9] = [
+            (b"init\0", b"@16@0:8\0", ns_init as *const () as usize),
+            (b"dealloc\0", b"v16@0:8\0", ns_dealloc as *const () as usize),
+            (b"class\0", b"#16@0:8\0", ns_class as *const () as usize),
+            (b"retain\0", b"@16@0:8\0", ns_retain as *const () as usize),
+            (b"release\0", b"v16@0:8\0", ns_release as *const () as usize),
+            (b"autorelease\0", b"@16@0:8\0", ns_autorelease as *const () as usize),
+            (b"respondsToSelector:\0", b"c24@0:8:16\0", ns_responds as *const () as usize),
+            (b"isKindOfClass:\0", b"c24@0:8#16\0", ns_isKindOf as *const () as usize),
+            (b"alloc\0", b"@16@0:8\0", ns_alloc as *const () as usize),
+        ];
+        // static type strings
+        static TYPES: [&[u8]; 9] = [b"@16@0:8\0", b"v16@0:8\0", b"#16@0:8\0", b"@16@0:8\0",
+            b"v16@0:8\0", b"@16@0:8\0", b"c24@0:8:16\0", b"c24@0:8#16\0", b"@16@0:8\0"];
+        for i in 0..inst.len() {
+            set_sel(&mut (*ns).sel_names[i], inst[i].0);
+            let name_ptr = (*ns).sel_names[i].as_ptr();
+            write_method(&mut (*ns).method_list, i, name_ptr, TYPES[i].as_ptr(), inst[i].2);
+        }
+        set_method_count(&mut (*ns).method_list, inst.len() as u32);
+        (*ns).ro.base_methods = (*ns).method_list.as_ptr() as *const MethodList;
+
+        // metaclass methods: class-level alloc/class
+        static MTYPES: [&[u8]; 2] = [b"@16@0:8\0", b"#16@0:8\0"];
+        set_sel(&mut (*ns).sel_names[9], b"alloc\0");
+        set_sel(&mut (*ns).sel_names[10], b"class\0");
+        write_method(&mut (*ns).meta_method_list, 0, (*ns).sel_names[9].as_ptr(), MTYPES[0].as_ptr(), ns_class_alloc as *const () as usize);
+        write_method(&mut (*ns).meta_method_list, 1, (*ns).sel_names[10].as_ptr(), MTYPES[1].as_ptr(), ns_class as *const () as usize);
+        set_method_count(&mut (*ns).meta_method_list, 2);
+        (*ns).meta_ro.base_methods = (*ns).meta_method_list.as_ptr() as *const MethodList;
+
+        (*cls).isa = meta;
+        (*cls).superclass = core::ptr::null();
+        (*cls).cache = &raw mut __objc_empty_cache as *mut u8;
+        (*cls).data = &(*ns).ro as *const ClassRO as *const u8;
+        (*meta).isa = meta;
+        (*meta).superclass = cls; // root metaclass's superclass is the root class
+        (*meta).cache = &raw mut __objc_empty_cache as *mut u8;
+        (*meta).data = &(*ns).meta_ro as *const ClassRO as *const u8;
+
+        OBJC_CLASS_NSOBJECT = (*cls).clone();
+        OBJC_METACLASS_NSOBJECT = (*meta).clone();
+        OBJC_CLASS_NSOBJECT.isa = meta;
+        OBJC_CLASS_NSOBJECT.data = (*cls).data;
+        OBJC_METACLASS_NSOBJECT.isa = meta;
+        OBJC_METACLASS_NSOBJECT.superclass = cls;
+        OBJC_METACLASS_NSOBJECT.data = (*meta).data;
+    }
+}
+
+impl Clone for Class {
+    fn clone(&self) -> Self {
+        Class { isa: self.isa, superclass: self.superclass, cache: self.cache, vtable: self.vtable, data: self.data }
+    }
+}
+
+// ---- method lookup -------------------------------------------------------
+
+unsafe fn cstr_eq(a: *const u8, b: *const u8) -> bool {
+    let mut i = 0usize;
+    loop {
+        let x = *a.add(i);
+        let y = *b.add(i);
+        if x != y { return false; }
+        if x == 0 { return true; }
+        i += 1;
+        if i > 4096 { return false; }
+    }
+}
+
+/// Look up `sel` starting at class `start` walking the superclass chain.
+pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize> {
+    // Swift class objects carry flag bits in the low 3 bits of the isa.
+    let mut cls = (start as usize & !7usize) as *const Class;
+    let mut depth = 0;
+    while !cls.is_null() && depth < 64 {
+        let data = ((*cls).data as usize & !7) as *const ClassRO;
+        if !data.is_null() {
+            let ml = (*data).base_methods;
+            if !ml.is_null() {
+                let entsize = ((*ml).entsize_flags & !0xffff_0003) as usize;
+                if entsize >= 24 {
+                    let count = (*ml).count as usize;
+                    for i in 0..count.min(4096) {
+                        let m = (ml as *const u8).add(8 + i * entsize) as *const Method;
+                        let name = (*m).name;
+                        if !name.is_null() && cstr_eq(name, sel) {
+                            return Some((*m).imp);
+                        }
+                    }
+                }
+            }
+        }
+        cls = (*cls).superclass;
+        depth += 1;
+    }
+    None
+}
+
+#[no_mangle]
+pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
+    unsafe {
+        if let Some(imp) = lookup_method(start, sel) { return imp; }
+        // Method not found: report and abort.
+        let mut msg = [0u8; 128];
+        let pfx = b"[objc] unrecognized selector: ";
+        msg[..pfx.len()].copy_from_slice(pfx);
+        let mut n = pfx.len();
+        let mut i = 0usize;
+        while i < 80 {
+            let c = *sel.add(i);
+            if c == 0 || n >= msg.len() { break; }
+            msg[n] = c; n += 1; i += 1;
+        }
+        msg[n] = b'\n'; n += 1;
+        unsafe extern "C" { fn write(fd: i32, buf: *const u8, len: usize) -> isize; }
+        write(2, msg.as_ptr(), n);
+        unsafe extern "C" { fn abort() -> !; }
+        abort()
+    }
+}
+
+// ---- runtime API ---------------------------------------------------------
+
+#[no_mangle]
+pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
+    unsafe {
+        let cls = (cls0 as usize & !7usize) as *const Class;
+        let data = ((*cls).data as usize & !7) as *const ClassRO;
+        let is_swift = ((*cls).data as usize & 2) != 0;
+        let size = if is_swift {
+            // Swift class metadata: InstanceSize at class + 0x48
+            *(cls as *const u8).add(0x48).cast::<u32>() as usize
+        } else if !data.is_null() { (*data).instance_size as usize } else { 8 };
+        let size = size.max(8);
+        // 8-byte refcount header before the object
+        let p = calloc(1, size + 8);
+        if p.is_null() { return core::ptr::null_mut(); }
+        *(p as *mut u64) = 1;
+        let obj = p.add(8);
+        *(obj as *mut *const Class) = cls;
+        obj
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn objc_opt_self(cls: *const Class) -> *const Class { cls }
+
+#[no_mangle]
+pub extern "C" fn objc_retain(obj: *mut u8) -> *mut u8 {
+    if obj.is_null() { return obj; }
+    unsafe {
+        let rc = obj.sub(8) as *mut u64;
+        *rc = (*rc).wrapping_add(1);
+    }
+    obj
+}
+
+#[no_mangle]
+pub extern "C" fn objc_release(obj: *mut u8) {
+    if obj.is_null() { return; }
+    unsafe {
+        let rc = obj.sub(8) as *mut u64;
+        if *rc <= 1 { free(obj.sub(8)); } else { *rc -= 1; }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn objc_retainAutoreleasedReturnValue(obj: *mut u8) -> *mut u8 {
+    objc_retain(obj)
+}
+#[no_mangle]
+pub extern "C" fn objc_autoreleaseReturnValue(obj: *mut u8) -> *mut u8 { obj }
+#[no_mangle]
+pub extern "C" fn objc_autorelease(obj: *mut u8) -> *mut u8 { obj }
+#[no_mangle]
+pub extern "C" fn objc_autoreleasePoolPush() -> *mut c_void { core::ptr::null_mut() }
+#[no_mangle]
+pub extern "C" fn objc_autoreleasePoolPop(_p: *mut c_void) {}
+#[no_mangle]
+pub extern "C" fn objc_storeStrong(dst: *mut *mut u8, obj: *mut u8) {
+    unsafe {
+        let old = *dst;
+        *dst = obj;
+        if !obj.is_null() { objc_retain(obj); }
+        if !old.is_null() { objc_release(old); }
+    }
+}
+#[no_mangle]
+pub extern "C" fn objc_retainBlock(b: *mut c_void) -> *mut c_void { b }
+#[no_mangle]
+pub extern "C" fn objc_getClass(name: *const u8) -> *const Class {
+    unsafe {
+        let ns = &raw const NS as *const NSObjectStorage;
+        let cname = (*ns).name.as_ptr();
+        if cstr_eq(name, cname) { return &raw const OBJC_CLASS_NSOBJECT; }
+    }
+    core::ptr::null()
+}
+#[no_mangle]
+pub extern "C" fn objc_lookUpClass(name: *const u8) -> *const Class { objc_getClass(name) }
+
+/// Swift's value witness table for Builtin.UnknownObject (`$sBOWV`).
+#[repr(C)]
+pub struct ValueWitnessTable {
+    destroy: usize,
+    initializeBufferWithCopyOfBuffer: usize,
+    initializeWithCopy: usize,
+    assignWithCopy: usize,
+    initializeWithTake: usize,
+    assignWithTake: usize,
+    getEnumTagSinglePayload: usize,
+    storeEnumTagSinglePayload: usize,
+    size: usize,
+    stride: usize,
+    flags: u32,
+    extraInhabitantCount: u32,
+}
+unsafe impl Sync for ValueWitnessTable {}
+
+extern "C" fn vw_destroy(_p: *mut u8, _meta: *const u8) {}
+extern "C" fn vw_init_copy(dest: *mut u8, src: *const u8, _meta: *const u8) -> *mut u8 {
+    unsafe { *(dest as *mut *const u8) = *(src as *const *const u8); }
+    dest
+}
+extern "C" fn vw_assign_copy(dest: *mut u8, src: *const u8, meta: *const u8) -> *mut u8 {
+    unsafe { objc_retain(*(src as *const *mut u8)); }
+    vw_init_copy(dest, src, meta)
+}
+extern "C" fn vw_init_take(dest: *mut u8, src: *const u8, _meta: *const u8) -> *mut u8 {
+    unsafe { *(dest as *mut *const u8) = *(src as *const *const u8); }
+    dest
+}
+extern "C" fn vw_assign_take(dest: *mut u8, src: *const u8, meta: *const u8) -> *mut u8 {
+    vw_init_take(dest, src, meta)
+}
+extern "C" fn vw_get_enum(_p: *const u8, _meta: *const u8, _n: u32) -> u32 { 0 }
+extern "C" fn vw_store_enum(_p: *mut u8, _v: u32, _n: u32, _meta: *const u8) {}
+
+#[no_mangle]
+pub static mut BOWV: ValueWitnessTable = ValueWitnessTable {
+    destroy: 0,
+    initializeBufferWithCopyOfBuffer: 0,
+    initializeWithCopy: 0,
+    assignWithCopy: 0,
+    initializeWithTake: 0,
+    assignWithTake: 0,
+    getEnumTagSinglePayload: 0,
+    storeEnumTagSinglePayload: 0,
+    size: 8,
+    stride: 8,
+    flags: 0x0003_0000, // IsNonPOD | IsNonInline
+    extraInhabitantCount: 0,
+};
+
+unsafe fn init_bowv() {
+    BOWV.destroy = vw_destroy as *const () as usize;
+    BOWV.initializeBufferWithCopyOfBuffer = vw_init_copy as *const () as usize;
+    BOWV.initializeWithCopy = vw_init_copy as *const () as usize;
+    BOWV.assignWithCopy = vw_assign_copy as *const () as usize;
+    BOWV.initializeWithTake = vw_init_take as *const () as usize;
+    BOWV.assignWithTake = vw_assign_take as *const () as usize;
+    BOWV.getEnumTagSinglePayload = vw_get_enum as *const () as usize;
+    BOWV.storeEnumTagSinglePayload = vw_store_enum as *const () as usize;
+}
+
+/// Stub for Swift's fatal assertion path (never reached in passing tests).
+#[no_mangle]
+pub extern "C" fn dw_assertion_failure() -> ! {
+    unsafe extern "C" { fn abort() -> !; }
+    unsafe { abort() }
+}
+
+// ---- objc_msgSend (x86_64 asm) -------------------------------------------
+//
+// Integer-argument dispatch only (Phase 0): save rdi..r9, look up the method
+// for (isa, sel), restore the argument registers and tail-jump to the IMP.
+core::arch::global_asm!(
+    ".text",
+    ".globl objc_msgSend",
+    "objc_msgSend:",
+    "push rdi",
+    "push rsi",
+    "push rdx",
+    "push rcx",
+    "push r8",
+    "push r9",
+    "sub rsp, 8",                // align stack for the call (entry rsp%16==8)
+    "mov rdi, [rdi]",            // isa (class or metaclass)
+    "call dw_objc_lookup",
+    "mov r11, rax",
+    "add rsp, 8",
+    "pop r9",
+    "pop r8",
+    "pop rcx",
+    "pop rdx",
+    "pop rsi",
+    "pop rdi",
+    "jmp r11",
+
+    ".globl objc_msgSendSuper2",
+    "objc_msgSendSuper2:",
+    // rdi = struct objc_super* { receiver, current_class }, rsi = sel
+    "push rdi",
+    "push rsi",
+    "push rdx",
+    "push rcx",
+    "push r8",
+    "push r9",
+    "sub rsp, 8",
+    "mov rax, [rdi + 8]",        // current class
+    "and rax, -8",               // strip Swift class flags
+    "mov rax, [rax + 8]",        // -> superclass
+    "and rax, -8",
+    "mov rdi, rax",
+    "call dw_objc_lookup",
+    "mov r11, rax",
+    "add rsp, 8",
+    "pop r9",
+    "pop r8",
+    "pop rcx",
+    "pop rdx",
+    "pop rsi",
+    "pop rdi",
+    "mov rdi, [rdi]",            // receiver
+    "jmp r11",
+);
+
+/// Mach-O symbol names exported by the ObjC runtime.
+pub fn symbol_table() -> Vec<(&'static str, usize)> {
+    vec![
+        ("_objc_msgSend", objc_msgSend_addr() as usize),
+        ("_objc_msgSendSuper2", objc_msgSendSuper2_addr() as usize),
+        ("_objc_allocWithZone", objc_allocWithZone as *const () as usize),
+        ("_objc_opt_self", objc_opt_self as *const () as usize),
+        ("_objc_retain", objc_retain as *const () as usize),
+        ("_objc_release", objc_release as *const () as usize),
+        ("_objc_retainAutoreleasedReturnValue", objc_retainAutoreleasedReturnValue as *const () as usize),
+        ("_objc_autoreleaseReturnValue", objc_autoreleaseReturnValue as *const () as usize),
+        ("_objc_autorelease", objc_autorelease as *const () as usize),
+        ("_objc_autoreleasePoolPush", objc_autoreleasePoolPush as *const () as usize),
+        ("_objc_autoreleasePoolPop", objc_autoreleasePoolPop as *const () as usize),
+        ("_objc_storeStrong", objc_storeStrong as *const () as usize),
+        ("_objc_retainBlock", objc_retainBlock as *const () as usize),
+        ("_objc_getClass", objc_getClass as *const () as usize),
+        ("_objc_lookUpClass", objc_lookUpClass as *const () as usize),
+        ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),
+        ("_OBJC_METACLASS_$_NSObject", &raw const OBJC_METACLASS_NSOBJECT as *const () as usize),
+        ("__objc_empty_cache", &raw mut __objc_empty_cache as *const () as usize),
+        ("_swift_isaMask", &raw mut swift_isaMask as *const () as usize),
+        ("swift_isaMask", &raw mut swift_isaMask as *const () as usize),
+        ("_$sBOWV", &raw mut BOWV as *const () as usize),
+        ("$sBOWV", &raw mut BOWV as *const () as usize),
+        ("_$ss17_assertionFailure__4file4line5flagss5NeverOs12StaticStringV_A2HSus6UInt32VtF", dw_assertion_failure as *const () as usize),
+        ("_$ss18_fatalErrorMessage__4file4line5flagss5NeverOs12StaticStringV_A2HSus6UInt32VtF", dw_assertion_failure as *const () as usize),
+    ]
+}
+
+extern "C" {
+    fn objc_msgSend();
+    fn objc_msgSendSuper2();
+}
+fn objc_msgSend_addr() -> *const () { objc_msgSend as *const () }
+fn objc_msgSendSuper2_addr() -> *const () { objc_msgSendSuper2 as *const () }

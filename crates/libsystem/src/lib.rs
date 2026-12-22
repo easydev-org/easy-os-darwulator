@@ -64,28 +64,56 @@ extern "C" {
     unsafe { c_write(1, msg.as_ptr(), msg.len()); }
 }
 
+/// Print an integer for Phase 0 tests.
+#[no_mangle] pub extern "C" fn dw_report(v: i32) {
+    let mut buf = [0u8; 32];
+    let n = fmt_i32(v, &mut buf);
+    unsafe { c_write(1, buf.as_ptr(), n); }
+}
+
+fn fmt_i32(v: i32, out: &mut [u8]) -> usize {
+    let mut tmp = [0u8; 12];
+    let mut n = 0usize;
+    let neg = v < 0;
+    let mut x = if neg { (-(v as i64)) as u64 } else { v as u64 };
+    if x == 0 { tmp[0] = b'0'; n = 1; } else {
+        while x > 0 { tmp[n] = b'0' + (x % 10) as u8; x /= 10; n += 1; }
+    }
+    let mut o = 0usize;
+    out[o] = b'd'; o += 1; out[o] = b'w'; o += 1; out[o] = b'_'; o += 1;
+    out[o] = b'r'; o += 1; out[o] = b'e'; o += 1; out[o] = b'p'; o += 1;
+    out[o] = b'o'; o += 1; out[o] = b'r'; o += 1; out[o] = b't'; o += 1;
+    out[o] = b'='; o += 1;
+    if neg { out[o] = b'-'; o += 1; }
+    for i in (0..n).rev() { out[o] = tmp[i]; o += 1; }
+    out[o] = b'\n'; o += 1;
+    o
+}
+
 /// Table of exported Darwin symbols for the loader's resolver.
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
     vec![
-        ("_write", _write as usize),
-        ("_exit", _exit as usize),
-        ("_mmap", _mmap as usize),
-        ("_mprotect", _mprotect as usize),
-        ("_malloc", _malloc as usize),
-        ("_free", _free as usize),
-        ("_calloc", _calloc as usize),
-        ("_realloc", _realloc as usize),
-        ("_memcpy", _memcpy as usize),
-        ("_memmove", _memmove as usize),
-        ("_memset", _memset as usize),
-        ("_memcmp", _memcmp as usize),
-        ("_strlen", _strlen as usize),
-        ("_abort", _abort as usize),
-        ("_getpid", _getpid as usize),
-        ("_clock_gettime", _clock_gettime as usize),
-        ("_sched_yield", _sched_yield as usize),
-        ("_syscall", _syscall as usize),
-        ("dw_print_hello", dw_print_hello as usize),
-        ("_dw_print_hello", dw_print_hello as usize),
+        ("_write", _write as *const () as usize),
+        ("_exit", _exit as *const () as usize),
+        ("_mmap", _mmap as *const () as usize),
+        ("_mprotect", _mprotect as *const () as usize),
+        ("_malloc", _malloc as *const () as usize),
+        ("_free", _free as *const () as usize),
+        ("_calloc", _calloc as *const () as usize),
+        ("_realloc", _realloc as *const () as usize),
+        ("_memcpy", _memcpy as *const () as usize),
+        ("_memmove", _memmove as *const () as usize),
+        ("_memset", _memset as *const () as usize),
+        ("_memcmp", _memcmp as *const () as usize),
+        ("_strlen", _strlen as *const () as usize),
+        ("_abort", _abort as *const () as usize),
+        ("_getpid", _getpid as *const () as usize),
+        ("_clock_gettime", _clock_gettime as *const () as usize),
+        ("_sched_yield", _sched_yield as *const () as usize),
+        ("_syscall", _syscall as *const () as usize),
+        ("dw_print_hello", dw_print_hello as *const () as usize),
+        ("_dw_print_hello", dw_print_hello as *const () as usize),
+        ("_dw_report", dw_report as *const () as usize),
+        ("dw_report", dw_report as *const () as usize),
     ]
 }
