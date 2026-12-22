@@ -140,7 +140,9 @@ timeout "${QEMU_TIMEOUT:-40}" qemu-system-x86_64 -machine "microvm,accel=$ACCEL"
   -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 || true
 tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 cat "$OUT/serial.txt"
-if grep -q "^app=42$" "$OUT/serial.txt" && grep -q "json=darw 7 3 2.5 nested=1" "$OUT/serial.txt"; then
+if [ -n "${EXPECT:-}" ]; then
+  if grep -qF "$EXPECT" "$OUT/serial.txt"; then echo "PHASE1_EASYOS_QEMU_PASS"; else echo "PHASE1_EASYOS_QEMU_FAIL"; exit 1; fi
+elif grep -q "^app=42$" "$OUT/serial.txt" && grep -q "json=darw 7 3 2.5 nested=1" "$OUT/serial.txt"; then
   echo "PHASE1_EASYOS_QEMU_PASS"
 else
   echo "PHASE1_EASYOS_QEMU_FAIL"; exit 1
