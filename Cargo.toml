@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/loader",
+    "crates/libsystem",
+    "crates/objc",
+    "crates/rt",
+]
+
+[profile.release]
+opt-level = 2
+debug = false
+panic = "abort"

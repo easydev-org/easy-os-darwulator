@@ -1,0 +1,1 @@
+/root/easy-os-darwulator/target/release/darwulator-rt: /root/easy-os-darwulator/crates/libsystem/src/lib.rs /root/easy-os-darwulator/crates/loader/src/lib.rs /root/easy-os-darwulator/crates/rt/src/main.rs

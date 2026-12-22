@@ -1,0 +1,297 @@
+//! loader — Mach-O 64-bit (x86_64) parser and in-process mapper for base-linux.
+//!
+//! Phase 0 scope: parse the Mach-O header, LC_SEGMENT_64 / LC_MAIN /
+//! LC_DYLD_CHAINED_FIXUPS / LC_LOAD_DYLIB, map the segments at their vmaddr,
+//! apply chained-fixup rebases, bind imports through a caller-provided symbol
+//! resolver, and return the entry point address.
+
+use std::collections::HashMap;
+
+pub const MH_MAGIC_64: u32 = 0xfeed_facf;
+pub const CPU_TYPE_X86_64: u32 = 0x0100_0007;
+
+pub const LC_SEGMENT_64: u32 = 0x19;
+pub const LC_MAIN: u32 = 0x8000_0028;
+pub const LC_DYLD_CHAINED_FIXUPS: u32 = 0x8000_0034;
+pub const LC_LOAD_DYLIB: u32 = 0x0c;
+
+pub const DYLD_CHAINED_PTR_64: u16 = 2;
+pub const DYLD_CHAINED_PTR_64_OFFSET: u16 = 6;
+pub const DYLD_CHAINED_PTR_START_NONE: u16 = 0xffff;
+pub const DYLD_CHAINED_PTR_START_MULTI: u16 = 0x8000;
+
+#[derive(Debug, Clone)]
+pub struct Segment {
+    pub name: String,
+    pub vmaddr: u64,
+    pub vmsize: u64,
+    pub fileoff: u64,
+    pub filesize: u64,
+    pub initprot: u32,
+}
+
+#[derive(Debug)]
+pub struct MachO {
+    pub segments: Vec<Segment>,
+    pub entryoff: u64,
+    pub entry: Option<u64>,
+    pub chained_fixups: Option<(u64, u64)>, // (dataoff, datasize) file offsets
+    pub dylibs: Vec<String>,
+    pub base: u64,
+}
+
+fn rd32(b: &[u8], o: usize) -> u32 { u32::from_le_bytes([b[o], b[o+1], b[o+2], b[o+3]]) }
+fn rd64(b: &[u8], o: usize) -> u64 {
+    let mut a = [0u8; 8];
+    a.copy_from_slice(&b[o..o+8]);
+    u64::from_le_bytes(a)
+}
+fn rd16(b: &[u8], o: usize) -> u16 { u16::from_le_bytes([b[o], b[o+1]]) }
+
+fn cstr(b: &[u8], o: usize) -> String {
+    let end = b[o..].iter().position(|&c| c == 0).map(|n| o + n).unwrap_or(b.len());
+    String::from_utf8_lossy(&b[o..end]).into_owned()
+}
+
+pub fn parse(file: &[u8]) -> Result<MachO, String> {
+    if file.len() < 32 { return Err("file too small".into()); }
+    let magic = rd32(file, 0);
+    if magic != MH_MAGIC_64 { return Err(format!("bad magic {magic:#x} (want MH_MAGIC_64)")); }
+    let cputype = rd32(file, 4);
+    if cputype != CPU_TYPE_X86_64 { return Err(format!("unsupported cputype {cputype:#x}")); }
+    let ncmds = rd32(file, 16) as usize;
+    let sizeofcmds = rd32(file, 20) as usize;
+    let mut off = 32usize;
+    let end = (32 + sizeofcmds).min(file.len());
+    let mut segments = Vec::new();
+    let mut entryoff = 0u64;
+    let mut entry = None;
+    let mut chained_fixups = None;
+    let mut dylibs = Vec::new();
+    let mut base = u64::MAX;
+
+    for _ in 0..ncmds {
+        if off + 8 > end { break; }
+        let cmd = rd32(file, off);
+        let cmdsize = rd32(file, off + 4) as usize;
+        if cmdsize < 8 || off + cmdsize > file.len() { return Err("bad load command".into()); }
+        match cmd {
+            LC_SEGMENT_64 => {
+                if cmdsize < 72 { return Err("short segment".into()); }
+                let name = cstr(&file[off + 8..off + 24], 0);
+                let vmaddr = rd64(file, off + 24);
+                let vmsize = rd64(file, off + 32);
+                let fileoff = rd64(file, off + 40);
+                let filesize = rd64(file, off + 48);
+                let initprot = rd32(file, off + 60);
+                if name != "__PAGEZERO" && vmaddr < base { base = vmaddr; }
+                segments.push(Segment { name, vmaddr, vmsize, fileoff, filesize, initprot });
+            }
+            LC_MAIN => {
+                entryoff = rd64(file, off + 8);
+            }
+            LC_DYLD_CHAINED_FIXUPS => {
+                chained_fixups = Some((rd32(file, off + 8) as u64, rd32(file, off + 12) as u64));
+            }
+            LC_LOAD_DYLIB => {
+                let name_off = rd32(file, off + 8) as usize;
+                if off + name_off < file.len() { dylibs.push(cstr(file, off + name_off)); }
+            }
+            _ => {}
+        }
+        off += cmdsize;
+    }
+    if base == u64::MAX { base = 0; }
+    if entry.is_none() && entryoff != 0 {
+        // LC_MAIN entryoff is relative to the image base (__TEXT vmaddr).
+        if let Some(text) = segments.iter().find(|s| s.name == "__TEXT") {
+            entry = Some(text.vmaddr + entryoff);
+        }
+    }
+    Ok(MachO { segments, entryoff, entry, chained_fixups, dylibs, base })
+}
+
+extern "C" {
+    fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
+    fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32;
+    fn memcpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8;
+}
+const PROT_READ: i32 = 1;
+const PROT_WRITE: i32 = 2;
+const PROT_EXEC: i32 = 4;
+const MAP_PRIVATE: i32 = 2;
+const MAP_ANONYMOUS: i32 = 0x20;
+const MAP_FIXED: i32 = 0x10;
+
+/// Parse chained imports: returns (lib_ordinal, weak_import, symbol name).
+fn chained_imports(file: &[u8], dataoff: usize, datasize: usize) -> Result<Vec<(i32, bool, String)>, String> {
+    let d = &file[dataoff..dataoff + datasize];
+    if d.len() < 28 { return Err("fixups too small".into()); }
+    let imports_offset = rd32(d, 8) as usize;
+    let symbols_offset = rd32(d, 12) as usize;
+    let imports_count = rd32(d, 16) as usize;
+    let imports_format = rd32(d, 20);
+    let mut out = Vec::new();
+    for i in 0..imports_count {
+        let (lib_ordinal, weak, name_offset) = match imports_format {
+            1 => { // DYLD_CHAINED_IMPORT
+                let v = rd32(d, imports_offset + i * 4);
+                (((v & 0xff) as i32) as i8 as i32, (v >> 8) & 1 != 0, ((v >> 9) & 0x7f_ffff) as usize)
+            }
+            2 => { // DYLD_CHAINED_IMPORT_ADDEND
+                let v = rd32(d, imports_offset + i * 8);
+                (((v & 0xff) as i32) as i8 as i32, (v >> 8) & 1 != 0, ((v >> 9) & 0x7f_ffff) as usize)
+            }
+            3 => { // DYLD_CHAINED_IMPORT_ADDEND64
+                let v = rd64(d, imports_offset + i * 16);
+                (((v & 0xffff) as i32) as i16 as i32, (v >> 16) & 1 != 0, ((v >> 17) & 0x7fff_ffff) as usize)
+            }
+            other => return Err(format!("unsupported imports_format {other}")),
+        };
+        let name = cstr(d, symbols_offset + name_offset);
+        out.push((lib_ordinal, weak, name));
+    }
+    Ok(out)
+}
+
+fn prot_of(initprot: u32) -> i32 {
+    let mut p = 0;
+    if initprot & 1 != 0 { p |= PROT_READ; }
+    if initprot & 2 != 0 { p |= PROT_WRITE; }
+    if initprot & 4 != 0 { p |= PROT_EXEC; }
+    p
+}
+
+/// A loaded image in the current process (base-linux backend).
+pub struct Image {
+    pub macho: MachO,
+    pub mapped: Vec<(u64, u64)>, // (addr, len)
+}
+
+/// Map the image at its preferred vmaddr and bind imports using `resolve`.
+/// `resolve(symbol)` returns the address of the symbol, or None.
+pub fn load_in_process(
+    file: &[u8],
+    resolve: &dyn Fn(&str) -> Option<u64>,
+) -> Result<Image, String> {
+    let m = parse(file)?;
+    let mut mapped = Vec::new();
+    for seg in &m.segments {
+        if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
+        let len = seg.vmsize as usize;
+        let p = unsafe {
+            mmap(seg.vmaddr as *mut u8, len, PROT_READ | PROT_WRITE,
+                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0)
+        };
+        if p == usize::MAX as *mut u8 || p as u64 != seg.vmaddr {
+            return Err(format!("mmap {} at {:#x} len {:#x} failed", seg.name, seg.vmaddr, len));
+        }
+        let fsz = seg.filesize.min(seg.vmsize) as usize;
+        if fsz > 0 {
+            unsafe {
+                memcpy(seg.vmaddr as *mut u8, file[seg.fileoff as usize..].as_ptr(), fsz);
+            }
+        }
+        mapped.push((seg.vmaddr, len as u64));
+    }
+
+    // Apply chained fixups: rebase internal pointers and bind imports.
+    if let Some((dataoff, datasize)) = m.chained_fixups {
+        let (doff, dsize) = (dataoff as usize, datasize as usize);
+        let d = &file[doff..doff + dsize];
+        let starts_offset = rd32(d, 4) as usize;
+        let imports = chained_imports(file, doff, dsize)?;
+        let seg_count = rd32(d, starts_offset) as usize;
+        for si in 0..seg_count {
+            // seg_offset[] entries are offsets from the start of the
+            // dyld_chained_starts_in_image struct (starts_offset).
+            let seg_info_rel = rd32(d, starts_offset + 4 + si * 4) as usize;
+            if seg_info_rel == 0 { continue; }
+            let seg_info_off = starts_offset + seg_info_rel;
+            let s = &d[seg_info_off..];
+            let size = rd32(s, 0);
+            let page_size = rd16(s, 4) as u64;
+            let pointer_format = rd16(s, 6);
+            let segment_offset = rd64(s, 8);
+            // struct dyld_chained_starts_in_segment: size@0, page_size@4,
+            // pointer_format@6, segment_offset@8, max_valid_pointer@16,
+            // page_count@20, page_start[]@22.
+            let page_count = rd16(s, 20) as usize;
+            if size == 0 { continue; }
+            if pointer_format != DYLD_CHAINED_PTR_64 && pointer_format != DYLD_CHAINED_PTR_64_OFFSET {
+                return Err(format!("unsupported chained pointer_format {pointer_format}"));
+            }
+            for pi in 0..page_count {
+                let page_start = rd16(s, 22 + pi * 2);
+                if page_start == DYLD_CHAINED_PTR_START_NONE { continue; }
+                // MULTI: a list of chained starts at the end of the page_start array.
+                let mut starts = Vec::new();
+                if page_start & DYLD_CHAINED_PTR_START_MULTI != 0 {
+                    let idx = (page_start & !DYLD_CHAINED_PTR_START_MULTI) as usize;
+                    loop {
+                        let v = rd16(s, 22 + idx * 2);
+                        if v == DYLD_CHAINED_PTR_START_NONE { break; }
+                        starts.push(v);
+                        if starts.len() > 1024 { break; }
+                    }
+                } else {
+                    starts.push(page_start);
+                }
+                for st in starts {
+                    let mut offset = st as u64;
+                    let page_va = m.base + segment_offset + pi as u64 * page_size;
+                    loop {
+                        if offset + 8 > page_size { break; }
+                        let loc = (page_va + offset) as *mut u64;
+                        let raw = unsafe { loc.read() };
+                        let next = (raw >> 51) & 0xfff;
+                        if raw >> 63 != 0 {
+                            // bind
+                            let ordinal = (raw & 0x00ff_ffff) as usize;
+                            let addend = ((raw >> 24) & 0xff) as i64;
+                            let (_, _, name) = imports.get(ordinal).ok_or_else(|| format!("bad import ordinal {ordinal}"))?;
+                            let addr = resolve(name).ok_or_else(|| format!("unresolved symbol {name}"))?;
+                            unsafe { loc.write((addr as i64 + addend) as u64); }
+                        } else {
+                            // rebase (no slide in base-linux: add nothing)
+                            let target = raw & 0x0000_0fff_ffff_ffff;
+                            unsafe { loc.write(target); }
+                        }
+                        if next == 0 { break; }
+                        offset += next * 4;
+                    }
+                }
+            }
+        }
+    }
+
+    // Apply final protections.
+    for seg in &m.segments {
+        if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
+        let p = prot_of(seg.initprot);
+        unsafe { mprotect(seg.vmaddr as *mut u8, seg.vmsize as usize, p); }
+    }
+    Ok(Image { macho: m, mapped })
+}
+
+/// Run the image: call its entry point (LC_MAIN) and return its return value.
+pub fn run_in_process(img: &Image) -> i64 {
+    let entry = img.macho.entry.expect("no entry point");
+    let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
+    f()
+}
+
+/// Symbol table helper for building a resolver from a name->addr map.
+pub fn resolver<'a>(syms: &'a HashMap<String, u64>) -> impl Fn(&str) -> Option<u64> + 'a {
+    move |name: &str| {
+        if let Some(&a) = syms.get(name) { return Some(a); }
+        // Mach-O C symbols have a leading underscore; also try without it.
+        if let Some(rest) = name.strip_prefix('_') {
+            if let Some(&a) = syms.get(rest) { return Some(a); }
+        } else {
+            let with = format!("_{name}");
+            if let Some(&a) = syms.get(&with) { return Some(a); }
+        }
+        None
+    }
+}

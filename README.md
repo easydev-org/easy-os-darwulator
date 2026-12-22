@@ -1,0 +1,44 @@
+# easy-os-darwulator
+
+Darwin (macOS x86_64, macOS 26 / Darwin 25) compatibility layer for easyos zones:
+a Rust + Swift reimplementation of the Darwin user-space ABI (Mach-O loader/dyld,
+libSystem, ObjC runtime, CoreFoundation, Foundation, AppKit, SwiftUI, Metal with a
+Metal→Vulkan translator).
+
+* **Scope**: `x86_64-apple-macosx26.x` only (no Apple silicon / arm64).
+* **No C/ObjC sources of our own**: system/runtime/graphics layers are Rust;
+  Darwin API surfaces (NS*, AppKit, SwiftUI, Metal ObjC classes) are Swift using
+  `@objc`; C ABI symbols are exported from Rust and headers are generated.
+* **No reuse of PureDarwin**: PureDarwin is used only as a read-only reference.
+  Upstream Swift toolchain/runtime (swiftlang, Apache-2.0) and LLVM/SPIR-V/Vulkan
+  tooling are build dependencies.
+* **Backends**: `base-linux` (development/CI: run the Mach-O guest as a Linux
+  process) and `easyos` (`darwinserver` in a zone, the production target).
+
+## Layout
+
+```
+crates/loader      Mach-O parser, segment mapper, chained-fixup rebaser, dyld-style binding
+crates/libsystem   Darwin libc ABI on top of a PlatformBackend (write/mmap/pthread/...)
+crates/objc        objc4 ABI runtime (objc_msgSend, classes, selectors, ARC)
+crates/rt          guest runtime + doorbell/trap glue (easyos supervisor later)
+swift/             Swift modules (NS*/AppKit/SwiftUI/Metal ObjC surfaces)
+tests/hello        Phase 0: Swift -> x86_64 Mach-O -> run via our loader
+tests/abi          ABI contract checks against Apple SDK metadata
+tools/sdkgen       generates our MacOSX.sdk (headers/modulemaps/tbd) from Rust exports
+docs/              plan, status, findings
+```
+
+## Status
+
+Phase 0 in progress: a Swift-compiled `x86_64-apple-macosx26.0` Mach-O `hello`
+(LC_MAIN, chained fixups, LC_LOAD_DYLIB) runs under `crates/loader` + a minimal
+Rust libSystem on Linux.
+
+## Phase 0 status (2026-12-22)
+
+`tests/hello/run.sh` → `PHASE0_PASS`: a Swift-compiled `x86_64-apple-macosx26.0`
+Mach-O (`hello.swift.macho`, built with `swiftc -parse-as-library -parse-stdlib
+-nostdimport`, linked with `ld64.lld`) runs under `crates/loader` (Mach-O parse,
+segment mapping, `LC_DYLD_CHAINED_FIXUPS` rebase/bind, `LC_MAIN`) with our Rust
+`crates/libsystem` exporting the `dw_print_hello` symbol.
