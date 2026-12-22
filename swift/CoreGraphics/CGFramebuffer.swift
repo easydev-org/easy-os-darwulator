@@ -21,6 +21,19 @@ public final class CGFramebuffer {
     public let lineLength: Int
     public let bitsPerPixel: Int
     public var path: String
+    /// When true, `present`/`presentPixels` only draw into the offscreen back
+    /// buffer; call `swap()` to blit the dirty region to the device.
+    public var doubleBuffered: Bool = false
+    /// Offscreen back buffer (device pixel format, `lineLength * height` bytes).
+    public private(set) var backBuffer: [UInt8] = []
+    /// Dirty region accumulated since the last swap (x, y, w, h).
+    public private(set) var dirtyX: Int = 0
+    public private(set) var dirtyY: Int = 0
+    public private(set) var dirtyW: Int = 0
+    public private(set) var dirtyH: Int = 0
+    /// Number of bytes written to the device by the last swap (dirty rect).
+    public private(set) var lastSwapBytes: Int = 0
+    public private(set) var swapCount: Int = 0
 
     public init?(path: String) {
         var w: Int32 = 0, h: Int32 = 0, line: Int32 = 0, bpp: Int32 = 32
@@ -34,9 +47,47 @@ public final class CGFramebuffer {
         self.lineLength = Int(line)
         self.bitsPerPixel = Int(bpp)
         self.path = path
+        self.backBuffer = [UInt8](repeating: 0, count: max(0, Int(line) * Int(h)))
     }
 
     deinit { _ = _dwFbClose(fd) }
+
+    /// Mark a rectangle as dirty in the back buffer.
+    private func markDirty(_ x: Int, _ y: Int, _ w: Int, _ h: Int) {
+        if w <= 0 || h <= 0 { return }
+        if dirtyW == 0 || dirtyH == 0 {
+            dirtyX = x; dirtyY = y; dirtyW = w; dirtyH = h
+        } else {
+            let x0 = min(dirtyX, x), y0 = min(dirtyY, y)
+            let x1 = max(dirtyX + dirtyW, x + w), y1 = max(dirtyY + dirtyH, y + h)
+            dirtyX = x0; dirtyY = y0; dirtyW = x1 - x0; dirtyH = y1 - y0
+        }
+    }
+
+    /// Blit the dirty region of the back buffer to the device (swap).
+    @discardableResult
+    public func swap() -> Bool {
+        if dirtyW <= 0 || dirtyH <= 0 { return true }
+        let bppBytes = max(1, bitsPerPixel / 8)
+        var ok = true
+        var written = 0
+        var yy = dirtyY
+        while yy < dirtyY + dirtyH {
+            if yy < 0 || yy >= height { yy += 1; continue }
+            let rowStart = yy * lineLength + dirtyX * bppBytes
+            let rowLen = dirtyW * bppBytes
+            if rowStart < 0 || rowStart + rowLen > backBuffer.count { yy += 1; continue }
+            let n = backBuffer.withUnsafeBufferPointer { buf in
+                _dwFbPwrite(fd, buf.baseAddress! + rowStart, rowLen, Int64(rowStart))
+            }
+            if n != Int64(rowLen) { ok = false } else { written += rowLen }
+            yy += 1
+        }
+        lastSwapBytes = written
+        dirtyW = 0; dirtyH = 0; dirtyX = 0; dirtyY = 0
+        swapCount += 1
+        return ok
+    }
 
     /// Blit a CGContext's rasterized pixels to the framebuffer. The context
     /// is clipped (or scaled 1:1) to the framebuffer size. `flipY` flips the
@@ -53,15 +104,15 @@ public final class CGFramebuffer {
     @discardableResult
     public func presentPixels(_ rgba: [UInt8], srcWidth: Int, srcHeight: Int, flipY: Bool = true, x: Int = 0, y: Int = 0) -> Bool {
         let bppBytes = max(1, bitsPerPixel / 8)
-        let outW = min(width, srcWidth)
-        let outH = min(height, srcHeight)
-        if outW <= 0 || outH <= 0 { return false }
-        var row = [UInt8](repeating: 0, count: lineLength)
-        var ok = true
+        let outW = min(width - x, srcWidth)
+        let outH = min(height - y, srcHeight)
+        if outW <= 0 || outH <= 0 || x < 0 || y < 0 { return false }
+        // Composite the source rows into the back buffer.
         var yy = 0
         while yy < outH {
-            let srcRow = flipY ? (outH - 1 - yy) : yy
+            let srcRow = flipY ? (srcHeight - 1 - yy) : yy
             let srcBase = (srcRow * srcWidth) * 4
+            let dstRow = y + yy
             var xx = 0
             while xx < outW {
                 let i = srcBase + xx * 4
@@ -70,25 +121,24 @@ public final class CGFramebuffer {
                 let ar = UInt8((Int(r) * Int(a) + 127) / 255)
                 let ag = UInt8((Int(g) * Int(a) + 127) / 255)
                 let ab = UInt8((Int(b) * Int(a) + 127) / 255)
-                let o = xx * bppBytes
-                if bppBytes >= 4 {
-                    row[o] = ab; row[o + 1] = ag; row[o + 2] = ar; row[o + 3] = 0xFF
-                } else if bppBytes == 3 {
-                    row[o] = ab; row[o + 1] = ag; row[o + 2] = ar
-                } else if bppBytes == 2 {
-                    let v = (UInt16(ar >> 3) << 11) | (UInt16(ag >> 2) << 5) | UInt16(ab >> 3)
-                    row[o] = UInt8(v & 0xFF); row[o + 1] = UInt8(v >> 8)
+                let o = dstRow * lineLength + (x + xx) * bppBytes
+                if o + bppBytes <= backBuffer.count {
+                    if bppBytes >= 4 {
+                        backBuffer[o] = ab; backBuffer[o + 1] = ag; backBuffer[o + 2] = ar; backBuffer[o + 3] = 0xFF
+                    } else if bppBytes == 3 {
+                        backBuffer[o] = ab; backBuffer[o + 1] = ag; backBuffer[o + 2] = ar
+                    } else if bppBytes == 2 {
+                        let v = (UInt16(ar >> 3) << 11) | (UInt16(ag >> 2) << 5) | UInt16(ab >> 3)
+                        backBuffer[o] = UInt8(v & 0xFF); backBuffer[o + 1] = UInt8(v >> 8)
+                    }
                 }
                 xx += 1
             }
-            let dstRow = y + yy
-            if dstRow < 0 || dstRow >= height { yy += 1; continue }
-            let off = Int64(dstRow * lineLength + x * bppBytes)
-            let n = _dwFbPwrite(fd, row, outW * bppBytes, off)
-            if n != Int64(outW * bppBytes) { ok = false }
             yy += 1
         }
-        return ok
+        markDirty(x, y, outW, outH)
+        if doubleBuffered { return true }
+        return swap()
     }
 
     /// Read back one pixel (for verification).

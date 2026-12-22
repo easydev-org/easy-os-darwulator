@@ -279,3 +279,18 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   for this milestone were verified with a pinned kernel built from `d2f2ed6`
   (`/tmp/kernel_pin`) and easyrt `42f81be` (`/tmp/easyrt_head`), passed via
   `EASY_KERNEL=` / `EASYRT=`.
+
+## P11 follow-up — double-buffered /dev/fb0 (DONE)
+- `CGFramebuffer` now owns an offscreen back buffer (`backBuffer` of
+  `lineLength * height` bytes) and a dirty rectangle. `presentPixels` composites
+  into the back buffer and marks the dirty rect; when `doubleBuffered` is true
+  it only updates the back buffer (device unchanged until `swap()`); `swap()`
+  writes only the dirty rows via `dw_fb_pwrite` and records `lastSwapBytes` /
+  `swapCount`. `present` gained `x`/`y` offset support for partial updates.
+- Host E2E `tests/ui/fb.swift` + `run_fb.sh`:
+  `dbuf=pending=true unchanged=true dirty=200x140` (device untouched before
+  swap), `dbuf2=swap=true magenta=255,0,255 swaps=3 bytes=112000`,
+  `dbuf3=corner=0,255,255 other=255,0,255 bytes=800 full=112000` (dirty-rect
+  swap only writes the 20x10 region) -> `PHASE6_FB_PASS`; easyos
+  `run_fb.sh`, `matrix.sh fb ui ui2`, `run_display.sh`,
+  `run_input_fb.sh` all PASS (verified with pinned kernel/easyrt).

@@ -92,6 +92,33 @@ struct FBTest {
         let ok2 = fb.present(snap, flipY: true, x: 0, y: 0)
         let c2 = fb.readPixel(x: 30, y: 30)
         print("fb_appkit=\(ok2) \(c2.r),\(c2.g),\(c2.b)")
+        // 5. Double-buffered presentation: draw to the back buffer only, verify
+        //    the device still has the old frame, then swap the dirty rect.
+        let before = fb.readPixel(x: 100, y: 100)
+        let blank = CGContext(width: w, height: h)
+        blank.setFillColor(CGColor(red: 1, green: 0, blue: 1, alpha: 1))
+        blank.fill(CGRect(x: 0, y: 0, width: CGFloat(w), height: CGFloat(h)))
+        fb.doubleBuffered = true
+        let okBuf = fb.present(blank, flipY: true)
+        let pending = fb.readPixel(x: 100, y: 100)
+        print("dbuf=pending=\(okBuf) unchanged=\(pending.r == before.r && pending.g == before.g && pending.b == before.b) dirty=\(fb.dirtyW)x\(fb.dirtyH)")
+        let okSwap = fb.swap()
+        let afterSwap = fb.readPixel(x: 100, y: 100)
+        print("dbuf2=swap=\(okSwap) magenta=\(afterSwap.r),\(afterSwap.g),\(afterSwap.b) swaps=\(fb.swapCount) bytes=\(fb.lastSwapBytes)")
+        // dirty-rect swap: only a small corner changes
+        // Preserve the existing back buffer: draw a 20x10 cyan rect in a
+        // 20x10 context and present it at (10, 10) without clearing the rest.
+        let small = CGContext(width: 20, height: 10)
+        small.setFillColor(CGColor(red: 0, green: 1, blue: 1, alpha: 1))
+        small.fill(CGRect(x: 0, y: 0, width: 20, height: 10))
+        _ = fb.present(small, flipY: true, x: 10, y: 10)
+        _ = fb.swap()
+        let dcorner = fb.readPixel(x: 12, y: 12)
+        let other = fb.readPixel(x: 100, y: 100)
+        print("dbuf3=corner=\(dcorner.r),\(dcorner.g),\(dcorner.b) other=\(other.r),\(other.g),\(other.b) bytes=\(fb.lastSwapBytes) full=\(fb.width * fb.height * 4)")
+        // Restore the SwiftUI frame on the device (display probe expects it).
+        fb.doubleBuffered = false
+        _ = fb.present(ctx, flipY: true)
         print("FB_TEST_DONE")
     }
 }

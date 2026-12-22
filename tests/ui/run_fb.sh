@@ -19,6 +19,9 @@ present=true
 read_corner=26,51,102
 fb_swatches=red:true green:true
 fb_appkit=true 0,255,0
+dbuf=pending=true unchanged=true dirty=200x140
+dbuf2=swap=true magenta=255,0,255 swaps=3 bytes=112000
+dbuf3=corner=0,255,255 other=255,0,255 bytes=800 full=112000
 FB_TEST_DONE
 EXP
 )"
