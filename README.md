@@ -500,3 +500,18 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `tests/foundation/swiftcast/run.sh` -> `PHASE1_SWIFTCAST_PASS`.
   All test `run.sh` scripts now wrap `darwulator-rt` in `timeout 20` as a
   hang guard. `tests/run_all.sh`: 45 tests.
+
+* **P1 Foundation completion: PropertyList coders, predicate expressions, number format styles**:
+  `PropertyListEncoder` / `PropertyListDecoder` (Codable over XML and binary
+  plist; primitives, arrays, dictionaries, enums, nested structs, bad-input
+  errors). Rust CoreFoundation dates are now real CFDate objects
+  (`CF_TYPE_DATE = 9`) with XML + bplist00 round-trip (`<date>` ISO-8601,
+  `0x33` marker); binary plist null/bool markers fixed to Apple's layout
+  (`0x00` null, `0x08` false, `0x09` true). `NSExpression`
+  (constant/keyPath/variable/function + evaluator), `NSComparisonPredicate`
+  (comparison operators/options), `NSBlockPredicate`, integrated with
+  `NSCompoundPredicate`; Swift `IntegerFormatStyle` and
+  `FloatingPointFormatStyle` (`grouping`, `precision(.fractionLength)`,
+  `locale`) with `Int`/`Int64`/`Double.formatted()`. Test:
+  `tests/foundation/plcodable/run.sh` -> `PHASE1_PLCODABLE_PASS`.
+  `tests/run_all.sh`: 46 tests.

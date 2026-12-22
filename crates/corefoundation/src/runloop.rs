@@ -19,10 +19,16 @@ const CF_EPOCH_OFFSET: f64 = 978_307_200.0;
 }
 
 #[no_mangle] pub extern "C" fn CFDateCreate(_alloc: *const c_void, t: f64) -> *mut c_void {
-    Box::into_raw(Box::new(t)) as *mut c_void
+    crate::alloc_typed(crate::CF_TYPE_DATE, crate::Obj::Date(t))
 }
 #[no_mangle] pub extern "C" fn CFDateGetAbsoluteTime(d: *const c_void) -> f64 {
-    if d.is_null() { 0.0 } else { unsafe { *(d as *const f64) } }
+    if d.is_null() { return 0.0; }
+    if crate::CFGetTypeID(d) == crate::CF_TYPE_DATE {
+        if let Some(o) = unsafe { crate::obj_of(d) } {
+            if let crate::Obj::Date(t) = o.obj { return t; }
+        }
+    }
+    0.0
 }
 #[no_mangle] pub extern "C" fn CFDateGetTimeIntervalSinceDate(a: *const c_void, b: *const c_void) -> f64 {
     CFDateGetAbsoluteTime(a) - CFDateGetAbsoluteTime(b)

@@ -25,6 +25,7 @@ pub const CF_TYPE_NUMBER: u64 = 4;
 pub const CF_TYPE_BOOLEAN: u64 = 5;
 pub const CF_TYPE_NULL: u64 = 6;
 pub const CF_TYPE_DATA: u64 = 7;
+pub const CF_TYPE_DATE: u64 = 9;
 
 #[repr(C)]
 pub(crate) struct Header {
@@ -40,6 +41,7 @@ pub(crate) enum Obj {
     Boolean(bool),
     Null,
     Data(Vec<u8>),
+    Date(f64),
     Url(format::Url),
 }
 
@@ -75,7 +77,7 @@ fn type_id_of(p: *const c_void) -> u64 {
 fn is_cfobject(p: *const c_void) -> bool {
     if p.is_null() { return false; }
     let t = type_id_of(p);
-    (1..=8).contains(&t) && unsafe { (*obj_of(p).unwrap()).hdr.rc.load(Ordering::Relaxed) } > 0
+    (1..=9).contains(&t) && unsafe { (*obj_of(p).unwrap()).hdr.rc.load(Ordering::Relaxed) } > 0
 }
 
 // ---- lifetime ------------------------------------------------------------
@@ -116,6 +118,7 @@ fn is_cfobject(p: *const c_void) -> bool {
 #[no_mangle] pub extern "C" fn CFBooleanGetTypeID() -> u64 { CF_TYPE_BOOLEAN }
 #[no_mangle] pub extern "C" fn CFNullGetTypeID() -> u64 { CF_TYPE_NULL }
 #[no_mangle] pub extern "C" fn CFDataGetTypeID() -> u64 { CF_TYPE_DATA }
+#[no_mangle] pub extern "C" fn CFDateGetTypeID() -> u64 { CF_TYPE_DATE }
 
 // ---- CFString ------------------------------------------------------------
 
@@ -593,6 +596,7 @@ fn desc(p: *const c_void) -> String {
         Obj::Boolean(b) => format!("<CFBoolean 0x{:x}>{{value = {}}}", p as usize, b),
         Obj::Null => "null".to_string(),
         Obj::Data(v) => format!("<CFData 0x{:x}>{{length = {}}}", p as usize, v.len()),
+        Obj::Date(t) => format!("<CFDate 0x{:x}>{{absolute-time = {}}}", p as usize, t),
         Obj::Url(u) => format!("<CFURL 0x{:x}>{{path = {}}}", p as usize, String::from_utf8_lossy(&u.bytes)),
     }
 }
@@ -700,7 +704,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     f!(
         CFRetain, CFRelease, CFGetRetainCount, CFGetTypeID,
         CFStringGetTypeID, CFArrayGetTypeID, CFDictionaryGetTypeID, CFNumberGetTypeID,
-        CFBooleanGetTypeID, CFNullGetTypeID, CFDataGetTypeID,
+        CFBooleanGetTypeID, CFNullGetTypeID, CFDataGetTypeID, CFDateGetTypeID,
         CFStringCreateWithCString, CFStringCreateWithBytes, CFStringCreateWithSubstring,
         CFStringGetLength, CFStringGetCString, CFStringGetCStringPtr, CFStringGetCharactersPtr,
         CFStringGetCharacters, CFStringGetMaximumSizeForEncoding, CFStringCompare,

@@ -13,13 +13,66 @@ use crate::{str_obj, obj_of, str_bytes, Obj, CFRetain, CFRelease,
             CFDictionaryGetCount, CFDictionaryGetKeysAndValues,
             CFNumberCreate, CFDataCreate, CFBooleanGetValue, CFGetTypeID, CFNumberGetValue,
             kCFBooleanTrue, kCFBooleanFalse, CF_TYPE_STRING, CF_TYPE_ARRAY, CF_TYPE_DICTIONARY,
-            CF_TYPE_NUMBER, CF_TYPE_BOOLEAN, CF_TYPE_NULL, CF_TYPE_DATA};
+            CF_TYPE_NUMBER, CF_TYPE_BOOLEAN, CF_TYPE_NULL, CF_TYPE_DATA, CF_TYPE_DATE};
 
 #[repr(C)]
 struct XmlPlistTag {
     _unused: u8,
 }
 
+
+/// Days since 1970-01-01 from civil date (Howard Hinnant's algorithm).
+fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = if y >= 0 { y } else { y - 399 } / 400;
+    let yoe = y - era * 400;
+    let mp = if m > 2 { m - 3 } else { m + 9 };
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146097 + doe - 719468
+}
+
+/// Civil date from days since 1970-01-01.
+fn civil_from_days(z: i64) -> (i64, i64, i64) {
+    let z = z + 719468;
+    let era = if z >= 0 { z } else { z - 146096 } / 146097;
+    let doe = z - era * 146097;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    (if m <= 2 { y + 1 } else { y }, m, d)
+}
+
+/// Parse "YYYY-MM-DDTHH:MM:SSZ" (also without Z or with fractional seconds).
+fn parse_iso_date(s: &str) -> Option<f64> {
+    let t = s.trim().trim_end_matches('Z');
+    let parts: Vec<&str> = t.split(|c| c == '-' || c == 'T' || c == ':').collect();
+    if parts.len() < 3 { return None; }
+    let y: i64 = parts[0].parse().ok()?;
+    let mo: i64 = parts[1].parse().ok()?;
+    let d: i64 = parts[2].parse().ok()?;
+    if parts.len() == 3 {
+        // date-only form
+        return Some((days_from_civil(y, mo, d) * 86400) as f64);
+    }
+    let h: i64 = parts[3].parse().ok()?;
+    let mi: i64 = parts[4].parse().ok()?;
+    let sec_str = parts[5].split('.').next().unwrap_or("0");
+    let se: i64 = sec_str.parse().unwrap_or(0);
+    Some((days_from_civil(y, mo, d) * 86400 + h * 3600 + mi * 60 + se) as f64)
+}
+
+/// Format seconds since 1970 as "YYYY-MM-DDTHH:MM:SSZ".
+fn format_iso_date(t: f64) -> String {
+    let secs = t.floor() as i64;
+    let days = secs.div_euclid(86400);
+    let rem = secs.rem_euclid(86400);
+    let (y, m, d) = civil_from_days(days);
+    format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}Z", y, m, d, rem / 3600, (rem % 3600) / 60, rem % 60)
+}
 // ---- tiny XML parser -----------------------------------------------------
 
 struct XmlNode {
@@ -227,9 +280,8 @@ fn node_to_cf(node: &XmlNode) -> *mut c_void {
             CFDataCreate(std::ptr::null(), bytes.as_ptr(), bytes.len() as isize)
         }
         "date" => {
-            // Store as a CFString (ISO 8601) in Phase 1; CFDate round-trip not
-            // required by tests yet.
-            str_obj(node.text.trim().as_bytes().to_vec())
+            let t = parse_iso_date(&node.text).unwrap_or(0.0);
+            crate::runloop::CFDateCreate(std::ptr::null(), t)
         }
         _ => str_obj(Vec::new()),
     }
@@ -283,9 +335,10 @@ impl<'a> BPList<'a> {
         let mut p = off + 1;
         match marker >> 4 {
             0x0 => match marker & 0xF {
-                0x0 => unsafe { CFRetain(kCFBooleanFalse) as *mut c_void },
-                0x8 => unsafe { CFRetain(kCFBooleanTrue) as *mut c_void },
-                0x9 => unsafe { CFRetain(crate::kCFNull) as *mut c_void },
+                // Apple bplist: 0x00 null, 0x08 false, 0x09 true.
+                0x0 => unsafe { CFRetain(crate::kCFNull) as *mut c_void },
+                0x8 => unsafe { CFRetain(kCFBooleanFalse) as *mut c_void },
+                0x9 => unsafe { CFRetain(kCFBooleanTrue) as *mut c_void },
                 _ => std::ptr::null_mut(),
             },
             0x1 => {
@@ -454,6 +507,14 @@ fn bplist_add(out: &mut BOut, p: *const c_void) -> Option<u64> {
             out.objs.push(o);
             Some(idx as u64)
         }
+        CF_TYPE_DATE => {
+            let t = crate::runloop::CFDateGetAbsoluteTime(p);
+            let idx = out.objs.len();
+            let mut o = vec![0x33];
+            o.extend_from_slice(&t.to_bits().to_be_bytes());
+            out.objs.push(o);
+            Some(idx as u64)
+        }
         CF_TYPE_ARRAY => {
             // reserve slot first so refs can be backpatched
             let idx = out.objs.len();
@@ -610,6 +671,10 @@ fn emit_cf(p: *const c_void, out: &mut String, depth: usize) {
                 out.push_str(&base64_encode(v));
                 out.push_str("</data>\n");
             }
+        }
+        CF_TYPE_DATE => {
+            let t = crate::runloop::CFDateGetAbsoluteTime(p);
+            out.push_str(&format!("<date>{}</date>\n", format_iso_date(t)));
         }
         CF_TYPE_ARRAY => {
             out.push_str("<array>\n");

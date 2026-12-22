@@ -291,6 +291,7 @@ fn serialize_into(p: *const c_void, out: &mut String) -> bool {
             out.push('}');
             true
         }
+        Obj::Date(_) => { out.push_str("null"); true }
         Obj::Url(u) => {
             let s = String::from_utf8_lossy(&u.bytes);
             escape_into(s.as_bytes(), out);

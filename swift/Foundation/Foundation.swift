@@ -36,6 +36,8 @@ func CFDictionaryGetCount(_ d: UnsafeRawPointer?) -> Int
 func CFDataCreate(_ alloc: UnsafeRawPointer?, _ bytes: UnsafePointer<UInt8>?, _ len: Int) -> UnsafeRawPointer?
 @_silgen_name("CFDataGetLength")
 func CFDataGetLength(_ d: UnsafeRawPointer?) -> Int
+@_silgen_name("CFDateGetAbsoluteTime")
+func CFDateGetAbsoluteTime(_ d: UnsafeRawPointer?) -> Double
 @_silgen_name("CFDataGetBytePtr")
 func CFDataGetBytePtr(_ d: UnsafeRawPointer?) -> UnsafePointer<UInt8>?
 @_silgen_name("CFEqual")
@@ -1008,6 +1010,7 @@ let CF_TYPE_BOOLEAN: UInt64 = 5
 let CF_TYPE_NULL: UInt64 = 6
 let CF_TYPE_DATA: UInt64 = 7
 let CF_TYPE_URL: UInt64 = 8
+let CF_TYPE_DATE: UInt64 = 9
 
 /// Wrapper identity cache: the same CF pointer always returns the same
 /// Foundation wrapper object (Apple toll-free bridging identity semantics).
@@ -2888,6 +2891,8 @@ private func cfToJSONValue(_ cf: UnsafeRawPointer) -> _JSONValue {
         return .bool(CFBooleanGetValue(cf) != 0)
     case CF_TYPE_NULL:
         return .null
+    case CF_TYPE_DATE:
+        return .double(CFDateGetAbsoluteTime(cf))
     case CF_TYPE_ARRAY:
         let n = CFArrayGetCount(cf)
         var out: [_JSONValue] = []
@@ -8814,4 +8819,461 @@ extension NSBundle {
     @objc public func executablePath() -> UnsafePointer<CChar>? {
         return dw_argv(0)
     }
+}
+
+// =====================================================================
+// PropertyListEncoder / PropertyListDecoder (Codable over property lists)
+// =====================================================================
+
+public final class PropertyListEncoder {
+    public enum OutputFormat {
+        case xml
+        case binary
+    }
+    public var outputFormat: OutputFormat = .xml
+    public var userInfo: [CodingUserInfoKey: Any] = [:]
+
+    public init() {}
+
+    public func encode<T: Encodable>(_ value: T) throws -> Data {
+        let enc = _Encoder()
+        try value.encode(to: enc)
+        let tree = enc.box.value
+        let cf = jsonValueToCF(tree)
+        defer { CFRelease(cf) }
+        let fmt: UInt64 = outputFormat == .binary ? 200 : 0
+        guard let out = CFPropertyListCreateData(nil, cf, fmt, 0, nil) else {
+            throw EncodingError.invalidValue(tree, EncodingError.Context(codingPath: [], debugDescription: "property list serialize failed"))
+        }
+        let n = CFDataGetLength(out)
+        let d = NSData(bytes: CFDataGetBytePtr(out), count: n)
+        CFRelease(out)
+        return Data(d)
+    }
+}
+
+public final class PropertyListDecoder {
+    public var userInfo: [CodingUserInfoKey: Any] = [:]
+
+    public init() {}
+
+    public func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+        guard data.count > 0 else { throw decErr("empty data") }
+        guard let root = CFPropertyListCreateWithData(nil, data.ns.cfValue(), 0, nil, nil) else {
+            throw decErr("invalid property list")
+        }
+        let tree = cfToJSONValue(root)
+        CFRelease(root)
+        let dec = _Decoder(tree)
+        return try T(from: dec)
+    }
+}
+
+// =====================================================================
+// NSExpression / NSComparisonPredicate / NSBlockPredicate
+// =====================================================================
+
+public enum NSExpressionType: Int {
+    case constantValue = 0
+    case evaluatedObject = 1
+    case variable = 2
+    case keyPath = 3
+    case function = 4
+    case aggregate = 6
+    case subquery = 7
+    case unionSet = 8
+    case intersectSet = 9
+    case minusSet = 10
+    case block = 11
+    case customSelector = 13
+}
+
+@objc(NSExpression)
+public class NSExpression: NSObject {
+    public var expressionType: NSExpressionType = .constantValue
+    public var constant: NSObject? = nil
+    public var keyPathString: String? = nil
+    public var functionName: String? = nil
+    public var functionArgs: [NSExpression] = []
+    public var variableName: String? = nil
+
+    @objc public override init() { super.init() }
+
+    @objc(expressionForConstantValue:)
+    public class func expressionForConstantValue(_ v: NSObject?) -> NSExpression {
+        let e = NSExpression()
+        e.expressionType = .constantValue
+        e.constant = v
+        return e
+    }
+
+    @objc(expressionForKeyPath:)
+    public class func expressionForKeyPath(_ p: NSString?) -> NSExpression {
+        let e = NSExpression()
+        e.expressionType = .keyPath
+        e.keyPathString = p.flatMap { $0.utf8String().map { String(cString: $0) } }
+        return e
+    }
+
+    @objc(expressionForVariable:)
+    public class func expressionForVariable(_ p: NSString?) -> NSExpression {
+        let e = NSExpression()
+        e.expressionType = .variable
+        e.variableName = p.flatMap { $0.utf8String().map { String(cString: $0) } }
+        return e
+    }
+
+    @objc(expressionForFunction:arguments:)
+    public class func expressionForFunction(_ name: NSString?, arguments args: NSArray?) -> NSExpression {
+        let e = NSExpression()
+        e.expressionType = .function
+        e.functionName = name.flatMap { $0.utf8String().map { String(cString: $0) } }
+        if let args {
+            for i in 0..<args.count() {
+                if let o = args.objectAt(i), let ex = o as? NSExpression { e.functionArgs.append(ex) }
+            }
+        }
+        return e
+    }
+
+    @objc public func expressionTypeValue() -> Int { return expressionType.rawValue }
+    @objc public func constantValue() -> NSObject? { return constant }
+    @objc public func keyPathToEvaluate() -> NSString? {
+        guard let k = keyPathString else { return nil }
+        return NSString(utf8String: k)
+    }
+    @objc public func functionNameString() -> NSString? {
+        guard let f = functionName else { return nil }
+        return NSString(utf8String: f)
+    }
+    @objc public func arguments() -> NSArray {
+        let a = NSArray()
+        for e in functionArgs { a.addObject(e) }
+        return a
+    }
+
+    /// Evaluate this expression against `obj` (used by NSComparisonPredicate).
+    public func evaluate(with object: NSObject?, variables: [String: Any] = [:]) -> NSObject? {
+        switch expressionType {
+        case .constantValue:
+            return constant
+        case .variable:
+            if let n = variableName, let v = variables[n] as? NSObject { return v }
+            return nil
+        case .keyPath:
+            guard let path = keyPathString, let object else { return nil }
+            var cur: NSObject? = object
+            for comp in path.split(separator: ".").map(String.init) {
+                guard let c = cur else { return nil }
+                if let d = c as? NSDictionary {
+                    cur = d.objectForKey(NSString(utf8String: comp))
+                } else {
+                    cur = _pFromEvalObject(comp, c)
+                }
+            }
+            return cur
+        case .function:
+            let name = (functionName ?? "").lowercased()
+            func argVal(_ i: Int) -> NSObject? {
+                return i < functionArgs.count ? functionArgs[i].evaluate(with: object, variables: variables) : nil
+            }
+            switch name {
+            case "now":
+                return NSDate()
+            case "count:":
+                if let a = argVal(0), let aa = a as? NSArray { return NSNumber(int64: Int64(aa.count())) }
+                if let s = argVal(0) as? NSString { return NSNumber(int64: Int64(s.length())) }
+                return NSNumber(int64: 0)
+            case "abs:":
+                if let n = argVal(0) as? NSNumber { return NSNumber(double: Swift.abs(n.doubleValue())) }
+                return nil
+            case "lowercase:":
+                if let s = argVal(0) as? NSString { return s.lowercaseString() }
+                return nil
+            case "uppercase:":
+                if let s = argVal(0) as? NSString { return s.uppercaseString() }
+                return nil
+            case "add:to:", "sum:":
+                let vals = name == "sum:" ? (argVal(0) as? NSArray)?.allObjectsSwift() ?? [] : [argVal(0), argVal(1)].compactMap { $0 }
+                var sum = 0.0
+                for v in vals { if let n = v as? NSNumber { sum += n.doubleValue() } }
+                return NSNumber(double: sum)
+            case "from:subtract:":
+                if let a = argVal(0) as? NSNumber, let b = argVal(1) as? NSNumber {
+                    return NSNumber(double: a.doubleValue() - b.doubleValue())
+                }
+                return nil
+            case "multiply:by:":
+                if let a = argVal(0) as? NSNumber, let b = argVal(1) as? NSNumber {
+                    return NSNumber(double: a.doubleValue() * b.doubleValue())
+                }
+                return nil
+            case "divide:by:":
+                if let a = argVal(0) as? NSNumber, let b = argVal(1) as? NSNumber {
+                    return NSNumber(double: a.doubleValue() / b.doubleValue())
+                }
+                return nil
+            default:
+                return nil
+            }
+        default:
+            return nil
+        }
+    }
+}
+
+/// Convert a single key access into an NSObject via the predicate evaluator's
+/// helper (keeps NSComparisonPredicate consistent with _pResolveKey).
+private func _pFromEvalObject(_ key: String, _ obj: NSObject) -> NSObject? {
+    let val = _pEval(.key([key]), obj, _PredContext())
+    switch val {
+    case .null: return nil
+    case .bool(let b): return NSNumber(int64: b ? 1 : 0)
+    case .int(let i): return NSNumber(int64: i)
+    case .double(let d): return NSNumber(double: d)
+    case .string(let s): return NSString(utf8String: s)
+    case .array(let items):
+        let a = NSArray()
+        for it in items { if let o = _pValToObj(it) { a.addObject(o) } }
+        return a
+    default: return nil
+    }
+}
+
+private func _pValToObj(_ v: _PVal) -> NSObject? {
+    switch v {
+    case .null: return nil
+    case .bool(let b): return NSNumber(int64: b ? 1 : 0)
+    case .int(let i): return NSNumber(int64: i)
+    case .double(let d): return NSNumber(double: d)
+    case .string(let s): return NSString(utf8String: s)
+    case .array(let a):
+        let arr = NSArray()
+        for it in a { if let o = _pValToObj(it) { arr.addObject(o) } }
+        return arr
+    default: return nil
+    }
+}
+
+public enum NSComparisonPredicateOperator: Int {
+    case lessThan = 0
+    case lessThanOrEqualTo = 1
+    case greaterThan = 2
+    case greaterThanOrEqualTo = 3
+    case equalTo = 4
+    case notEqualTo = 5
+    case matches = 6
+    case like = 7
+    case beginsWith = 8
+    case endsWith = 9
+    case `in` = 10
+    case customSelector = 11
+    case contains = 99
+    case between = 100
+}
+
+@objc(NSComparisonPredicate)
+public class NSComparisonPredicate: NSPredicate {
+    public var leftExpression: NSExpression
+    public var rightExpression: NSExpression
+    public var op: Int = 4 // NSComparisonPredicateOperator raw value
+    public var options: Int = 0
+
+    public init(left: NSExpression, right: NSExpression, modifier: Int, type: Int, options: Int) {
+        self.leftExpression = left
+        self.rightExpression = right
+        self.op = type
+        self.options = options
+        super.init()
+    }
+
+    @objc(comparisonPredicateModifier)
+    public var modifierValue: Int = 0
+
+    public class func predicate(left: NSExpression, right: NSExpression, type: NSComparisonPredicateOperator) -> NSComparisonPredicate {
+        return NSComparisonPredicate(left: left, right: right, modifier: 0, type: type.rawValue, options: 0)
+    }
+
+    @objc public func leftExpressionValue() -> NSExpression { return leftExpression }
+    @objc public func rightExpressionValue() -> NSExpression { return rightExpression }
+    @objc public func comparisonPredicateOperatorType() -> Int { return op }
+
+    private func opName() -> String {
+        switch op {
+        case 0: return "<"
+        case 1: return "<="
+        case 2: return ">"
+        case 3: return ">="
+        case 4: return "=="
+        case 5: return "!="
+        case 6: return "MATCHES"
+        case 7: return "LIKE"
+        case 8: return "BEGINSWITH"
+        case 9: return "ENDSWITH"
+        case 10: return "IN"
+        case 99: return "CONTAINS"
+        case 100: return "BETWEEN"
+        default: return "=="
+        }
+    }
+
+    private func toPVal(_ o: NSObject?) -> _PVal {
+        guard let o else { return .null }
+        return _pFromObj(o)
+    }
+
+    @objc public override func evaluateWithObject(_ obj: NSObject?) -> Int32 {
+        let l = toPVal(leftExpression.evaluate(with: obj))
+        let r = toPVal(rightExpression.evaluate(with: obj))
+        let opts = (options & 1 != 0 ? "c" : "") + (options & 8 != 0 ? "d" : "")
+        let res = _pCompare(opName(), opts.contains("c"), l, r)
+        return res ? 1 : 0
+    }
+}
+
+@objc(NSBlockPredicate)
+public class NSBlockPredicate: NSPredicate {
+    public var block: (@convention(block) (NSObject?) -> Int32)? = nil
+
+    public init(block: @escaping @convention(block) (NSObject?) -> Int32) {
+        self.block = block
+        super.init()
+    }
+
+    @objc(blockPredicateWithBlock:)
+    public class func blockPredicateWithBlock(_ b: @escaping @convention(block) (NSObject?) -> Int32) -> NSBlockPredicate {
+        return NSBlockPredicate(block: b)
+    }
+
+    @objc public override func evaluateWithObject(_ obj: NSObject?) -> Int32 {
+        return block?(obj) ?? 0
+    }
+}
+
+// =====================================================================
+// Number FormatStyle (Swift): integer / floating point grouping & decimals
+// =====================================================================
+
+public struct IntegerFormatStyle: Equatable {
+    public var grouping: Bool = false
+    public var groupingSeparator: String? = nil
+    public var signDisplay: Bool = false
+    public var localeIdentifier: String = "en_US"
+
+    public init() {}
+
+    private func sep() -> String {
+        if let g = groupingSeparator { return g }
+        let lang = localeIdentifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).first.map(String.init)?.lowercased() ?? "en"
+        switch lang {
+        case "de", "es": return "."
+        case "fr": return " "
+        default: return ","
+        }
+    }
+
+    public func format(_ value: Int64) -> String {
+        let neg = value < 0
+        var digits = String(neg ? -value : value)
+        if grouping {
+            let s = sep()
+            var out = ""
+            var count = 0
+            for ch in digits.reversed() {
+                if count > 0 && count % 3 == 0 { out.append(contentsOf: s.reversed()) }
+                out.append(ch)
+                count += 1
+            }
+            digits = String(out.reversed())
+        }
+        return (neg ? "-" : (signDisplay ? "+" : "")) + digits
+    }
+
+    public func grouping(_ g: Bool) -> IntegerFormatStyle { var c = self; c.grouping = g; return c }
+    public func locale(_ l: Locale) -> IntegerFormatStyle { var c = self; c.localeIdentifier = l.identifier; return c }
+}
+
+public struct FloatingPointFormatStyle: Equatable {
+    public var grouping: Bool = false
+    public var groupingSeparator: String? = nil
+    public var minFractionDigits: Int = 0
+    public var maxFractionDigits: Int = 3
+    public var localeIdentifier: String = "en_US"
+
+    public init() {}
+
+    private func seps() -> (String, String) {
+        let lang = localeIdentifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).first.map(String.init)?.lowercased() ?? "en"
+        let g = groupingSeparator ?? (lang == "de" || lang == "es" ? "." : (lang == "fr" ? " " : ","))
+        let d = lang == "de" || lang == "es" || lang == "fr" ? "," : "."
+        return (g, d)
+    }
+
+    public func format(_ value: Double) -> String {
+        if value.isNaN { return "NaN" }
+        if value.isInfinite { return value < 0 ? "-Infinity" : "Infinity" }
+        let neg = value < 0
+        var x = Swift.abs(value)
+        var scale = 1.0
+        for _ in 0..<maxFractionDigits { scale *= 10 }
+        let scaled = (x * scale).rounded()
+        let whole = Int64(scaled / scale)
+        var frac = Int64(scaled - Double(whole) * scale)
+        var fs = String(frac)
+        while fs.count < maxFractionDigits { fs = "0" + fs }
+        while fs.count > minFractionDigits && fs.hasSuffix("0") { fs.removeLast() }
+        var wholeStr = String(whole)
+        let (g, d) = seps()
+        if grouping {
+            var out = ""
+            var count = 0
+            for ch in wholeStr.reversed() {
+                if count > 0 && count % 3 == 0 { out.append(contentsOf: g.reversed()) }
+                out.append(ch)
+                count += 1
+            }
+            wholeStr = String(out.reversed())
+        }
+        let body = fs.isEmpty ? wholeStr : wholeStr + d + fs
+        return (neg ? "-" : "") + body
+    }
+
+    public func grouping(_ g: Bool) -> FloatingPointFormatStyle { var c = self; c.grouping = g; return c }
+    public func locale(_ l: Locale) -> FloatingPointFormatStyle { var c = self; c.localeIdentifier = l.identifier; return c }
+    public func precision(_ p: FloatingPointFormatStyle.Configuration.Precision) -> FloatingPointFormatStyle {
+        var c = self
+        c.minFractionDigits = p.min
+        c.maxFractionDigits = p.max
+        return c
+    }
+}
+
+extension FloatingPointFormatStyle {
+    public struct Configuration {
+        public struct Precision {
+            public var min: Int
+            public var max: Int
+            public static func fractionLength(min: Int = 0, max: Int) -> Precision {
+                return Precision(min: min, max: max)
+            }
+        }
+    }
+}
+
+extension Int64 {
+    public func formatted(_ style: IntegerFormatStyle) -> String { return style.format(self) }
+    public func formatted() -> String { return IntegerFormatStyle().format(self) }
+    public func formatted(_ style: IntegerFormatStyle, locale: Locale) -> String {
+        var c = style; c.localeIdentifier = locale.identifier; return c.format(self)
+    }
+}
+
+extension Int {
+    public func formatted(_ style: IntegerFormatStyle) -> String { return style.format(Int64(self)) }
+    public func formatted() -> String { return IntegerFormatStyle().format(Int64(self)) }
+}
+
+extension Double {
+    public func formatted(_ style: FloatingPointFormatStyle) -> String { return style.format(self) }
+    public func formatted() -> String { return FloatingPointFormatStyle().format(self) }
 }
