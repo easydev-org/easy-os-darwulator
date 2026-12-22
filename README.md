@@ -12,8 +12,11 @@ Metal→Vulkan translator).
 * **No reuse of PureDarwin**: PureDarwin is used only as a read-only reference.
   Upstream Swift toolchain/runtime (swiftlang, Apache-2.0) and LLVM/SPIR-V/Vulkan
   tooling are build dependencies.
-* **Backends**: `base-linux` (development/CI: run the Mach-O guest as a Linux
-  process) and `easyos` (`darwinserver` in a zone, the production target).
+* **Backends**: `base-linux` is used only for host-level library development and
+  non-easyos unit tests. **All easyos verification runs in a real easyos VM
+  under QEMU** (`tests/easyos_qemu/run.sh`): the microkernel loads a launcher
+  which starts `imagefs_rs` + `linuxserver` over a CUBEIMG1 rootfs image, and
+  the darwulator Mach-O/Foundation test executes inside the easyos zone.
 
 ## Layout
 
