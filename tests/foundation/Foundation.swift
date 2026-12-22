@@ -68,6 +68,8 @@ private func dupCString(_ cfString: UnsafeRawPointer?) -> UnsafePointer<CChar>? 
 // ---- ObjC class-name check (avoids Swift `as?` dynamic casts on @objc classes) ----
 @_silgen_name("dw_objc_isKindOf")
 func dw_objc_isKindOf_c(_ obj: UnsafeRawPointer?, _ name: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_objc_className")
+func dw_objc_className(_ obj: UnsafeRawPointer?) -> UnsafePointer<CChar>?
 
 func dw_objc_isKindOf(_ obj: UnsafeRawPointer?, _ name: String) -> Bool {
     return name.withCString { n in dw_objc_isKindOf_c(obj, n) != 0 }
@@ -218,6 +220,10 @@ public class NSArray: NSObject {
     }
 
     func cfValue() -> UnsafeRawPointer? { cf }
+    func setCF(_ p: UnsafeRawPointer?) {
+        if let old = cf { CFRelease(old) }
+        cf = p
+    }
     deinit { if let c = cf { CFRelease(c) } }
 }
 
@@ -278,6 +284,10 @@ public class NSDictionary: NSObject {
     }
 
     func cfValue() -> UnsafeRawPointer? { cf }
+    func setCF(_ p: UnsafeRawPointer?) {
+        if let old = cf { CFRelease(old) }
+        cf = p
+    }
     deinit { if let c = cf { CFRelease(c) } }
 }
 
@@ -309,6 +319,10 @@ public class NSData: NSObject {
         return r == 0 ? 1 : 0
     }
     func cfValue() -> UnsafeRawPointer? { cf }
+    func setCF(_ p: UnsafeRawPointer?) {
+        if let old = cf { CFRelease(old) }
+        cf = p
+    }
     deinit { if let c = cf { CFRelease(c) } }
 }
 
@@ -737,6 +751,17 @@ extension NSDictionary {
     @objc public func removeObjectForKey(_ key: NSString) { CFDictionaryRemoveValue(cfValue(), key.cfValue()) }
 }
 
+extension NSObject {
+    @objc public func className() -> NSString {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        return NSString(utf8String: dw_objc_className(raw))
+    }
+    @objc public func isKindOfClassNamed(_ name: NSString) -> Int32 {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        return dw_objc_isKindOf(raw, name.utf8String().map { String(cString: $0) } ?? "") ? 1 : 0
+    }
+}
+
 // ---- NSMutableString / NSMutableArray / NSMutableDictionary / NSMutableData ----
 
 @objc(NSMutableString)
@@ -789,7 +814,6 @@ let CF_TYPE_NULL: UInt64 = 6
 let CF_TYPE_DATA: UInt64 = 7
 let CF_TYPE_URL: UInt64 = 8
 
-/// Wrap a CF object pointer into the matching Foundation object class.
 func wrapCF(_ p: UnsafeRawPointer) -> NSObject {
     switch CFGetTypeID(p) {
     case CF_TYPE_STRING:
@@ -803,27 +827,18 @@ func wrapCF(_ p: UnsafeRawPointer) -> NSObject {
     case CF_TYPE_NULL:
         return NSNumber(int64: 0)
     case CF_TYPE_DATA:
-        return NSData(bytes: CFDataGetBytePtr(p), count: CFDataGetLength(p))
+        let d = NSData(bytes: nil, count: 0)
+        d.setCF(CFRetain(p))
+        return d
     case CF_TYPE_ARRAY:
+        // Keep the CF pointer: preserves object identity across wraps (cycles
+        // and back-references) and avoids copying large containers.
         let a = NSArray()
-        let n = CFArrayGetCount(p)
-        for i in 0..<n {
-            if let v = CFArrayGetValueAtIndex(p, i) { a.addObject(wrapCF(v)) }
-        }
+        a.setCF(CFRetain(p))
         return a
     case CF_TYPE_DICTIONARY:
         let d = NSDictionary()
-        let n = CFDictionaryGetCount(p)
-        var keys = [UnsafeRawPointer?](repeating: nil, count: n)
-        var vals = [UnsafeRawPointer?](repeating: nil, count: n)
-        CFDictionaryGetKeysAndValues(p, &keys, &vals)
-        for i in 0..<n {
-            if let k = keys[i], let v = vals[i] {
-                let ks = NSString()
-                ks.setCF(CFRetain(k))
-                d.setObject(wrapCF(v), forKey: ks)
-            }
-        }
+        d.setCF(CFRetain(p))
         return d
     default:
         let s = NSString()
@@ -983,6 +998,7 @@ public class NSError: NSObject {
     }
 
     @objc public func errorCode() -> Int64 { return code }
+
     @objc public func errorDomain() -> UnsafePointer<CChar>? { return dupCString(domain) }
     @objc public func userInfoDict() -> NSDictionary? { return userInfo }
     @objc public func localizedDescription() -> NSString {
@@ -1842,7 +1858,7 @@ public class NSMutableData: NSData {
         dw_free_raw(buf)
         setCF(ncf)
     }
-    func setCF(_ p: UnsafeRawPointer?) {
+    override func setCF(_ p: UnsafeRawPointer?) {
         if let old = cf { CFRelease(old) }
         cf = p
     }
@@ -5130,4 +5146,681 @@ public class NSNotificationQueue: NSObject {
         return 1
     }
     @objc public func pendingCount() -> Int { return queue.count }
+}
+
+// =====================================================================
+// NSPropertyListSerialization
+// =====================================================================
+
+@objc(NSPropertyListSerialization)
+public class NSPropertyListSerialization: NSObject {
+    @objc public class func data(withPropertyList plist: NSObject, format: Int, options: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSData? {
+        guard let cf = unwrapCF(plist) else {
+            if let error {
+                let ui = NSDictionary()
+                ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "property list object not serializable"))
+                let e = NSError(domain: "NSCocoaErrorDomain", code: 3851, userInfo: ui)
+                error.pointee = UnsafeRawPointer(Unmanaged.passRetained(e).toOpaque())
+            }
+            return nil
+        }
+        let fmt: UInt64 = format == 100 ? 1 : 0 // binary format not supported -> XML
+        guard let out = CFPropertyListCreateData(nil, cf, fmt, UInt64(options), nil) else { return nil }
+        let n = CFDataGetLength(out)
+        let d = NSData(bytes: CFDataGetBytePtr(out), count: n)
+        CFRelease(out)
+        return d
+    }
+    public class func dataWithPropertyList(_ plist: NSObject, format: Int, options: Int) -> NSData? {
+        return data(withPropertyList: plist, format: format, options: options, error: nil)
+    }
+    @objc public class func propertyList(with data: NSData, options: Int, format: UnsafeMutablePointer<Int>?, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSObject? {
+        guard let root = CFPropertyListCreateWithData(nil, data.cfValue(), UInt64(options), nil, nil) else {
+            if let format { format.pointee = 100 }
+            if let error {
+                let ui = NSDictionary()
+                ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "property list data is corrupt"))
+                let e = NSError(domain: "NSCocoaErrorDomain", code: 3840, userInfo: ui)
+                error.pointee = UnsafeRawPointer(Unmanaged.passRetained(e).toOpaque())
+            }
+            return nil
+        }
+        if let format { format.pointee = 100 }
+        let wrapped = wrapCF(root)
+        CFRelease(root)
+        return wrapped
+    }
+    public class func propertyListWithData(_ data: NSData, options: Int) -> NSObject? {
+        return propertyList(with: data, options: options, format: nil, error: nil)
+    }
+    @objc public class func propertyListFromData(_ data: NSData) -> NSObject? {
+        return propertyList(with: data, options: 0, format: nil, error: nil)
+    }
+}
+
+// =====================================================================
+// NSKeyedArchiver / NSKeyedUnarchiver
+// =====================================================================
+//
+// Apple-compatible keyed-archive property list structure:
+//   { "$version": 100000, "$archiver": "NSKeyedArchiver",
+//     "$top": { "root": { "CF$UID": N } },
+//     "$objects": [ "$null", <object>, <class>, ... ] }
+// UIDs are encoded as { "CF$UID": N } dictionaries (as on Apple platforms).
+
+private func keyedKey(_ s: String) -> NSString { return NSString(utf8String: s) }
+
+private func keyedClassEntry(_ name: String) -> NSDictionary {
+    let d = NSDictionary()
+    d.setObject(keyedKey(name), forKey: keyedKey("$classname"))
+    let arr = NSArray()
+    arr.addObject(keyedKey("NSObject"))
+    arr.addObject(keyedKey(name))
+    d.setObject(arr, forKey: keyedKey("$classes"))
+    return d
+}
+
+private func keyedUID(_ uid: Int) -> NSDictionary {
+    let d = NSDictionary()
+    d.setNumber(keyedKey("CF$UID"), NSNumber(int64: Int64(uid)))
+    return d
+}
+
+private func keyedUIDValue(_ obj: NSObject?) -> Int? {
+    guard let d = obj else { return nil }
+    if !dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(d).toOpaque()), "NSDictionary") { return nil }
+    let dict = d as! NSDictionary
+    guard let n = dict.numberForKey(keyedKey("CF$UID")) else { return nil }
+    return Int(n.intValue())
+}
+
+/// Kind-checked cast helper for @objc Foundation classes (Swift `as?` dynamic
+/// casts on @objc classes are unreliable in this runtime).
+func dwAs<T: NSObject>(_ obj: NSObject?, _ name: String, _ type: T.Type) -> T? {
+    guard let obj else { return nil }
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+    if !dw_objc_isKindOf(raw, name) { return nil }
+    return obj as? T
+}
+
+
+/// Stable identity for archiving: CF pointer for CF-backed classes, otherwise
+/// the NSObject pointer. Keeps back-references/cycles to a single UID.
+private func objectIdentity(_ obj: NSObject) -> UInt {
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+    if dw_objc_isKindOf(raw, "NSString") { return UInt(bitPattern: (obj as! NSString).cfValue()) }
+    if dw_objc_isKindOf(raw, "NSNumber") { return UInt(bitPattern: (obj as! NSNumber).cfValue()) }
+    if dw_objc_isKindOf(raw, "NSArray") { return UInt(bitPattern: (obj as! NSArray).cfValue()) }
+    if dw_objc_isKindOf(raw, "NSDictionary") { return UInt(bitPattern: (obj as! NSDictionary).cfValue()) }
+    if dw_objc_isKindOf(raw, "NSData") { return UInt(bitPattern: (obj as! NSData).cfValue()) }
+    if dw_objc_isKindOf(raw, "NSURL") { return UInt(bitPattern: (obj as! NSURL).cfValue()) }
+    return UInt(bitPattern: raw)
+}
+
+@objc(NSKeyedArchiver)
+public class NSKeyedArchiver: NSObject {
+    var objects: NSArray = NSArray()
+    var classUIDs: [String: Int] = [:]
+    var objectUIDs: [UInt: Int] = [:]
+    var top: NSDictionary = NSDictionary()
+    var data: NSData? = nil
+
+    @objc public override init() {
+        super.init()
+        reset()
+    }
+    @objc(initForWritingWithMutableData:) public init(forWritingWith data: NSData?) {
+        super.init()
+        reset()
+    }
+    private func reset() {
+        objects = NSArray()
+        objects.addObject(keyedKey("$null"))
+        classUIDs = [:]
+        objectUIDs = [:]
+        top = NSDictionary()
+    }
+
+    private func classUID(_ name: String) -> Int {
+        if let u = classUIDs[name] { return u }
+        let uid = objects.count()
+        objects.addObject(keyedClassEntry(name))
+        classUIDs[name] = uid
+        return uid
+    }
+
+    /// Append `entry` (a dictionary) and set its `$class`; returns its UID.
+    private func addEntry(_ entry: NSObject, class name: String) -> Int {
+        let uid = objects.count()
+        objects.addObject(entry)
+        let e = entry as! NSDictionary
+        e.setObject(keyedUID(classUID(name)), forKey: keyedKey("$class"))
+        return uid
+    }
+
+    private func addObject(_ obj: NSObject) -> Int {
+        return addObjectInner(obj, depth: 0)
+    }
+    private func addObjectInner(_ obj: NSObject, depth: Int) -> Int {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+        if dw_objc_isKindOf(raw, "NSNull") { return 0 }
+        // Identity key: CF-backed classes are wrapped lazily (the same CF
+        // object can produce different NS* wrapper instances), so key those by
+        // their CF pointer; this is what makes cyclic graphs terminate.
+        let ptr = objectIdentity(obj)
+        if let existing = objectUIDs[ptr] { return existing }
+        if dw_objc_isKindOf(raw, "NSString") {
+            let s = obj as! NSString
+            let e = NSDictionary()
+            e.setObject(s, forKey: keyedKey("NS.string"))
+            let uid = addEntry(e, class: "NSString")
+            objectUIDs[ptr] = uid
+            return uid
+        }
+        if dw_objc_isKindOf(raw, "NSNumber") {
+            let n = obj as! NSNumber
+            let e = NSDictionary()
+            if n.isFloat() != 0 {
+                let d = NSNumber(double: n.doubleValue())
+                e.setObject(d, forKey: keyedKey("NS.double"))
+            } else {
+                e.setObject(n, forKey: keyedKey("NS.int"))
+            }
+            let uid = addEntry(e, class: "NSNumber")
+            objectUIDs[ptr] = uid
+            return uid
+        }
+        if dw_objc_isKindOf(raw, "NSData") {
+            let d = obj as! NSData
+            let e = NSDictionary()
+            e.setObject(d, forKey: keyedKey("NS.data"))
+            let uid = addEntry(e, class: "NSData")
+            objectUIDs[ptr] = uid
+            return uid
+        }
+        if dw_objc_isKindOf(raw, "NSDate") {
+            let d = obj as! NSDate
+            let e = NSDictionary()
+            e.setObject(NSNumber(double: d.timeIntervalSince1970()), forKey: keyedKey("NS.time"))
+            let uid = addEntry(e, class: "NSDate")
+            objectUIDs[ptr] = uid
+            return uid
+        }
+        if dw_objc_isKindOf(raw, "NSURL") {
+            let u = obj as! NSURL
+            let e = NSDictionary()
+            if let p = u.path() { e.setObject(NSString(utf8String: p), forKey: keyedKey("NS.relative")) }
+            else { e.setObject(keyedKey(""), forKey: keyedKey("NS.relative")) }
+            let uid = addEntry(e, class: "NSURL")
+            objectUIDs[ptr] = uid
+            return uid
+        }
+        // Containers: register the UID first so cycles/back-references work.
+        if dw_objc_isKindOf(raw, "NSOrderedSet") {
+            let os = obj as! NSOrderedSet
+            let e = NSDictionary()
+            let arr = NSArray()
+            e.setObject(arr, forKey: keyedKey("NS.objects"))
+            let uid = addEntry(e, class: "NSOrderedSet")
+            objectUIDs[ptr] = uid
+            for i in 0..<os.count() {
+                if let o = os.objectAtIndex(i) { arr.addNumber(NSNumber(int64: Int64(addObjectInner(o, depth: depth + 1)))) }
+            }
+            return uid
+        }
+        if dw_objc_isKindOf(raw, "NSSet") {
+            let set = obj as! NSSet
+            let e = NSDictionary()
+            let arr = NSArray()
+            e.setObject(arr, forKey: keyedKey("NS.objects"))
+            let uid = addEntry(e, class: "NSSet")
+            objectUIDs[ptr] = uid
+            for i in 0..<set.count() {
+                if let o = set.objectAt(i) { arr.addNumber(NSNumber(int64: Int64(addObjectInner(o, depth: depth + 1)))) }
+            }
+            return uid
+        }
+        if dw_objc_isKindOf(raw, "NSArray") {
+            let a = obj as! NSArray
+            let e = NSDictionary()
+            let arr = NSArray()
+            e.setObject(arr, forKey: keyedKey("NS.objects"))
+            let uid = addEntry(e, class: "NSArray")
+            objectUIDs[ptr] = uid
+            for i in 0..<a.count() {
+                if let o = a.objectAt(i) { arr.addNumber(NSNumber(int64: Int64(addObjectInner(o, depth: depth + 1)))) }
+                else { arr.addNumber(NSNumber(int64: 0)) }
+            }
+            return uid
+        }
+        if dw_objc_isKindOf(raw, "NSDictionary") {
+            let d = obj as! NSDictionary
+            let e = NSDictionary()
+            let keys = NSArray()
+            let vals = NSArray()
+            e.setObject(keys, forKey: keyedKey("NS.keys"))
+            e.setObject(vals, forKey: keyedKey("NS.objects"))
+            let uid = addEntry(e, class: "NSDictionary")
+            objectUIDs[ptr] = uid
+            let all = d.allKeys()
+            for i in 0..<all.count() {
+                if let k = all.objectAt(i) {
+                    keys.addNumber(NSNumber(int64: Int64(addObjectInner(k, depth: depth + 1))))
+                    if let v = d.objectForKey(k as! NSString) {
+                        vals.addNumber(NSNumber(int64: Int64(addObjectInner(v, depth: depth + 1))))
+                    } else {
+                        vals.addNumber(NSNumber(int64: 0))
+                    }
+                }
+            }
+            return uid
+        }
+        // Fallback: archive as a string.
+        let e = NSDictionary()
+        e.setObject(keyedKey(""), forKey: keyedKey("NS.string"))
+        let uid = addEntry(e, class: "NSString")
+        objectUIDs[ptr] = uid
+        return uid
+    }
+
+    @objc public func encodeObject(_ obj: NSObject?, forKey key: NSString) {
+        if let obj {
+            let uid = addObject(obj)
+            top.setObject(keyedUID(uid), forKey: key)
+        }
+    }
+    @objc public func finishEncoding() {
+        let root = NSDictionary()
+        root.setNumber(keyedKey("$version"), NSNumber(int64: 100000))
+        root.setString(keyedKey("$archiver"), keyedKey("NSKeyedArchiver"))
+        root.setObject(top, forKey: keyedKey("$top"))
+        root.setObject(objects, forKey: keyedKey("$objects"))
+        data = NSPropertyListSerialization.data(withPropertyList: root, format: 100, options: 0, error: nil)
+    }
+    @objc public func archivedData() -> NSData? { return data }
+
+    public class func archivedData(withRootObject root: NSObject) -> NSData {
+        let a = NSKeyedArchiver()
+        a.encodeObject(root, forKey: keyedKey("root"))
+        a.finishEncoding()
+        return a.data ?? NSData(bytes: nil, count: 0)
+    }
+    @objc public class func archivedDataWithRootObject(_ root: NSObject) -> NSData {
+        return archivedData(withRootObject: root)
+    }
+}
+
+@objc(NSKeyedUnarchiver)
+public class NSKeyedUnarchiver: NSObject {
+    var objects: NSArray = NSArray()
+    var top: NSDictionary = NSDictionary()
+    var decoded: [Int: NSObject] = [:]
+
+    @objc(initForReadingWithData:) public init(forReadingWith data: NSData) {
+        super.init()
+        if let root = NSPropertyListSerialization.propertyList(with: data, options: 0, format: nil, error: nil),
+           dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(root).toOpaque()), "NSDictionary") {
+            let d = root as! NSDictionary
+            if let obs = dwAs(d.objectForKey(keyedKey("$objects")), "NSArray", NSArray.self) { objects = obs }
+            if let t = dwAs(d.objectForKey(keyedKey("$top")), "NSDictionary", NSDictionary.self) { top = t }
+        }
+    }
+    public class func unarchiveTopLevelObjectWithData(_ data: NSData) -> NSObject? {
+        let u = NSKeyedUnarchiver(forReadingWith: data)
+        return u.decodeTopLevelObject()
+    }
+    public class func unarchiveObject(with data: NSData) -> NSObject? {
+        return unarchiveTopLevelObjectWithData(data)
+    }
+    @objc public func decodeTopLevelObject() -> NSObject? {
+        if let r = top.objectForKey(keyedKey("root")) {
+            if let uid = keyedUIDValue(r) { return decodeUID(uid) }
+            return decodeValue(r)
+        }
+        // No $top (archive produced by encodeObject+finishEncoding directly):
+        // find first non-class object.
+        return nil
+    }
+    public func decodeObject(forKey key: NSString) -> NSObject? {
+        guard let r = top.objectForKey(key) else { return nil }
+        if let uid = keyedUIDValue(r) { return decodeUID(uid) }
+        return decodeValue(r)
+    }
+    public func containsValue(forKey key: NSString) -> Int32 {
+        return top.objectForKey(key) != nil ? 1 : 0
+    }
+
+    private func decodeValue(_ obj: NSObject?) -> NSObject? {
+        guard let obj else { return nil }
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+        if dw_objc_isKindOf(raw, "NSString") {
+            let s = (obj as! NSString).utf8String().map { String(cString: $0) } ?? ""
+            if s == "$null" { return NSNull() }
+            return obj
+        }
+        if dw_objc_isKindOf(raw, "NSDictionary") {
+            if let uid = keyedUIDValue(obj) { return decodeUID(uid) }
+        }
+        return obj
+    }
+
+    private func entryClass(_ uid: Int) -> String {
+        guard uid > 0 && uid < objects.count(), let e = objects.objectAt(uid) else { return "-" }
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(e).toOpaque())
+        if dw_objc_isKindOf(raw, "NSDictionary") { return classEntry(e as! NSDictionary) }
+        return "?"
+    }
+    private func classEntry(_ entry: NSDictionary) -> String {
+        let clsObj = entry.objectForKey(keyedKey("$class"))
+        guard let cu = keyedUIDValue(clsObj), cu < objects.count() else { return "" }
+        guard let cdo = objects.objectAt(cu) else { return "" }
+        let craw = UnsafeRawPointer(Unmanaged.passUnretained(cdo).toOpaque())
+        guard dw_objc_isKindOf(craw, "NSDictionary") else { return "" }
+        let cd = cdo as! NSDictionary
+        guard let no = cd.objectForKey(keyedKey("$classname")) else { return "" }
+        let nraw = UnsafeRawPointer(Unmanaged.passUnretained(no).toOpaque())
+        guard dw_objc_isKindOf(nraw, "NSString") else { return "" }
+        let n = no as! NSString
+        guard let p = n.utf8String() else { return "" }
+        return String(cString: p)
+    }
+
+    private func decodeUID(_ uid: Int) -> NSObject? {
+        return decodeUIDD(uid, depth: 0)
+    }
+    private func decodeUIDD(_ uid: Int, depth: Int) -> NSObject? {
+        if depth > 60 { return nil }
+        if let cached = decoded[uid] { return cached }
+        if uid <= 0 || uid >= objects.count() { return nil }
+        guard let entry = objects.objectAt(uid) else { return nil }
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(entry).toOpaque())
+        if !dw_objc_isKindOf(raw, "NSDictionary") { return decodeValue(entry) }
+        let d = entry as! NSDictionary
+        let cn = classEntry(d)
+        switch cn {
+        case "NSString":
+            return d.objectForKey(keyedKey("NS.string")) ?? keyedKey("")
+        case "NSNumber":
+            if let v = d.numberForKey(keyedKey("NS.int")) { return v }
+            if let v = d.numberForKey(keyedKey("NS.double")) { return NSNumber(double: v.doubleValue()) }
+            return NSNumber(int64: 0)
+        case "NSData":
+            if let data = dwAs(d.objectForKey(keyedKey("NS.data")), "NSData", NSData.self) { return data }
+            return NSData(bytes: nil, count: 0)
+        case "NSDate":
+            let t = d.numberForKey(keyedKey("NS.time"))?.doubleValue() ?? 0
+            let date = NSDate(timeIntervalSince1970: t)
+            decoded[uid] = date
+            return date
+        case "NSURL":
+            let raws = dwAs(d.objectForKey(keyedKey("NS.relative")), "NSString", NSString.self)
+            let rel = raws?.utf8String().map { String(cString: $0) } ?? ""
+            let u = rel.withCString { p in NSURL(filePath: p) }
+            decoded[uid] = u
+            return u
+        case "NSArray":
+            let arr = NSArray()
+            decoded[uid] = arr
+            if let items = dwAs(d.objectForKey(keyedKey("NS.objects")), "NSArray", NSArray.self) {
+                for i in 0..<items.count() {
+                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue()), depth: depth + 1) { arr.addObject(o) }
+                }
+            }
+            return arr
+        case "NSOrderedSet":
+            let os = NSMutableOrderedSet()
+            decoded[uid] = os
+            if let items = dwAs(d.objectForKey(keyedKey("NS.objects")), "NSArray", NSArray.self) {
+                for i in 0..<items.count() {
+                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue()), depth: depth + 1) { os.addObject(o) }
+                }
+            }
+            return os
+        case "NSSet":
+            let set = NSSet()
+            decoded[uid] = set
+            if let items = dwAs(d.objectForKey(keyedKey("NS.objects")), "NSArray", NSArray.self) {
+                for i in 0..<items.count() {
+                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue()), depth: depth + 1) { set.add(o) }
+                }
+            }
+            return set
+        case "NSDictionary":
+            let out = NSDictionary()
+            decoded[uid] = out
+            if let keys = dwAs(d.objectForKey(keyedKey("NS.keys")), "NSArray", NSArray.self),
+               let vals = dwAs(d.objectForKey(keyedKey("NS.objects")), "NSArray", NSArray.self) {
+                let n = min(keys.count(), vals.count())
+                for i in 0..<n {
+                    guard let ku = keys.numberAt(i), let vu = vals.numberAt(i) else { continue }
+                    if let ko = decodeUIDD(Int(ku.intValue()), depth: depth + 1),
+                       let k = dwAs(ko, "NSString", NSString.self),
+                       let v = decodeUIDD(Int(vu.intValue()), depth: depth + 1) {
+                        out.setObject(v, forKey: k)
+                    }
+                }
+            }
+            return out
+        default:
+            return decodeValue(entry)
+        }
+    }
+}
+
+// =====================================================================
+// NSURLRequest / NSURLResponse / NSURLSession (minimal, synchronous)
+// =====================================================================
+
+@objc(NSURLRequest)
+public class NSURLRequest: NSObject {
+    var url: NSURL? = nil
+    var method: String = "GET"
+    var timeout: Double = 60.0
+    var body: NSData? = nil
+    var headers: NSDictionary? = nil
+
+    @objc public override init() {
+        super.init()
+    }
+    @objc(initWithURL:) public init(url: NSURL?) {
+        super.init()
+        self.url = url
+    }
+    @objc(initWithURL:cachePolicy:timeoutInterval:) public init(url: NSURL?, cachePolicy: Int, timeoutInterval: Double) {
+        super.init()
+        self.url = url
+        self.timeout = timeoutInterval
+    }
+    @objc public func URL() -> NSURL? { return url }
+    @objc public func httpMethod() -> NSString { return NSString(utf8String: method) }
+    @objc public func setHTTPMethod(_ m: NSString) { method = m.utf8String().map { String(cString: $0) } ?? "GET" }
+    @objc public func timeoutInterval() -> Double { return timeout }
+    @objc public func setTimeoutInterval(_ t: Double) { timeout = t }
+    @objc public func HTTPBody() -> NSData? { return body }
+    @objc public func setHTTPBody(_ d: NSData?) { body = d }
+    @objc(HTTPBodyData) public func httpBodyData() -> NSData? { return body }
+    @objc public func allHTTPHeaderFields() -> NSDictionary? { return headers }
+    @objc public func setAllHTTPHeaderFields(_ h: NSDictionary?) { headers = h }
+    public func valueForHTTPHeaderField(_ f: NSString) -> NSString? { return headers?.stringForKey(f) }
+    public func setValue(_ v: NSString?, forHTTPHeaderField f: NSString) {
+        if headers == nil { headers = NSDictionary() }
+        if let v { headers!.setObject(v, forKey: f) }
+    }
+    public class func request(with url: NSURL?) -> NSURLRequest { return NSURLRequest(url: url) }
+    @objc public func mutableCopy() -> NSMutableURLRequest {
+        let m = NSMutableURLRequest(url: url)
+        m.method = method
+        m.timeout = timeout
+        m.body = body
+        m.headers = headers
+        return m
+    }
+}
+
+@objc(NSMutableURLRequest)
+public class NSMutableURLRequest: NSURLRequest {
+    @objc public override init() { super.init() }
+    @objc public override init(url: NSURL?) { super.init(url: url) }
+    @objc public override init(url: NSURL?, cachePolicy: Int, timeoutInterval: Double) {
+        super.init(url: url, cachePolicy: cachePolicy, timeoutInterval: timeoutInterval)
+    }
+}
+
+@objc(NSURLResponse)
+public class NSURLResponse: NSObject {
+    var url: NSURL? = nil
+    var mime: String = "application/octet-stream"
+    var expectedLen: Int64 = -1
+    var encodingName: String? = nil
+
+    @objc(initWithURL:MIMEType:expectedContentLength:textEncodingName:)
+    public init(url: NSURL?, mimeType: NSString?, expectedContentLength: Int64, textEncodingName: NSString?) {
+        super.init()
+        self.url = url
+        if let m = mimeType?.utf8String() { self.mime = String(cString: m) }
+        self.expectedLen = expectedContentLength
+        self.encodingName = textEncodingName?.utf8String().map { String(cString: $0) }
+    }
+    @objc public override init() { super.init() }
+    @objc public func URL() -> NSURL? { return url }
+    @objc public func MIMEType() -> NSString { return NSString(utf8String: mime) }
+    @objc public func expectedContentLength() -> Int64 { return expectedLen }
+    @objc public func textEncodingName() -> NSString? {
+        if let e = encodingName { return NSString(utf8String: e) }
+        return nil
+    }
+    @objc public func suggestedFilename() -> NSString? {
+        guard let u = url, let p = u.lastPathComponent() else { return nil }
+        return NSString(utf8String: p)
+    }
+}
+
+@objc(NSHTTPURLResponse)
+public class NSHTTPURLResponse: NSURLResponse {
+    var status: Int = 200
+    var headerFields: NSDictionary? = nil
+
+    @objc(initWithURL:statusCode:HTTPVersion:headerFields:)
+    public init(url: NSURL?, statusCode: Int, httpVersion: NSString?, headerFields: NSDictionary?) {
+        super.init(url: url, mimeType: NSString(utf8String: "text/plain"), expectedContentLength: -1, textEncodingName: NSString(utf8String: "utf-8"))
+        self.status = statusCode
+        self.headerFields = headerFields
+    }
+    @objc public override init() { super.init() }
+    @objc public func statusCode() -> Int { return status }
+    @objc public func allHeaderFields() -> NSDictionary? { return headerFields }
+}
+
+private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse?, NSError?) {
+    guard let u = req.url, let p = u.path() else {
+        let ui = NSDictionary()
+        ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "unsupported URL"))
+        return (nil, nil, NSError(domain: "NSURLErrorDomain", code: -1002, userInfo: ui))
+    }
+    let path = String(cString: p)
+    if let d = NSData(contentsOfFile: p) {
+        let resp = NSHTTPURLResponse(url: u, statusCode: 200, httpVersion: NSString(utf8String: "HTTP/1.1"), headerFields: NSDictionary())
+        resp.expectedLen = Int64(d.length())
+        return (d, resp, nil)
+    }
+    let ui = NSDictionary()
+    ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file doesn't exist."))
+    ui.setString(NSString(utf8String: "NSFilePath"), NSString(utf8String: path))
+    return (nil, nil, NSError(domain: "NSCocoaErrorDomain", code: 260, userInfo: ui))
+}
+
+@objc(NSURLSessionDataTask)
+public class NSURLSessionDataTask: NSObject {
+    var request: NSURLRequest
+    var completion: (@convention(block) (NSData?, NSURLResponse?, NSError?) -> Void)? = nil
+    var state: Int = 0 // 0 suspended, 1 running, 2 completed
+    var response: NSURLResponse? = nil
+    var err: NSError? = nil
+    var resultData: NSData? = nil
+
+    init(request: NSURLRequest) {
+        self.request = request
+        super.init()
+    }
+    @objc public func resume() {
+        if state == 2 { return }
+        state = 1
+        let (d, r, e) = nsurlSessionPerform(request)
+        resultData = d
+        response = r
+        err = e
+        state = 2
+        if let c = completion { c(d, r, e) }
+    }
+    @objc public func cancel() { state = 2 }
+    @objc public func suspend() { if state == 0 { state = 0 } }
+    @objc public func stateValue() -> Int { return state }
+    @objc public func responseObject() -> NSURLResponse? { return response }
+    @objc public func errorObject() -> NSError? { return err }
+    @objc public func dataObject() -> NSData? { return resultData }
+    @objc public func originalRequest() -> NSURLRequest { return request }
+}
+
+@objc(NSURLSession)
+public class NSURLSession: NSObject {
+    private static let _shared: NSURLSession? = NSURLSession()
+    @objc public class func sharedSession() -> NSURLSession { return _shared! }
+    @objc public override init() { super.init() }
+
+    public func dataTask(with request: NSURLRequest, completionHandler: @escaping @convention(block) (NSData?, NSURLResponse?, NSError?) -> Void) -> NSURLSessionDataTask {
+        let t = NSURLSessionDataTask(request: request)
+        t.completion = completionHandler
+        return t
+    }
+    @objc(dataTaskWithURL:completionHandler:)
+    public func dataTask(with url: NSURL, completionHandler: @escaping @convention(block) (NSData?, NSURLResponse?, NSError?) -> Void) -> NSURLSessionDataTask {
+        return dataTask(with: NSURLRequest(url: url), completionHandler: completionHandler)
+    }
+    public func dataTask(with url: NSURL) -> NSURLSessionDataTask {
+        return NSURLSessionDataTask(request: NSURLRequest(url: url))
+    }
+    @objc public func finishTasksAndInvalidate() {}
+    @objc public func invalidateAndCancel() {}
+}
+
+// =====================================================================
+// NSFileCoordinator / NSFilePresenter (minimal, synchronous)
+// =====================================================================
+
+@objc public protocol NSFilePresenter: AnyObject {
+    var presentedItemURL: NSURL? { get }
+}
+
+@objc(NSFileCoordinator)
+public class NSFileCoordinator: NSObject {
+    public var presenter: NSObject? = nil
+
+    @objc public override init() { super.init() }
+    @objc public init(filePresenter presenter: NSObject?) {
+        super.init()
+        self.presenter = presenter
+    }
+    @objc(filePresenter:) public convenience init(filePresenterObj: NSObject?) {
+        self.init(filePresenter: filePresenterObj)
+    }
+
+    public func coordinateReadingItem(at url: NSURL, options: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?, byAccessor reader: @escaping @convention(block) (NSURL) -> Void) {
+        reader(url)
+    }
+    public func coordinateWritingItem(at url: NSURL, options: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?, byAccessor writer: @escaping @convention(block) (NSURL) -> Void) {
+        writer(url)
+    }
+    @objc(coordinateReadingItemAtURL:options:error:byAccessor:)
+    public func coordinateReadingItemObjC(_ url: NSURL, options: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?, byAccessor reader: @escaping @convention(block) (NSURL) -> Void) {
+        reader(url)
+    }
+    @objc(coordinateWritingItemAtURL:options:error:byAccessor:)
+    public func coordinateWritingItemObjC(_ url: NSURL, options: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?, byAccessor writer: @escaping @convention(block) (NSURL) -> Void) {
+        writer(url)
+    }
+    @objc(coordinateReadingItemAtURL:options:writingItemAtURL:options:error:byAccessor:)
+    public func coordinateReadingWriting(_ readURL: NSURL, options readOptions: Int, writingItemAtURL writeURL: NSURL, options writeOptions: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?, byAccessor accessor: @escaping @convention(block) (NSURL, NSURL) -> Void) {
+        accessor(readURL, writeURL)
+    }
+    @objc public func cancel() {}
 }

@@ -522,6 +522,19 @@ unsafe fn cstr_bytes(p: *const u8) -> &'static [u8] {
     core::slice::from_raw_parts(p, len)
 }
 
+
+#[no_mangle]
+pub extern "C" fn dw_objc_className(obj: *const u8) -> *const u8 {
+    if obj.is_null() { return core::ptr::null(); }
+    unsafe {
+        let cls = *(obj as *const *const Class);
+        if cls.is_null() { return core::ptr::null(); }
+        let ro = ((*cls).data as usize & !7) as *const ClassRO;
+        if ro.is_null() { return core::ptr::null(); }
+        (*ro).name
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn objc_retainAutoreleasedReturnValue(obj: *mut u8) -> *mut u8 {
     objc_retain(obj)
@@ -936,6 +949,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_objc_class_name_by_name", dw_objc_class_name_by_name as *const () as usize),
         ("dw_objc_msg0", dw_objc_msg0 as *const () as usize),
         ("dw_objc_isKindOf", dw_objc_isKindOf as *const () as usize),
+        ("dw_objc_className", dw_objc_className as *const () as usize),
         ("dw_objc_msg1", dw_objc_msg1 as *const () as usize),
         ("dw_objc_register_category", dw_objc_register_category as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),

@@ -292,3 +292,21 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   heap corruption); `dw_objc_isKindOf` class-name walk replaces unreliable
   Swift `as?` dynamic casts on `@objc` classes in Foundation.
 * `tests/run_all.sh`: 36 tests.
+
+* **NSKeyedArchiver / NSKeyedUnarchiver + NSPropertyListSerialization**
+  (Apple-compatible `$version`/`$archiver`/`$top`/`$objects` keyed-archive plist;
+  supports NSString/NSNumber/NSData/NSDate/NSURL/NSArray/NSDictionary/NSSet/
+  NSOrderedSet, cyclic graphs via object-identity UIDs, class entries
+  `$classname`/`$classes`, `CF$UID` references). **NSURLRequest /
+  NSMutableURLRequest / NSURLResponse / NSHTTPURLResponse / NSURLSession** with
+  synchronous file-backed `NSURLSessionDataTask` (status 200 + body or
+  NSCocoaErrorDomain 260 error) and block completion handlers.
+  **NSFileCoordinator** reading/writing accessors. Test:
+  `tests/foundation/archives/run.sh` -> `PHASE1_ARCHIVES_PASS` (also exercises
+  NSKeyedArchiver/NSPropertyListSerialization roundtrips, manual
+  encodeObject:forKey:, NSFileCoordinator).
+* `NSObject.className()` / `isKindOfClassNamed:` and `dw_objc_className` /
+  `dw_objc_isKindOf` helpers; `dwAs` kind-checked cast helper for @objc classes;
+  `wrapCF` returns CF-backed NSArray/NSDictionary/NSData wrappers directly
+  (preserves object identity so cyclic graphs terminate).
+* `tests/run_all.sh`: 37 tests.
