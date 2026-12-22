@@ -1,3 +1,4 @@
+import ObjectiveC
 @_exported import DarwulatorObjC
 
 // Rust CoreFoundation C ABI (symbols provided by the host runtime).

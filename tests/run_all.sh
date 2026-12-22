@@ -11,7 +11,7 @@ for t in \
   hello/run_print.sh hello/run_rich.sh \
   hello/run_cf.sh hello/run_cf2.sh hello/run_cf3.sh hello/run_cf4.sh \
   hello/run_fmt.sh hello/run_plist.sh hello/run_objcmap.sh hello/run_objcdispatch.sh \
-  kit/run.sh foundation/run.sh foundation/codable/run.sh foundation/values/run.sh
+  kit/run.sh foundation/run.sh foundation/codable/run.sh foundation/values/run.sh foundation/objcbridge/run.sh
 do
   out="$("$HERE/$t" 2>/dev/null | tail -1)"
   printf '%-32s %s\n' "$t" "$out"
