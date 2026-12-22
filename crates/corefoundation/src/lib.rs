@@ -12,6 +12,7 @@ use std::ffi::c_void;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 mod runloop;
+mod format;
 
 // ---- type IDs ------------------------------------------------------------
 
@@ -37,6 +38,7 @@ enum Obj {
     Boolean(bool),
     Null,
     Data(Vec<u8>),
+    Url(format::Url),
 }
 
 #[repr(C)]
@@ -45,12 +47,12 @@ struct CfObj {
     obj: Obj,
 }
 
-unsafe fn obj_of<'a>(p: *const c_void) -> Option<&'a CfObj> {
+pub(crate) unsafe fn obj_of<'a>(p: *const c_void) -> Option<&'a CfObj> {
     if p.is_null() { return None; }
     Some(&*(p as *const CfObj))
 }
 
-fn str_obj(utf8: Vec<u8>) -> *mut c_void {
+pub(crate) fn str_obj(utf8: Vec<u8>) -> *mut c_void {
     let utf16_len = { let st = String::from_utf8_lossy(&utf8); utf16_len(&st) };
     let mut cstr = utf8.clone();
     cstr.push(0);
@@ -62,6 +64,8 @@ fn alloc_obj(type_id: u64, obj: Obj) -> *mut c_void {
     Box::into_raw(b) as *mut c_void
 }
 
+pub(crate) fn alloc_typed(type_id: u64, obj: Obj) -> *mut c_void { alloc_obj(type_id, obj) }
+
 fn type_id_of(p: *const c_void) -> u64 {
     unsafe { obj_of(p).map(|o| o.hdr.type_id).unwrap_or(0) }
 }
@@ -69,7 +73,7 @@ fn type_id_of(p: *const c_void) -> u64 {
 fn is_cfobject(p: *const c_void) -> bool {
     if p.is_null() { return false; }
     let t = type_id_of(p);
-    (1..=7).contains(&t) && unsafe { (*obj_of(p).unwrap()).hdr.rc.load(Ordering::Relaxed) } > 0
+    (1..=8).contains(&t) && unsafe { (*obj_of(p).unwrap()).hdr.rc.load(Ordering::Relaxed) } > 0
 }
 
 // ---- lifetime ------------------------------------------------------------
@@ -549,6 +553,7 @@ fn cf_equal(a: *const c_void, b: *const c_void) -> bool {
         (Obj::Boolean(a), Obj::Boolean(b)) => a == b,
         (Obj::Null, Obj::Null) => true,
         (Obj::Data(a), Obj::Data(b)) => a == b,
+        (Obj::Url(a), Obj::Url(b)) => a.bytes == b.bytes && a.is_file == b.is_file && a.is_directory == b.is_directory,
         (Obj::Array { items: a }, Obj::Array { items: b }) => a.len() == b.len() && a.iter().zip(b.iter()).all(|(&p, &q)| cf_equal(p, q)),
         (Obj::Dict { keys: ka, vals: va }, Obj::Dict { keys: kb, vals: vb }) => {
             ka.len() == kb.len() && ka.iter().zip(va.iter()).all(|(&k, &v)| {
@@ -586,6 +591,7 @@ fn desc(p: *const c_void) -> String {
         Obj::Boolean(b) => format!("<CFBoolean 0x{:x}>{{value = {}}}", p as usize, b),
         Obj::Null => "null".to_string(),
         Obj::Data(v) => format!("<CFData 0x{:x}>{{length = {}}}", p as usize, v.len()),
+        Obj::Url(u) => format!("<CFURL 0x{:x}>{{path = {}}}", p as usize, String::from_utf8_lossy(&u.bytes)),
     }
 }
 
@@ -716,5 +722,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
     t.push(("_kCFNull", &raw const kCFNull as *const () as usize));
     t.extend(runloop::symbol_table());
+    t.extend(format::symbol_table());
     t
 }
