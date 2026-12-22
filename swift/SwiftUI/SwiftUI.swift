@@ -1,10 +1,12 @@
 @_exported import Foundation
 @_exported import CoreGraphics
 @_exported import AppKit
+@_exported import Observation
 
 // =====================================================================
-// SwiftUI declarative layer — value-type Views, property wrappers and a
-// headless renderer (view tree -> virtual nodes -> CGContext recording).
+// SwiftUI declarative layer — value-type Views, property wrappers, a real
+// layout engine (measure + place) and a headless renderer (view tree ->
+// virtual nodes -> CGContext recording / AppKit view tree).
 // =====================================================================
 
 public protocol View {
@@ -26,6 +28,25 @@ extension View {
     public func _render() -> _VNode { return _renderAny(self) }
 }
 
+public struct _Mod {
+    public var name: String
+    public var args: [String: String] = [:]
+    public var color: Color? = nil
+    public var action: (() -> Void)? = nil
+    public var senderAction: ((AnyObject?) -> Void)? = nil
+    public var builder: (() -> _VNode)? = nil
+    public var geometryBuilder: ((CGSize) -> _VNode)? = nil
+    public var isPresented: (() -> Bool)? = nil
+    public var keyPathSet: ((inout EnvironmentValues) -> Void)? = nil
+    public var prefKey: String? = nil
+    public var prefValue: Any? = nil
+    public var prefDefault: Any? = nil
+    public var prefReducer: ((inout Any, Any) -> Void)? = nil
+    public var prefAction: ((Any) -> Void)? = nil
+    public var anim: Animation? = nil
+    public var valueRepr: String = ""
+}
+
 // A concrete render node produced from a View.
 public final class _VNode {
     public var kind: String
@@ -34,6 +55,28 @@ public final class _VNode {
     public var colors: [CGColor]
     public var children: [_VNode]
     public var action: (() -> Void)? = nil
+    public var senderAction: ((AnyObject?) -> Void)? = nil
+    public var mod: _Mod? = nil
+    public var extraNode: _VNode? = nil
+    public var shape: Any? = nil
+    public var childRects: [CGRect] = []
+    public var appeared: Bool = false
+    public var prefValues: [String: Any] = [:]
+    public var prefDefaults: [String: Any] = [:]
+    public var prefReducers: [String: (inout Any, Any) -> Void] = [:]
+    public var prefActions: [(String, (Any) -> Void)] = []
+    public var resolvedPrefs: [String: Any] = [:]
+    public var isPresented: (() -> Bool)? = nil
+    public var sheetBuilder: (() -> _VNode)? = nil
+    public var alertButtons: [String] = []
+    public var navPath: Binding<[String]>? = nil
+    public var navValue: String? = nil
+    public var navDestinations: [String: (String) -> _VNode] = [:]
+    public var geometryBuilder: ((CGSize) -> _VNode)? = nil
+    public var toggleAction: (() -> Void)? = nil
+    public var setDouble: ((Double) -> Void)? = nil
+    public var setString: ((String) -> Void)? = nil
+
     public init(kind: String, props: [String: String] = [:], children: [_VNode] = []) {
         self.kind = kind
         self.props = props
@@ -57,16 +100,39 @@ public struct AnyView: View, _SwiftUIViewNode {
 }
 
 func _renderAny<V: View>(_ view: V) -> _VNode {
+    if let s = view as? any Shape { return _makeShapeNode(s) }
     if let n = view as? _SwiftUIViewNode { return n._makeNode() }
     return _renderAny(view.body)
 }
 
+func _makeShapeNode(_ s: any Shape) -> _VNode {
+    let n = _VNode(kind: "Shape", props: ["shape": "\(type(of: s))"])
+    n.shape = s
+    return n
+}
+
 // ---- Colors ----
 
-public struct Color: Equatable {
+public struct Color: Equatable, Hashable {
     public var r: Double, g: Double, b: Double, a: Double
     public init(red: Double, green: Double, blue: Double, opacity: Double = 1) {
         self.r = red; self.g = green; self.b = blue; self.a = opacity
+    }
+    public init(hue: Double, saturation: Double, brightness: Double, opacity: Double = 1) {
+        let hh = (hue - _swFloor(hue)) * 6
+        let sector = Int(_swFloor(hh))
+        let f = hh - Double(sector)
+        let p = brightness * (1 - saturation), q = brightness * (1 - saturation * f), t = brightness * (1 - saturation * (1 - f))
+        var rr = brightness, gg = brightness, bb = brightness
+        switch sector % 6 {
+        case 0: rr = brightness; gg = t; bb = p
+        case 1: rr = q; gg = brightness; bb = p
+        case 2: rr = p; gg = brightness; bb = t
+        case 3: rr = p; gg = q; bb = brightness
+        case 4: rr = t; gg = p; bb = brightness
+        default: rr = brightness; gg = p; bb = q
+        }
+        self.init(red: rr, green: gg, blue: bb, opacity: opacity)
     }
     public init(_ color: NSColor) {
         let c = color.cgColorValue.components
@@ -82,12 +148,27 @@ public struct Color: Equatable {
     public static let yellow = Color(red: 1, green: 1, blue: 0)
     public static let orange = Color(red: 1, green: 0.5, blue: 0)
     public static let purple = Color(red: 0.5, green: 0, blue: 0.5)
+    public static let pink = Color(red: 1, green: 0.176, blue: 0.333)
+    public static let brown = Color(red: 0.6, green: 0.4, blue: 0.2)
+    public static let indigo = Color(red: 0.345, green: 0.337, blue: 0.839)
+    public static let mint = Color(red: 0, green: 0.78, blue: 0.745)
+    public static let teal = Color(red: 0.353, green: 0.784, blue: 0.98)
+    public static let cyan = Color(red: 0.196, green: 0.678, blue: 0.902)
     public static let gray = Color(red: 0.5, green: 0.5, blue: 0.5)
+    public static let darkGray = Color(red: 0.33, green: 0.33, blue: 0.33)
+    public static let lightGray = Color(red: 0.66, green: 0.66, blue: 0.66)
     public static let clear = Color(red: 0, green: 0, blue: 0, opacity: 0)
     public static let primary = Color(red: 0, green: 0, blue: 0)
     public static let secondary = Color(red: 0.4, green: 0.4, blue: 0.4)
     public static let accentColor = Color(red: 0, green: 0.478, blue: 1)
+    public static let primaryLabel = Color(red: 0, green: 0, blue: 0)
+    public static let secondaryLabel = Color(red: 0.4, green: 0.4, blue: 0.4)
     public var cgColor: CGColor { return CGColor(red: CGFloat(r), green: CGFloat(g), blue: CGFloat(b), alpha: CGFloat(a)) }
+    public func opacity(_ o: Double) -> Color { return Color(red: r, green: g, blue: b, opacity: a * o) }
+    public func mix(with other: Color, by fraction: Double) -> Color {
+        let f = max(0, min(1, fraction))
+        return Color(red: r + (other.r - r) * f, green: g + (other.g - g) * f, blue: b + (other.b - b) * f, opacity: a + (other.a - a) * f)
+    }
     public var hexString: String {
         func h(_ v: Double) -> String {
             let n = max(0, min(255, Int((v * 255).rounded())))
@@ -96,19 +177,31 @@ public struct Color: Equatable {
         }
         return h(r) + h(g) + h(b)
     }
+    public var hexWithAlpha: String {
+        let al = max(0, min(255, Int((a * 255).rounded())))
+        let s = String(al, radix: 16)
+        return hexString + (s.count == 1 ? "0" + s : s)
+    }
 }
+
+private func _swFloor(_ v: Double) -> Double { let t = Double(Int64(v)); return t > v ? t - 1 : t }
+private func _swCeil(_ v: Double) -> Double { let t = Double(Int64(v)); return t < v ? t + 1 : t }
 
 // ---- Font ----
 
 public struct Font: Equatable {
     public enum Weight: String { case ultraLight, thin, light, regular, medium, semibold, bold, heavy, black }
+    public enum Design: String { case `default`, serif, rounded, monospaced }
     public var size: CGFloat
     public var weight: Weight
     public var design: String
     public var isMonospaced: Bool = false
+    public var isItalic: Bool = false
     public init(size: CGFloat, weight: Weight = .regular) {
         self.size = size; self.weight = weight; self.design = "default"
     }
+    public init(_ name: String, size: CGFloat) { self.size = size; self.weight = .regular; self.design = name }
+    public init(_ style: TextStyle) { self = style.font }
     public static let largeTitle = Font(size: 34, weight: .bold)
     public static let title = Font(size: 28, weight: .regular)
     public static let title2 = Font(size: 22, weight: .regular)
@@ -122,9 +215,29 @@ public struct Font: Equatable {
     public static let caption2 = Font(size: 11, weight: .regular)
     public func weight(_ w: Weight) -> Font { var c = self; c.weight = w; return c }
     public func bold() -> Font { return weight(.bold) }
-    public func italic() -> Font { var c = self; c.isMonospaced = false; return c }
-    public func monospaced() -> Font { var c = self; c.isMonospaced = true; return c }
+    public func italic() -> Font { var c = self; c.isItalic = true; return c }
+    public func monospaced() -> Font { var c = self; c.isMonospaced = true; c.design = "monospaced"; return c }
+    public func design(_ d: Design) -> Font { var c = self; c.design = d.rawValue; return c }
     public func system(size: CGFloat, weight: Weight = .regular) -> Font { return Font(size: size, weight: weight) }
+    public static func system(_ size: CGFloat, weight: Weight = .regular, design: Design = .default) -> Font {
+        var f = Font(size: size, weight: weight); f.design = design.rawValue; return f
+    }
+    public static func custom(_ name: String, size: CGFloat) -> Font { return Font(name, size: size) }
+}
+
+public struct TextStyle: Equatable {
+    public var font: Font
+    public static let largeTitle = TextStyle(font: .largeTitle)
+    public static let title = TextStyle(font: .title)
+    public static let title2 = TextStyle(font: .title2)
+    public static let title3 = TextStyle(font: .title3)
+    public static let headline = TextStyle(font: .headline)
+    public static let body = TextStyle(font: .body)
+    public static let callout = TextStyle(font: .callout)
+    public static let subheadline = TextStyle(font: .subheadline)
+    public static let footnote = TextStyle(font: .footnote)
+    public static let caption = TextStyle(font: .caption)
+    public static let caption2 = TextStyle(font: .caption2)
 }
 
 // ---- alignment / edge sets / unit point ----
@@ -179,13 +292,90 @@ public struct UnitPoint: Equatable {
     public static let bottomTrailing = UnitPoint(x: 1, y: 1)
 }
 
+// ---- Animations / transitions ----
+
+public struct Animation: Equatable {
+    public enum Kind: String { case linear, easeIn, easeOut, easeInOut, spring, `default` }
+    public var kind: Kind
+    public var duration: Double
+    public init(_ kind: Kind, duration: Double = 0.35) { self.kind = kind; self.duration = duration }
+    public static let `default` = Animation(.default)
+    public static let linear = Animation(.linear, duration: 0.25)
+    public static let easeIn = Animation(.easeIn, duration: 0.25)
+    public static let easeOut = Animation(.easeOut, duration: 0.25)
+    public static let easeInOut = Animation(.easeInOut, duration: 0.25)
+    public static let spring = Animation(.spring, duration: 0.5)
+    public func speed(_ s: Double) -> Animation { return Animation(kind, duration: duration / s) }
+    public func delay(_ d: Double) -> Animation { return Animation(kind, duration: duration + d) }
+    public func repeatCount(_ n: Int, autoreverses: Bool = true) -> Animation { return self }
+    public func repeatForever(autoreverses: Bool = true) -> Animation { return self }
+    public var label: String { return "\(kind.rawValue):\(duration)" }
+}
+
+public var _dwCurrentAnimation: Animation? = nil
+public func withAnimation<Result>(_ animation: Animation? = .default, _ body: () throws -> Result) rethrows -> Result {
+    let prev = _dwCurrentAnimation
+    _dwCurrentAnimation = animation
+    defer { _dwCurrentAnimation = prev }
+    return try body()
+}
+public func withTransaction<Result>(_ transaction: Int, _ body: () throws -> Result) rethrows -> Result {
+    return try body()
+}
+
+public struct AnyTransition {
+    public var name: String
+    public init(name: String) { self.name = name }
+    public static let identity = AnyTransition(name: "identity")
+    public static let opacity = AnyTransition(name: "opacity")
+    public static let slide = AnyTransition(name: "slide")
+    public static let scale = AnyTransition(name: "scale")
+    public static let `default` = AnyTransition(name: "opacity")
+    public static func move(edge: Edge) -> AnyTransition { return AnyTransition(name: "move") }
+    public static func asymmetric(insertion: AnyTransition, removal: AnyTransition) -> AnyTransition { return AnyTransition(name: "asymmetric") }
+    public func combined(with other: AnyTransition) -> AnyTransition { return AnyTransition(name: name + "+" + other.name) }
+    public func animation(_ a: Animation?) -> AnyTransition { return self }
+}
+
 // MARK: - Property wrappers
+
+var _dwStateCaptureActive: Bool = false
+var _dwStateCaptureIndex: Int = 0
+var _dwStateStore: [Int: Any] = [:]
 
 @propertyWrapper
 public struct State<Value> {
     private var storage: Box<Value>
-    public init(wrappedValue value: Value) { self.storage = Box(value) }
-    public init(initialValue value: Value) { self.storage = Box(value) }
+    public init(wrappedValue value: Value) {
+        if _dwStateCaptureActive {
+            let idx = _dwStateCaptureIndex
+            _dwStateCaptureIndex += 1
+            if let existing = _dwStateStore[idx] as? Box<Value> {
+                self.storage = existing
+                return
+            }
+            let b = Box(value)
+            _dwStateStore[idx] = b
+            self.storage = b
+        } else {
+            self.storage = Box(value)
+        }
+    }
+    public init(initialValue value: Value) {
+        if _dwStateCaptureActive {
+            let idx = _dwStateCaptureIndex
+            _dwStateCaptureIndex += 1
+            if let existing = _dwStateStore[idx] as? Box<Value> {
+                self.storage = existing
+                return
+            }
+            let b = Box(value)
+            _dwStateStore[idx] = b
+            self.storage = b
+        } else {
+            self.storage = Box(value)
+        }
+    }
     public var wrappedValue: Value {
         get { return storage.value }
         nonmutating set { storage.value = newValue }
@@ -196,17 +386,25 @@ public struct State<Value> {
     final class Box<V> { var value: V; init(_ v: V) { value = v } }
 }
 
-public final class Binding<Value> {
+@propertyWrapper
+public struct Binding<Value> {
     private let getter: () -> Value
     private let setter: (Value) -> Void
     public init(get: @escaping () -> Value, set: @escaping (Value) -> Void) {
         self.getter = get; self.setter = set
     }
+    public init(projectedValue: Binding<Value>) {
+        self.getter = projectedValue.getter; self.setter = projectedValue.setter
+    }
     public var wrappedValue: Value {
         get { return getter() }
-        set { setter(newValue) }
+        nonmutating set { setter(newValue) }
     }
     public var projectedValue: Binding<Value> { return self }
+    public static func constant(_ value: Value) -> Binding<Value> {
+        return Binding(get: { value }, set: { _ in })
+    }
+    public func animation(_ a: Animation? = .default) -> Binding<Value> { return self }
 }
 
 @propertyWrapper
@@ -215,6 +413,7 @@ public struct StateObject<ObjectType: ObservableObject> {
     public init(wrappedValue thunk: @autoclosure @escaping () -> ObjectType) {
         self.storage = thunk()
     }
+    public init(wrappedValue value: ObjectType) { self.storage = value }
     public var wrappedValue: ObjectType { return storage }
     public var projectedValue: ObservedObject<ObjectType>.Wrapper { return ObservedObject<ObjectType>.Wrapper(obj: storage) }
 }
@@ -246,31 +445,48 @@ public protocol EnvironmentKey {
 
 @propertyWrapper
 public struct Environment<Value> {
-    private let keyPath: KeyPath<EnvironmentValues, Value>
-    public init(_ keyPath: KeyPath<EnvironmentValues, Value>) { self.keyPath = keyPath }
-    public var wrappedValue: Value { return EnvironmentValues.current[keyPath: keyPath] }
+    private let keyPath: KeyPath<EnvironmentValues, Value>?
+    private let constant: Value?
+    public init(_ keyPath: KeyPath<EnvironmentValues, Value>) { self.keyPath = keyPath; self.constant = nil }
+    public init(_ keyPath: KeyPath<EnvironmentValues, Value>, default: Value) { self.keyPath = keyPath; self.constant = nil }
+    public init(wrappedValue: Value) { self.keyPath = nil; self.constant = wrappedValue }
+    public var wrappedValue: Value {
+        if let c = constant { return c }
+        return EnvironmentValues.current[keyPath: keyPath!]
+    }
 }
 
 public struct EnvironmentValues {
     public static var current = EnvironmentValues()
+    public var _dummyInt: Int = 0
     public var colorScheme: ColorScheme = .light
     public var locale: Locale = Locale(identifier: "en_US")
     public var calendar: Calendar = Calendar(identifier: "gregorian")
     public var horizontalSizeClass: UserInterfaceSizeClass? = .regular
     public var verticalSizeClass: UserInterfaceSizeClass? = .regular
     public var dismissAction: () -> Void = {}
+    public var editMode: Int = 0
+    public var isEnabled: Bool = true
+    public var lineSpacing: CGFloat = 0
+    public var accessibilityReduceMotion: Bool = false
+    public var controlSize: Int = 0
+    public var font: Font? = nil
+    public var foregroundColor: Color? = nil
     public init() {}
 }
 public enum ColorScheme: String { case light, dark }
 public enum UserInterfaceSizeClass: String { case compact, regular }
 
-@propertyWrapper
-public struct EnvironmentObject<ObjectType: ObservableObject> {
-    private let obj: ObjectType?
+public struct EnvironmentObject<ObjectType: ObservableObject>: DynamicProperty {
+    private var obj: ObjectType?
     public init() { self.obj = nil }
+    public init(wrappedValue: ObjectType) { self.obj = wrappedValue }
     public var wrappedValue: ObjectType {
         guard let o = obj else { fatalError("No ObservableObject of type \(ObjectType.self) found") }
         return o
+    }
+    public var projectedValue: ObservedObject<ObjectType>.Wrapper {
+        return ObservedObject<ObjectType>.Wrapper(obj: wrappedValue)
     }
     public static subscript<T: ObservableObject>(
         _enclosingInstance instance: T,
@@ -281,17 +497,112 @@ public struct EnvironmentObject<ObjectType: ObservableObject> {
     }
 }
 
+public protocol DynamicProperty {}
+
+final class _BoxValue<V> { var value: V; init(_ v: V) { value = v } }
+
 @propertyWrapper
 public struct AppStorage<Value> {
     private let key: String
-    private let defaultValue: Value
+    private let box: _BoxValue<Value>
     public init(wrappedValue: Value, _ key: String) {
         self.key = key
-        self.defaultValue = wrappedValue
+        self.box = _BoxValue(wrappedValue)
     }
     public var wrappedValue: Value {
-        get { return defaultValue }
-        nonmutating set { _ = newValue }
+        get { return box.value }
+        nonmutating set { box.value = newValue }
+    }
+    public var projectedValue: Binding<Value> {
+        return Binding(get: { self.box.value }, set: { self.box.value = $0 })
+    }
+}
+
+@propertyWrapper
+public struct FocusState<Value> {
+    private let box: _BoxValue<Value>
+    public init(wrappedValue: Value) { self.box = _BoxValue(wrappedValue) }
+    public var wrappedValue: Value { get { box.value } nonmutating set { box.value = newValue } }
+    public var projectedValue: Binding<Value> { return Binding(get: { self.box.value }, set: { self.box.value = $0 }) }
+}
+
+// MARK: - ViewModifier
+
+public struct _ViewModifierContent: View, _SwiftUIViewNode {
+    let node: _VNode
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return node }
+}
+
+public protocol ViewModifier {
+    associatedtype Body: View
+    typealias Content = _ViewModifierContent
+    @ViewBuilder func body(content: Self.Content) -> Self.Body
+}
+
+public struct ModifiedContent<Content: View, Modifier: ViewModifier>: View, _SwiftUIViewNode {
+    public let content: Content
+    public let modifier: Modifier
+    public init(content: Content, modifier: Modifier) { self.content = content; self.modifier = modifier }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let inner = _ViewModifierContent(node: _renderAny(content))
+        return _renderAny(modifier.body(content: inner))
+    }
+}
+
+extension View {
+    public func modifier<T: ViewModifier>(_ modifier: T) -> ModifiedContent<Self, T> {
+        return ModifiedContent(content: self, modifier: modifier)
+    }
+}
+
+// MARK: - PreferenceKey
+
+public protocol PreferenceKey {
+    associatedtype Value
+    static var defaultValue: Value { get }
+    static func reduce(value: inout Value, nextValue: () -> Value)
+}
+
+
+public struct _PreferenceWritingModifier<Key: PreferenceKey>: ViewModifier {
+    public let value: Key.Value
+    public init(value: Key.Value) { self.value = value }
+    public func body(content: _ViewModifierContent) -> some View {
+        return _ModifiedView(content, _Mod(name: "preference",
+            args: ["key": "\(Key.self)"],
+            prefKey: "\(Key.self)", prefValue: value, prefDefault: Key.defaultValue,
+            prefReducer: { acc, next in
+                var v = acc as! Key.Value
+                Key.reduce(value: &v, nextValue: { next as! Key.Value })
+                acc = v
+            }))
+    }
+}
+public struct _PreferenceReadingModifier<Key: PreferenceKey>: ViewModifier {
+    public let action: (Key.Value) -> Void
+    public init(action: @escaping (Key.Value) -> Void) { self.action = action }
+    public func body(content: _ViewModifierContent) -> some View {
+        return _ModifiedView(content, _Mod(name: "onPreferenceChange",
+            args: ["key": "\(Key.self)"],
+            prefKey: "\(Key.self)", prefDefault: Key.defaultValue,
+            prefAction: { v in if let vv = v as? Key.Value { self.action(vv) } }))
+    }
+}
+
+extension View {
+    public func preference<K: PreferenceKey>(key: K.Type = K.self, value: K.Value) -> some View {
+        return modifier(_PreferenceWritingModifier<K>(value: value))
+    }
+    public func onPreferenceChange<K: PreferenceKey>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View {
+        return modifier(_PreferenceReadingModifier<K>(action: action))
+    }
+    public func backgroundPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View {
+        return self
+    }
+    public func overlayPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View {
+        return self
     }
 }
 
@@ -319,6 +630,19 @@ public struct ViewBuilder {
     public static func buildIf<Content: View>(_ content: Content?) -> Content? { return content }
     public static func buildOptional<Content: View>(_ content: Content?) -> Content? { return content }
     public static func buildLimitedAvailability<Content: View>(_ content: Content) -> Content { return content }
+    public static func buildExpression<Content: View>(_ expression: Content) -> Content { return expression }
+    public static func buildArray<Content: View>(_ components: [Content]) -> _ArrayContent<Content> { return _ArrayContent(components: components) }
+}
+
+public struct _ArrayContent<Content: View>: View, _SwiftUIViewNode {
+    public let components: [Content]
+    public init(components: [Content]) { self.components = components }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Group")
+        for c in components { n.add(_renderAny(c)) }
+        return n
+    }
 }
 
 public struct TupleView<T>: View, _SwiftUIViewNode {
@@ -340,10 +664,13 @@ private func _expandTuple<T>(_ t: T, into node: _VNode) {
 }
 
 private func _appendAny(_ v: Any, to node: _VNode) {
-    if let n = v as? _SwiftUIViewNode { node.add(n._makeNode()); return }
     if let opt = v as? OptionalProtocol {
         if let inner = opt.unwrapped { _appendAny(inner, to: node) }
+        return
     }
+    if let s = v as? any Shape { node.add(_makeShapeNode(s)); return }
+    if let n = v as? _SwiftUIViewNode { node.add(n._makeNode()); return }
+    if let view = v as? any View { node.add(_renderAny(view)); return }
 }
 
 private protocol OptionalProtocol { var unwrapped: Any? { get } }
@@ -355,8 +682,6 @@ extension Optional: OptionalProtocol {
         }
     }
 }
-
-private protocol _AnyRenderable { func _renderNode() -> _VNode }
 
 public struct _ConditionalContent<TrueContent: View, FalseContent: View>: View, _SwiftUIViewNode {
     enum Storage { case trueContent(TrueContent); case falseContent(FalseContent) }
@@ -372,7 +697,257 @@ public struct _ConditionalContent<TrueContent: View, FalseContent: View>: View, 
     }
 }
 
-// MARK: - Primitive views (all leaf nodes)
+// MARK: - Path / Shape
+
+public struct Path: Equatable {
+    public enum Element: Equatable {
+        case move(CGPoint)
+        case line(CGPoint)
+        case quad(CGPoint, CGPoint)
+        case curve(CGPoint, CGPoint, CGPoint)
+        case close
+    }
+    public var elements: [Element] = []
+    public init() {}
+    public init(_ rect: CGRect) {
+        addRect(rect)
+    }
+    public init(roundedRect rect: CGRect, cornerRadius: CGFloat) {
+        addRoundedRect(in: rect, cornerSize: CGSize(width: cornerRadius, height: cornerRadius))
+    }
+    public init(ellipseIn rect: CGRect) {
+        addEllipse(in: rect)
+    }
+    public mutating func move(to p: CGPoint) { elements.append(.move(p)) }
+    public mutating func addLine(to p: CGPoint) { elements.append(.line(p)) }
+    public mutating func addQuadCurve(to p: CGPoint, control c: CGPoint) { elements.append(.quad(p, c)) }
+    public mutating func addCurve(to p: CGPoint, control1 c1: CGPoint, control2 c2: CGPoint) { elements.append(.curve(p, c1, c2)) }
+    public mutating func closeSubpath() { elements.append(.close) }
+    public mutating func addRect(_ rect: CGRect) {
+        move(to: CGPoint(x: rect.minX, y: rect.minY))
+        addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+        closeSubpath()
+    }
+    public mutating func addEllipse(in rect: CGRect) {
+        let cx = rect.midX, cy = rect.midY
+        let rx = rect.size.width / 2, ry = rect.size.height / 2
+        let k: CGFloat = 0.5522847498
+        move(to: CGPoint(x: cx + rx, y: cy))
+        addCurve(to: CGPoint(x: cx, y: cy + ry), control1: CGPoint(x: cx + rx, y: cy + ry * k), control2: CGPoint(x: cx + rx * k, y: cy + ry))
+        addCurve(to: CGPoint(x: cx - rx, y: cy), control1: CGPoint(x: cx - rx * k, y: cy + ry), control2: CGPoint(x: cx - rx, y: cy + ry * k))
+        addCurve(to: CGPoint(x: cx, y: cy - ry), control1: CGPoint(x: cx - rx, y: cy - ry * k), control2: CGPoint(x: cx - rx * k, y: cy - ry))
+        addCurve(to: CGPoint(x: cx + rx, y: cy), control1: CGPoint(x: cx + rx * k, y: cy - ry), control2: CGPoint(x: cx + rx, y: cy - ry * k))
+        closeSubpath()
+    }
+    public mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize) {
+        let rx = min(cornerSize.width, rect.size.width / 2)
+        let ry = min(cornerSize.height, rect.size.height / 2)
+        let k: CGFloat = 0.5522847498
+        move(to: CGPoint(x: rect.minX + rx, y: rect.minY))
+        addLine(to: CGPoint(x: rect.maxX - rx, y: rect.minY))
+        addCurve(to: CGPoint(x: rect.maxX, y: rect.minY + ry), control1: CGPoint(x: rect.maxX - rx + rx * k, y: rect.minY), control2: CGPoint(x: rect.maxX, y: rect.minY + ry - ry * k))
+        addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - ry))
+        addCurve(to: CGPoint(x: rect.maxX - rx, y: rect.maxY), control1: CGPoint(x: rect.maxX, y: rect.maxY - ry + ry * k), control2: CGPoint(x: rect.maxX - rx + rx * k, y: rect.maxY))
+        addLine(to: CGPoint(x: rect.minX + rx, y: rect.maxY))
+        addCurve(to: CGPoint(x: rect.minX, y: rect.maxY - ry), control1: CGPoint(x: rect.minX + rx - rx * k, y: rect.maxY), control2: CGPoint(x: rect.minX, y: rect.maxY - ry + ry * k))
+        addLine(to: CGPoint(x: rect.minX, y: rect.minY + ry))
+        addCurve(to: CGPoint(x: rect.minX + rx, y: rect.minY), control1: CGPoint(x: rect.minX, y: rect.minY + ry - ry * k), control2: CGPoint(x: rect.minX + rx - rx * k, y: rect.minY))
+        closeSubpath()
+    }
+    public mutating func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool) {
+        // Sample the arc as line segments (headless recording backend).
+        let steps = 24
+        let delta = (endAngle - startAngle) / CGFloat(steps)
+        for i in 0...steps {
+            let a = startAngle + delta * CGFloat(i)
+            let p = CGPoint(x: center.x + _swCos(a) * radius, y: center.y + _swSin(a) * radius)
+            if i == 0 { move(to: p) } else { addLine(to: p) }
+        }
+    }
+    public func applying(_ t: CGAffineTransform) -> Path {
+        func xf(_ p: CGPoint) -> CGPoint {
+            return CGPoint(x: t.a * p.x + t.c * p.y + t.tx, y: t.b * p.x + t.d * p.y + t.ty)
+        }
+        var out = Path()
+        for e in elements {
+            switch e {
+            case .move(let p): out.elements.append(.move(xf(p)))
+            case .line(let p): out.elements.append(.line(xf(p)))
+            case .quad(let p, let c): out.elements.append(.quad(xf(p), xf(c)))
+            case .curve(let p, let c1, let c2): out.elements.append(.curve(xf(p), xf(c1), xf(c2)))
+            case .close: out.elements.append(.close)
+            }
+        }
+        return out
+    }
+    public var isEmpty: Bool { return elements.isEmpty }
+    public var boundingRect: CGRect {
+        var minX = CGFloat.infinity, minY = CGFloat.infinity, maxX = -CGFloat.infinity, maxY = -CGFloat.infinity
+        var any = false
+        for e in elements {
+            func acc(_ p: CGPoint) { any = true; minX = min(minX, p.x); minY = min(minY, p.y); maxX = max(maxX, p.x); maxY = max(maxY, p.y) }
+            switch e {
+            case .move(let p), .line(let p): acc(p)
+            case .quad(let p, let c): acc(p); acc(c)
+            case .curve(let p, let c1, let c2): acc(p); acc(c1); acc(c2)
+            case .close: break
+            }
+        }
+        if !any { return .zero }
+        return CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+    }
+    public func contains(_ p: CGPoint) -> Bool { return boundingRect.contains(p) }
+    public mutating func forEach(_ body: (Element) -> Void) { for e in elements { body(e) } }
+}
+
+private func _swCos(_ x: CGFloat) -> CGFloat {
+    // Range reduction + Taylor series (libm is available via cos symbol, but
+    // keep a deterministic pure-Swift fallback).
+    var v = x
+    let twoPi: CGFloat = 6.283185307179586
+    while v > 3.141592653589793 { v -= twoPi }
+    while v < -3.141592653589793 { v += twoPi }
+    var term: CGFloat = 1, sum: CGFloat = 1
+    for i in 1...10 {
+        term *= -v * v / CGFloat((2 * i - 1) * (2 * i))
+        sum += term
+    }
+    return sum
+}
+private func _swSin(_ x: CGFloat) -> CGFloat { return _swCos(x - 1.5707963267948966) }
+
+public protocol ShapeStyle {}
+extension Color: ShapeStyle {}
+extension LinearGradient: ShapeStyle {}
+extension RadialGradient: ShapeStyle {}
+extension AngularGradient: ShapeStyle {}
+public protocol Shape: View {
+    func path(in rect: CGRect) -> Path
+}
+extension Shape {
+    public var body: Never { fatalError() }
+}
+
+public protocol Identifiable {
+    associatedtype ID: Hashable
+    var id: ID { get }
+}
+
+public struct FillStyle: Equatable {
+    public var isEOFilled: Bool
+    public var isAntialiased: Bool
+    public init(eoFill: Bool = false, antialiased: Bool = true) { self.isEOFilled = eoFill; self.isAntialiased = antialiased }
+}
+
+public struct StrokeStyle: Equatable {
+    public enum LineCap: Int { case butt, round, square }
+    public enum LineJoin: Int { case miter, round, bevel }
+    public var lineWidth: CGFloat
+    public var lineCap: LineCap
+    public var lineJoin: LineJoin
+    public var miterLimit: CGFloat
+    public var dash: [CGFloat]
+    public var dashPhase: CGFloat
+    public init(lineWidth: CGFloat = 1, lineCap: LineCap = .butt, lineJoin: LineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) {
+        self.lineWidth = lineWidth; self.lineCap = lineCap; self.lineJoin = lineJoin
+        self.miterLimit = miterLimit; self.dash = dash; self.dashPhase = dashPhase
+    }
+}
+
+public struct Rectangle: Shape {
+    public init() {}
+    public func path(in rect: CGRect) -> Path { var p = Path(); p.addRect(rect); return p }
+}
+
+public struct RoundedRectangle: Shape {
+    public var cornerRadius: CGFloat
+    public var style: Int
+    public var cornerWidth: CGFloat
+    public var cornerHeight: CGFloat
+    public init(cornerRadius: CGFloat, style: Int = 0) {
+        self.cornerRadius = cornerRadius; self.style = style
+        self.cornerWidth = cornerRadius; self.cornerHeight = cornerRadius
+    }
+    public init(cornerSize: CGSize, style: Int = 0) {
+        self.cornerRadius = cornerSize.width; self.style = style
+        self.cornerWidth = cornerSize.width; self.cornerHeight = cornerSize.height
+    }
+    public init(cornerRadii: Int = 0) { self.cornerRadius = 8; self.style = 0; self.cornerWidth = 8; self.cornerHeight = 8 }
+    public func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.addRoundedRect(in: rect, cornerSize: CGSize(width: cornerWidth, height: cornerHeight))
+        return p
+    }
+}
+
+public struct Circle: Shape {
+    public init() {}
+    public func path(in rect: CGRect) -> Path {
+        let d = min(rect.size.width, rect.size.height)
+        var p = Path()
+        p.addEllipse(in: CGRect(x: rect.midX - d / 2, y: rect.midY - d / 2, width: d, height: d))
+        return p
+    }
+}
+
+public struct Ellipse: Shape {
+    public init() {}
+    public func path(in rect: CGRect) -> Path { var p = Path(); p.addEllipse(in: rect); return p }
+}
+
+public struct Capsule: Shape {
+    public init(style: Int = 0) {}
+    public func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.addRoundedRect(in: rect, cornerSize: CGSize(width: rect.size.height / 2, height: rect.size.height / 2))
+        return p
+    }
+}
+
+public struct UnevenRoundedRectangle: Shape {
+    public var topLeadingRadius: CGFloat, bottomLeadingRadius: CGFloat, bottomTrailingRadius: CGFloat, topTrailingRadius: CGFloat
+    public init(topLeadingRadius: CGFloat = 0, bottomLeadingRadius: CGFloat = 0, bottomTrailingRadius: CGFloat = 0, topTrailingRadius: CGFloat = 0) {
+        self.topLeadingRadius = topLeadingRadius; self.bottomLeadingRadius = bottomLeadingRadius
+        self.bottomTrailingRadius = bottomTrailingRadius; self.topTrailingRadius = topTrailingRadius
+    }
+    public func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.addRoundedRect(in: rect, cornerSize: CGSize(width: max(topLeadingRadius, topTrailingRadius), height: max(bottomLeadingRadius, bottomTrailingRadius)))
+        return p
+    }
+}
+
+extension Path: Shape {
+    public func path(in rect: CGRect) -> Path { return self }
+}
+
+public struct AnyShape: Shape {
+    private let builder: (CGRect) -> Path
+    public init<S: Shape>(_ shape: S) { self.builder = { shape.path(in: $0) } }
+    public func path(in rect: CGRect) -> Path { return builder(rect) }
+}
+
+extension Shape {
+    public func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View {
+        return _ModifiedView(self, _Mod(name: "fill", args: ["eo": style.isEOFilled ? "1" : "0"], color: color))
+    }
+    public func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View {
+        return _ModifiedView(self, _Mod(name: "stroke", args: ["lineWidth": "\(lineWidth)"], color: color))
+    }
+    public func stroke(_ color: Color, style: StrokeStyle) -> some View {
+        return _ModifiedView(self, _Mod(name: "stroke", args: ["lineWidth": "\(style.lineWidth)", "lineCap": "\(style.lineCap.rawValue)", "lineJoin": "\(style.lineJoin.rawValue)"], color: color))
+    }
+    public func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View {
+        return stroke(color, lineWidth: lineWidth)
+    }
+    public func inset(by amount: CGFloat) -> some View {
+        return _ModifiedView(self, _Mod(name: "inset", args: ["amount": "\(amount)"]))
+    }
+}
+
+// MARK: - Primitive views (leaf nodes)
 
 public struct Text: View, _SwiftUIViewNode {
     public var content: String
@@ -393,7 +968,7 @@ public struct Image: View, _SwiftUIViewNode {
     public init(_ name: String) { self.name = name; self.symbol = false }
     public init(systemName: String) { self.name = systemName; self.symbol = true }
     public init(decorative name: String) { self.name = name; self.symbol = false }
-    public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Int = 0) -> Image { return self }
+    public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Int = 0) -> Image { var c = self; c.sizing = 1; return c }
     public func aspectRatio(_ r: CGFloat? = nil, contentMode: Int = 0) -> Image { return self }
     public func scaledToFit() -> Image { return self }
     public func scaledToFill() -> Image { return self }
@@ -404,7 +979,7 @@ public struct Image: View, _SwiftUIViewNode {
     public enum TemplateRenderingMode { case template, original }
     public func renderingMode(_ m: TemplateRenderingMode) -> Image { return self }
     public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: symbol ? "Image.symbol" : "Image", props: ["name": name]) }
+    func _makeNode() -> _VNode { return _VNode(kind: symbol ? "Image.symbol" : "Image", props: ["name": name, "resizable": sizing == 1 ? "1" : "0"]) }
 }
 
 public enum ContentMode { case fit, fill }
@@ -431,40 +1006,6 @@ extension Color: _SwiftUIViewNode {
     }
 }
 
-public struct Rectangle: View, _SwiftUIViewNode {
-    public init() {}
-    public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "Rectangle") }
-}
-
-public struct RoundedRectangle: View, _SwiftUIViewNode {
-    public var cornerRadius: CGFloat
-    public var style: Int
-    public init(cornerRadius: CGFloat, style: Int = 0) { self.cornerRadius = cornerRadius; self.style = style }
-    public init(cornerSize: CGSize, style: Int = 0) { self.cornerRadius = cornerSize.width; self.style = style }
-    public init(cornerRadii: Int = 0) { self.cornerRadius = 8; self.style = 0 }
-    public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "RoundedRectangle", props: ["radius": "\(cornerRadius)"]) }
-}
-
-public struct Circle: View, _SwiftUIViewNode {
-    public init() {}
-    public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "Circle") }
-}
-
-public struct Ellipse: View, _SwiftUIViewNode {
-    public init() {}
-    public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "Ellipse") }
-}
-
-public struct Capsule: View, _SwiftUIViewNode {
-    public init(style: Int = 0) {}
-    public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "Capsule") }
-}
-
 public struct Spacer: View, _SwiftUIViewNode {
     public var minLength: CGFloat?
     public init(minLength: CGFloat? = nil) { self.minLength = minLength }
@@ -478,31 +1019,17 @@ public struct Divider: View, _SwiftUIViewNode {
     func _makeNode() -> _VNode { return _VNode(kind: "Divider") }
 }
 
-public struct LinearGradient: View, _SwiftUIViewNode {
-    public var colors: [Color]
-    public var startPoint: UnitPoint
-    public var endPoint: UnitPoint
-    public init(colors: [Color], startPoint: UnitPoint = .top, endPoint: UnitPoint = .bottom) {
-        self.colors = colors; self.startPoint = startPoint; self.endPoint = endPoint
-    }
-    public init(gradient: Gradient, startPoint: UnitPoint, endPoint: UnitPoint) {
-        self.colors = gradient.colors; self.startPoint = startPoint; self.endPoint = endPoint
-    }
-    public init(stops: [Gradient.Stop], startPoint: UnitPoint, endPoint: UnitPoint) {
-        self.colors = stops.map { $0.color }; self.startPoint = startPoint; self.endPoint = endPoint
-    }
-    public var body: Never { fatalError() }
-    func _makeNode() -> _VNode {
-        let n = _VNode(kind: "LinearGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ",")])
-        n.colors = colors.map { $0.cgColor }
-        return n
-    }
-}
-
 public struct Gradient: Equatable {
     public var colors: [Color]
-    public init(colors: [Color]) { self.colors = colors }
-    public init(stops: [Stop]) { self.colors = stops.map { $0.color } }
+    public var stops: [Stop]
+    public init(colors: [Color]) {
+        self.colors = colors
+        self.stops = colors.enumerated().map { Stop(color: $0.element, location: colors.count <= 1 ? 0 : CGFloat($0.offset) / CGFloat(colors.count - 1)) }
+    }
+    public init(stops: [Stop]) {
+        self.colors = stops.map { $0.color }
+        self.stops = stops
+    }
     public struct Stop: Equatable {
         public var color: Color
         public var location: CGFloat
@@ -510,7 +1037,86 @@ public struct Gradient: Equatable {
     }
 }
 
+public struct LinearGradient: View, _SwiftUIViewNode {
+    public var colors: [Color]
+    public var startPoint: UnitPoint
+    public var endPoint: UnitPoint
+    public var locations: [CGFloat] = []
+    public init(colors: [Color], startPoint: UnitPoint = .top, endPoint: UnitPoint = .bottom) {
+        self.colors = colors; self.startPoint = startPoint; self.endPoint = endPoint
+    }
+    public init(gradient: Gradient, startPoint: UnitPoint, endPoint: UnitPoint) {
+        self.colors = gradient.colors; self.startPoint = startPoint; self.endPoint = endPoint
+        self.locations = gradient.stops.map { $0.location }
+    }
+    public init(stops: [Gradient.Stop], startPoint: UnitPoint, endPoint: UnitPoint) {
+        self.colors = stops.map { $0.color }; self.startPoint = startPoint; self.endPoint = endPoint
+        self.locations = stops.map { $0.location }
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "LinearGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ","),
+                                                       "start": "\(startPoint.x),\(startPoint.y)", "end": "\(endPoint.x),\(endPoint.y)"])
+        n.colors = colors.map { $0.cgColor }
+        n.props["locations"] = locations.map { "\($0)" }.joined(separator: ",")
+        return n
+    }
+}
+
+public struct RadialGradient: View, _SwiftUIViewNode {
+    public var colors: [Color]
+    public var center: UnitPoint
+    public var startRadius: CGFloat
+    public var endRadius: CGFloat
+    public init(colors: [Color], center: UnitPoint = .center, startRadius: CGFloat = 0, endRadius: CGFloat) {
+        self.colors = colors; self.center = center; self.startRadius = startRadius; self.endRadius = endRadius
+    }
+    public init(gradient: Gradient, center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat) {
+        self.colors = gradient.colors; self.center = center; self.startRadius = startRadius; self.endRadius = endRadius
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "RadialGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ","),
+                                                        "center": "\(center.x),\(center.y)", "startRadius": "\(startRadius)", "endRadius": "\(endRadius)"])
+        n.colors = colors.map { $0.cgColor }
+        return n
+    }
+}
+
+public struct AngularGradient: View, _SwiftUIViewNode {
+    public var colors: [Color]
+    public var center: UnitPoint
+    public var startAngle: CGFloat
+    public var endAngle: CGFloat
+    public init(colors: [Color], center: UnitPoint = .center, startAngle: CGFloat = 0, endAngle: CGFloat = 6.283185307179586) {
+        self.colors = colors; self.center = center; self.startAngle = startAngle; self.endAngle = endAngle
+    }
+    public init(gradient: Gradient, center: UnitPoint, startAngle: CGFloat = 0, endAngle: CGFloat = 6.283185307179586) {
+        self.colors = gradient.colors; self.center = center; self.startAngle = startAngle; self.endAngle = endAngle
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "AngularGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ","),
+                                                         "center": "\(center.x),\(center.y)", "startAngle": "\(startAngle)", "endAngle": "\(endAngle)"])
+        n.colors = colors.map { $0.cgColor }
+        return n
+    }
+}
+
+extension Color {
+    public var gradient: LinearGradient { return LinearGradient(colors: [self.opacity(0.85), self], startPoint: .top, endPoint: .bottom) }
+}
+
 public enum Axis { case horizontal, vertical }
+extension Axis {
+    public struct Set: OptionSet {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let horizontal = Set(rawValue: 1)
+        public static let vertical = Set(rawValue: 2)
+        public static let all: Set = [.horizontal, .vertical]
+    }
+}
 public enum Axis2 { case horizontal, vertical }
 
 // MARK: - Stacks and layout containers
@@ -562,9 +1168,10 @@ public struct ZStack<Content: View>: View, _SwiftUIViewNode {
 public struct LazyVStack<Content: View>: View, _SwiftUIViewNode {
     public var alignment: HorizontalAlignment
     public var spacing: CGFloat?
+    public var pinnedViews: Int
     public var content: Content
-    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
-        self.alignment = alignment; self.spacing = spacing; self.content = content()
+    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: Int = 0, @ViewBuilder content: () -> Content) {
+        self.alignment = alignment; self.spacing = spacing; self.pinnedViews = pinnedViews; self.content = content()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -576,9 +1183,10 @@ public struct LazyVStack<Content: View>: View, _SwiftUIViewNode {
 public struct LazyHStack<Content: View>: View, _SwiftUIViewNode {
     public var alignment: VerticalAlignment
     public var spacing: CGFloat?
+    public var pinnedViews: Int
     public var content: Content
-    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
-        self.alignment = alignment; self.spacing = spacing; self.content = content()
+    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: Int = 0, @ViewBuilder content: () -> Content) {
+        self.alignment = alignment; self.spacing = spacing; self.pinnedViews = pinnedViews; self.content = content()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -604,39 +1212,49 @@ public struct ScrollView<Content: View>: View, _SwiftUIViewNode {
         n.add(_renderAny(content)); return n
     }
 }
-extension Axis {
-    public struct Set: OptionSet {
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
-        public static let horizontal = Set(rawValue: 1)
-        public static let vertical = Set(rawValue: 2)
-        public static let all: Set = [.horizontal, .vertical]
-    }
-}
 
 public struct List<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var style: Int = 0
+    private var rowNodes: [_VNode] = []
+    private var dataRows: Bool = false
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
-    public init(data: [String], @ViewBuilder content: (String) -> Content) { self.content = content("") }
+    public init<Data: RandomAccessCollection>(_ data: Data, rowContent: @escaping (Data.Element) -> Content) where Data.Element: Identifiable {
+        self.content = rowContent(data.first!) 
+        self.dataRows = true
+        self.rowNodes = data.map { _renderAny(rowContent($0)) }
+    }
+    public init<Data: RandomAccessCollection>(_ data: Data, id: KeyPath<Data.Element, String>, rowContent: @escaping (Data.Element) -> Content) {
+        self.content = rowContent(data.first!)
+        self.dataRows = true
+        self.rowNodes = data.map { _renderAny(rowContent($0)) }
+    }
+    public init(data: [String], @ViewBuilder rowContent: @escaping (String) -> Content) {
+        self.content = rowContent(data.first ?? "")
+        self.dataRows = true
+        self.rowNodes = data.map { _renderAny(rowContent($0)) }
+    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "List")
-        n.add(_renderAny(content)); return n
+        let n = _VNode(kind: "List", props: ["style": "\(style)"])
+        if dataRows { for r in rowNodes { n.add(r) } }
+        else { n.add(_renderAny(content)) }
+        return n
     }
     public func listStyle(_ s: Int) -> List { var c = self; c.style = s; return c }
+    public func listRowSeparator(_ visible: Bool) -> List { return self }
 }
 
 public struct ForEach<Data: RandomAccessCollection, ID: Hashable, Content: View>: View, _SwiftUIViewNode {
     public var data: Data
     public var content: (Data.Element) -> Content
-    public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) {
-        self.data = data; self.content = content
-    }
     public init(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content) {
         self.data = data; self.content = content
     }
     public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int {
+        self.data = data; self.content = content
+    }
+    public init(_ data: [String], @ViewBuilder content: @escaping (String) -> Content) where Data == [String], ID == String {
         self.data = data; self.content = content
     }
     public var body: Never { fatalError() }
@@ -646,6 +1264,11 @@ public struct ForEach<Data: RandomAccessCollection, ID: Hashable, Content: View>
         return n
     }
 }
+extension ForEach where Data.Element: Identifiable, ID == Data.Element.ID {
+    public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) {
+        self.data = data; self.content = content
+    }
+}
 
 public struct Group<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
@@ -653,6 +1276,78 @@ public struct Group<Content: View>: View, _SwiftUIViewNode {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Group")
+        n.add(_renderAny(content)); return n
+    }
+}
+
+public struct GridItem: Equatable {
+    public enum Size: Equatable { case fixed(CGFloat), flexible(minimum: CGFloat, maximum: CGFloat), adaptive(minimum: CGFloat, maximum: CGFloat) }
+    public enum Alignment: Equatable { case leading, center, trailing }
+    public var size: Size
+    public var spacing: CGFloat?
+    public var alignment: Alignment
+    public init(_ size: Size, spacing: CGFloat? = nil, alignment: Alignment = .center) {
+        self.size = size; self.spacing = spacing; self.alignment = alignment
+    }
+    public static let flexible = GridItem(.flexible(minimum: 10, maximum: .infinity))
+    public static func fixed(_ w: CGFloat) -> GridItem { return GridItem(.fixed(w)) }
+    public static func adaptive(minimum: CGFloat) -> GridItem { return GridItem(.adaptive(minimum: minimum, maximum: .infinity)) }
+}
+
+public struct GridRow<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var alignment: VerticalAlignment
+    public init(alignment: VerticalAlignment = .center, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.alignment = alignment
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "GridRow")
+        n.add(_renderAny(content))
+        return n
+    }
+}
+
+public struct Grid<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var horizontalSpacing: CGFloat
+    public var verticalSpacing: CGFloat
+    public init(horizontalSpacing: CGFloat? = nil, verticalSpacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
+        self.content = content()
+        self.horizontalSpacing = horizontalSpacing ?? 8
+        self.verticalSpacing = verticalSpacing ?? 8
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Grid", props: ["hspacing": "\(horizontalSpacing)", "vspacing": "\(verticalSpacing)"])
+        n.add(_renderAny(content)); return n
+    }
+}
+
+public struct LazyVGrid<Content: View>: View, _SwiftUIViewNode {
+    public var columns: [GridItem]
+    public var spacing: CGFloat
+    public var content: Content
+    public init(columns: [GridItem], alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: Int = 0, @ViewBuilder content: () -> Content) {
+        self.columns = columns; self.spacing = spacing ?? 8; self.content = content()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "LazyVGrid", props: ["columns": "\(columns.count)", "spacing": "\(spacing)"])
+        n.add(_renderAny(content)); return n
+    }
+}
+
+public struct LazyHGrid<Content: View>: View, _SwiftUIViewNode {
+    public var rows: [GridItem]
+    public var spacing: CGFloat
+    public var content: Content
+    public init(rows: [GridItem], alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: Int = 0, @ViewBuilder content: () -> Content) {
+        self.rows = rows; self.spacing = spacing ?? 8; self.content = content()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "LazyHGrid", props: ["rows": "\(rows.count)", "spacing": "\(spacing)"])
         n.add(_renderAny(content)); return n
     }
 }
@@ -681,6 +1376,9 @@ extension Button where Label == Text {
     public init(role: String? = nil, _ titleKey: String, action: @escaping () -> Void) {
         self.init(role: role, action: action, label: { Text(titleKey) })
     }
+    public init(_ titleKey: String, action: @escaping () -> Void, label: () -> Text) {
+        self.init(action: action, label: label)
+    }
 }
 extension Button where Label == Image {
     public init(action: @escaping () -> Void, @ViewBuilder label: () -> Image) {
@@ -694,53 +1392,90 @@ public struct Toggle<Label: View>: View, _SwiftUIViewNode {
     public init(isOn: Binding<Bool>, @ViewBuilder label: () -> Label) {
         self.binding = isOn; self.label = label()
     }
-    public init(_ title: String, isOn: Binding<Bool>) {
-        self.binding = isOn; self.label = Text(title) as! Label
-    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Toggle", props: ["isOn": binding.wrappedValue ? "1" : "0"])
+        n.toggleAction = { self.binding.wrappedValue.toggle() }
         n.add(_renderAny(label)); return n
     }
 }
 extension Toggle where Label == Text {
     public init(isOn: Binding<Bool>, label: () -> Text) { self.binding = isOn; self.label = label() }
+    public init(_ title: String, isOn: Binding<Bool>) { self.binding = isOn; self.label = Text(title) }
 }
 
 public struct Slider: View, _SwiftUIViewNode {
     private var value: Binding<Double>
     public var bounds: ClosedRange<Double>
     public var step: Double?
+    public var label: String
     public init(value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1, step: Double? = nil) {
-        self.value = value; self.bounds = bounds; self.step = step
+        self.value = value; self.bounds = bounds; self.step = step; self.label = ""
+    }
+    public init(value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1, step: Double? = nil, label: () -> Text) {
+        self.value = value; self.bounds = bounds; self.step = step; self.label = label().content
+    }
+    public init(_ title: String, value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1) {
+        self.value = value; self.bounds = bounds; self.step = nil; self.label = title
     }
     public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "Slider", props: ["value": "\(value.wrappedValue)", "min": "\(bounds.lowerBound)", "max": "\(bounds.upperBound)"]) }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Slider", props: ["value": "\(value.wrappedValue)", "min": "\(bounds.lowerBound)", "max": "\(bounds.upperBound)", "label": label])
+        n.setDouble = { v in self.value.wrappedValue = v }
+        return n
+    }
 }
 
 public struct Stepper<Label: View>: View, _SwiftUIViewNode {
     private var value: Binding<Int>
     public var label: Label
-    public init(value: Binding<Int>, @ViewBuilder label: () -> Label) { self.value = value; self.label = label() }
-    public init(_ title: String, value: Binding<Int>) { self.value = value; self.label = Text(title) as! Label }
+    public var bounds: ClosedRange<Int>?
+    public var step: Int
+    public init(value: Binding<Int>, @ViewBuilder label: () -> Label) {
+        self.value = value; self.label = label(); self.bounds = nil; self.step = 1
+    }
+    public init(value: Binding<Int>, in bounds: ClosedRange<Int>, step: Int = 1, @ViewBuilder label: () -> Label) {
+        self.value = value; self.label = label(); self.bounds = bounds; self.step = step
+    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Stepper", props: ["value": "\(value.wrappedValue)"])
+        n.senderAction = { sender in
+            if let tag = (sender as? NSView)?.tag {
+                var v = self.value.wrappedValue + (tag == 1 ? self.step : -self.step)
+                if let b = self.bounds { v = max(b.lowerBound, min(b.upperBound, v)) }
+                self.value.wrappedValue = v
+            }
+        }
         n.add(_renderAny(label)); return n
     }
 }
 extension Stepper where Label == Text {
-    public init(value: Binding<Int>, in bounds: ClosedRange<Int>, label: () -> Text) { self.value = value; self.label = label() }
+    public init(value: Binding<Int>, in bounds: ClosedRange<Int>, label: () -> Text) {
+        self.value = value; self.label = label(); self.bounds = bounds; self.step = 1
+    }
+    public init(_ title: String, value: Binding<Int>) {
+        self.value = value; self.label = Text(title); self.bounds = nil; self.step = 1
+    }
+    public init(_ title: String, value: Binding<Int>, in bounds: ClosedRange<Int>) {
+        self.value = value; self.label = Text(title); self.bounds = bounds; self.step = 1
+    }
 }
 
 public struct TextField: View, _SwiftUIViewNode {
     private var text: Binding<String>
     public var title: String
-    public init(_ titleKey: String, text: Binding<String>) { self.title = titleKey; self.text = text }
-    public init(_ titleKey: String, text: Binding<String>, onCommit: @escaping () -> Void) { self.title = titleKey; self.text = text }
-    public init(_ titleKey: String, value: Binding<String>, format: Int) { self.title = titleKey; self.text = value }
+    public var onCommit: (() -> Void)?
+    public init(_ titleKey: String, text: Binding<String>) { self.title = titleKey; self.text = text; self.onCommit = nil }
+    public init(_ titleKey: String, text: Binding<String>, onCommit: @escaping () -> Void) { self.title = titleKey; self.text = text; self.onCommit = onCommit }
+    public init(_ titleKey: String, value: Binding<String>, format: Int) { self.title = titleKey; self.text = value; self.onCommit = nil }
+    public init(_ titleKey: String, text: Binding<String>, axis: Axis) { self.title = titleKey; self.text = text; self.onCommit = nil }
     public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "TextField", props: ["title": title, "text": text.wrappedValue]) }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "TextField", props: ["title": title, "text": text.wrappedValue])
+        n.setString = { s in self.text.wrappedValue = s }
+        return n
+    }
 }
 
 public struct SecureField: View, _SwiftUIViewNode {
@@ -748,19 +1483,25 @@ public struct SecureField: View, _SwiftUIViewNode {
     public var title: String
     public init(_ titleKey: String, text: Binding<String>) { self.title = titleKey; self.text = text }
     public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "SecureField", props: ["title": title, "text": text.wrappedValue]) }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "SecureField", props: ["title": title, "text": text.wrappedValue])
+        n.setString = { s in self.text.wrappedValue = s }
+        return n
+    }
 }
 
 public struct ProgressView: View, _SwiftUIViewNode {
     public var label: String
     public var value: Double?
-    public init() { self.label = ""; self.value = nil }
-    public init(_ label: String) { self.label = label; self.value = nil }
-    public init(value: Double?, total: Double = 1.0) { self.label = ""; self.value = value }
-    public init(_ label: String, value: Double?, total: Double = 1.0) { self.label = label; self.value = value }
+    public var total: Double
+    public init() { self.label = ""; self.value = nil; self.total = 1 }
+    public init(_ label: String) { self.label = label; self.value = nil; self.total = 1 }
+    public init(value: Double?, total: Double = 1.0) { self.label = ""; self.value = value; self.total = total }
+    public init(_ label: String, value: Double?, total: Double = 1.0) { self.label = label; self.value = value; self.total = total }
+    public init(_ label: String, value: Double, total: Double = 1.0) { self.label = label; self.value = value; self.total = total }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "ProgressView", props: ["label": label, "value": value.map { "\($0)" } ?? ""])
+        let n = _VNode(kind: "ProgressView", props: ["label": label, "value": value.map { "\($0)" } ?? "", "total": "\(total)"])
         return n
     }
 }
@@ -784,6 +1525,92 @@ extension Picker where Label == Text {
     }
 }
 
+public struct Label<Title: View, Icon: View>: View, _SwiftUIViewNode {
+    public var title: Title
+    public var icon: Icon
+    public init(@ViewBuilder title: () -> Title, @ViewBuilder icon: () -> Icon) {
+        self.title = title(); self.icon = icon()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Label")
+        n.add(_renderAny(icon)); n.add(_renderAny(title)); return n
+    }
+}
+extension Label where Title == Text, Icon == Image {
+    public init(_ titleKey: String, systemImage: String) {
+        self.title = Text(titleKey); self.icon = Image(systemName: systemImage)
+    }
+    public init(_ titleKey: String, image: String) {
+        self.title = Text(titleKey); self.icon = Image(image)
+    }
+}
+extension Label where Title == Text, Icon == Image {
+    public init(_ titleKey: String, systemImage: String, icon: () -> Image) {
+        self.title = Text(titleKey); self.icon = icon()
+    }
+}
+
+public struct Link<Label: View>: View, _SwiftUIViewNode {
+    public var destination: String
+    public var label: Label
+    public init(_ titleKey: String, destination: String) where Label == Text {
+        self.destination = destination; self.label = Text(titleKey)
+    }
+    public init(destination: String, @ViewBuilder label: () -> Label) {
+        self.destination = destination; self.label = label()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Link", props: ["destination": destination])
+        n.add(_renderAny(label)); return n
+    }
+}
+
+public struct GroupBox<Label: View, Content: View>: View, _SwiftUIViewNode {
+    public var label: Label
+    public var content: Content
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.content = content(); self.label = label()
+    }
+    public init(@ViewBuilder content: () -> Content) where Label == EmptyView {
+        self.content = content(); self.label = EmptyView()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "GroupBox")
+        n.add(_renderAny(label)); n.add(_renderAny(content)); return n
+    }
+}
+extension GroupBox where Label == Text {
+    public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey); self.content = content()
+    }
+}
+
+public struct Form<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Form")
+        n.add(_renderAny(content)); return n
+    }
+}
+
+public struct ColorPicker: View, _SwiftUIViewNode {
+    private var selection: Binding<Color>
+    public var title: String
+    public init(_ titleKey: String, selection: Binding<Color>, supportsOpacity: Bool = true) {
+        self.title = titleKey; self.selection = selection
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "ColorPicker", props: ["title": title, "hex": selection.wrappedValue.hexString])
+        return n
+    }
+}
+
 public struct NavigationStack<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var path: Binding<[String]>?
@@ -792,26 +1619,51 @@ public struct NavigationStack<Content: View>: View, _SwiftUIViewNode {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "NavigationStack")
+        n.navPath = path
         n.add(_renderAny(content)); return n
     }
 }
 
 public struct NavigationLink<Label: View, Destination: View>: View, _SwiftUIViewNode {
-    public var destination: Destination
+    public var destination: Destination?
     public var label: Label
+    public var value: String?
+    public var action: (() -> Void)?
     public init(@ViewBuilder destination: () -> Destination, @ViewBuilder label: () -> Label) {
-        self.destination = destination(); self.label = label()
+        self.destination = destination(); self.label = label(); self.value = nil; self.action = nil
+    }
+    public init(_ title: String, destination: Destination, @ViewBuilder label: () -> Label) where Label == Text {
+        self.destination = destination; self.label = Text(title); self.value = nil; self.action = nil
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "NavigationLink")
-        n.add(_renderAny(label)); n.add(_renderAny(destination)); return n
+        let n = _VNode(kind: "NavigationLink", props: ["value": value ?? ""])
+        n.navValue = value
+        if let d = destination { n.add(_renderAny(d)) }
+        n.add(_renderAny(label)); return n
     }
 }
 extension NavigationLink where Label == Text {
     public init(_ title: String, @ViewBuilder destination: () -> Destination) {
-        self.destination = destination(); self.label = Text(title)
+        self.destination = destination(); self.label = Text(title); self.value = nil; self.action = nil
     }
+}
+extension NavigationLink where Destination == EmptyView {
+    public init(value: String, @ViewBuilder label: () -> Label) {
+        self.destination = nil; self.label = label(); self.value = value; self.action = nil
+    }
+}
+extension NavigationLink where Destination == EmptyView, Label == Text {
+    public init(_ title: String, value: String) {
+        self.destination = nil; self.label = Text(title); self.value = value; self.action = nil
+    }
+}
+
+public struct NavigationView<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { let n = _VNode(kind: "NavigationView"); n.add(_renderAny(content)); return n }
 }
 
 public struct TabView<Content: View>: View, _SwiftUIViewNode {
@@ -826,6 +1678,7 @@ public struct TabView<Content: View>: View, _SwiftUIViewNode {
 public struct Section<Content: View, Header: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var header: Header
+    public var footer: EmptyView?
     public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header) {
         self.content = content(); self.header = header()
     }
@@ -848,7 +1701,7 @@ public struct GeometryReader<Content: View>: View, _SwiftUIViewNode {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "GeometryReader")
-        n.add(_renderAny(content(GeometryProxy(size: CGSize(width: 390, height: 844)))))
+        n.geometryBuilder = { size in _renderAny(self.content(GeometryProxy(size: size))) }
         return n
     }
 }
@@ -857,175 +1710,297 @@ public struct GeometryProxy {
     public var size: CGSize
     public init(size: CGSize) { self.size = size }
     public func frame(in space: Int = 0) -> CGRect { return CGRect(origin: .zero, size: size) }
-}
-
-public struct NavigationView<Content: View>: View, _SwiftUIViewNode {
-    public var content: Content
-    public init(@ViewBuilder content: () -> Content) { self.content = content() }
-    public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { let n = _VNode(kind: "NavigationView"); n.add(_renderAny(content)); return n }
+    public var safeAreaInsets: EdgeInsets { return EdgeInsets() }
 }
 
 // MARK: - Modifiers
 
 public struct _ModifiedView<Content: View>: View, _SwiftUIViewNode {
     let content: Content
-    let mods: [(String, String)]
-    init(_ content: Content, _ mods: [(String, String)]) { self.content = content; self.mods = mods }
+    let mod: _Mod
+    init(_ content: Content, _ mod: _Mod) { self.content = content; self.mod = mod }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        var node = _renderAny(content)
-        for (k, v) in mods { node.props[k] = v }
+        var child: _VNode
+        if let set = mod.keyPathSet, mod.name == "environment" {
+            let prev = EnvironmentValues.current
+            set(&EnvironmentValues.current)
+            child = _renderAny(content)
+            EnvironmentValues.current = prev
+        } else {
+            child = _renderAny(content)
+        }
+        let node = _VNode(kind: "Modified", props: ["mod": mod.name])
+        node.mod = mod
+        if let key = mod.prefKey {
+            if let red = mod.prefReducer { node.prefReducers[key] = red }
+            if let def = mod.prefDefault { node.prefDefaults[key] = def }
+            if let act = mod.prefAction { node.prefActions.append((key, act)) }
+        }
+        node.add(child)
         return node
     }
+}
+
+private func _makeMod(_ name: String, _ args: [String: String] = [:], color: Color? = nil, action: (() -> Void)? = nil) -> _Mod {
+    return _Mod(name: name, args: args, color: color, action: action)
 }
 
 // Layout / appearance modifiers
 extension View {
     public func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View {
-        return _ModifiedView(self, [("frame", "\(width.map { "\($0)" } ?? "nil"),\(height.map { "\($0)" } ?? "nil")"),
-                                    ("frame.align", "\(alignment.h.raw)/\(alignment.v.raw)")])
+        return _ModifiedView(self, _Mod(name: "frame", args: [
+            "w": width.map { "\($0)" } ?? "nil", "h": height.map { "\($0)" } ?? "nil",
+            "align": "\(alignment.h.raw)/\(alignment.v.raw)"]))
+    }
+    public func frame(width: CGFloat? = nil, height: CGFloat? = nil) -> some View {
+        return _ModifiedView(self, _Mod(name: "frame", args: [
+            "w": width.map { "\($0)" } ?? "nil", "h": height.map { "\($0)" } ?? "nil",
+            "align": "center/center"]))
     }
     public func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil,
                       minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil,
                       alignment: Alignment = .center) -> some View {
-        return _ModifiedView(self, [("frame.minmax", "\(minWidth ?? 0),\(maxWidth ?? 0),\(minHeight ?? 0),\(maxHeight ?? 0)")])
-    }
-    public func frame(width: CGFloat? = nil, height: CGFloat? = nil) -> some View {
-        return _ModifiedView(self, [("frame", "\(width.map { "\($0)" } ?? "nil"),\(height.map { "\($0)" } ?? "nil")")])
+        return _ModifiedView(self, _Mod(name: "frame.flex", args: [
+            "minW": "\(minWidth ?? 0)", "idealW": "\(idealWidth ?? 0)", "maxW": "\(maxWidth ?? -1)",
+            "minH": "\(minHeight ?? 0)", "idealH": "\(idealHeight ?? 0)", "maxH": "\(maxHeight ?? -1)",
+            "hasW": minWidth != nil || idealWidth != nil || maxWidth != nil ? "1" : "0",
+            "hasH": minHeight != nil || idealHeight != nil || maxHeight != nil ? "1" : "0",
+            "align": "\(alignment.h.raw)/\(alignment.v.raw)"]))
     }
     public func frame(minWidth: CGFloat? = nil, maxWidth: CGFloat? = nil) -> some View {
-        return _ModifiedView(self, [("frame.width", "\(minWidth ?? 0),\(maxWidth ?? 0)")])
+        return frame(minWidth: minWidth, idealWidth: nil, maxWidth: maxWidth, minHeight: nil, idealHeight: nil, maxHeight: nil)
     }
     public func frame(minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> some View {
-        return _ModifiedView(self, [("frame.height", "\(minHeight ?? 0),\(maxHeight ?? 0)")])
+        return frame(minWidth: nil, idealWidth: nil, maxWidth: nil, minHeight: minHeight, idealHeight: nil, maxHeight: maxHeight)
     }
     public func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View {
         let l = length ?? 8
-        return _ModifiedView(self, [("padding", "\(edges.rawValue),\(l)")])
+        return _ModifiedView(self, _Mod(name: "padding", args: ["edges": "\(edges.rawValue)", "length": "\(l)"]))
     }
     public func padding(_ length: CGFloat) -> some View {
-        return _ModifiedView(self, [("padding", "\(Edge.Set.all.rawValue),\(length)")])
+        return _ModifiedView(self, _Mod(name: "padding", args: ["edges": "\(Edge.Set.all.rawValue)", "length": "\(length)"]))
     }
     public func padding(_ insets: EdgeInsets) -> some View {
-        return _ModifiedView(self, [("padding.insets", "\(insets.top),\(insets.leading),\(insets.bottom),\(insets.trailing)")])
+        return _ModifiedView(self, _Mod(name: "padding.insets", args: [
+            "top": "\(insets.top)", "leading": "\(insets.leading)", "bottom": "\(insets.bottom)", "trailing": "\(insets.trailing)"]))
     }
     public func foregroundColor(_ color: Color?) -> some View {
-        return _ModifiedView(self, [("foreground", color?.hexString ?? "nil")])
+        return _ModifiedView(self, _Mod(name: "foreground", args: ["hex": color?.hexString ?? "nil"], color: color))
     }
     public func foregroundStyle(_ color: Color) -> some View {
-        return _ModifiedView(self, [("foreground", color.hexString)])
+        return _ModifiedView(self, _Mod(name: "foreground", args: ["hex": color.hexString], color: color))
+    }
+    public func foregroundStyle<S: ShapeStyle>(_ style: S) -> some View {
+        return self
     }
     public func background(_ color: Color) -> some View {
-        return _ModifiedView(self, [("background", color.hexString)])
+        return _ModifiedView(self, _Mod(name: "background.color", args: ["hex": color.hexString], color: color))
+    }
+    public func background<S: ShapeStyle>(_ style: S) -> some View {
+        return self
     }
     public func background<Background: View>(@ViewBuilder _ background: () -> Background) -> some View {
         let n = _renderAny(background())
-        return _ModifiedView(self, [("background.view", n.props["hex"] ?? n.kind)])
+        return _ModifiedView(self, _Mod(name: "background.view", builder: { n }))
+    }
+    public func background<Background: View>(alignment: Alignment = .center, @ViewBuilder _ background: () -> Background) -> some View {
+        let n = _renderAny(background())
+        return _ModifiedView(self, _Mod(name: "background.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
     }
     public func background(_ style: Color, in shape: Int = 0) -> some View {
-        return _ModifiedView(self, [("background", style.hexString)])
+        return _ModifiedView(self, _Mod(name: "background.color", args: ["hex": style.hexString], color: style))
+    }
+    public func background<S: Shape>(_ color: Color, in shape: S) -> some View {
+        return _ModifiedView(self, _Mod(name: "background.color", args: ["hex": color.hexString, "shape": "\(S.self)"], color: color))
     }
     public func font(_ font: Font?) -> some View {
         let f = font ?? .body
-        return _ModifiedView(self, [("font.size", "\(f.size)"), ("font.weight", f.weight.rawValue), ("font.mono", f.isMonospaced ? "1" : "0")])
+        return _ModifiedView(self, _Mod(name: "font", args: ["size": "\(f.size)", "weight": f.weight.rawValue, "mono": f.isMonospaced ? "1" : "0", "italic": f.isItalic ? "1" : "0"]))
     }
     public func fontWeight(_ w: Font.Weight?) -> some View {
-        return _ModifiedView(self, [("font.weight", (w ?? .regular).rawValue)])
+        return _ModifiedView(self, _Mod(name: "font.weight", args: ["weight": (w ?? .regular).rawValue]))
     }
-    public func bold(_ on: Bool = true) -> some View { return _ModifiedView(self, [("font.weight", on ? "bold" : "regular")]) }
-    public func italic() -> some View { return _ModifiedView(self, [("italic", "1")]) }
-    public func underline(_ on: Bool = true, color: Color? = nil) -> some View { return _ModifiedView(self, [("underline", on ? "1" : "0")]) }
+    public func bold(_ on: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "font.weight", args: ["weight": on ? "bold" : "regular"])) }
+    public func italic() -> some View { return _ModifiedView(self, _Mod(name: "italic", args: [:])) }
+    public func underline(_ on: Bool = true, color: Color? = nil) -> some View { return _ModifiedView(self, _Mod(name: "underline", args: ["on": on ? "1" : "0"])) }
+    public func strikethrough(_ on: Bool = true, color: Color? = nil) -> some View { return self }
     public func cornerRadius(_ r: CGFloat, antialiased: Bool = true) -> some View {
-        return _ModifiedView(self, [("cornerRadius", "\(r)")])
+        return _ModifiedView(self, _Mod(name: "cornerRadius", args: ["r": "\(r)"]))
     }
     public func border<S: View>(_ content: S, width: CGFloat = 1) -> some View {
-        return _ModifiedView(self, [("border", "\(width)")])
+        return _ModifiedView(self, _Mod(name: "border", args: ["w": "\(width)"]))
     }
     public func border(_ color: Color, width: CGFloat = 1) -> some View {
-        return _ModifiedView(self, [("border", "\(width)"), ("border.color", color.hexString)])
+        return _ModifiedView(self, _Mod(name: "border", args: ["w": "\(width)"], color: color))
     }
     public func overlay<S: View>(_ content: S, alignment: Alignment = .center) -> some View {
         let n = _renderAny(content)
-        return _ModifiedView(self, [("overlay", n.kind)])
+        return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
+    }
+    public func overlay<Overlay: View>(alignment: Alignment = .center, @ViewBuilder _ overlay: () -> Overlay) -> some View {
+        let n = _renderAny(overlay())
+        return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
     }
     public func opacity(_ value: Double) -> some View {
-        return _ModifiedView(self, [("opacity", "\(value)")])
+        return _ModifiedView(self, _Mod(name: "opacity", args: ["value": "\(value)"]))
     }
-    public func hidden() -> some View { return _ModifiedView(self, [("hidden", "1")]) }
+    public func hidden() -> some View { return _ModifiedView(self, _Mod(name: "hidden")) }
     public func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View {
-        return _ModifiedView(self, [("offset", "\(x),\(y)")])
+        return _ModifiedView(self, _Mod(name: "offset", args: ["x": "\(x)", "y": "\(y)"]))
     }
     public func offset(_ p: CGPoint) -> some View {
-        return _ModifiedView(self, [("offset", "\(p.x),\(p.y)")])
+        return _ModifiedView(self, _Mod(name: "offset", args: ["x": "\(p.x)", "y": "\(p.y)"]))
     }
     public func position(x: CGFloat, y: CGFloat) -> some View {
-        return _ModifiedView(self, [("position", "\(x),\(y)")])
+        return _ModifiedView(self, _Mod(name: "position", args: ["x": "\(x)", "y": "\(y)"]))
     }
     public func position(_ p: CGPoint) -> some View {
-        return _ModifiedView(self, [("position", "\(p.x),\(p.y)")])
+        return _ModifiedView(self, _Mod(name: "position", args: ["x": "\(p.x)", "y": "\(p.y)"]))
     }
     public func shadow(color: Color = Color(red: 0, green: 0, blue: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View {
-        return _ModifiedView(self, [("shadow", "\(radius),\(x),\(y)"), ("shadow.color", color.hexString)])
+        return _ModifiedView(self, _Mod(name: "shadow", args: ["radius": "\(radius)", "x": "\(x)", "y": "\(y)"], color: color))
     }
     public func shadow(radius: CGFloat) -> some View {
-        return _ModifiedView(self, [("shadow", "\(radius),0,0")])
+        return _ModifiedView(self, _Mod(name: "shadow", args: ["radius": "\(radius)", "x": "0", "y": "0"]))
     }
-    public func clipShape<T>(_ shape: T) -> some View { return _ModifiedView(self, [("clip", "\(T.self)")]) }
-    public func clipped(antialiased: Bool = false) -> some View { return _ModifiedView(self, [("clipped", "1")]) }
-    public func scaledToFit() -> some View { return _ModifiedView(self, [("scaledToFit", "1")]) }
-    public func scaledToFill() -> some View { return _ModifiedView(self, [("scaledToFill", "1")]) }
+    public func clipShape<T: Shape>(_ shape: T) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
+    public func clipShape<T: Shape>(_ shape: T, style: FillStyle = FillStyle()) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
+    public func clipped(antialiased: Bool = false) -> some View { return _ModifiedView(self, _Mod(name: "clipped", args: ["aa": antialiased ? "1" : "0"])) }
+    public func scaledToFit() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFit")) }
+    public func scaledToFill() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFill")) }
     public func aspectRatio(_ r: CGFloat? = nil, contentMode: ContentMode = .fit) -> some View {
-        return _ModifiedView(self, [("aspectRatio", r.map { "\($0),\(contentMode == .fit ? "fit" : "fill")" } ?? (contentMode == .fit ? "fit" : "fill"))])
+        return _ModifiedView(self, _Mod(name: "aspectRatio", args: ["r": r.map { "\($0)" } ?? "nil", "mode": contentMode == .fit ? "fit" : "fill"]))
     }
-    public func fixedSize() -> some View { return _ModifiedView(self, [("fixedSize", "1")]) }
+    public func fixedSize() -> some View { return _ModifiedView(self, _Mod(name: "fixedSize", args: ["h": "1", "v": "1"])) }
     public func fixedSize(horizontal: Bool, vertical: Bool) -> some View {
-        return _ModifiedView(self, [("fixedSize", "\(horizontal ? 1 : 0),\(vertical ? 1 : 0)")])
+        return _ModifiedView(self, _Mod(name: "fixedSize", args: ["h": horizontal ? "1" : "0", "v": vertical ? "1" : "0"]))
     }
-    public func layoutPriority(_ p: Double) -> some View { return _ModifiedView(self, [("layoutPriority", "\(p)")]) }
-    public func lineLimit(_ n: Int?) -> some View { return _ModifiedView(self, [("lineLimit", "\(n ?? 0)")]) }
-    public func multilineTextAlignment(_ a: Int) -> some View { return _ModifiedView(self, [("textAlign", "\(a)")]) }
-    public func disabled(_ d: Bool) -> some View { return _ModifiedView(self, [("disabled", d ? "1" : "0")]) }
-    public func accentColor(_ c: Color?) -> some View { return _ModifiedView(self, [("accent", c?.hexString ?? "nil")]) }
-    public func tint(_ c: Color?) -> some View { return _ModifiedView(self, [("accent", c?.hexString ?? "nil")]) }
-    public func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { return self }
+    public func layoutPriority(_ p: Double) -> some View { return _ModifiedView(self, _Mod(name: "layoutPriority", args: ["p": "\(p)"])) }
+    public func lineLimit(_ n: Int?) -> some View { return _ModifiedView(self, _Mod(name: "lineLimit", args: ["n": "\(n ?? 0)"])) }
+    public func multilineTextAlignment(_ a: Int) -> some View { return _ModifiedView(self, _Mod(name: "textAlign", args: ["a": "\(a)"])) }
+    public func disabled(_ d: Bool) -> some View { return _ModifiedView(self, _Mod(name: "disabled", args: ["d": d ? "1" : "0"])) }
+    public func accentColor(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
+    public func tint(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
+    public func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View {
+        return _ModifiedView(self, _Mod(name: "environment", args: ["key": "\(keyPath)"], keyPathSet: { env in env[keyPath: keyPath] = value }))
+    }
     public func environmentObject<T: ObservableObject>(_ object: T) -> some View { return self }
     public func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View {
-        return _ModifiedView(self, [("onTap", "\(count)"), ("onTap.action", "1")])
+        return _ModifiedView(self, _Mod(name: "onTap", args: ["count": "\(count)"], action: action))
     }
     public func onAppear(perform action: (() -> Void)? = nil) -> some View {
-        action?()
-        return _ModifiedView(self, [("onAppear", "1")])
+        return _ModifiedView(self, _Mod(name: "onAppear", action: action))
     }
     public func onDisappear(perform action: (() -> Void)? = nil) -> some View {
-        return _ModifiedView(self, [("onDisappear", "1")])
+        return _ModifiedView(self, _Mod(name: "onDisappear", action: action))
     }
-    public func help(_ text: String) -> some View { return _ModifiedView(self, [("help", text)]) }
-    public func navigationTitle(_ title: String) -> some View { return _ModifiedView(self, [("navTitle", title)]) }
-    public func navigationBarTitle(_ title: String, displayMode: Int = 0) -> some View { return _ModifiedView(self, [("navTitle", title)]) }
+    public func onChange<V: Equatable>(of value: V, perform action: @escaping (V) -> Void) -> some View {
+        return self
+    }
+    public func animation(_ animation: Animation?) -> some View {
+        return _ModifiedView(self, _Mod(name: "animation", args: ["label": animation?.label ?? "none"], anim: animation))
+    }
+    public func animation<V: Equatable>(_ animation: Animation?, value: V) -> some View {
+        return _ModifiedView(self, _Mod(name: "animation", args: ["label": animation?.label ?? "none", "value": "\(value)"], anim: animation))
+    }
+    public func transition(_ t: AnyTransition) -> some View {
+        return _ModifiedView(self, _Mod(name: "transition", args: ["name": t.name]))
+    }
+    public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
+    public func navigationTitle(_ title: String) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": title])) }
+    public func navigationBarTitle(_ title: String, displayMode: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": title])) }
+    public func navigationDestination<D: Hashable, Destination: View>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> Destination) -> some View {
+        let mod = _Mod(name: "navigationDestination", args: ["type": "\(D.self)"], builder: nil)
+        let wrapper = _ModifiedView(self, mod)
+        // Store a typed builder on the node by constructing it lazily in _makeNode.
+        return _NavDestinationView(content: self, typeName: "\(D.self)", builder: { v in _renderAny(destination(v as! D)) })
+    }
     public func toolbar(_ content: Any) -> some View { return self }
     public func toolbar<Content: View>(@ViewBuilder content: () -> Content) -> some View { return self }
-    public func listRowInsets(_ insets: EdgeInsets?) -> some View { return _ModifiedView(self, [("rowInsets", "1")]) }
-    public func listRowSeparator(_ visible: Bool) -> some View { return _ModifiedView(self, [("rowSeparator", visible ? "1" : "0")]) }
-    public func textFieldStyle(_ style: Int) -> some View { return _ModifiedView(self, [("textFieldStyle", "\(style)")]) }
-    public func toggleStyle(_ style: Int) -> some View { return _ModifiedView(self, [("toggleStyle", "\(style)")]) }
-    public func buttonStyle(_ style: Int) -> some View { return _ModifiedView(self, [("buttonStyle", "\(style)")]) }
-    public func pickerStyle(_ style: Int) -> some View { return _ModifiedView(self, [("pickerStyle", "\(style)")]) }
-    public func keyboardType(_ t: Int) -> some View { return _ModifiedView(self, [("keyboard", "\(t)")]) }
+    public func listRowInsets(_ insets: EdgeInsets?) -> some View { return _ModifiedView(self, _Mod(name: "rowInsets", args: ["insets": "\(insets?.top ?? 0)"])) }
+    public func listRowSeparator(_ visible: Bool) -> some View { return _ModifiedView(self, _Mod(name: "rowSeparator", args: ["visible": visible ? "1" : "0"])) }
+    public func textFieldStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "textFieldStyle", args: ["style": "\(style)"])) }
+    public func toggleStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "toggleStyle", args: ["style": "\(style)"])) }
+    public func buttonStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "buttonStyle", args: ["style": "\(style)"])) }
+    public func pickerStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "pickerStyle", args: ["style": "\(style)"])) }
+    public func keyboardType(_ t: Int) -> some View { return _ModifiedView(self, _Mod(name: "keyboard", args: ["t": "\(t)"])) }
     public func autocorrectionDisabled(_ d: Bool = true) -> some View { return self }
     public func textInputAutocapitalization(_ s: Int) -> some View { return self }
     public func safeAreaInset(edge: Edge, @ViewBuilder content: () -> some View) -> some View { return self }
     public func ignoresSafeArea(_ regions: Int = 0, edges: Edge = .all) -> some View { return self }
-    public func clippedShape<T>(_ shape: T) -> some View { return _ModifiedView(self, [("clip", "\(T.self)")]) }
-    public func mask<S: View>(_ shape: S) -> some View { return _ModifiedView(self, [("mask", _renderAny(shape).kind)]) }
-    public func zIndex(_ v: Double) -> some View { return _ModifiedView(self, [("zIndex", "\(v)")]) }
-    public func id<ID: Hashable>(_ id: ID) -> some View { return _ModifiedView(self, [("id", "\(id)")]) }
-    public func tag<V: Hashable>(_ tag: V) -> some View { return _ModifiedView(self, [("tag", "\(tag)")]) }
+    public func clippedShape<T: Shape>(_ shape: T) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
+    public func mask<S: View>(_ shape: S) -> some View { return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(shape) })) }
+    public func zIndex(_ v: Double) -> some View { return _ModifiedView(self, _Mod(name: "zIndex", args: ["z": "\(v)"])) }
+    public func id<ID: Hashable>(_ id: ID) -> some View { return _ModifiedView(self, _Mod(name: "id", args: ["id": "\(id)"])) }
+    public func tag<V: Hashable>(_ tag: V) -> some View { return _ModifiedView(self, _Mod(name: "tag", args: ["tag": "\(tag)"])) }
     public func contextMenu<M: View>(@ViewBuilder menuItems: () -> M) -> some View { return self }
     public func refreshable(action: @escaping () async -> Void) -> some View { return self }
     public func task(priority: Int = 0, _ action: @escaping () async -> Void) -> some View { return self }
     public func tabItem<L: View>(@ViewBuilder _ label: () -> L) -> some View { return self }
-    public func sheet<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View { return self }
+    public func sheet<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View {
+        return _SheetView(content: self, isPresented: isPresented, sheetContent: content)
+    }
+    public func alert<Content: View>(_ titleKey: String, isPresented: Binding<Bool>, @ViewBuilder actions: () -> Content) -> some View {
+        return _AlertView(content: self, title: titleKey, isPresented: isPresented)
+    }
+    public func alert(_ titleKey: String, isPresented: Binding<Bool>) -> some View {
+        return _AlertView(content: self, title: titleKey, isPresented: isPresented)
+    }
+    public func alert<A: View>(_ titleKey: String, isPresented: Binding<Bool>, @ViewBuilder actions: () -> A, message: () -> Text) -> some View {
+        return _AlertView(content: self, title: titleKey, isPresented: isPresented)
+    }
+    public func sheet<Item, Content: View>(item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
+        return self
+    }
+    public func fullScreenCover<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
+        return _SheetView(content: self, isPresented: isPresented, sheetContent: content)
+    }
+}
+
+public struct _NavDestinationView<Content: View>: View, _SwiftUIViewNode {
+    let content: Content
+    let typeName: String
+    let builder: (String) -> _VNode
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "navigationDestination"])
+        node.mod = _Mod(name: "navigationDestination", args: ["type": typeName], geometryBuilder: nil)
+        node.navDestinations[typeName] = builder
+        node.add(_renderAny(content))
+        return node
+    }
+}
+
+public struct _SheetView<Content: View, SheetContent: View>: View, _SwiftUIViewNode {
+    let content: Content
+    let isPresented: Binding<Bool>
+    let sheetContent: () -> SheetContent
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "sheet"])
+        node.mod = _Mod(name: "sheet", isPresented: { self.isPresented.wrappedValue })
+        node.isPresented = { self.isPresented.wrappedValue }
+        node.sheetBuilder = { _renderAny(self.sheetContent()) }
+        node.add(_renderAny(content))
+        return node
+    }
+}
+
+public struct _AlertView<Content: View>: View, _SwiftUIViewNode {
+    let content: Content
+    let title: String
+    let isPresented: Binding<Bool>
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "alert"])
+        node.mod = _Mod(name: "alert", args: ["title": title], isPresented: { self.isPresented.wrappedValue })
+        node.isPresented = { self.isPresented.wrappedValue }
+        node.props["alertTitle"] = title
+        node.alertButtons = ["OK"]
+        node.add(_renderAny(content))
+        return node
+    }
 }
 
 // MARK: - App / Scene / WindowGroup
@@ -1039,7 +2014,12 @@ public final class _SceneNode {
     public var title: String
     public var width: CGFloat
     public var height: CGFloat
-    public var root: _VNode?
+    public var rootBuilder: (() -> _VNode)? = nil
+    public var storedRoot: _VNode? = nil
+    public var root: _VNode? {
+        get { if let b = rootBuilder { return b() }; return storedRoot }
+        set { storedRoot = newValue }
+    }
     public var children: [_SceneNode] = []
     public init(kind: String) { self.kind = kind; self.title = ""; self.width = 800; self.height = 600 }
 }
@@ -1054,7 +2034,7 @@ public struct WindowGroup<Content: View>: Scene {
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "WindowGroup")
         n.title = title
-        n.root = _renderAny(content())
+        n.rootBuilder = { _renderAny(self.content()) }
         return n
     }
 }
@@ -1064,7 +2044,18 @@ public struct Settings<Content: View>: Scene {
     public init(@ViewBuilder content: @escaping () -> Content) { self.content = content }
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "Settings")
-        n.root = _renderAny(content())
+        n.rootBuilder = { _renderAny(self.content()) }
+        return n
+    }
+}
+
+public struct MenuBarExtra<Content: View>: Scene {
+    public var content: () -> Content
+    public var title: String
+    public init(_ title: String, @ViewBuilder content: @escaping () -> Content) { self.title = title; self.content = content }
+    public var _sceneNode: _SceneNode {
+        let n = _SceneNode(kind: "MenuBarExtra")
+        n.title = title; n.rootBuilder = { _renderAny(self.content()) }
         return n
     }
 }
@@ -1117,7 +2108,9 @@ public struct _OptionalScene<S: Scene>: Scene {
     }
 }
 
-// MARK: - Headless renderer: virtual tree -> AppKit views + CGContext
+// =====================================================================
+// Layout engine + headless renderer
+// =====================================================================
 
 public struct _RenderStats {
     public var nodeCount = 0
@@ -1125,183 +2118,1542 @@ public struct _RenderStats {
     public var texts: [String] = []
     public var buttons: [String] = []
     public var frames: [String] = []
+    public var sheets: [String] = []
+    public var alerts: [String] = []
+    public var animations: [String] = []
+    public var transitions: [String] = []
+    public var preferences: [String] = []
+    public var navigation: String = ""
+    public var tapCount = 0
+    public var observationTracked = false
+    public var viewTree: String = ""
+    public var rerenders = 0
+    public var frames2: [CGRect] = []
+}
+
+struct _Env {
+    var fontSize: CGFloat = 17
+    var fontWeight: Font.Weight = .regular
+    var weightExplicit: Bool = false
+    var foreground: Color = Color(red: 0, green: 0, blue: 0)
+    var foregroundExplicit: Bool = false
+    var opacity: Double = 1
+    var isEnabled: Bool = true
+    var lineLimit: Int? = nil
+    var inHorizontalStack: Bool = false
+    var shapeStyle: String = "fill"
+    var lineWidth: CGFloat = 1
+    var envValues: EnvironmentValues = EnvironmentValues()
+    var navPath: Binding<[String]>? = nil
+    var navDestinations: [String: (String) -> _VNode] = [:]
+}
+
+private func _swDouble(_ s: String, _ def: Double = 0) -> Double {
+    let chars = Array(s)
+    var i = 0, neg = false
+    if i < chars.count && (chars[i] == "-" || chars[i] == "+") { neg = chars[i] == "-"; i += 1 }
+    var v: Double = 0, digits = 0
+    while i < chars.count, let a = chars[i].asciiValue, a >= 48 && a <= 57 {
+        v = v * 10 + Double(a - 48); i += 1; digits += 1
+    }
+    if i < chars.count && chars[i] == "." {
+        i += 1
+        var scale = 1.0
+        while i < chars.count, let a = chars[i].asciiValue, a >= 48 && a <= 57 {
+            v = v * 10 + Double(a - 48); scale *= 10; i += 1; digits += 1
+        }
+        v /= scale
+    }
+    if digits == 0 { return def }
+    return neg ? -v : v
+}
+
+private func _swCGColor(_ hex: String) -> CGColor {
+    if hex == "nil" || hex.count < 6 { return CGColor(red: 0, green: 0, blue: 0, alpha: 1) }
+    let chars = Array(hex)
+    func comp(_ i: Int) -> CGFloat {
+        let s = String(chars[i..<i + 2])
+        return CGFloat(Int(s, radix: 16) ?? 0) / 255.0
+    }
+    var a: CGFloat = 1
+    if chars.count >= 8 { a = comp(6) }
+    return CGColor(red: comp(0), green: comp(2), blue: comp(4), alpha: a)
+}
+
+@_silgen_name("_dwObservationIsTracking")
+func _dwObservationIsTrackingRaw() -> Bool
+func _dwObservationIsTrackingPublic() -> Bool { return _dwObservationIsTrackingRaw() }
+
+func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
+    var w: CGFloat = 0
+    for ch in text { w += ch.unicodeScalars.first!.value < 128 ? fontSize * 0.55 : fontSize }
+    return w
+}
+
+private func _flatten(_ nodes: [_VNode]) -> [_VNode] {
+    var out: [_VNode] = []
+    for n in nodes {
+        if n.kind == "Group" || n.kind == "ForEach" || n.kind == "Empty" {
+            out.append(contentsOf: _flatten(n.children))
+        } else {
+            out.append(n)
+        }
+    }
+    return out
+}
+
+private func _labelText(_ n: _VNode) -> String {
+    if n.kind == "Text" { return n.props["text"] ?? "" }
+    for c in n.children {
+        let t = _labelText(c)
+        if !t.isEmpty { return t }
+    }
+    return ""
+}
+
+private func _isFlexible(_ n: _VNode) -> Bool {
+    if n.kind == "Spacer" { return true }
+    if n.kind == "Modified", let m = n.mod {
+        switch m.name {
+        case "frame", "frame.flex": return false
+        case "padding", "padding.insets", "foreground", "font", "font.weight", "background.color", "background.view", "overlay.view", "opacity", "cornerRadius", "border", "offset", "position", "onTap", "onAppear", "animation", "shadow", "environment":
+            return _isFlexible(n.children.first ?? n)
+        default: return _isFlexible(n.children.first ?? n)
+        }
+    }
+    return false
+}
+
+private func _containsSpacer(_ n: _VNode) -> Bool {
+    if n.kind == "Spacer" { return true }
+    if n.kind == "Modified", let m = n.mod, m.name == "frame" || m.name == "frame.flex" { return false }
+    for c in n.children { if _containsSpacer(c) { return true } }
+    return false
 }
 
 public final class _SwiftUIRenderer {
     public var width: CGFloat
     public var height: CGFloat
     public var stats = _RenderStats()
+    public var observationInvalidated: Bool = false
+    public var rootNode: _VNode? = nil
+    public var rootContext: CGContext? = nil
+    private var _lastEnv = _Env()
+    private var _tracking = false
 
     public init(width: CGFloat = 800, height: CGFloat = 600) {
         self.width = width; self.height = height
+        _dwStateStore.removeAll()
+    }
+
+    private func _resetStats() {
+        stats = _RenderStats()
+    }
+
+    /// Build the virtual node tree for a view, wrapping body evaluation in
+    /// `withObservationTracking` so @Observable dependencies are recorded.
+    public func buildTree<V: View>(_ view: V) -> _VNode {
+        if _dwObservationIsTrackingPublic() { stats.observationTracked = true }
+        let node = withObservationTracking({ _renderAny(view) }, onChange: { [weak self] in
+            self?.observationInvalidated = true
+        })
+        stats.observationTracked = true
+        return node
     }
 
     /// Render a root view into a bitmap CGContext.
     public func render<V: View>(_ view: V) -> CGContext {
-        let node = _renderAny(view)
+        _resetStats()
+        observationInvalidated = false
+        _dwStateStore.removeAll()
+        _dwStateCaptureActive = true
+        _dwStateCaptureIndex = 0
+        let node = buildTree(view)
+        _dwStateCaptureActive = false
+        rootNode = node
         let ctx = CGContext(width: Int(width), height: Int(height))
-        var y: CGFloat = 0
-        _layout(node, ctx: ctx, x: 0, y: &y, available: width)
+        rootContext = ctx
+        _resolvePreferences(node)
+        var env = _Env()
+        env.envValues = EnvironmentValues.current
+        _lastEnv = env
+        let size = _measure(node, proposed: CGSize(width: width, height: height), env: env)
+        let rootRect = CGRect(x: 0, y: 0, width: min(width, max(0, size.width)), height: min(height, max(0, size.height)))
+        _draw(node, rect: rootRect, env: env, ctx: ctx)
+        stats.drawingOps = ctx.ops.count
+        return ctx
+    }
+
+    /// Render repeatedly while observation invalidation is reported: the first
+    /// render happens before any mutation, then each action is applied and the
+    /// view is re-rendered if its @Observable dependencies changed.
+    public func renderUntilStable<V: View>(_ view: V, actions: [() -> Void]) -> CGContext {
+        _resetStats()
+        observationInvalidated = false
+        _dwStateStore.removeAll()
+        _dwStateCaptureActive = true
+        _dwStateCaptureIndex = 0
+        var node = buildTree(view)
+        _dwStateCaptureActive = false
+        let ctx = CGContext(width: Int(width), height: Int(height))
+        rootNode = node
+        rootContext = ctx
+        var env = _Env()
+        env.envValues = EnvironmentValues.current
+        _resolvePreferences(node)
+        let rootSize = _measure(node, proposed: CGSize(width: width, height: height), env: env)
+        let rootRect = CGRect(x: 0, y: 0, width: min(width, max(0, rootSize.width)), height: min(height, max(0, rootSize.height)))
+        _draw(node, rect: rootRect, env: env, ctx: ctx)
+        for action in actions {
+            observationInvalidated = false
+            action()
+            if observationInvalidated {
+                stats.rerenders += 1
+                _dwStateCaptureActive = true
+                _dwStateCaptureIndex = 0
+                node = buildTree(view)
+                _dwStateCaptureActive = false
+                rootNode = node
+                _resolvePreferences(node)
+                let env2 = _Env()
+                stats.texts = []
+                stats.buttons = []
+                stats.frames = []
+                let rs2 = _measure(node, proposed: CGSize(width: width, height: height), env: env2)
+                let rr2 = CGRect(x: 0, y: 0, width: min(width, max(0, rs2.width)), height: min(height, max(0, rs2.height)))
+                _draw(node, rect: rr2, env: env2, ctx: ctx)
+            }
+        }
         stats.drawingOps = ctx.ops.count
         return ctx
     }
 
     /// Render a scene node (from an App body) into an NSWindow snapshot.
     public func renderScene(_ scene: _SceneNode) -> NSWindow {
+        _resetStats()
+        observationInvalidated = false
+        _dwStateCaptureActive = true
+        _dwStateCaptureIndex = 0
         let root = _renderRootScene(scene)
+        let sceneRoot = root.rootBuilder?() ?? root.storedRoot
+        _dwStateCaptureActive = false
         let w = NSWindow(contentRect: CGRect(x: 0, y: 0, width: width, height: height), styleMask: 0, backing: 0, defer: false)
         w.title = root.title
-        if let n = root.root {
+        if let n = sceneRoot {
+            rootNode = n
             let ctx = CGContext(width: Int(width), height: Int(height))
-            var y: CGFloat = 0
-            _layout(n, ctx: ctx, x: 0, y: &y, available: width)
+            rootContext = ctx
+            var env = _Env()
+            env.envValues = EnvironmentValues.current
+            _resolvePreferences(n)
+            let rs = _measure(n, proposed: CGSize(width: width, height: height), env: env)
+            let rr = CGRect(x: 0, y: 0, width: min(width, max(0, rs.width)), height: min(height, max(0, rs.height)))
+            _draw(n, rect: rr, env: env, ctx: ctx)
             stats.drawingOps = ctx.ops.count
-            // Also build an AppKit NSView tree mirroring the layout.
-            w.contentView = _buildAppKitView(n, x: 0, y: 0, width: width, height: height)
+            // Also build a real AppKit NSView tree mirroring the layout.
+            let view = _buildAppKitView(n, rect: rr, env: env)
+            view.window = w
+            w.contentView = view
         }
         return w
     }
 
     private func _renderRootScene(_ s: _SceneNode) -> _SceneNode {
         if s.kind == "Tuple" || s.kind == "Empty" {
-            for c in s.children { let r = _renderRootScene(c); if r.root != nil { return r } }
+            for c in s.children { let r = _renderRootScene(c); if r.rootBuilder != nil || r.storedRoot != nil { return r } }
         }
         return s
     }
 
-    private func _buildAppKitView(_ n: _VNode, x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) -> NSView {
-        let v = NSView(frame: CGRect(x: x, y: y, width: width, height: height))
-        if let hex = n.props["background"] {
-            v.backgroundColor = NSColor(cg: _cgColor(hex))
+    // ---- preferences ----
+
+    private func _resolvePreferences(_ n: _VNode) {
+        var childPrefs: [String: Any] = [:]
+        for c in n.children {
+            _resolvePreferences(c)
+            for (k, v) in c.resolvedPrefs {
+                if var cur = childPrefs[k] {
+                    if let red = n.prefReducers[k] { red(&cur, v) } else { cur = v }
+                    childPrefs[k] = cur
+                } else {
+                    childPrefs[k] = v
+                }
+            }
         }
-        for c in _flatten(n.children) {
-            let cv = _buildAppKitView(c, x: 0, y: 0, width: width, height: height)
-            if let hex = c.props["background"] { cv.backgroundColor = NSColor(cg: _cgColor(hex)) }
-            v.addSubview(cv)
+        if let m = n.mod, let key = m.prefKey, let val = m.prefValue {
+            if var cur = childPrefs[key] {
+                if let red = n.prefReducers[key] { red(&cur, val) } else { cur = val }
+                childPrefs[key] = cur
+            } else {
+                childPrefs[key] = val
+            }
         }
-        return v
+        for (k, v) in n.prefValues {
+            if var cur = childPrefs[k] {
+                if let red = n.prefReducers[k] { red(&cur, v) } else { cur = v }
+                childPrefs[k] = cur
+            } else {
+                childPrefs[k] = v
+            }
+        }
+        n.resolvedPrefs = childPrefs
+        for (k, action) in n.prefActions {
+            let v = childPrefs[k] ?? n.prefDefaults[k] ?? 0
+            stats.preferences.append(k)
+            action(v)
+        }
     }
 
-    private func _cgColor(_ hex: String) -> CGColor {
-        if hex == "nil" || hex.count < 6 { return CGColor(red: 0, green: 0, blue: 0, alpha: 1) }
-        let chars = Array(hex)
-        func comp(_ i: Int) -> CGFloat {
-            let s = String(chars[i..<i + 2])
-            return CGFloat(Int(s, radix: 16) ?? 0) / 255.0
-        }
-        return CGColor(red: comp(0), green: comp(2), blue: comp(4), alpha: 1)
-    }
+    // ---- measurement ----
 
-    private func _layout(_ n: _VNode, ctx: CGContext, x: CGFloat, y: inout CGFloat, available: CGFloat) {
-        stats.nodeCount += 1
-        let indent: CGFloat = 0
+    private func _measure(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+        let pw = proposed.width
+        let ph = proposed.height
         switch n.kind {
-        case "Empty", "Spacer", "Divider":
-            if n.kind == "Spacer" { y += CGFloat(Double(n.props["min"] ?? "8") ?? 8) }
+        case "Empty":
+            return CGSize(width: 0, height: 0)
+        case "Spacer":
+            let m = CGFloat(_swDouble(n.props["min"] ?? "8", 8))
+            if pw >= 0 && ph >= 0 { return CGSize(width: m, height: m) }
+            return CGSize(width: m, height: m)
+        case "Divider":
+            if env.inHorizontalStack { return CGSize(width: 1, height: ph >= 0 ? ph : 1) }
+            return CGSize(width: pw >= 0 ? pw : 1, height: 1)
+        case "Text":
+            let t = n.props["text"] ?? ""
+            let size = env.fontSize
+            let natural = _swTextWidth(t, size)
+            let lineH = size * 1.3
+            if pw >= 0 && pw > 0 && natural > pw && t.count > 1 {
+                let maxChars = max(1, Int(pw / (size * 0.55)))
+                var lines = 0, cur = 0
+                for ch in t {
+                    if ch == "\n" { lines += 1; cur = 0; continue }
+                    cur += 1
+                    if cur >= maxChars { lines += 1; cur = 0 }
+                }
+                if cur > 0 { lines += 1 }
+                if let ll = env.lineLimit, ll > 0 { lines = min(lines, ll) }
+                return CGSize(width: pw, height: CGFloat(max(1, lines)) * lineH)
+            }
+            return CGSize(width: natural, height: lineH)
+        case "Image", "Image.symbol":
+            if n.props["resizable"] == "1", pw >= 0, ph >= 0 { return CGSize(width: pw, height: ph) }
+            return CGSize(width: 24, height: 24)
+        case "Color":
+            let w = pw >= 0 ? pw : 10
+            let h = ph >= 0 ? ph : 10
+            return CGSize(width: w, height: h)
+        case "Shape":
+            let w = pw >= 0 ? pw : 100
+            let h = ph >= 0 ? ph : 100
+            return CGSize(width: w, height: h)
+        case "LinearGradient", "RadialGradient", "AngularGradient":
+            return CGSize(width: pw >= 0 ? pw : 100, height: ph >= 0 ? ph : 100)
+        case "VStack":
+            return _measureVStack(n, proposed: proposed, env: env)
+        case "HStack":
+            return _measureHStack(n, proposed: proposed, env: env)
+        case "ZStack":
+            return _measureZStack(n, proposed: proposed, env: env)
+        case "List", "Form", "GroupBox", "Section":
+            return _measureVStackLike(n, proposed: proposed, env: env, spacing: n.kind == "List" ? 0 : 8)
+        case "ScrollView":
+            let content = _flatten(n.children).first
+            if let c = content {
+                var p = proposed
+                if n.props["axes"] == "1" { p = CGSize(width: pw, height: -1) }
+                let cs = _measure(c, proposed: p, env: env)
+                return CGSize(width: pw >= 0 ? pw : cs.width, height: ph >= 0 ? min(ph, cs.height) : cs.height)
+            }
+            return CGSize(width: pw >= 0 ? pw : 0, height: ph >= 0 ? ph : 0)
+        case "Group":
+            let kids = _flatten(n.children)
+            if kids.count == 1 { return _measure(kids[0], proposed: proposed, env: env) }
+            return _measureVStackLike(n, proposed: proposed, env: env, spacing: 0)
+        case "GeometryReader":
+            let w = pw >= 0 ? pw : 300
+            let h = ph >= 0 ? ph : 300
+            return CGSize(width: w, height: h)
+        case "Grid":
+            return _measureGrid(n, proposed: proposed, env: env)
+        case "GridRow":
+            return _measureHStack(n, proposed: proposed, env: env)
+        case "LazyVGrid", "LazyHGrid":
+            return _measureVStackLike(n, proposed: proposed, env: env, spacing: 8)
+        case "NavigationStack", "NavigationView", "TabView":
+            let kids = _flatten(n.children)
+            if let k = kids.first { return _measure(k, proposed: proposed, env: env) }
+            return CGSize(width: pw >= 0 ? pw : 0, height: ph >= 0 ? ph : 0)
+        case "NavigationLink":
+            let label = n.children.last
+            var ls = CGSize(width: 80, height: 32)
+            if let l = label { let s = _measure(l, proposed: CGSize(width: -1, height: -1), env: env); ls = CGSize(width: max(80, s.width + 24), height: max(32, s.height + 12)) }
+            return ls
+        case "Button":
+            let label = n.children.first
+            var ls = CGSize(width: 60, height: 20)
+            if let l = label { ls = _measure(l, proposed: CGSize(width: -1, height: -1), env: env) }
+            return CGSize(width: max(80, ls.width + 24), height: max(32, ls.height + 12))
+        case "Toggle":
+            let label = n.children.first
+            var lw: CGFloat = 0, lh: CGFloat = 0
+            if let l = label { let s = _measure(l, proposed: CGSize(width: -1, height: -1), env: env); lw = s.width; lh = s.height }
+            return CGSize(width: lw + 8 + 40, height: max(24, lh))
+        case "Slider":
+            return CGSize(width: pw >= 0 ? pw : 200, height: 20)
+        case "Stepper":
+            let label = n.children.first
+            var lw: CGFloat = 0
+            if let l = label { lw = _measure(l, proposed: CGSize(width: -1, height: -1), env: env).width }
+            return CGSize(width: lw + 8 + 60, height: 24)
+        case "TextField", "SecureField":
+            return CGSize(width: pw >= 0 ? pw : 200, height: 28)
+        case "ProgressView":
+            return CGSize(width: pw >= 0 ? pw : 200, height: 8)
+        case "Picker", "ColorPicker":
+            return CGSize(width: pw >= 0 ? pw : 150, height: 28)
+        case "Label":
+            return _measureHStack(n, proposed: proposed, env: env)
+        case "Link":
+            return CGSize(width: 120, height: 24)
+        case "Modified":
+            return _measureModified(n, proposed: proposed, env: env)
+        default:
+            var maxW: CGFloat = 0, maxH: CGFloat = 0
+            for c in _flatten(n.children) {
+                let s = _measure(c, proposed: proposed, env: env)
+                maxW = max(maxW, s.width); maxH = max(maxH, s.height)
+            }
+            return CGSize(width: maxW, height: maxH)
+        }
+    }
+
+    private func _modInsets(_ m: _Mod) -> (CGFloat, CGFloat, CGFloat, CGFloat) {
+        if m.name == "padding.insets" {
+            return (_swDouble(m.args["top"] ?? "0"), _swDouble(m.args["leading"] ?? "0"), _swDouble(m.args["bottom"] ?? "0"), _swDouble(m.args["trailing"] ?? "0"))
+        }
+        let edges = Int(_swDouble(m.args["edges"] ?? "15", 15))
+        let l = CGFloat(_swDouble(m.args["length"] ?? "8", 8))
+        let top = (edges & 1) != 0 ? l : 0
+        let leading = (edges & 2) != 0 ? l : 0
+        let bottom = (edges & 4) != 0 ? l : 0
+        let trailing = (edges & 8) != 0 ? l : 0
+        return (top, leading, bottom, trailing)
+    }
+
+    private func _measureModified(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+        guard let m = n.mod, let child = n.children.first else { return CGSize(width: 0, height: 0) }
+        var cenv = env
+        switch m.name {
+        case "padding", "padding.insets":
+            let (t, l, b, r) = _modInsets(m)
+            let inner = CGSize(width: proposed.width >= 0 ? max(0, proposed.width - l - r) : -1,
+                               height: proposed.height >= 0 ? max(0, proposed.height - t - b) : -1)
+            let cs = _measure(child, proposed: inner, env: env)
+            return CGSize(width: cs.width + l + r, height: cs.height + t + b)
+        case "frame":
+            let w: CGFloat? = m.args["w"] == "nil" ? nil : CGFloat(_swDouble(m.args["w"] ?? "nil"))
+            let h: CGFloat? = m.args["h"] == "nil" ? nil : CGFloat(_swDouble(m.args["h"] ?? "nil"))
+            let inner = CGSize(width: w ?? proposed.width, height: h ?? proposed.height)
+            let cs = _measure(child, proposed: inner, env: env)
+            return CGSize(width: w ?? cs.width, height: h ?? cs.height)
+        case "frame.flex":
+            let minW = CGFloat(_swDouble(m.args["minW"] ?? "0")), maxW = CGFloat(_swDouble(m.args["maxW"] ?? "-1"))
+            let minH = CGFloat(_swDouble(m.args["minH"] ?? "0")), maxH = CGFloat(_swDouble(m.args["maxH"] ?? "-1"))
+            let hasW = m.args["hasW"] == "1", hasH = m.args["hasH"] == "1"
+            let inner = CGSize(width: hasW ? (proposed.width >= 0 ? proposed.width : -1) : proposed.width,
+                               height: hasH ? (proposed.height >= 0 ? proposed.height : -1) : proposed.height)
+            let cs = _measure(child, proposed: inner, env: env)
+            var w = cs.width, h = cs.height
+            if hasW {
+                w = proposed.width >= 0 ? proposed.width : cs.width
+                if maxW >= 0 { w = min(w, maxW) }
+                w = max(w, minW)
+            }
+            if hasH {
+                h = proposed.height >= 0 ? proposed.height : cs.height
+                if maxH >= 0 { h = min(h, maxH) }
+                h = max(h, minH)
+            }
+            return CGSize(width: w, height: h)
+        case "foreground":
+            if !env.foregroundExplicit, let c = m.color { cenv.foreground = c; cenv.foregroundExplicit = true }
+            return _measure(child, proposed: proposed, env: cenv)
+        case "font":
+            cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
+            if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            return _measure(child, proposed: proposed, env: cenv)
+        case "font.weight":
+            if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular; cenv.weightExplicit = true }
+            return _measure(child, proposed: proposed, env: cenv)
+        case "opacity":
+            cenv.opacity *= _swDouble(m.args["value"] ?? "1", 1)
+            return _measure(child, proposed: proposed, env: cenv)
+        case "disabled":
+            cenv.isEnabled = m.args["d"] != "1"
+            return _measure(child, proposed: proposed, env: cenv)
+        case "lineLimit":
+            cenv.lineLimit = Int(_swDouble(m.args["n"] ?? "0"))
+            return _measure(child, proposed: proposed, env: cenv)
+        case "environment":
+            if let set = m.keyPathSet { set(&cenv.envValues) }
+            return _measure(child, proposed: proposed, env: cenv)
+        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "italic", "underline", "aspectRatio", "fixedSize", "layoutPriority", "rowInsets", "rowSeparator", "scaledToFit", "scaledToFill", "textAlign", "keyboard", "mask":
+            return _measure(child, proposed: proposed, env: cenv)
+        case "background.view", "overlay.view":
+            let cs = _measure(child, proposed: proposed, env: env)
+            return cs
+        case "offset":
+            return _measure(child, proposed: proposed, env: env)
+        case "position":
+            return _measure(child, proposed: proposed, env: env)
+        case "fill", "stroke":
+            var senv = env
+            if m.name == "stroke" { senv.shapeStyle = "stroke"; senv.lineWidth = CGFloat(_swDouble(m.args["lineWidth"] ?? "1", 1)) }
+            else if let c = m.color { senv.foreground = c; senv.shapeStyle = "fill" }
+            return _measure(child, proposed: proposed, env: senv)
+        case "sheet", "alert":
+            return _measure(child, proposed: proposed, env: env)
+        default:
+            return _measure(child, proposed: proposed, env: cenv)
+        }
+    }
+
+    private func _measureVStack(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+        return _measureVStackLike(n, proposed: proposed, env: env, spacing: CGFloat(_swDouble(n.props["spacing"] ?? "8", 8)))
+    }
+
+    private func _spacerMin(_ n: _VNode) -> CGFloat {
+        if n.kind == "Spacer" { return CGFloat(_swDouble(n.props["min"] ?? "8", 8)) }
+        var m: CGFloat = 0
+        for c in n.children { m = max(m, _spacerMin(c)) }
+        return m
+    }
+    private func _measureVStackLike(_ n: _VNode, proposed: CGSize, env: _Env, spacing: CGFloat) -> CGSize {
+        let kids = _flatten(n.children)
+        if kids.isEmpty { return CGSize(width: 0, height: 0) }
+        var totalH: CGFloat = 0
+        var maxW: CGFloat = 0
+        var hasSpacer = false
+        for c in kids {
+            if _containsSpacer(c) { hasSpacer = true; totalH += _spacerMin(c); maxW = max(maxW, 8); continue }
+            let s = _measure(c, proposed: CGSize(width: proposed.width, height: -1), env: env)
+            totalH += s.height
+            maxW = max(maxW, s.width)
+        }
+        totalH += spacing * CGFloat(kids.count - 1)
+        var w = proposed.width >= 0 ? max(maxW, 0) : maxW
+        // Fill proposed width if any child is flexible (Color/Divider) or spacer.
+        if proposed.width >= 0 && (hasSpacer || kids.contains(where: { _isWidthFlexible($0) })) { w = proposed.width }
+        var h = totalH
+        if proposed.height >= 0 && hasSpacer { h = max(totalH, proposed.height) }
+        return CGSize(width: w, height: h)
+    }
+
+    private func _isWidthFlexible(_ n: _VNode) -> Bool {
+        if n.kind == "Color" || n.kind == "LinearGradient" || n.kind == "RadialGradient" || n.kind == "AngularGradient" || n.kind == "Divider" || n.kind == "Spacer" { return true }
+        if n.kind == "Modified", let m = n.mod {
+            if m.name == "frame" || m.name == "frame.flex" { return false }
+            return _isWidthFlexible(n.children.first ?? n)
+        }
+        return false
+    }
+    private func _isHeightFlexible(_ n: _VNode) -> Bool {
+        if n.kind == "Color" || n.kind == "LinearGradient" || n.kind == "RadialGradient" || n.kind == "AngularGradient" || n.kind == "Divider" || n.kind == "Spacer" { return true }
+        if n.kind == "Modified", let m = n.mod {
+            if m.name == "frame" || m.name == "frame.flex" { return false }
+            return _isHeightFlexible(n.children.first ?? n)
+        }
+        return false
+    }
+
+    private func _measureHStack(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+        let spacing = CGFloat(_swDouble(n.props["spacing"] ?? "8", 8))
+        let kids = _flatten(n.children)
+        if kids.isEmpty { return CGSize(width: 0, height: 0) }
+        var cenv = env; cenv.inHorizontalStack = true
+        var totalW: CGFloat = 0, maxH: CGFloat = 0
+        var hasSpacer = false
+        for c in kids {
+            if _containsSpacer(c) { hasSpacer = true; totalW += _spacerMin(c); maxH = max(maxH, 8); continue }
+            let s = _measure(c, proposed: CGSize(width: -1, height: proposed.height), env: cenv)
+            totalW += s.width
+            maxH = max(maxH, s.height)
+        }
+        totalW += spacing * CGFloat(kids.count - 1)
+        var w = totalW
+        if proposed.width >= 0 && hasSpacer { w = max(totalW, proposed.width) }
+        var h = maxH
+        if proposed.height >= 0 && (hasSpacer || kids.contains(where: { _isHeightFlexible($0) })) { h = proposed.height }
+        return CGSize(width: w, height: h)
+    }
+
+    private func _measureZStack(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+        let kids = _flatten(n.children)
+        var w: CGFloat = 0, h: CGFloat = 0
+        for c in kids {
+            let s = _measure(c, proposed: proposed, env: env)
+            w = max(w, s.width); h = max(h, s.height)
+        }
+        if proposed.width >= 0 && kids.contains(where: { _isWidthFlexible($0) }) { w = proposed.width }
+        if proposed.height >= 0 && kids.contains(where: { _isHeightFlexible($0) }) { h = proposed.height }
+        return CGSize(width: w, height: h)
+    }
+
+    private func _measureGrid(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+        let rows = _flatten(n.children)
+        var maxW: CGFloat = 0, totalH: CGFloat = 0
+        let vs = CGFloat(_swDouble(n.props["vspacing"] ?? "8", 8))
+        let hs = CGFloat(_swDouble(n.props["hspacing"] ?? "8", 8))
+        var colCount = 0
+        for r in rows {
+            let cells = _flatten(r.children)
+            colCount = max(colCount, cells.count)
+        }
+        var colW = [CGFloat](repeating: 0, count: max(1, colCount))
+        for r in rows {
+            let cells = _flatten(r.children)
+            var rowH: CGFloat = 0
+            for (i, c) in cells.enumerated() {
+                let s = _measure(c, proposed: CGSize(width: -1, height: -1), env: env)
+                if i < colW.count { colW[i] = max(colW[i], s.width) }
+                rowH = max(rowH, s.height)
+            }
+            totalH += rowH
+            maxW = max(maxW, colW.reduce(0, +) + hs * CGFloat(max(0, colCount - 1)))
+        }
+        totalH += vs * CGFloat(max(0, rows.count - 1))
+        return CGSize(width: proposed.width >= 0 ? max(maxW, proposed.width) : maxW, height: totalH)
+    }
+
+    // ---- drawing ----
+
+    private func _alignOrigin(_ align: Alignment, child: CGSize, in rect: CGRect) -> CGPoint {
+        var x = rect.minX, y = rect.minY
+        switch align.h.raw {
+        case "center": x = rect.minX + (rect.width - child.width) / 2
+        case "trailing": x = rect.minX + rect.width - child.width
+        default: break
+        }
+        switch align.v.raw {
+        case "center": y = rect.minY + (rect.height - child.height) / 2
+        case "bottom": y = rect.minY + rect.height - child.height
+        default: break
+        }
+        return CGPoint(x: x, y: y)
+    }
+
+    private func _draw(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
+        stats.nodeCount += 1
+        n.frames.append(rect)
+        if n.kind == "Text" || n.kind == "Button" || n.kind == "Color" || n.kind == "Shape" {
+            stats.frames2.append(rect)
+        }
+        let prevEnv = EnvironmentValues.current
+        EnvironmentValues.current = env.envValues
+        defer { EnvironmentValues.current = prevEnv }
+
+        switch n.kind {
+        case "Empty":
+            return
+        case "Spacer", "Divider":
+            if n.kind == "Divider" {
+                ctx.setFillColor(CGColor(red: 0.8, green: 0.8, blue: 0.8, alpha: 1))
+                ctx.fill(rect)
+            }
             return
         case "Text":
             let t = n.props["text"] ?? ""
-            let size = CGFloat(Double(n.props["font.size"] ?? "17") ?? 17)
             stats.texts.append(t)
-            let w = max(20, CGFloat(t.count) * size * 0.55)
-            let h = size * 1.3
-            let fg = n.props["foreground"] ?? "000000"
-            ctx.setFillColor(_cgColor(fg))
-            ctx.fill(CGRect(x: x + indent, y: y, width: w, height: h))
-            n.frames.append(CGRect(x: x, y: y, width: w, height: h))
-            y += h + CGFloat(Double(n.props["font.size"] ?? "17") ?? 17) * 0.2
+            ctx.drawText(t, in: rect, fontSize: env.fontSize, color: env.foreground.cgColor)
+            if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
+                ctx.setStrokeColor(env.foreground.cgColor)
+                ctx.setLineWidth(0.6)
+                ctx.stroke(rect)
+            }
             return
         case "Image", "Image.symbol":
             let name = n.props["name"] ?? ""
-            let w: CGFloat = 40, h: CGFloat = 40
-            n.frames.append(CGRect(x: x, y: y, width: w, height: h))
-            ctx.setFillColor(_cgColor(n.props["foreground"] ?? "888888"))
-            ctx.fill(CGRect(x: x, y: y, width: w, height: h))
             stats.texts.append("[img:\(name)]")
-            y += h + 4
+            ctx.setFillColor(_swCGColor(env.foreground.hexString == "000000" ? "888888" : env.foreground.hexString))
+            if n.kind == "Image.symbol" {
+                ctx.fillEllipse(in: rect)
+            } else {
+                ctx.fill(rect)
+            }
             return
-        case "Color", "Rectangle", "Circle", "Ellipse", "Capsule", "RoundedRectangle", "LinearGradient":
-            let hex = n.props["hex"] ?? n.props["colors"] ?? "000000"
-            let w = available
-            let h = CGFloat(Double(n.props["height"] ?? "44") ?? 44)
-            ctx.setFillColor(_cgColor(String(hex.split(separator: ",").first ?? "000000")))
-            if n.kind == "Circle" || n.kind == "Ellipse" { ctx.fillEllipse(in: CGRect(x: x, y: y, width: w, height: h)) }
-            else { ctx.fill(CGRect(x: x, y: y, width: w, height: h)) }
-            n.frames.append(CGRect(x: x, y: y, width: w, height: h))
-            y += h
+        case "Color":
+            ctx.setFillColor(_swCGColor(n.props["hex"] ?? env.foreground.hexString))
+            ctx.fill(rect)
+            return
+        case "Shape":
+            let path: Path
+            if let s = n.shape as? any Shape { path = s.path(in: CGRect(origin: .zero, size: rect.size)) } else { path = Path(rect) }
+            _emitPath(path, in: rect, ctx: ctx, fill: env.shapeStyle == "fill", color: env.foreground.cgColor, lineWidth: env.lineWidth)
+            return
+        case "LinearGradient":
+            let colors = (n.props["colors"] ?? "000000").split(separator: ",").map { _swCGColor(String($0)) }
+            let sp = _parsePoint(n.props["start"] ?? "0.5,0")
+            let ep = _parsePoint(n.props["end"] ?? "0.5,1")
+            let locs = (n.props["locations"] ?? "").split(separator: ",").map { CGFloat(_swDouble(String($0))) }
+            ctx.drawLinearGradient(colors: colors, locations: locs, start: CGPoint(x: rect.minX + sp.x * rect.width, y: rect.minY + sp.y * rect.height),
+                                   end: CGPoint(x: rect.minX + ep.x * rect.width, y: rect.minY + ep.y * rect.height))
+            return
+        case "RadialGradient":
+            let colors = (n.props["colors"] ?? "000000").split(separator: ",").map { _swCGColor(String($0)) }
+            let cp = _parsePoint(n.props["center"] ?? "0.5,0.5")
+            let c = CGPoint(x: rect.minX + cp.x * rect.width, y: rect.minY + cp.y * rect.height)
+            ctx.drawRadialGradient(colors: colors, locations: [], startCenter: c, startRadius: CGFloat(_swDouble(n.props["startRadius"] ?? "0")),
+                                   endCenter: c, endRadius: CGFloat(_swDouble(n.props["endRadius"] ?? "100")))
+            return
+        case "AngularGradient":
+            let colors = (n.props["colors"] ?? "000000").split(separator: ",").map { _swCGColor(String($0)) }
+            let cp = _parsePoint(n.props["center"] ?? "0.5,0.5")
+            let c = CGPoint(x: rect.minX + cp.x * rect.width, y: rect.minY + cp.y * rect.height)
+            ctx.drawAngularGradient(colors: colors, center: c, radius: min(rect.width, rect.height) / 2,
+                                    startAngle: CGFloat(_swDouble(n.props["startAngle"] ?? "0")), endAngle: CGFloat(_swDouble(n.props["endAngle"] ?? "6.28")))
+            return
+        case "VStack":
+            _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: CGFloat(_swDouble(n.props["spacing"] ?? "8", 8)))
+            return
+        case "HStack":
+            _drawHStack(n, rect: rect, env: env, ctx: ctx, spacing: CGFloat(_swDouble(n.props["spacing"] ?? "8", 8)))
+            return
+        case "ZStack":
+            let kids = _flatten(n.children)
+            var rects: [CGRect] = []
+            for c in kids {
+                let cs = _measure(c, proposed: CGSize(width: rect.width, height: rect.height), env: env)
+                let r = CGRect(origin: _alignOrigin(Alignment(horizontal: HorizontalAlignment(raw: n.props["alignment"]?.split(separator: "/").first.map(String.init) ?? "center"),
+                                                                vertical: VerticalAlignment(raw: n.props["alignment"]?.split(separator: "/").last.map(String.init) ?? "center")), child: cs, in: rect), size: cs)
+                rects.append(r)
+                _draw(c, rect: r, env: env, ctx: ctx)
+            }
+            n.childRects = rects
+            return
+        case "List", "Form", "GroupBox", "Section":
+            _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: n.kind == "List" ? 0 : 8)
+            return
+        case "ScrollView":
+            let kids = _flatten(n.children)
+            if let c = kids.first {
+                let cs = _measure(c, proposed: CGSize(width: rect.width, height: -1), env: env)
+                let r = CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: cs.height)
+                n.childRects = [r]
+                _draw(c, rect: r, env: env, ctx: ctx)
+            }
+            return
+        case "Group":
+            let kids = _flatten(n.children)
+            if kids.count == 1 {
+                let r = CGRect(origin: rect.origin, size: rect.size)
+                n.childRects = [r]
+                _draw(kids[0], rect: r, env: env, ctx: ctx)
+            } else {
+                _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: 0)
+            }
+            return
+        case "GeometryReader":
+            let child: _VNode
+            if let b = n.geometryBuilder {
+                child = b(rect.size)
+                n.children = [child]
+            } else {
+                child = n.children.first ?? _VNode(kind: "Empty")
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "Grid":
+            _drawGrid(n, rect: rect, env: env, ctx: ctx)
+            return
+        case "GridRow":
+            _drawHStack(n, rect: rect, env: env, ctx: ctx, spacing: 8)
+            return
+        case "LazyVGrid":
+            _drawLazyGrid(n, rect: rect, env: env, ctx: ctx, columns: Int(_swDouble(n.props["columns"] ?? "2", 2)))
+            return
+        case "LazyHGrid":
+            _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: 8)
+            return
+        case "NavigationStack", "NavigationView", "TabView":
+            _drawNavigation(n, rect: rect, env: env, ctx: ctx)
+            return
+        case "NavigationLink":
+            let label = n.children.last ?? n
+            let title = _labelText(label)
+            stats.buttons.append(title)
+            ctx.setFillColor(_swCGColor("e8f0fe"))
+            ctx.fillRoundedRect(rect, cornerRadius: 5)
+            let ls = _measure(label, proposed: CGSize(width: -1, height: -1), env: env)
+            let lr = CGRect(x: rect.minX + 8, y: rect.minY + (rect.height - ls.height) / 2, width: ls.width, height: ls.height)
+            n.childRects = [lr]
+            _draw(label, rect: lr, env: env, ctx: ctx)
             return
         case "Button":
-            let labelText: String = n.children.first?.props["text"] ?? "Button"
-            stats.buttons.append(labelText)
-            let w: CGFloat = min(available - x, max(80, CGFloat(labelText.count) * 10 + 24))
-            let h: CGFloat = 32
-            ctx.setFillColor(_cgColor(n.props["background"] ?? "007aff"))
-            ctx.fill(CGRect(x: x, y: y, width: w, height: h))
-            n.frames.append(CGRect(x: x, y: y, width: w, height: h))
-            y += h + 8
+            let label = n.children.first ?? _VNode(kind: "Empty")
+            let title = _labelText(label)
+            stats.buttons.append(title)
+            ctx.setFillColor(_swCGColor("007aff"))
+            ctx.fillRoundedRect(rect, cornerRadius: 6)
+            let ls = _measure(label, proposed: CGSize(width: -1, height: -1), env: env)
+            var lenv = env
+            lenv.foreground = Color.white
+            let lr = CGRect(x: rect.midX - ls.width / 2, y: rect.midY - ls.height / 2, width: ls.width, height: ls.height)
+            n.childRects = [lr]
+            _draw(label, rect: lr, env: lenv, ctx: ctx)
             return
-        case "Toggle", "Slider", "Stepper", "TextField", "SecureField", "Picker":
-            let w = available
-            let h: CGFloat = 28
-            ctx.setStrokeColor(_cgColor("999999"))
-            ctx.stroke(CGRect(x: x, y: y, width: w, height: h))
-            n.frames.append(CGRect(x: x, y: y, width: w, height: h))
-            if let t = n.children.first?.props["text"] { stats.texts.append(t) }
-            y += h + 6
+        case "Toggle":
+            let label = n.children.first
+            var lw: CGFloat = 0
+            if let l = label {
+                let ls = _measure(l, proposed: CGSize(width: -1, height: -1), env: env)
+                lw = ls.width
+                let lr = CGRect(x: rect.minX, y: rect.minY + (rect.height - ls.height) / 2, width: ls.width, height: ls.height)
+                n.childRects = [lr]
+                _draw(l, rect: lr, env: env, ctx: ctx)
+            }
+            let on = n.props["isOn"] == "1"
+            let sr = CGRect(x: rect.maxX - 40, y: rect.minY + (rect.height - 24) / 2, width: 40, height: 24)
+            ctx.setFillColor((on ? NSColor.systemGreen : NSColor.lightGray).cgColorValue)
+            ctx.fillRoundedRect(sr, cornerRadius: 12)
+            ctx.setFillColor(NSColor.white.cgColorValue)
+            let d: CGFloat = 20
+            ctx.fillEllipse(in: CGRect(x: on ? sr.maxX - d - 2 : sr.minX + 2, y: sr.minY + 2, width: d, height: d))
+            return
+        case "Slider":
+            let v = _swDouble(n.props["value"] ?? "0"), mn = _swDouble(n.props["min"] ?? "0"), mx = _swDouble(n.props["max"] ?? "1")
+            let frac = mx > mn ? CGFloat((v - mn) / (mx - mn)) : 0
+            ctx.setFillColor(NSColor.lightGray.cgColorValue)
+            ctx.fillRoundedRect(CGRect(x: rect.minX, y: rect.midY - 2, width: rect.width, height: 4), cornerRadius: 2)
+            ctx.setFillColor(NSColor.systemBlue.cgColorValue)
+            ctx.fillRoundedRect(CGRect(x: rect.minX, y: rect.midY - 2, width: rect.width * max(0, min(1, frac)), height: 4), cornerRadius: 2)
+            ctx.fillEllipse(in: CGRect(x: rect.minX + rect.width * max(0, min(1, frac)) - 8, y: rect.midY - 8, width: 16, height: 16))
+            return
+        case "Stepper":
+            if let l = n.children.first {
+                let ls = _measure(l, proposed: CGSize(width: -1, height: -1), env: env)
+                let lr = CGRect(x: rect.minX, y: rect.minY + (rect.height - ls.height) / 2, width: ls.width, height: ls.height)
+                n.childRects = [lr]
+                _draw(l, rect: lr, env: env, ctx: ctx)
+            }
+            ctx.setFillColor(NSColor.controlBackgroundColor.cgColorValue)
+            ctx.fillRoundedRect(CGRect(x: rect.maxX - 58, y: rect.minY, width: 58, height: rect.height), cornerRadius: 4)
+            ctx.drawText("-", at: CGPoint(x: rect.maxX - 44, y: rect.minY + 2), fontSize: 14, color: NSColor.labelColor.cgColorValue)
+            ctx.drawText("+", at: CGPoint(x: rect.maxX - 20, y: rect.minY + 2), fontSize: 14, color: NSColor.labelColor.cgColorValue)
+            return
+        case "TextField", "SecureField":
+            ctx.setFillColor(NSColor.textBackgroundColor.cgColorValue)
+            ctx.fillRoundedRect(rect, cornerRadius: 4)
+            let text = n.props["text"] ?? ""
+            let shown = text.isEmpty ? (n.props["title"] ?? "") : (n.kind == "SecureField" ? String(repeating: "•", count: text.count) : text)
+            ctx.drawText(shown, in: rect, fontSize: env.fontSize, color: (text.isEmpty ? NSColor.secondaryLabelColor : NSColor.labelColor).cgColorValue)
             return
         case "ProgressView":
-            let w = available
-            let h: CGFloat = 8
-            ctx.setFillColor(_cgColor("dddddd"))
-            ctx.fill(CGRect(x: x, y: y, width: w, height: h))
-            if let v = n.props["value"], let d = Double(v) {
-                ctx.setFillColor(_cgColor("007aff"))
-                ctx.fill(CGRect(x: x, y: y, width: w * CGFloat(max(0, min(1, d))), height: h))
+            let v = _swDouble(n.props["value"] ?? "", 0), total = _swDouble(n.props["total"] ?? "1", 1)
+            ctx.setFillColor(NSColor.lightGray.cgColorValue)
+            ctx.fillRoundedRect(rect, cornerRadius: 3)
+            if n.props["value"] != nil && n.props["value"] != "" {
+                ctx.setFillColor(NSColor.systemBlue.cgColorValue)
+                let frac = total > 0 ? CGFloat(v / total) : 0
+                ctx.fillRoundedRect(CGRect(x: rect.minX, y: rect.minY, width: rect.width * max(0, min(1, frac)), height: rect.height), cornerRadius: 3)
             }
-            n.frames.append(CGRect(x: x, y: y, width: w, height: h))
-            y += h + 8
             return
-        case "VStack", "List", "ScrollView", "NavigationStack", "NavigationView", "Group", "Section", "GeometryReader", "TabView", "ForEach":
-            let inner = n.children
-            if n.kind == "VStack" || n.kind == "ForEach" || n.kind == "Group" {
-                let pad = CGFloat(Double(n.props["padding"]?.split(separator: ",").last.map(String.init) ?? "0") ?? 0)
-                for c in _flatten(inner) {
-                    var yy = y
-                    _layout(c, ctx: ctx, x: x + pad, y: &yy, available: available - pad * 2)
-                    y = yy + (n.props["spacing"].flatMap { Double($0) }.map { CGFloat($0) } ?? 0) * 0
-                }
+        case "Picker", "ColorPicker":
+            let label = n.props["title"] ?? _labelText(n.children.first ?? n)
+            ctx.setFillColor(NSColor.controlBackgroundColor.cgColorValue)
+            ctx.fillRoundedRect(rect, cornerRadius: 4)
+            ctx.drawText(label, at: CGPoint(x: rect.minX + 6, y: rect.minY + (rect.height - env.fontSize * 1.3) / 2), fontSize: env.fontSize, color: env.foreground.cgColor)
+            return
+        case "Label":
+            _drawHStack(n, rect: rect, env: env, ctx: ctx, spacing: 6)
+            return
+        case "Link":
+            let title = _labelText(n.children.first ?? n)
+            stats.buttons.append(title)
+            var lenv = env
+            lenv.foreground = Color.blue
+            ctx.drawText(title, in: rect, fontSize: env.fontSize, color: Color.blue.cgColor)
+            return
+        case "Modified":
+            _drawModified(n, rect: rect, env: env, ctx: ctx)
+            return
+        default:
+            let kids = _flatten(n.children)
+            for c in kids {
+                let cs = _measure(c, proposed: rect.size, env: env)
+                _draw(c, rect: CGRect(origin: rect.origin, size: cs), env: env, ctx: ctx)
+            }
+        }
+    }
+
+    private func _parsePoint(_ s: String) -> CGPoint {
+        let parts = s.split(separator: ",")
+        let x = parts.count > 0 ? CGFloat(_swDouble(String(parts[0]))) : 0
+        let y = parts.count > 1 ? CGFloat(_swDouble(String(parts[1]))) : 0
+        return CGPoint(x: x, y: y)
+    }
+
+    private func _emitPath(_ path: Path, in rect: CGRect, ctx: CGContext, fill: Bool, color: CGColor, lineWidth: CGFloat) {
+        // Translate path (which is in 0..rect.size coordinates) into rect origin.
+        let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
+        let p = path.applying(t)
+        ctx.beginPath()
+        for e in p.elements {
+            switch e {
+            case .move(let pt): ctx.move(to: pt)
+            case .line(let pt): ctx.addLine(to: pt)
+            case .quad(let pt, let c): ctx.addQuadCurve(to: pt, control: c)
+            case .curve(let pt, let c1, let c2): ctx.addCurve(to: pt, controlPoint1: c1, controlPoint2: c2)
+            case .close: ctx.closePath()
+            }
+        }
+        if fill {
+            ctx.setFillColor(color)
+            ctx.fillPath()
+        } else {
+            ctx.setStrokeColor(color)
+            ctx.setLineWidth(lineWidth)
+            ctx.strokePath()
+        }
+    }
+
+    private func _drawVStack(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext, spacing: CGFloat) {
+        let kids = _flatten(n.children)
+        if kids.isEmpty { n.childRects = []; return }
+        var sizes: [CGSize] = []
+        var flexible: [Int] = []
+        var totalH: CGFloat = 0
+        for (i, c) in kids.enumerated() {
+            if _containsSpacer(c) {
+                sizes.append(CGSize(width: 0, height: _spacerMin(c)))
+                totalH += _spacerMin(c)
+                flexible.append(i)
+                continue
+            }
+            let s = _measure(c, proposed: CGSize(width: rect.width, height: -1), env: env)
+            sizes.append(s)
+            totalH += s.height
+        }
+        totalH += spacing * CGFloat(kids.count - 1)
+        if !flexible.isEmpty && rect.height > totalH {
+            let extra = (rect.height - totalH) / CGFloat(flexible.count)
+            for i in flexible { sizes[i].height += extra }
+            totalH = rect.height
+        }
+        let align = HorizontalAlignment(raw: n.props["alignment"] ?? "center")
+        var y = rect.minY
+        var rects: [CGRect] = []
+        for (i, c) in kids.enumerated() {
+            let s = sizes[i]
+            var x = rect.minX
+            if align == .center { x = rect.minX + (rect.width - s.width) / 2 }
+            else if align == .trailing { x = rect.minX + rect.width - s.width }
+            let r = CGRect(x: x, y: y, width: s.width, height: s.height)
+            rects.append(r)
+            _draw(c, rect: r, env: env, ctx: ctx)
+            y += s.height + spacing
+        }
+        n.childRects = rects
+    }
+
+    private func _drawHStack(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext, spacing: CGFloat) {
+        let kids = _flatten(n.children)
+        if kids.isEmpty { n.childRects = []; return }
+        var cenv = env; cenv.inHorizontalStack = true
+        var sizes: [CGSize] = []
+        var flexible: [Int] = []
+        var totalW: CGFloat = 0
+        for (i, c) in kids.enumerated() {
+            if _containsSpacer(c) {
+                sizes.append(CGSize(width: _spacerMin(c), height: 0))
+                totalW += _spacerMin(c)
+                flexible.append(i)
+                continue
+            }
+            let s = _measure(c, proposed: CGSize(width: -1, height: rect.height), env: cenv)
+            sizes.append(s)
+            totalW += s.width
+        }
+        totalW += spacing * CGFloat(kids.count - 1)
+        if !flexible.isEmpty && rect.width > totalW {
+            let extra = (rect.width - totalW) / CGFloat(flexible.count)
+            for i in flexible { sizes[i].width += extra }
+        }
+        let align = VerticalAlignment(raw: n.props["alignment"] ?? "center")
+        var x = rect.minX
+        var rects: [CGRect] = []
+        for (i, c) in kids.enumerated() {
+            let s = sizes[i]
+            var y = rect.minY
+            if align == .center { y = rect.minY + (rect.height - s.height) / 2 }
+            else if align == .bottom { y = rect.minY + rect.height - s.height }
+            let r = CGRect(x: x, y: y, width: s.width, height: s.height)
+            rects.append(r)
+            _draw(c, rect: r, env: env, ctx: ctx)
+            x += s.width + spacing
+        }
+        n.childRects = rects
+    }
+
+    private func _drawGrid(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
+        let rows = _flatten(n.children)
+        let vs = CGFloat(_swDouble(n.props["vspacing"] ?? "8", 8))
+        let hs = CGFloat(_swDouble(n.props["hspacing"] ?? "8", 8))
+        var colCount = 0
+        for r in rows { colCount = max(colCount, _flatten(r.children).count) }
+        var colW = [CGFloat](repeating: 0, count: max(1, colCount))
+        for r in rows {
+            for (i, c) in _flatten(r.children).enumerated() {
+                let s = _measure(c, proposed: CGSize(width: -1, height: -1), env: env)
+                if i < colW.count { colW[i] = max(colW[i], s.width) }
+            }
+        }
+        let totalW = colW.reduce(0, +) + hs * CGFloat(max(0, colCount - 1))
+        if rect.width > totalW && colCount > 0 {
+            let extra = (rect.width - totalW) / CGFloat(colCount)
+            for i in 0..<colCount { colW[i] += extra }
+        }
+        var y = rect.minY
+        var rowRects: [CGRect] = []
+        for r in rows {
+            let cells = _flatten(r.children)
+            var rowH: CGFloat = 0
+            var sizes: [CGSize] = []
+            for c in cells {
+                let s = _measure(c, proposed: CGSize(width: -1, height: -1), env: env)
+                sizes.append(s); rowH = max(rowH, s.height)
+            }
+            var x = rect.minX
+            var cellRects: [CGRect] = []
+            for (i, c) in cells.enumerated() {
+                let w = i < colW.count ? colW[i] : sizes[i].width
+                let cr = CGRect(x: x, y: y, width: w, height: rowH)
+                cellRects.append(cr)
+                _draw(c, rect: cr, env: env, ctx: ctx)
+                x += w + hs
+            }
+            r.childRects = cellRects
+            let rr = CGRect(x: rect.minX, y: y, width: rect.width, height: rowH)
+            rowRects.append(rr)
+            y += rowH + vs
+        }
+        n.childRects = rowRects
+    }
+
+    private func _drawLazyGrid(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext, columns: Int) {
+        let kids = _flatten(n.children)
+        let cols = max(1, columns)
+        let spacing = CGFloat(_swDouble(n.props["spacing"] ?? "8", 8))
+        let cellW = (rect.width - spacing * CGFloat(cols - 1)) / CGFloat(cols)
+        var y = rect.minY
+        var i = 0
+        var rects: [CGRect] = []
+        while i < kids.count {
+            var rowH: CGFloat = 0
+            var rowSizes: [CGSize] = []
+            for j in 0..<cols where i + j < kids.count {
+                let s = _measure(kids[i + j], proposed: CGSize(width: cellW, height: -1), env: env)
+                rowSizes.append(s); rowH = max(rowH, s.height)
+            }
+            for j in 0..<rowSizes.count {
+                let r = CGRect(x: rect.minX + CGFloat(j) * (cellW + spacing), y: y, width: cellW, height: rowH)
+                rects.append(r)
+                _draw(kids[i + j], rect: r, env: env, ctx: ctx)
+            }
+            y += rowH + spacing
+            i += cols
+        }
+        n.childRects = rects
+    }
+
+    private func _collectNavDestinations(_ n: _VNode, into out: inout [String: (String) -> _VNode]) {
+        for (k, b) in n.navDestinations { out[k] = b }
+        for c in n.children { _collectNavDestinations(c, into: &out) }
+    }
+
+    private func _drawNavigation(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
+        var destinations: [String: (String) -> _VNode] = [:]
+        _collectNavDestinations(n, into: &destinations)
+        var cenv = env
+        cenv.navDestinations = destinations
+        cenv.navPath = n.navPath
+        if n.kind == "NavigationStack" || n.kind == "NavigationView" {
+            if let path = n.navPath, let top = path.wrappedValue.last, let builder = destinations["String"] {
+                stats.navigation = path.wrappedValue.joined(separator: "/")
+                let dest = builder(top)
+                n.childRects = [rect]
+                _draw(dest, rect: rect, env: cenv, ctx: ctx)
+                return
+            }
+        }
+        let kids = _flatten(n.children)
+        if let k = kids.first {
+            n.childRects = [rect]
+            _draw(k, rect: rect, env: cenv, ctx: ctx)
+        }
+    }
+
+    private func _drawModified(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
+        guard let m = n.mod, let child = n.children.first else { return }
+        switch m.name {
+        case "padding", "padding.insets":
+            let (t, l, b, r) = _modInsets(m)
+            let cr = CGRect(x: rect.minX + l, y: rect.minY + t, width: max(0, rect.width - l - r), height: max(0, rect.height - t - b))
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "frame", "frame.flex":
+            var align = Alignment.center
+            if let a = m.args["align"] {
+                let parts = a.split(separator: "/")
+                if parts.count == 2 { align = Alignment(horizontal: HorizontalAlignment(raw: String(parts[0])), vertical: VerticalAlignment(raw: String(parts[1]))) }
+            }
+            var box = rect
+            if m.name == "frame" {
+                let fw: CGFloat? = m.args["w"] == "nil" ? nil : CGFloat(_swDouble(m.args["w"] ?? "nil"))
+                let fh: CGFloat? = m.args["h"] == "nil" ? nil : CGFloat(_swDouble(m.args["h"] ?? "nil"))
+                let bw = fw ?? rect.width, bh = fh ?? rect.height
+                let boxOrigin = _alignOrigin(align, child: CGSize(width: bw, height: bh), in: rect)
+                box = CGRect(origin: boxOrigin, size: CGSize(width: bw, height: bh))
+            }
+            let cs = _measure(child, proposed: box.size, env: env)
+            let origin = _alignOrigin(align, child: cs, in: box)
+            let cr = CGRect(origin: origin, size: cs)
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "foreground":
+            var cenv = env
+            if !env.foregroundExplicit, let c = m.color { cenv.foreground = c; cenv.foregroundExplicit = true }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "font":
+            var cenv = env
+            cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
+            if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "font.weight":
+            var cenv = env
+            if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular; cenv.weightExplicit = true }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "underline":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.setStrokeColor(env.foreground.cgColor)
+            ctx.setLineWidth(1)
+            ctx.stroke(CGRect(x: rect.minX, y: rect.maxY - 2, width: rect.width, height: 0.5))
+            return
+        case "italic":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "opacity":
+            var cenv = env
+            let o = _swDouble(m.args["value"] ?? "1", 1)
+            cenv.opacity *= o
+            ctx.saveGState()
+            ctx.setAlpha(CGFloat(o))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            ctx.restoreGState()
+            return
+        case "disabled":
+            var cenv = env
+            cenv.isEnabled = m.args["d"] != "1"
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "lineLimit":
+            var cenv = env
+            cenv.lineLimit = Int(_swDouble(m.args["n"] ?? "0"))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "environment":
+            var cenv = env
+            if let set = m.keyPathSet { set(&cenv.envValues) }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "background.color":
+            let col = m.color?.cgColor ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1)
+            ctx.saveGState()
+            ctx.setFillColor(col)
+            if m.args["shape"] != nil {
+                ctx.fillRoundedRect(rect, cornerRadius: 8)
             } else {
-                for c in inner { _layout(c, ctx: ctx, x: x, y: &y, available: available) }
+                ctx.fill(rect)
+            }
+            ctx.restoreGState()
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "background.view":
+            let bgNode = m.builder?() ?? _VNode(kind: "Empty")
+            let br = CGRect(origin: rect.origin, size: rect.size)
+            n.childRects = [rect]
+            _draw(bgNode, rect: br, env: env, ctx: ctx)
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "overlay.view":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            let ov = m.builder?() ?? _VNode(kind: "Empty")
+            let os = _measure(ov, proposed: rect.size, env: env)
+            let align = Alignment.center
+            let cr = CGRect(origin: _alignOrigin(align, child: os, in: rect), size: os)
+            _draw(ov, rect: cr, env: env, ctx: ctx)
+            return
+        case "cornerRadius":
+            let r = CGFloat(_swDouble(m.args["r"] ?? "0"))
+            ctx.saveGState()
+            ctx.addRoundedRect(in: rect, cornerWidth: r, cornerHeight: r)
+            ctx.clip(to: rect)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.restoreGState()
+            return
+        case "border":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            let w = CGFloat(_swDouble(m.args["w"] ?? "1", 1))
+            ctx.setStrokeColor((m.color ?? Color.black).cgColor)
+            ctx.setLineWidth(w)
+            ctx.stroke(rect)
+            return
+        case "clip", "clipped":
+            ctx.saveGState()
+            ctx.clip(to: rect)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.restoreGState()
+            return
+        case "shadow":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "hidden":
+            return
+        case "offset":
+            let dx = CGFloat(_swDouble(m.args["x"] ?? "0")), dy = CGFloat(_swDouble(m.args["y"] ?? "0"))
+            let cr = rect.offsetBy(dx: dx, dy: dy)
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "position":
+            let px = CGFloat(_swDouble(m.args["x"] ?? "0")), py = CGFloat(_swDouble(m.args["y"] ?? "0"))
+            let cs = _measure(child, proposed: CGSize(width: -1, height: -1), env: env)
+            let cr = CGRect(x: px - cs.width / 2, y: py - cs.height / 2, width: cs.width, height: cs.height)
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "fill", "stroke":
+            var senv = env
+            if m.name == "stroke" {
+                senv.shapeStyle = "stroke"
+                senv.lineWidth = CGFloat(_swDouble(m.args["lineWidth"] ?? "1", 1))
+                if let c = m.color { senv.foreground = c }
+            } else if let c = m.color {
+                senv.foreground = c
+                senv.shapeStyle = "fill"
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: senv, ctx: ctx)
+            return
+        case "onTap":
+            stats.tapCount += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onAppear":
+            if !n.appeared {
+                n.appeared = true
+                m.action?()
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "animation":
+            if let a = m.anim { stats.animations.append(a.label) }
+            else if let lbl = m.args["label"], lbl != "none" { stats.animations.append(lbl) }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "transition":
+            stats.transitions.append(m.args["name"] ?? "default")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "preference":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onPreferenceChange":
+            if let key = m.prefKey {
+                let v = n.resolvedPrefs[key] ?? m.prefDefault ?? 0
+                stats.preferences.append(key)
+                m.prefAction?(v)
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "navigationDestination":
+            var cenv = env
+            for (k, b) in n.navDestinations { cenv.navDestinations[k] = b }
+            if let t = m.args["type"], let b = n.navDestinations[t] { cenv.navDestinations[t] = b }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "sheet":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let pres = n.isPresented, pres(), let builder = n.sheetBuilder {
+                let sheet = builder()
+                stats.sheets.append(_labelText(sheet))
+                let sr = CGRect(x: rect.midX - 150, y: rect.midY - 100, width: 300, height: 200)
+                ctx.saveGState()
+                ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 0.3))
+                ctx.fill(rect)
+                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                ctx.fillRoundedRect(sr, cornerRadius: 12)
+                ctx.restoreGState()
+                _draw(sheet, rect: sr.insetBy(dx: 16, dy: 16), env: env, ctx: ctx)
             }
             return
-        case "HStack", "ZStack":
-            // Simple left-to-right placement for HStack; overlap for ZStack.
-            var cx = x
-            for c in _flatten(n.children) {
-                var yy = y
-                let start = y
-                _layout(c, ctx: ctx, x: cx, y: &yy, available: max(20, available / CGFloat(max(1, _flatten(n.children).count))))
-                if n.kind == "HStack" {
-                    let f = c.frames.last
-                    cx += (f?.size.width ?? 20) + (n.props["spacing"].flatMap { Double($0) }.map { CGFloat($0) } ?? 8)
-                    if yy > y { y = yy }
-                } else {
-                    if yy > y { y = yy }
-                    y = start
+        case "alert":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let pres = n.isPresented, pres() {
+                let title = n.props["alertTitle"] ?? m.args["title"] ?? "Alert"
+                stats.alerts.append(title)
+                let ar = CGRect(x: rect.midX - 120, y: rect.midY - 70, width: 240, height: 140)
+                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                ctx.fillRoundedRect(ar, cornerRadius: 10)
+                ctx.drawText(title, at: CGPoint(x: ar.minX + 16, y: ar.minY + 16), fontSize: 15, color: CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+                for (i, b) in n.alertButtons.enumerated() {
+                    let br = CGRect(x: ar.maxX - 80, y: ar.maxY - 36 - CGFloat(i) * 30, width: 64, height: 24)
+                    ctx.setFillColor(CGColor(red: 0, green: 0.478, blue: 1, alpha: 1))
+                    ctx.fillRoundedRect(br, cornerRadius: 5)
+                    ctx.drawText(b, at: CGPoint(x: br.minX + 10, y: br.minY + 4), fontSize: 12, color: CGColor(red: 1, green: 1, blue: 1, alpha: 1))
                 }
             }
             return
         default:
-            for c in n.children { _layout(c, ctx: ctx, x: x, y: &y, available: available) }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
         }
     }
 
-    private func _flatten(_ nodes: [_VNode]) -> [_VNode] {
-        var out: [_VNode] = []
-        for n in nodes {
-            if n.kind == "Group" && n.props.isEmpty { out.append(contentsOf: _flatten(n.children)) }
-            else { out.append(n) }
+    // ---- AppKit view tree ----
+
+    private final class _DWActionTarget: NSObject {
+        var handler: (() -> Void)?
+        @objc func fire(_ sender: AnyObject?) { handler?() }
+    }
+    private final class _DWControlTarget: NSObject {
+        var handler: ((AnyObject?) -> Void)?
+        @objc func fire(_ sender: AnyObject?) { handler?(sender) }
+    }
+    private final class _DWClickView: NSView {
+        var clickHandler: (() -> Void)?
+        override func mouseDown(with event: NSEvent) {
+            if let h = clickHandler { h() } else { super.mouseDown(with: event) }
         }
-        return out
+    }
+
+    private var _retainedTargets: [AnyObject] = []
+
+    private func _buildAppKitView(_ n: _VNode, rect: CGRect, env: _Env) -> NSView {
+        let prevEnv = EnvironmentValues.current
+        EnvironmentValues.current = env.envValues
+        defer { EnvironmentValues.current = prevEnv }
+        switch n.kind {
+        case "Text":
+            let tf = NSTextField.labelWithString(n.props["text"] ?? "")
+            tf.frame = rect
+            tf.font = NSFont.systemFontOfSize(env.fontSize)
+            tf.textColor = NSColor(cg: env.foreground.cgColor)
+            return tf
+        case "Image", "Image.symbol":
+            let v = NSView(frame: rect)
+            v.backgroundColor = NSColor.lightGray
+            return v
+        case "Color":
+            let v = NSView(frame: rect)
+            v.backgroundColor = NSColor(cg: _swCGColor(n.props["hex"] ?? env.foreground.hexString))
+            return v
+        case "Shape", "LinearGradient", "RadialGradient", "AngularGradient":
+            let v = NSView(frame: rect)
+            v.backgroundColor = NSColor(cg: env.foreground.cgColor)
+            return v
+        case "Button":
+            let btn = NSButton(frame: rect)
+            btn.title = _labelText(n.children.first ?? n)
+            btn.bezelStyle = 1
+            let t: _DWActionTarget = _DWActionTarget()!
+            t.handler = n.action
+            _retainedTargets.append(t)
+            btn.target = t
+            btn.action = "fire:"
+            return btn
+        case "NavigationLink":
+            let btn = NSButton(frame: rect)
+            btn.title = _labelText(n.children.last ?? n)
+            let t: _DWActionTarget = _DWActionTarget()!
+            let value = n.navValue
+            let path = env.navPath
+            t.handler = {
+                if let v = value, let p = path { p.wrappedValue.append(v) }
+            }
+            _retainedTargets.append(t)
+            btn.target = t
+            btn.action = "fire:"
+            return btn
+        case "Toggle":
+            let sw = NSSwitch(frame: rect)
+            sw.state = n.props["isOn"] == "1" ? 1 : 0
+            let t: _DWActionTarget = _DWActionTarget()!
+            t.handler = n.toggleAction
+            _retainedTargets.append(t)
+            sw.target = t
+            sw.action = "fire:"
+            return sw
+        case "Slider":
+            let sl = NSSlider(frame: rect)
+            sl.minValue = _swDouble(n.props["min"] ?? "0")
+            sl.maxValue = _swDouble(n.props["max"] ?? "1")
+            sl.doubleValueStorage = _swDouble(n.props["value"] ?? "0")
+            let t: _DWControlTarget = _DWControlTarget()!
+            t.handler = { sender in
+                if let s = sender as? NSSlider { n.setDouble?(s.doubleValueStorage) }
+            }
+            _retainedTargets.append(t)
+            sl.target = t
+            sl.action = "fire:"
+            return sl
+        case "Stepper":
+            let v = NSView(frame: rect)
+            if let l = n.children.first {
+                let lr = n.childRects.first ?? rect
+                let lv = _buildAppKitView(l, rect: lr, env: env)
+                v.addSubview(lv)
+            }
+            let t: _DWControlTarget = _DWControlTarget()!
+            t.handler = { sender in n.senderAction?(sender) }
+            _retainedTargets.append(t)
+            let minus = NSButton(frame: CGRect(x: rect.maxX - 58, y: rect.minY, width: 28, height: rect.height))
+            minus.title = "-"; minus.tag = -1
+            minus.target = t; minus.action = "fire:"
+            let plus = NSButton(frame: CGRect(x: rect.maxX - 29, y: rect.minY, width: 28, height: rect.height))
+            plus.title = "+"; plus.tag = 1
+            plus.target = t; plus.action = "fire:"
+            v.addSubview(minus); v.addSubview(plus)
+            return v
+        case "TextField", "SecureField":
+            let tf = NSTextField(frame: rect)
+            tf.stringValue = n.props["text"] ?? ""
+            tf.placeholder = n.props["title"] ?? ""
+            tf.isEditable = true
+            let t: _DWControlTarget = _DWControlTarget()!
+            t.handler = { sender in
+                if let s = sender as? NSTextField { n.setString?(s.stringValue) }
+            }
+            _retainedTargets.append(t)
+            tf.target = t
+            tf.action = "fire:"
+            return tf
+        case "ProgressView":
+            let pi = NSProgressIndicator(); pi.frame = rect
+            pi.minValue = 0
+            pi.maxValue = _swDouble(n.props["total"] ?? "1", 1)
+            pi.doubleValue = _swDouble(n.props["value"] ?? "0")
+            return pi
+        case "Modified":
+            guard let m = n.mod, let child = n.children.first else { return NSView(frame: rect) }
+            switch m.name {
+            case "onTap":
+                let v = _DWClickView(frame: rect)
+                let cr = n.childRects.first ?? rect
+                let inner = _buildAppKitView(child, rect: CGRect(origin: .zero, size: cr.size), env: env)
+                inner.frame = CGRect(origin: CGPoint(x: cr.minX - rect.minX, y: cr.minY - rect.minY), size: cr.size)
+                v.addSubview(inner)
+                v.clickHandler = m.action
+                return v
+            case "background.color":
+                let v = NSView(frame: rect)
+                v.backgroundColor = m.color.map { NSColor(cg: $0.cgColor) }
+                let cr = n.childRects.first ?? rect
+                let inner = _buildAppKitView(child, rect: CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height), env: env)
+                v.addSubview(inner)
+                return v
+            case "background.view":
+                let v = NSView(frame: rect)
+                if let bg = m.builder?() {
+                    let bgv = _buildAppKitView(bg, rect: CGRect(origin: .zero, size: rect.size), env: env)
+                    v.addSubview(bgv)
+                }
+                let cr = n.childRects.first ?? rect
+                let inner = _buildAppKitView(child, rect: CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height), env: env)
+                v.addSubview(inner)
+                return v
+            case "foreground":
+                var cenv = env
+                if let c = m.color { cenv.foreground = c }
+                return _buildAppKitView(child, rect: rect, env: cenv)
+            case "font":
+                var cenv = env
+                cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
+                return _buildAppKitView(child, rect: rect, env: cenv)
+            case "padding", "padding.insets":
+                let cr = n.childRects.first ?? rect
+                let v = NSView(frame: rect)
+                let inner = _buildAppKitView(child, rect: CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height), env: env)
+                v.addSubview(inner)
+                return v
+            case "sheet", "alert", "hidden":
+                if m.name == "hidden" { return NSView(frame: rect) }
+                let cr = n.childRects.first ?? rect
+                return _buildAppKitView(child, rect: CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height), env: env)
+            default:
+                let cr = n.childRects.first ?? rect
+                return _buildAppKitView(child, rect: CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height), env: env)
+            }
+        case "VStack", "HStack", "ZStack", "List", "Form", "GroupBox", "Section", "Group", "ScrollView", "LazyVGrid", "LazyHGrid", "NavigationStack", "NavigationView", "TabView", "Grid", "GridRow", "Label":
+            let v = NSView(frame: rect)
+            var cenv = env
+            if n.kind == "HStack" || n.kind == "Label" || n.kind == "GridRow" { cenv.inHorizontalStack = true }
+            if n.kind == "NavigationStack" || n.kind == "NavigationView" {
+                cenv.navPath = n.navPath
+                var dests: [String: (String) -> _VNode] = [:]
+                _collectNavDestinations(n, into: &dests)
+                cenv.navDestinations = dests
+            }
+            let kids: [_VNode]
+            if n.kind == "Group", let only = _flatten(n.children).first { kids = [only] } else { kids = _flatten(n.children) }
+            for (i, c) in kids.enumerated() {
+                let cr = i < n.childRects.count ? n.childRects[i] : CGRect(origin: .zero, size: rect.size)
+                let rel = CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height)
+                let cv = _buildAppKitView(c, rect: rel, env: cenv)
+                v.addSubview(cv)
+            }
+            return v
+        case "GeometryReader":
+            let v = NSView(frame: rect)
+            if let c = n.children.first {
+                let cr = n.childRects.first ?? rect
+                let rel = CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height)
+                v.addSubview(_buildAppKitView(c, rect: rel, env: env))
+            }
+            return v
+        default:
+            return NSView(frame: rect)
+        }
     }
 }

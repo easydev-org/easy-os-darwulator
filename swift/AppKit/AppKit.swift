@@ -6,10 +6,12 @@ public typealias NSRect = CGRect
 public typealias NSPoint = CGPoint
 public typealias NSSize = CGSize
 
-// ---- NSColor ----
+// =====================================================================
+// NSColor
+// =====================================================================
 
 @objc(NSColor)
-public class NSColor: NSObject {
+open class NSColor: NSObject {
     public var cgColorValue: CGColor
     public init(cg: CGColor) { self.cgColorValue = cg; super.init() }
     public override init() { self.cgColorValue = CGColor(red: 0, green: 0, blue: 0, alpha: 1); super.init() }
@@ -24,43 +26,144 @@ public class NSColor: NSObject {
     public static let yellow = make(1, 1, 0)
     public static let orange = make(1, 0.5, 0)
     public static let purple = make(0.5, 0, 0.5)
+    public static let brown = make(0.6, 0.4, 0.2)
     public static let gray = make(0.5, 0.5, 0.5)
     public static let darkGray = make(0.33, 0.33, 0.33)
     public static let lightGray = make(0.66, 0.66, 0.66)
     public static let clear = make(0, 0, 0, 0)
     public static let labelColor = make(0, 0, 0)
     public static let secondaryLabelColor = make(0.4, 0.4, 0.4)
+    public static let tertiaryLabelColor = make(0.6, 0.6, 0.6)
+    public static let quaternaryLabelColor = make(0.75, 0.75, 0.75)
     public static let controlBackgroundColor = make(0.95, 0.95, 0.95)
     public static let windowBackgroundColor = make(0.93, 0.93, 0.93)
     public static let textBackgroundColor = make(1, 1, 1)
+    public static let separatorColor = make(0.8, 0.8, 0.8)
+    public static let selectedTextBackgroundColor = make(0.0, 0.4, 0.8)
+    public static let selectedTextColor = make(1, 1, 1)
+    public static let controlAccentColor = make(0, 0.478, 1)
     public static let systemBlue = make(0, 0.478, 1)
     public static let systemRed = make(1, 0.231, 0.188)
     public static let systemGreen = make(0.204, 0.78, 0.349)
+    public static let systemOrange = make(1, 0.584, 0)
+    public static let systemYellow = make(1, 0.8, 0)
+    public static let systemPink = make(1, 0.176, 0.333)
+    public static let systemPurple = make(0.686, 0.322, 0.871)
+    public static let systemTeal = make(0.353, 0.784, 0.98)
+    public static let systemIndigo = make(0.345, 0.337, 0.839)
+    public static let systemMint = make(0, 0.78, 0.745)
+    public static let systemCyan = make(0.196, 0.678, 0.902)
+    public static let systemBrown = make(0.635, 0.518, 0.369)
     public static let selectedContentBackgroundColor = make(0.0, 0.4, 0.8)
 
     public class func colorWithCalibratedRed(_ r: CGFloat, green g: CGFloat, blue b: CGFloat, alpha a: CGFloat) -> NSColor {
         return NSColor(cg: CGColor(red: r, green: g, blue: b, alpha: a))
     }
-    
     public class func colorWithRed(_ r: CGFloat, green g: CGFloat, blue b: CGFloat, alpha a: CGFloat) -> NSColor {
         return NSColor(cg: CGColor(red: r, green: g, blue: b, alpha: a))
     }
-    
+    public class func colorWithCalibratedWhite(_ w: CGFloat, alpha a: CGFloat) -> NSColor {
+        return NSColor(cg: CGColor(gray: w, alpha: a))
+    }
     public class func colorWithWhite(_ w: CGFloat, alpha a: CGFloat) -> NSColor {
         return NSColor(cg: CGColor(gray: w, alpha: a))
     }
+    public class func colorWithDeviceRed(_ r: CGFloat, green g: CGFloat, blue b: CGFloat, alpha a: CGFloat) -> NSColor {
+        return NSColor(cg: CGColor(red: r, green: g, blue: b, alpha: a))
+    }
+    public class func colorWithDeviceWhite(_ w: CGFloat, alpha a: CGFloat) -> NSColor {
+        return NSColor(cg: CGColor(gray: w, alpha: a))
+    }
+    /// HSB -> RGB. Hue is 0...1, saturation 0...1, brightness 0...1.
+    public class func colorWithHue(_ h: CGFloat, saturation s: CGFloat, brightness v: CGFloat, alpha a: CGFloat) -> NSColor {
+        let hh = (h - _nsFloor(h)) * 6
+        let sector = Int(_nsFloor(hh))
+        let f = hh - CGFloat(sector)
+        let p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f))
+        var r: CGFloat = v, g: CGFloat = v, b: CGFloat = v
+        switch sector % 6 {
+        case 0: r = v; g = t; b = p
+        case 1: r = q; g = v; b = p
+        case 2: r = p; g = v; b = t
+        case 3: r = p; g = q; b = v
+        case 4: r = t; g = p; b = v
+        default: r = v; g = p; b = q
+        }
+        return NSColor(cg: CGColor(red: r, green: g, blue: b, alpha: a))
+    }
+    public class func colorWithCalibratedHue(_ h: CGFloat, saturation s: CGFloat, brightness v: CGFloat, alpha a: CGFloat) -> NSColor {
+        return colorWithHue(h, saturation: s, brightness: v, alpha: a)
+    }
     public class func colorWithCGColor(_ c: UnsafeRawPointer?) -> NSColor { return NSColor() }
+    public class func colorWithCatalogName(_ name: String, colorName: String) -> NSColor? { return NSColor() }
 
     public var redComponent: CGFloat { return cgColorValue.components.count > 2 ? cgColorValue.components[0] : cgColorValue.components[0] }
     public var greenComponent: CGFloat { return cgColorValue.components.count > 2 ? cgColorValue.components[1] : cgColorValue.components[0] }
     public var blueComponent: CGFloat { return cgColorValue.components.count > 2 ? cgColorValue.components[2] : cgColorValue.components[0] }
+    public var whiteComponent: CGFloat { return cgColorValue.components[0] }
     public var alphaComponent: CGFloat { return cgColorValue.alpha }
+    public var numberOfComponents: Int { return cgColorValue.components.count }
+    public var colorSpaceName: String { return cgColorValue.colorSpace?.name ?? "sRGB" }
+
+    /// Hue/saturation/brightness derived from the stored RGB components.
+    public var hueComponent: CGFloat {
+        let c = cgColorValue.components
+        let r = c.count >= 3 ? c[0] : c[0], g = c.count >= 3 ? c[1] : c[0], b = c.count >= 3 ? c[2] : c[0]
+        let mx = max(r, max(g, b)), mn = min(r, min(g, b))
+        let d = mx - mn
+        if d < 0.00001 { return 0 }
+        var h: CGFloat = 0
+        if mx == r { h = (g - b) / d }
+        else if mx == g { h = (b - r) / d + 2 }
+        else { h = (r - g) / d + 4 }
+        h /= 6
+        if h < 0 { h += 1 }
+        return h
+    }
+    public var saturationComponent: CGFloat {
+        let c = cgColorValue.components
+        let r = c.count >= 3 ? c[0] : c[0], g = c.count >= 3 ? c[1] : c[0], b = c.count >= 3 ? c[2] : c[0]
+        let mx = max(r, max(g, b)), mn = min(r, min(g, b))
+        return mx <= 0 ? 0 : (mx - mn) / mx
+    }
+    public var brightnessComponent: CGFloat {
+        let c = cgColorValue.components
+        return c.count >= 3 ? max(c[0], max(c[1], c[2])) : c[0]
+    }
+
+    public func getHue(_ h: UnsafeMutablePointer<CGFloat>?, saturation s: UnsafeMutablePointer<CGFloat>?, brightness v: UnsafeMutablePointer<CGFloat>?, alpha a: UnsafeMutablePointer<CGFloat>?) {
+        h?.pointee = hueComponent; s?.pointee = saturationComponent; v?.pointee = brightnessComponent; a?.pointee = alphaComponent
+    }
+    public func getRed(_ r: UnsafeMutablePointer<CGFloat>?, green g: UnsafeMutablePointer<CGFloat>?, blue b: UnsafeMutablePointer<CGFloat>?, alpha a: UnsafeMutablePointer<CGFloat>?) -> Bool {
+        r?.pointee = redComponent; g?.pointee = greenComponent; b?.pointee = blueComponent; a?.pointee = alphaComponent
+        return cgColorValue.components.count >= 4
+    }
     public func withAlphaComponent(_ a: CGFloat) -> NSColor {
         let c = cgColorValue.components
         if c.count >= 4 { return NSColor(cg: CGColor(red: c[0], green: c[1], blue: c[2], alpha: a)) }
         return NSColor(cg: CGColor(gray: c[0], alpha: a))
     }
+    public func blended(withFraction fraction: CGFloat, of color: NSColor) -> NSColor {
+        let a = cgColorValue.components, b = color.cgColorValue.components
+        let ar = a.count >= 3 ? a[0] : a[0], ag = a.count >= 3 ? a[1] : a[0], ab = a.count >= 3 ? a[2] : a[0]
+        let br = b.count >= 3 ? b[0] : b[0], bg = b.count >= 3 ? b[1] : b[0], bb = b.count >= 3 ? b[2] : b[0]
+        let f = max(0, min(1, fraction))
+        return NSColor(cg: CGColor(red: ar + (br - ar) * f, green: ag + (bg - ag) * f, blue: ab + (bb - ab) * f,
+                                   alpha: alphaComponent + (color.alphaComponent - alphaComponent) * f))
+    }
+    public func highlight(withLevel val: CGFloat) -> NSColor {
+        return blended(withFraction: max(0, min(1, val)), of: .white)
+    }
+    public func shadow(withLevel val: CGFloat) -> NSColor {
+        return blended(withFraction: max(0, min(1, val)), of: .black)
+    }
     public func toCGColor() -> CGColor { return cgColorValue }
+    public func set() {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.setFillColor(cgColorValue)
+    }
+    public func setFill() { NSGraphicsContext.current()?.cg.setFillColor(cgColorValue) }
+    public func setStroke() { NSGraphicsContext.current()?.cg.setStrokeColor(cgColorValue) }
     public var isEqualColor: Bool { return true }
     public func isEqual(_ other: NSColor) -> Bool {
         let a = cgColorValue.components, b = other.cgColorValue.components
@@ -81,10 +184,15 @@ public class NSColor: NSObject {
     }
 }
 
-// ---- NSFont ----
+private func _nsFloor(_ v: CGFloat) -> CGFloat { let t = CGFloat(Int64(v)); return t > v ? t - 1 : t }
+private func _nsCeil(_ v: CGFloat) -> CGFloat { let t = CGFloat(Int64(v)); return t < v ? t + 1 : t }
+
+// =====================================================================
+// NSFont
+// =====================================================================
 
 @objc(NSFont)
-public class NSFont: NSObject {
+open class NSFont: NSObject {
     public var fontName: String
     public var pointSize: CGFloat
     public var traits: [String]
@@ -95,35 +203,381 @@ public class NSFont: NSObject {
     public static let systemFont = NSFont(name: ".SFNS-Regular", size: 13)
     public static let labelFont = NSFont(name: ".SFNS-Regular", size: 13)
     public static let boldSystemFont = NSFont(name: ".SFNS-Bold", size: 13)
+    public static let smallSystemFont = NSFont(name: ".SFNS-Regular", size: 11)
+    public static let systemFontSize: CGFloat = 13
+    public static let smallSystemFontSize: CGFloat = 11
     public class func systemFontOfSize(_ size: CGFloat) -> NSFont {
         return NSFont(name: ".SFNS-Regular", size: size)
     }
     public class func boldSystemFontOfSize(_ size: CGFloat) -> NSFont {
         return NSFont(name: ".SFNS-Bold", size: size)
     }
+    public class func monospacedSystemFont(ofSize size: CGFloat, weight: Int) -> NSFont {
+        return NSFont(name: ".SFNS-Mono", size: size)
+    }
     public class func fontWithName(_ name: String?, size: CGFloat) -> NSFont? {
         return NSFont(name: name ?? "Helvetica", size: size)
     }
     public var isBold: Bool { return fontName.contains("Bold") || traits.contains("bold") }
     public var isItalic: Bool { return traits.contains("italic") }
+    public var ascender: CGFloat { return pointSize * 0.8 }
+    public var descender: CGFloat { return -pointSize * 0.2 }
+    public var leading: CGFloat { return pointSize * 0.1 }
+    public var capHeight: CGFloat { return pointSize * 0.7 }
+    public var xHeight: CGFloat { return pointSize * 0.5 }
+    public var lineHeight: CGFloat { return ascender - descender + leading }
+    public var boundingRectForFont: CGRect { return CGRect(x: 0, y: descender, width: 0, height: lineHeight) }
+    public var maximumAdvancement: CGSize { return CGSize(width: width(of: "M"), height: lineHeight) }
     public func width(of text: String) -> CGFloat {
         // Rough proportional estimate: 0.55 em for ASCII, 1 em otherwise.
         var w: CGFloat = 0
         for ch in text { w += ch.unicodeScalars.first!.value < 128 ? pointSize * 0.55 : pointSize }
         return w
     }
+    public func size(of text: String) -> CGSize {
+        return CGSize(width: width(of: text), height: lineHeight)
+    }
 }
 
-// ---- NSResponder / NSApplication ----
+// =====================================================================
+// NSGraphicsContext
+// =====================================================================
+
+@objc(NSGraphicsContext)
+open class NSGraphicsContext: NSObject {
+    public var cg: CGContext
+    private static var _current: NSGraphicsContext? = nil
+    public init(cg: CGContext) { self.cg = cg; super.init() }
+    public class func current() -> NSGraphicsContext? {
+        if let c = _current { return c }
+        let c = NSGraphicsContext(cg: CGContext(width: 800, height: 600))
+        _current = c
+        return c
+    }
+    public class func setCurrent(_ c: NSGraphicsContext?) { _current = c }
+    public class func graphicsContextWithCGContext(_ cg: CGContext) -> NSGraphicsContext {
+        return NSGraphicsContext(cg: cg)
+    }
+    public class func graphicsContext(withCGContext cg: CGContext) -> NSGraphicsContext {
+        return NSGraphicsContext(cg: cg)
+    }
+    public func saveGraphicsState() { cg.saveGState() }
+    public func restoreGraphicsState() { cg.restoreGState() }
+    public func flushGraphics() { cg.flush() }
+    public func cgContext() -> CGContext { return cg }
+}
+
+public func NSRectFill(_ r: CGRect) {
+    guard let ctx = NSGraphicsContext.current() else { return }
+    ctx.cg.fill(r)
+}
+public func NSFrameRect(_ r: CGRect) {
+    guard let ctx = NSGraphicsContext.current() else { return }
+    ctx.cg.stroke(r)
+}
+public func NSBezierPathFill(_ path: NSBezierPath) { path.fill() }
+public func NSBezierPathStroke(_ path: NSBezierPath) { path.stroke() }
+
+// ---- NSBezierPath (records into the current CGContext) ----
+
+@objc(NSBezierPath)
+open class NSBezierPath: NSObject {
+    public var elements: [(String, [CGPoint])] = []
+    public var lineWidth: CGFloat = 1
+    public var currentPoint: CGPoint = .zero
+    public override init() { super.init() }
+    public class func bezierPath() -> NSBezierPath { return NSBezierPath() }
+    public class func rect(_ r: CGRect) -> NSBezierPath { let p = NSBezierPath(); p.appendRect(r); return p }
+    public class func oval(in r: CGRect) -> NSBezierPath { let p = NSBezierPath(); p.appendOval(in: r); return p }
+    public class func roundedRect(_ r: CGRect, xRadius: CGFloat, yRadius: CGFloat) -> NSBezierPath {
+        let p = NSBezierPath(); p.appendRoundedRect(r, xRadius: xRadius, yRadius: yRadius); return p
+    }
+    public func move(to p: CGPoint) { elements.append(("move", [p])); currentPoint = p }
+    public func line(to p: CGPoint) { elements.append(("line", [p])); currentPoint = p }
+    public func curve(to p: CGPoint, controlPoint1 c1: CGPoint, controlPoint2 c2: CGPoint) {
+        elements.append(("curve", [p, c1, c2])); currentPoint = p
+    }
+    public func close() { elements.append(("close", [])) }
+    public func appendRect(_ r: CGRect) { elements.append(("rect", [r.origin, CGPoint(x: r.maxX, y: r.maxY)])) }
+    public func appendOval(in r: CGRect) { elements.append(("oval", [r.origin, CGPoint(x: r.maxX, y: r.maxY)])) }
+    public func appendRoundedRect(_ r: CGRect, xRadius: CGFloat, yRadius: CGFloat) {
+        elements.append(("roundedRect", [r.origin, CGPoint(x: r.maxX, y: r.maxY), CGPoint(x: xRadius, y: yRadius)]))
+    }
+    public func removeAllPoints() { elements.removeAll() }
+    public func setLineWidth(_ w: CGFloat) { lineWidth = w }
+    public func fill() {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.saveGState()
+        ctx.setLineWidth(lineWidth)
+        for (kind, pts) in elements {
+            switch kind {
+            case "move": ctx.move(to: pts[0])
+            case "line": ctx.addLine(to: pts[0])
+            case "curve": ctx.addCurve(to: pts[0], controlPoint1: pts[1], controlPoint2: pts[2])
+            case "close": ctx.closePath()
+            case "rect": ctx.addRect(CGRect(x: pts[0].x, y: pts[0].y, width: pts[1].x - pts[0].x, height: pts[1].y - pts[0].y))
+            case "oval": ctx.addEllipse(in: CGRect(x: pts[0].x, y: pts[0].y, width: pts[1].x - pts[0].x, height: pts[1].y - pts[0].y))
+            case "roundedRect": ctx.addRoundedRect(in: CGRect(x: pts[0].x, y: pts[0].y, width: pts[1].x - pts[0].x, height: pts[1].y - pts[0].y), cornerWidth: pts[2].x, cornerHeight: pts[2].y)
+            default: break
+            }
+        }
+        ctx.fillPath()
+        ctx.restoreGState()
+    }
+    public func stroke() {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.saveGState()
+        ctx.setLineWidth(lineWidth)
+        for (kind, pts) in elements {
+            switch kind {
+            case "move": ctx.move(to: pts[0])
+            case "line": ctx.addLine(to: pts[0])
+            case "curve": ctx.addCurve(to: pts[0], controlPoint1: pts[1], controlPoint2: pts[2])
+            case "close": ctx.closePath()
+            case "rect": ctx.addRect(CGRect(x: pts[0].x, y: pts[0].y, width: pts[1].x - pts[0].x, height: pts[1].y - pts[0].y))
+            case "oval": ctx.addEllipse(in: CGRect(x: pts[0].x, y: pts[0].y, width: pts[1].x - pts[0].x, height: pts[1].y - pts[0].y))
+            case "roundedRect": ctx.addRoundedRect(in: CGRect(x: pts[0].x, y: pts[0].y, width: pts[1].x - pts[0].x, height: pts[1].y - pts[0].y), cornerWidth: pts[2].x, cornerHeight: pts[2].y)
+            default: break
+            }
+        }
+        ctx.strokePath()
+        ctx.restoreGState()
+    }
+}
+
+public struct EdgeInsets: Equatable {
+    public var top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat
+    public init(top: CGFloat = 0, leading: CGFloat = 0, bottom: CGFloat = 0, trailing: CGFloat = 0) {
+        self.top = top; self.leading = leading; self.bottom = bottom; self.trailing = trailing
+    }
+    public static let zero = EdgeInsets()
+}
+
+// =====================================================================
+// Events
+// =====================================================================
+
+@objc(NSEvent)
+open class NSEvent: NSObject {
+    public struct ModifierFlags: OptionSet {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let capsLock = ModifierFlags(rawValue: 1 << 16)
+        public static let shift = ModifierFlags(rawValue: 1 << 17)
+        public static let control = ModifierFlags(rawValue: 1 << 18)
+        public static let option = ModifierFlags(rawValue: 1 << 19)
+        public static let command = ModifierFlags(rawValue: 1 << 20)
+        public static let numericPad = ModifierFlags(rawValue: 1 << 21)
+        public static let help = ModifierFlags(rawValue: 1 << 22)
+        public static let function = ModifierFlags(rawValue: 1 << 23)
+        public static let deviceIndependentFlagsMask = ModifierFlags(rawValue: 0xFFFF0000)
+    }
+
+    public enum EventType: UInt {
+        case leftMouseDown = 1, leftMouseUp = 2, rightMouseDown = 3, rightMouseUp = 4
+        case mouseMoved = 5, leftMouseDragged = 6, rightMouseDragged = 7
+        case mouseEntered = 8, mouseExited = 9
+        case keyDown = 10, keyUp = 11, flagsChanged = 12
+        case appKitDefined = 13, systemDefined = 14, applicationDefined = 15, periodic = 16
+        case cursorUpdate = 17, scrollWheel = 22, tabletPoint = 23, otherMouseDown = 25
+        case otherMouseUp = 26, otherMouseDragged = 27, gesture = 29, magnify = 30, swipe = 31
+    }
+
+    public var type: EventType = .leftMouseDown
+    public var typeName: String = "leftMouseDown"
+    public var location: CGPoint = .zero
+    public var keyCode: UInt16 = 0
+    public var characters: String = ""
+    public var charactersIgnoringModifiers: String = ""
+    public var modifierFlags: ModifierFlags = []
+    public var clickCount: Int = 1
+    public var buttonNumber: Int = 0
+    public var timestamp: Double = 0
+    public var windowNumber: Int = 0
+    public var window: NSWindow? = nil
+    public weak var windowRef: NSWindow? = nil
+    public var isARepeat: Bool = false
+    public var deltaX: CGFloat = 0
+    public var deltaY: CGFloat = 0
+    public var scrollingDeltaX: CGFloat = 0
+    public var scrollingDeltaY: CGFloat = 0
+    public var hasPreciseScrollingDeltas: Bool = false
+    public var pressure: Float = 0
+    public var eventNumber: Int = 0
+
+    public init(type: EventType, location: CGPoint = .zero, modifierFlags: ModifierFlags = [], timestamp: Double = 0,
+                windowNumber: Int = 0, characters: String = "", charactersIgnoringModifiers: String = "",
+                isARepeat: Bool = false, keyCode: UInt16 = 0, clickCount: Int = 1, buttonNumber: Int = 0) {
+        self.type = type; self.location = location; self.modifierFlags = modifierFlags
+        self.timestamp = timestamp; self.windowNumber = windowNumber
+        self.characters = characters
+        self.charactersIgnoringModifiers = charactersIgnoringModifiers.isEmpty ? characters : charactersIgnoringModifiers
+        self.isARepeat = isARepeat; self.keyCode = keyCode; self.clickCount = clickCount
+        self.buttonNumber = buttonNumber
+        super.init()
+        self.typeName = NSEvent._name(for: type)
+    }
+    /// Legacy string-typed initializer used by earlier tests.
+    public init(type: String, location: CGPoint = .zero) {
+        self.typeName = type
+        self.location = location
+        super.init()
+        self.type = NSEvent._type(for: type)
+    }
+    public static func _name(for t: EventType) -> String {
+        switch t {
+        case .leftMouseDown: return "leftMouseDown"
+        case .leftMouseUp: return "leftMouseUp"
+        case .rightMouseDown: return "rightMouseDown"
+        case .rightMouseUp: return "rightMouseUp"
+        case .mouseMoved: return "mouseMoved"
+        case .leftMouseDragged: return "leftMouseDragged"
+        case .rightMouseDragged: return "rightMouseDragged"
+        case .mouseEntered: return "mouseEntered"
+        case .mouseExited: return "mouseExited"
+        case .keyDown: return "keyDown"
+        case .keyUp: return "keyUp"
+        case .flagsChanged: return "flagsChanged"
+        case .scrollWheel: return "scrollWheel"
+        case .otherMouseDown: return "otherMouseDown"
+        case .otherMouseUp: return "otherMouseUp"
+        case .otherMouseDragged: return "otherMouseDragged"
+        default: return "other"
+        }
+    }
+    public static func _type(for s: String) -> EventType {
+        switch s {
+        case "leftMouseDown": return .leftMouseDown
+        case "leftMouseUp": return .leftMouseUp
+        case "rightMouseDown": return .rightMouseDown
+        case "rightMouseUp": return .rightMouseUp
+        case "mouseMoved": return .mouseMoved
+        case "leftMouseDragged": return .leftMouseDragged
+        case "keyDown": return .keyDown
+        case "keyUp": return .keyUp
+        case "flagsChanged": return .flagsChanged
+        case "scrollWheel": return .scrollWheel
+        default: return .applicationDefined
+        }
+    }
+
+    public class func mouseEvent(with type: EventType, location: CGPoint, modifierFlags flags: ModifierFlags,
+                                 timestamp time: Double, windowNumber wNum: Int, context: Any?, eventNumber eNum: Int,
+                                 clickCount cNum: Int, pressure: Float) -> NSEvent? {
+        let e = NSEvent(type: type, location: location, modifierFlags: flags, timestamp: time,
+                        windowNumber: wNum, clickCount: cNum, buttonNumber: type == .rightMouseDown || type == .rightMouseUp ? 1 : 0)
+        e.eventNumber = eNum; e.pressure = pressure
+        return e
+    }
+    public class func keyEvent(with type: EventType, location: CGPoint, modifierFlags flags: ModifierFlags,
+                               timestamp time: Double, windowNumber wNum: Int, context: Any?, characters: String,
+                               charactersIgnoringModifiers: String, isARepeat: Bool, keyCode: UInt16) -> NSEvent? {
+        let e = NSEvent(type: type, location: location, modifierFlags: flags, timestamp: time, windowNumber: wNum,
+                        characters: characters, charactersIgnoringModifiers: charactersIgnoringModifiers,
+                        isARepeat: isARepeat, keyCode: keyCode)
+        return e
+    }
+    public class func otherEvent(with type: EventType, location: CGPoint, modifierFlags flags: ModifierFlags,
+                                 timestamp time: Double, windowNumber wNum: Int, context: Any?, subtype: Int16,
+                                 data1: Int, data2: Int) -> NSEvent? {
+        return NSEvent(type: type, location: location, modifierFlags: flags, timestamp: time, windowNumber: wNum)
+    }
+    public func typeString() -> String { return typeName }
+    public func locationInWindow() -> CGPoint { return location }
+    public func keyCodeValue() -> UInt16 { return keyCode }
+    public func charactersString() -> String { return characters }
+    public func modifierFlagsValue() -> Int { return Int(modifierFlags.rawValue) }
+    public func windowObject() -> NSWindow? { return windowRef ?? window }
+    public func hasCommandModifier() -> Bool { return modifierFlags.contains(.command) }
+    public func hasShiftModifier() -> Bool { return modifierFlags.contains(.shift) }
+}
+
+public typealias NSEventType = NSEvent.EventType
+public typealias NSEventModifierFlags = NSEvent.ModifierFlags
+
+// =====================================================================
+// NSResponder
+// =====================================================================
 
 @objc(NSResponder)
-public class NSResponder: NSObject {
+open class NSResponder: NSObject {
     public var nextResponder: NSResponder? = nil
+    public var acceptsFirstResponder: Bool { return false }
+    public var isFirstResponder: Bool { return false }
     public override init() { super.init() }
+
+    open func becomeFirstResponder() -> Bool { return acceptsFirstResponder }
+    open func resignFirstResponder() -> Bool { return true }
+    open func mouseDown(with event: NSEvent) { nextResponder?.mouseDown(with: event) }
+    open func mouseUp(with event: NSEvent) { nextResponder?.mouseUp(with: event) }
+    open func mouseDragged(with event: NSEvent) { nextResponder?.mouseDragged(with: event) }
+    open func rightMouseDown(with event: NSEvent) { nextResponder?.rightMouseDown(with: event) }
+    open func rightMouseUp(with event: NSEvent) { nextResponder?.rightMouseUp(with: event) }
+    open func mouseMoved(with event: NSEvent) { nextResponder?.mouseMoved(with: event) }
+    open func mouseEntered(with event: NSEvent) { nextResponder?.mouseEntered(with: event) }
+    open func mouseExited(with event: NSEvent) { nextResponder?.mouseExited(with: event) }
+    open func scrollWheel(with event: NSEvent) { nextResponder?.scrollWheel(with: event) }
+    open func keyDown(with event: NSEvent) {
+        if nextResponder != nil { nextResponder?.keyDown(with: event) } else { NSApplication.sharedApplication().beep() }
+    }
+    open func keyUp(with event: NSEvent) { nextResponder?.keyUp(with: event) }
+    open func flagsChanged(with event: NSEvent) { nextResponder?.flagsChanged(with: event) }
+    open func insertText(_ string: Any) {}
+    open func doCommand(by selector: String) {}
+    open func interpretKeyEvents(_ eventArray: [NSEvent]) {
+        for e in eventArray {
+            if e.type == .keyDown && !e.characters.isEmpty {
+                insertText(e.characters)
+            }
+        }
+    }
+    open func cancelOperation(_ sender: Any?) { nextResponder?.cancelOperation(sender) }
+    open func tryToPerform(_ action: String, with object: Any?) -> Bool {
+        if _responds(self, action) {
+            _ = _sendSelector(self, action, object as AnyObject?)
+            return true
+        }
+        return nextResponder?.tryToPerform(action, with: object) ?? false
+    }
+    open func performKeyEquivalent(with event: NSEvent) -> Bool {
+        return false
+    }
+    open func noResponder(for event: NSEvent) {}
+}
+
+func _nsNote(_ name: String, _ object: AnyObject?) -> NSNotification {
+    return NSNotification(name: NSString(utf8String: name), object: object as? NSObject, userInfo: nil)
+}
+
+// =====================================================================
+// NSApplication
+// =====================================================================
+
+public protocol NSApplicationDelegate: AnyObject {
+    func applicationWillFinishLaunching(_ notification: NSNotification)
+    func applicationDidFinishLaunching(_ notification: NSNotification)
+    func applicationWillTerminate(_ notification: NSNotification)
+    func applicationDidBecomeActive(_ notification: NSNotification)
+    func applicationDidResignActive(_ notification: NSNotification)
+    func applicationShouldTerminate(_ sender: NSApplication) -> Int
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool
+    func applicationWillHide(_ notification: NSNotification)
+    func applicationDidHide(_ notification: NSNotification)
+}
+public extension NSApplicationDelegate {
+    func applicationWillFinishLaunching(_ notification: NSNotification) {}
+    func applicationDidFinishLaunching(_ notification: NSNotification) {}
+    func applicationWillTerminate(_ notification: NSNotification) {}
+    func applicationDidBecomeActive(_ notification: NSNotification) {}
+    func applicationDidResignActive(_ notification: NSNotification) {}
+    func applicationShouldTerminate(_ sender: NSApplication) -> Int { return 1 }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { return false }
+    func applicationWillHide(_ notification: NSNotification) {}
+    func applicationDidHide(_ notification: NSNotification) {}
 }
 
 @objc(NSApplication)
-public class NSApplication: NSResponder {
+open class NSApplication: NSResponder {
     private static var _shared: NSApplication? = nil
     public var delegate: AnyObject? = nil
     public var windows: [NSWindow] = []
@@ -133,6 +587,10 @@ public class NSApplication: NSResponder {
     public var activationPolicy: Int = 0 // 0 regular, 1 accessory, 2 prohibited
     public var events: [String] = []
     public var appName: String = "App"
+    public var eventQueue: [NSEvent] = []
+    public var stopWhenQueueEmpty: Bool = true
+    public var beepCount: Int = 0
+    public var sentActions: [String] = []
 
     public class func sharedApplication() -> NSApplication {
         if let s = _shared { return s }
@@ -142,118 +600,235 @@ public class NSApplication: NSResponder {
     }
     public func setActivationPolicy(_ p: Int) -> Int32 { activationPolicy = p; return 1 }
     public func activateIgnoringOtherApps(_ flag: Int32) { _ = flag }
-    public func run() {
-        isRunning = true
-        delegateRunLoop()
-        // Single-shot headless run loop: dispatch one tick then return.
-        if let d = delegate {
-            _ = _sendSelector(d, "applicationDidFinishLaunching:")
+    public func finishLaunching() {
+        if let dd = delegate as? NSApplicationDelegate {
+            dd.applicationWillFinishLaunching(_nsNote("NSApplicationWillFinishLaunchingNotification", self))
+            dd.applicationDidFinishLaunching(_nsNote("NSApplicationDidFinishLaunchingNotification", self))
+        } else if let d = delegate {
+            _ = _safeSendSelector(d, "applicationWillFinishLaunching:", self)
+            _ = _safeSendSelector(d, "applicationDidFinishLaunching:", self)
         }
+    }
+    /// Headless run loop: finishes launching, then drains the event queue
+    /// (posting more events from delegates / handlers is supported). When
+    /// `stopWhenQueueEmpty` is true the loop returns once the queue is empty.
+    open func run() {
+        isRunning = true
+        finishLaunching()
+        if let d = delegate, let dd = d as? NSApplicationDelegate {
+            dd.applicationDidBecomeActive(_nsNote("NSApplicationDidBecomeActiveNotification", self))
+        }
+        while isRunning {
+            guard let e = nextEventMatchingMask(Int.max, until: nil, inMode: nil, dequeue: 1) else {
+                if stopWhenQueueEmpty { break }
+                break
+            }
+            sendEvent(e)
+        }
+        isRunning = false
     }
     public func stop() { isRunning = false }
-    public func terminate(_ sender: AnyObject?) { isRunning = false }
-    public func finishLaunching() {}
+    open func terminate(_ sender: AnyObject?) {
+        if let d = delegate, let dd = d as? NSApplicationDelegate {
+            if dd.applicationShouldTerminate(self) == 0 { return }
+        }
+        if let dd = delegate as? NSApplicationDelegate {
+            dd.applicationWillTerminate(_nsNote("NSApplicationWillTerminateNotification", self))
+        } else if let d = delegate {
+            _ = _safeSendSelector(d, "applicationWillTerminate:", self)
+        }
+        isRunning = false
+    }
     public func nextEventMatchingMask(_ mask: Int, until date: NSDate?, inMode mode: String?, dequeue deq: Int32) -> NSEvent? {
+        if eventQueue.isEmpty { return nil }
+        if deq != 0 { return eventQueue.removeFirst() }
+        return eventQueue.first
+    }
+    open func postEvent(_ e: NSEvent) {
+        events.append(e.typeName)
+        eventQueue.append(e)
+    }
+    open func sendEvent(_ e: NSEvent) {
+        events.append(e.typeName)
+        switch e.type {
+        case .leftMouseDown, .leftMouseUp, .rightMouseDown, .rightMouseUp, .leftMouseDragged, .rightMouseDragged, .mouseMoved:
+            if let w = windowForEvent(e) {
+                w.sendEvent(e)
+            } else if let w = keyWindow {
+                w.sendEvent(e)
+            }
+        case .keyDown, .keyUp, .flagsChanged:
+            if let w = windowForEvent(e) ?? keyWindow {
+                w.sendEvent(e)
+            }
+        case .scrollWheel:
+            if let w = windowForEvent(e) ?? keyWindow { w.sendEvent(e) }
+        default:
+            break
+        }
+    }
+    private func windowForEvent(_ e: NSEvent) -> NSWindow? {
+        if let w = e.windowRef { return w }
+        if e.windowNumber != 0 { for w in windows where w.windowNumber == e.windowNumber { return w } }
         return nil
     }
-    public func sendEvent(_ e: NSEvent) { events.append(e.typeName) }
-    public func postEvent(_ e: NSEvent) { events.append(e.typeName) }
-    private func delegateRunLoop() {}
-
-    public func setMainMenu(_ menu: NSMenu) { mainMenu = menu }
+    open func beep() { beepCount += 1 }
+    open func setMainMenu(_ menu: NSMenu) { mainMenu = menu }
     public var mainMenu: NSMenu? = nil
-}
 
-@objc(NSControl)
-public class NSControl: NSView {
-    public var target: AnyObject? = nil
-    public var action: String? = nil
-    public var isEnabled: Bool = true
-    public var stringValue: String = ""
-
-    public func performClick(_ sender: AnyObject?) {
-        _ = sender
-        if let t = target, let a = action {
-            _ = _sendSelector(t, a, self)
-        }
-    }
-    public func setTarget(_ t: AnyObject?) { target = t }
-    public func setAction(_ a: String?) { action = a }
-    public func setStringValue(_ s: String?) { stringValue = s ?? "" }
-    public func stringValueString() -> String { return stringValue }
-    public func setEnabled(_ e: Int32) { isEnabled = e != 0 }
-    public func isEnabledValue() -> Int32 { return isEnabled ? 1 : 0 }
-}
-
-@objc(NSButton)
-public class NSButton: NSControl {
-    public var title: String = ""
-    public var isBordered: Bool = true
-    public var buttonStyle: Int = 0
-    
-    public class func buttonWithTitle(_ title: String, target: AnyObject?, action: String?) -> NSButton {
-        let b = NSButton()
-        b.title = title
-        b.target = target
-        b.action = action
-        return b
-    }
-    public func setTitle(_ t: String?) { title = t ?? "" }
-    public func titleString() -> String { return title }
-    public func setBordered(_ b: Int32) { isBordered = b != 0 }
-}
-
-@objc(NSTextField)
-public class NSTextField: NSControl {
-    public var placeholder: String = ""
-    public var isEditable: Bool = true
-    
-    public class func textFieldWithString(_ s: String) -> NSTextField {
-        let f = NSTextField()
-        f.stringValue = s
-        return f
-    }
-    public func setPlaceholderString(_ s: String?) { placeholder = s ?? "" }
-    public func setEditable(_ e: Int32) { isEditable = e != 0 }
-}
-
-@objc(NSStackView)
-public class NSStackView: NSView {
-    public var orientation: Int = 0 // 0 horizontal, 1 vertical
-    public var spacing: CGFloat = 8
-    public var distribution: Int = 0
-    public var alignment: Int = 0
-    public func setOrientation(_ o: Int) { orientation = o }
-    public func setSpacing(_ s: CGFloat) { spacing = s }
-    public func addArrangedSubview(_ v: NSView) { addSubview(v) }
-}
-
-@objc(NSGridView)
-public class NSGridView: NSView {
-    public var rows: [[NSView]] = []
-    
-    public class func gridViewWithViews(_ views: NSArray) -> NSGridView {
-        let g = NSGridView()
-        let n = views.count()
-        for i in 0..<n {
-            if let a = views.objectAt(i) as? NSArray {
-                var row: [NSView] = []
-                for j in 0..<a.count() { if let v = a.objectAt(j) as? NSView { row.append(v) } }
-                g.rows.append(row)
+    /// Sends `action` to `target` (or through the responder chain when nil).
+    @discardableResult
+    open func sendAction(_ action: String?, to target: AnyObject?, from sender: AnyObject?) -> Bool {
+        guard let action, !action.isEmpty else { return false }
+        sentActions.append(action)
+        if let t = target {
+            if _responds(t, action) {
+                _ = _sendSelector(t, action, sender)
+                return true
             }
+            return false
         }
-        return g
+        var r: NSResponder? = keyWindow?.firstResponder ?? keyWindow?.contentView
+        while let cur = r {
+            if _responds(cur, action) {
+                _ = _sendSelector(cur, action, sender)
+                return true
+            }
+            r = cur.nextResponder
+        }
+        if let w = keyWindow, _responds(w, action) {
+            _ = _sendSelector(w, action, sender)
+            return true
+        }
+        if _responds(self, action) {
+            _ = _sendSelector(self, action, sender)
+            return true
+        }
+        if let d = delegate, _responds(d, action) {
+            _ = _sendSelector(d, action, sender)
+            return true
+        }
+        return false
     }
-    public func rowCount() -> Int { return rows.count }
-    public func columnCount() -> Int { return rows.first?.count ?? 0 }
+    open func performKeyEquivalent(_ event: NSEvent) -> Bool {
+        if let m = mainMenu, m.performKeyEquivalent(event) { return true }
+        if let w = keyWindow, w.performKeyEquivalent(with: event) { return true }
+        return false
+    }
+    open func orderFrontStandardAboutPanel(_ sender: AnyObject?) {}
+    open func hide(_ sender: AnyObject?) {}
+    open func unhide(_ sender: AnyObject?) {}
 }
+
+// =====================================================================
+// Auto Layout subset
+// =====================================================================
+
+public class NSLayoutAnchor<AnchorType: AnyObject>: NSObject {
+    public weak var view: NSView?
+    public let attribute: NSLayoutConstraint.Attribute
+    public init(view: NSView?, attribute: NSLayoutConstraint.Attribute) {
+        self.view = view; self.attribute = attribute
+        super.init()
+    }
+    public func constraint(equalTo anchor: NSLayoutAnchor<AnchorType>) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .equal, toItem: anchor.view, attribute: anchor.attribute, multiplier: 1, constant: 0)
+    }
+    public func constraint(equalTo anchor: NSLayoutAnchor<AnchorType>, constant c: CGFloat) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .equal, toItem: anchor.view, attribute: anchor.attribute, multiplier: 1, constant: c)
+    }
+    public func constraint(greaterThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .greaterThanOrEqual, toItem: anchor.view, attribute: anchor.attribute, multiplier: 1, constant: 0)
+    }
+    public func constraint(greaterThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>, constant c: CGFloat) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .greaterThanOrEqual, toItem: anchor.view, attribute: anchor.attribute, multiplier: 1, constant: c)
+    }
+    public func constraint(lessThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .lessThanOrEqual, toItem: anchor.view, attribute: anchor.attribute, multiplier: 1, constant: 0)
+    }
+    public func constraint(lessThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>, constant c: CGFloat) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .lessThanOrEqual, toItem: anchor.view, attribute: anchor.attribute, multiplier: 1, constant: c)
+    }
+}
+public class NSLayoutDimension: NSLayoutAnchor<NSLayoutDimension> {
+    public func constraint(equalToConstant c: CGFloat) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: c)
+    }
+    public func constraint(greaterThanOrEqualToConstant c: CGFloat) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .greaterThanOrEqual, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: c)
+    }
+    public func constraint(lessThanOrEqualToConstant c: CGFloat) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .lessThanOrEqual, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: c)
+    }
+    public func constraint(equalTo anchor: NSLayoutDimension, multiplier m: CGFloat, constant c: CGFloat = 0) -> NSLayoutConstraint {
+        return NSLayoutConstraint(item: view as Any, attribute: attribute, relatedBy: .equal, toItem: anchor.view, attribute: anchor.attribute, multiplier: m, constant: c)
+    }
+}
+
+@objc(NSLayoutConstraint)
+open class NSLayoutConstraint: NSObject {
+    public enum Attribute: Int {
+        case left = 1, right, top, bottom, leading, trailing, width, height
+        case centerX, centerY, lastBaseline, firstBaseline, notAnAttribute = 0
+    }
+    public enum Relation: Int { case lessThanOrEqual = -1, equal = 0, greaterThanOrEqual = 1 }
+    public enum Priority { public static let required: Float = 1000; public static let defaultHigh: Float = 750; public static let defaultLow: Float = 250 }
+    public weak var firstItem: AnyObject?
+    public var firstAttribute: Attribute
+    public var relation: Relation
+    public weak var secondItem: AnyObject?
+    public var secondAttribute: Attribute
+    public var multiplier: CGFloat
+    public var constant: CGFloat
+    public var priority: Float = 1000
+    public var identifier: String = ""
+    public var isActive: Bool = false
+    public var shouldBeArchived: Bool = false
+
+    public init(item: Any, attribute: Attribute, relatedBy: Relation, toItem: Any?, attribute secondAttribute: Attribute, multiplier: CGFloat, constant: CGFloat) {
+        self.firstItem = item as AnyObject
+        self.firstAttribute = attribute
+        self.relation = relatedBy
+        self.secondItem = toItem as AnyObject?
+        self.secondAttribute = secondAttribute
+        self.multiplier = multiplier
+        self.constant = constant
+        super.init()
+    }
+    public convenience init(item: Any, attribute: Attribute, relatedBy: Relation, toItem: Any?, attribute secondAttribute: Attribute, multiplier: CGFloat, constant: CGFloat, priority: Float) {
+        self.init(item: item, attribute: attribute, relatedBy: relatedBy, toItem: toItem, attribute: secondAttribute, multiplier: multiplier, constant: constant)
+        self.priority = priority
+    }
+    public static var _activeConstraints: [NSLayoutConstraint] = []
+    public class func activate(_ constraints: [NSLayoutConstraint]) {
+        for c in constraints {
+            c.isActive = true
+            if !_activeConstraints.contains(where: { $0 === c }) { _activeConstraints.append(c) }
+        }
+    }
+    public class func deactivate(_ constraints: [NSLayoutConstraint]) {
+        for c in constraints {
+            c.isActive = false
+            _activeConstraints.removeAll { $0 === c }
+        }
+    }
+    public var isActiveValue: Bool { return isActive }
+    public var descriptionText: String {
+        return "<NSLayoutConstraint \(identifier) attr=\(firstAttribute.rawValue) rel=\(relation.rawValue) mult=\(multiplier) c=\(constant) active=\(isActive)>"
+    }
+}
+
+// =====================================================================
+// NSView
+// =====================================================================
 
 @objc(NSView)
-public class NSView: NSResponder {
+open class NSView: NSResponder {
     public var frame: CGRect = .zero
     public var bounds: CGRect { return CGRect(origin: .zero, size: frame.size) }
     public var subviews: [NSView] = []
     public var superview: NSView? = nil
+    public weak var window: NSWindow? = nil
     public var isHidden: Bool = false
     public var wantsLayer: Bool = false
     public var layer: CALayer? = nil
@@ -264,24 +839,49 @@ public class NSView: NSResponder {
     public var toolTip: String? = nil
     public var identifier: String? = nil
     public var needsDisplay: Bool = false
+    public var needsLayout: Bool = false
+    public var translatesAutoresizingMaskIntoConstraints: Bool = true
+    public var autoresizingMask: Int = 0
+    public var constraints: [NSLayoutConstraint] = []
+    public var contentHuggingPriority: Float = 250
+    public var contentCompressionResistancePriority: Float = 750
 
     public override init() { super.init() }
-    
     public init(frame: CGRect) {
         self.frame = frame
         super.init()
     }
+    open override var nextResponder: NSResponder? {
+        get { return superview ?? window }
+        set { }
+    }
+    open override var acceptsFirstResponder: Bool { return false }
+    open override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if let s = superview, s.performKeyEquivalent(with: event) { return true }
+        return false
+    }
+
     public func addSubview(_ v: NSView) {
         v.removeFromSuperview()
-        if let old = v.superview { old.subviews.removeAll { $0 === v } }
         v.superview = self
+        v.window = window
         subviews.append(v)
+        propagateWindow(window)
+        setNeedsLayout(1)
+    }
+    public func addSubview(_ v: NSView, positioned place: Int) {
+        addSubview(v)
     }
     public func removeFromSuperview() {
         if let s = superview { s.subviews.removeAll { $0 === self } }
         superview = nil
+        window = nil
     }
-    public func setFrame(_ r: CGRect) { frame = r }
+    private func propagateWindow(_ w: NSWindow?) {
+        window = w
+        for v in subviews { v.propagateWindow(w) }
+    }
+    public func setFrame(_ r: CGRect) { frame = r; needsLayout = true }
     public func frameValue() -> CGRect { return frame }
     public func setFrameOrigin(_ p: CGPoint) { frame.origin = p }
     public func setFrameSize(_ s: CGSize) { frame.size = s }
@@ -306,6 +906,10 @@ public class NSView: NSResponder {
         guard let from else { return p }
         return CGPoint(x: p.x + from.frame.origin.x - frame.origin.x, y: p.y + from.frame.origin.y - frame.origin.y)
     }
+    public func convertPoint(_ p: CGPoint, to: NSView?) -> CGPoint {
+        guard let to else { return p }
+        return CGPoint(x: p.x + frame.origin.x - to.frame.origin.x, y: p.y + frame.origin.y - to.frame.origin.y)
+    }
     /// AppKit semantics: `p` is in the receiver's superview coordinates.
     public func hitTest(_ p: CGPoint) -> NSView? {
         if isHidden { return nil }
@@ -313,91 +917,653 @@ public class NSView: NSResponder {
         let b = CGRect(origin: .zero, size: frame.size)
         if !b.contains(local) { return nil }
         for v in subviews.reversed() {
-            // A subview's superview is this view, so the point stays in this
-            // view's bounds coordinates for the recursive call.
             if let h = v.hitTest(local) { return h }
         }
         return self
     }
-    public func drawRect(_ dirty: CGRect) {
+    /// Point is in window coordinates.
+    public func hitTestWindowPoint(_ p: CGPoint) -> NSView? {
+        if let s = superview { return s.hitTestWindowPoint(p) }
+        return hitTest(p)
+    }
+
+    // ---- drawing ----
+    open func draw(_ dirtyRect: CGRect) {
+        drawRect(dirtyRect)
+    }
+    open func drawRect(_ dirty: CGRect) {
         _ = dirty
-        if let bg = backgroundColor, let ctx = NSGraphicsContext.current() {
-            ctx.cg.setFillColor(bg.cgColorValue)
-            ctx.cg.fill(CGRect(origin: .zero, size: bounds.size))
-        }
     }
-    public func display() {}
-    public func layoutSubtreeIfNeeded() {}
+    open func display() {}
+    open func viewDidMoveToWindow() {}
+    open func viewWillDraw() {}
+
     /// Headless render of this view hierarchy into a CGContext.
-    public func renderInto(_ ctx: CGContext, origin: CGPoint = .zero) {
+    open func renderInto(_ ctx: CGContext, origin: CGPoint = .zero) {
         if isHidden { return }
-        let abs = CGRect(x: origin.x + frame.origin.x, y: origin.y + frame.origin.y, width: frame.size.width, height: frame.size.height)
+        ctx.saveGState()
+        ctx.translateBy(x: origin.x + frame.origin.x, y: origin.y + frame.origin.y)
         if let bg = backgroundColor {
-            ctx.saveGState()
             ctx.setFillColor(bg.cgColorValue)
-            ctx.fill(abs)
-            ctx.restoreGState()
+            ctx.fill(CGRect(origin: .zero, size: bounds.size))
         }
-        for v in subviews { v.renderInto(ctx, origin: abs.origin) }
+        let prev = NSGraphicsContext.current()
+        NSGraphicsContext.setCurrent(NSGraphicsContext(cg: ctx))
+        draw(bounds)
+        NSGraphicsContext.setCurrent(prev)
+        for v in subviews { v.renderInto(ctx, origin: .zero) }
+        ctx.restoreGState()
+    }
+
+    // ---- layout ----
+    open var intrinsicContentSize: CGSize { return CGSize(width: -1, height: -1) }
+    open func invalidateIntrinsicContentSize() { needsLayout = true }
+    open func setContentHuggingPriority(_ p: Float, for axis: Int) { contentHuggingPriority = p }
+    open func setContentCompressionResistancePriority(_ p: Float, for axis: Int) { contentCompressionResistancePriority = p }
+    public func setNeedsLayout(_ flag: Int32) { needsLayout = flag != 0 }
+    open func layout() {}
+    open func layoutSubtreeIfNeeded() {
+        _solveConstraints()
+        layout()
+        for v in subviews { v.layoutSubtreeIfNeeded() }
+        needsLayout = false
+    }
+    public func addConstraint(_ c: NSLayoutConstraint) {
+        constraints.append(c); c.isActive = true
+        if !NSLayoutConstraint._activeConstraints.contains(where: { $0 === c }) { NSLayoutConstraint._activeConstraints.append(c) }
+    }
+    public func addConstraints(_ cs: [NSLayoutConstraint]) {
+        for c in cs { addConstraint(c) }
+    }
+    public func removeConstraint(_ c: NSLayoutConstraint) {
+        constraints.removeAll { $0 === c }; c.isActive = false
+    }
+    public func removeConstraints(_ cs: [NSLayoutConstraint]) {
+        for c in cs { removeConstraint(c) }
+    }
+    public var fittingSize: CGSize { return frame.size }
+
+    // ---- anchors ----
+    public var leadingAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .leading) }
+    public var trailingAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .trailing) }
+    public var leftAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .left) }
+    public var rightAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .right) }
+    public var topAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .top) }
+    public var bottomAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .bottom) }
+    public var centerXAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .centerX) }
+    public var centerYAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .centerY) }
+    public var widthAnchor: NSLayoutDimension { return NSLayoutDimension(view: self, attribute: .width) }
+    public var heightAnchor: NSLayoutDimension { return NSLayoutDimension(view: self, attribute: .height) }
+
+    // ---- constraint solver (iterative relaxation over common ancestor coords) ----
+    public func isDescendant(of view: NSView) -> Bool {
+        var v: NSView? = self
+        while let cur = v {
+            if cur === view { return true }
+            v = cur.superview
+        }
+        return false
+    }
+    private func _collectConstraints(into out: inout [NSLayoutConstraint]) {
+        for c in constraints where c.isActive { if !out.contains(where: { $0 === c }) { out.append(c) } }
+        for c in NSLayoutConstraint._activeConstraints where c.isActive {
+            let v1 = c.firstItem as? NSView
+            let v2 = c.secondItem as? NSView
+            if (v1?.isDescendant(of: self) ?? false) || (v2?.isDescendant(of: self) ?? false) {
+                if !out.contains(where: { $0 === c }) { out.append(c) }
+            }
+        }
+        for v in subviews { v._collectConstraints(into: &out) }
+    }
+    private func _frameInAncestor(_ ancestor: NSView) -> CGRect {
+        if self === ancestor { return frame }
+        if let s = superview {
+            let pf = s._frameInAncestor(ancestor)
+            return CGRect(x: pf.minX + frame.minX, y: pf.minY + frame.minY, width: frame.size.width, height: frame.size.height)
+        }
+        return frame
+    }
+    private func _ancestorCommon(_ other: NSView?) -> NSView {
+        guard let other else { return self }
+        var chain: [NSView] = []
+        var v: NSView? = self
+        while let cur = v { chain.append(cur); v = cur.superview }
+        var o: NSView? = other
+        while let cur = o {
+            if chain.contains(where: { $0 === cur }) { return cur }
+            o = cur.superview
+        }
+        return self
+    }
+    private static func _attrValue(_ view: NSView, _ attr: NSLayoutConstraint.Attribute, in anc: NSView) -> CGFloat {
+        let f = view._frameInAncestor(anc)
+        switch attr {
+        case .left, .leading: return f.minX
+        case .right, .trailing: return f.maxX
+        case .top: return f.minY
+        case .bottom: return f.maxY
+        case .width: return f.size.width
+        case .height: return f.size.height
+        case .centerX: return f.midX
+        case .centerY: return f.midY
+        case .firstBaseline: return f.minY + f.size.height * 0.8
+        case .lastBaseline: return f.minY + f.size.height * 0.8
+        case .notAnAttribute: return 0
+        }
+    }
+    private func _solveConstraints() {
+        var all: [NSLayoutConstraint] = []
+        _collectConstraints(into: &all)
+        if all.isEmpty { return }
+        for _ in 0..<80 {
+            for c in all {
+                guard let v1 = c.firstItem as? NSView else { continue }
+                let v2 = c.secondItem as? NSView
+                let anc = v1._ancestorCommon(v2)
+                let cur = NSView._attrValue(v1, c.firstAttribute, in: anc)
+                var target: CGFloat
+                if let v2, c.secondAttribute != .notAnAttribute {
+                    target = NSView._attrValue(v2, c.secondAttribute, in: anc) * c.multiplier + c.constant
+                } else {
+                    target = c.constant
+                }
+                let diff = target - cur
+                switch c.relation {
+                case .equal: break
+                case .greaterThanOrEqual: if diff <= 0 { continue }
+                case .lessThanOrEqual: if diff >= 0 { continue }
+                }
+                // Size attributes adjust the frame size; position attributes move the origin.
+                switch c.firstAttribute {
+                case .width, .height:
+                    let newVal = cur + diff
+                    let clamped = max(0, newVal)
+                    if c.firstAttribute == .width { v1.frame.size.width = clamped } else { v1.frame.size.height = clamped }
+                case .centerX:
+                    v1.frame.origin.x += diff
+                case .centerY:
+                    v1.frame.origin.y += diff
+                case .right, .trailing:
+                    v1.frame.origin.x += diff
+                case .bottom:
+                    v1.frame.origin.y += diff
+                default:
+                    if c.firstAttribute == .top { v1.frame.origin.y += diff }
+                    else { v1.frame.origin.x += diff }
+                }
+            }
+        }
     }
 }
 
-// ---- NSGraphicsContext ----
+// =====================================================================
+// NSControl + standard controls
+// =====================================================================
 
-@objc(NSGraphicsContext)
-public class NSGraphicsContext: NSObject {
-    public var cg: CGContext
-    private static var _current: NSGraphicsContext? = nil
-    public init(cg: CGContext) { self.cg = cg; super.init() }
-    public class func current() -> NSGraphicsContext? {
-        if let c = _current { return c }
-        let c = NSGraphicsContext(cg: CGContext(width: 800, height: 600))
-        _current = c
-        return c
+@objc(NSControl)
+open class NSControl: NSView {
+    public var target: AnyObject? = nil
+    public var action: String? = nil
+    public var isEnabled: Bool = true
+    public var stringValue: String = ""
+    public var font: NSFont? = nil
+    public var textColor: NSColor? = nil
+    public var alignment: Int = 0
+    public var isContinuous: Bool = false
+    public var tagValue: Int { return tag }
+    public override var acceptsFirstResponder: Bool { return isEnabled }
+
+    open func performClick(_ sender: AnyObject?) {
+        if !isEnabled { return }
+        sendAction(action, to: target)
     }
-    public class func setCurrent(_ c: NSGraphicsContext?) { _current = c }
-    public class func graphicsContextWithCGContext(_ cg: CGContext) -> NSGraphicsContext {
-        return NSGraphicsContext(cg: cg)
+    open func sendAction(_ action: String?, to target: AnyObject?) -> Bool {
+        if let a = action ?? self.action {
+            return NSApplication.sharedApplication().sendAction(a, to: target, from: self)
+        }
+        return false
     }
-    public func saveGraphicsState() { cg.saveGState() }
-    public func restoreGraphicsState() { cg.restoreGState() }
-    public func flushGraphics() { cg.flush() }
-    public func cgContext() -> CGContext { return cg }
+    public func setTarget(_ t: AnyObject?) { target = t }
+    public func setAction(_ a: String?) { action = a }
+    public func setStringValue(_ s: String?) { stringValue = s ?? "" }
+    public func stringValueString() -> String { return stringValue }
+    public func setEnabled(_ e: Int32) { isEnabled = e != 0 }
+    public func isEnabledValue() -> Int32 { return isEnabled ? 1 : 0 }
+    public func doubleValue() -> Double { return _nsParseDouble(stringValue) ?? 0 }
+    public func floatValue() -> Float { return Float(doubleValue()) }
+    public func intValue() -> Int32 { return Int32(doubleValue()) }
+    public func integerValue() -> Int { return Int(doubleValue()) }
+    public func setDoubleValue(_ v: Double) { stringValue = "\(v)" }
+    public func setIntegerValue(_ v: Int) { stringValue = "\(v)" }
+    public func setIntValue(_ v: Int32) { stringValue = "\(v)" }
+    public func setFont(_ f: NSFont?) { font = f }
+    public func setTextColor(_ c: NSColor?) { textColor = c }
+    public func setAlignment(_ a: Int) { alignment = a }
+    public func setContinuous(_ c: Int32) { isContinuous = c != 0 }
 }
 
-public func NSRectFill(_ r: CGRect) {
-    guard let ctx = NSGraphicsContext.current() else { return }
-    ctx.cg.fill(r)
-}
-public func NSFrameRect(_ r: CGRect) {
-    guard let ctx = NSGraphicsContext.current() else { return }
-    ctx.cg.stroke(r)
+private func _nsParseDouble(_ s: String) -> Double? {
+    let chars = Array(s)
+    var i = 0, neg = false
+    if i < chars.count && (chars[i] == "-" || chars[i] == "+") { neg = chars[i] == "-"; i += 1 }
+    var v: Double = 0, digits = 0
+    while i < chars.count, let a = chars[i].asciiValue, a >= 48 && a <= 57 {
+        v = v * 10 + Double(a - 48); i += 1; digits += 1
+    }
+    if i < chars.count && chars[i] == "." {
+        i += 1
+        var scale = 1.0
+        while i < chars.count, let a = chars[i].asciiValue, a >= 48 && a <= 57 {
+            v = v * 10 + Double(a - 48); scale *= 10; i += 1; digits += 1
+        }
+        v /= scale
+    }
+    if digits == 0 { return nil }
+    if i != chars.count { return nil }
+    return neg ? -v : v
 }
 
-// ---- NSWindow / NSWindowController / NSMenu / NSEvent ----
+@objc(NSButton)
+open class NSButton: NSControl {
+    public var title: String = ""
+    public var isBordered: Bool = true
+    public var buttonStyle: Int = 0
+    public var state: Int = 0
+    public var buttonType: String = "momentaryPushIn"
+    public var bezelStyle: Int = 0
+    public var imagePosition: Int = 0
 
-@objc(NSEvent)
-public class NSEvent: NSObject {
-    public var typeName: String = "leftMouseDown"
-    public var location: CGPoint = .zero
-    public var keyCode: UInt16 = 0
-    public var characters: String = ""
-    public var modifierFlags: Int = 0
-    public var clickCount: Int = 1
-    public init(type: String, location: CGPoint = .zero) {
-        self.typeName = type
-        self.location = location
+    public class func buttonWithTitle(_ title: String, target: AnyObject?, action: String?) -> NSButton {
+        let b = NSButton()
+        b.title = title
+        b.target = target
+        b.action = action
+        return b
+    }
+    public func setTitle(_ t: String?) { title = t ?? "" }
+    public func titleString() -> String { return title }
+    public func setBordered(_ b: Int32) { isBordered = b != 0 }
+    public func setButtonType(_ t: String) { buttonType = t }
+    public func setState(_ s: Int) { state = s }
+    public func stateValue() -> Int { return state }
+    open override func performClick(_ sender: AnyObject?) {
+        if buttonType == "switch" || buttonType == "toggle" || buttonType == "pushOnPushOff" {
+            state = state == 0 ? 1 : 0
+        }
+        super.performClick(sender)
+    }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        if isBordered {
+            ctx.setFillColor((backgroundColor ?? NSColor.controlBackgroundColor).cgColorValue)
+            ctx.fillRoundedRect(CGRect(origin: .zero, size: bounds.size), cornerRadius: 5)
+        }
+        let f = font ?? NSFont.systemFontOfSize(13)
+        ctx.drawText(title, at: CGPoint(x: 8, y: (bounds.size.height - f.lineHeight) / 2), fontSize: f.pointSize, color: (textColor ?? NSColor.labelColor).cgColorValue)
+    }
+}
+
+@objc(NSTextField)
+open class NSTextField: NSControl {
+    public var placeholder: String = ""
+    public var isEditable: Bool = true
+    public var isBezeled: Bool = true
+    public var drawsBackground: Bool = true
+
+    public class func textFieldWithString(_ s: String) -> NSTextField {
+        let f = NSTextField()
+        f.stringValue = s
+        return f
+    }
+    public class func labelWithString(_ s: String) -> NSTextField {
+        let f = NSTextField()
+        f.stringValue = s
+        f.isEditable = false
+        f.isBezeled = false
+        f.drawsBackground = false
+        return f
+    }
+    public class func wrappingLabelWithString(_ s: String) -> NSTextField {
+        return labelWithString(s)
+    }
+    public func setPlaceholderString(_ s: String?) { placeholder = s ?? "" }
+    public func setEditable(_ e: Int32) { isEditable = e != 0 }
+    public func setBezeled(_ b: Int32) { isBezeled = b != 0 }
+    public func setDrawsBackground(_ b: Int32) { drawsBackground = b != 0 }
+    open override func insertText(_ string: Any) {
+        if let s = string as? String { stringValue += s }
+    }
+    open override func keyDown(with event: NSEvent) {
+        if isEditable {
+            if event.keyCode == 51 { if !stringValue.isEmpty { stringValue.removeLast() } }
+            else if !event.characters.isEmpty { stringValue += event.characters }
+        }
+        // do not bubble to the application when editing a text field
+    }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        if drawsBackground {
+            ctx.setFillColor(NSColor.textBackgroundColor.cgColorValue)
+            if isBezeled { ctx.fillRoundedRect(CGRect(origin: .zero, size: bounds.size), cornerRadius: 4) }
+            else { ctx.fill(CGRect(origin: .zero, size: bounds.size)) }
+        }
+        let f = font ?? NSFont.systemFontOfSize(13)
+        let shown = stringValue.isEmpty ? placeholder : stringValue
+        let col = stringValue.isEmpty ? NSColor.secondaryLabelColor : (textColor ?? NSColor.labelColor)
+        ctx.drawText(shown, at: CGPoint(x: 4, y: (bounds.size.height - f.lineHeight) / 2), fontSize: f.pointSize, color: col.cgColorValue)
+    }
+}
+
+@objc(NSTextView)
+open class NSTextView: NSView {
+    public var string: String = ""
+    public var font: NSFont? = nil
+    public var textColor: NSColor? = nil
+    public var isEditable: Bool = true
+    public var isRichText: Bool = false
+    public override var acceptsFirstResponder: Bool { return isEditable }
+    public init(frame: CGRect, textContainer: Any?) { super.init(frame: frame) }
+    public override init() { super.init() }
+    open override func insertText(_ string: Any) {
+        if let s = string as? String { self.string += s }
+    }
+    open override func keyDown(with event: NSEvent) {
+        if isEditable {
+            if event.keyCode == 51 { if !string.isEmpty { string.removeLast() } }
+            else if !event.characters.isEmpty { string += event.characters }
+        }
+    }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.setFillColor((backgroundColor ?? NSColor.textBackgroundColor).cgColorValue)
+        ctx.fill(CGRect(origin: .zero, size: bounds.size))
+        let f = font ?? NSFont.systemFontOfSize(13)
+        ctx.drawText(string, at: CGPoint(x: 4, y: 4), fontSize: f.pointSize, color: (textColor ?? NSColor.labelColor).cgColorValue)
+    }
+}
+
+@objc(NSSlider)
+open class NSSlider: NSControl {
+    public var minValue: Double = 0
+    public var maxValue: Double = 1
+    public var doubleValueStorage: Double = 0
+    public var isVertical: Bool = false
+    public var numberOfTickMarks: Int = 0
+    public var allowsTickMarkValuesOnly: Bool = false
+
+    public class func sliderWithValue(_ value: Double, minValue: Double, maxValue: Double, target: AnyObject?, action: String?) -> NSSlider {
+        let s = NSSlider()
+        s.minValue = minValue; s.maxValue = maxValue; s.doubleValueStorage = value
+        s.target = target; s.action = action
+        return s
+    }
+    open override func doubleValue() -> Double { return doubleValueStorage }
+    open override func floatValue() -> Float { return Float(doubleValueStorage) }
+    open override func intValue() -> Int32 { return Int32(doubleValueStorage) }
+    open override func setDoubleValue(_ v: Double) { doubleValueStorage = max(minValue, min(maxValue, v)) }
+    open override func setIntegerValue(_ v: Int) { setDoubleValue(Double(v)) }
+    open override func setIntValue(_ v: Int32) { setDoubleValue(Double(v)) }
+    public func setMinValue(_ v: Double) { minValue = v }
+    public func setMaxValue(_ v: Double) { maxValue = v }
+    public func minValueValue() -> Double { return minValue }
+    public func maxValueValue() -> Double { return maxValue }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.setFillColor(NSColor.lightGray.cgColorValue)
+        ctx.fillRoundedRect(CGRect(origin: .zero, size: bounds.size), cornerRadius: bounds.size.height / 2)
+        let span = maxValue - minValue
+        let frac = span <= 0 ? 0 : CGFloat((doubleValueStorage - minValue) / span)
+        ctx.setFillColor(NSColor.systemBlue.cgColorValue)
+        ctx.fillRoundedRect(CGRect(x: 0, y: 0, width: bounds.size.width * max(0, min(1, frac)), height: bounds.size.height), cornerRadius: bounds.size.height / 2)
+    }
+}
+
+@objc(NSSwitch)
+open class NSSwitch: NSControl {
+    public var state: Int = 0
+    public var stateValue: Int { return state }
+    public func setState(_ s: Int) { state = s }
+    open override func performClick(_ sender: AnyObject?) {
+        state = state == 0 ? 1 : 0
+        super.performClick(sender)
+    }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.setFillColor((state != 0 ? NSColor.systemGreen : NSColor.lightGray).cgColorValue)
+        ctx.fillRoundedRect(CGRect(origin: .zero, size: bounds.size), cornerRadius: bounds.size.height / 2)
+        let d = bounds.size.height - 4
+        let x = state != 0 ? bounds.size.width - d - 2 : 2
+        ctx.setFillColor(NSColor.white.cgColorValue)
+        ctx.fillEllipse(in: CGRect(x: x, y: 2, width: d, height: d))
+    }
+}
+
+@objc(NSPopUpButton)
+open class NSPopUpButton: NSControl {
+    public var items: [String] = []
+    public var selectedIndex: Int = -1
+    public var pullsDown: Bool = false
+    public override init() { super.init() }
+    public init(frame: CGRect, pullsDown flag: Bool) { self.pullsDown = flag; super.init(frame: frame) }
+    public func addItemWithTitle(_ title: String) {
+        items.append(title)
+        if selectedIndex < 0 { selectedIndex = 0; stringValue = title }
+    }
+    public func addItems(withTitles titles: [String]) { for t in titles { addItemWithTitle(t) } }
+    public func removeAllItems() { items.removeAll(); selectedIndex = -1; stringValue = "" }
+    public func numberOfItems() -> Int { return items.count }
+    public func itemTitle(at index: Int) -> String? { return index >= 0 && index < items.count ? items[index] : nil }
+    public func titleOfSelectedItem() -> String? { return selectedIndex >= 0 && selectedIndex < items.count ? items[selectedIndex] : nil }
+    public func indexOfSelectedItem() -> Int { return selectedIndex }
+    public func selectItem(at index: Int) {
+        if index >= 0 && index < items.count { selectedIndex = index; stringValue = items[index] }
+    }
+    public func selectItem(withTitle title: String) {
+        for i in 0..<items.count where items[i] == title { selectItem(at: i); return }
+    }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.setFillColor(NSColor.controlBackgroundColor.cgColorValue)
+        ctx.fillRoundedRect(CGRect(origin: .zero, size: bounds.size), cornerRadius: 4)
+        let f = font ?? NSFont.systemFontOfSize(13)
+        ctx.drawText(titleOfSelectedItem() ?? stringValue, at: CGPoint(x: 6, y: (bounds.size.height - f.lineHeight) / 2), fontSize: f.pointSize, color: NSColor.labelColor.cgColorValue)
+    }
+}
+
+@objc(NSProgressIndicator)
+open class NSProgressIndicator: NSView {
+    public var doubleValue: Double = 0
+    public var minValue: Double = 0
+    public var maxValue: Double = 100
+    public var isIndeterminate: Bool = false
+    public var isDisplayedWhenStopped: Bool = true
+    public var controlSize: Int = 0
+    public override init() { super.init() }
+    public override func setFrame(_ r: CGRect) { frame = r }
+    public func setDoubleValue(_ v: Double) { doubleValue = v }
+    public func doubleValueValue() -> Double { return doubleValue }
+    public func setMinValue(_ v: Double) { minValue = v }
+    public func setMaxValue(_ v: Double) { maxValue = v }
+    public func setIndeterminate(_ b: Int32) { isIndeterminate = b != 0 }
+    public func startAnimation(_ sender: AnyObject?) {}
+    public func stopAnimation(_ sender: AnyObject?) {}
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        ctx.setFillColor(NSColor.lightGray.cgColorValue)
+        ctx.fillRoundedRect(CGRect(origin: .zero, size: bounds.size), cornerRadius: 3)
+        let span = maxValue - minValue
+        let frac = span <= 0 ? 0 : CGFloat((doubleValue - minValue) / span)
+        ctx.setFillColor(NSColor.systemBlue.cgColorValue)
+        ctx.fillRoundedRect(CGRect(x: 0, y: 0, width: bounds.size.width * max(0, min(1, frac)), height: bounds.size.height), cornerRadius: 3)
+    }
+}
+
+@objc(NSScrollView)
+open class NSScrollView: NSView {
+    public var documentView: NSView? = nil
+    public var hasVerticalScroller: Bool = false
+    public var hasHorizontalScroller: Bool = false
+    public var borderType: Int = 0
+    public var drawsBackground: Bool = true
+    public var contentView: NSClipView = NSClipView()
+    public override init() { super.init() }
+    public override func setFrame(_ r: CGRect) { frame = r }
+    public func setDocumentView(_ v: NSView?) {
+        documentView?.removeFromSuperview()
+        documentView = v
+        if let v { v.frame.origin = .zero; addSubview(v) }
+    }
+}
+
+@objc(NSClipView)
+open class NSClipView: NSView {
+    public var documentView: NSView? = nil
+}
+
+@objc(NSStackView)
+open class NSStackView: NSView {
+    public var orientation: Int = 0 // 0 horizontal, 1 vertical
+    public var spacing: CGFloat = 8
+    public var distribution: Int = 0 // 0 gravityAreas/fill, 1 fillEqually, 2 fillProportionally
+    public var alignment: Int = 0 // 0 leading, 1 center, 2 trailing, 3 top, 4 centerY, 5 bottom
+    public var edgeInsets: EdgeInsets = EdgeInsets()
+    public var arrangedSubviews: [NSView] { return subviews }
+    public override init() { super.init() }
+    public init(views: [NSView]) {
         super.init()
+        for v in views { addArrangedSubview(v) }
     }
-    public func typeString() -> String { return typeName }
-    public func locationInWindow() -> CGPoint { return location }
-    public func keyCodeValue() -> UInt16 { return keyCode }
-    public func charactersString() -> String { return characters }
-    public func modifierFlagsValue() -> Int { return modifierFlags }
+    public func setOrientation(_ o: Int) { orientation = o }
+    public func setSpacing(_ s: CGFloat) { spacing = s }
+    public func setDistribution(_ d: Int) { distribution = d }
+    public func setAlignment(_ a: Int) { alignment = a }
+    public func addArrangedSubview(_ v: NSView) { addSubview(v) }
+    public func insertArrangedSubview(_ v: NSView, at index: Int) { addSubview(v) }
+    public func removeArrangedSubview(_ v: NSView) { v.removeFromSuperview() }
+    open override func layout() {
+        let n = subviews.count
+        if n == 0 { return }
+        let totalSpacing = spacing * CGFloat(n - 1)
+        let insetW = edgeInsets.leading + edgeInsets.trailing
+        let insetH = edgeInsets.top + edgeInsets.bottom
+        if orientation == 0 {
+            let availW = max(0, frame.size.width - insetW - totalSpacing)
+            let availH = max(0, frame.size.height - insetH)
+            var widths = subviews.map { $0.frame.size.width }
+            let sumW = widths.reduce(0, +)
+            if distribution == 1 {
+                let each = availW / CGFloat(n)
+                for i in 0..<n { widths[i] = each }
+            } else if distribution == 2 && sumW > 0 {
+                let scale = availW / sumW
+                for i in 0..<n { widths[i] *= scale }
+            } else if distribution == 0 && sumW < availW {
+                // gravity areas: expand flexible views (those with width 0)
+                let flexible = (0..<n).filter { subviews[$0].frame.size.width == 0 }
+                if !flexible.isEmpty {
+                    let each = (availW - sumW) / CGFloat(flexible.count)
+                    for i in flexible { widths[i] = each }
+                }
+            }
+            var x = edgeInsets.leading
+            for i in 0..<n {
+                let v = subviews[i]
+                let h = v.frame.size.height > 0 ? min(v.frame.size.height, availH) : availH
+                var y = edgeInsets.top
+                if alignment == 4 { y = edgeInsets.top + (availH - h) / 2 }
+                else if alignment == 5 { y = edgeInsets.top + (availH - h) }
+                v.frame = CGRect(x: x, y: y, width: widths[i], height: h)
+                x += widths[i] + spacing
+            }
+        } else {
+            let availH = max(0, frame.size.height - insetH - totalSpacing)
+            let availW = max(0, frame.size.width - insetW)
+            var heights = subviews.map { $0.frame.size.height }
+            let sumH = heights.reduce(0, +)
+            if distribution == 1 {
+                let each = availH / CGFloat(n)
+                for i in 0..<n { heights[i] = each }
+            } else if distribution == 2 && sumH > 0 {
+                let scale = availH / sumH
+                for i in 0..<n { heights[i] *= scale }
+            } else if distribution == 0 && sumH < availH {
+                let flexible = (0..<n).filter { subviews[$0].frame.size.height == 0 }
+                if !flexible.isEmpty {
+                    let each = (availH - sumH) / CGFloat(flexible.count)
+                    for i in flexible { heights[i] = each }
+                }
+            }
+            var y = edgeInsets.top
+            for i in 0..<n {
+                let v = subviews[i]
+                let w = v.frame.size.width > 0 ? min(v.frame.size.width, availW) : availW
+                var x = edgeInsets.leading
+                if alignment == 1 { x = edgeInsets.leading + (availW - w) / 2 }
+                else if alignment == 2 { x = edgeInsets.leading + (availW - w) }
+                v.frame = CGRect(x: x, y: y, width: w, height: heights[i])
+                y += heights[i] + spacing
+            }
+        }
+    }
+}
+
+@objc(NSGridView)
+open class NSGridView: NSView {
+    public var rows: [[NSView]] = []
+    public var rowSpacing: CGFloat = 8
+    public var columnSpacing: CGFloat = 8
+    public class func gridViewWithViews(_ views: NSArray) -> NSGridView {
+        let g = NSGridView()
+        let n = views.count()
+        for i in 0..<n {
+            if let a = views.objectAt(i) as? NSArray {
+                var row: [NSView] = []
+                for j in 0..<a.count() { if let v = a.objectAt(j) as? NSView { row.append(v); g.addSubview(v) } }
+                g.rows.append(row)
+            }
+        }
+        return g
+    }
+    public func rowCount() -> Int { return rows.count }
+    public func columnCount() -> Int { return rows.first?.count ?? 0 }
+}
+
+// =====================================================================
+// NSWindow
+// =====================================================================
+
+public protocol NSWindowDelegate: AnyObject {
+    func windowWillClose(_ notification: NSNotification)
+    func windowDidBecomeKey(_ notification: NSNotification)
+    func windowDidResignKey(_ notification: NSNotification)
+    func windowDidBecomeMain(_ notification: NSNotification)
+    func windowDidResignMain(_ notification: NSNotification)
+    func windowDidMove(_ notification: NSNotification)
+    func windowDidResize(_ notification: NSNotification)
+    func windowShouldClose(_ sender: NSWindow) -> Bool
+    func windowWillMiniaturize(_ notification: NSNotification)
+    func windowDidMiniaturize(_ notification: NSNotification)
+    func windowDidDeminiaturize(_ notification: NSNotification)
+    func windowDidUpdate(_ notification: NSNotification)
+}
+public extension NSWindowDelegate {
+    func windowWillClose(_ notification: NSNotification) {}
+    func windowDidBecomeKey(_ notification: NSNotification) {}
+    func windowDidResignKey(_ notification: NSNotification) {}
+    func windowDidBecomeMain(_ notification: NSNotification) {}
+    func windowDidResignMain(_ notification: NSNotification) {}
+    func windowDidMove(_ notification: NSNotification) {}
+    func windowDidResize(_ notification: NSNotification) {}
+    func windowShouldClose(_ sender: NSWindow) -> Bool { return true }
+    func windowWillMiniaturize(_ notification: NSNotification) {}
+    func windowDidMiniaturize(_ notification: NSNotification) {}
+    func windowDidDeminiaturize(_ notification: NSNotification) {}
+    func windowDidUpdate(_ notification: NSNotification) {}
 }
 
 @objc(NSWindow)
-public class NSWindow: NSResponder {
+open class NSWindow: NSResponder {
+    private static var _nextNumber = 1
     public var frame: CGRect
     public var title: String = ""
     public var contentView: NSView
@@ -409,31 +1575,123 @@ public class NSWindow: NSResponder {
     public var isOpaque: Bool = true
     public var delegate: AnyObject? = nil
     public var screenFrame: CGRect = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+    public var windowNumber: Int = 0
+    public var firstResponder: NSResponder? = nil
+    public var isMiniaturized: Bool = false
+    public var isZoomed: Bool = false
+    public var hasShadow: Bool = true
+    public var titleVisibility: Int = 0
+    public var titlebarAppearsTransparent: Bool = false
 
-    
     public init(contentRect: CGRect, styleMask: Int, backing: Int, defer flag: Bool) {
         self.frame = contentRect
         self.styleMask = styleMask
         self.contentView = NSView(frame: CGRect(origin: .zero, size: contentRect.size))
         super.init()
         _ = backing; _ = flag
+        self.windowNumber = NSWindow._nextNumber
+        NSWindow._nextNumber += 1
+        self.contentView.window = self
     }
+    public override init() {
+        self.frame = CGRect(x: 0, y: 0, width: 400, height: 300)
+        self.contentView = NSView(frame: CGRect(origin: .zero, size: CGSize(width: 400, height: 300)))
+        super.init()
+        self.windowNumber = NSWindow._nextNumber
+        NSWindow._nextNumber += 1
+        self.contentView.window = self
+    }
+    public var isKeyWindow: Bool { return NSApplication.sharedApplication().keyWindow === self }
+    public var isMainWindow: Bool { return NSApplication.sharedApplication().mainWindow === self }
+    open var canBecomeKey: Bool { return true }
+    open var canBecomeMain: Bool { return true }
+    open override var acceptsFirstResponder: Bool { return true }
+
     public func setTitle(_ t: String?) { title = t ?? "" }
     public func titleString() -> String { return title }
     public func setContentView(_ v: NSView) {
+        v.removeFromSuperview()
         v.superview = nil
         v.frame = CGRect(origin: .zero, size: frame.size)
         contentView = v
+        v.window = self
+        v.propagateWindowPublic(self)
+        v.viewDidMoveToWindow()
     }
     public func contentViewValue() -> NSView { return contentView }
-    public func makeKeyAndOrderFront(_ sender: AnyObject?) { isVisible = true }
-    public func orderFront(_ sender: AnyObject?) { isVisible = true }
-    public func orderOut(_ sender: AnyObject?) { isVisible = false }
-    public func close() {
-        isVisible = false
-        if let d = delegate { _ = _sendSelector(d, "windowWillClose:", self) }
+    public func makeKeyAndOrderFront(_ sender: AnyObject?) {
+        let app = NSApplication.sharedApplication()
+        if app.keyWindow !== self {
+            let old = app.keyWindow
+            old?.resignKey()
+        }
+        isVisible = true
+        if !app.windows.contains(where: { $0 === self }) { app.windows.append(self) }
+        app.keyWindow = self
+        if app.mainWindow == nil { app.mainWindow = self }
+        becomeKey()
+        contentView.viewDidMoveToWindow()
     }
-    public func setFrame(_ r: CGRect, display flag: Int32) { frame = r; _ = flag }
+    public func orderFront(_ sender: AnyObject?) {
+        isVisible = true
+        let app = NSApplication.sharedApplication()
+        if !app.windows.contains(where: { $0 === self }) { app.windows.append(self) }
+    }
+    public func orderOut(_ sender: AnyObject?) { isVisible = false }
+    public func makeKey() {
+        let app = NSApplication.sharedApplication()
+        if app.keyWindow !== self {
+            app.keyWindow?.resignKey()
+            app.keyWindow = self
+            becomeKey()
+        }
+    }
+    public func makeMain() {
+        let app = NSApplication.sharedApplication()
+        if app.mainWindow !== self {
+            app.mainWindow?.resignMain()
+            app.mainWindow = self
+            _delegateCall("windowDidBecomeMain:") { $0.windowDidBecomeMain(_nsNote("NSWindowDidBecomeMainNotification", self)) }
+        }
+    }
+    private func _delegateCall(_ name: String, _ protocolCall: (NSWindowDelegate) -> Void) {
+        if let d = delegate as? NSWindowDelegate { protocolCall(d) }
+        else { _ = _safeSendSelector(delegate, name, self) }
+    }
+    open func becomeKey() {
+        _delegateCall("windowDidBecomeKey:") { $0.windowDidBecomeKey(_nsNote("NSWindowDidBecomeKeyNotification", self)) }
+    }
+    open func resignKey() {
+        _delegateCall("windowDidResignKey:") { $0.windowDidResignKey(_nsNote("NSWindowDidResignKeyNotification", self)) }
+    }
+    open func resignMain() {
+        _delegateCall("windowDidResignMain:") { $0.windowDidResignMain(_nsNote("NSWindowDidResignMainNotification", self)) }
+    }
+    open func close() {
+        if let d = delegate as? NSWindowDelegate {
+            if !d.windowShouldClose(self) { return }
+        } else if let d = delegate, _responds(d, "windowShouldClose:") {
+            if _sendSelector(d, "windowShouldClose:", self) == nil { return }
+        }
+        isVisible = false
+        _delegateCall("windowWillClose:") { $0.windowWillClose(_nsNote("NSWindowWillCloseNotification", self)) }
+        let app = NSApplication.sharedApplication()
+        app.windows.removeAll { $0 === self }
+        if app.keyWindow === self { app.keyWindow = app.windows.last }
+        if app.mainWindow === self { app.mainWindow = app.windows.last }
+        if app.windows.isEmpty, let d = app.delegate as? NSApplicationDelegate, d.applicationShouldTerminateAfterLastWindowClosed(app) {
+            app.terminate(nil)
+        }
+    }
+    public func setFrame(_ r: CGRect, display flag: Int32) {
+        frame = r; _ = flag
+        _delegateCall("windowDidResize:") { $0.windowDidResize(_nsNote("NSWindowDidResizeNotification", self)) }
+    }
+    public func setFrameOrigin(_ p: CGPoint) {
+        frame.origin = p
+        _delegateCall("windowDidMove:") { $0.windowDidMove(_nsNote("NSWindowDidMoveNotification", self)) }
+    }
+    public func setFrameTopLeftPoint(_ p: CGPoint) { frame.origin = p }
     public func setBackgroundColor(_ c: NSColor) { backgroundColor = c }
     public func center() {
         frame.origin = CGPoint(x: (screenFrame.size.width - frame.size.width) / 2,
@@ -441,6 +1699,67 @@ public class NSWindow: NSResponder {
     }
     public func isVisibleValue() -> Int32 { return isVisible ? 1 : 0 }
     public func setDelegate(_ d: AnyObject?) { delegate = d }
+    public func makeFirstResponder(_ r: NSResponder?) -> Bool {
+        if let r, !r.acceptsFirstResponder { return false }
+        if let cur = firstResponder, cur !== r {
+            if !cur.resignFirstResponder() { return false }
+        }
+        firstResponder = r
+        if let r { _ = r.becomeFirstResponder() }
+        return true
+    }
+    public func selectNextKeyView(_ sender: AnyObject?) {}
+    public func selectPreviousKeyView(_ sender: AnyObject?) {}
+    public func toggleFullScreen(_ sender: AnyObject?) { isZoomed.toggle() }
+    public func miniaturize(_ sender: AnyObject?) {
+        isMiniaturized = true
+        (delegate as? NSWindowDelegate)?.windowWillMiniaturize(_nsNote("NSWindowWillMiniaturizeNotification", self))
+        (delegate as? NSWindowDelegate)?.windowDidMiniaturize(_nsNote("NSWindowDidMiniaturizeNotification", self))
+    }
+    public func deminiaturize(_ sender: AnyObject?) {
+        isMiniaturized = false
+        (delegate as? NSWindowDelegate)?.windowDidDeminiaturize(_nsNote("NSWindowDidDeminiaturizeNotification", self))
+    }
+    public func fieldEditor(_ create: Bool, for object: Any?) -> Any? { return nil }
+    public func endEditing(for object: Any?) {}
+
+    open func sendEvent(_ event: NSEvent) {
+        event.windowRef = self
+        switch event.type {
+        case .leftMouseDown, .rightMouseDown, .otherMouseDown, .leftMouseUp, .rightMouseUp, .otherMouseUp, .leftMouseDragged, .rightMouseDragged, .mouseMoved:
+            let p = event.location
+            guard let hit = contentView.hitTestWindowPoint(p) else { return }
+            if event.type == .leftMouseDown || event.type == .rightMouseDown {
+                if hit.acceptsFirstResponder { _ = makeFirstResponder(hit) }
+            }
+            switch event.type {
+            case .leftMouseDown, .otherMouseDown: hit.mouseDown(with: event)
+            case .rightMouseDown: hit.rightMouseDown(with: event)
+            case .leftMouseUp, .otherMouseUp: hit.mouseUp(with: event)
+            case .rightMouseUp: hit.rightMouseUp(with: event)
+            case .leftMouseDragged, .rightMouseDragged: hit.mouseDragged(with: event)
+            case .mouseMoved: hit.mouseMoved(with: event)
+            default: break
+            }
+        case .keyDown:
+            if (firstResponder ?? contentView).performKeyEquivalent(with: event) { return }
+            (firstResponder ?? contentView).keyDown(with: event)
+        case .keyUp:
+            (firstResponder ?? contentView).keyUp(with: event)
+        case .flagsChanged:
+            (firstResponder ?? contentView).flagsChanged(with: event)
+        case .scrollWheel:
+            let p = event.location
+            if let hit = contentView.hitTestWindowPoint(p) { hit.scrollWheel(with: event) } else { contentView.scrollWheel(with: event) }
+        default:
+            break
+        }
+    }
+    open override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if let m = NSApplication.sharedApplication().mainMenu, m.performKeyEquivalent(event) { return true }
+        return contentView.performKeyEquivalent(with: event)
+    }
+
     /// Headless snapshot: renders the content view hierarchy into a bitmap
     /// CGContext and returns the recording context.
     public func snapshot() -> CGContext {
@@ -450,25 +1769,39 @@ public class NSWindow: NSResponder {
     }
 }
 
+extension NSView {
+    fileprivate func propagateWindowPublic(_ w: NSWindow?) {
+        window = w
+        for v in subviews { v.propagateWindowPublic(w) }
+    }
+}
+
 @objc(NSWindowController)
-public class NSWindowController: NSResponder {
+open class NSWindowController: NSResponder {
     public var window: NSWindow? = nil
     public override init() { super.init() }
-    
     public init(window: NSWindow?) {
         self.window = window
         super.init()
     }
+    public init(windowNibName: String) { super.init() }
     public func showWindow(_ sender: AnyObject?) { window?.makeKeyAndOrderFront(sender) }
     public func windowValue() -> NSWindow? { return window }
+    public func close() { window?.close() }
+    public var document: AnyObject? = nil
 }
 
+// =====================================================================
+// Menus
+// =====================================================================
+
 @objc(NSMenu)
-public class NSMenu: NSObject {
+open class NSMenu: NSObject {
     public var title: String = ""
     public var items: [NSMenuItem] = []
+    public var autoenablesItems: Bool = true
+    public var delegate: AnyObject? = nil
     public override init() { super.init() }
-    
     public init(title: String) { self.title = title; super.init() }
     public func addItem(_ item: NSMenuItem) { items.append(item) }
     public func addItemWithTitle(_ title: String, action: String?, keyEquivalent: String) -> NSMenuItem {
@@ -476,32 +1809,87 @@ public class NSMenu: NSObject {
         items.append(it)
         return it
     }
+    public func insertItem(_ item: NSMenuItem, at index: Int) {
+        if index >= 0 && index <= items.count { items.insert(item, at: index) } else { items.append(item) }
+    }
+    public func removeAllItems() { items.removeAll() }
+    public func removeItem(_ item: NSMenuItem) { items.removeAll { $0 === item } }
+    public func removeItem(at index: Int) { if index >= 0 && index < items.count { items.remove(at: index) } }
     public func numberOfItems() -> Int { return items.count }
     public func itemAt(_ i: Int) -> NSMenuItem? { return i >= 0 && i < items.count ? items[i] : nil }
+    public func item(withTitle title: String) -> NSMenuItem? { return items.first { $0.title == title } }
+    public func update() {}
+    open func performKeyEquivalent(_ event: NSEvent) -> Bool {
+        let chars = event.charactersIgnoringModifiers.lowercased()
+        for it in items {
+            if !it.keyEquivalent.isEmpty && it.keyEquivalent.lowercased() == chars && it.isEnabled {
+                if event.modifierFlags.contains(.command) {
+                    if let sub = it.submenu, sub.performKeyEquivalent(event) { return true }
+                    if let t = it.target {
+                        if _responds(t, it.action ?? "") { _ = _sendSelector(t, it.action ?? "", it); return true }
+                    } else if NSApplication.sharedApplication().sendAction(it.action, to: nil, from: it) {
+                        return true
+                    }
+                    if it.action == "terminate:" { NSApplication.sharedApplication().terminate(nil); return true }
+                }
+            }
+            if let sub = it.submenu, sub.performKeyEquivalent(event) { return true }
+        }
+        return false
+    }
 }
 
 @objc(NSMenuItem)
-public class NSMenuItem: NSObject {
+open class NSMenuItem: NSObject {
     public var title: String = ""
     public var action: String? = nil
     public var keyEquivalent: String = ""
+    public var keyEquivalentModifierMask: NSEvent.ModifierFlags = [.command]
     public var submenu: NSMenu? = nil
     public var target: AnyObject? = nil
+    public var isEnabled: Bool = true
+    public var state: Int = 0
+    public var isSeparatorItem: Bool = false
+    public var tag: Int = 0
+    public var representedObject: AnyObject? = nil
     public override init() { super.init() }
-    
     public init(title: String, action: String?, keyEquivalent: String) {
         self.title = title; self.action = action; self.keyEquivalent = keyEquivalent
         super.init()
     }
+    public class func separator() -> NSMenuItem {
+        let it = NSMenuItem()
+        it.isSeparatorItem = true
+        return it
+    }
     public func setSubmenu(_ m: NSMenu) { submenu = m }
+    public func setState(_ s: Int) { state = s }
+    public func setEnabled(_ e: Bool) { isEnabled = e }
 }
 
+// =====================================================================
+// NSAlert
+// =====================================================================
+
 @objc(NSAlert)
-public class NSAlert: NSObject {
+open class NSAlert: NSObject {
     public var messageText: String = ""
     public var informativeText: String = ""
     public var buttons: [String] = []
+    public var alertStyle: Int = 0
+    public var accessoryView: NSView? = nil
+    public var suppressionButton: NSButton? = nil
+    public var showsSuppressionButton: Bool = false
     public override init() { super.init() }
+    public class func alertWithMessageText(_ title: String, defaultButton: String?, alternateButton: String?, otherButton: String?, informativeTextWithFormat: String?) -> NSAlert {
+        let a = NSAlert()
+        a.messageText = title
+        if let d = defaultButton { _ = a.addButtonWithTitle(d) }
+        if let x = alternateButton { _ = a.addButtonWithTitle(x) }
+        if let o = otherButton { _ = a.addButtonWithTitle(o) }
+        a.informativeText = informativeTextWithFormat ?? ""
+        return a
+    }
     public func setMessageText(_ s: String) { messageText = s }
     public func setInformativeText(_ s: String) { informativeText = s }
     public func addButtonWithTitle(_ s: String) -> NSButton {
@@ -509,18 +1897,103 @@ public class NSAlert: NSObject {
         return NSButton.buttonWithTitle(s, target: nil, action: nil)
     }
     public func runModal() -> Int { return 1 }
+    public func beginSheetModal(for window: NSWindow?, completionHandler handler: ((Int) -> Void)?) { handler?(1) }
     public func messageTextString() -> String { return messageText }
     public func buttonCount() -> Int { return buttons.count }
+    public func setAlertStyle(_ s: Int) { alertStyle = s }
+    public func setAccessoryView(_ v: NSView?) { accessoryView = v }
+    public func layout() {}
 }
 
-// ---- objc selector helper (internal) ----
+// =====================================================================
+// NSString / NSAttributedString drawing + measurement (AppKit additions)
+// =====================================================================
+
+extension NSAttributedString {
+    public func _nsFont() -> NSFont {
+        if let d = runs.first?.1, let f = d.objectForKey(NSString(utf8String: NSAttributedStringKey.font)) as? NSFont { return f }
+        return NSFont.systemFontOfSize(13)
+    }
+    public func _nsColor() -> NSColor {
+        if let d = runs.first?.1, let c = d.objectForKey(NSString(utf8String: NSAttributedStringKey.foregroundColor)) as? NSColor { return c }
+        return NSColor.labelColor
+    }
+    public func size() -> CGSize {
+        let f = _nsFont()
+        return CGSize(width: f.width(of: stringValue), height: f.lineHeight)
+    }
+    public func draw(at point: CGPoint) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        let f = _nsFont()
+        ctx.drawAttributedText(stringValue, at: point, fontSize: f.pointSize, color: _nsColor().cgColorValue)
+    }
+    public func draw(in rect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        let f = _nsFont()
+        ctx.drawText(stringValue, in: rect, fontSize: f.pointSize, color: _nsColor().cgColorValue)
+    }
+    public func draw(with rect: CGRect, options: Int = 0) { draw(in: rect) }
+}
+
+extension NSString {
+    public func size(withAttributes attrs: NSDictionary?) -> CGSize {
+        var f = NSFont.systemFontOfSize(13)
+        if let a = attrs, let fo = a.objectForKey(NSString(utf8String: NSAttributedStringKey.font)) as? NSFont { f = fo }
+        let s = String(cString: utf8String()!)
+        return CGSize(width: f.width(of: s), height: f.lineHeight)
+    }
+    public func draw(at point: CGPoint, withAttributes attrs: NSDictionary?) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        var f = NSFont.systemFontOfSize(13)
+        var c = NSColor.labelColor
+        if let a = attrs {
+            if let fo = a.objectForKey(NSString(utf8String: NSAttributedStringKey.font)) as? NSFont { f = fo }
+            if let co = a.objectForKey(NSString(utf8String: NSAttributedStringKey.foregroundColor)) as? NSColor { c = co }
+        }
+        let s = String(cString: utf8String()!)
+        ctx.drawText(s, at: point, fontSize: f.pointSize, color: c.cgColorValue)
+    }
+    public func draw(in rect: CGRect, withAttributes attrs: NSDictionary?) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        var f = NSFont.systemFontOfSize(13)
+        var c = NSColor.labelColor
+        if let a = attrs {
+            if let fo = a.objectForKey(NSString(utf8String: NSAttributedStringKey.font)) as? NSFont { f = fo }
+            if let co = a.objectForKey(NSString(utf8String: NSAttributedStringKey.foregroundColor)) as? NSColor { c = co }
+        }
+        let s = String(cString: utf8String()!)
+        ctx.drawText(s, in: rect, fontSize: f.pointSize, color: c.cgColorValue)
+    }
+}
+
+// =====================================================================
+// Objective-C selector helpers (internal)
+// =====================================================================
 
 @_silgen_name("dw_objc_msg1")
 func dw_objc_msg1(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?, _ a0: UnsafeRawPointer?) -> UnsafeRawPointer?
+
+func _responds(_ target: AnyObject, _ name: String) -> Bool {
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(target).toOpaque())
+    let sel = name + "\0"
+    let rs = "respondsToSelector:\0"
+    let r = sel.withCString { sp in
+        rs.withCString { rp in
+            dw_objc_msg1(raw, rp, UnsafeRawPointer(sp))
+        }
+    }
+    return r != nil
+}
 
 func _sendSelector(_ target: AnyObject, _ name: String, _ arg: AnyObject? = nil) -> UnsafeRawPointer? {
     let raw = UnsafeRawPointer(Unmanaged.passUnretained(target).toOpaque())
     let sel = name + "\0"
     let a = arg.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
     return sel.withCString { p in dw_objc_msg1(raw, p, a) }
+}
+
+func _safeSendSelector(_ target: AnyObject?, _ name: String, _ arg: AnyObject? = nil) -> UnsafeRawPointer? {
+    guard let target else { return nil }
+    if !_responds(target, name) { return nil }
+    return _sendSelector(target, name, arg)
 }

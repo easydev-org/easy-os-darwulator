@@ -21,16 +21,16 @@ layer=1 true 8 saveGState,setFillColor,fill,restoreGState,saveGState,setFillColo
 layer2=0 true
 nscolor=8040ff 0.5 0.5
 nsfont=20.0 55.0 bold=true
-nswin=Test 1 1 8 hit=true
+nswin=Test 1 1 10 hit=true
 nsbtn=Go 2
 nsalert=Hi 1 1
 sui1=ab ff0000 1a334d
 sui2=42 42 28.0 bold
-sui3=nodes>0=true texts=Hello SwiftUI|count=0|zero works=Increment ops=10
-sui4=true frames=7
+sui3=nodes>0=true texts=Hello SwiftUI|count=0|Increment|zero works=Increment ops=17
+sui4=true frames=16
 sui5=true true ops2=true
 sui6=WindowGroup Demo root=VStack texts=Root
-sui7=Demo 2 Root
+sui7=Demo 2 Root,Tap
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "PHASE2_UI_PASS"; else echo "PHASE2_UI_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

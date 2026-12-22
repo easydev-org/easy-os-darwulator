@@ -157,6 +157,20 @@ public class CGColor: NSObject {
     public static let clear = CGColor(red: 0, green: 0, blue: 0, alpha: 0)
 }
 
+extension CGColor {
+    public var hexString: String {
+        func h(_ v: CGFloat) -> String {
+            let n = max(0, min(255, Int((v * 255).rounded())))
+            let s = String(n, radix: 16)
+            return s.count == 1 ? "0" + s : s
+        }
+        let c = components
+        if c.count >= 4 { return h(c[0]) + h(c[1]) + h(c[2]) }
+        if c.count >= 2 { return h(c[0]) + h(c[0]) + h(c[0]) }
+        return "000000"
+    }
+}
+
 /// A recorded drawing command (headless implementation: keeps the full command
 /// list so rendering results are inspectable on easyos without a GPU).
 public struct CGContextOp: Equatable {
@@ -239,6 +253,57 @@ public class CGContext: NSObject {
     public func rotate(by angle: CGFloat) { emit("rotate", [angle]) }
     public func draw(_ image: CGImage, in rect: CGRect) {
         emit("drawImage", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height], image.label)
+    }
+    public func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat) {
+        emit("addRoundedRect", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, cornerWidth, cornerHeight])
+    }
+    public func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool) {
+        emit("addArc", [center.x, center.y, radius, startAngle, endAngle, clockwise ? 1 : 0])
+    }
+    public func addCurve(to end: CGPoint, controlPoint1 c1: CGPoint, controlPoint2 c2: CGPoint) {
+        emit("addCurve", [end.x, end.y, c1.x, c1.y, c2.x, c2.y])
+    }
+    public func addQuadCurve(to end: CGPoint, control c: CGPoint) {
+        emit("addQuadCurve", [end.x, end.y, c.x, c.y])
+    }
+    public func setLineDash(phase: CGFloat, lengths: [CGFloat]) {
+        emit("setLineDash", [phase] + lengths)
+    }
+    public func setLineCap(_ cap: Int) { emit("setLineCap", [CGFloat(cap)]) }
+    public func setLineJoin(_ join: Int) { emit("setLineJoin", [CGFloat(join)]) }
+    public func drawLinearGradient(colors: [CGColor], locations: [CGFloat], start: CGPoint, end: CGPoint) {
+        var args: [CGFloat] = [start.x, start.y, end.x, end.y]
+        args.append(contentsOf: locations)
+        emit("linearGradient", args, colors.map { $0.hexString }.joined(separator: ","))
+    }
+    public func drawRadialGradient(colors: [CGColor], locations: [CGFloat], startCenter: CGPoint, startRadius: CGFloat, endCenter: CGPoint, endRadius: CGFloat) {
+        var args: [CGFloat] = [startCenter.x, startCenter.y, startRadius, endCenter.x, endCenter.y, endRadius]
+        args.append(contentsOf: locations)
+        emit("radialGradient", args, colors.map { $0.hexString }.joined(separator: ","))
+    }
+    public func drawAngularGradient(colors: [CGColor], center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat) {
+        emit("angularGradient", [center.x, center.y, radius, startAngle, endAngle], colors.map { $0.hexString }.joined(separator: ","))
+    }
+    public func drawText(_ text: String, at point: CGPoint, fontSize: CGFloat, color: CGColor) {
+        fillColor = color
+        emit("drawText", [point.x, point.y, fontSize], text)
+    }
+    public func drawText(_ text: String, in rect: CGRect, fontSize: CGFloat, color: CGColor) {
+        fillColor = color
+        emit("drawTextInRect", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, fontSize], text)
+    }
+    public func drawAttributedText(_ text: String, at point: CGPoint, fontSize: CGFloat, color: CGColor) {
+        fillColor = color
+        emit("drawAttributedText", [point.x, point.y, fontSize], text)
+    }
+    public func fillRoundedRect(_ rect: CGRect, cornerRadius: CGFloat) {
+        addRoundedRect(in: rect, cornerWidth: cornerRadius, cornerHeight: cornerRadius)
+        fillPath()
+    }
+    public func strokeRoundedRect(_ rect: CGRect, cornerRadius: CGFloat, lineWidth: CGFloat = 1) {
+        setLineWidth(lineWidth)
+        addRoundedRect(in: rect, cornerWidth: cornerRadius, cornerHeight: cornerRadius)
+        strokePath()
     }
     public func flush() {}
     public func makeImage() -> CGImage? {

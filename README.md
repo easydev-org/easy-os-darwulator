@@ -587,3 +587,48 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   MSL constants or interpolated per-vertex colors, scissor clipping. Test:
   `tests/metal/run.sh` -> `PHASE4_METAL_PASS` (48/48 host, easyos matrix
   33/33). `tests/run_all.sh`: 48 tests.
+
+* **P5 AppKit/SwiftUI depth**: AppKit grew a real event loop and control
+  surface — `NSApplication.run()` draining `postEvent`/`sendEvent` through
+  `NSWindow` -> hit-test -> `NSResponder` responder chain (mouse/key/scroll,
+  `keyDown` bubbling with `beep()`), `NSWindowDelegate`/`NSApplicationDelegate`
+  callbacks, `NSMenu` key-equivalent dispatch (`performKeyEquivalent`),
+  `sendAction:to:from:` responder-chain lookup, `NSColor` HSB/white/device/
+  system palette + `blended/highlight/shadow/getRed/getHue`, `NSFont` metrics
+  (ascender/descender/leading/capHeight/xHeight/lineHeight/size), full
+  controls (`NSButton` toggle states, `NSTextField` editing/backspace, `NSTextView`,
+  `NSSlider`, `NSSwitch`, `NSPopUpButton`, `NSProgressIndicator`, `NSScrollView`,
+  `NSClipView`), `NSStackView` horizontal/vertical layout (gravity/fillEqually/
+  fillProportionally + alignment + edgeInsets), `NSGridView`, Auto Layout subset
+  (`NSLayoutAnchor`/`NSLayoutDimension`/`NSLayoutConstraint` + iterative
+  relaxation solver over common ancestors), `NSBezierPath` (recorded
+  fill/stroke into the current CGContext), `NSAttributedString`/`NSString`
+  drawing & measurement, `NSEvent` typed constructors (`mouseEvent`/`keyEvent`/
+  `otherEvent`, `ModifierFlags`), `NSAlert` factory, `NSWindowController`.
+  CoreGraphics gained `addRoundedRect/addArc/addCurve/addQuadCurve/
+  drawLinearGradient/drawRadialGradient/drawAngularGradient/drawText/
+  drawAttributedText/fillRoundedRect/strokeRoundedRect` recording ops.
+  SwiftUI was rebuilt around a real measure+place layout engine (`_measure`
+  + `_draw`): exact VStack/HStack/ZStack/Spacer/padding/frame/frame.flex/
+  alignment geometry, text wrapping/lineLimit, Grid/GridRow/LazyVGrid/LazyHGrid,
+  List/Form/GroupBox/Section/ScrollView, GeometryReader with actual proposed
+  size, `Shape` protocol + `Path` (move/line/quad/curve/arc/ellipse/roundedRect,
+  `applying`, `boundingRect`, `contains`) with Rectangle/RoundedRectangle/Circle/
+  Ellipse/Capsule/AnyShape and `.fill/.stroke/.strokeBorder/.inset`, Linear/
+  Radial/AngularGradient, ViewModifier + `ModifiedContent` + `.modifier(_:)`,
+  PreferenceKey (`.preference`/`.onPreferenceChange` reduction), Environment
+  (`.environment(\:)` write-through), `@Observable` integration with the
+  self-hosted Observation module (`swift/Observation`, `@Observable` macro via
+  toolchain plugin, `ObservationRegistrar`, `withObservationTracking`,
+  `renderUntilStable` re-rendering on mutation), `@State` persistence across
+  scene re-renders, `NavigationStack(path:)`/`NavigationLink(value:)`/
+  `.navigationDestination(for:)` push state, `.sheet(isPresented:)` and
+  `.alert(...)` overlays, `onAppear`/`onTapGesture`, `withAnimation`/
+  `.animation`/`.transition` recording, `@Environment`/`@AppStorage`/
+  `@FocusState`/`@StateObject`/`@ObservedObject`/`@EnvironmentObject`/
+  `@Binding` (with `projectedValue` init + `.constant`), `Identifiable`,
+  `Label`/`Link`/`Picker`/`ProgressView`/`Slider`/`Stepper`/`Toggle`/
+  `TextField`/`SecureField`/`ColorPicker`/`Form`/`Grid`, and a real AppKit
+  NSView tree builder (buttons/toggles/sliders/steppers/text fields wired to
+  SwiftUI actions/state). New E2E: `tests/ui/app2.swift` + `tests/ui/run2.sh`
+  -> `PHASE5_UI2_PASS` (49/49 host).

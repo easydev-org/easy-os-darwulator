@@ -18,18 +18,25 @@ build_mod() {
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
     -parse-as-library -whole-module-optimization -Xfrontend -disable-stack-protector \
     -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \
-    -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" "$@" \
+    -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" "$@" \
     -emit-object -emit-module -emit-module-path "$dir/$name.swiftmodule" \
     -module-name "$name" -o "$OUT/$name.o" "$dir/$name.swift"
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
     -dylib -install_name @rpath/lib$name.dylib -o "$dir/lib$name.dylib" \
     "$OUT/$name.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
-    -lSystem -lswiftCore -lObjectiveC -lFoundation
+    -lSystem -lswiftCore -lObjectiveC -lFoundation $LINK_EXTRA
 }
+# ensure the dylib records its dependency even when symbols are only referenced
+# via Swift metadata / weak linkage
 
+LINK_EXTRA=""
+build_mod Observation "$ROOT/swift/Observation"
 build_mod CoreGraphics "$ROOT/swift/CoreGraphics"
 build_mod QuartzCore "$ROOT/swift/QuartzCore"
 build_mod AppKit "$ROOT/swift/AppKit"
+LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib"
 build_mod SwiftUI "$ROOT/swift/SwiftUI"
+/usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name @rpath/libSwiftUI.dylib -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
+LINK_EXTRA=""
 build_mod Metal "$ROOT/swift/Metal"
 echo "[ui] built"
