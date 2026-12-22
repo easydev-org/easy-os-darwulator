@@ -424,6 +424,55 @@ public class NSFileManager: NSObject {
         }
         return d
     }
+    // ---- URL-based and options forms ----
+    @objc public func fileExists(atPath path: UnsafePointer<CChar>?, isDirectory isDir: UnsafeMutablePointer<Int32>?) -> Int32 {
+        let e = dw_fs_exists(path)
+        if let isDir { isDir.pointee = dw_fs_is_dir(path) }
+        return e
+    }
+    public func createDirectory(at url: URL, withIntermediateDirectories flag: Int32, attributes attrs: NSDictionary?) -> Int32 {
+        return createDirectory(atPath: UnsafePointer(dw_strdup(url.path)!), withIntermediateDirectories: flag)
+    }
+    public func removeItem(at url: URL) -> Int32 {
+        return removeItem(atPath: UnsafePointer(dw_strdup(url.path)!))
+    }
+    public func copyItem(at src: URL, to dst: URL) -> Int32 {
+        return copyItem(atPath: UnsafePointer(dw_strdup(src.path)!), toPath: UnsafePointer(dw_strdup(dst.path)!))
+    }
+    public func moveItem(at src: URL, to dst: URL) -> Int32 {
+        return moveItem(atPath: UnsafePointer(dw_strdup(src.path)!), toPath: UnsafePointer(dw_strdup(dst.path)!))
+    }
+    public func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: NSArray?, options: Int) -> NSArray? {
+        let names = contentsOfDirectory(atPath: UnsafePointer(dw_strdup(url.path)!))
+        guard let names else { return nil }
+        let urls = NSArray()
+        let n = names.count()
+        for i in 0..<n {
+            if let name = names.stringAt(i)?.utf8String() {
+                let full = url.path + "/" + String(cString: name)
+                urls.addString(NSString(utf8String: full))
+            }
+        }
+        return urls
+    }
+    @objc public func attributesOfItem(atPath path: UnsafePointer<CChar>?) -> NSDictionary? {
+        guard dw_fs_exists(path) != 0 else { return nil }
+        let d = NSDictionary()
+        d.setNumber(NSString(utf8String: "NSFileSize"), NSNumber(int64: dw_fs_size(path)))
+        d.setString(NSString(utf8String: "NSFileType"), NSString(utf8String: dw_fs_is_dir(path) != 0 ? "NSFileTypeDirectory" : "NSFileTypeRegular"))
+        let t = dw_fs_mtime(path)
+        if t >= 0 { d.setNumber(NSString(utf8String: "NSFileModificationDate"), NSNumber(double: t)) }
+        let m = dw_fs_mode(path)
+        d.setNumber(NSString(utf8String: "NSFilePosixPermissions"), NSNumber(int64: Int64(m & 0o7777)))
+        return d
+    }
+    @objc public func contentsEqual(atPath p1: UnsafePointer<CChar>?, andPath p2: UnsafePointer<CChar>?) -> Int32 {
+        guard let a = NSData(contentsOfFile: p1), let b = NSData(contentsOfFile: p2) else { return 0 }
+        if a.length() != b.length() { return 0 }
+        let pa = a.bytes()!, pb = b.bytes()!
+        for i in 0..<a.length() { if pa[i] != pb[i] { return 0 } }
+        return 1
+    }
     @objc public func currentDirectoryPath() -> UnsafePointer<CChar>? {
         var buf = [CChar](repeating: 0, count: 4096)
         if dw_getcwd(&buf, buf.count) < 0 { return nil }
@@ -1138,6 +1187,18 @@ public class NSDateFormatter: NSObject {
         func runLen(_ c: Character) -> Int { var n = 0; while i + n < chars.count && chars[i + n] == c { n += 1 }; return n }
         while i < chars.count {
             let c = chars[i]
+            if c == "'" {
+                // ICU literal: 'text' ('' = single quote)
+                i += 1
+                while i < chars.count {
+                    if chars[i] == "'" {
+                        if i + 1 < chars.count && chars[i + 1] == "'" { out += "'"; i += 2; continue }
+                        i += 1; break
+                    }
+                    out.append(chars[i]); i += 1
+                }
+                continue
+            }
             let n = runLen(c)
             switch c {
             case "y":
@@ -1165,6 +1226,38 @@ public class NSDateFormatter: NSObject {
                 out += Self.pad(frac, max(3, n))
             case "a":
                 out += hour < 12 ? "AM" : "PM"
+            case "Z":
+                let sign = tzOffset < 0 ? "-" : "+"
+                let abs = tzOffset < 0 ? -tzOffset : tzOffset
+                let hh = abs / 3600, mm = (abs % 3600) / 60
+                if n >= 5 { out += sign + Self.pad(hh, 2) + ":" + Self.pad(mm, 2) }
+                else if n >= 3 { out += sign + Self.pad(hh, 2) + Self.pad(mm, 2) }
+                else { out += sign + Self.pad(hh, 2) }
+            case "z":
+                if n >= 4 { out += tzOffset == 0 ? "GMT" : (tzOffset > 0 ? "GMT+" : "GMT-") + String(abs(tzOffset) / 3600) }
+                else { out += tzOffset == 0 ? "UTC" : "GMT" }
+            case "G":
+                out += year < 1 ? "BC" : "AD"
+            case "D":
+                // day of year (1-based)
+                let yStart = dw_epoch_from_civil(Int32(year), 1, 1, 0, 0, 0)
+                let doy = Int((d.timeIntervalSince1970() + Double(self.tzOffset) - yStart) / 86400) + 1
+                out += Self.pad(doy, max(1, n))
+            case "w":
+                // week of year (US: week containing Jan 1 is week 1)
+                let yStart = dw_epoch_from_civil(Int32(year), 1, 1, 0, 0, 0)
+                let doy = Int((d.timeIntervalSince1970() + Double(self.tzOffset) - yStart) / 86400)
+                var raw2 = [Int32](repeating: 0, count: 7)
+                dw_time_components(yStart, &raw2)
+                let jan1wd = Int(raw2[6])
+                let week = (doy + jan1wd) / 7 + 1
+                out += Self.pad(week, max(1, n))
+            case "K":
+                let hk = hour % 12
+                out += n >= 2 ? Self.pad(hk, 2) : String(hk)
+            case "k":
+                let hk = hour == 0 ? 24 : hour
+                out += n >= 2 ? Self.pad(hk, 2) : String(hk)
             default:
                 out += String(repeating: String(c), count: n)
             }
@@ -1191,6 +1284,21 @@ public class NSDateFormatter: NSObject {
         }
         while pi < pat.count {
             let c = pat[pi]
+            if c == "'" {
+                pi += 1
+                while pi < pat.count {
+                    if pat[pi] == "'" {
+                        if pi + 1 < pat.count && pat[pi + 1] == "'" {
+                            guard si < src.count && src[si] == "'" else { return nil }
+                            si += 1; pi += 2; continue
+                        }
+                        pi += 1; break
+                    }
+                    guard si < src.count && src[si] == pat[pi] else { return nil }
+                    si += 1; pi += 1
+                }
+                continue
+            }
             var n = 0
             while pi + n < pat.count && pat[pi + n] == c { n += 1 }
             switch c {
@@ -1233,6 +1341,39 @@ public class NSDateFormatter: NSObject {
             case "s":
                 guard let v = readInt(2) else { return nil }
                 second = v
+            case "Z", "z":
+                // timezone designator: Z, +HH, +HHMM, +HH:MM, UTC/GMT
+                if si < src.count && (src[si] == "Z" || src[si] == "z") {
+                    si += 1
+                } else if si + 1 < src.count && (src[si] == "+" || src[si] == "-") {
+                    let sign = src[si] == "-" ? -1 : 1
+                    si += 1
+                    var digits = ""
+                    while si < src.count && (src[si].isNumber || src[si] == ":") && digits.filter({ $0 != ":" }).count < 4 {
+                        if src[si] != ":" { digits.append(src[si]) }
+                        si += 1
+                    }
+                    if digits.count >= 2 {
+                        let hh = Int(digits.prefix(2)) ?? 0
+                        let mm = digits.count >= 4 ? (Int(digits.dropFirst(2).prefix(2)) ?? 0) : 0
+                        tzOffset = sign * (hh * 3600 + mm * 60)
+                    }
+                } else if si + 3 <= src.count {
+                    let t = String(src[si..<si + 3]).uppercased()
+                    if t == "UTC" || t == "GMT" { si += 3; tzOffset = 0 } else { return nil }
+                } else { return nil }
+            case "G":
+                if si + 2 <= src.count {
+                    let g = String(src[si..<si + 2]).uppercased()
+                    if g == "AD" || g == "BC" { si += 2 } else { return nil }
+                } else { return nil }
+            case "D":
+                guard let _ = readInt(3) else { return nil }
+            case "w":
+                guard let _ = readInt(2) else { return nil }
+            case "K", "k":
+                guard let v = readInt(2) else { return nil }
+                hour = (c == "k" && v == 24) ? 0 : v
             case "a":
                 if si + 2 <= src.count {
                     let ap = String(src[si..<si + 2]).uppercased()
@@ -1415,17 +1556,35 @@ public class NSBundle: NSObject {
 
 /// `Date` — value type wrapping a Unix time interval (like swift-foundation's
 /// `Date` value). Bridges to NSDate for ObjC interop.
-public struct Date: Comparable, Equatable {
+public struct Date: Comparable, Equatable, Hashable, Codable, Sendable {
     public var timeIntervalSince1970: Double
     public init(timeIntervalSince1970: Double) { self.timeIntervalSince1970 = timeIntervalSince1970 }
     public init() { self.timeIntervalSince1970 = dw_time_interval_since_1970() }
     public init(timeIntervalSinceReferenceDate: Double) { self.timeIntervalSince1970 = timeIntervalSinceReferenceDate + 978307200.0 }
+    public init(timeIntervalSinceNow: Double) { self.timeIntervalSince1970 = dw_time_interval_since_1970() + timeIntervalSinceNow }
     public var timeIntervalSinceReferenceDate: Double { timeIntervalSince1970 - 978307200.0 }
+    public var timeIntervalSinceNow: Double { timeIntervalSince1970 - dw_time_interval_since_1970() }
+    public static let distantPast = Date(timeIntervalSince1970: -63114076800.0)
+    public static let distantFuture = Date(timeIntervalSince1970: 63114076800.0)
+    public static var now: Date { Date() }
     public static func < (a: Date, b: Date) -> Bool { a.timeIntervalSince1970 < b.timeIntervalSince1970 }
+    public static func + (a: Date, b: Double) -> Date { Date(timeIntervalSince1970: a.timeIntervalSince1970 + b) }
+    public static func - (a: Date, b: Double) -> Date { Date(timeIntervalSince1970: a.timeIntervalSince1970 - b) }
+    public static func - (a: Date, b: Date) -> Double { a.timeIntervalSince1970 - b.timeIntervalSince1970 }
     public func addingTimeInterval(_ t: Double) -> Date { Date(timeIntervalSince1970: timeIntervalSince1970 + t) }
+    public mutating func addTimeInterval(_ t: Double) { timeIntervalSince1970 += t }
     public func timeIntervalSince(_ d: Date) -> Double { timeIntervalSince1970 - d.timeIntervalSince1970 }
     public var nsDate: NSDate { NSDate(timeIntervalSince1970: timeIntervalSince1970) }
     public init(_ ns: NSDate) { self.timeIntervalSince1970 = ns.timeIntervalSince1970() }
+    public func hash(into hasher: inout Hasher) { hasher.combine(timeIntervalSince1970) }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        self.timeIntervalSince1970 = try c.decode(Double.self)
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(timeIntervalSince1970)
+    }
 }
 
 /// `UUID` — value type wrapping 16 bytes (bridges to NSUUID).
@@ -1473,21 +1632,82 @@ public struct Data: Equatable {
 }
 
 /// `URL` — value type wrapper over NSURL.
-public struct URL: Equatable {
+public struct URL: Equatable, Hashable, Codable {
     public var ns: NSURL
     public init(fileURLWithPath path: String) {
         self.ns = path.withCString { p in NSURL(filePath: p) }
     }
+    public init(fileURLWithPath path: String, isDirectory: Bool) {
+        var p = path
+        if isDirectory && !p.hasSuffix("/") { p += "/" }
+        self.ns = p.withCString { c in NSURL(filePath: c) }
+    }
     public init(_ ns: NSURL) { self.ns = ns }
+    public init?(string: String) {
+        if string.contains("://") {
+            guard let c = URLComponents(string: string), let s = c.string else { return nil }
+            self.ns = s.withCString { p in NSURL(filePath: p) }
+        } else {
+            self.ns = string.withCString { p in NSURL(filePath: p) }
+        }
+    }
     public var path: String { String(cString: ns.path()!) }
     public var lastPathComponent: String { String(cString: ns.lastPathComponent()!) }
     public var pathExtension: String { String(cString: ns.pathExtension()!) }
     public var absoluteString: String { String(cString: ns.absoluteString()!) }
+    public var relativePath: String { return path }
+    public var isFileURL: Bool { return true }
+    public var hasDirectoryPath: Bool { return path.hasSuffix("/") }
     public func appendingPathComponent(_ c: String) -> URL {
         return URL(c.withCString { p in ns.appendingPathComponent(p) })
     }
-    public var isFileURL: Bool { return true }
+    public func appendingPathComponent(_ c: String, isDirectory: Bool) -> URL {
+        let base = appendingPathComponent(c)
+        if isDirectory && !base.path.hasSuffix("/") {
+            return URL(fileURLWithPath: base.path + "/")
+        }
+        return base
+    }
+    public func appendingPathExtension(_ ext: String) -> URL {
+        return URL(fileURLWithPath: path + "." + ext)
+    }
+    public var deletingLastPathComponent: URL {
+        let p = path
+        let comps = p.split(separator: "/").dropLast()
+        return URL(fileURLWithPath: "/" + comps.joined(separator: "/"))
+    }
+    public var deletingPathExtension: URL {
+        var p = path
+        if let dot = p.lastIndex(of: "."), let slash = p.lastIndex(of: "/"), dot > slash {
+            p = String(p[..<dot])
+        }
+        return URL(fileURLWithPath: p)
+    }
+    public var pathComponents: [String] { return path.split(separator: "/").map(String.init) }
+    public var standardizedFileURL: URL { return URL(fileURLWithPath: path) }
+    public func resolvingSymlinksInPath() -> URL { return self }
+    public func checkResourceIsReachable() throws -> Bool { return true }
+    public var resourceValues: URLResourceValues { return URLResourceValues() }
     public static func == (a: URL, b: URL) -> Bool { a.absoluteString == b.absoluteString }
+    public func hash(into hasher: inout Hasher) { hasher.combine(absoluteString) }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        let s = try c.decode(String.self)
+        self = URL(fileURLWithPath: s)
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(path)
+    }
+}
+
+public struct URLResourceValues {
+    public init() {}
+    public var isDirectory: Bool? { return nil }
+    public var fileSize: Int? { return nil }
+    public var contentModificationDate: Date? { return nil }
+    public var name: String? { return nil }
+    public var path: String? { return nil }
 }
 
 // ---- NSThread / NSException / NSCharacterSet (minimal) ----
@@ -1583,13 +1803,9 @@ public indirect enum _JSONValue {
     case object([String: _JSONValue])
 }
 
-public struct EncodingError: Error {
-    public let message: String
-    public init(_ m: String) { message = m }
-}
-public struct DecodingError: Error {
-    public let message: String
-    public init(_ m: String) { message = m }
+// Uses Swift stdlib `EncodingError` / `DecodingError` (Codable).
+private func decErr(_ m: String) -> DecodingError {
+    return DecodingError.dataCorrupted(DecodingError.Context(codingPath: [], debugDescription: m))
 }
 
 private func cfToJSONValue(_ cf: UnsafeRawPointer) -> _JSONValue {
@@ -1740,7 +1956,7 @@ public final class JSONEncoder {
         let cf = jsonValueToCF(tree)
         defer { CFRelease(cf) }
         var len = 0
-        guard let p = dw_cf_json_serialize(cf, &len) else { throw EncodingError("serialize failed") }
+        guard let p = dw_cf_json_serialize(cf, &len) else { throw EncodingError.invalidValue(tree, EncodingError.Context(codingPath: [], debugDescription: "serialize failed")) }
         let d = NSData(bytes: p.assumingMemoryBound(to: UInt8.self), count: len)
         dw_fs_free(p)
         return Data(d)
@@ -1868,8 +2084,8 @@ private struct _SingleEncoder: SingleValueEncodingContainer {
 public final class JSONDecoder {
     public init() {}
     public func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
-        guard data.count > 0, let bytes = data.ns.bytes() else { throw DecodingError("empty data") }
-        guard let root = dw_cf_json_parse(bytes, data.count) else { throw DecodingError("invalid JSON") }
+        guard data.count > 0, let bytes = data.ns.bytes() else { throw decErr("empty data") }
+        guard let root = dw_cf_json_parse(bytes, data.count) else { throw decErr("invalid JSON") }
         let tree = cfToJSONValue(root)
         CFRelease(root)
         let dec = _Decoder(tree)
@@ -1890,11 +2106,11 @@ private final class _Decoder: Decoder {
 
     func container<Key: CodingKey>(keyedBy type: Key.Type) throws -> KeyedDecodingContainer<Key> {
         if case .object(let o) = box.value { return KeyedDecodingContainer(_KeyedDecoder<Key>(o)) }
-        throw DecodingError("not an object")
+        throw decErr("not an object")
     }
     func unkeyedContainer() throws -> UnkeyedDecodingContainer {
         if case .array(let a) = box.value { return _UnkeyedDecoder(a) }
-        throw DecodingError("not an array")
+        throw decErr("not an array")
     }
     func singleValueContainer() throws -> SingleValueDecodingContainer { _SingleDecoder(box.value) }
 }
@@ -1920,23 +2136,23 @@ private struct _KeyedDecoder<Key: CodingKey>: KeyedDecodingContainerProtocol {
         return false
     }
     private func get(_ key: Key) throws -> _JSONValue {
-        guard let v = object[key.stringValue] else { throw DecodingError("missing key \(key.stringValue)") }
+        guard let v = object[key.stringValue] else { throw decErr("missing key \(key.stringValue)") }
         return v
     }
     func decode(_ type: Bool.Type, forKey key: Key) throws -> Bool {
-        let v = try get(key); if case .bool(let b) = v { return b }; throw DecodingError("type mismatch")
+        let v = try get(key); if case .bool(let b) = v { return b }; throw decErr("type mismatch")
     }
     func decode(_ type: String.Type, forKey key: Key) throws -> String {
-        let v = try get(key); if case .string(let s) = v { return s }; throw DecodingError("type mismatch")
+        let v = try get(key); if case .string(let s) = v { return s }; throw decErr("type mismatch")
     }
     func decode(_ type: Double.Type, forKey key: Key) throws -> Double {
         let v = try get(key)
-        switch v { case .double(let d): return d; case .int(let i): return Double(i); default: throw DecodingError("type mismatch") }
+        switch v { case .double(let d): return d; case .int(let i): return Double(i); default: throw decErr("type mismatch") }
     }
     func decode(_ type: Float.Type, forKey key: Key) throws -> Float { return Float(try decode(Double.self, forKey: key)) }
     private func intValue(_ key: Key) throws -> Int64 {
         let v = try get(key)
-        switch v { case .int(let i): return i; case .double(let d): return Int64(d); default: throw DecodingError("type mismatch") }
+        switch v { case .int(let i): return i; case .double(let d): return Int64(d); default: throw decErr("type mismatch") }
     }
     func decode(_ type: Int.Type, forKey key: Key) throws -> Int { return Int(try intValue(key)) }
     func decode(_ type: Int8.Type, forKey key: Key) throws -> Int8 { return Int8(try intValue(key)) }
@@ -1976,12 +2192,12 @@ private struct _KeyedDecoder<Key: CodingKey>: KeyedDecodingContainerProtocol {
     func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type, forKey key: Key) throws -> KeyedDecodingContainer<NestedKey> {
         let v = try get(key)
         if case .object(let o) = v { return KeyedDecodingContainer(_KeyedDecoder<NestedKey>(o)) }
-        throw DecodingError("not an object")
+        throw decErr("not an object")
     }
     func nestedUnkeyedContainer(forKey key: Key) throws -> UnkeyedDecodingContainer {
         let v = try get(key)
         if case .array(let a) = v { return _UnkeyedDecoder(a) }
-        throw DecodingError("not an array")
+        throw decErr("not an array")
     }
     func superDecoder() throws -> Decoder { _Decoder(.null) }
     func superDecoder(forKey key: Key) throws -> Decoder { _Decoder(try get(key)) }
@@ -1995,7 +2211,7 @@ private struct _UnkeyedDecoder: UnkeyedDecodingContainer {
     var count: Int? { return array.count }
     var isAtEnd: Bool { return currentIndex >= array.count }
     mutating func next() throws -> _JSONValue {
-        guard currentIndex < array.count else { throw DecodingError("out of bounds") }
+        guard currentIndex < array.count else { throw decErr("out of bounds") }
         let v = array[currentIndex]; currentIndex += 1; return v
     }
     mutating func decodeNil() throws -> Bool {
@@ -2004,19 +2220,19 @@ private struct _UnkeyedDecoder: UnkeyedDecodingContainer {
         return false
     }
     mutating func decode(_ type: Bool.Type) throws -> Bool {
-        let v = try next(); if case .bool(let b) = v { return b }; throw DecodingError("type mismatch")
+        let v = try next(); if case .bool(let b) = v { return b }; throw decErr("type mismatch")
     }
     mutating func decode(_ type: String.Type) throws -> String {
-        let v = try next(); if case .string(let s) = v { return s }; throw DecodingError("type mismatch")
+        let v = try next(); if case .string(let s) = v { return s }; throw decErr("type mismatch")
     }
     mutating func decode(_ type: Double.Type) throws -> Double {
         let v = try next()
-        switch v { case .double(let d): return d; case .int(let i): return Double(i); default: throw DecodingError("type mismatch") }
+        switch v { case .double(let d): return d; case .int(let i): return Double(i); default: throw decErr("type mismatch") }
     }
     mutating func decode(_ type: Float.Type) throws -> Float { return Float(try decode(Double.self)) }
     private mutating func intValue() throws -> Int64 {
         let v = try next()
-        switch v { case .int(let i): return i; case .double(let d): return Int64(d); default: throw DecodingError("type mismatch") }
+        switch v { case .int(let i): return i; case .double(let d): return Int64(d); default: throw decErr("type mismatch") }
     }
     mutating func decode(_ type: Int.Type) throws -> Int { return Int(try intValue()) }
     mutating func decode(_ type: Int8.Type) throws -> Int8 { return Int8(try intValue()) }
@@ -2034,12 +2250,12 @@ private struct _UnkeyedDecoder: UnkeyedDecodingContainer {
     mutating func nestedContainer<NestedKey: CodingKey>(keyedBy keyType: NestedKey.Type) throws -> KeyedDecodingContainer<NestedKey> {
         let v = try next()
         if case .object(let o) = v { return KeyedDecodingContainer(_KeyedDecoder<NestedKey>(o)) }
-        throw DecodingError("not an object")
+        throw decErr("not an object")
     }
     mutating func nestedUnkeyedContainer() throws -> UnkeyedDecodingContainer {
         let v = try next()
         if case .array(let a) = v { return _UnkeyedDecoder(a) }
-        throw DecodingError("not an array")
+        throw decErr("not an array")
     }
     mutating func superDecoder() throws -> Decoder { _Decoder(try next()) }
 }
@@ -2050,17 +2266,17 @@ private struct _SingleDecoder: SingleValueDecodingContainer {
     init(_ v: _JSONValue) { value = v }
     func decodeNil() -> Bool { if case .null = value { return true }; return false }
     func decode(_ type: Bool.Type) throws -> Bool {
-        if case .bool(let b) = value { return b }; throw DecodingError("type mismatch")
+        if case .bool(let b) = value { return b }; throw decErr("type mismatch")
     }
     func decode(_ type: String.Type) throws -> String {
-        if case .string(let s) = value { return s }; throw DecodingError("type mismatch")
+        if case .string(let s) = value { return s }; throw decErr("type mismatch")
     }
     func decode(_ type: Double.Type) throws -> Double {
-        switch value { case .double(let d): return d; case .int(let i): return Double(i); default: throw DecodingError("type mismatch") }
+        switch value { case .double(let d): return d; case .int(let i): return Double(i); default: throw decErr("type mismatch") }
     }
     func decode(_ type: Float.Type) throws -> Float { return Float(try decode(Double.self)) }
     private func intValue() throws -> Int64 {
-        switch value { case .int(let i): return i; case .double(let d): return Int64(d); default: throw DecodingError("type mismatch") }
+        switch value { case .int(let i): return i; case .double(let d): return Int64(d); default: throw decErr("type mismatch") }
     }
     func decode(_ type: Int.Type) throws -> Int { return Int(try intValue()) }
     func decode(_ type: Int8.Type) throws -> Int8 { return Int8(try intValue()) }
@@ -2456,4 +2672,123 @@ public class NSOutputStream: NSStream {
         return s
     }
     @objc public func hasSpaceAvailable() -> Int32 { return 1 }
+}
+
+// =====================================================================
+// Vendored swift-foundation value types: ComparisonResult, IndexPath,
+// DateInterval (from swift-foundation Sources/FoundationEssentials)
+// =====================================================================
+
+// ComparisonResult is vendored from swift-foundation's ComparisonResult.swift
+// (trimmed to the non-FOUNDATION_FRAMEWORK enum + Codable conformance).
+
+/// `DateInterval` — closed interval [start, end] (swift-foundation style).
+public typealias TimeInterval = Double
+
+public struct DateInterval: Comparable, Hashable, Codable, Sendable {
+    public var start: Date
+    public var duration: TimeInterval
+    public var end: Date { return start + duration }
+    public init(start: Date, end: Date) {
+        self.start = start
+        self.duration = end.timeIntervalSince(start)
+    }
+    public init(start: Date, duration: TimeInterval) {
+        self.start = start
+        self.duration = duration
+    }
+    public init() {
+        self.start = Date()
+        self.duration = 0
+    }
+    public func compare(_ other: DateInterval) -> ComparisonResult {
+        if start < other.start { return .orderedAscending }
+        if start > other.start { return .orderedDescending }
+        return .orderedSame
+    }
+    public func intersects(_ other: DateInterval) -> Bool {
+        return start <= other.end && other.start <= end
+    }
+    public func intersection(with other: DateInterval) -> DateInterval? {
+        let s = start > other.start ? start : other.start
+        let e = end < other.end ? end : other.end
+        if s > e { return nil }
+        return DateInterval(start: s, end: e)
+    }
+    public func contains(_ date: Date) -> Bool {
+        return date >= start && date <= end
+    }
+    public static func == (a: DateInterval, b: DateInterval) -> Bool {
+        return a.start == b.start && a.duration == b.duration
+    }
+    public static func < (a: DateInterval, b: DateInterval) -> Bool {
+        return a.start < b.start || (a.start == b.start && a.duration < b.duration)
+    }
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(start); hasher.combine(duration)
+    }
+}
+
+/// `IndexPath` — value type path of Int indexes (swift-foundation style).
+public struct IndexPath: Equatable, Hashable, RandomAccessCollection, MutableCollection, Comparable, ExpressibleByArrayLiteral, Codable, Sendable {
+    public typealias Element = Int
+    public typealias Index = Int
+    private var _indexes: [Int]
+    public init() { _indexes = [] }
+    public init(indexes: [Int]) { _indexes = indexes }
+    public init(index: Int) { _indexes = [index] }
+    public init(arrayLiteral indexes: Int...) { _indexes = indexes }
+    public var startIndex: Int { return _indexes.startIndex }
+    public var endIndex: Int { return _indexes.endIndex }
+    public var count: Int { return _indexes.count }
+    public var isEmpty: Bool { return _indexes.isEmpty }
+    public subscript(position: Int) -> Int {
+        get { return _indexes[position] }
+        set { _indexes[position] = newValue }
+    }
+    public func index(_ i: Int, offsetBy d: Int) -> Int { return _indexes.index(i, offsetBy: d) }
+    public func appending(_ other: Int) -> IndexPath { return IndexPath(indexes: _indexes + [other]) }
+    public func appending(_ other: IndexPath) -> IndexPath { return IndexPath(indexes: _indexes + other._indexes) }
+    public func appending(_ other: [Int]) -> IndexPath { return IndexPath(indexes: _indexes + other) }
+    public mutating func append(_ other: Int) { _indexes.append(other) }
+    public func dropLast() -> IndexPath { return IndexPath(indexes: Array(_indexes.dropLast())) }
+    public func compare(_ other: IndexPath) -> ComparisonResult {
+        let n = Swift.min(_indexes.count, other._indexes.count)
+        for i in 0..<n {
+            if _indexes[i] < other._indexes[i] { return .orderedAscending }
+            if _indexes[i] > other._indexes[i] { return .orderedDescending }
+        }
+        if _indexes.count < other._indexes.count { return .orderedAscending }
+        if _indexes.count > other._indexes.count { return .orderedDescending }
+        return .orderedSame
+    }
+    public static func < (a: IndexPath, b: IndexPath) -> Bool { return a.compare(b) == .orderedAscending }
+    public static func == (a: IndexPath, b: IndexPath) -> Bool { return a._indexes == b._indexes }
+    public func hash(into hasher: inout Hasher) { hasher.combine(_indexes) }
+}
+
+/// `ComparisonResult` — vendored from swift-foundation's ComparisonResult.swift
+/// (non-FOUNDATION_FRAMEWORK enum + Codable conformance).
+@frozen
+public enum ComparisonResult: Int, Sendable, Codable {
+    case orderedAscending = -1
+    case orderedSame = 0
+    case orderedDescending = 1
+    public init<T: Comparable>(_ t1: T, _ t2: T) {
+        if t1 < t2 { self = .orderedAscending }
+        else if t1 > t2 { self = .orderedDescending }
+        else { self = .orderedSame }
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(rawValue)
+    }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        let v = try c.decode(Int.self)
+        guard let r = ComparisonResult(rawValue: v) else {
+            throw DecodingError.dataCorruptedError(in: c, debugDescription: "Cannot initialize ComparisonResult with invalid value of '\(v)'")
+        }
+        self = r
+    }
 }
