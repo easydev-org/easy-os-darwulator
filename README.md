@@ -110,3 +110,16 @@ runtime (class metadata, msgSend, ARC, class registry) -> Rust CoreFoundation
 `DNString`, `DNNumber` (int64/double), `DNArray`, `DNDictionary`, `DNData` —
 all `NSObject` subclasses backed by Rust CoreFoundation objects, callable from
 Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
+
+### Foundation module location (2026-12-22)
+
+* `swift/Foundation/Foundation.swift` is the canonical source of the Swift
+  `@objc` Foundation surface (`NSString`, `NSNumber`, `NSArray`, `NSDictionary`,
+  `NSData`, `NSURL`, `NSFileManager`, `NSDate`, `NSProcessInfo`,
+  `NSJSONSerialization`, `NSNull`, `NSValue`, `NSError`, `NSNotificationCenter`,
+  `NSRunLoop`, `NSTimer`, `NSUserDefaults`, `NSFileHandle`, `NSDateFormatter`).
+* `swift/Foundation/build.sh` rebuilds `libFoundation.dylib` + `Foundation.swiftmodule`.
+* `tests/foundation/` holds the compiled artifacts + the E2E test app; the two
+  copies are kept in sync (tests/foundation is the one run by `tests/run_all.sh`).
+* `crates/objc` now also processes `__objc_catlist` (categories compiled from
+  Swift extensions) so ObjC dispatch finds category methods.
