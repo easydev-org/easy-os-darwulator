@@ -215,6 +215,16 @@ public struct _DWShaderInfo {
     public var usesTexcoord: Bool = false
     public var usesTextureSample: Bool = false
     public var kernelCalls: [String] = []
+    /// Parameter names of the shader function (e.g. "in", "u", "gid").
+    public var params: [String] = []
+    /// Struct names declared in the source (e.g. "VIn", "VOut", "U").
+    public var structs: [String] = []
+    /// True when the body contains a `[[stage_in]]`/vertex input struct.
+    public var usesStageIn: Bool = false
+    /// True when the body references a `constant ... [[buffer(n)]]` binding.
+    public var usesConstantBuffer: Bool = false
+    /// True when the body has an `if (...) { ... } else { ... }` branch.
+    public var usesBranch: Bool = false
     /// Minimal SPIR-V module emitted for this shader function.
     public var spirv: [UInt32] = []
 }
@@ -267,11 +277,14 @@ public func _dwEmitSPIRV(stage: String, name: String, returnComponents: [String]
     } else if stage == "kernel" {
         m.append(words(16, 6)); m.append(5); m.append(17); m.append(1); m.append(1); m.append(1) // LocalSize
     }
+    // Annotations must precede types/constants/globals (SPIR-V logical layout).
+    if stage == "fragment" {
+        m.append(words(71, 4)); m.append(outVarId); m.append(30); m.append(0) // Location 0
+    }
     // Types
     m.append(words(19, 2)); m.append(2) // %void = OpTypeVoid
     if stage == "fragment" {
-        m.append(words(22, 3)); m.append(3) // %float = OpTypeFloat 32
-        m.append(3); // 32
+        m.append(words(22, 3)); m.append(3); m.append(32) // %float = OpTypeFloat 32
         m.append(words(23, 4)); m.append(6); m.append(3); m.append(4) // %v4float
         m.append(words(32, 4)); m.append(7); m.append(3); m.append(6) // %ptr_Output_v4float
         if hasConstColor {
@@ -288,8 +301,6 @@ public func _dwEmitSPIRV(stage: String, name: String, returnComponents: [String]
     }
     m.append(words(33, 3)); m.append(13); m.append(2) // %fn = OpTypeFunction %void
     if stage == "fragment" {
-        // Decoration Location 0 on the output variable
-        m.append(words(71, 4)); m.append(outVarId); m.append(30); m.append(0)
         // OpVariable Output
         m.append(words(59, 4)); m.append(7); m.append(outVarId); m.append(3)
     }
@@ -387,8 +398,29 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
         while i < chars.count && isIdentChar(chars[i]) { s.append(chars[i]); i += 1 }
         return s
     }
+    // Struct declarations in the source (`struct Name { ... };`).
+    var structNames: [String] = []
+    do {
+        var si = 0
+        while si < chars.count {
+            let save = si
+            let w = readIdent(&si)
+            if w.isEmpty { if si == save { si += 1 }; continue }
+            if w == "struct" {
+                let nm = readIdent(&si)
+                if !nm.isEmpty { structNames.append(nm) }
+            }
+        }
+    }
     while i < chars.count {
+        let before = i
         let id = readIdent(&i)
+        if id.isEmpty {
+            // Non-identifier character (e.g. '{' of a struct/constant
+            // declaration): advance so the scanner always makes progress.
+            if i == before { i += 1 }
+            continue
+        }
         if id == "vertex" || id == "fragment" || id == "kernel" {
             let kind = id
             let ret = readIdent(&i)
@@ -399,6 +431,7 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
             // skip to opening brace
             while i < chars.count && chars[i] != "{" { i += 1 }
             guard i < chars.count else { break }
+            let bracePos = i
             i += 1
             var depth = 1
             var body = ""
@@ -408,6 +441,73 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
                 body.append(chars[i]); i += 1
             }
             var info = _DWShaderInfo(kind: kind, name: name, source: body)
+            info.structs = structNames
+            // Parameter list text between the '(' after the name and its matching ')'.
+            // (Re-scan the source slice preceding the body.)
+            let headStart = chars[..<i].lastIndex(where: { $0 == ")" })
+            _ = headStart
+            if let sigEnd = Optional(bracePos) {
+                // walk back from the '{' to find the matching '(' of the parameter list
+                var depthP = 0
+                var p0 = sigEnd
+                var j = sigEnd
+                var foundOpen = false
+                while j > 0 {
+                    j -= 1
+                    if chars[j] == ")" { depthP += 1 }
+                    else if chars[j] == "(" {
+                        depthP -= 1
+                        if depthP == 0 { p0 = j; foundOpen = true; break }
+                    }
+                }
+                if foundOpen {
+                    var k = p0 + 1
+                    var d = 0
+                    var cur = ""
+                    func paramName(_ raw: String) -> String {
+                        // Strip `[[...]]` attributes, then take the last identifier.
+                        var out = ""
+                        var inAttr = 0
+                        var j = 0
+                        let cs = Array(raw)
+                        while j < cs.count {
+                            if cs[j] == "[" { inAttr += 1 }
+                            else if cs[j] == "]" { if inAttr > 0 { inAttr -= 1 } }
+                            else if inAttr == 0 { out.append(cs[j]) }
+                            j += 1
+                        }
+                        let toks = out.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" }).map(String.init)
+                        for t in toks.reversed() {
+                            var tt = t
+                            while let f = tt.first, !f.isLetter && f != "_" { tt.removeFirst() }
+                            if !tt.isEmpty { return tt }
+                        }
+                        return ""
+                    }
+                    while k < sigEnd {
+                        let c = chars[k]
+                        if c == "(" || c == "<" || c == "[" { d += 1 }
+                        if c == ")" || c == ">" || c == "]" { d -= 1 }
+                        if c == "," && d == 0 {
+                            let nm = paramName(cur)
+                            if !nm.isEmpty { info.params.append(nm) }
+                            cur = ""
+                        } else if d >= 0 {
+                            cur.append(c)
+                        }
+                        k += 1
+                    }
+                    let nm = paramName(cur)
+                    if !nm.isEmpty { info.params.append(nm) }
+                }
+                let sigText = String(chars[p0..<bracePos])
+                if sigText.contains("[[stage_in]]") { info.usesStageIn = true }
+                if sigText.contains("[[buffer(") { info.usesConstantBuffer = true }
+                if sigText.contains("[[texture(") { info.usesTextureSample = info.usesTextureSample || sigText.contains("sample(") }
+            }
+            if body.contains("[[stage_in]]") { info.usesStageIn = true }
+            if body.contains("[[buffer(") { info.usesConstantBuffer = true }
+            if body.contains("if (") || body.contains("if(") { info.usesBranch = true }
             // parse return float4(...)
             if let r = body.range(of: "return") {
                 let tail = String(body[r.upperBound...])

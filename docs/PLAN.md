@@ -337,3 +337,37 @@ Current tests: host `tests/run_all.sh` 50/50; easyos QEMU single tests
   mapped=1`, `guest_syscall nr=33554436/33554433`, `guest_syscalls=2 exit=1`
   -> `PHASE12_RING3_DARWINSERVER_PASS` / `PHASE12_RING3_DARWINSERVER_EASYOS_PASS`.
   Wired into `tests/run_all.sh` under `EASYOS_TESTS=1`.
+
+## P13 follow-up — real Vulkan (lavapipe) execution + broader MSL subset (DONE)
+- SPIR-V emitter fixes (validated with `spirv-val` and real Vulkan):
+  * OpDecorate moved to the annotation section (before types);
+  * OpTypeFloat carries its 32-bit width;
+  * dynamic-state enum values corrected (VIEWPORT=0, SCISSOR=1).
+  Emitted vertex/fragment/kernel modules now pass `spirv-val` with no errors
+  and are accepted by lavapipe's `vkCreateShaderModule`,
+  `vkCreateGraphicsPipelines` (vertex+fragment) and `vkCreateComputePipelines`.
+- `crates/libsystem/src/vulkan_shims.rs`: real Vulkan backend via `dlopen`
+  (`libvulkan.so.1`, lavapipe/llvmpipe): instance+device creation with a
+  compute queue, `dw_vk_init`, `dw_vk_device_name`, `dw_vk_validate_graphics`
+  (vertex+fragment pipeline creation), `dw_vk_validate_compute`,
+  `dw_vk_dispatch_compute` (command pool/buffer, `vkCmdBindPipeline` +
+  `vkCmdDispatch` 1x1x1, `vkQueueSubmit`/`vkQueueWaitIdle`). Defaults
+  `LP_NUM_THREADS=1` to stay inside tight address-space limits; degrades to
+  negative results when no Vulkan loader is present (easyos). Swift exposes
+  `_dwVkInit`, `_dwVkDeviceName`, `_dwVkValidateGraphics`,
+  `_dwVkValidateCompute`, `_dwVkDispatchCompute` from CoreGraphics.
+- Broader MSL subset in `_DWParseMSL`: `struct` declarations recorded
+  (`structs`), function parameter names parsed with `[[...]]` attributes
+  stripped (`params`), `[[stage_in]]`/`[[buffer(n)]]`/`[[texture(n)]]`
+  attributes detected on the signature (`usesStageIn`, `usesConstantBuffer`),
+  `if/else` branch detection (`usesBranch`), and scanner progress on
+  non-identifier characters (previously infinite-looped on `struct`/`{`).
+- E2E `tests/metal/vk_backend.swift` + `run_vk_backend.sh`:
+  `msl=names=fconst,fmain,scale,vmain vertex=true fragment=true kernel=true`,
+  `msl_params=["in", "u"] kernel_params=["out", "in", "k", "gid"]
+  structs=["VIn", "VOut", "U"] stagein=true cbuffer=true branch=true`,
+  `vulkan=init=1 lavapipe=true`,
+  `vulkan_pipelines=graphics=0 graphics_const=0 compute=0 dispatch=0`,
+  `spirv=vertex_magic=7230203 words=29 fragment_words=52 kernel_words=35`
+  -> `PHASE13_VK_BACKEND_PASS`. Host suite 59/59; easyos `p13` and
+  `vector_text` still PASS, `run_ring3.sh` PASS.

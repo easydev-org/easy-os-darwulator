@@ -13,7 +13,7 @@ printf '%s\n' "$out"
 want="$(cat <<'EXP'
 spirv=vkShaderModule(vertex):vmain=29,vkShaderModule(fragment):fconst=78
 spirv_vertex=Capability,MemoryModel,EntryPoint,TypeVoid,TypeFunction,Function,Label,Return,FunctionEnd
-spirv_fragment=Capability,MemoryModel,EntryPoint,ExecutionMode,TypeVoid,TypeFloat,TypeVector,TypePointer,Constant,Constant,Constant,Constant,ConstantComposite,TypeFunction,Decorate,Variable,Function,Label,Store,Return,FunctionEnd
+spirv_fragment=Capability,MemoryModel,EntryPoint,ExecutionMode,Decorate,TypeVoid,TypeFloat,TypeVector,TypePointer,Constant,Constant,Constant,Constant,ConstantComposite,TypeFunction,Variable,Function,Label,Store,Return,FunctionEnd
 spirv_header=7230203:10000 bound=15
 indexed=0,255,0,255 ops=vkCmdBeginRenderPass,vkCmdBindPipeline,vkCmdBindVertexBuffers,vkCmdDrawIndexed,vkCmdEndRenderPass,vkQueueSubmit
 depth=0,255,0,255 z=0.25

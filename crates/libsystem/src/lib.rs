@@ -13,6 +13,7 @@ mod libc_extra;
 mod fb_shims;
 mod input_shims;
 mod concurrency_shims;
+mod vulkan_shims;
 pub mod fs_session;
 pub mod fs_shims;
 pub use libc_extra::{init_args, dw_register_image};
@@ -232,5 +233,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.extend(fb_shims::symbol_table());
     t.extend(input_shims::symbol_table());
     t.extend(concurrency_shims::symbol_table());
+    t.extend(vulkan_shims::symbol_table());
     t
 }

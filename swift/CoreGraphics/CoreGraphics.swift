@@ -363,3 +363,15 @@ public func CGMainDisplayID() -> UInt32 { return 1 }
 public func CGDisplayPixelsWide(_ d: UInt32) -> Int { return 1920 }
 public func CGDisplayPixelsHigh(_ d: UInt32) -> Int { return 1080 }
 public struct CGDisplayMode { public var width = 1920; public var height = 1080 }
+
+// ---- real Vulkan backend helpers (libvulkan / lavapipe) ----
+@_silgen_name("dw_vk_init")
+public func _dwVkInit() -> Int32
+@_silgen_name("dw_vk_device_name")
+public func _dwVkDeviceName(_ buf: UnsafeMutablePointer<UInt8>?, _ cap: Int) -> Int32
+@_silgen_name("dw_vk_validate_graphics")
+public func _dwVkValidateGraphics(_ vwords: UnsafePointer<UInt32>?, _ vcount: Int, _ ventry: UnsafePointer<UInt8>?, _ fwords: UnsafePointer<UInt32>?, _ fcount: Int, _ fentry: UnsafePointer<UInt8>?) -> Int32
+@_silgen_name("dw_vk_validate_compute")
+public func _dwVkValidateCompute(_ words: UnsafePointer<UInt32>?, _ count: Int, _ entry: UnsafePointer<UInt8>?) -> Int32
+@_silgen_name("dw_vk_dispatch_compute")
+public func _dwVkDispatchCompute(_ words: UnsafePointer<UInt32>?, _ count: Int, _ entry: UnsafePointer<UInt8>?) -> Int32
