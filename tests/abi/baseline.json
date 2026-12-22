@@ -39723,6 +39723,15 @@
     "spirvSummary"
    ]
   },
+  "s:5Metal22MTLRenderPipelineStateC14renderTriangle5width6heightSays5UInt8VGSgSi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func renderTriangle(width: Int, height: Int) -> [UInt8]?",
+   "title": [
+    "MTLRenderPipelineState",
+    "renderTriangle(width:height:)"
+   ]
+  },
   "s:5Metal22MTLRenderPipelineStateC5labelSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -39801,6 +39810,15 @@
    "title": [
     "MTLComputePipelineState",
     "spirvWordCount"
+   ]
+  },
+  "s:5Metal23MTLComputePipelineStateC16dispatchOnVulkanSbyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dispatchOnVulkan() -> Bool",
+   "title": [
+    "MTLComputePipelineState",
+    "dispatchOnVulkan()"
    ]
   },
   "s:5Metal23MTLComputePipelineStateC29maxTotalThreadsPerThreadgroupSivp": {

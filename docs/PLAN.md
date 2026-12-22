@@ -1149,3 +1149,69 @@ verifiable at every step.
   row/column rendering with data; `ShareLink` share sheet; gesture-driven
   pointer routing from NSView events; `NSHostingView` layout/invalidation
   integration.
+
+## P20 — Metal → Vulkan real rendering + MSL compiler v2 (DONE, core)
+
+### P20.1 Real Vulkan renderer with readback (`crates/libsystem/src/vulkan_shims.rs`)
+- `dw_vk_render_triangle(width, height, r, g, b, a, out, out_len)`:
+  through the loaded host `libvulkan.so.1` (lavapipe/llvmpipe) it creates a real
+  `VkImage` (R8G8B8A8_UNORM, COLOR_ATTACHMENT|TRANSFER_SRC, OPTIMAL tiling),
+  binds device-local memory, an image view, a host-visible vertex buffer
+  (3 NDC vertices, stride 16, R32G32B32A32_SFLOAT attribute location 0), a
+  staging readback buffer, a `VkRenderPass` (CLEAR+STORE, COLOR_ATTACHMENT
+  initial layout, COLOR_ATTACHMENT_OPTIMAL final layout), a
+  `VkPipelineLayout`, hand-emitted SPIR-V vertex (pass-through `gl_Position =
+  pos`) and fragment (constant vec4) modules (both validated with
+  `spirv-val`), a `VkGraphicsPipeline` with **static** viewport/scissor state
+  (no dynamic states), `VkFramebuffer`, command pool + command buffer,
+  `vkCmdBeginRenderPass` → `vkCmdBindPipeline` → `vkCmdBindVertexBuffers` →
+  `vkCmdDraw(3)` → `vkCmdEndRenderPass`, an image memory barrier
+  (COLOR_ATTACHMENT_OUTPUT → TRANSFER, layout COLOR_ATTACHMENT_OPTIMAL →
+  TRANSFER_SRC_OPTIMAL), `vkCmdCopyImageToBuffer`, queue submit + wait idle,
+  maps the staging buffer and copies RGBA8 pixels to `out`; all objects are
+  destroyed. Returns negative error codes on any step and a clean
+  "unavailable" signal when no Vulkan device exists.
+- `dw_vk_dispatch_compute` (real `vkCreateComputePipelines` + `vkCmdDispatch`),
+  `dw_vk_validate_graphics` / `dw_vk_validate_compute` (real pipeline
+  creation against the device) continue to back the SPIR-V validation tests.
+- Debug-only `DW_VK_DEBUG`/`DW_VK_DUMP` prints were removed before commit.
+
+### P20.2 Metal Swift layer (`swift/Metal/MetalV2.swift`, new)
+- `_dwVkRenderTriangle(width:height:color:)` bridges to `dw_vk_render_triangle`
+  and returns RGBA8 pixels (nil when Vulkan is absent).
+- `MTLRenderPipelineState.renderTriangle(width:height:)`: evaluates the
+  pipeline fragment function's `return float4(...)` components (constants or
+  arithmetic expressions via the MSL AST) and renders through Vulkan.
+- `MTLComputePipelineState.dispatchOnVulkan()`: dispatches the kernel's
+  emitted SPIR-V on the real Vulkan device.
+- MSL compiler v2: `_MSLExpr` (`number`/`ident`/`swizzle`/`component`/
+  `binary`/`call`), `_MSLStatement` (`returnExpr`/`assign`/`discard`),
+  `_MSLFunctionAST`, `_DWParseMSLAST` (top-level vertex/fragment/kernel
+  scanner, parameter extraction with `[[...]]` attribute stripping, statement
+  splitting, expression parser), `_DWMSLEval` (`+ - * /`, `min/max/abs/floor/
+  fract/mix/clamp`, dotted identifiers like `in.color.r`).
+- `Metal.swift`: `_evalFragColor` now evaluates arithmetic fragment
+  expressions (dot-qualified identifiers + operators) through the MSL AST, so
+  the software rasterizer agrees with the Vulkan path (`gradFrag` on a
+  white vertex colour gives (191,128,255,255)).
+
+### P20.3 Tests (DONE)
+- `tests/metal/p20.swift` + `run_p20.sh` → `PHASE20_METAL_VK_PASS`:
+  MSL AST parse (3 functions, grad params `in,u`), arithmetic eval true,
+  constant eval 1.0, real Vulkan render `center=64,128,255,255
+  corner=0,0,0,255`, compute dispatch true, software rasterizer
+  `pixel=191,128,255,255`. With `DW_P20_NO_VK=1` the Vulkan lines report
+  `unavailable` and the software path still renders (easyos QEMU has no GPU
+  device) — the guest runs with this flag and the host comparison matches.
+- Host: 65/65. `EASYOS_TESTS=1`: 67/67 (easyos matrix 48/48 incl. `p20`,
+  ring3 PASS). ABI baseline regenerated.
+
+### P20 remaining
+- Full MSL → SPIR-V compiler (only simple passthrough/constant modules are
+  emitted; arithmetic fragments evaluate in Swift and on the software
+  rasterizer, not yet compiled to SPIR-V), vertex buffer/descriptor-set
+  resource binding in `dw_vk_render_triangle` (currently a fixed stride-16
+  position attribute), texture sampling/render-to-texture across Vulkan,
+  depth/blend state mapping, `MTLBlitCommandEncoder` Vulkan path, compute
+  buffer binding + readback on Vulkan, `CAMetalLayer`/`MTKView` framebuffer
+  present, Vulkan on easyos (no lavapipe in QEMU; software fallback used).

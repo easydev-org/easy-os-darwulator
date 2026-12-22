@@ -1238,10 +1238,18 @@ private func _evalFragColor(_ frag: _DWShaderInfo?, _ vc: (Float, Float, Float, 
                 let s = comps[idx]
                 if let f = _dwParseFloat(s) { return f }
                 let l = s.lowercased()
-                if l == "color.r" || l == "color.x" { return vc.0 }
-                if l == "color.g" || l == "color.y" { return vc.1 }
-                if l == "color.b" || l == "color.z" { return vc.2 }
-                if l == "color.a" || l == "color.w" { return vc.3 }
+                if l == "color.r" || l == "color.x" || l == "in.color.r" { return vc.0 }
+                if l == "color.g" || l == "color.y" || l == "in.color.g" { return vc.1 }
+                if l == "color.b" || l == "color.z" || l == "in.color.b" { return vc.2 }
+                if l == "color.a" || l == "color.w" || l == "in.color.a" { return vc.3 }
+                // General arithmetic expression: evaluate with the MSL AST.
+                let env: [String: Float] = ["color.r": vc.0, "color.g": vc.1, "color.b": vc.2, "color.a": vc.3,
+                                            "color.x": vc.0, "color.y": vc.1, "color.z": vc.2, "color.w": vc.3,
+                                            "in.color.r": vc.0, "in.color.g": vc.1, "in.color.b": vc.2, "in.color.a": vc.3,
+                                            "r": vc.0, "g": vc.1, "b": vc.2, "a": vc.3]
+                if s.contains("+") || s.contains("*") || s.contains("-") || s.contains("/") || s.contains("(") {
+                    return _DWMSLEval(_mslParseExprString(s), env)
+                }
                 return fallback
             }
             r = ev(0, fallback: vc.0); g = ev(1, fallback: vc.1); b = ev(2, fallback: vc.2); a = ev(3, fallback: vc.3)
