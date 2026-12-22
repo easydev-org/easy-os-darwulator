@@ -132,7 +132,11 @@ struct App {
         let ud = NSUserDefaults.standardUserDefaults()
         ud.setString(NSString(utf8String: "user"), NSString(utf8String: "alice"))
         ud.setInteger(NSString(utf8String: "count"), 42)
-        print("ud=\(ud.synchronize()) \(String(cString: ud.string(NSString(utf8String: "user"))!.utf8String()!)) \(ud.integer(NSString(utf8String: "count")))")
+        let udPath = "/tmp/dw_foundation_defaults.plist"
+        let saved = ud.synchronizeToPath(UnsafePointer(dw_strdup(udPath)!))
+        let ud2 = NSUserDefaults()
+        let loaded = ud2.loadFromPath(UnsafePointer(dw_strdup(udPath)!))
+        print("ud=\(saved) \(loaded) \(String(cString: ud2.string(NSString(utf8String: "user"))!.utf8String()!)) \(ud2.integer(NSString(utf8String: "count")))")
 
         // ---- NSNotificationCenter ----
         let nc = NSNotificationCenter.defaultCenter()

@@ -839,12 +839,11 @@ public func dw_foundation_timer_fire(_ timer: UnsafeMutableRawPointer?, _ info: 
     }
 }
 
-// UserDefaults: JSON-backed key/value store persisted at a path.
+// UserDefaults: XML-plist backed key/value store (persisted to a file).
 @objc(NSUserDefaults)
 public class NSUserDefaults: NSObject {
     private static let _standard: NSUserDefaults? = NSUserDefaults()
     var values: NSDictionary = NSDictionary()
-    var path: UnsafePointer<CChar>?
 
     @objc public override init() {
         super.init()
@@ -856,17 +855,51 @@ public class NSUserDefaults: NSObject {
 
     @objc public func setString(_ key: NSString, _ value: NSString) { values.setObject(value, forKey: key) }
     @objc public func setInteger(_ key: NSString, _ value: Int64) {
-        // store as string to keep implementation simple
         var buf = [CChar](repeating: 0, count: 32)
         let s = String(value)
         _ = s.withCString { cs in dw_memcpy(UnsafeMutableRawPointer(mutating: buf), cs, s.utf8.count + 1) }
         values.setObject(NSString(utf8String: buf), forKey: key)
     }
-    @objc public func string(_ key: NSString) -> NSString? { return values.objectForKey(key) as? NSString }
+    @objc public func string(_ key: NSString) -> NSString? {
+        // Only return NSString values (never other object types).
+        guard let v = CFDictionaryGetValue(values.cfValue(), key.cfValue()) else { return nil }
+        if CFGetTypeID(v) == CF_TYPE_STRING { return values.stringForKey(key) }
+        return nil
+    }
     @objc public func integer(_ key: NSString) -> Int64 {
-        return Int64(dw_foundation_json_dict_strfield(values.cfValue(), key.utf8String()))
+        return dw_foundation_json_dict_strfield(values.cfValue(), key.utf8String())
     }
     @objc public func removeObject(_ key: NSString) { values.removeObjectForKey(key) }
+
+    /// Persist the defaults dictionary as an XML property list at `path`.
+    @objc public func synchronizeToPath(_ path: UnsafePointer<CChar>?) -> Int32 {
+        guard let root = values.cfValue() else { return 0 }
+        guard let data = CFPropertyListCreateData(nil, root, 0, 0, nil) else { return 0 }
+        let len = CFDataGetLength(data)
+        let ok: Int32 = dw_fs_write_file(path, CFDataGetBytePtr(data), len) == 0 ? 1 : 0
+        CFRelease(data)
+        return ok
+    }
+
+    /// Load a previously saved XML property-list defaults file.
+    @objc public func loadFromPath(_ path: UnsafePointer<CChar>?) -> Int32 {
+        var len = 0
+        guard let p = dw_fs_read_file(path, &len) else { return 0 }
+        let data = CFDataCreate(nil, p.assumingMemoryBound(to: UInt8.self), len)
+        dw_fs_free(p)
+        guard let data else { return 0 }
+        let root = CFPropertyListCreateWithData(nil, data, 0, nil, nil)
+        CFRelease(data)
+        guard let root else { return 0 }
+        if CFGetTypeID(root) == CF_TYPE_DICTIONARY {
+            values = wrapCF(root) as! NSDictionary
+            CFRelease(root)
+            return 1
+        }
+        CFRelease(root)
+        return 0
+    }
+
     @objc public func synchronize() -> Int32 { return 1 }
 }
 
