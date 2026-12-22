@@ -9,66 +9,47 @@ extern "C" {
     fn free(p: *mut u8);
 }
 
-core::arch::global_asm!(
-    ".text",
-    ".globl dw_cf_format_tramp",
-    "dw_cf_format_tramp:",
-    "push rbp",
-    "mov rbp, rsp",
-    "sub rsp, 240",
-    "mov [rsp+32], rdi",
-    "mov [rsp+40], rsi",
-    "mov [rsp+48], rdx",
-    "mov [rsp+56], rcx",
-    "mov [rsp+64], r8",
-    "mov [rsp+72], r9",
-    "test al, al",
-    "jz 9f",
-    "movaps [rsp+80], xmm0",
-    "movaps [rsp+96], xmm1",
-    "movaps [rsp+112], xmm2",
-    "movaps [rsp+128], xmm3",
-    "movaps [rsp+144], xmm4",
-    "movaps [rsp+160], xmm5",
-    "movaps [rsp+176], xmm6",
-    "movaps [rsp+192], xmm7",
-    "9:",
-    "mov dword ptr [rsp], 8*3",
-    "mov dword ptr [rsp+4], 176",
-    "lea rax, [rbp+16]",
-    "mov [rsp+8], rax",
-    "lea rax, [rsp+32]",
-    "mov [rsp+16], rax",
-    "mov rdi, [rsp+32]",
-    "mov rsi, [rsp+40]",
-    "mov rdx, [rsp+48]",
-    "mov rcx, rsp",
-    "call dw_cf_format_impl",
-    "mov rsp, rbp",
-    "pop rbp",
-    "ret",
-);
+/// Darwin: CFStringRef CFStringCreateWithFormatAndArguments(CFAllocatorRef alloc,
+/// CFDictionaryRef formatOptions, CFStringRef format, va_list arguments).
+#[no_mangle] pub unsafe extern "C" fn CFStringCreateWithFormatAndArguments(
+    _alloc: *const c_void, _opts: *const c_void, format: *const c_void, va: *mut c_void,
+) -> *mut c_void {
+    let Some(fmt) = str_bytes(format) else { return str_obj(Vec::new()); };
+    let mut f = fmt; f.push(0);
+    str_obj(format_va(&f, va))
+}
 
-extern "C" { pub fn dw_cf_format_tramp(); }
-
-#[no_mangle] pub unsafe extern "C" fn dw_cf_format_impl(fmt: *const u8, locale: *const c_void, _dict: *const c_void, va: *mut c_void) -> *mut c_void {
-    let _ = locale;
+fn format_va(fmt: &[u8], va: *mut c_void) -> Vec<u8> {
+    if va.is_null() { return fmt[..fmt.len().saturating_sub(1)].to_vec(); }
     let mut copy = [0u8; 24];
-    core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24);
+    unsafe { core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24); }
     let mut cap = 256usize;
     loop {
-        let p = malloc(cap);
-        if p.is_null() { return str_obj(Vec::new()); }
-        let n = vsnprintf(p, cap, fmt, copy.as_mut_ptr() as *mut c_void);
+        let p = unsafe { malloc(cap) };
+        if p.is_null() { return Vec::new(); }
+        let n = unsafe { vsnprintf(p, cap, fmt.as_ptr(), copy.as_mut_ptr() as *mut c_void) };
         if n >= 0 && (n as usize) < cap {
-            let v = core::slice::from_raw_parts(p, n as usize).to_vec();
-            free(p);
-            return str_obj(v);
+            let v = unsafe { core::slice::from_raw_parts(p, n as usize) }.to_vec();
+            unsafe { free(p); }
+            return v;
         }
-        free(p);
-        if n < 0 { return str_obj(Vec::new()); }
+        unsafe { free(p); }
+        if n < 0 { return Vec::new(); }
         cap = (n as usize) + 1;
     }
+}
+
+/// Darwin: void CFStringAppendFormatAndArguments(CFMutableStringRef str,
+/// CFDictionaryRef formatOptions, CFStringRef format, va_list arguments).
+#[no_mangle] pub unsafe extern "C" fn CFStringAppendFormatAndArguments(
+    s: *const c_void, _opts: *const c_void, format: *const c_void, va: *mut c_void,
+) {
+    let Some(fmt) = str_bytes(format) else { return; };
+    let mut f = fmt; f.push(0);
+    let v = format_va(&f, va);
+    let sf = str_obj(v);
+    crate::CFStringAppend(s, sf);
+    crate::CFRelease(sf);
 }
 
 // ---- CFURL ---------------------------------------------------------------
@@ -210,10 +191,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFURLCreateWithString, CFURLCopyFileSystemPath, CFURLGetFileSystemRepresentation,
         CFURLCopyLastPathComponent, CFURLCopyPathExtension, CFURLGetString,
         CFURLCopyAbsoluteURL, CFURLCreateCopyAppendingPathComponent,
-        dw_cf_format_impl,
+        CFStringCreateWithFormatAndArguments, CFStringAppendFormatAndArguments,
     );
-    t.push(("_CFStringCreateWithFormat", dw_cf_format_tramp as *const () as usize));
-    t.push(("_CFStringCreateWithFormatAndArguments", dw_cf_format_impl as *const () as usize));
     t.push(("_CFURLCopyPath", CFURLCopyFileSystemPath as *const () as usize));
     t
 }
