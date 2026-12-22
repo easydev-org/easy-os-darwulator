@@ -2761,3 +2761,136 @@ public struct DateInterval: Comparable, Hashable, Codable, Sendable {
         hasher.combine(start); hasher.combine(duration)
     }
 }
+
+// ---- NSDateComponents / NSCalendar (ObjC surface over the value types) ----
+
+@objc(NSDateComponents)
+public class NSDateComponents: NSObject {
+    public var year: Int? = nil
+    public var month: Int? = nil
+    public var day: Int? = nil
+    public var hour: Int? = nil
+    public var minute: Int? = nil
+    public var second: Int? = nil
+    public var weekday: Int? = nil
+    public var weekOfYear: Int? = nil
+
+    @objc public override init() { super.init() }
+
+    @objc public func setYear(_ v: Int) { year = v }
+    @objc public func setMonth(_ v: Int) { month = v }
+    @objc public func setDay(_ v: Int) { day = v }
+    @objc public func setHour(_ v: Int) { hour = v }
+    @objc public func setMinute(_ v: Int) { minute = v }
+    @objc public func setSecond(_ v: Int) { second = v }
+    @objc public func setWeekday(_ v: Int) { weekday = v }
+    @objc public func setWeekOfYear(_ v: Int) { weekOfYear = v }
+
+    @objc public func getYear() -> Int { year ?? 0 }
+    @objc public func getMonth() -> Int { month ?? 0 }
+    @objc public func getDay() -> Int { day ?? 0 }
+    @objc public func getHour() -> Int { hour ?? 0 }
+    @objc public func getMinute() -> Int { minute ?? 0 }
+    @objc public func getSecond() -> Int { second ?? 0 }
+    @objc public func getWeekday() -> Int { weekday ?? 0 }
+    @objc public func getWeekOfYear() -> Int { weekOfYear ?? 0 }
+
+    public func toValue() -> Calendar.DateComponents {
+        return Calendar.DateComponents(year: year, month: month, day: day, hour: hour,
+                                       minute: minute, second: second, weekday: weekday)
+    }
+    public init(from v: Calendar.DateComponents) {
+        super.init()
+        year = v.year; month = v.month; day = v.day
+        hour = v.hour; minute = v.minute; second = v.second; weekday = v.weekday
+    }
+}
+
+@objc(NSCalendar)
+public class NSCalendar: NSObject {
+    private static let _current: NSCalendar? = NSCalendar(identifier: "gregorian")
+    public var calendar: Calendar
+
+    public init(identifier: String) {
+        self.calendar = Calendar(identifier: identifier)
+        super.init()
+    }
+    @objc public override init() {
+        self.calendar = Calendar(identifier: "gregorian")
+        super.init()
+    }
+    @objc public class func currentCalendar() -> NSCalendar { return _current! }
+    @objc public class func calendarWithIdentifier(_ id: UnsafePointer<CChar>?) -> NSCalendar {
+        return NSCalendar(identifier: id == nil ? "gregorian" : String(cString: id!))
+    }
+    @objc public func setTimeZoneOffset(_ seconds: Int) {
+        calendar.timeZone = TimeZone(secondsFromGMT: seconds)
+    }
+    @objc public func timeZoneOffset() -> Int { return calendar.timeZone.secondsFromGMT }
+    @objc public func setFirstWeekday(_ d: Int) { calendar.firstWeekday = d }
+    @objc public func firstWeekday() -> Int { return calendar.firstWeekday }
+
+    /// `components(_:from:)` — unit mask bits: 0x02 era, 0x04 year, 0x08 month,
+    /// 0x10 day, 0x20 hour, 0x40 minute, 0x80 second, 0x200 weekday, 0x1000 weekOfYear.
+    @objc public func components(_ unitFlags: UInt, from date: NSDate) -> NSDateComponents {
+        var set: Set<Calendar.Component> = []
+        if unitFlags & 0x04 != 0 { set.insert(.year) }
+        if unitFlags & 0x08 != 0 { set.insert(.month) }
+        if unitFlags & 0x10 != 0 { set.insert(.day) }
+        if unitFlags & 0x20 != 0 { set.insert(.hour) }
+        if unitFlags & 0x40 != 0 { set.insert(.minute) }
+        if unitFlags & 0x80 != 0 { set.insert(.second) }
+        if unitFlags & 0x200 != 0 { set.insert(.weekday) }
+        let v = calendar.dateComponents(set, from: Date(date))
+        let c = NSDateComponents(from: v)
+        if unitFlags & 0x1000 != 0 {
+            // week of year (US: week containing Jan 1 is week 1)
+            let yStart = dw_epoch_from_civil(Int32(v.year ?? 1970), 1, 1, 0, 0, 0)
+            let doy = Int((date.timeIntervalSince1970() + Double(calendar.timeZone.secondsFromGMT) - yStart) / 86400)
+            var raw = [Int32](repeating: 0, count: 7)
+            dw_time_components(yStart, &raw)
+            c.weekOfYear = (doy + Int(raw[6])) / 7 + 1
+        }
+        return c
+    }
+
+    @objc public func date(from components: NSDateComponents) -> NSDate? {
+        guard let d = calendar.date(from: components.toValue()) else { return nil }
+        return NSDate(timeIntervalSince1970: d.timeIntervalSince1970)
+    }
+
+    @objc public func date(byAdding components: NSDateComponents, to date: NSDate) -> NSDate? {
+        guard let d = calendar.date(byAdding: components.toValue(), to: Date(date)) else { return nil }
+        return NSDate(timeIntervalSince1970: d.timeIntervalSince1970)
+    }
+
+    @objc public func isDate(_ a: NSDate, inSameDayAs b: NSDate) -> Int32 {
+        return calendar.isDate(Date(a), inSameDayAs: Date(b)) ? 1 : 0
+    }
+
+    @objc public func rangeOfUnit(_ unit: UInt, inUnit larger: UInt, for date: NSDate) -> Int32 {
+        // Only day-in-month / day-in-year supported.
+        let d = Date(date)
+        let comps = calendar.dateComponents([.year, .month, .day], from: d)
+        if unit == 0x10 && larger == 0x08 { // NSDayCalendarUnit in NSMonthCalendarUnit
+            return Int32(daysInMonth(year: comps.year ?? 1970, month: comps.month ?? 1))
+        }
+        if unit == 0x10 && larger == 0x04 { // day in year
+            let y = comps.year ?? 1970
+            let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0
+            return leap ? 366 : 365
+        }
+        return 0
+    }
+
+    private func daysInMonth(year: Int, month: Int) -> Int {
+        switch month {
+        case 1, 3, 5, 7, 8, 10, 12: return 31
+        case 4, 6, 9, 11: return 30
+        case 2:
+            let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+            return leap ? 29 : 28
+        default: return 0
+        }
+    }
+}
