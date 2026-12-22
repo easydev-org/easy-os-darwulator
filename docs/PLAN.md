@@ -1057,3 +1057,95 @@ verifiable at every step.
   intrinsic distribution refinements, `NSTrackingArea` mouse-enter/exit
   dispatch, `NSPrintOperation`, `NSColorPanel`, `NSSpellChecker`,
   `NSAnimationContext`, `NSAccessibility` protocol bridging.
+
+## P19 — SwiftUI engine v2 (DONE, core)
+
+### P19.1 New SwiftUI surface (`swift/SwiftUI/SwiftUIV2.swift`, new)
+- Gestures: `DragGesture` (`Value` with start/location/translation/
+  predictedEnd, `onChanged`/`onEnded`/`updating`, `_DragGestureModifier`),
+  `TapGesture`/`_TapGestureModifier`, `LongPressGesture`, `MagnificationGesture`,
+  `RotationGesture`, `ExclusiveGesture`, `SimultaneousGesture`,
+  `SequenceGesture`, `SpatialTapGesture`, `AnyGesture`, `EmptyGesture`;
+  `View.gesture(_:)`, `highPriorityGesture`, `simultaneousGesture`,
+  `onHover(perform:)`, `onLongPressGesture(...)`, `focused`, `keyboardShortcut`,
+  `submitLabel`, `onSubmit`.
+- Menus/trees: `Menu` (title or label, `menuBuilder`), `MenuButton`,
+  `LabeledContent`, `ShareLink` (items/label), `DisclosureGroup`
+  (isExpanded binding, toggle), `OutlineGroup` (recursive flatten with
+  `outlineLevel`), `Table` + `TableColumn`, `contextMenu`, `popover`,
+  `confirmationDialog`, `toolbar`/`ToolbarItem`/`ToolbarItemGroup` +
+  `ToolbarItemPlacement`, `searchable`, `refreshable`, `task`,
+  `safeAreaInset`, `ignoresSafeArea`, `coordinateSpace`, `scrollPosition`,
+  `scrollTargetBehavior`, `containerRelativeFrame`, `visualEffect`,
+  `blendMode`, `compositingGroup`, `drawingGroup`, `mask`, `redacted`,
+  `privacySensitive`, `preferredColorScheme`, `dynamicTypeSize`,
+  accessibility modifiers, `inspector`, `fileImporter`/`fileExporter`,
+  `onDrop`/`onDrag`, text style modifiers (tracking/kerning/lineSpacing/
+  baselineOffset/truncationMode/minimumScaleFactor/monospacedDigit/textCase).
+- Views: `ViewThatFits` (natural-size probing against available proposal),
+  `AsyncImage` (phase content), `TimelineView` (schedule/date/content),
+  `PhaseAnimator`, `KeyframeAnimator` + keyframe tracks, `NSItemProvider`.
+- Layout: `Layout.callAsFunction(@ViewBuilder content:)` so any custom `Layout`
+  can be used as `MyLayout { ... }`; `LayoutSubviews` is a
+  `RandomAccessCollection`; `_LayoutContainer` now drives arbitrary
+  `Layout` conformances via stored `layoutSize`/`layoutPlace` closures
+  (`makeCache`/`sizeThatFits`/`placeSubviews`), replacing the previous
+  VStack/HStack-only special cases.
+- Navigation/scenes: `NavigationPath` (typed elements, append/removeLast,
+  count/isEmpty), `Tab` view builder (`value`, label/content) and
+  `TabView(selection: Binding<String>)` selecting the matching `Tab` content,
+  `Window` scene (id), `WindowGroup(for:)`, `DocumentGroup`, `Commands`,
+  `CommandGroup`, `CommandMenu`, `CommandGroupPlacement`, `OpenWindowAction`,
+  `OpenURLAction`, `DismissAction`.
+- AppKit bridge: `NSViewRepresentable` (+Context/Coordinator),
+  `NSViewControllerRepresentable`, `_ViewRepresentableWrapper`,
+  `View.background(_ representable:)`/`overlay(_ representable:)`,
+  `NSHostingView<Content: View>` (hosts a SwiftUI view in AppKit, renders via
+  `_SwiftUIRenderer` in `draw`), `NSHostingController` (`sizeThatFits(in:)`),
+  `NSApplicationDelegateAdaptor`.
+- Environment: `EnvironmentValues.openWindowHandler`, `openURLHandler`,
+  `dismissHandler`, `preferredColorScheme`, `dynamicTypeSize`;
+  `_ModifiedView._makeNode` applies `preferredColorScheme`/`dynamicTypeSize`
+  to the body-evaluation environment so `@Environment` reads them.
+
+### P19.2 Renderer support (DONE)
+- `_v2Measure`/`_v2Draw` for Menu, LabeledContent, ShareLink,
+  DisclosureGroup, OutlineGroup, PhaseAnimator/KeyframeAnimator,
+  ViewRepresentable, Tab/ToolbarItem, Table, AsyncImage, TimelineView.
+- `_drawP19Modifier` handles drag (synthetic start/change/end sequence
+  invoking the user's `onChanged`/`onEnded`), hover, long-press, magnify/
+  rotate, contextMenu (records items), toolbar, searchable, safeAreaInset
+  (lays out inset content at the edge), popover, confirmationDialog,
+  preferredColorScheme, dynamicTypeSize, redacted/privacySensitive (draws
+  placeholder bars / dark blocks), blendMode, mask, accessibility/shortcut
+  bookkeeping.
+- `_RenderStats` extended: gestureKinds, dragEvents, contextMenus,
+  contextMenuItems, toolbarItems, searchText, safeAreaInsets, popovers,
+  accessibilityLabels, shortcuts, truncationModes, transitionProgress.
+- `_Env` gained `redacted`/`privacySensitive`; `_draw` Text honors them.
+- `_flatten`/`_measure`/`_draw`/`_swDouble`/`_swCGColor`/`_labelText`
+  promoted to module-internal for the new renderer extension file.
+
+### P19.3 Tests (DONE)
+- `tests/ui/p19.swift` + `run_p19.sh` -> `PHASE19_SWIFTUI_V2_PASS`:
+  gestures kinds + drag events, context menu items, toolbar/search/safe-area/
+  popover counters, ViewThatFits picks narrow at 70pt and wide at 300pt,
+  custom Layout placement pixels, Menu/DisclosureGroup/OutlineGroup (A,A1,A2,B)/
+  TimelineView/Table/ShareLink/AsyncImage texts, redacted/privacy rendering,
+  accessibility label + shortcut, preferredColorScheme environment -> dark,
+  NSHostingView ink, NSViewRepresentable overlay, NavigationPath count,
+  WindowGroup(title) + TabView string selection renders TabA.
+- Host: 64/64. `EASYOS_TESTS=1`: 66/66 (easyos matrix 47/47 incl. `p19`,
+  ring3 PASS). ABI baseline regenerated.
+
+### P19 remaining
+- Real proposal/ideal/min/max negotiation and alignment guides, layout
+  priority effect, `Grid` track sizing refinements, Lazy grid column specs;
+  dependency graph for `@State`/`@Observable` fine-grained invalidation;
+  real animation tweening and transition insert/remove (progress recorded,
+  frames not interpolated), `matchedGeometryEffect`; `NavigationStack(path:)`
+  typed path binding (NavigationPath append/removeLast works standalone),
+  three-column split view; `DocumentGroup` real document handling; `Table`
+  row/column rendering with data; `ShareLink` share sheet; gesture-driven
+  pointer routing from NSView events; `NSHostingView` layout/invalidation
+  integration.

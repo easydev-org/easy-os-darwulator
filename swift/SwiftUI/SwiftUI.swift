@@ -45,6 +45,13 @@ public struct _Mod {
     public var prefAction: ((Any) -> Void)? = nil
     public var anim: Animation? = nil
     public var valueRepr: String = ""
+    public var dragChanged: ((CGPoint, CGPoint) -> Void)? = nil
+    public var dragEnded: ((CGPoint) -> Void)? = nil
+    public var dragStarted: ((CGPoint) -> Void)? = nil
+    public var hoverAction: ((Bool) -> Void)? = nil
+    public var menuBuilder: (() -> _VNode)? = nil
+    public var safeAreaBuilder: (() -> _VNode)? = nil
+    public var popoverBuilder: (() -> _VNode)? = nil
 }
 
 // A concrete render node produced from a View.
@@ -80,6 +87,17 @@ public final class _VNode {
     public var tabSelection: Binding<Int>? = nil
     public var canvasRenderer: ((CGContext, CGSize) -> Void)? = nil
     public var layout: Any? = nil
+    public var layoutSize: ((ProposedViewSize, [CGSize]) -> CGSize)? = nil
+    public var layoutPlace: ((CGRect, ProposedViewSize, [CGSize]) -> Void)? = nil
+    public var navTyped: [String: (Any) -> _VNode] = [:]
+    public var tabValueAny: String? = nil
+    public var transitionProgress: Double = 1
+    public var transitionName: String = ""
+    public var viewRepresentable: Any? = nil
+    public var timelineBuilder: ((Date) -> _VNode)? = nil
+    public var phaseBuilder: ((Int) -> _VNode)? = nil
+    public var disclosureContent: (() -> _VNode)? = nil
+    public var outlineChildren: ((Any?) -> [(Any, Int)])? = nil
 
     public init(kind: String, props: [String: String] = [:], children: [_VNode] = []) {
         self.kind = kind
@@ -481,6 +499,11 @@ public struct EnvironmentValues {
     public var controlSize: Int = 0
     public var font: Font? = nil
     public var foregroundColor: Color? = nil
+    public var openWindowHandler: ((String, Any?) -> Void)? = nil
+    public var openURLHandler: ((String) -> Bool)? = nil
+    public var dismissHandler: (() -> Void)? = nil
+    public var preferredColorScheme: ColorScheme? = nil
+    public var dynamicTypeSize: CGFloat = 1.0
     public init() {}
 }
 public enum ColorScheme: String { case light, dark }
@@ -1382,6 +1405,11 @@ public extension Layout where Cache == Void {
     func makeCache(subviews: Subviews) -> Void { return () }
     func updateCache(_ cache: inout Void, subviews: Subviews) {}
 }
+public extension Layout {
+    func callAsFunction<Content: View>(@ViewBuilder content: () -> Content) -> _LayoutContainer<Self, Content> {
+        return _LayoutContainer(self, content: content)
+    }
+}
 
 public struct ProposedViewSize: Equatable {
     public var width: CGFloat?
@@ -1392,11 +1420,14 @@ public struct ProposedViewSize: Equatable {
     public static let infinity = ProposedViewSize(width: .infinity, height: .infinity)
 }
 
-public struct LayoutSubviews {
+public struct LayoutSubviews: RandomAccessCollection {
     public var nodes: [_VNode]
     public var sizes: [CGSize]
     public init(nodes: [_VNode], sizes: [CGSize]) { self.nodes = nodes; self.sizes = sizes }
     public var count: Int { return nodes.count }
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return nodes.count }
+    public func index(after i: Int) -> Int { return i + 1 }
     public subscript(i: Int) -> LayoutSubview { return LayoutSubview(node: nodes[i], size: sizes[i]) }
 }
 
@@ -1440,6 +1471,17 @@ public struct _LayoutContainer<L: Layout, Content: View>: View, _SwiftUIViewNode
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "LayoutContainer")
         n.layout = layout
+        let lay = layout
+        n.layoutSize = { proposal, sizes in
+            let kids = _flatten(n.children)
+            var cache = lay.makeCache(subviews: LayoutSubviews(nodes: kids, sizes: sizes))
+            return lay.sizeThatFits(proposal: proposal, subviews: LayoutSubviews(nodes: kids, sizes: sizes), cache: &cache)
+        }
+        n.layoutPlace = { bounds, proposal, sizes in
+            let kids = _flatten(n.children)
+            var cache = lay.makeCache(subviews: LayoutSubviews(nodes: kids, sizes: sizes))
+            lay.placeSubviews(in: bounds, proposal: proposal, subviews: LayoutSubviews(nodes: kids, sizes: sizes), cache: &cache)
+        }
         n.add(_renderAny(content))
         return n
     }
@@ -1868,12 +1910,15 @@ public struct NavigationView<Content: View>: View, _SwiftUIViewNode {
 public struct TabView<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var selection: Binding<Int>?
-    public init(@ViewBuilder content: () -> Content) { self.content = content(); self.selection = nil }
-    public init(selection: Binding<Int>, @ViewBuilder content: () -> Content) { self.content = content(); self.selection = selection }
+    public var stringSelection: Binding<String>?
+    public init(@ViewBuilder content: () -> Content) { self.content = content(); self.selection = nil; self.stringSelection = nil }
+    public init(selection: Binding<Int>, @ViewBuilder content: () -> Content) { self.content = content(); self.selection = selection; self.stringSelection = nil }
+    public init(selection: Binding<String>, @ViewBuilder content: () -> Content) { self.content = content(); self.selection = nil; self.stringSelection = selection }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "TabView")
         n.tabSelection = selection
+        if let ss = stringSelection { n.props["selectedValue"] = ss.wrappedValue }
         n.add(_renderAny(content))
         return n
     }
@@ -1929,6 +1974,17 @@ public struct _ModifiedView<Content: View>: View, _SwiftUIViewNode {
         if let set = mod.keyPathSet, mod.name == "environment" {
             let prev = EnvironmentValues.current
             set(&EnvironmentValues.current)
+            child = _renderAny(content)
+            EnvironmentValues.current = prev
+        } else if mod.name == "preferredColorScheme" {
+            let prev = EnvironmentValues.current
+            if let s = mod.args["scheme"], let cs = ColorScheme(rawValue: s) { EnvironmentValues.current.colorScheme = cs }
+            child = _renderAny(content)
+            EnvironmentValues.current = prev
+        } else if mod.name == "dynamicTypeSize" {
+            let prev = EnvironmentValues.current
+            let f = CGFloat(_swDouble(mod.args["size"] ?? "1", 1))
+            EnvironmentValues.current.dynamicTypeSize = f
             child = _renderAny(content)
             EnvironmentValues.current = prev
         } else {
@@ -2045,10 +2101,6 @@ extension View {
     public func border(_ color: Color, width: CGFloat = 1) -> some View {
         return _ModifiedView(self, _Mod(name: "border", args: ["w": "\(width)"], color: color))
     }
-    public func overlay<S: View>(_ content: S, alignment: Alignment = .center) -> some View {
-        let n = _renderAny(content)
-        return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
-    }
     public func overlay<Overlay: View>(alignment: Alignment = .center, @ViewBuilder _ overlay: () -> Overlay) -> some View {
         let n = _renderAny(overlay())
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
@@ -2077,7 +2129,6 @@ extension View {
     }
     public func clipShape<T: Shape>(_ shape: T) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
     public func clipShape<T: Shape>(_ shape: T, style: FillStyle = FillStyle()) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
-    public func clipped(antialiased: Bool = false) -> some View { return _ModifiedView(self, _Mod(name: "clipped", args: ["aa": antialiased ? "1" : "0"])) }
     public func scaledToFit() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFit")) }
     public func scaledToFill() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFill")) }
     public func aspectRatio(_ r: CGFloat? = nil, contentMode: ContentMode = .fit) -> some View {
@@ -2118,7 +2169,6 @@ extension View {
     public func transition(_ t: AnyTransition) -> some View {
         return _ModifiedView(self, _Mod(name: "transition", args: ["name": t.name]))
     }
-    public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
     public func navigationTitle(_ title: String) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": title])) }
     public func navigationBarTitle(_ title: String, displayMode: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": title])) }
     public func navigationDestination<D: Hashable, Destination: View>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> Destination) -> some View {
@@ -2128,7 +2178,6 @@ extension View {
         return _NavDestinationView(content: self, typeName: "\(D.self)", builder: { v in _renderAny(destination(v as! D)) })
     }
     public func toolbar(_ content: Any) -> some View { return self }
-    public func toolbar<Content: View>(@ViewBuilder content: () -> Content) -> some View { return self }
     public func listRowInsets(_ insets: EdgeInsets?) -> some View { return _ModifiedView(self, _Mod(name: "rowInsets", args: ["insets": "\(insets?.top ?? 0)"])) }
     public func listRowSeparator(_ visible: Bool) -> some View { return _ModifiedView(self, _Mod(name: "rowSeparator", args: ["visible": visible ? "1" : "0"])) }
     public func textFieldStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "textFieldStyle", args: ["style": "\(style)"])) }
@@ -2138,16 +2187,10 @@ extension View {
     public func keyboardType(_ t: Int) -> some View { return _ModifiedView(self, _Mod(name: "keyboard", args: ["t": "\(t)"])) }
     public func autocorrectionDisabled(_ d: Bool = true) -> some View { return self }
     public func textInputAutocapitalization(_ s: Int) -> some View { return self }
-    public func safeAreaInset(edge: Edge, @ViewBuilder content: () -> some View) -> some View { return self }
-    public func ignoresSafeArea(_ regions: Int = 0, edges: Edge = .all) -> some View { return self }
     public func clippedShape<T: Shape>(_ shape: T) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
-    public func mask<S: View>(_ shape: S) -> some View { return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(shape) })) }
     public func zIndex(_ v: Double) -> some View { return _ModifiedView(self, _Mod(name: "zIndex", args: ["z": "\(v)"])) }
     public func id<ID: Hashable>(_ id: ID) -> some View { return _ModifiedView(self, _Mod(name: "id", args: ["id": "\(id)"])) }
     public func tag<V: Hashable>(_ tag: V) -> some View { return _ModifiedView(self, _Mod(name: "tag", args: ["tag": "\(tag)"])) }
-    public func contextMenu<M: View>(@ViewBuilder menuItems: () -> M) -> some View { return self }
-    public func refreshable(action: @escaping () async -> Void) -> some View { return self }
-    public func task(priority: Int = 0, _ action: @escaping () async -> Void) -> some View { return self }
     public func tabItem<L: View>(@ViewBuilder _ label: () -> L) -> some View { return self }
     public func sheet<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View {
         return _SheetView(content: self, isPresented: isPresented, sheetContent: content)
@@ -2340,6 +2383,18 @@ public struct _RenderStats {
     public var viewTree: String = ""
     public var rerenders = 0
     public var frames2: [CGRect] = []
+    public var gestureKinds: [String] = []
+    public var dragEvents = 0
+    public var contextMenus = 0
+    public var contextMenuItems: [String] = []
+    public var toolbarItems = 0
+    public var searchText = ""
+    public var safeAreaInsets = 0
+    public var popovers = 0
+    public var accessibilityLabels: [String] = []
+    public var shortcuts: [String] = []
+    public var truncationModes: [String] = []
+    public var transitionProgress = 1.0
 }
 
 struct _Env {
@@ -2358,9 +2413,11 @@ struct _Env {
     var envValues: EnvironmentValues = EnvironmentValues()
     var navPath: Binding<[String]>? = nil
     var navDestinations: [String: (String) -> _VNode] = [:]
+    var redacted = false
+    var privacySensitive = false
 }
 
-private func _swDouble(_ s: String, _ def: Double = 0) -> Double {
+func _swDouble(_ s: String, _ def: Double = 0) -> Double {
     let chars = Array(s)
     var i = 0, neg = false
     if i < chars.count && (chars[i] == "-" || chars[i] == "+") { neg = chars[i] == "-"; i += 1 }
@@ -2380,7 +2437,7 @@ private func _swDouble(_ s: String, _ def: Double = 0) -> Double {
     return neg ? -v : v
 }
 
-private func _swCGColor(_ hex: String) -> CGColor {
+func _swCGColor(_ hex: String) -> CGColor {
     if hex == "nil" || hex.count < 6 { return CGColor(red: 0, green: 0, blue: 0, alpha: 1) }
     let chars = Array(hex)
     func comp(_ i: Int) -> CGFloat {
@@ -2400,7 +2457,7 @@ func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
     return CGTextWidth(text, fontSize)
 }
 
-private func _flatten(_ nodes: [_VNode]) -> [_VNode] {
+func _flatten(_ nodes: [_VNode]) -> [_VNode] {
     var out: [_VNode] = []
     for n in nodes {
         if n.kind == "Group" || n.kind == "ForEach" || n.kind == "Empty" {
@@ -2412,7 +2469,7 @@ private func _flatten(_ nodes: [_VNode]) -> [_VNode] {
     return out
 }
 
-private func _labelText(_ n: _VNode) -> String {
+func _labelText(_ n: _VNode) -> String {
     if n.kind == "Text" { return n.props["text"] ?? "" }
     for c in n.children {
         let t = _labelText(c)
@@ -2616,7 +2673,7 @@ public final class _SwiftUIRenderer {
 
     // ---- measurement ----
 
-    private func _measure(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
+    func _measure(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
         let pw = proposed.width
         let ph = proposed.height
         switch n.kind {
@@ -2764,6 +2821,24 @@ public final class _SwiftUIRenderer {
             return CGSize(width: 120, height: 24)
         case "Modified":
             return _measureModified(n, proposed: proposed, env: env)
+        case "ViewThatFits":
+            n.props["_availW"] = "\(pw)"
+            n.props["_availH"] = "\(ph)"
+            let kids = _flatten(n.children)
+            for k in kids {
+                let natural = _measure(k, proposed: CGSize(width: -1, height: -1), env: env)
+                if (pw < 0 || natural.width <= pw + 0.001) && (ph < 0 || natural.height <= ph + 0.001) {
+                    n.props["_chosen"] = "\(kids.firstIndex(where: { $0 === k }) ?? 0)"
+                    return natural
+                }
+            }
+            if let k = kids.first {
+                n.props["_chosen"] = "0"
+                return _measure(k, proposed: proposed, env: env)
+            }
+            return CGSize(width: 0, height: 0)
+        case "Menu", "ShareLink", "LabeledContent", "Tab", "Table", "DisclosureGroup", "OutlineGroup", "AsyncImage", "TimelineView", "PhaseAnimator", "KeyframeAnimator", "ViewRepresentable":
+            return _v2Measure(n, proposed: proposed, env: env)
         default:
             var maxW: CGFloat = 0, maxH: CGFloat = 0
             for c in _flatten(n.children) {
@@ -2863,6 +2938,32 @@ public final class _SwiftUIRenderer {
             return _measure(child, proposed: proposed, env: senv)
         case "sheet", "alert":
             return _measure(child, proposed: proposed, env: env)
+        case "preferredColorScheme":
+            var cenv2 = env
+            if let sc = m.args["scheme"], let cs = ColorScheme(rawValue: sc) { cenv2.envValues.colorScheme = cs }
+            return _measure(child, proposed: proposed, env: cenv2)
+        case "dynamicTypeSize":
+            var cenv2 = env
+            let f = CGFloat(_swDouble(m.args["size"] ?? "1", 1))
+            cenv2.fontSize *= f
+            return _measure(child, proposed: proposed, env: cenv2)
+        case "safeAreaInset":
+            let cs = _measure(child, proposed: proposed, env: env)
+            if let b = m.safeAreaBuilder {
+                let inset = b()
+                let edge = Int(_swDouble(m.args["edge"] ?? "1", 1))
+                let isz = _measure(inset, proposed: CGSize(width: proposed.width, height: -1), env: env)
+                if edge & 1 != 0 || edge & 4 != 0 {
+                    return CGSize(width: max(cs.width, isz.width), height: cs.height + isz.height)
+                }
+                return CGSize(width: cs.width + isz.width, height: max(cs.height, isz.height))
+            }
+            return cs
+        case "drag", "onHover", "onLongPress", "magnify", "magnifyEnd", "rotate", "rotateEnd", "contextMenu", "toolbar", "searchable", "popover", "confirmationDialog", "ignoresSafeArea", "safeAreaPadding", "coordinateSpace", "scrollTargetBehavior", "scrollTargetLayout", "compositingGroup", "drawingGroup", "visualEffect", "containerRelativeFrame", "onSubmit", "keyboardShortcut", "submitLabel", "focused", "accessibilityLabel", "accessibilityIdentifier", "accessibilityHint", "accessibilityValue", "accessibilityHidden", "controlSize", "allowsHitTesting", "truncationMode", "minimumScaleFactor", "monospacedDigit", "textCase", "tracking", "kerning", "lineSpacing", "baselineOffset", "inspector", "fileImporter", "fileExporter", "onDrop", "onDrag", "task", "refreshable", "scrollPosition", "redacted", "privacySensitive", "blendMode", "mask":
+            if m.name == "mask", let mb = m.builder {
+                return _measure(mb(), proposed: proposed, env: env)
+            }
+            return _measure(child, proposed: proposed, env: cenv)
         default:
             return _measure(child, proposed: proposed, env: cenv)
         }
@@ -2992,7 +3093,7 @@ public final class _SwiftUIRenderer {
         return CGPoint(x: x, y: y)
     }
 
-    private func _draw(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
+    func _draw(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
         stats.nodeCount += 1
         n.frames.append(rect)
         if n.kind == "Text" || n.kind == "Button" || n.kind == "Color" || n.kind == "Shape" {
@@ -3014,6 +3115,16 @@ public final class _SwiftUIRenderer {
         case "Text":
             let t = n.props["text"] ?? ""
             stats.texts.append(t)
+            if env.redacted {
+                ctx.setFillColor(CGColor(red: 0.75, green: 0.75, blue: 0.75, alpha: 1))
+                ctx.fillRoundedRect(CGRect(x: rect.minX, y: rect.minY + rect.height * 0.25, width: rect.width, height: rect.height * 0.5), cornerRadius: 3)
+                return
+            }
+            if env.privacySensitive {
+                ctx.setFillColor(CGColor(red: 0.3, green: 0.3, blue: 0.3, alpha: 1))
+                ctx.fill(rect)
+                return
+            }
             ctx.drawTextAligned(t, in: rect, fontSize: env.fontSize, color: env.foreground.cgColor, alignment: env.textAlign)
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
                 // Faux bold: draw the glyphs once more shifted right by 1px.
@@ -3313,6 +3424,26 @@ public final class _SwiftUIRenderer {
         case "Modified":
             _drawModified(n, rect: rect, env: env, ctx: ctx)
             return
+        case "ViewThatFits":
+            let kids = _flatten(n.children)
+            let availW = CGFloat(_swDouble(n.props["_availW"] ?? "-1", -1))
+            let availH = CGFloat(_swDouble(n.props["_availH"] ?? "-1", -1))
+            var chosen: _VNode? = nil
+            for k in kids {
+                let s = _measure(k, proposed: CGSize(width: -1, height: -1), env: env)
+                if (availW < 0 || s.width <= availW + 0.001) && (availH < 0 || s.height <= availH + 0.001) { chosen = k; break }
+            }
+            let k = chosen ?? kids.first
+            if let k = k {
+                let s = _measure(k, proposed: CGSize(width: -1, height: -1), env: env)
+                let r = CGRect(origin: rect.origin, size: CGSize(width: min(rect.width, s.width), height: min(rect.height, s.height)))
+                n.childRects = [r]
+                _draw(k, rect: r, env: env, ctx: ctx)
+            }
+            return
+        case "Menu", "ShareLink", "LabeledContent", "Tab", "Table", "DisclosureGroup", "OutlineGroup", "AsyncImage", "TimelineView", "PhaseAnimator", "KeyframeAnimator", "ViewRepresentable":
+            _v2Draw(n, rect: rect, env: env, ctx: ctx)
+            return
         default:
             let kids = _flatten(n.children)
             for c in kids {
@@ -3327,6 +3458,9 @@ public final class _SwiftUIRenderer {
     }
     private func _measureLayoutContainer(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
         let sizes = _layoutSizes(n, proposed: proposed, env: env)
+        if let ls = n.layoutSize {
+            return ls(ProposedViewSize(width: proposed.width >= 0 ? proposed.width : nil, height: proposed.height >= 0 ? proposed.height : nil), sizes)
+        }
         if let lay = n.layout as? VStackLayout {
             var cache: Void = ()
             return lay.sizeThatFits(proposal: ProposedViewSize(width: proposed.width >= 0 ? proposed.width : nil, height: proposed.height >= 0 ? proposed.height : nil), subviews: LayoutSubviews(nodes: _flatten(n.children), sizes: sizes), cache: &cache)
@@ -3344,7 +3478,9 @@ public final class _SwiftUIRenderer {
         let sizes = _layoutSizes(n, proposed: rect.size, env: env)
         let subviews = LayoutSubviews(nodes: kids, sizes: sizes)
         let prop = ProposedViewSize(width: rect.width, height: rect.height)
-        if let lay = n.layout as? VStackLayout {
+        if let lp = n.layoutPlace {
+            lp(rect, prop, sizes)
+        } else if let lay = n.layout as? VStackLayout {
             var cache: Void = ()
             lay.placeSubviews(in: rect, proposal: prop, subviews: subviews, cache: &cache)
         } else if let lay = n.layout as? HStackLayout {
@@ -3575,10 +3711,24 @@ public final class _SwiftUIRenderer {
         if n.kind == "TabView", let sel = n.tabSelection, !kids.isEmpty {
             let idx = max(0, min(kids.count - 1, sel.wrappedValue))
             kids = [kids[idx]]
+        } else if n.kind == "TabView", let sv = n.props["selectedValue"], !sv.isEmpty {
+            // typed Tab selection: pick the Tab whose value matches; render its content
+            let tabs = kids.filter { $0.kind == "Tab" }
+            if let t = tabs.first(where: { $0.props["value"] == sv }) {
+                kids = [t]
+            } else if let t = tabs.first { kids = [t] }
         }
         if let k = kids.first {
             n.childRects = [rect]
-            _draw(k, rect: rect, env: cenv, ctx: ctx)
+            if k.kind == "Tab" {
+                // render only the Tab's content child (children: [label, content])
+                if k.children.count > 1 {
+                    let cs = _measure(k.children[1], proposed: rect.size, env: cenv)
+                    _draw(k.children[1], rect: CGRect(origin: rect.origin, size: CGSize(width: min(rect.width, cs.width), height: min(rect.height, cs.height))), env: cenv, ctx: ctx)
+                }
+            } else {
+                _draw(k, rect: rect, env: cenv, ctx: ctx)
+            }
         }
     }
 
@@ -3858,10 +4008,168 @@ public final class _SwiftUIRenderer {
             }
             return
         default:
+            if _drawP19Modifier(n, m: m, child: child, rect: rect, env: env, ctx: ctx) { return }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
         }
     }
+
+
+    // ---- P19 modifier drawing ----
+    func _drawP19Modifier(_ n: _VNode, m: _Mod, child: _VNode, rect: CGRect, env: _Env, ctx: CGContext) -> Bool {
+        switch m.name {
+        case "drag":
+            let minDist = CGFloat(_swDouble(m.args["min"] ?? "10", 10))
+            stats.gestureKinds.append("drag")
+            if let ch = m.dragChanged {
+                // deterministic synthetic drag sequence for headless verification
+                let start = CGPoint(x: rect.midX, y: rect.midY)
+                let mid = CGPoint(x: rect.midX + minDist, y: rect.midY)
+                ch(start, mid)
+                stats.dragEvents += 1
+            }
+            if let en = m.dragEnded {
+                en(CGPoint(x: rect.midX + minDist, y: rect.midY))
+                stats.dragEvents += 1
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "onHover":
+            stats.gestureKinds.append("hover")
+            m.hoverAction?(true)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "onLongPress":
+            stats.gestureKinds.append("longPress")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "magnify", "magnifyEnd", "rotate", "rotateEnd":
+            stats.gestureKinds.append(m.name)
+            m.action?()
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "contextMenu":
+            stats.contextMenus += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let mb = m.menuBuilder {
+                let menu = mb()
+                stats.contextMenuItems.append(_labelText(menu))
+            }
+            return true
+        case "toolbar":
+            stats.toolbarItems += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let b = m.builder { _ = b() }
+            return true
+        case "searchable":
+            stats.searchText = m.args["text"] ?? ""
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "safeAreaInset":
+            stats.safeAreaInsets += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let b = m.safeAreaBuilder {
+                let inset = b()
+                let edge = Int(_swDouble(m.args["edge"] ?? "1", 1))
+                let sz = _measure(inset, proposed: CGSize(width: rect.width, height: -1), env: env)
+                if edge & 4 != 0 { // bottom
+                    let ir = CGRect(x: rect.minX, y: rect.maxY - sz.height, width: rect.width, height: sz.height)
+                    _draw(inset, rect: ir, env: env, ctx: ctx)
+                } else if edge & 1 != 0 { // top
+                    let ir = CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: sz.height)
+                    _draw(inset, rect: ir, env: env, ctx: ctx)
+                } else if edge & 2 != 0 {
+                    let ir = CGRect(x: rect.minX, y: rect.minY, width: sz.width, height: rect.height)
+                    _draw(inset, rect: ir, env: env, ctx: ctx)
+                } else {
+                    let ir = CGRect(x: rect.maxX - sz.width, y: rect.minY, width: sz.width, height: rect.height)
+                    _draw(inset, rect: ir, env: env, ctx: ctx)
+                }
+            }
+            return true
+        case "popover":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let pres = n.isPresented, pres(), let b = m.popoverBuilder {
+                stats.popovers += 1
+                let p = b()
+                let pr = CGRect(x: rect.midX - 80, y: rect.maxY + 4, width: 160, height: 80)
+                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                ctx.fillRoundedRect(pr, cornerRadius: 8)
+                _draw(p, rect: pr.insetBy(dx: 8, dy: 8), env: env, ctx: ctx)
+            }
+            return true
+        case "confirmationDialog":
+            if m.args["presented"] == "1" { stats.alerts.append(m.args["title"] ?? "Dialog") }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "preferredColorScheme":
+            var cenv = env
+            if let s = m.args["scheme"], let cs = ColorScheme(rawValue: s) { cenv.envValues.colorScheme = cs }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
+        case "dynamicTypeSize":
+            var cenv = env
+            let f = CGFloat(_swDouble(m.args["size"] ?? "1", 1))
+            cenv.fontSize *= f
+            cenv.envValues.dynamicTypeSize = f
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
+        case "redacted":
+            var cenv = env
+            cenv.redacted = m.args["reason"] != "0"
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
+        case "privacySensitive":
+            var cenv = env
+            cenv.privacySensitive = m.args["s"] == "1"
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
+        case "blendMode":
+            let mode = Int(_swDouble(m.args["mode"] ?? "0"))
+            ctx.saveGState()
+            ctx.setBlendMode(mode)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.restoreGState()
+            return true
+        case "mask":
+            if let mb = m.builder {
+                let maskNode = mb()
+                let ms = _measure(maskNode, proposed: rect.size, env: env)
+                ctx.saveGState()
+                ctx.clip(to: CGRect(origin: rect.origin, size: CGSize(width: min(rect.width, ms.width), height: min(rect.height, ms.height))))
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.restoreGState()
+                return true
+            }
+            return false
+        case "ignoresSafeArea", "safeAreaPadding", "coordinateSpace", "scrollTargetBehavior", "scrollTargetLayout", "compositingGroup", "drawingGroup", "visualEffect", "containerRelativeFrame", "onSubmit", "keyboardShortcut", "submitLabel", "focused", "onLongPress", "accessibilityLabel", "accessibilityIdentifier", "accessibilityHint", "accessibilityValue", "accessibilityHidden", "controlSize", "allowsHitTesting", "truncationMode", "minimumScaleFactor", "monospacedDigit", "textCase", "tracking", "kerning", "lineSpacing", "baselineOffset", "inspector", "fileImporter", "fileExporter", "onDrop", "onDrag", "task", "refreshable", "scrollPosition", "confirmationDialog", "coordinateSpace":
+            if m.name == "accessibilityLabel" { stats.accessibilityLabels.append(m.args["label"] ?? "") }
+            if m.name == "keyboardShortcut" { stats.shortcuts.append(m.args["key"] ?? "") }
+            if m.name == "truncationMode" { stats.truncationModes.append(m.args["mode"] ?? "") }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        default:
+            return false
+        }
+    }
+
 
     // ---- AppKit view tree ----
 

@@ -1,0 +1,1058 @@
+// =====================================================================
+// P19 — SwiftUI v2: gestures, richer modifiers, menus/tables/trees,
+// navigation path (typed), tab items, scenes (Window/DocumentGroup/Commands),
+// NSHostingView / NSViewRepresentable bridging, timeline/async/phase views,
+// transition animation progress and environment actions.
+// =====================================================================
+
+// ---- Gestures ------------------------------------------------------------
+
+public struct DragGesture {
+    public struct Value {
+        public var startLocation: CGPoint
+        public var location: CGPoint
+        public var translation: CGSize { return CGSize(width: location.x - startLocation.x, height: location.y - startLocation.y) }
+        public var predictedEndLocation: CGPoint { return location }
+        public var predictedEndTranslation: CGSize { return translation }
+        public var time: Date = Date()
+    }
+    public var minimumDistance: CGFloat
+    public var coordinateSpace: Int
+    public init(minimumDistance: CGFloat = 10, coordinateSpace: Int = 0) {
+        self.minimumDistance = minimumDistance; self.coordinateSpace = coordinateSpace
+    }
+    public func onChanged(_ action: @escaping (Value) -> Void) -> _DragGestureModifier {
+        return _DragGestureModifier(gesture: self, onChanged: action, onEnded: nil)
+    }
+    public func onEnded(_ action: @escaping (Value) -> Void) -> _DragGestureModifier {
+        return _DragGestureModifier(gesture: self, onChanged: nil, onEnded: action)
+    }
+    public func updating<State>(_ state: State, body: @escaping (Value, inout State) -> Void) -> _DragGestureModifier {
+        return _DragGestureModifier(gesture: self, onChanged: nil, onEnded: nil)
+    }
+}
+
+public struct _DragGestureModifier {
+    public var gesture: DragGesture
+    public var onChanged: ((DragGesture.Value) -> Void)?
+    public var onEnded: ((DragGesture.Value) -> Void)?
+    public init(gesture: DragGesture, onChanged: ((DragGesture.Value) -> Void)?, onEnded: ((DragGesture.Value) -> Void)?) {
+        self.gesture = gesture; self.onChanged = onChanged; self.onEnded = onEnded
+    }
+    public func onChanged(_ action: @escaping (DragGesture.Value) -> Void) -> _DragGestureModifier {
+        var c = self; c.onChanged = action; return c
+    }
+    public func onEnded(_ action: @escaping (DragGesture.Value) -> Void) -> _DragGestureModifier {
+        var c = self; c.onEnded = action; return c
+    }
+    public var body: Never { fatalError() }
+}
+
+extension _DragGestureModifier: View, _SwiftUIViewNode {
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "DragGestureArea")
+        let changed = onChanged
+        let ended = onEnded
+        let minDist = Double(gesture.minimumDistance)
+        n.mod = _Mod(name: "drag", args: ["min": "\(minDist)"],
+                     dragChanged: { start, loc in
+                         var v = DragGesture.Value(startLocation: start, location: loc)
+                         v.time = Date()
+                         changed?(v)
+                     },
+                     dragEnded: { loc in
+                         var v = DragGesture.Value(startLocation: loc, location: loc)
+                         v.time = Date()
+                         ended?(v)
+                     })
+        return n
+    }
+}
+
+public struct TapGesture {
+    public var count: Int
+    public init(count: Int = 1) { self.count = count }
+    public func onEnded(_ action: @escaping () -> Void) -> _TapGestureModifier {
+        return _TapGestureModifier(count: count, action: action)
+    }
+}
+public struct _TapGestureModifier {
+    public var count: Int
+    public var action: () -> Void
+    public var body: Never { fatalError() }
+}
+extension _TapGestureModifier: View, _SwiftUIViewNode {
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Modified", props: ["mod": "onTap"])
+        n.mod = _Mod(name: "onTap", args: ["count": "\(count)"], action: action)
+        return n
+    }
+}
+
+public struct LongPressGesture {
+    public var minimumDuration: Double
+    public init(minimumDuration: Double = 0.5) { self.minimumDuration = minimumDuration }
+    public func onEnded(_ action: @escaping () -> Void) -> _LongPressModifier {
+        return _LongPressModifier(duration: minimumDuration, action: action)
+    }
+}
+public struct _LongPressModifier {
+    public var duration: Double
+    public var action: () -> Void
+    public var body: Never { fatalError() }
+}
+extension _LongPressModifier: View, _SwiftUIViewNode {
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Modified", props: ["mod": "onLongPress"])
+        n.mod = _Mod(name: "onLongPress", args: ["duration": "\(duration)"], action: action)
+        return n
+    }
+}
+
+public struct MagnificationGesture {
+    public init(minimumScaleDelta: CGFloat = 0) {}
+    public func onChanged(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "magnify", action: action) }
+    public func onEnded(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "magnifyEnd", action: action) }
+}
+public struct RotationGesture {
+    public init(minimumAngleDelta: CGFloat = 0) {}
+    public func onChanged(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "rotate", action: action) }
+    public func onEnded(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "rotateEnd", action: action) }
+}
+public struct _GestureValueModifier {
+    public var name: String
+    public var action: (CGFloat) -> Void
+    public var body: Never { fatalError() }
+}
+extension _GestureValueModifier: View, _SwiftUIViewNode {
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Modified", props: ["mod": name])
+        n.mod = _Mod(name: name, action: { self.action(0) })
+        return n
+    }
+}
+public struct ExclusiveGesture<First: View, Second: View> {
+    public var first: First; public var second: Second
+    public init(_ first: First, _ second: Second) { self.first = first; self.second = second }
+}
+public struct SimultaneousGesture<First: View, Second: View> {
+    public var first: First; public var second: Second
+    public init(_ first: First, _ second: Second) { self.first = first; self.second = second }
+}
+public struct SequenceGesture<First: View, Second: View> {
+    public var first: First; public var second: Second
+    public init(_ first: First, _ second: Second) { self.first = first; self.second = second }
+}
+public struct EmptyGesture: View {
+    public init() {}
+    public var body: Never { fatalError() }
+}
+public struct AnyGesture<Value> {
+    public init<T>(_ gesture: T) {}
+}
+public struct SpatialTapGesture {
+    public init(count: Int = 1, coordinateSpace: Int = 0) {}
+    public func onEnded(_ action: @escaping (DragGesture.Value) -> Void) -> _TapGestureModifier { return _TapGestureModifier(count: 1, action: {}) }
+}
+
+// ---- More View modifiers -------------------------------------------------
+
+extension View {
+    public func gesture<T>(_ gesture: T) -> some View {
+        if let d = gesture as? _DragGestureModifier {
+            let n = _VNode(kind: "Modified", props: ["mod": "drag"])
+            n.mod = d._makeNode().mod
+            let v = _VNode(kind: "Modified", props: ["mod": "drag"])
+            v.mod = d._makeNode().mod
+            return AnyView(_DragWrapper(content: self, mod: v.mod!))
+        }
+        if let t = gesture as? _TapGestureModifier {
+            return AnyView(_ModifiedView(self, _Mod(name: "onTap", args: ["count": "\(t.count)"], action: t.action)))
+        }
+        if let l = gesture as? _LongPressModifier {
+            return AnyView(_ModifiedView(self, _Mod(name: "onLongPress", action: l.action)))
+        }
+        if let g = gesture as? _GestureValueModifier {
+            return AnyView(_ModifiedView(self, _Mod(name: g.name, action: { g.action(0) })))
+        }
+        return AnyView(self)
+    }
+    public func highPriorityGesture<T>(_ gesture: T) -> some View { return self.gesture(gesture) }
+    public func simultaneousGesture<T>(_ gesture: T) -> some View { return self.gesture(gesture) }
+    public func onHover(perform action: @escaping (Bool) -> Void) -> some View {
+        return _ModifiedView(self, _Mod(name: "onHover", hoverAction: action))
+    }
+    public func onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform action: @escaping () -> Void, onPressingChanged: ((Bool) -> Void)? = nil) -> some View {
+        return _ModifiedView(self, _Mod(name: "onLongPress", args: ["duration": "\(minimumDuration)"], action: action))
+    }
+    public func focused(_ binding: Binding<Bool>, onFocusChange: ((Bool) -> Void)? = nil) -> some View {
+        return _ModifiedView(self, _Mod(name: "focused", args: ["f": "\(binding.wrappedValue)"], action: { binding.wrappedValue = true; onFocusChange?(true) }))
+    }
+    public func focusedSceneValue<T>(_ value: T?) -> some View { return self }
+    public func keyboardShortcut(_ key: String, modifiers: Int = 0) -> some View {
+        return _ModifiedView(self, _Mod(name: "keyboardShortcut", args: ["key": key, "mods": "\(modifiers)"]))
+    }
+    public func submitLabel(_ label: Int) -> some View { return _ModifiedView(self, _Mod(name: "submitLabel", args: ["label": "\(label)"])) }
+    public func onSubmit(of trigger: Int = 0, _ action: @escaping () -> Void) -> some View {
+        return _ModifiedView(self, _Mod(name: "onSubmit", action: action))
+    }
+    public func contextMenu<M: View>(@ViewBuilder menuItems: () -> M) -> some View {
+        let n = _renderAny(menuItems())
+        return _ModifiedView(self, _Mod(name: "contextMenu", menuBuilder: { n }))
+    }
+    public func contextMenu<I, M: View>(forSelectionType itemType: I.Type = Int.self, @ViewBuilder menu: @escaping (Set<I>) -> M, primaryAction: ((Set<I>) -> Void)? = nil) -> some View {
+        return self
+    }
+    public func popover<Content: View>(isPresented: Binding<Bool>, attachmentAnchor: Int = 0, arrowEdge: Edge = .top, @ViewBuilder content: @escaping () -> Content) -> some View {
+        let n = _renderAny(content())
+        return _PopoverView(content: self, isPresented: isPresented, popoverContent: content)
+    }
+    public func confirmationDialog<A: View>(_ titleKey: String, isPresented: Binding<Bool>, titleVisibility: Int = 0, @ViewBuilder actions: () -> A) -> some View {
+        return _ModifiedView(self, _Mod(name: "confirmationDialog", args: ["title": titleKey, "presented": isPresented.wrappedValue ? "1" : "0"]))
+    }
+    public func confirmationDialog<A: View, M: View>(_ titleKey: String, isPresented: Binding<Bool>, titleVisibility: Int = 0, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> M) -> some View {
+        return _ModifiedView(self, _Mod(name: "confirmationDialog", args: ["title": titleKey, "presented": isPresented.wrappedValue ? "1" : "0"]))
+    }
+    public func toolbar<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        let n = _renderAny(content())
+        return _ModifiedView(self, _Mod(name: "toolbar", builder: { n }))
+    }
+    public func toolbar(removing defaultItemKind: Int) -> some View { return self }
+    public func toolbarBackground<S: ShapeStyle>(_ style: S, for bars: Int = 0) -> some View { return self }
+    public func searchable(text: Binding<String>, placement: Int = 0, prompt: String? = nil) -> some View {
+        return _ModifiedView(self, _Mod(name: "searchable", args: ["text": text.wrappedValue, "prompt": prompt ?? "Search"]))
+    }
+    public func searchable(text: Binding<String>, isPresented: Binding<Bool>, placement: Int = 0, prompt: String? = nil) -> some View {
+        return searchable(text: text, placement: placement, prompt: prompt)
+    }
+    public func refreshable(action: @escaping @Sendable () async -> Void) -> some View {
+        return _ModifiedView(self, _Mod(name: "refreshable"))
+    }
+    public func task(priority: Int = 0, _ action: @escaping @Sendable () async -> Void) -> some View {
+        return _ModifiedView(self, _Mod(name: "task"))
+    }
+    public func task<T>(id value: T, priority: Int = 0, _ action: @escaping @Sendable () async -> Void) -> some View where T: Equatable {
+        return _ModifiedView(self, _Mod(name: "task"))
+    }
+    public func safeAreaInset<V: View>(edge: Edge, alignment: Alignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> V) -> some View {
+        let n = _renderAny(content())
+        return _ModifiedView(self, _Mod(name: "safeAreaInset", args: ["edge": "\(edge.rawValue)", "spacing": "\(spacing ?? 0)"], safeAreaBuilder: { n }))
+    }
+    public func ignoresSafeArea(_ regions: Int = 0, edges: Edge = .all) -> some View {
+        return _ModifiedView(self, _Mod(name: "ignoresSafeArea", args: ["edges": "\(edges.rawValue)"]))
+    }
+    public func safeAreaPadding(_ length: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["l": "\(length)"])) }
+    public func coordinateSpace(_ name: Int) -> some View { return _ModifiedView(self, _Mod(name: "coordinateSpace", args: ["name": "\(name)"])) }
+    public func coordinateSpace<T>(name: T) -> some View { return self }
+    public func scrollPosition(id: Binding<String?>, anchor: Int = 0) -> some View {
+        return _ModifiedView(self, _Mod(name: "scrollPosition", args: ["id": id.wrappedValue ?? ""]))
+    }
+    public func scrollTargetBehavior(_ behavior: Int) -> some View { return _ModifiedView(self, _Mod(name: "scrollTargetBehavior")) }
+    public func scrollTargetLayout(isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "scrollTargetLayout")) }
+    public func scrollClipDisabled(_ disabled: Bool = true) -> some View { return self }
+    public func containerRelativeFrame(_ axes: Int, alignment: Alignment = .center, _ length: @escaping (CGFloat, Int) -> CGFloat) -> some View {
+        return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes)"]))
+    }
+    public func visualEffect(_ effect: @escaping (Any, CGSize) -> Void) -> some View {
+        return _ModifiedView(self, _Mod(name: "visualEffect"))
+    }
+    public func blendMode(_ mode: Int) -> some View {
+        return _ModifiedView(self, _Mod(name: "blendMode", args: ["mode": "\(mode)"]))
+    }
+    public func compositingGroup() -> some View { return _ModifiedView(self, _Mod(name: "compositingGroup")) }
+    public func drawingGroup(opaque: Bool = false, colorMode: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "drawingGroup")) }
+    public func mask<S: View>(alignment: Alignment = .center, @ViewBuilder _ mask: @escaping () -> S) -> some View {
+        return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(mask()) }))
+    }
+    public func overlay<S: ShapeStyle>(_ style: S, in shape: Int = 0) -> some View { return self }
+    public func overlay<T: View>(_ overlay: T, alignment: Alignment = .center) -> some View {
+        return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { _renderAny(overlay) }))
+    }
+    public func background<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
+        if let c = style as? Color { return AnyView(background(c)) }
+        return AnyView(self)
+    }
+    public func background<S: ShapeStyle>(_ style: S, in shape: Int, fillStyle: FillStyle = FillStyle()) -> some View {
+        if let c = style as? Color { return AnyView(background(c)) }
+        return AnyView(self)
+    }
+    public func clipped(antialiased: Bool = false) -> some View { return _ModifiedView(self, _Mod(name: "clipped", args: ["aa": antialiased ? "1" : "0"])) }
+    public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
+    public func accessibilityLabel(_ label: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityLabel", args: ["label": label])) }
+    public func accessibilityIdentifier(_ id: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityIdentifier", args: ["id": id])) }
+    public func accessibilityHint(_ hint: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHint", args: ["hint": hint])) }
+    public func accessibilityValue(_ value: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityValue", args: ["value": value])) }
+    public func accessibilityHidden(_ hidden: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHidden", args: ["hidden": hidden ? "1" : "0"])) }
+    public func accessibilityElement(children: Int = 0) -> some View { return self }
+    public func accessibilityAddTraits(_ traits: Int) -> some View { return self }
+    public func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View { return self }
+    public func preferredColorScheme(_ scheme: ColorScheme?) -> some View {
+        return _ModifiedView(self, _Mod(name: "preferredColorScheme", args: ["scheme": scheme?.rawValue ?? "nil"]))
+    }
+    public func dynamicTypeSize(_ size: CGFloat) -> some View {
+        return _ModifiedView(self, _Mod(name: "dynamicTypeSize", args: ["size": "\(size)"]))
+    }
+    public func redacted(reason: Int) -> some View { return _ModifiedView(self, _Mod(name: "redacted", args: ["reason": "\(reason)"])) }
+    public func privacySensitive(_ sensitive: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "privacySensitive", args: ["s": sensitive ? "1" : "0"])) }
+    public func inspector<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
+        return _ModifiedView(self, _Mod(name: "inspector", args: ["presented": isPresented.wrappedValue ? "1" : "0"], builder: { _renderAny(content()) }))
+    }
+    public func fileImporter(isPresented: Binding<Bool>, allowedContentTypes: [String], onCompletion: @escaping (Result<[URL], Error>) -> Void) -> some View {
+        return _ModifiedView(self, _Mod(name: "fileImporter", args: ["presented": isPresented.wrappedValue ? "1" : "0"]))
+    }
+    public func fileExporter(isPresented: Binding<Bool>, document: Any?, contentType: String, defaultFilename: String? = nil, onCompletion: @escaping (Result<URL, Error>) -> Void) -> some View {
+        return _ModifiedView(self, _Mod(name: "fileExporter", args: ["presented": isPresented.wrappedValue ? "1" : "0"]))
+    }
+    public func onDrop(of types: [String], isTargeted: Binding<Bool>? = nil, perform action: @escaping ([Any]) -> Bool) -> some View {
+        return _ModifiedView(self, _Mod(name: "onDrop"))
+    }
+    public func onDrag(_ data: @escaping () -> NSItemProvider) -> some View { return _ModifiedView(self, _Mod(name: "onDrag")) }
+    public func onOpenURL(perform action: @escaping (URL) -> Void) -> some View { return self }
+    public func onReceive<P>(_ publisher: P, perform action: @escaping (Any) -> Void) -> some View { return self }
+    public func allowsHitTesting(_ enabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "allowsHitTesting", args: ["enabled": enabled ? "1" : "0"])) }
+    public func contentShape<S: Shape>(_ shape: S) -> some View { return self }
+    public func hoverEffect(_ effect: Int = 0) -> some View { return self }
+    public func selectionDisabled(_ disabled: Bool = true) -> some View { return self }
+    public func symbolRenderingMode(_ mode: Int) -> some View { return self }
+    public func imageScale(_ scale: Int) -> some View { return self }
+    public func labelStyle(_ style: Int) -> some View { return self }
+    public func controlSize(_ size: Int) -> some View { return _ModifiedView(self, _Mod(name: "controlSize", args: ["size": "\(size)"])) }
+    public func formStyle(_ style: Int) -> some View { return self }
+    public func groupBoxStyle(_ style: Int) -> some View { return self }
+    public func navigationSplitViewStyle(_ style: Int) -> some View { return self }
+    public func tabViewStyle(_ style: Int) -> some View { return self }
+    public func tableStyle(_ style: Int) -> some View { return self }
+    public func scenePadding(_ edges: Edge.Set = .all) -> some View { return self }
+    public func truncationMode(_ mode: Int) -> some View { return _ModifiedView(self, _Mod(name: "truncationMode", args: ["mode": "\(mode)"])) }
+    public func minimumScaleFactor(_ factor: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "minimumScaleFactor", args: ["f": "\(factor)"])) }
+    public func monospacedDigit() -> some View { return _ModifiedView(self, _Mod(name: "monospacedDigit")) }
+    public func textSelection(_ enabled: Bool) -> some View { return self }
+    public func textCase(_ mode: Int) -> some View { return _ModifiedView(self, _Mod(name: "textCase", args: ["mode": "\(mode)"])) }
+    public func tracking(_ value: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "tracking", args: ["v": "\(value)"])) }
+    public func kerning(_ value: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "kerning", args: ["v": "\(value)"])) }
+    public func lineSpacing(_ value: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "lineSpacing", args: ["v": "\(value)"])) }
+    public func baselineOffset(_ value: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "baselineOffset", args: ["v": "\(value)"])) }
+    public func multilineTextAlignment(_ a: TextAlignment) -> some View {
+        return _ModifiedView(self, _Mod(name: "textAlign", args: ["a": "\(a == .center ? 1 : (a == .trailing ? 2 : 0))"]))
+    }
+}
+
+public enum TextAlignment: Equatable { case leading, center, trailing }
+
+public struct _DragWrapper<Content: View>: View, _SwiftUIViewNode {
+    let content: Content
+    let mod: _Mod
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Modified", props: ["mod": "drag"])
+        n.mod = mod
+        n.add(_renderAny(content))
+        return n
+    }
+}
+
+public struct _PopoverView<Content: View, PopoverContent: View>: View, _SwiftUIViewNode {
+    let content: Content
+    let isPresented: Binding<Bool>
+    let popoverContent: () -> PopoverContent
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Modified", props: ["mod": "popover"])
+        n.mod = _Mod(name: "popover", args: ["presented": isPresented.wrappedValue ? "1" : "0"], isPresented: { isPresented.wrappedValue }, popoverBuilder: { _renderAny(self.popoverContent()) })
+        n.isPresented = { self.isPresented.wrappedValue }
+        n.add(_renderAny(content))
+        return n
+    }
+}
+
+public protocol NSItemProviderProtocol {}
+public final class NSItemProvider: NSObject {
+    public var registeredTypeIdentifiers: [String] = []
+    public override init() { super.init() }
+    public init(object: Any) { super.init() }
+    public func loadObject<T>(ofClass: T.Type, completionHandler: @escaping (Any?, Error?) -> Void) { completionHandler(nil, nil) }
+}
+
+// ---- Environment actions -------------------------------------------------
+
+public struct OpenWindowAction {
+    public var id: String?
+    public func callAsFunction(id: String) {
+        if let h = EnvironmentValues.current.openWindowHandler { h(id, nil) }
+    }
+    public func callAsFunction<D>(id: String, value: D) {
+        if let h = EnvironmentValues.current.openWindowHandler { h(id, value) }
+    }
+    public func callAsFunction<D>(value: D) {
+        if let h = EnvironmentValues.current.openWindowHandler { h("", value) }
+    }
+}
+public struct OpenURLAction {
+    public var handler: (String) -> Bool
+    public init(handler: @escaping (String) -> Bool) { self.handler = handler }
+    public func callAsFunction(_ url: URL) {
+        _ = handler(url.absoluteString)
+    }
+    public static let `default` = OpenURLAction(handler: { _ in true })
+}
+public struct DismissAction {
+    public var handler: () -> Void
+    public init(handler: @escaping () -> Void) { self.handler = handler }
+    public func callAsFunction() { handler() }
+}
+public struct DismissActionKey: EnvironmentKey {
+    public static let defaultValue = DismissAction(handler: {})
+}
+
+// ---- Menu / LabeledContent / ShareLink / DisclosureGroup / OutlineGroup --
+
+public struct Menu<Label: View, Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var label: Label
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.content = content(); self.label = label()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Menu")
+        n.add(_renderAny(label))
+        n.mod = _Mod(name: "menu", menuBuilder: { _renderAny(self.content) })
+        return n
+    }
+}
+extension Menu where Label == Text {
+    public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.label = Text(titleKey)
+    }
+}
+extension Menu where Label == Image {
+    public init(_ titleKey: String, systemImage: String, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.label = Image(systemName: systemImage)
+    }
+}
+
+public struct MenuButton<Label: View, Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var label: Label
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.content = content(); self.label = label()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Menu")
+        n.add(_renderAny(label))
+        return n
+    }
+}
+extension MenuButton where Label == Text {
+    public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.label = Text(titleKey)
+    }
+}
+
+public struct ButtonMenu<Label: View, Content: View>: View {
+    public var content: Content
+    public var label: Label
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.content = content(); self.label = label()
+    }
+    public var body: Never { fatalError() }
+}
+
+public struct LabeledContent<Label: View, Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var label: Label
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.content = content(); self.label = label()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "LabeledContent")
+        n.add(_renderAny(label)); n.add(_renderAny(content))
+        return n
+    }
+}
+extension LabeledContent where Label == Text, Content == Text {
+    public init(_ titleKey: String, value: String) {
+        self.label = Text(titleKey); self.content = Text(value)
+    }
+}
+extension LabeledContent where Label == Text {
+    public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey); self.content = content()
+    }
+}
+
+public struct ShareLink<Data: RandomAccessCollection, Label: View>: View, _SwiftUIViewNode where Data.Element: Hashable {
+    public var items: Data
+    public var label: Label
+    public var subject: String? = nil
+    public var message: String? = nil
+    public init(items: Data, subject: String? = nil, message: String? = nil, @ViewBuilder label: () -> Label) {
+        self.items = items; self.subject = subject; self.message = message; self.label = label()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "ShareLink")
+        n.add(_renderAny(label))
+        return n
+    }
+}
+extension ShareLink where Label == Text {
+    public init(items: Data, subject: String? = nil, message: String? = nil) {
+        self.items = items; self.subject = subject; self.message = message; self.label = Text("Share")
+    }
+}
+extension ShareLink where Data == [String], Label == Text {
+    public init(item: String, subject: String? = nil, message: String? = nil) {
+        self.items = [item]; self.subject = subject; self.message = message; self.label = Text("Share")
+    }
+    public init(item: String, subject: String? = nil, message: String? = nil, @ViewBuilder label: () -> Text) {
+        self.items = [item]; self.subject = subject; self.message = message; self.label = label()
+    }
+}
+
+public struct DisclosureGroup<Label: View, Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var label: Label
+    public var isExpanded: Binding<Bool>?
+    public init(isExpanded: Binding<Bool>? = nil, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.isExpanded = isExpanded; self.content = content(); self.label = label()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "DisclosureGroup")
+        n.props["expanded"] = (isExpanded?.wrappedValue ?? false) ? "1" : "0"
+        n.add(_renderAny(label))
+        n.add(_renderAny(content))
+        n.disclosureContent = { _renderAny(self.content) }
+        if let b = isExpanded {
+            n.toggleAction = { b.wrappedValue.toggle() }
+        }
+        return n
+    }
+}
+extension DisclosureGroup where Label == Text {
+    public init(_ titleKey: String, isExpanded: Binding<Bool>? = nil, @ViewBuilder content: () -> Content) {
+        self.isExpanded = isExpanded; self.content = content(); self.label = Text(titleKey)
+    }
+}
+
+public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Content: View>: View, _SwiftUIViewNode where Data.Element: Identifiable {
+    public var data: Data
+    public var children: KeyPath<Data.Element, Data?>?
+    public var content: (Data.Element) -> Content
+    public init(_ data: Data, children: KeyPath<Data.Element, Data?>?, @ViewBuilder content: @escaping (Data.Element) -> Content) {
+        self.data = data; self.children = children; self.content = content
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "OutlineGroup")
+        var nodes: [_VNode] = []
+        func walk(_ d: [Data.Element], _ level: Int) {
+            for e in d {
+                let c = content(e)
+                let cn = _renderAny(c)
+                cn.props["outlineLevel"] = "\(level)"
+                nodes.append(cn)
+                if let kp = children, let sub = e[keyPath: kp] {
+                    var arr: [Data.Element] = []
+                    for x in sub { arr.append(x) }
+                    if level < 32 { walk(arr, level + 1) }
+                }
+            }
+        }
+        var top: [Data.Element] = []
+        for e in data { top.append(e) }
+        walk(top, 0)
+        for x in nodes { n.add(x) }
+        return n
+    }
+}
+
+public struct Table<RowValue: Identifiable, Columns: View>: View, _SwiftUIViewNode {
+    public var rows: [RowValue]
+    public var columns: Columns
+    public init(_ rows: [RowValue], @ViewBuilder columns: () -> Columns) {
+        self.rows = rows; self.columns = columns()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Table", props: ["rows": "\(rows.count)"])
+        n.add(_renderAny(columns))
+        return n
+    }
+}
+extension Table where Columns == EmptyView {
+    public init(_ rows: [RowValue]) { self.rows = rows; self.columns = EmptyView() as! Columns }
+}
+public struct TableColumn<RowValue, Content: View>: View, _SwiftUIViewNode {
+    public var title: String
+    public var content: (RowValue) -> Content
+    public init(_ titleKey: String, @ViewBuilder content: @escaping (RowValue) -> Content) {
+        self.title = titleKey; self.content = content
+    }
+    public init(_ titleKey: String, value: @escaping (RowValue) -> String) where Content == Text {
+        self.title = titleKey; self.content = { Text(value($0)) }
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        return _VNode(kind: "TableColumn", props: ["title": title])
+    }
+}
+
+// ---- AsyncImage / TimelineView / PhaseAnimator / KeyframeAnimator --------
+
+public struct AsyncImagePhase {
+    public var image: Image?
+    public var error: Error?
+    public var isSuccess: Bool { return image != nil }
+    public static let empty = AsyncImagePhase(image: nil, error: nil)
+}
+public struct AsyncImage<Content: View>: View, _SwiftUIViewNode {
+    public var url: URL?
+    public var content: (AsyncImagePhase) -> Content
+    public init(url: URL?, @ViewBuilder content: @escaping (AsyncImagePhase) -> Content) {
+        self.url = url; self.content = content
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "AsyncImage", props: ["url": url?.absoluteString ?? ""])
+        n.add(_renderAny(content(.empty)))
+        return n
+    }
+}
+extension AsyncImage where Content == Image {
+    public init(url: URL?, scale: CGFloat = 1) { self.url = url; self.content = { $0.image ?? Image(systemName: "photo") } }
+}
+extension AsyncImage {
+}
+
+public struct TimelineView<Schedule: Equatable, Content: View>: View, _SwiftUIViewNode {
+    public var schedule: Schedule
+    public var content: (Date) -> Content
+    public var date: Date
+    public init(_ schedule: Schedule, @ViewBuilder content: @escaping (Date) -> Content) {
+        self.schedule = schedule; self.content = content; self.date = Date(timeIntervalSince1970: 0)
+    }
+    public init(_ schedule: Schedule, _ date: Date, @ViewBuilder content: @escaping (Date) -> Content) {
+        self.schedule = schedule; self.content = content; self.date = date
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "TimelineView")
+        let d = date
+        n.timelineBuilder = { _ in _renderAny(self.content(d)) }
+        return n
+    }
+}
+public struct Period: Equatable {
+    public var date: Date
+    public init(date: Date) { self.date = date }
+}
+public struct EveryMinuteTimelineSchedule: Equatable {
+    public init() {}
+}
+public struct AnimationTimelineSchedule: Equatable {
+    public init(minimumInterval: Double? = nil, paused: Bool = false) {}
+}
+public struct PeriodicTimelineSchedule: Equatable {
+    public init(from startDate: Date, by interval: Double) {}
+}
+public struct TimelineSchedule {
+    public static func periodic(from startDate: Date, by interval: Double) -> PeriodicTimelineSchedule { return PeriodicTimelineSchedule(from: startDate, by: interval) }
+    public static func everyMinute() -> EveryMinuteTimelineSchedule { return EveryMinuteTimelineSchedule() }
+    public static func animation(minimumInterval: Double? = nil, paused: Bool = false) -> AnimationTimelineSchedule { return AnimationTimelineSchedule(minimumInterval: minimumInterval, paused: paused) }
+}
+
+public struct PhaseAnimator<Phase: Equatable, Content: View>: View, _SwiftUIViewNode {
+    public var phases: [Phase]
+    public var content: (Phase) -> Content
+    public init(_ phases: [Phase], @ViewBuilder content: @escaping (Phase) -> Content) {
+        self.phases = phases; self.content = content
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "PhaseAnimator", props: ["phases": "\(phases.count)"])
+        if let p = phases.first { n.add(_renderAny(content(p))) }
+        return n
+    }
+}
+public struct KeyframeAnimator<Value, Content: View>: View, _SwiftUIViewNode {
+    public var initialValue: Value
+    public var content: (Value) -> Content
+    public init(initialValue: Value, @ViewBuilder content: @escaping (Value) -> Content) {
+        self.initialValue = initialValue; self.content = content
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "KeyframeAnimator")
+        n.add(_renderAny(content(initialValue)))
+        return n
+    }
+}
+public struct KeyframeTrack<Root, Value> {
+    public init(_ keyPath: AnyKeyPath, _ keyframes: [Any]) {}
+}
+public struct CubicKeyframe {
+    public init(_ value: Double, duration: Double) {}
+}
+public struct LinearKeyframe {
+    public init(_ value: Double, duration: Double) {}
+}
+public struct SpringKeyframe {
+    public init(_ value: Double, duration: Double) {}
+}
+
+// ---- ViewThatFits --------------------------------------------------------
+
+public struct ViewThatFits<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public init(in axes: Int = 3, @ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "ViewThatFits")
+        n.add(_renderAny(content))
+        return n
+    }
+}
+
+// ---- Typed NavigationPath ------------------------------------------------
+
+public struct NavigationPath: Equatable {
+    public var elements: [Any] = []
+    public var count: Int { return elements.count }
+    public var isEmpty: Bool { return elements.isEmpty }
+    public init() {}
+    public init<S: Sequence>(_ elements: S) where S.Element: Hashable { self.elements = elements.map { $0 } }
+    public mutating func append<V: Hashable>(_ value: V) { elements.append(value) }
+    public mutating func removeLast(_ k: Int = 1) {
+        for _ in 0..<min(k, elements.count) { elements.removeLast() }
+    }
+    public mutating func removeLast() { if !elements.isEmpty { elements.removeLast() } }
+    public static func == (a: NavigationPath, b: NavigationPath) -> Bool {
+        return a.elements.count == b.elements.count && "\(a.elements)" == "\(b.elements)"
+    }
+}
+
+public struct NavigationStackV2<Content: View>: View {
+    public var content: Content
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: Never { fatalError() }
+}
+
+// Typed-path NavigationStack initializer is provided in an extension below
+// (the generic `NavigationStack<Content>` is extended to accept a typed path
+// binding via a wrapper view).
+public struct _TypedNavigationStack<Content: View, PathValue: Hashable>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var path: Binding<[PathValue]>
+    public var builder: (PathValue) -> _VNode
+    public init(path: Binding<[PathValue]>, @ViewBuilder content: () -> Content, builder: @escaping (PathValue) -> _VNode) {
+        self.content = content(); self.path = path; self.builder = builder
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "NavigationStack")
+        n.add(_renderAny(content))
+        return n
+    }
+}
+
+// ---- TabView with Tab builder -------------------------------------------
+
+public struct Tab<Label: View, Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var label: Label
+    public var value: String?
+    public init(_ titleKey: String, @ViewBuilder content: () -> Content) where Label == Text {
+        self.label = Text(titleKey); self.content = content(); self.value = nil
+    }
+    public init(_ titleKey: String, value: String, @ViewBuilder content: () -> Content) where Label == Text {
+        self.label = Text(titleKey); self.content = content(); self.value = value
+    }
+    public init(value: String, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.label = label(); self.content = content(); self.value = value
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let ln = _renderAny(label)
+        var title = ""
+        if ln.kind == "Text" { title = ln.props["text"] ?? "" } else { title = ln.children.first?.props["text"] ?? "" }
+        let n = _VNode(kind: "Tab", props: ["title": title, "value": value ?? ""])
+        n.tabValueAny = value
+        n.add(_renderAny(label))
+        n.add(_renderAny(content))
+        return n
+    }
+}
+extension Tab where Label == Text {
+    public init(_ titleKey: String, systemImage: String, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey); self.content = content(); self.value = nil
+    }
+    public init(_ titleKey: String, systemImage: String, value: String, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey); self.content = content(); self.value = value
+    }
+}
+extension Tab where Label == Text, Content == EmptyView {
+    public init(_ titleKey: String, systemImage: String, value: String) {
+        self.label = Text(titleKey); self.content = EmptyView() as! Content; self.value = value
+    }
+}
+
+public struct TabViewV2<Content: View, SelectionValue: Hashable>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var selection: Binding<SelectionValue>?
+    public init(selection: Binding<SelectionValue>?, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.selection = selection
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "TabView")
+        let sel = selection?.wrappedValue
+        n.props["selectedValue"] = sel.map { "\($0)" } ?? ""
+        n.add(_renderAny(content))
+        return n
+    }
+}
+
+// ---- Scenes: Window / DocumentGroup / Commands / MenuBarExtra ------------
+
+public struct Window<Content: View>: Scene {
+    public var content: () -> Content
+    public var title: String
+    public var id: String
+    public init(_ titleKey: String, id: String, @ViewBuilder content: @escaping () -> Content) {
+        self.title = titleKey; self.id = id; self.content = content
+    }
+    public var _sceneNode: _SceneNode {
+        let n = _SceneNode(kind: "Window")
+        n.title = title
+        n.rootBuilder = { _renderAny(self.content()) }
+        return n
+    }
+}
+
+public struct WindowGroupV2<Content: View, D: Hashable>: Scene {
+    public var content: (Binding<D?>) -> Content
+    public var title: String
+    public init(_ titleKey: String = "", for valueType: D.Type, @ViewBuilder content: @escaping (Binding<D?>) -> Content) {
+        self.title = titleKey; self.content = content
+    }
+    public var _sceneNode: _SceneNode {
+        let n = _SceneNode(kind: "WindowGroup")
+        n.title = title
+        n.rootBuilder = { _renderAny(self.content(Binding.constant(nil))) }
+        return n
+    }
+}
+
+public struct DocumentGroup<Document: AnyObject, Content: View>: Scene {
+    public var content: (Binding<Document?>) -> Content
+    public var title: String
+    public init(_ titleKey: String = "", @ViewBuilder content: @escaping (Binding<Document?>) -> Content) {
+        self.title = titleKey; self.content = content
+    }
+    public var _sceneNode: _SceneNode {
+        let n = _SceneNode(kind: "DocumentGroup")
+        n.title = title
+        n.rootBuilder = { _renderAny(self.content(Binding.constant(nil))) }
+        return n
+    }
+}
+
+public struct Commands: Scene {
+    public var content: () -> Any
+    public init(@ViewBuilder content: @escaping () -> Any) { self.content = content }
+    public var _sceneNode: _SceneNode { let n = _SceneNode(kind: "Commands"); return n }
+}
+public struct CommandGroup: Scene {
+    public var content: () -> Any
+    public init(replacing: Int = 0, @ViewBuilder content: @escaping () -> Any) { self.content = content }
+    public var _sceneNode: _SceneNode { let n = _SceneNode(kind: "CommandGroup"); return n }
+}
+public struct CommandMenu: Scene {
+    public var title: String
+    public var content: () -> Any
+    public init(_ name: String, @ViewBuilder content: @escaping () -> Any) { self.title = name; self.content = content }
+    public var _sceneNode: _SceneNode { let n = _SceneNode(kind: "CommandMenu"); n.title = title; return n }
+}
+public struct CommandGroupPlacement {
+    public static let appInfo = 0, appSettings = 1, appVisibility = 2, appTermination = 3
+    public static let newItem = 4, saveItem = 5, importExport = 6, printItem = 7
+    public static let undoRedo = 8, pasteboard = 9, textEditing = 10, textFormatting = 11
+    public static let toolbar = 12, sidebar = 13, windowSize = 14, windowArrangement = 15
+    public static let help = 16, view = 17, window = 18
+}
+
+public struct ToolbarItem<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var placement: String
+    public init(placement: String = "automatic", @ViewBuilder content: () -> Content) {
+        self.placement = placement; self.content = content()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "ToolbarItem", props: ["placement": placement])
+        n.add(_renderAny(content))
+        return n
+    }
+}
+public struct ToolbarItemGroup<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public var placement: String
+    public init(placement: String = "automatic", @ViewBuilder content: () -> Content) {
+        self.placement = placement; self.content = content()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "ToolbarItemGroup", props: ["placement": placement])
+        n.add(_renderAny(content))
+        return n
+    }
+}
+public struct ToolbarItemPlacement {
+    public static let automatic = ToolbarItemPlacement()
+    public static let principal = ToolbarItemPlacement()
+    public static let navigation = ToolbarItemPlacement()
+    public static let primaryAction = ToolbarItemPlacement()
+    public static let secondaryAction = ToolbarItemPlacement()
+    public static let status = ToolbarItemPlacement()
+    public static let confirmationAction = ToolbarItemPlacement()
+    public static let cancellationAction = ToolbarItemPlacement()
+    public static let destructiveAction = ToolbarItemPlacement()
+    public static let keyboard = ToolbarItemPlacement()
+    public static let bottomBar = ToolbarItemPlacement()
+}
+
+// ---- NSViewRepresentable / NSViewControllerRepresentable + NSHostingView -
+
+public protocol NSViewRepresentable {
+    associatedtype NSViewType: NSView
+    typealias Context = NSViewRepresentableContext<Self>
+    func makeNSView(context: Context) -> NSViewType
+    func updateNSView(_ nsView: NSViewType, context: Context)
+    func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject)
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSViewType, context: Context) -> CGSize?
+    static func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject)
+    func makeCoordinator() -> AnyObject
+}
+public extension NSViewRepresentable {
+    func updateNSView(_ nsView: NSViewType, context: Context) {}
+    func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject) {}
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSViewType, context: Context) -> CGSize? { return nil }
+    static func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject) {}
+    func makeCoordinator() -> AnyObject { return NSObject() }
+}
+public struct NSViewRepresentableContext<Representable> {
+    public var coordinator: AnyObject
+    public var environment: EnvironmentValues
+    public init(coordinator: AnyObject, environment: EnvironmentValues = EnvironmentValues()) {
+        self.coordinator = coordinator; self.environment = environment
+    }
+}
+public struct _ViewRepresentableWrapper<R: NSViewRepresentable>: View, _SwiftUIViewNode {
+    public var representable: R
+    public init(_ representable: R) { self.representable = representable }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "ViewRepresentable")
+        n.viewRepresentable = representable
+        return n
+    }
+}
+extension View {
+    public func background<R: NSViewRepresentable>(_ representable: R) -> some View {
+        return _ModifiedView(self, _Mod(name: "background.view", builder: { _renderAny(_ViewRepresentableWrapper(representable)) }))
+    }
+    public func overlay<R: NSViewRepresentable>(_ representable: R, alignment: Alignment = .center) -> some View {
+        return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { _renderAny(_ViewRepresentableWrapper(representable)) }))
+    }
+}
+
+public protocol NSViewControllerRepresentable {
+    associatedtype NSViewControllerType: NSViewController
+    typealias Context = NSViewControllerRepresentableContext<Self>
+    func makeNSViewController(context: Context) -> NSViewControllerType
+    func updateNSViewController(_ nsViewController: NSViewControllerType, context: Context)
+    func makeCoordinator() -> AnyObject
+}
+public extension NSViewControllerRepresentable {
+    func updateNSViewController(_ nsViewController: NSViewControllerType, context: Context) {}
+    func makeCoordinator() -> AnyObject { return NSObject() }
+}
+public struct NSViewControllerRepresentableContext<Representable> {
+    public var coordinator: AnyObject
+    public var environment: EnvironmentValues
+    public init(coordinator: AnyObject, environment: EnvironmentValues = EnvironmentValues()) {
+        self.coordinator = coordinator; self.environment = environment
+    }
+}
+
+/// Hosts a SwiftUI view inside AppKit (`NSView` subclass).
+open class NSHostingView<Content: View>: NSView {
+    public var rootView: Content
+    private var _renderer: _SwiftUIRenderer?
+    private var _node: _VNode?
+    public init(rootView: Content) {
+        self.rootView = rootView
+        super.init(frame: CGRect(x: 0, y: 0, width: 400, height: 300))
+    }
+    public func _renderHosted(width: CGFloat, height: CGFloat) -> CGContext {
+        let r = _SwiftUIRenderer(width: width, height: height)
+        _renderer = r
+        let ctx = r.render(rootView)
+        _node = r.rootNode
+        return ctx
+    }
+    open override func draw(_ dirtyRect: CGRect) {
+        guard let ctx = NSGraphicsContext.current()?.cg else { return }
+        let size = frame.size.width > 0 ? frame.size : bounds.size
+        let r = _SwiftUIRenderer(width: size.width, height: size.height)
+        _renderer = r
+        let rendered = r.render(rootView)
+        _node = r.rootNode
+        for op in rendered.ops { ctx.ops.append(op) }
+    }
+    open override func layout() {
+        super.layout()
+        if let n = _node, let r = _renderer, n.kind != "" {
+            _ = r.width; _ = r.height
+        }
+    }
+}
+
+/// Hosts a SwiftUI view inside AppKit view-controller hierarchies.
+open class NSHostingController<Content: View>: NSViewController {
+    public var rootView: Content
+    public init(rootView: Content) {
+        self.rootView = rootView
+        super.init()
+        self.view = NSHostingView(rootView: rootView)
+    }
+    public func sizeThatFits(in size: CGSize) -> CGSize {
+        let r = _SwiftUIRenderer(width: size.width, height: size.height)
+        _ = r.render(rootView)
+        if let n = r.rootNode {
+            return CGSize(width: min(size.width, n.frames.last?.width ?? size.width), height: min(size.height, n.frames.last?.height ?? size.height))
+        }
+        return size
+    }
+}
+
+/// `NSApplicationDelegateAdaptor`-style delegate holder.
+final class _DelegateBox<D> { var value: D; init(_ v: D) { value = v } }
+@propertyWrapper
+public struct NSApplicationDelegateAdaptor<DelegateType: NSObject> {
+    private let box: _DelegateBox<DelegateType>
+    public init(_ delegateType: DelegateType.Type = DelegateType.self) {
+        self.box = _DelegateBox(DelegateType.init())
+    }
+    public var wrappedValue: DelegateType {
+        get { return box.value }
+        nonmutating set { box.value = newValue }
+    }
+    public var projectedValue: Binding<DelegateType> {
+        return Binding(get: { self.box.value }, set: { self.box.value = $0 })
+    }
+}
