@@ -310,3 +310,16 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `wrapCF` returns CF-backed NSArray/NSDictionary/NSData wrappers directly
   (preserves object identity so cyclic graphs terminate).
 * `tests/run_all.sh`: 37 tests.
+
+* **NSString utilities** (`uppercaseString`/`lowercaseString`/`hasPrefix`/
+  `hasSuffix`/`substring`/`substringWithRange`/`componentsSeparatedByString`/
+  `replacingOccurrences`/`stringByAppendingString`/`stringByAppendingPathComponent`/
+  `characterAtIndex`/`integerValue`/`isEqualToString`/`rangeOfString`) and
+  **NSNumber** (`stringValue`, `compare:`, `isEqualToNumber:`),
+  **NSDecimalNumber** (add/subtract/multiply/divide, compare, rounding,
+  `NaN`/`Infinity`), **NSEnumerator** (`objectEnumerator`,
+  `reverseObjectEnumerator`, `keyEnumerator`, `nextObject`),
+  **NSSortDescriptor** + `sortedArrayUsingDescriptors`,
+  `sortedArrayUsingComparator`, `filteredArrayUsingPredicate`. Test:
+  `tests/foundation/collections/run.sh` -> `PHASE1_COLLECTIONS_PASS`.
+* `tests/run_all.sh`: 38 tests.

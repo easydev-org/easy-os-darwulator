@@ -5824,3 +5824,354 @@ public class NSFileCoordinator: NSObject {
     }
     @objc public func cancel() {}
 }
+
+// =====================================================================
+// NSEnumerator / NSSortDescriptor / NSDecimalNumber / NSString utilities
+// =====================================================================
+
+extension NSArray {
+    /// Snapshot the array contents (CF-backed + extras) as a Swift array.
+    func allObjectsSwift() -> [NSObject] {
+        var out: [NSObject] = []
+        let n = count()
+        for i in 0..<n { if let o = objectAt(i) { out.append(o) } }
+        return out
+    }
+}
+
+extension NSSet {
+    /// Snapshot the set contents as a Swift array.
+    func allObjectsSwift() -> [NSObject] {
+        var out: [NSObject] = []
+        for i in 0..<count() { if let o = objectAt(i) { out.append(o) } }
+        return out
+    }
+}
+
+extension NSEnumerator {
+    class func with(_ items: [NSObject]) -> NSEnumerator {
+        let e = NSEnumerator()
+        e.items = items
+        e.idx = 0
+        return e
+    }
+}
+
+extension NSArray {
+    @objc public func objectEnumerator() -> NSEnumerator {
+        return NSEnumerator.with(allObjectsSwift())
+    }
+    @objc public func reverseObjectEnumerator() -> NSEnumerator {
+        return NSEnumerator.with(allObjectsSwift().reversed())
+    }
+}
+
+extension NSDictionary {
+    @objc public func keyEnumerator() -> NSEnumerator {
+        return NSEnumerator.with(allKeys().allObjectsSwift())
+    }
+}
+
+extension NSSet {
+    @objc public func objectEnumerator() -> NSEnumerator {
+        return NSEnumerator.with(allObjectsSwift())
+    }
+}
+
+/// Sort descriptor used by sortedArrayUsingDescriptors / sortedArrayUsingComparator.
+@objc(NSSortDescriptor)
+public class NSSortDescriptor: NSObject {
+    var key: String = ""
+    var ascendingOrder: Bool = true
+
+    @objc(initWithKey:ascending:) public init(key: NSString, ascending: Bool) {
+        super.init()
+        self.key = key.utf8String().map { String(cString: $0) } ?? ""
+        self.ascendingOrder = ascending
+    }
+    @objc public func keyString() -> NSString { return NSString(utf8String: key) }
+    @objc public func ascending() -> Int32 { return ascendingOrder ? 1 : 0 }
+    @objc public class func sortDescriptorWithKey(_ k: NSString, ascending: Bool) -> NSSortDescriptor {
+        return NSSortDescriptor(key: k, ascending: ascending)
+    }
+    @objc public func compareObject(_ a: NSObject, withObject b: NSObject) -> Int32 {
+        return NSSortDescriptor.compareValues(sortValue(of: a), sortValue(of: b), ascending: ascendingOrder)
+    }
+    private func sortValue(of obj: NSObject) -> NSObject {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+        if dw_objc_isKindOf(raw, "NSDictionary") {
+            let d = obj as! NSDictionary
+            if let v = d.objectForKey(NSString(utf8String: key)) { return v }
+        }
+        return obj
+    }
+    static func compareValues(_ a: NSObject, _ b: NSObject, ascending: Bool) -> Int32 {
+        let araw = UnsafeRawPointer(Unmanaged.passUnretained(a).toOpaque())
+        let braw = UnsafeRawPointer(Unmanaged.passUnretained(b).toOpaque())
+        var r: Int32 = 0
+        if dw_objc_isKindOf(araw, "NSString") && dw_objc_isKindOf(braw, "NSString") {
+            let as_ = String(cString: (a as! NSString).utf8String()!)
+            let bs = String(cString: (b as! NSString).utf8String()!)
+            r = as_ < bs ? -1 : (as_ > bs ? 1 : 0)
+        } else if dw_objc_isKindOf(araw, "NSNumber") && dw_objc_isKindOf(braw, "NSNumber") {
+            let av = (a as! NSNumber).doubleValue()
+            let bv = (b as! NSNumber).doubleValue()
+            r = av < bv ? -1 : (av > bv ? 1 : 0)
+        } else {
+            r = (a === b) ? 0 : (UInt(bitPattern: Unmanaged.passUnretained(a).toOpaque()) < UInt(bitPattern: Unmanaged.passUnretained(b).toOpaque()) ? -1 : 1)
+        }
+        return ascending ? r : -r
+    }
+}
+
+extension NSArray {
+    @objc public func sortedArrayUsingDescriptors(_ descriptors: NSArray) -> NSArray {
+        var items = allObjectsSwift()
+        let descs = descriptors.allObjectsSwift()
+        // stable insertion sort applying descriptors in order
+        var out: [NSObject] = []
+        for item in items {
+            var pos = out.count
+            for i in 0..<out.count {
+                var cmp: Int32 = 0
+                for d in descs {
+                    if let sd = d as? NSSortDescriptor {
+                        let c = sd.compareObject(item, withObject: out[i])
+                        if c != 0 { cmp = c; break }
+                    }
+                }
+                if cmp < 0 { pos = i; break }
+            }
+            out.insert(item, at: pos)
+        }
+        items = out
+        let arr = NSArray()
+        for o in items { arr.addObject(o) }
+        return arr
+    }
+    @objc public func sortedArrayUsingComparator(_ cmp: @escaping @convention(block) (NSObject, NSObject) -> Int32) -> NSArray {
+        let items = allObjectsSwift()
+        var out: [NSObject] = []
+        for item in items {
+            var pos = out.count
+            for i in 0..<out.count where cmp(item, out[i]) < 0 { pos = i; break }
+            out.insert(item, at: pos)
+        }
+        let arr = NSArray()
+        for o in out { arr.addObject(o) }
+        return arr
+    }
+    @objc public func filteredArrayUsingPredicate(_ pred: NSPredicate) -> NSArray {
+        let arr = NSArray()
+        for o in allObjectsSwift() where pred.evaluateWithObject(o) != 0 {
+            arr.addObject(o)
+        }
+        return arr
+    }
+}
+
+@objc(NSDecimalNumber)
+public class NSDecimalNumber: NSNumber {
+    var text: String = "0"
+    @objc public class func decimalNumberWithString(_ s: NSString?) -> NSDecimalNumber {
+        let t = s?.utf8String().map { String(cString: $0) } ?? "0"
+        return NSDecimalNumber(decimalString: t)
+    }
+    public init(decimalString: String) {
+        super.init(int64: 0)
+        self.text = decimalString
+    }
+    @objc public class func notANumber() -> NSDecimalNumber { return NSDecimalNumber(decimalString: "NaN") }
+    @objc public class func zero() -> NSDecimalNumber { return NSDecimalNumber(decimalString: "0") }
+    @objc public class func one() -> NSDecimalNumber { return NSDecimalNumber(decimalString: "1") }
+    @objc public func decimalString() -> NSString { return NSString(utf8String: text) }
+    public override func doubleValue() -> Double { return _dwParseDouble(text) ?? 0.0 }
+    public override func intValue() -> Int64 { return Int64(doubleValue()) }
+    @objc public func decimalNumberByAdding(_ other: NSDecimalNumber) -> NSDecimalNumber {
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() + other.doubleValue()))
+    }
+    @objc public func decimalNumberBySubtracting(_ other: NSDecimalNumber) -> NSDecimalNumber {
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() - other.doubleValue()))
+    }
+    @objc public func decimalNumberByMultiplying(by other: NSDecimalNumber) -> NSDecimalNumber {
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() * other.doubleValue()))
+    }
+    @objc public func decimalNumberByDividing(by other: NSDecimalNumber) -> NSDecimalNumber {
+        let d = other.doubleValue()
+        if d == 0 { return NSDecimalNumber.notANumber() }
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() / d))
+    }
+    @objc public func roundedString(_ scale: Int) -> NSString {
+        let v = doubleValue()
+        var mult = 1.0
+        for _ in 0..<max(0, scale) { mult *= 10 }
+        let r = (v * mult).rounded() / mult
+        return NSString(utf8String: formatDecimal(r))
+    }
+    @objc public func decimalNumberByRoundingAccordingToBehavior(_ scale: Int) -> NSDecimalNumber {
+        return NSDecimalNumber(decimalString: String(cString: roundedString(scale).utf8String()!))
+    }
+    private func formatDecimal(_ v: Double) -> String {
+        if v.isNaN { return "NaN" }
+        if v.isInfinite { return v < 0 ? "-Infinity" : "Infinity" }
+        // trim trailing zeros while keeping at least one fractional digit for non-integers
+        if v == v.rounded() && abs(v) < 1e15 { return String(Int64(v)) }
+        let neg = v < 0
+        var x = abs(v)
+        let scaled = (x * 100000000.0).rounded()
+        let whole = Int64(scaled / 100000000.0)
+        var frac = Int64(scaled) - whole * 100000000
+        var fs = ""
+        var digits = 8
+        while digits > 0 { fs.append(Character(UnicodeScalar(UInt8(48 + (frac / 10000000) % 10)))); frac %= 10000000; digits -= 1 }
+        while fs.hasSuffix("0") { fs.removeLast() }
+        let out = fs.isEmpty ? String(whole) : "\(whole).\(fs)"
+        return (neg ? "-" : "") + out
+    }
+}
+
+extension NSString {
+    @objc public func stringByAppendingString(_ other: NSString) -> NSString {
+        let a = String(cString: utf8String()!)
+        let b = String(cString: other.utf8String()!)
+        return NSString(utf8String: a + b)
+    }
+    @objc public func stringByAppendingPathComponent(_ comp: NSString) -> NSString {
+        let a = String(cString: utf8String()!)
+        let b = String(cString: comp.utf8String()!)
+        if a.hasSuffix("/") { return NSString(utf8String: a + b) }
+        return NSString(utf8String: a + "/" + b)
+    }
+    @objc public func hasPrefix(_ p: NSString) -> Int32 {
+        let a = Array(String(cString: utf8String()!))
+        let pr = Array(String(cString: p.utf8String()!))
+        if pr.count > a.count { return 0 }
+        for i in 0..<pr.count where a[i] != pr[i] { return 0 }
+        return 1
+    }
+    @objc public func hasSuffix(_ p: NSString) -> Int32 {
+        let a = Array(String(cString: utf8String()!))
+        let sf = Array(String(cString: p.utf8String()!))
+        if sf.count > a.count { return 0 }
+        let off = a.count - sf.count
+        for i in 0..<sf.count where a[off + i] != sf[i] { return 0 }
+        return 1
+    }
+    @objc public func substring(_ start: Int) -> NSString {
+        let a = Array(String(cString: utf8String()!))
+        if start < 0 || start > a.count { return NSString(utf8String: "") }
+        return NSString(utf8String: String(a[start...]))
+    }
+    @objc public func substringWithRange(_ location: Int, _ length: Int) -> NSString {
+        let a = Array(String(cString: utf8String()!))
+        if location < 0 || location > a.count { return NSString(utf8String: "") }
+        let end = min(a.count, location + length)
+        return NSString(utf8String: String(a[location..<end]))
+    }
+    @objc public func componentsSeparatedByString(_ sep: NSString) -> NSArray {
+        let s = String(cString: utf8String()!)
+        let d = String(cString: sep.utf8String()!)
+        let arr = NSArray()
+        var cur = ""
+        let sc = Array(s), dc = Array(d)
+        var i = 0
+        while i < sc.count {
+            if dc.count > 0 && i + dc.count <= sc.count {
+                var match = true
+                for j in 0..<dc.count where sc[i + j] != dc[j] { match = false; break }
+                if match {
+                    arr.addString(NSString(utf8String: cur))
+                    cur = ""
+                    i += dc.count
+                    continue
+                }
+            }
+            cur.append(sc[i])
+            i += 1
+        }
+        arr.addString(NSString(utf8String: cur))
+        return arr
+    }
+    @objc public func uppercaseString() -> NSString {
+        let s = String(cString: utf8String()!)
+        var out = ""
+        for c in s {
+            let u = c.asciiValue.map { $0 >= 97 && $0 <= 122 ? Character(UnicodeScalar($0 - 32)) : c } ?? c
+            out.append(u)
+        }
+        return NSString(utf8String: out)
+    }
+    @objc public func lowercaseString() -> NSString {
+        let s = String(cString: utf8String()!)
+        var out = ""
+        for c in s {
+            let l = c.asciiValue.map { $0 >= 65 && $0 <= 90 ? Character(UnicodeScalar($0 + 32)) : c } ?? c
+            out.append(l)
+        }
+        return NSString(utf8String: out)
+    }
+    @objc public func characterAtIndex(_ i: Int) -> UInt16 {
+        let a = Array(String(cString: utf8String()!))
+        if i < 0 || i >= a.count { return 0 }
+        let scalar = a[i].unicodeScalars.first?.value ?? 0
+        return UInt16(truncatingIfNeeded: scalar)
+    }
+    @objc public func replacingOccurrences(of target: NSString, with replacement: NSString) -> NSString {
+        let s = Array(String(cString: utf8String()!))
+        let t = Array(String(cString: target.utf8String()!))
+        let r = String(cString: replacement.utf8String()!)
+        if t.isEmpty { return self }
+        var out = ""
+        var i = 0
+        while i < s.count {
+            if i + t.count <= s.count {
+                var match = true
+                for j in 0..<t.count where s[i + j] != t[j] { match = false; break }
+                if match { out += r; i += t.count; continue }
+            }
+            out.append(s[i])
+            i += 1
+        }
+        return NSString(utf8String: out)
+    }
+    public func rangeOfString(_ needle: NSString) -> NSRange {
+        let s = Array(String(cString: utf8String()!))
+        let t = Array(String(cString: needle.utf8String()!))
+        if t.isEmpty { return NSRange(location: 0, length: 0) }
+        if t.count <= s.count {
+            for i in 0...(s.count - t.count) {
+                var match = true
+                for j in 0..<t.count where s[i + j] != t[j] { match = false; break }
+                if match { return NSRange(location: i, length: t.count) }
+            }
+        }
+        return NSRange(location: NSNotFound, length: 0)
+    }
+    @objc public func integerValue() -> Int64 {
+        let s = String(cString: utf8String()!)
+        return Int64(_dwParseDouble(s) ?? 0)
+    }
+    @objc public func isEqualToString(_ other: NSString) -> Int32 {
+        let a = utf8String().map { String(cString: $0) } ?? ""
+        let b = other.utf8String().map { String(cString: $0) } ?? ""
+        return a == b ? 1 : 0
+    }
+}
+
+extension NSNumber {
+    @objc public func stringValue() -> NSString {
+        if isFloat() != 0 {
+            let v = doubleValue()
+            if v == v.rounded() && abs(v) < 1e15 { return NSString(utf8String: String(Int64(v))) }
+            return NSString(utf8String: String(v))
+        }
+        return NSString(utf8String: String(intValue()))
+    }
+    @objc public func compare(_ other: NSNumber) -> Int32 {
+        let a = doubleValue(), b = other.doubleValue()
+        return a < b ? -1 : (a > b ? 1 : 0)
+    }
+    @objc public func isEqualToNumber(_ other: NSNumber) -> Int32 {
+        return doubleValue() == other.doubleValue() ? 1 : 0
+    }
+}
