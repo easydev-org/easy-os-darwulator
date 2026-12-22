@@ -42,7 +42,7 @@ layout5=8,40,50,20|68,40,30,20|108,50,134,0|252,40,40,20
 list=one,#3,two,#3,three,#5 frames=true
 geo=w=240,h=120
 grid=r1c1,r1c2,r2c1,r2c2 rows=0,17,200,18|0,41,200,22
-shapes=5 grad=2 ops=beginPath,moveTo,addLineTo,addLineTo,addLineTo,closePath,setFillColor,fillPath,beginPath,moveTo,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setStrokeColor,setLineWidth,strokePath,beginPath,moveTo,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setFillColor,fillPath,linearGradient,radialGradient
+shapes=5 grad=2 ops=beginPath,moveTo,addLineTo,addLineTo,addLineTo,closePath,setFillColor,fillPath,beginPath,moveTo,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setStrokeColor,setLineWidth,strokePath,beginPath,moveTo,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setFillColor,fillPath,saveGState,clip,linearGradient,restoreGState,saveGState,clip,radialGradient,restoreGState
 mods=texts=Box,Shadowed,Moved,Clipped,Opacity,Overlay,!,Z rounded=true stroke=true clip=true alpha=true
 pref=PreferenceKeyMax,PreferenceKeyMax value=PreferenceKeyMax=5
 nav1=Root,Go buttons=Go path=

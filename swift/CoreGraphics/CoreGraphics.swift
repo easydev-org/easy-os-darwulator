@@ -286,15 +286,15 @@ public class CGContext: NSObject {
     }
     public func drawText(_ text: String, at point: CGPoint, fontSize: CGFloat, color: CGColor) {
         fillColor = color
-        emit("drawText", [point.x, point.y, fontSize], text)
+        emit("drawText", [point.x, point.y, fontSize] + color.components, text)
     }
     public func drawText(_ text: String, in rect: CGRect, fontSize: CGFloat, color: CGColor) {
         fillColor = color
-        emit("drawTextInRect", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, fontSize], text)
+        emit("drawTextInRect", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, fontSize] + color.components, text)
     }
     public func drawAttributedText(_ text: String, at point: CGPoint, fontSize: CGFloat, color: CGColor) {
         fillColor = color
-        emit("drawAttributedText", [point.x, point.y, fontSize], text)
+        emit("drawAttributedText", [point.x, point.y, fontSize] + color.components, text)
     }
     public func fillRoundedRect(_ rect: CGRect, cornerRadius: CGFloat) {
         addRoundedRect(in: rect, cornerWidth: cornerRadius, cornerHeight: cornerRadius)

@@ -654,3 +654,14 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   green=3330, bright=460). `matrix.sh` now also runs `fb` and uses
   `spawn_suspended_chunks` (1 chunk for imagefs, 12 for linuxserver) to match
   the updated easyrt ABI; `tests/run_all.sh`: 50 tests.
+
+* **P7 rendering polish + window chrome**: `NSWindow.drawTitleBar(in:)` draws
+  the classic macOS title bar with three traffic-light buttons (red #FF5F57,
+  yellow #FEBC2E, green #28C840); `CGRaster` gained proper text colors per
+  draw op, 0.55em glyph advance matching layout, `commitCur` fix for shape
+  paths; SwiftUI `background(ShapeStyle)`/`foregroundStyle(ShapeStyle)` route
+  Color/Gradient into the view tree (gradient backgrounds now render),
+  `.foregroundColor`/`.fontWeight` precedence fixed, flexible backgrounds fill
+  bounds, Button labels drawn white/centered with stats preserved. New demo
+  `tests/ui/shot.swift` + `tests/ui/run_shot.sh` renders a SwiftUI window with
+  traffic lights to a 360x248 PNG. Host tests 50/50.

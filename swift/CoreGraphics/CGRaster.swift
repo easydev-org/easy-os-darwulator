@@ -297,13 +297,18 @@ public final class _CGRaster {
     }
 
     private func drawGlyphs(_ text: String, _ x: Double, _ y: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
-        let scale = max(1, Int((fontSize / 8.0).rounded()))
+        // Match the layout engine's 0.55 em character advance so text fits the
+        // frame it was measured into.
+        let advance = fontSize * 0.55
+        let scale = max(1, Int(fontSize / 10.0))
         var cx = x
         for ch in text {
             let code = Int(ch.unicodeScalars.first?.value ?? 32)
             if code == 10 { cx = x; continue }
             if code >= 32 && code <= 126 {
                 let glyph = _dwFont8x8[code - 32]
+                let gx = Int(cx)
+                let gy = Int(y)
                 var row = 0
                 while row < 8 {
                     let bits = glyph[row]
@@ -314,7 +319,7 @@ public final class _CGRaster {
                             while sy < scale {
                                 var sx = 0
                                 while sx < scale {
-                                    blend(Int(cx) + col * scale + sx, Int(y) + row * scale + sy, c, alpha)
+                                    blend(gx + col * scale + sx, gy + row * scale + sy, c, alpha)
                                     sx += 1
                                 }
                                 sy += 1
@@ -325,7 +330,7 @@ public final class _CGRaster {
                     row += 1
                 }
             }
-            cx += Double(8 * scale)
+            cx += advance
         }
     }
 
@@ -345,7 +350,7 @@ public final class _CGRaster {
         }
         func tx(_ x: Double, _ y: Double) -> _RPoint { return _RPoint(x: x + st.tx, y: y + st.ty) }
         func commitCur() {
-            if curHas && !cur.points.isEmpty { subs.append(cur) }
+            if !cur.points.isEmpty { subs.append(cur) }
             cur = _RSubpath(); curHas = false
         }
         func addLineSeg(_ a: _RPoint, _ b: _RPoint) {
@@ -603,9 +608,15 @@ public final class _CGRaster {
                     }
                 }
             case "drawText", "drawAttributedText":
-                if a.count >= 3 { drawGlyphs(op.label, a[0] + st.tx, a[1] + st.ty, a[2], st.fill, st.alpha, st.clip) }
+                if a.count >= 3 {
+                    let col = a.count >= 7 ? _RColor(r: a[3], g: a[4], b: a[5], a: a[6]) : st.fill
+                    drawGlyphs(op.label, a[0] + st.tx, a[1] + st.ty, a[2], col, st.alpha, st.clip)
+                }
             case "drawTextInRect":
-                if a.count >= 5 { drawGlyphs(op.label, a[0] + st.tx, a[1] + st.ty, a[4], st.fill, st.alpha, st.clip) }
+                if a.count >= 5 {
+                    let col = a.count >= 9 ? _RColor(r: a[5], g: a[6], b: a[7], a: a[8]) : st.fill
+                    drawGlyphs(op.label, a[0] + st.tx, a[1] + st.ty, a[4], col, st.alpha, st.clip)
+                }
             default:
                 break
             }

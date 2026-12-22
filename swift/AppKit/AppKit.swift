@@ -1767,6 +1767,53 @@ open class NSWindow: NSResponder {
         contentView.renderInto(ctx)
         return ctx
     }
+
+    /// Classic macOS window chrome: title bar with the three traffic-light
+    /// buttons (close = red, minimize = yellow, zoom = green).
+    public func drawTitleBar(in ctx: CGContext, titleBarHeight: CGFloat = 28) {
+        let w = frame.size.width
+        let y: CGFloat = 0
+        // Title bar background (light gray, slightly darker than content).
+        ctx.setFillColor(CGColor(red: 0.92, green: 0.92, blue: 0.92, alpha: 1))
+        ctx.fill(CGRect(x: 0, y: y, width: w, height: titleBarHeight))
+        // Hairline separator.
+        ctx.setFillColor(CGColor(red: 0.78, green: 0.78, blue: 0.78, alpha: 1))
+        ctx.fill(CGRect(x: 0, y: y + titleBarHeight - 1, width: w, height: 1))
+        // Traffic lights: red (close), yellow (minimize), green (zoom).
+        let d: CGFloat = 12
+        let cy = y + (titleBarHeight - d) / 2
+        let colors: [(CGFloat, CGFloat, CGFloat)] = [
+            (1.0, 0.373, 0.341),   // #FF5F57
+            (0.996, 0.737, 0.180), // #FEBC2E
+            (0.157, 0.784, 0.251), // #28C840
+        ]
+        for (i, c) in colors.enumerated() {
+            let x = 10 + CGFloat(i) * (d + 6)
+            ctx.setFillColor(CGColor(red: c.0, green: c.1, blue: c.2, alpha: 1))
+            ctx.fillEllipse(in: CGRect(x: x, y: cy, width: d, height: d))
+            // Subtle darker rim for the glass-button look.
+            ctx.setStrokeColor(CGColor(red: c.0 * 0.72, green: c.1 * 0.72, blue: c.2 * 0.72, alpha: 1))
+            ctx.setLineWidth(1)
+            ctx.strokeEllipse(in: CGRect(x: x, y: cy, width: d, height: d))
+        }
+        // Title text (centered).
+        let f = NSFont.systemFontOfSize(13)
+        let tw = f.width(of: title)
+        ctx.drawText(title, at: CGPoint(x: (w - tw) / 2, y: y + (titleBarHeight - f.lineHeight) / 2),
+                     fontSize: 13, color: CGColor(red: 0.2, green: 0.2, blue: 0.2, alpha: 1))
+    }
+
+    /// Full-window snapshot including the title bar and traffic lights.
+    public func snapshotWindow() -> CGContext {
+        let ctx = CGContext(width: Int(frame.size.width), height: Int(frame.size.height))
+        drawTitleBar(in: ctx)
+        // Content sits below the title bar.
+        ctx.saveGState()
+        ctx.translateBy(x: 0, y: 0)
+        contentView.renderInto(ctx)
+        ctx.restoreGState()
+        return ctx
+    }
 }
 
 extension NSView {

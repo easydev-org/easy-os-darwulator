@@ -11,7 +11,7 @@ rm -f "$FB"
 out="$(DW_FB_PATH="$FB" DW_FB_W=200 DW_FB_H=140 TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/fb.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
-render=200x140 ops=20 texts=Hello Framebuffer|count=3|Tap|Second line
+render=200x140 ops=17 texts=Hello Framebuffer|count=3|Tap|Second line
 raster_bg=26,51,102,255
 raster_has_color=true
 fb=200x140 bpp=32 line=800

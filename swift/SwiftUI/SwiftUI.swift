@@ -1792,13 +1792,20 @@ extension View {
         return _ModifiedView(self, _Mod(name: "foreground", args: ["hex": color.hexString], color: color))
     }
     public func foregroundStyle<S: ShapeStyle>(_ style: S) -> some View {
-        return self
+        if let c = style as? Color {
+            return AnyView(_ModifiedView(self, _Mod(name: "foreground", args: ["hex": c.hexString], color: c)))
+        }
+        return AnyView(self)
     }
     public func background(_ color: Color) -> some View {
         return _ModifiedView(self, _Mod(name: "background.color", args: ["hex": color.hexString], color: color))
     }
     public func background<S: ShapeStyle>(_ style: S) -> some View {
-        return self
+        if let v = style as? any View {
+            let n = _renderAny(v)
+            return AnyView(_ModifiedView(self, _Mod(name: "background.view", builder: { n })))
+        }
+        return AnyView(self)
     }
     public func background<Background: View>(@ViewBuilder _ background: () -> Background) -> some View {
         let n = _renderAny(background())
@@ -2578,14 +2585,14 @@ public final class _SwiftUIRenderer {
             }
             return CGSize(width: w, height: h)
         case "foreground":
-            if !env.foregroundExplicit, let c = m.color { cenv.foreground = c; cenv.foregroundExplicit = true }
+            if let c = m.color { cenv.foreground = c }
             return _measure(child, proposed: proposed, env: cenv)
         case "font":
             cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
             if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
             return _measure(child, proposed: proposed, env: cenv)
         case "font.weight":
-            if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular; cenv.weightExplicit = true }
+            if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
             return _measure(child, proposed: proposed, env: cenv)
         case "opacity":
             cenv.opacity *= _swDouble(m.args["value"] ?? "1", 1)
@@ -2768,9 +2775,8 @@ public final class _SwiftUIRenderer {
             stats.texts.append(t)
             ctx.drawText(t, in: rect, fontSize: env.fontSize, color: env.foreground.cgColor)
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
-                ctx.setStrokeColor(env.foreground.cgColor)
-                ctx.setLineWidth(0.6)
-                ctx.stroke(rect)
+                // Faux bold: draw the glyphs once more shifted right by 1px.
+                ctx.drawText(t, in: rect.offsetBy(dx: 1, dy: 0), fontSize: env.fontSize, color: env.foreground.cgColor)
             }
             return
         case "Image", "Image.symbol":
@@ -2793,26 +2799,35 @@ public final class _SwiftUIRenderer {
             _emitPath(path, in: rect, ctx: ctx, fill: env.shapeStyle == "fill", color: env.foreground.cgColor, lineWidth: env.lineWidth)
             return
         case "LinearGradient":
+            ctx.saveGState()
+            ctx.clip(to: rect)
             let colors = (n.props["colors"] ?? "000000").split(separator: ",").map { _swCGColor(String($0)) }
             let sp = _parsePoint(n.props["start"] ?? "0.5,0")
             let ep = _parsePoint(n.props["end"] ?? "0.5,1")
             let locs = (n.props["locations"] ?? "").split(separator: ",").map { CGFloat(_swDouble(String($0))) }
             ctx.drawLinearGradient(colors: colors, locations: locs, start: CGPoint(x: rect.minX + sp.x * rect.width, y: rect.minY + sp.y * rect.height),
                                    end: CGPoint(x: rect.minX + ep.x * rect.width, y: rect.minY + ep.y * rect.height))
+            ctx.restoreGState()
             return
         case "RadialGradient":
+            ctx.saveGState()
+            ctx.clip(to: rect)
             let colors = (n.props["colors"] ?? "000000").split(separator: ",").map { _swCGColor(String($0)) }
             let cp = _parsePoint(n.props["center"] ?? "0.5,0.5")
             let c = CGPoint(x: rect.minX + cp.x * rect.width, y: rect.minY + cp.y * rect.height)
             ctx.drawRadialGradient(colors: colors, locations: [], startCenter: c, startRadius: CGFloat(_swDouble(n.props["startRadius"] ?? "0")),
                                    endCenter: c, endRadius: CGFloat(_swDouble(n.props["endRadius"] ?? "100")))
+            ctx.restoreGState()
             return
         case "AngularGradient":
+            ctx.saveGState()
+            ctx.clip(to: rect)
             let colors = (n.props["colors"] ?? "000000").split(separator: ",").map { _swCGColor(String($0)) }
             let cp = _parsePoint(n.props["center"] ?? "0.5,0.5")
             let c = CGPoint(x: rect.minX + cp.x * rect.width, y: rect.minY + cp.y * rect.height)
             ctx.drawAngularGradient(colors: colors, center: c, radius: min(rect.width, rect.height) / 2,
                                     startAngle: CGFloat(_swDouble(n.props["startAngle"] ?? "0")), endAngle: CGFloat(_swDouble(n.props["endAngle"] ?? "6.28")))
+            ctx.restoreGState()
             return
         case "VStack":
             _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: CGFloat(_swDouble(n.props["spacing"] ?? "8", 8)))
@@ -2902,7 +2917,20 @@ public final class _SwiftUIRenderer {
             lenv.foreground = Color.white
             let lr = CGRect(x: rect.midX - ls.width / 2, y: rect.midY - ls.height / 2, width: ls.width, height: ls.height)
             n.childRects = [lr]
-            _draw(label, rect: lr, env: lenv, ctx: ctx)
+            if label.kind == "Text" {
+                // Button label is always drawn white and centered; record the
+                // same stats as a normal Text draw.
+                let t = label.props["text"] ?? ""
+                stats.nodeCount += 1
+                stats.texts.append(t)
+                label.frames.append(lr)
+                let tf = NSFont.systemFontOfSize(13)
+                let tw = tf.width(of: t)
+                let th = tf.lineHeight
+                ctx.drawText(t, at: CGPoint(x: rect.midX - tw / 2, y: rect.midY - th / 2), fontSize: 13, color: Color.white.cgColor)
+            } else {
+                _draw(label, rect: lr, env: lenv, ctx: ctx)
+            }
             return
         case "Toggle":
             let label = n.children.first
@@ -3226,7 +3254,7 @@ public final class _SwiftUIRenderer {
             return
         case "foreground":
             var cenv = env
-            if !env.foregroundExplicit, let c = m.color { cenv.foreground = c; cenv.foregroundExplicit = true }
+            if let c = m.color { cenv.foreground = c }
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return
@@ -3239,7 +3267,7 @@ public final class _SwiftUIRenderer {
             return
         case "font.weight":
             var cenv = env
-            if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular; cenv.weightExplicit = true }
+            if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return
@@ -3299,7 +3327,12 @@ public final class _SwiftUIRenderer {
             let bgNode = m.builder?() ?? _VNode(kind: "Empty")
             let br = CGRect(origin: rect.origin, size: rect.size)
             n.childRects = [rect]
-            _draw(bgNode, rect: br, env: env, ctx: ctx)
+            // A flexible background (Color/Gradient/Shape) fills the modified
+            // view's bounds; other backgrounds are laid out at their measured size.
+            let bgSize = _measure(bgNode, proposed: CGSize(width: -1, height: -1), env: env)
+            let bgFlexible = _isWidthFlexible(bgNode) || _isHeightFlexible(bgNode)
+            let bgRect = bgFlexible ? br : CGRect(origin: _alignOrigin(Alignment.center, child: bgSize, in: br), size: bgSize)
+            _draw(bgNode, rect: bgRect, env: env, ctx: ctx)
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
         case "overlay.view":
