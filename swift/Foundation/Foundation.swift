@@ -1094,38 +1094,166 @@ public class NSFileHandle: NSObject {
 // Date formatter over the host strftime.
 @objc(NSDateFormatter)
 public class NSDateFormatter: NSObject {
-    var fmt: UnsafePointer<CChar> = UnsafePointer(dw_strdup("yyyy-MM-dd")!)
+    var fmt: String = "yyyy-MM-dd"
+    var tzOffset: Int = 0
+    var localeIdentifier: String = "en_US"
 
     @objc public override init() { super.init() }
+
     @objc public func setDateFormat(_ f: UnsafePointer<CChar>?) {
-        if let f { fmt = UnsafePointer(dw_strdup(f)!) }
+        if let f { fmt = String(cString: f) }
     }
+    @objc public func dateFormat() -> NSString { return NSString(utf8String: fmt) }
+
+    @objc public func setTimeZoneOffset(_ seconds: Int) { tzOffset = seconds }
+    @objc public func timeZoneOffset() -> Int { return tzOffset }
+
+    @objc public func setLocaleIdentifier(_ id: UnsafePointer<CChar>?) {
+        if let id { localeIdentifier = String(cString: id) }
+    }
+    @objc public func localeIdentifierString() -> NSString { return NSString(utf8String: localeIdentifier) }
+
+    private static let shortMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    private static let longMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    private static let shortWeekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    private static let longWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+    private static func pad(_ v: Int, _ n: Int) -> String {
+        var s = String(v)
+        while s.count < n { s = "0" + s }
+        return s
+    }
+
+    /// `stringFromDate:` — formats according to the ICU-style `dateFormat`
+    /// (yyyy, yy, MMMM, MMM, MM, M, dd, d, EEEE, EEE, HH, H, mm, m, ss, s,
+    /// SSS, a) in the formatter's time zone.
     @objc public func stringFromDate(_ d: NSDate) -> NSString? {
-        // Translate the ICU-style format used by Foundation (yyyy/MM/dd/HH/mm/ss)
-        // into strftime(3) specifiers used by the host helper: %Y/%m/%d/%H/%M/%S.
-        var out = [CChar](repeating: 0, count: 256)
-        var inPos = 0
-        var outPos = 0
-        let src = fmt
-        while src[inPos] != 0 && outPos < 250 {
-            let c = src[inPos]
-            // collapse runs of the same pattern letter (yyyy -> one %Y etc.)
-            while src[inPos + 1] == c && src[inPos + 1] != 0 { inPos += 1 }
-            if c == CChar(UInt8(ascii: "y")) || c == CChar(UInt8(ascii: "Y")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "Y")) }
-            else if c == CChar(UInt8(ascii: "d")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "d")) }
-            else if c == CChar(UInt8(ascii: "M")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "m")) }
-            else if c == CChar(UInt8(ascii: "H")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "H")) }
-            else if c == CChar(UInt8(ascii: "m")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "M")) }
-            else if c == CChar(UInt8(ascii: "s")) { out[outPos] = CChar(UInt8(ascii: "%")); outPos += 1; out[outPos] = CChar(UInt8(ascii: "S")) }
-            else { out[outPos] = c }
-            outPos += 1
-            inPos += 1
+        var raw = [Int32](repeating: 0, count: 7)
+        dw_time_components(d.timeIntervalSince1970() + Double(tzOffset), &raw)
+        let year = Int(raw[0]), month = Int(raw[1]), day = Int(raw[2])
+        let hour = Int(raw[3]), minute = Int(raw[4]), second = Int(raw[5]), wd = Int(raw[6])
+        let chars = Array(fmt)
+        var out = ""
+        var i = 0
+        func runLen(_ c: Character) -> Int { var n = 0; while i + n < chars.count && chars[i + n] == c { n += 1 }; return n }
+        while i < chars.count {
+            let c = chars[i]
+            let n = runLen(c)
+            switch c {
+            case "y":
+                out += n >= 4 ? Self.pad(year, 4) : Self.pad(year % 100, 2)
+            case "M":
+                if n >= 4 { out += Self.longMonths[max(0, min(11, month - 1))] }
+                else if n == 3 { out += Self.shortMonths[max(0, min(11, month - 1))] }
+                else if n >= 2 { out += Self.pad(month, 2) }
+                else { out += String(month) }
+            case "d":
+                out += n >= 2 ? Self.pad(day, 2) : String(day)
+            case "E":
+                out += n >= 4 ? Self.longWeekdays[wd] : Self.shortWeekdays[wd]
+            case "H":
+                out += n >= 2 ? Self.pad(hour, 2) : String(hour)
+            case "h":
+                let h12 = hour % 12 == 0 ? 12 : hour % 12
+                out += n >= 2 ? Self.pad(h12, 2) : String(h12)
+            case "m":
+                out += n >= 2 ? Self.pad(minute, 2) : String(minute)
+            case "s":
+                out += n >= 2 ? Self.pad(second, 2) : String(second)
+            case "S":
+                let frac = Int((d.timeIntervalSince1970() - d.timeIntervalSince1970().rounded(.down)) * 1000.0)
+                out += Self.pad(frac, max(3, n))
+            case "a":
+                out += hour < 12 ? "AM" : "PM"
+            default:
+                out += String(repeating: String(c), count: n)
+            }
+            i += n
         }
-        out[outPos] = 0
-        var buf = [CChar](repeating: 0, count: 256)
-        let n = dw_format_time(d.timeIntervalSince1970(), out, &buf, buf.count)
-        if n <= 0 { return nil }
-        return NSString(utf8String: buf)
+        return NSString(utf8String: out)
+    }
+
+    /// `date(from:)` — parses a string according to `dateFormat` (numeric
+    /// fields yyyy/yy/MM/M/dd/d/HH/H/mm/m/ss/s, plus MMM/MMMM and EEE/EEEE
+    /// which are matched and skipped). Returns nil on mismatch.
+    @objc public func date(from string: NSString) -> NSDate? {
+        guard let sp = string.utf8String() else { return nil }
+        let src = Array(String(cString: sp))
+        let pat = Array(fmt)
+        var si = 0, pi = 0
+        var year = 1970, month = 1, day = 1, hour = 0, minute = 0, second = 0
+        func readInt(_ maxDigits: Int) -> Int? {
+            var v = 0, got = 0
+            while si < src.count && got < maxDigits && src[si].isNumber {
+                v = v * 10 + Int(String(src[si]))!; si += 1; got += 1
+            }
+            return got > 0 ? v : nil
+        }
+        while pi < pat.count {
+            let c = pat[pi]
+            var n = 0
+            while pi + n < pat.count && pat[pi + n] == c { n += 1 }
+            switch c {
+            case "y":
+                guard let v = readInt(n >= 4 ? 4 : 2) else { return nil }
+                year = n >= 4 ? v : (v < 70 ? 2000 + v : 1900 + v)
+            case "M":
+                if n >= 3 {
+                    let names = n >= 4 ? Self.longMonths : Self.shortMonths
+                    var found = 0
+                    for (idx, nm) in names.enumerated() {
+                        let nc = Array(nm)
+                        if si + nc.count <= src.count && Array(src[si..<si + nc.count]) == nc {
+                            found = idx + 1; si += nc.count; break
+                        }
+                    }
+                    if found == 0 { return nil }
+                    month = found
+                } else {
+                    guard let v = readInt(2), v >= 1 && v <= 12 else { return nil }
+                    month = v
+                }
+            case "d":
+                guard let v = readInt(2), v >= 1 && v <= 31 else { return nil }
+                day = v
+            case "E":
+                let names = n >= 4 ? Self.longWeekdays : Self.shortWeekdays
+                var matched = false
+                for nm in names {
+                    let nc = Array(nm)
+                    if si + nc.count <= src.count && Array(src[si..<si + nc.count]) == nc { si += nc.count; matched = true; break }
+                }
+                if !matched { return nil }
+            case "H", "h":
+                guard let v = readInt(2) else { return nil }
+                hour = v
+            case "m":
+                guard let v = readInt(2) else { return nil }
+                minute = v
+            case "s":
+                guard let v = readInt(2) else { return nil }
+                second = v
+            case "a":
+                if si + 2 <= src.count {
+                    let ap = String(src[si..<si + 2]).uppercased()
+                    if ap == "PM" && hour < 12 { hour += 12 }
+                    if ap == "AM" && hour == 12 { hour = 0 }
+                    si += 2
+                }
+            default:
+                // literal separator: must match input (allow whitespace runs)
+                if c == " " {
+                    while si < src.count && src[si] == " " { si += 1 }
+                } else {
+                    guard si < src.count && src[si] == c else { return nil }
+                    si += 1
+                }
+            }
+            pi += n
+        }
+        guard si == src.count else { return nil }
+        let t = dw_epoch_from_civil(Int32(year), Int32(month), Int32(day), Int32(hour), Int32(minute), Int32(second))
+        return NSDate(timeIntervalSince1970: t - Double(tzOffset))
     }
 }
 
@@ -2106,6 +2234,21 @@ public struct Calendar: Equatable {
         public var second: Int?
         public var weekday: Int?
         public init() {}
+        public init(year: Int? = nil, month: Int? = nil, day: Int? = nil, hour: Int? = nil, minute: Int? = nil, second: Int? = nil, weekday: Int? = nil) {
+            self.year = year; self.month = month; self.day = day
+            self.hour = hour; self.minute = minute; self.second = second; self.weekday = weekday
+        }
+        public func value(for comp: Component) -> Int? {
+            switch comp {
+            case .year: return year
+            case .month: return month
+            case .day: return day
+            case .hour: return hour
+            case .minute: return minute
+            case .second: return second
+            case .weekday: return weekday
+            }
+        }
     }
 
     /// Components of a date converted to this calendar's time zone (UTC-based
@@ -2133,6 +2276,40 @@ public struct Calendar: Equatable {
 
     public func dateInterval(of comps: Set<Component>, for date: Date) -> (start: Date, duration: Double)? {
         return nil
+    }
+
+    public func component(_ comp: Component, from date: Date) -> Int {
+        return dateComponents([comp], from: date).value(for: comp) ?? 0
+    }
+
+    public func startOfDay(for date: Date) -> Date {
+        var raw = [Int32](repeating: 0, count: 7)
+        dw_time_components(date.timeIntervalSince1970 + Double(timeZone.secondsFromGMT), &raw)
+        let t = dw_epoch_from_civil(raw[0], raw[1], raw[2], 0, 0, 0)
+        return Date(timeIntervalSince1970: t - Double(timeZone.secondsFromGMT))
+    }
+
+    public func isDate(_ a: Date, inSameDayAs b: Date) -> Bool {
+        return startOfDay(for: a).timeIntervalSince1970 == startOfDay(for: b).timeIntervalSince1970
+    }
+
+    public func date(byAdding comps: DateComponents, to date: Date) -> Date? {
+        var raw = [Int32](repeating: 0, count: 7)
+        dw_time_components(date.timeIntervalSince1970 + Double(timeZone.secondsFromGMT), &raw)
+        let y = Int(raw[0]) + (comps.year ?? 0)
+        let mo = Int(raw[1]) + (comps.month ?? 0)
+        let d = Int(raw[2]) + (comps.day ?? 0)
+        let h = Int(raw[3]) + (comps.hour ?? 0)
+        let mi = Int(raw[4]) + (comps.minute ?? 0)
+        let se = Int(raw[5]) + (comps.second ?? 0)
+        let t = dw_epoch_from_civil(Int32(y), Int32(mo), Int32(d), Int32(h), Int32(mi), Int32(se))
+        return Date(timeIntervalSince1970: t - Double(timeZone.secondsFromGMT))
+    }
+
+    public func dateComponents(in timeZone: TimeZone, from date: Date) -> DateComponents {
+        var cal = self
+        cal.timeZone = timeZone
+        return cal.dateComponents([.year, .month, .day, .hour, .minute, .second, .weekday], from: date)
     }
 
     public enum Component: String { case year, month, day, hour, minute, second, weekday }
