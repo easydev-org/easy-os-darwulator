@@ -210,16 +210,32 @@ public class NSArray: NSObject {
     }
 
     @objc public func count() -> Int { CFArrayGetCount(cf) + extras.count }
-    @objc public func addString(_ s: NSString) { CFArrayAppendValue(cf, s.cfValue()) }
-    @objc public func addNumber(_ n: NSNumber) { CFArrayAppendValue(cf, n.cfValue()) }
+    @objc public func addString(_ s: NSString) {
+        registerCFWrapper(s.cfValue(), s)
+        CFArrayAppendValue(cf, s.cfValue())
+    }
+    @objc public func addNumber(_ n: NSNumber) {
+        registerCFWrapper(n.cfValue(), n)
+        CFArrayAppendValue(cf, n.cfValue())
+    }
     var extras: [NSObject] = []
     @objc public func addObject(_ obj: NSObject) {
         let raw = Unmanaged.passUnretained(obj).toOpaque()
-        if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSString") { CFArrayAppendValue(cf, (obj as! NSString).cfValue()) }
-        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSNumber") { CFArrayAppendValue(cf, (obj as! NSNumber).cfValue()) }
-        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSArray") { CFArrayAppendValue(cf, (obj as! NSArray).cfValue()) }
-        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSDictionary") { CFArrayAppendValue(cf, (obj as! NSDictionary).cfValue()) }
-        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSData") { CFArrayAppendValue(cf, (obj as! NSData).cfValue()) }
+        if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSString") {
+            let v = obj as! NSString; registerCFWrapper(v.cfValue(), v); CFArrayAppendValue(cf, v.cfValue())
+        }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSNumber") {
+            let v = obj as! NSNumber; registerCFWrapper(v.cfValue(), v); CFArrayAppendValue(cf, v.cfValue())
+        }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSArray") {
+            let v = obj as! NSArray; registerCFWrapper(v.cfValue(), v); CFArrayAppendValue(cf, v.cfValue())
+        }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSDictionary") {
+            let v = obj as! NSDictionary; registerCFWrapper(v.cfValue(), v); CFArrayAppendValue(cf, v.cfValue())
+        }
+        else if dw_objc_isKindOf(UnsafeRawPointer(raw), "NSData") {
+            let v = obj as! NSData; registerCFWrapper(v.cfValue(), v); CFArrayAppendValue(cf, v.cfValue())
+        }
         else { extras.append(obj) }
     }
     @objc public func objectAt(_ i: Int) -> NSObject? {
@@ -265,15 +281,31 @@ public class NSDictionary: NSObject {
     }
 
     @objc public func count() -> Int { CFDictionaryGetCount(cf) + extras.count }
-    @objc public func setString(_ key: NSString, _ value: NSString) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
-    @objc public func setNumber(_ key: NSString, _ value: NSNumber) { CFDictionarySetValue(cf, key.cfValue(), value.cfValue()) }
+    @objc public func setString(_ key: NSString, _ value: NSString) {
+        registerCFWrapper(value.cfValue(), value)
+        CFDictionarySetValue(cf, key.cfValue(), value.cfValue())
+    }
+    @objc public func setNumber(_ key: NSString, _ value: NSNumber) {
+        registerCFWrapper(value.cfValue(), value)
+        CFDictionarySetValue(cf, key.cfValue(), value.cfValue())
+    }
     @objc public func setObject(_ obj: NSObject, forKey key: NSString) {
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
-        if dw_objc_isKindOf(raw, "NSString") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSString).cfValue()) }
-        else if dw_objc_isKindOf(raw, "NSNumber") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSNumber).cfValue()) }
-        else if dw_objc_isKindOf(raw, "NSArray") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSArray).cfValue()) }
-        else if dw_objc_isKindOf(raw, "NSDictionary") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSDictionary).cfValue()) }
-        else if dw_objc_isKindOf(raw, "NSData") { CFDictionarySetValue(cf, key.cfValue(), (obj as! NSData).cfValue()) }
+        if dw_objc_isKindOf(raw, "NSString") {
+            let v = obj as! NSString; registerCFWrapper(v.cfValue(), v); CFDictionarySetValue(cf, key.cfValue(), v.cfValue())
+        }
+        else if dw_objc_isKindOf(raw, "NSNumber") {
+            let v = obj as! NSNumber; registerCFWrapper(v.cfValue(), v); CFDictionarySetValue(cf, key.cfValue(), v.cfValue())
+        }
+        else if dw_objc_isKindOf(raw, "NSArray") {
+            let v = obj as! NSArray; registerCFWrapper(v.cfValue(), v); CFDictionarySetValue(cf, key.cfValue(), v.cfValue())
+        }
+        else if dw_objc_isKindOf(raw, "NSDictionary") {
+            let v = obj as! NSDictionary; registerCFWrapper(v.cfValue(), v); CFDictionarySetValue(cf, key.cfValue(), v.cfValue())
+        }
+        else if dw_objc_isKindOf(raw, "NSData") {
+            let v = obj as! NSData; registerCFWrapper(v.cfValue(), v); CFDictionarySetValue(cf, key.cfValue(), v.cfValue())
+        }
         else if let k = key.utf8String() { extras[String(cString: k)] = obj }
     }
     @objc public func objectForKey(_ key: NSString) -> NSObject? {
@@ -984,6 +1016,16 @@ final class CFWrapTable {
     static var map: [UInt: NSObject] = [:]
 }
 
+/// Remember `obj` as the canonical Foundation wrapper for CF pointer `cf`.
+/// Collections call this when inserting so `objectAtIndex:`/`objectForKey:`
+/// return the very same Foundation object that was inserted (Apple identity
+/// semantics for toll-free-bridged CF objects).
+func registerCFWrapper(_ cf: UnsafeRawPointer?, _ obj: NSObject) {
+    guard let cf else { return }
+    let key = UInt(bitPattern: cf)
+    if CFWrapTable.map[key] == nil { CFWrapTable.map[key] = obj }
+}
+
 func wrapCF(_ p: UnsafeRawPointer) -> NSObject {
     let key = UInt(bitPattern: p)
     if let existing = CFWrapTable.map[key] { return existing }
@@ -1238,6 +1280,8 @@ public class NSError: NSObject {
     }
     deinit { if let d = domain { CFRelease(d) } }
 }
+
+extension NSError: Error {}
 
 // NSNotification object + NSNotificationCenter (observer/target-selector API
 // layered over Rust CFNotificationCenter).
@@ -8079,5 +8123,245 @@ extension String {
             }
         }
         return nil
+    }
+}
+
+// =====================================================================
+// Further Foundation conveniences: Data(contentsOf:)/write(to:), selector
+// sorting, NSString compare/range helpers, NSURLComponents ObjC bridge,
+// NSMutableString capacity helpers.
+// =====================================================================
+
+extension Data {
+    public init(contentsOf url: URL) throws {
+        let p = UnsafePointer(dw_strdup(url.path)!)
+        guard let d = NSData(contentsOfFile: p) else {
+            let ui = NSDictionary()
+            ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file doesn't exist."))
+            throw NSError(domain: "NSCocoaErrorDomain", code: 260, userInfo: ui)
+        }
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        self.ns = d
+    }
+    public init(contentsOfFile path: String) throws {
+        let p = UnsafePointer(dw_strdup(path)!)
+        guard let d = NSData(contentsOfFile: p) else {
+            let ui = NSDictionary()
+            ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file doesn't exist."))
+            throw NSError(domain: "NSCocoaErrorDomain", code: 260, userInfo: ui)
+        }
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        self.ns = d
+    }
+    public func write(to url: URL) throws {
+        let p = UnsafePointer(dw_strdup(url.path)!)
+        let ok = ns.writeToFile(p)
+        dw_free_raw(UnsafeMutableRawPointer(mutating: p))
+        if ok == 0 {
+            let ui = NSDictionary()
+            ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file couldn't be saved."))
+            throw NSError(domain: "NSCocoaErrorDomain", code: 513, userInfo: ui)
+        }
+    }
+    public func write(toFile path: String) throws {
+        try write(to: URL(fileURLWithPath: path))
+    }
+    public mutating func append(contentsOf bytes: [UInt8]) {
+        append(Data(bytes))
+    }
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return count }
+    public subscript(index: Int) -> UInt8 { return bytes[index] }
+    public func hash(into hasher: inout Hasher) {
+        for b in bytes { hasher.combine(b) }
+    }
+}
+
+extension NSArray {
+    @objc public func sortedArrayUsingSelector(_ selector: UnsafePointer<CChar>?) -> NSArray {
+        guard let selector else { return self }
+        let items = allObjectsSwift()
+        var out: [NSObject] = []
+        let selStr = String(cString: selector)
+        for item in items {
+            var pos = out.count
+            for i in 0..<out.count {
+                let a = UnsafeRawPointer(Unmanaged.passUnretained(item).toOpaque())
+                let b = UnsafeRawPointer(Unmanaged.passUnretained(out[i]).toOpaque())
+                let r = dw_objc_msg1(a, selector, b)
+                let cmp = Int(bitPattern: r)
+                var signed = Int32(truncatingIfNeeded: cmp)
+                if selStr == "compare:" && cmp > 0x7fffffff && cmp <= 0xffffffff {
+                    signed = -1
+                }
+                if signed < 0 { pos = i; break }
+            }
+            out.insert(item, at: pos)
+        }
+        let arr = NSArray()
+        for o in out { arr.addObject(o) }
+        return arr
+    }
+}
+
+extension NSMutableArray {
+    @objc public func sortUsingDescriptors(_ descriptors: NSArray) {
+        let sorted = sortedArrayUsingDescriptors(descriptors)
+        setArray(sorted)
+    }
+    @objc public func sortUsingSelector(_ selector: UnsafePointer<CChar>?) {
+        setArray(sortedArrayUsingSelector(selector))
+    }
+}
+
+extension NSString {
+    @objc public func lengthOfBytesUsingEncoding(_ encoding: Int) -> Int {
+        return _dwStringBytes(self).count
+    }
+    @objc public func compare(_ other: NSString) -> Int32 {
+        let a = String(cString: utf8String()!), b = String(cString: other.utf8String()!)
+        if a < b { return -1 }
+        if a > b { return 1 }
+        return 0
+    }
+    @objc(compare:options:) public func compare(_ other: NSString, options: Int) -> Int32 {
+        var a = String(cString: utf8String()!), b = String(cString: other.utf8String()!)
+        if options & 1 != 0 { a = a.lowercased(); b = b.lowercased() }
+        if a < b { return -1 }
+        if a > b { return 1 }
+        return 0
+    }
+    @objc public func localizedCompare(_ other: NSString) -> Int32 { return compare(other) }
+    @objc public func localizedCaseInsensitiveCompare(_ other: NSString) -> Int32 { return compare(other, options: 1) }
+    public func rangeOfStringOptions(_ needle: NSString, options: Int) -> NSRange {
+        var hay = Array(String(cString: utf8String()!)), nd = Array(String(cString: needle.utf8String()!))
+        if options & 1 != 0 {
+            hay = hay.map { c in c.asciiValue.map { $0 >= 65 && $0 <= 90 ? Character(UnicodeScalar($0 + 32)) : c } ?? c }
+            nd = nd.map { c in c.asciiValue.map { $0 >= 65 && $0 <= 90 ? Character(UnicodeScalar($0 + 32)) : c } ?? c }
+        }
+        if nd.isEmpty { return NSRange(location: 0, length: 0) }
+        if nd.count <= hay.count {
+            for i in 0...(hay.count - nd.count) {
+                var ok = true
+                for j in 0..<nd.count where hay[i + j] != nd[j] { ok = false; break }
+                if ok { return NSRange(location: i, length: nd.count) }
+            }
+        }
+        return NSRange(location: NSNotFound, length: 0)
+    }
+    @objc public func containsString(_ s: NSString) -> Int32 {
+        return rangeOfString(s).location != NSNotFound ? 1 : 0
+    }
+    @objc public func localizedCaseInsensitiveContainsString(_ s: NSString) -> Int32 {
+        return rangeOfStringOptions(s, options: 1).location != NSNotFound ? 1 : 0
+    }
+}
+
+extension NSMutableString {
+    @objc public func setString(_ s: NSString) {
+        if let c = cf { CFRelease(c) }
+        cf = CFStringCreateWithCString(nil, s.utf8String(), 0x08000100)
+    }
+    @objc public func insertString(_ s: NSString, at index: Int) {
+        let cur = String(cString: utf8String()!)
+        let ins = String(cString: s.utf8String()!)
+        let chars = Array(cur)
+        let pos = max(0, min(index, chars.count))
+        let out = String(chars[0..<pos]) + ins + String(chars[pos...])
+        if let c = cf { CFRelease(c) }
+        cf = CFStringCreateWithCString(nil, out, 0x08000100)
+    }
+    public func deleteCharactersInRangeObjC(_ range: NSRange) {
+        let chars = Array(String(cString: utf8String()!))
+        let lo = max(0, min(range.location, chars.count))
+        let hi = max(lo, min(lo + range.length, chars.count))
+        let out = String(chars[0..<lo]) + String(chars[hi...])
+        if let c = cf { CFRelease(c) }
+        cf = CFStringCreateWithCString(nil, out, 0x08000100)
+    }
+    public func replaceCharactersInRangeObjC(_ range: NSRange, with string: NSString) {
+        let chars = Array(String(cString: utf8String()!))
+        let lo = max(0, min(range.location, chars.count))
+        let hi = max(lo, min(lo + range.length, chars.count))
+        let out = String(chars[0..<lo]) + String(cString: string.utf8String()!) + String(chars[hi...])
+        if let c = cf { CFRelease(c) }
+        cf = CFStringCreateWithCString(nil, out, 0x08000100)
+    }
+}
+
+// ---- NSURLComponents / NSURLQueryItem ObjC bridge ----
+
+@objc(NSURLQueryItem)
+public class NSURLQueryItemObjC: NSObject {
+    var qName: String = ""
+    var qValue: String? = nil
+    @objc public override init() { super.init() }
+    @objc(initWithName:value:) public init(name: NSString, value: NSString?) {
+        self.qName = name.utf8String().map { String(cString: $0) } ?? ""
+        self.qValue = value?.utf8String().map { String(cString: $0) }
+        super.init()
+    }
+    @objc public func name() -> NSString { return NSString(utf8String: qName) }
+    @objc public func value() -> NSString? {
+        if let v = qValue { return NSString(utf8String: v) }
+        return nil
+    }
+}
+
+@objc(NSURLComponents)
+public class NSURLComponentsObjC: NSObject {
+    var comp: URLComponents = URLComponents()
+    @objc public override init() { super.init() }
+    @objc(initWithString:) public init?(string: NSString?) {
+        guard let s = string?.utf8String().map({ String(cString: $0) }), let c = URLComponents(string: s) else { return nil }
+        self.comp = c
+        super.init()
+    }
+    @objc public class func componentsWithString(_ s: NSString?) -> NSURLComponentsObjC? {
+        return NSURLComponentsObjC(string: s)
+    }
+    public class func components(with url: URL, resolvingAgainstBaseURL resolve: Bool) -> NSURLComponentsObjC? {
+        guard let c = URLComponents(url: url) else { return nil }
+        let o = NSURLComponentsObjC()
+        o.comp = c
+        return o
+    }
+    @objc public func scheme() -> NSString? { return comp.scheme.map { NSString(utf8String: $0) } }
+    @objc public func setScheme(_ s: NSString?) { comp.scheme = s?.utf8String().map { String(cString: $0) } }
+    @objc public func host() -> NSString? { return comp.host.map { NSString(utf8String: $0) } }
+    @objc public func setHost(_ s: NSString?) { comp.host = s?.utf8String().map { String(cString: $0) } }
+    @objc public func port() -> NSNumber? { return comp.port.map { NSNumber(int64: Int64($0)) } }
+    @objc public func setPort(_ n: NSNumber?) { comp.port = n.map { Int($0.intValue()) } }
+    @objc public func path() -> NSString { return NSString(utf8String: comp.path) }
+    @objc public func setPath(_ s: NSString?) { comp.path = s?.utf8String().map { String(cString: $0) } ?? "" }
+    @objc public func query() -> NSString? { return comp.query.map { NSString(utf8String: $0) } }
+    @objc public func setQuery(_ s: NSString?) { comp.query = s?.utf8String().map { String(cString: $0) } }
+    @objc public func fragment() -> NSString? { return comp.fragment.map { NSString(utf8String: $0) } }
+    @objc public func setFragment(_ s: NSString?) { comp.fragment = s?.utf8String().map { String(cString: $0) } }
+    @objc public func string() -> NSString? { return comp.string.map { NSString(utf8String: $0) } }
+    @objc public func URL() -> NSURL? {
+        guard let u = comp.url else { return nil }
+        return u.ns
+    }
+    @objc public func queryItems() -> NSArray? {
+        guard let items = comp.queryItems else { return nil }
+        let arr = NSArray()
+        for it in items {
+            let o = NSURLQueryItemObjC()
+            o.qName = it.name
+            o.qValue = it.value
+            arr.addObject(o)
+        }
+        return arr
+    }
+    @objc public func setQueryItems(_ items: NSArray?) {
+        guard let items else { comp.queryItems = nil; return }
+        var out: [URLQueryItem] = []
+        for i in 0..<items.count() {
+            if let o = items.objectAt(i) as? NSURLQueryItemObjC {
+                out.append(URLQueryItem(name: o.qName, value: o.qValue))
+            }
+        }
+        comp.queryItems = out
     }
 }
