@@ -191,3 +191,37 @@ impl FsTransport for InProcImageServer {
         }
     }
 }
+
+// ---- real easyrt FsSession transport --------------------------------------
+//
+// A per-client easyos fs session: OPEN the server's fs-open endpoint
+// (ClientSession::open), then issue the imagefs_rs protocol ops with a
+// SharedBuffer carrying `[path NUL][payload]` and the reply envelope word
+// (bit63=err / low32=errno / bit62=dir), exactly as imagefs_rs expects.
+
+pub struct EasyrtFsTransport {
+    pub sess: easyrt::ClientSession,
+}
+
+impl EasyrtFsTransport {
+    /// Open a per-client session on the fs server's OPEN endpoint `open_ep`.
+    pub fn open(open_ep: u64) -> Option<Self> {
+        let rep = easyrt::create_endpoint(easyrt::CAP_RECV | easyrt::CAP_SEND | easyrt::CAP_GRANT)?;
+        let rep_ep = easyrt::cap_objid(rep)?;
+        let sess = easyrt::ClientSession::open(open_ep, rep_ep)?;
+        Some(EasyrtFsTransport { sess })
+    }
+}
+
+impl FsTransport for EasyrtFsTransport {
+    fn call(&self, op: u32, arg: u32, buf: &mut [u8]) -> u64 {
+        let len = buf.len().max(SESS_HDR);
+        let Some(mut sb) = easyrt::SharedBuffer::create(len) else { return reply_err(ERR_INVAL); };
+        sb.as_mut_slice()[..buf.len()].copy_from_slice(buf);
+        let r = self.sess.call_buffer(op, &[arg as u64], &sb);
+        let out = sb.as_slice();
+        let n = buf.len().min(out.len());
+        buf[..n].copy_from_slice(&out[..n]);
+        r
+    }
+}

@@ -246,3 +246,72 @@ impl Drop for SimEasyrtSys {
         }
     }
 }
+
+// ---- real easyrt-backed EasyrtSys (easyos / easyrt targets) ----------------
+//
+// The same EasyrtVmm drives the vendored `easyrt` crate's real VSpace/Frame
+// syscalls. On base-linux, `easyrt::linux` implements them over the backing
+// memfd + MAP_SHARED|MAP_FIXED (the exact mechanism the production microkernel
+// uses via VSPACE_MAP/FRAME_MAP). `RealEasyrtSys` is therefore the production
+// Vmm: frame_create / vspace_create / vspace_map_rights / vspace_protect and
+// the server's writable frame view (easyrt::linux::frame_view).
+
+pub struct RealEasyrtSys {
+    pub frames_created: usize,
+    pub maps_done: usize,
+    pub protects_done: usize,
+    /// base-linux: each Frame mapped into the VSpace is also mapped into the
+    /// server's own address space at the guest VA (MAP_FIXED) so the loaded
+    /// image can execute in-process; frame -> guest VA.
+    host_va: Vec<(usize, u64)>,
+}
+
+impl RealEasyrtSys {
+    pub fn new() -> Self {
+        RealEasyrtSys { frames_created: 0, maps_done: 0, protects_done: 0, host_va: Vec::new() }
+    }
+}
+
+impl EasyrtSys for RealEasyrtSys {
+    fn frame_create(&mut self) -> Option<usize> {
+        let f = easyrt::frame_create()?;
+        self.frames_created += 1;
+        FRAMES_CREATED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        Some(f)
+    }
+    fn vspace_create(&mut self) -> Option<usize> {
+        easyrt::vspace_create()
+    }
+    fn vspace_map_rights(&mut self, vspace: usize, frame: usize, va: u64, rights: u8) -> bool {
+        let ok = easyrt::vspace_map_rights(vspace, frame, va, rights);
+        if !ok { return false; }
+        self.maps_done += 1;
+        MAPS_DONE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        // base-linux: the easyrt VSpace table records the mapping; to execute
+        // the image in this process we also map a page at the guest VA and
+        // make frame_view() point at it so `copy` writes through it.
+        let p = unsafe { mmap(va as *mut u8, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) };
+        if p as u64 == va {
+            self.host_va.push((frame, va));
+        }
+        true
+    }
+    fn vspace_protect(&mut self, vspace: usize, va: u64, rights: u8) -> bool {
+        let ok = easyrt::vspace_protect(vspace, va, rights);
+        if !ok {
+            PROTECTS_FAILED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            return false;
+        }
+        self.protects_done += 1;
+        PROTECTS_DONE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let prot = host_prot(rights_to_macho_prot(rights));
+        unsafe { mprotect(va as *mut u8, 4096, prot); }
+        true
+    }
+    fn frame_view(&mut self, frame: usize) -> u64 {
+        if let Some(&(_, va)) = self.host_va.iter().find(|&&(f, _)| f == frame) {
+            return va;
+        }
+        unsafe { easyrt::linux::frame_view(frame) }
+    }
+}

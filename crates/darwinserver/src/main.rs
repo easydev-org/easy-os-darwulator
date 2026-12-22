@@ -24,6 +24,18 @@ use darwulator_libsystem::fs_session::FsSession;
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicI32, Ordering};
+
+/// Pid of the forked easyrt fs-server child (killed when the app finishes).
+static FS_CHILD: AtomicI32 = AtomicI32::new(0);
+
+fn stop_fs_child() {
+    let pid = FS_CHILD.swap(0, Ordering::Relaxed);
+    if pid > 0 {
+        extern "C" { fn kill(pid: i32, sig: i32) -> i32; }
+        unsafe { kill(pid, 9); }
+    }
+}
 
 fn host_symbols() -> HashMap<String, u64> {
     darwulator_objc::objc_init();
@@ -60,16 +72,34 @@ fn usage() -> ! {
     std::process::exit(2);
 }
 
-/// Install the easyos FsSession wire-protocol client (served from a CUBEIMG1
-/// image in-process on base-linux) as the active Foundation fs backend.
+/// Install the easyos FsSession wire-protocol client as the active Foundation
+/// fs backend, talking to an easyrt per-client fs session server (serving a
+/// CUBEIMG1 image with the imagefs_rs protocol) running in a forked task.
 fn install_easyos_fs(image_path: &str) -> bool {
     let Ok(data) = std::fs::read(image_path) else { return false; };
     let Some(image) = darwulator_libsystem::fs_session::ImageFs::parse(data) else { return false; };
-    let server = fsproto::InProcImageServer::new(image);
-    let client: &'static fsproto::EasyosFsClient<fsproto::InProcImageServer> =
-        Box::leak(Box::new(fsproto::EasyosFsClient::new(server)));
-    darwulator_libsystem::fs_session::install(client);
-    true
+    let Some(ep) = easyrt::create_endpoint(easyrt::CAP_SEND | easyrt::CAP_RECV | easyrt::CAP_GRANT) else { return false; };
+    let Some(srv_fd) = easyrt::linux::endpoint_fd(ep) else { return false; };
+    let Some(cli_fd) = easyrt::linux::endpoint_peer_fd(ep) else { return false; };
+    match easyrt::linux::fork() {
+        Some(0) => {
+            // child: close inherited stdio so a caller reading our stdout does
+            // not block on the long-lived server process.
+            extern "C" { fn close(fd: i32) -> i32; }
+            unsafe { close(0); close(1); close(2); }
+            // child: serve the fs session protocol over real easyrt
+            easyrt::serve_server_session(srv_fd, EasyrtImageSrv { image });
+        }
+        Some(pid) => {
+            FS_CHILD.store(pid as i32, Ordering::Relaxed);
+            let Some(transport) = fsproto::EasyrtFsTransport::open(cli_fd) else { return false; };
+            let client: &'static fsproto::EasyosFsClient<fsproto::EasyrtFsTransport> =
+                Box::leak(Box::new(fsproto::EasyosFsClient::new(transport)));
+            darwulator_libsystem::fs_session::install(client);
+            true
+        }
+        None => false,
+    }
 }
 
 fn main() {
@@ -77,6 +107,10 @@ fn main() {
     darwulator_libsystem::init_args(&args);
     if args.len() >= 4 && args[1] == "--selftest" {
         let rc = selftest(&args[2], &args[3]);
+        std::process::exit(rc);
+    }
+    if args.len() >= 4 && args[1] == "--selftest-easyrt" {
+        let rc = selftest_easyrt(&args[2], &args[3]);
         std::process::exit(rc);
     }
     let mut macho_arg = None;
@@ -99,10 +133,7 @@ fn main() {
         Ok(d) => d,
         Err(e) => { eprintln!("darwinserver: read {}: {e}", macho_path); std::process::exit(1); }
     };
-    let sys = match vmm::SimEasyrtSys::new() {
-        Some(s) => s,
-        None => { eprintln!("darwinserver: easyrt backing init failed"); std::process::exit(1); }
-    };
+    let sys = vmm::RealEasyrtSys::new();
     let mut evmm = match vmm::EasyrtVmm::new(sys) {
         Some(v) => v,
         None => { eprintln!("darwinserver: vspace_create failed"); std::process::exit(1); }
@@ -126,7 +157,180 @@ fn main() {
     }
     let entry = match img.macho.entry { Some(e) => e, None => { eprintln!("darwinserver: no entry"); std::process::exit(1); } };
     let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
-    std::process::exit(f() as i32);
+    let rc = f() as i32;
+    stop_fs_child();
+    std::process::exit(rc);
+}
+
+
+// ---- real easyrt imagefs server (easyos FsSession protocol) ----------------
+//
+// Serves a CUBEIMG1 image over the real easyrt per-client session server
+// (`easyrt::serve_server_session`): OPEN endpoint + SharedBuffer requests with
+// the imagefs_rs reply envelope. Used by the `--selftest-easyrt` path so the
+// production transport (EasyrtFsTransport) and production Vmm (RealEasyrtSys)
+// are exercised end-to-end.
+
+struct EasyrtImageSrv {
+    image: darwulator_libsystem::fs_session::ImageFs,
+}
+
+fn rd_cstr_local(b: &[u8]) -> String {
+    let end = b.iter().position(|&c| c == 0).unwrap_or(b.len());
+    String::from_utf8_lossy(&b[..end]).into_owned()
+}
+
+impl easyrt::Server for EasyrtImageSrv {
+    fn handle(&mut self, req: easyrt::Request) -> easyrt::Action {
+        use fsproto::*;
+        let mut data = match req.data {
+            Some(b) => b,
+            None => return easyrt::Action::Reply(reply_err(ERR_INVAL)),
+        };
+        let slice = data.as_slice();
+        let path = rd_cstr_local(&slice[..SESS_HDR.min(slice.len())]);
+        let rep: u64 = match req.op {
+            SOP_SIZE => match self.image.stat(&path) {
+                Some((true, _)) => reply_err(ERR_ISDIR),
+                Some((false, sz)) => reply_ok(sz),
+                None => reply_err(ERR_NOENT),
+            },
+            SOP_STAT => match self.image.stat(&path) {
+                Some((is_dir, sz)) => {
+                    let mut w = reply_ok(sz);
+                    if is_dir { w |= STAT_DIR; }
+                    w
+                }
+                None => reply_err(ERR_NOENT),
+            },
+            SOP_READ => match self.image.stat(&path) {
+                Some((true, _)) => reply_err(ERR_ISDIR),
+                Some((false, sz)) => match self.image.read_file(&path) {
+                    Some(bytes) => {
+                        let want = core::cmp::min(req.arg as usize, data.len().saturating_sub(SESS_HDR));
+                        let want = core::cmp::min(want, bytes.len());
+                        data.as_mut_slice()[SESS_HDR..SESS_HDR + want].copy_from_slice(&bytes[..want]);
+                        reply_ok(want as u64)
+                    }
+                    None => reply_err(ERR_NOENT),
+                },
+                None => reply_err(ERR_NOENT),
+            },
+            SOP_READDIR => match self.image.stat(&path) {
+                Some((true, _)) => {
+                    let names = self.image.listdir(&path).unwrap_or_default();
+                    let cap = core::cmp::min(req.arg as usize, data.len().saturating_sub(SESS_HDR));
+                    let mut off = 0usize;
+                    for name in names {
+                        let nb = name.as_bytes();
+                        if nb.is_empty() || nb.len() > 255 { continue; }
+                        if off + 2 + nb.len() > cap { break; }
+                        data.as_mut_slice()[SESS_HDR + off] = self.image.kind_of(&path, &name);
+                        data.as_mut_slice()[SESS_HDR + off + 1] = nb.len() as u8;
+                        data.as_mut_slice()[SESS_HDR + off + 2..SESS_HDR + off + 2 + nb.len()].copy_from_slice(nb);
+                        off += 2 + nb.len();
+                    }
+                    reply_ok(off as u64)
+                }
+                Some((false, _)) => reply_err(ERR_NOTDIR),
+                None => reply_err(ERR_NOENT),
+            },
+            _ => reply_err(ERR_INVAL),
+        };
+        easyrt::Action::Reply(rep)
+    }
+}
+
+/// Selftest exercising the real easyrt primitives:
+///  (1) RealEasyrtSys VSpace/Frame mapping of a Mach-O through dyld;
+///  (2) an easyrt per-client fs session server (imagefs protocol) serving a
+///      CUBEIMG1 image, driven by EasyrtFsTransport over SharedBuffer + RPC.
+fn selftest_easyrt(image_path: &str, macho_path: &str) -> i32 {
+    use darwulator_libsystem::fs_session::FsSession;
+    // ---- (2) real easyrt fs session over SharedBuffer RPC ----
+    let Ok(img_data) = std::fs::read(image_path) else { eprintln!("selftest-easyrt: read image"); return 1; };
+    let Some(image) = darwulator_libsystem::fs_session::ImageFs::parse(img_data) else {
+        eprintln!("selftest-easyrt: bad image"); return 1;
+    };
+    let ep = match easyrt::create_endpoint(easyrt::CAP_SEND | easyrt::CAP_RECV | easyrt::CAP_GRANT) {
+        Some(e) => e, None => { eprintln!("selftest-easyrt: create_endpoint failed"); return 1; }
+    };
+    let srv_fd = match easyrt::linux::endpoint_fd(ep) { Some(f) => f, None => { eprintln!("selftest-easyrt: endpoint_fd"); return 1; } };
+    let cli_fd = match easyrt::linux::endpoint_peer_fd(ep) { Some(f) => f, None => { eprintln!("selftest-easyrt: endpoint_peer_fd"); return 1; } };
+    match easyrt::linux::fork() {
+        Some(0) => {
+            // child: serve the fs session protocol over real easyrt
+            easyrt::serve_server_session(srv_fd, EasyrtImageSrv { image });
+        }
+        Some(pid) => {
+            FS_CHILD.store(pid as i32, Ordering::Relaxed);
+            // parent: open a session as a client and drive the imagefs ops
+            let transport = match fsproto::EasyrtFsTransport::open(cli_fd) {
+                Some(t) => t, None => { println!("PHASE1_DARWINSERVER_EASYRT_FAIL (open)"); return 1; }
+            };
+            let client = fsproto::EasyosFsClient::new(transport);
+            let motd = client.read_file("/etc/motd").unwrap_or_default();
+            let motd_s = String::from_utf8_lossy(&motd).into_owned();
+            let etc = client.listdir("/etc").unwrap_or_default();
+            let size = client.size("/usr/lib/data.bin");
+            let is_dir = client.is_dir("/usr/lib");
+            let missing = !client.exists("/etc/nope");
+            println!("rtfs=motd=\"{}\" etc={:?} size={} dir={} missing={}",
+                motd_s, etc, size, is_dir, missing);
+            let ok_fs = motd_s == "hello from CUBEIMG1"
+                && etc == vec!["hostname".to_string(), "motd".to_string()]
+                && size == 5 && is_dir && missing;
+            if !ok_fs {
+                stop_fs_child();
+                println!("PHASE1_DARWINSERVER_EASYRT_FAIL (fs)");
+                return 1;
+            }
+            // ---- (1) dyld through the real easyrt VSpace/Frame Vmm ----
+            let sys = vmm::RealEasyrtSys::new();
+            let mut evmm = match vmm::EasyrtVmm::new(sys) {
+                Some(v) => v, None => { eprintln!("selftest-easyrt: vspace_create failed"); println!("PHASE1_DARWINSERVER_EASYRT_FAIL (vspace)"); return 1; }
+            };
+            let macho_data = match std::fs::read(macho_path) {
+                Ok(d) => d, Err(e) => { eprintln!("selftest-easyrt: read macho: {e}"); return 1; }
+            };
+            let mut host = darwulator_dyld::VmmHost::new(Box::new(evmm), host_symbols());
+            host.lib_dirs = vec![PathBuf::from("tests/swiftlibs"), PathBuf::from("tests/foundation"), PathBuf::from("swift/ObjectiveC")];
+            let mut next_base: u64 = 0x2_0000_0000;
+            let libs = match darwulator_dyld::load_dylibs(&mut host, &macho_data, &mut next_base) {
+                Ok(l) => l,
+                Err(e) => { eprintln!("selftest-easyrt: dyld error: {e}"); println!("PHASE1_DARWINSERVER_EASYRT_FAIL (dyld)"); return 1; }
+            };
+            let img = match darwulator_dyld::load_exec(&mut host, &macho_data, &libs) {
+                Ok(i) => i,
+                Err(e) => { eprintln!("selftest-easyrt: exec error: {e}"); println!("PHASE1_DARWINSERVER_EASYRT_FAIL (exec)"); return 1; }
+            };
+            register_images(&img, &libs);
+            let mut init_count = 0usize;
+            for lib in &libs {
+                match darwulator_loader::run_init_offsets(&lib.file, &lib.macho, lib.slide) {
+                    Ok(n) => init_count += n,
+                    Err(e) => { eprintln!("selftest-easyrt: init {}: {e}", lib.path); println!("PHASE1_DARWINSERVER_EASYRT_FAIL (init)"); return 1; }
+                }
+            }
+            let frames = vmm::FRAMES_CREATED.load(std::sync::atomic::Ordering::Relaxed);
+            let maps = vmm::MAPS_DONE.load(std::sync::atomic::Ordering::Relaxed);
+            let protects = vmm::PROTECTS_DONE.load(std::sync::atomic::Ordering::Relaxed);
+            let mapped_pages = img.mapped.iter().map(|(_, len)| (*len + 4095) / 4096).sum::<u64>();
+            println!("rtdyld=base={:#x} libs={} inits={} mapped_pages={} frames={} maps={} protects={}",
+                img.base, libs.len(), init_count, mapped_pages, frames, maps, protects);
+            let ok_dyld = img.base != 0 && !libs.is_empty() && mapped_pages > 0
+                && frames >= mapped_pages as usize && maps >= mapped_pages as usize && protects > 0;
+            stop_fs_child();
+            if ok_dyld {
+                println!("PHASE1_DARWINSERVER_EASYRT_PASS");
+                0
+            } else {
+                println!("PHASE1_DARWINSERVER_EASYRT_FAIL (dyld empty)");
+                1
+            }
+        }
+        None => { eprintln!("selftest-easyrt: fork failed"); 1 }
+    }
 }
 
 /// Self-test: (1) load the Foundation module + a Mach-O through the easyrt
@@ -142,29 +346,52 @@ fn selftest(image_path: &str, macho_path: &str) -> i32 {
         Some(i) => i,
         None => { eprintln!("selftest: bad CUBEIMG1 image"); return 1; }
     };
-    let server = fsproto::InProcImageServer::new(image);
-    let client = fsproto::EasyosFsClient::new(server);
-    let motd = client.read_file("/etc/motd").unwrap_or_default();
-    let motd_s = String::from_utf8_lossy(&motd);
-    let etc = client.listdir("/etc").unwrap_or_default();
-    let size = client.size("/usr/lib/data.bin");
-    let is_dir = client.is_dir("/usr/lib");
-    let missing = !client.exists("/etc/nope");
-    let calls = client.transport.calls.load(std::sync::atomic::Ordering::Relaxed);
-    println!("fsclient=motd=\"{}\" etc={:?} size={} dir={} missing={} calls={}",
-        motd_s, etc, size, is_dir, missing, calls);
-    let ok_fs = motd_s == "hello from CUBEIMG1" && etc == vec!["hostname".to_string(), "motd".to_string()]
-        && size == 5 && is_dir && missing && calls >= 5;
-    if !ok_fs {
-        println!("PHASE1_DARWINSERVER_FAIL (fs)");
-        return 1;
+    let Some(ep) = easyrt::create_endpoint(easyrt::CAP_SEND | easyrt::CAP_RECV | easyrt::CAP_GRANT) else {
+        eprintln!("selftest: create_endpoint failed"); return 1;
+    };
+    let Some(srv_fd) = easyrt::linux::endpoint_fd(ep) else { return 1; };
+    let Some(cli_fd) = easyrt::linux::endpoint_peer_fd(ep) else { return 1; };
+    let motd_s;
+    let etc;
+    let size;
+    let is_dir;
+    let missing;
+    let ok_fs;
+    match easyrt::linux::fork() {
+        Some(0) => {
+            extern "C" { fn close(fd: i32) -> i32; }
+            unsafe { close(0); close(1); close(2); }
+            easyrt::serve_server_session(srv_fd, EasyrtImageSrv { image });
+        }
+        Some(pid) => {
+            FS_CHILD.store(pid as i32, Ordering::Relaxed);
+            let Some(transport) = fsproto::EasyrtFsTransport::open(cli_fd) else {
+                stop_fs_child();
+                println!("PHASE1_DARWINSERVER_FAIL (fs open)");
+                return 1;
+            };
+            let client = fsproto::EasyosFsClient::new(transport);
+            let motd = client.read_file("/etc/motd").unwrap_or_default();
+            motd_s = String::from_utf8_lossy(&motd).into_owned();
+            etc = client.listdir("/etc").unwrap_or_default();
+            size = client.size("/usr/lib/data.bin");
+            is_dir = client.is_dir("/usr/lib");
+            missing = !client.exists("/etc/nope");
+            println!("fsclient=motd=\"{}\" etc={:?} size={} dir={} missing={} calls=easyrt",
+                motd_s, etc, size, is_dir, missing);
+            ok_fs = motd_s == "hello from CUBEIMG1" && etc == vec!["hostname".to_string(), "motd".to_string()]
+                && size == 5 && is_dir && missing;
+            if !ok_fs {
+                stop_fs_child();
+                println!("PHASE1_DARWINSERVER_FAIL (fs)");
+                return 1;
+            }
+        }
+        None => { eprintln!("selftest: fork failed"); return 1; }
     }
 
     // ---- dyld through the easyrt-shaped Vmm ----
-    let sys = match vmm::SimEasyrtSys::new() {
-        Some(s) => s,
-        None => { eprintln!("selftest: SimEasyrtSys init failed"); return 1; }
-    };
+    let sys = vmm::RealEasyrtSys::new();
     let mut evmm = match vmm::EasyrtVmm::new(sys) {
         Some(v) => v,
         None => { eprintln!("selftest: vspace_create failed"); return 1; }
@@ -206,6 +433,7 @@ fn selftest(image_path: &str, macho_path: &str) -> i32 {
     println!("dylibs={:?}", libs.iter().map(|l| l.path.clone()).collect::<Vec<_>>());
     let ok_dyld = img.base != 0 && !libs.is_empty() && mapped_pages > 0
         && frames >= mapped_pages as usize && maps >= mapped_pages as usize && protects > 0;
+    stop_fs_child();
     if ok_dyld {
         println!("PHASE1_DARWINSERVER_PASS");
         0

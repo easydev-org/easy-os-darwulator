@@ -232,3 +232,17 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   addAttribute/setAttributes, replaceCharacters). Test:
   `tests/foundation/style/run.sh` -> `PHASE1_STYLE_PASS`.
 * `tests/run_all.sh`: 33 tests.
+
+* **Real easyrt backend (default)**: `crates/easyrt` vendors easyrt (with a
+  `freestanding` feature so it links into std binaries; `easyrt::linux` is the
+  base-linux backend). `darwinserver` now runs on:
+  * `vmm::RealEasyrtSys` — real `easyrt::frame_create` / `vspace_create` /
+    `vspace_map_rights` / `vspace_protect` per Mach-O page (no more Sim model
+    on the default path);
+  * `fsproto::EasyrtFsTransport` — a real easyrt per-client fs session
+    (`create_endpoint` + `ClientSession::open` + `SharedBuffer` RPC) talking to
+    `easyrt::serve_server_session` serving a CUBEIMG1 image with the imagefs_rs
+    protocol (`--selftest`, `--selftest-easyrt`, `--fs-image <img> <macho>`).
+  Verified: `PHASE1_DARWINSERVER_PASS` (fsclient via easyrt RPC + dyld through
+  RealEasyrtSys) and `PHASE1_DARWINSERVER_APP_PASS` (Foundation app over the
+  easyrt fs session).
