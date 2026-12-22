@@ -602,6 +602,80 @@ fn desc(p: *const c_void) -> String {
     Box::into_raw(boxed) as *mut u8
 }
 
+
+// ---- CFString mutable + helpers -----------------------------------------
+
+/// CFStringCreateMutableCopy(alloc, capacity, theString): returns a new
+/// mutable string object holding a copy of `s` (CFStringCreateMutable gives an
+/// empty one).
+#[no_mangle] pub extern "C" fn CFStringCreateMutable(_alloc: *const c_void, _cap: isize) -> *mut c_void {
+    str_obj(Vec::new())
+}
+
+#[no_mangle] pub extern "C" fn CFStringCreateMutableCopy(_alloc: *const c_void, _cap: isize, s: *const c_void) -> *mut c_void {
+    match str_bytes(s) { Some(b) => str_obj(b), None => str_obj(Vec::new()) }
+}
+
+#[no_mangle] pub extern "C" fn CFStringAppend(s: *const c_void, other: *const c_void) {
+    let Some(ob) = str_bytes(other) else { return; };
+    let Some(m) = (unsafe { (s as *mut CfObj).as_mut() }) else { return; };
+    if let Obj::String { utf8, cstr, utf16_len } = &mut m.obj {
+        utf8.extend_from_slice(&ob);
+        cstr.clear();
+        cstr.extend_from_slice(utf8);
+        cstr.push(0);
+        *utf16_len = utf16_len_of(utf8);
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFStringAppendCString(s: *const c_void, c: *const u8, _enc: u32) {
+    if c.is_null() { return; }
+    let b = unsafe { std::ffi::CStr::from_ptr(c as *const i8) }.to_bytes();
+    let Some(m) = (unsafe { (s as *mut CfObj).as_mut() }) else { return; };
+    if let Obj::String { utf8, cstr, utf16_len } = &mut m.obj {
+        utf8.extend_from_slice(b);
+        cstr.clear();
+        cstr.extend_from_slice(utf8);
+        cstr.push(0);
+        *utf16_len = utf16_len_of(utf8);
+    }
+}
+
+fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)) }
+
+#[no_mangle] pub extern "C" fn CFStringHasPrefix(s: *const c_void, pfx: *const c_void) -> bool {
+    match (str_bytes(s), str_bytes(pfx)) { (Some(a), Some(b)) => a.starts_with(&b), _ => false }
+}
+
+#[no_mangle] pub extern "C" fn CFStringHasSuffix(s: *const c_void, sfx: *const c_void) -> bool {
+    match (str_bytes(s), str_bytes(sfx)) { (Some(a), Some(b)) => a.ends_with(&b), _ => false }
+}
+
+/// CFStringGetIntValue: strict integer parse of the leading digits.
+#[no_mangle] pub extern "C" fn CFStringGetIntValue(s: *const c_void) -> i32 {
+    let Some(b) = str_bytes(s) else { return 0; };
+    let st = String::from_utf8_lossy(&b);
+    let t = st.trim_start();
+    let mut end = 0usize;
+    let bytes = t.as_bytes();
+    if end < bytes.len() && (bytes[end] == b'-' || bytes[end] == b'+') { end += 1; }
+    while end < bytes.len() && bytes[end].is_ascii_digit() { end += 1; }
+    t[..end].parse::<i32>().unwrap_or(0)
+}
+
+/// CFStringGetDoubleValue
+#[no_mangle] pub extern "C" fn CFStringGetDoubleValue(s: *const c_void) -> f64 {
+    let Some(b) = str_bytes(s) else { return 0.0; };
+    let st = String::from_utf8_lossy(&b);
+    st.trim().parse::<f64>().unwrap_or(0.0)
+}
+
+/// CFStringCreateWithFormat (no formatting; returns the literal format string).
+#[no_mangle] pub extern "C" fn dw_cfstring_literal(c: *const u8) -> *mut c_void {
+    if c.is_null() { return str_obj(Vec::new()); }
+    str_obj(unsafe { std::ffi::CStr::from_ptr(c as *const i8) }.to_bytes().to_vec())
+}
+
 // ---- retain/release callbacks (exported for callers) ---------------------
 
 #[no_mangle] pub extern "C" fn dw_cf_retain_cb(p: *const c_void, _info: *const c_void) -> *const c_void { CFRetain(p) }
@@ -619,6 +693,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFStringGetLength, CFStringGetCString, CFStringGetCStringPtr, CFStringGetCharactersPtr,
         CFStringGetCharacters, CFStringGetMaximumSizeForEncoding, CFStringCompare,
         CFStringCreateCopy, CFStringGetUTF8CString,
+        CFStringCreateMutable, CFStringCreateMutableCopy, CFStringAppend, CFStringAppendCString,
+        CFStringHasPrefix, CFStringHasSuffix, CFStringGetIntValue, CFStringGetDoubleValue,
+        dw_cfstring_literal,
         CFArrayCreate, CFArrayCreateMutable, CFArrayCreateCopy, CFArrayGetCount,
         CFArrayGetValueAtIndex, CFArrayAppendValue, CFArrayAppendArray,
         CFArrayRemoveAllValues, CFArrayExchangeValuesAtIndices,
