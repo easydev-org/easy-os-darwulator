@@ -10,6 +10,7 @@
 
 mod varargs;
 mod libc_extra;
+mod fs_session;
 mod fs_shims;
 pub use libc_extra::{init_args, dw_register_image};
 
