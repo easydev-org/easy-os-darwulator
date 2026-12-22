@@ -400,3 +400,87 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   attributes (NSFileTypeDirectory, non-negative size, no error).
 * Test: `tests/foundation/attach/run.sh` -> `PHASE1_ATTACH_PASS`.
 * `tests/run_all.sh`: 39 tests.
+
+* **Enhancement round (NSAttributedString runs / formatter TZ / URL userinfo /
+  NSSecureCoding / FileManager errorHandler)**: `NSAttributedString`
+  `enumerateAttributes(in:options:usingBlock:)` and `enumerateAttribute(...)`
+  (clipped ranges, early stop); `NSDateFormatter.setTimeZone(_:)` /
+  `timeZoneName` / `setTimeZoneName` (IANA ids + GMT±HH:MM offsets);
+  `NSURL.userString`/`passwordString` + `URL.user`/`password`; keyed archiver
+  `requiresSecureCoding`, `archivedData(withRootObject:requiringSecureCoding:)`,
+  `encodeObject(_:forKey:requiringSecureCoding:)`, unarchiver
+  `decodeObject(of:forKey:)/decodeObject(ofClass:forKey:)`/
+  `unarchiveObject(ofClasses:from:)` class filtering via `dw_objc_isKindOf`;
+  `NSFileManager.enumerator(at:includingPropertiesForKeys:options:errorHandler:)`
+  reports missing paths (NSError 260 + NSFilePath) and returns nil.
+  `swift/Foundation/build.sh` disables stack-protector emission as a
+  workaround for a Swift 6.3.3 x86_64 cross-compile codegen overlap between
+  the canary slot and an Optional tuple temporary in enumerateAttributes.
+  Test: `tests/foundation/enhance/run.sh` -> `PHASE1_ENHANCE_PASS`.
+* `tests/run_all.sh`: 40 tests.
+
+* **Extended Foundation APIs (strings / data / collections / defaults / URL)**:
+  `NSString.dataUsingEncoding`/`init(data:encoding:)`/`stringByTrimmingCharactersInSet`/
+  `capitalizedString`/`commonPrefix(with:)`/`caseInsensitiveCompare`/
+  `substringFromIndex`/`substringToIndex`/`stringByReplacingOccurrencesOfString:withString:`;
+  base64 on `NSData`/`Data`; `NSMutableData.appendData/setLength`;
+  `NSMutableArray` insert/remove/replace/exchange/sortUsingComparator/
+  `addObjectsFromArray`; `NSArray.componentsJoinedByString`/`subarrayWithRange`/
+  arrayByAdding*/enumerateObjectsUsingBlock; `NSDictionary.allValues`/
+  `objectsForKeys:notFoundMarker:`/`enumerateKeysAndObjectsUsingBlock`/
+  `isEqualToDictionary`; `NSMutableDictionary.addEntriesFromDictionary`/
+  `removeObjectsForAllKeys`; `NSUserDefaults` `objectForKey`/`setObject`/
+  `registerDefaults`/`boolForKey`/`doubleForKey`/`integerForKey`/
+  `dictionaryRepresentation`; `NSBundle` identifier/infoDictionary/pathForResource:
+  ofType:/URLForResource; `NSFileManager` temporaryDirectory/URLsForDirectory/
+  URLForDirectory/contentsOfDirectoryAtURL; `URLComponents.queryItems`/
+  `URLQueryItem`; `NSFileHandle` writing (`writeData`, `seekToFileOffset`,
+  `seekToEndOfFile`, `truncateFileAtOffset`, `synchronizeFile`); `NSLock`/
+  `NSRecursiveLock`/`NSCondition`; `NSScanner`; `NSProcessInfo` environment/
+  processorCount/hostName; `NSDate` arithmetic helpers; `NSHomeDirectory`/
+  `NSTemporaryDirectory`; Swift `String` helpers (trimming/capitalized/
+  components/range/replacingOccurrences/data(using:)); `NSFileManager`
+  extension compile fixes for class funcs. Test:
+  `tests/foundation/extapi/run.sh` -> `PHASE1_EXTAPI_PASS`.
+* `tests/run_all.sh`: 41 tests.
+
+* **Data URL I/O / selector sorting / NSURLComponents ObjC bridge**:
+  `Data(contentsOf:)`/`init(contentsOfFile:)`/`write(to:)` throwing `NSError`
+  (`extension NSError: Error`); `NSArray.sortUsingSelector` and
+  `NSMutableArray.sortUsingDescriptors`/`sortUsingSelector`; `NSString.compare`/
+  `compare:options:`/`localizedCompare`/`localizedCaseInsensitiveCompare`/
+  `containsString`/`localizedCaseInsensitiveContainsString`; `NSMutableString`
+  `setString`/`insertString`/delete/replace; ObjC-bridged `NSURLComponents` /
+  `NSURLQueryItem`; CF wrapper identity registration on every collection insert
+  (`registerCFWrapper`) so `objectAtIndex:`/`objectForKey:` return the exact
+  inserted Foundation object. Test: `tests/foundation/extapi2/run.sh` ->
+  `PHASE1_EXTAPI2_PASS`. `tests/run_all.sh`: 42 tests.
+
+* **Expanded Objective-C headers**: 42 headers under
+  `swift/Foundation/include/Foundation/` (added NSLock, NSURLComponents,
+  NSKeyedArchiver, NSAttributedString, NSRegularExpression, NSOperation,
+  NSScanner, NSPredicate, NSIndexSet, NSOrderedSet, NSByteCountFormatter,
+  NSDateComponents, NSLocale, NSFileCoordinator, NSURLSession); ObjC test
+  covers NSLock/NSURLComponents/NSIndexSet through `<Foundation/Foundation.h>`
+  (`clang -fmodules`).
+
+* **Percent-encoding / set ops / JSON validation**: `NSString`/`String`
+  `addingPercentEncoding(withAllowedCharacters:)`/`removingPercentEncoding`;
+  URL `CharacterSet` kinds (host/path/query/fragment/newline/punctuation/
+  upper/lower); `NSMutableSet` union/minus/intersect/addObjectsFromArray;
+  `NSSet.allObjects`/`anyObject`/`isEqualToSet`/`isSubsetOfSet`;
+  `NSJSONSerialization.isValidJSONObject`/`writeJSONObject:toBuffer:maxLength:`;
+  guarded NSString key casts in dictionary helpers. Test:
+  `tests/foundation/extapi3/run.sh` -> `PHASE1_EXTAPI3_PASS`.
+  `tests/run_all.sh`: 43 tests.
+
+* **Formatting / file I/O / UUID / locale / bundle / NSLog**:
+  printf-style `String(format:)` / `NSString(format:)` (`%@ %d %i %u %f %.Nf
+  %x %X %c %s %%`, flags `-+0`, width, precision); `String(contentsOfFile:)`/
+  `write(toFile:)` throwing `NSError`; `NSUUID(uuidString:)`/
+  `UUIDWithUUIDString:`; `NSIndexPath.indexPathWithIndexes2`/
+  `indexPathByAddingIndex`/`indexPathByRemovingLastIndex`/`isEqualToIndexPath`;
+  `NSLocale.preferredLanguages`/`availableLocaleIdentifiers`/`localizedString`;
+  `NSBundle.bundleURL`/`load`/`localizedString`/`executablePath`; Swift `NSLog`
+  to stderr. Test: `tests/foundation/extapi4/run.sh` -> `PHASE1_EXTAPI4_PASS`.
+  `tests/run_all.sh`: 44 tests.
