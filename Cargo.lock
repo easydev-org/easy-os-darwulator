@@ -3,6 +3,17 @@
 version = 4
 
 [[package]]
+name = "darwinserver"
+version = "0.1.0"
+dependencies = [
+ "darwulator-corefoundation",
+ "darwulator-dyld",
+ "darwulator-libsystem",
+ "darwulator-loader",
+ "darwulator-objc",
+]
+
+[[package]]
 name = "darwulator-corefoundation"
 version = "0.1.0"
 

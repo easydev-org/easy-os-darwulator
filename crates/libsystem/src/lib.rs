@@ -10,8 +10,8 @@
 
 mod varargs;
 mod libc_extra;
-mod fs_session;
-mod fs_shims;
+pub mod fs_session;
+pub mod fs_shims;
 pub use libc_extra::{init_args, dw_register_image};
 
 use core::ffi::c_void;

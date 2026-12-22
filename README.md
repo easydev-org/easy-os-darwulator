@@ -163,3 +163,26 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   installed via `fs_session::install`; all `dw_fs_*` shims route through it
   (`tests/foundation/fssession` installs an in-memory session to prove routing).
 * `tests/run_all.sh`: 22 tests.
+
+### darwinserver backend (2026-12-22)
+
+* New crate `crates/darwinserver` (binary `darwinserver`) is the easyos backend:
+  * `crates/darwinserver/src/vmm.rs`: `EasyrtVmm` maps Mach-O segments through
+    easyrt VSpace/Frame primitives (`frame_create` / `vspace_create` /
+    `vspace_map_rights` / `vspace_protect`), written against an `EasyrtSys`
+    trait. On base-linux `SimEasyrtSys` models easyrt's backing-memfd frame
+    store (4 KiB frames mapped with `MAP_SHARED|MAP_FIXED`); on easyos the same
+    Vmm drives easyrt's real syscalls.
+  * `crates/darwinserver/src/fsproto.rs`: easyos `FsSession` wire-protocol
+    client (`SOP_SIZE`/`SOP_READ`/`SOP_STAT`/`SOP_READDIR`, reply envelope
+    bit63=err / bit62=dir, `SESS_HDR`=256 buffer layout) implementing the
+    Foundation `FsSession` trait; `InProcImageServer` serves a CUBEIMG1 image
+    with the exact imagefs_rs protocol for base-linux tests.
+  * `darwinserver --selftest <image> <macho>` runs both: FsSession client
+    against the image + dyld (load_dylibs/load_exec/fixups/initializers)
+    through `EasyrtVmm`; prints `PHASE1_DARWINSERVER_PASS`.
+* `crates/dyld` now has a `Vmm` trait + `VmmHost` (a `Host` whose memory ops go
+  through a pluggable Vmm) so the same loader runs over host mmap or easyrt.
+* `crates/libsystem`: `fs_session` and `fs_shims` are public; `ImageFs` gained
+  `stat`/`kind_of` used by the protocol server.
+* `tests/run_all.sh`: 28 tests.

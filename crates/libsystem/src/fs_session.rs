@@ -261,6 +261,18 @@ impl ImageFs {
         let want = Self::norm(path);
         self.ents.iter().find(|e| e.path == want)
     }
+
+    /// Stat: `Some((is_dir, size))` when present.
+    pub fn stat(&self, path: &str) -> Option<(bool, u64)> {
+        self.find(path).map(|e| (e.kind == 1, e.size as u64))
+    }
+
+    /// Entry kind of child `name` inside directory `dir` (0 file, 1 dir, 2 link).
+    pub fn kind_of(&self, dir: &str, name: &str) -> u8 {
+        let d = Self::norm(dir);
+        let full = if d == "/" { format!("/{}", name) } else { format!("{}/{}", d, name) };
+        self.ents.iter().find(|e| e.path == full).map(|e| e.kind).unwrap_or(0)
+    }
 }
 
 impl FsSession for ImageFs {

@@ -42,6 +42,100 @@ fn base_name(name: &str) -> String {
     Path::new(name).file_name().and_then(|s| s.to_str()).unwrap_or(name).to_string()
 }
 
+/// Guest address-space backend (segment mapping / protection / copy).
+///
+/// Separate from [`Host`] so the same loader/dyld runs over different memory
+/// implementations: host mmap on base-linux, or the easyos VSpace/Frame
+/// primitives in `darwinserver`.
+pub trait Vmm {
+    /// Map `len` bytes at `va` (page aligned, zero-filled, RW).
+    fn map(&mut self, va: u64, len: u64) -> bool;
+    /// Apply the segment's final protection (Mach-O VM_PROT bits: 1=R 2=W 4=X).
+    fn protect(&mut self, va: u64, len: u64, prot: u32) -> bool;
+    /// Copy file bytes into the mapping.
+    fn copy(&mut self, va: u64, data: &[u8]);
+}
+
+/// base-linux Vmm: host `mmap(MAP_FIXED)` / `mprotect`.
+pub struct LinuxVmm;
+
+impl Vmm for LinuxVmm {
+    fn map(&mut self, va: u64, len: u64) -> bool {
+        extern "C" {
+            fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
+        }
+        let p = unsafe { mmap(va as *mut u8, len as usize, 3, 2 | 0x20 | 0x10, -1, 0) };
+        p as u64 == va
+    }
+    fn protect(&mut self, va: u64, len: u64, prot: u32) -> bool {
+        extern "C" { fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32; }
+        let mut p = 0i32;
+        if prot & 1 != 0 { p |= 1; }
+        if prot & 2 != 0 { p |= 2; }
+        if prot & 4 != 0 { p |= 4; }
+        unsafe { mprotect(va as *mut u8, len as usize, p) == 0 }
+    }
+    fn copy(&mut self, va: u64, data: &[u8]) {
+        unsafe { core::ptr::copy_nonoverlapping(data.as_ptr(), va as *mut u8, data.len()); }
+    }
+}
+
+/// A [`Host`] whose memory operations go through a pluggable [`Vmm`].
+pub struct VmmHost {
+    pub vmm: Box<dyn Vmm>,
+    pub host_syms: HashMap<String, u64>,
+    pub lib_dirs: Vec<PathBuf>,
+}
+
+impl VmmHost {
+    pub fn new(vmm: Box<dyn Vmm>, host_syms: HashMap<String, u64>) -> Self {
+        let mut dirs = Vec::new();
+        if let Ok(v) = std::env::var("DARWULATOR_LIBDIRS") {
+            dirs.extend(v.split(':').filter(|s| !s.is_empty()).map(PathBuf::from));
+        } else {
+            dirs.push(PathBuf::from("tests/swiftlibs"));
+            dirs.push(PathBuf::from("/root/work/swiftlibs"));
+        }
+        VmmHost { vmm, host_syms, lib_dirs: dirs }
+    }
+}
+
+impl Host for VmmHost {
+    fn map(&mut self, va: u64, len: u64) -> bool { self.vmm.map(va, len) }
+    fn protect(&mut self, va: u64, len: u64, prot: u32) -> bool { self.vmm.protect(va, len, prot) }
+    fn copy(&mut self, va: u64, data: &[u8]) { self.vmm.copy(va, data); }
+    fn resolve_host(&self, name: &str) -> Option<u64> {
+        if let Some(&a) = self.host_syms.get(name) { return Some(a); }
+        if let Some(rest) = name.strip_prefix('_') {
+            if let Some(&a) = self.host_syms.get(rest) { return Some(a); }
+        }
+        None
+    }
+    fn read_file(&self, path: &str) -> Option<Vec<u8>> {
+        std::fs::read(path).ok()
+    }
+    fn is_host_lib(&self, name: &str) -> bool {
+        let b = base_name(name);
+        matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib" | "libc++.1.dylib" | "libc++abi.dylib")
+    }
+    fn find_lib(&self, name: &str) -> Option<String> {
+        if let Some(rest) = name.strip_prefix("@rpath/").or_else(|| name.strip_prefix("@loader_path/")) {
+            for d in &self.lib_dirs {
+                let p = d.join(rest);
+                if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+            }
+            return None;
+        }
+        let b = base_name(name);
+        for d in &self.lib_dirs {
+            let p = d.join(&b);
+            if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+        }
+        if Path::new(name).is_file() { return Some(name.to_string()); }
+        None
+    }
+}
+
 /// Linux in-process host: mmap at absolute addresses, host symbols from tables.
 pub struct LinuxHost {
     pub host_syms: HashMap<String, u64>,

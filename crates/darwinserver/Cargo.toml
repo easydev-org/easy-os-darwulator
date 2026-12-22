@@ -1,0 +1,15 @@
+[package]
+name = "darwinserver"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "darwinserver"
+path = "src/main.rs"
+
+[dependencies]
+darwulator-loader = { path = "../loader" }
+darwulator-libsystem = { path = "../libsystem" }
+darwulator-objc = { path = "../objc" }
+darwulator-dyld = { path = "../dyld" }
+darwulator-corefoundation = { path = "../corefoundation" }
