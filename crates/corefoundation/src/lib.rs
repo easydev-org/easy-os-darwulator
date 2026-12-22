@@ -11,6 +11,8 @@ use std::collections::HashMap;
 use std::ffi::c_void;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+mod runloop;
+
 // ---- type IDs ------------------------------------------------------------
 
 pub const CF_TYPE_STRING: u64 = 1;
@@ -193,6 +195,8 @@ fn utf16_len(s: &str) -> usize { s.encode_utf16().count() }
         _ => 0,
     }
 }
+
+pub(crate) fn cf_string_bytes(p: *const c_void) -> Option<Vec<u8>> { str_bytes(p) }
 
 fn str_bytes(p: *const c_void) -> Option<Vec<u8>> {
     let o = unsafe { obj_of(p) }?;
@@ -505,7 +509,7 @@ fn bool_obj(v: bool) -> *mut c_void { alloc_obj(CF_TYPE_BOOLEAN, Obj::Boolean(v)
 #[no_mangle] pub extern "C" fn CFNullInit() {
     unsafe { if kCFNull.is_null() { kCFNull = alloc_obj(CF_TYPE_NULL, Obj::Null); } }
 }
-pub fn init() { CFBooleanInit(); CFNullInit(); }
+pub fn init() { CFBooleanInit(); CFNullInit(); runloop::init(); }
 
 // ---- CFData --------------------------------------------------------------
 
@@ -711,5 +715,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_kCFBooleanTrue", &raw const kCFBooleanTrue as *const () as usize));
     t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
     t.push(("_kCFNull", &raw const kCFNull as *const () as usize));
+    t.extend(runloop::symbol_table());
     t
 }
