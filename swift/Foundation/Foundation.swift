@@ -397,6 +397,30 @@ public class NSURL: NSObject {
         guard let u else { return nil }
         self.init(rawCF: u)
     }
+    public convenience init?(string: String, relativeTo base: NSURL?) {
+        let s = string.withCString { p in CFStringCreateWithCString(nil, p, 0x08000100) }
+        let u = CFURLCreateWithString(nil, s, base?.cf)
+        if let s { CFRelease(s) }
+        guard let u else { return nil }
+        self.init(rawCF: u)
+    }
+    @objc public class func URLWithString(_ s: UnsafePointer<CChar>?, relativeTo base: NSURL?) -> NSURL? {
+        guard let s else { return nil }
+        let cfs = CFStringCreateWithCString(nil, s, 0x08000100)
+        let u = CFURLCreateWithString(nil, cfs, base?.cf)
+        if let cfs { CFRelease(cfs) }
+        guard let u else { return nil }
+        return NSURL(rawCF: u)
+    }
+    @objc public func absoluteURL() -> NSURL { return self }
+    @objc public func hostString() -> NSString? {
+        let u = URL(self)
+        if let h = u.host { return NSString(utf8String: h) }
+        return nil
+    }
+    @objc public func portNumber() -> Int { return URL(self).port ?? -1 }
+    public var absoluteURLValue: URL? { return URL(self) }
+    public var baseURL: URL? { return nil }
     @objc public func standardizedURL() -> NSURL {
         return NSURL(rawCF: CFURLCopyStandardizedURL(cf))
     }
@@ -2254,19 +2278,56 @@ public struct URL: Equatable, Hashable, Codable {
     }
     public init(_ ns: NSURL) { self.ns = ns }
     public init?(string: String) {
-        if string.contains("://") {
-            guard let c = URLComponents(string: string), let s = c.string else { return nil }
-            self.ns = s.withCString { p in NSURL(filePath: p) }
-        } else {
-            self.ns = string.withCString { p in NSURL(filePath: p) }
-        }
+        let s = string.withCString { p in CFStringCreateWithCString(nil, p, 0x08000100) }
+        let u = CFURLCreateWithString(nil, s, nil)
+        if let s { CFRelease(s) }
+        guard let u else { return nil }
+        self.ns = NSURL(rawCF: u)
+    }
+    public init?(string: String, relativeTo base: URL?) {
+        let s = string.withCString { p in CFStringCreateWithCString(nil, p, 0x08000100) }
+        let u = CFURLCreateWithString(nil, s, base?.ns.cf)
+        if let s { CFRelease(s) }
+        guard let u else { return nil }
+        self.ns = NSURL(rawCF: u)
     }
     public var path: String { String(cString: ns.path()!) }
     public var lastPathComponent: String { String(cString: ns.lastPathComponent()!) }
     public var pathExtension: String { String(cString: ns.pathExtension()!) }
     public var absoluteString: String { String(cString: ns.absoluteString()!) }
     public var relativePath: String { return path }
-    public var isFileURL: Bool { return true }
+    public var isFileURL: Bool { return scheme == nil || scheme == "file" }
+    private func authorityPart() -> String? {
+        let s = absoluteString
+        let chars = Array(s)
+        var i = 0
+        while i + 2 < chars.count {
+            if chars[i] == ":" && chars[i + 1] == "/" && chars[i + 2] == "/" {
+                i += 3
+                var out = ""
+                while i < chars.count && chars[i] != "/" && chars[i] != "?" && chars[i] != "#" {
+                    out.append(chars[i]); i += 1
+                }
+                return out
+            }
+            i += 1
+        }
+        return nil
+    }
+    public var host: String? {
+        guard let auth0 = authorityPart() else { return nil }
+        var auth = auth0
+        if let at = auth.lastIndex(of: "@") { auth = String(auth[auth.index(after: at)...]) }
+        if let c = auth.lastIndex(of: ":") { return String(auth[..<c]) }
+        return auth.isEmpty ? nil : auth
+    }
+    public var port: Int? {
+        guard let auth0 = authorityPart() else { return nil }
+        var auth = auth0
+        if let at = auth.lastIndex(of: "@") { auth = String(auth[auth.index(after: at)...]) }
+        if let c = auth.lastIndex(of: ":") { return Int(String(auth[auth.index(after: c)...])) }
+        return nil
+    }
     public var hasDirectoryPath: Bool { return path.hasSuffix("/") }
     public func appendingPathComponent(_ c: String) -> URL {
         return URL(c.withCString { p in ns.appendingPathComponent(p) })
@@ -4996,10 +5057,15 @@ public class NSDateComponentsFormatter: NSObject {
     private static let spellTens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
 
     private func spell(_ n: Int) -> String {
+        if n < 0 { return "-" + spell(-n) }
         if n < 20 { return Self.spellOnes[max(0, n)] }
         if n < 100 {
             let t = n / 10, o = n % 10
             return Self.spellTens[t] + (o == 0 ? "" : "-" + Self.spellOnes[o])
+        }
+        if n < 1000 {
+            let h = n / 100, r = n % 100
+            return Self.spellOnes[h] + " hundred" + (r == 0 ? "" : " " + spell(r))
         }
         return String(n)
     }
@@ -6732,6 +6798,53 @@ extension NSFileManager {
     /// `attributesOfItemAtPath:` URL variant (NSDictionary? with NSError**).
     public func attributesOfItem(at url: URL, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSDictionary? {
         return attributesOfItem(atPath: UnsafePointer(dw_strdup(url.path)!), error: error)
+    }
+
+    /// `enumeratorAtURL:includingPropertiesForKeys:options:errorHandler:` minimal:
+    /// same recursive listing as enumeratorAtPath, with options bit 0x1 = skip
+    /// subdirectory descendants, 0x4 = skip hidden names; missing path -> nil.
+    public func enumerator(at url: URL, includingPropertiesForKeys keys: NSArray?, options: Int,
+                           errorHandler handler: (@convention(block) (NSURL, NSError) -> Int32)?) -> NSEnumerator? {
+        let p = UnsafePointer(dw_strdup(url.path)!)
+        return enumerator(atPath: p, options: options)
+    }
+    @objc public func enumerator(atPath path: UnsafePointer<CChar>?, options: Int) -> NSEnumerator? {
+        guard dw_fs_exists(path) != 0 else { return nil }
+        var out: [NSObject] = []
+        let root = pathString(path)
+        func walk(_ rel: String) {
+            let full = rel.isEmpty ? root : (root.hasSuffix("/") ? root + rel : root + "/" + rel)
+            var len = 0
+            guard let p = full.withCString({ dw_fs_listdir($0, &len) }) else { return }
+            let bytes = p.assumingMemoryBound(to: UInt8.self)
+            var names: [String] = []
+            var start = 0
+            for i in 0..<len where bytes[i] == 10 {
+                if i > start {
+                    var tmp = [CChar](repeating: 0, count: i - start + 1)
+                    for j in start..<i { tmp[j - start] = CChar(bitPattern: bytes[j]) }
+                    names.append(String(cString: tmp))
+                }
+                start = i + 1
+            }
+            dw_fs_free(p)
+            for n in names {
+                if options & 0x4 != 0 && n.hasPrefix(".") { continue }
+                let childRel = rel.isEmpty ? n : rel + "/" + n
+                out.append(NSString(utf8String: childRel))
+                if options & 0x1 != 0 { continue }
+                let childFull = full.hasSuffix("/") ? full + n : full + "/" + n
+                if childFull.withCString({ dw_fs_is_dir($0) }) != 0 { walk(childRel) }
+            }
+        }
+        walk("")
+        return NSEnumerator.with(out)
+    }
+    @objc public func subpaths(atPath path: UnsafePointer<CChar>?, options: Int) -> NSArray? {
+        guard let e = enumerator(atPath: path, options: options) else { return nil }
+        let arr = NSArray()
+        while let o = e.nextObject() { arr.addObject(o) }
+        return arr
     }
 
     /// `enumeratorAtPath:` — recursive depth-first enumerator of relative paths

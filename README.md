@@ -362,3 +362,22 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   skips cancelled/finished ops; `setQualityOfService`/`threadPriority`.
   Test: `tests/foundation/opsdep/run.sh` -> `PHASE1_OPSDEP_PASS`.
 * `tests/run_all.sh`: 37 tests.
+
+* **Relative URL resolution** (`URL(string:relativeTo:)`,
+  `NSURL(string:relativeTo:)`, `URLWithString:relativeTo:`): RFC 3986 reference
+  resolution (path merge, `..`/`.`/duplicate-slash normalization, query/fragment
+  inheritance, `//host` scheme-relative refs), `URL.host`/`port`/`scheme`/
+  `query`/`fragment`, `NSURL.hostString`/`portNumber`, `file://` URLs keep
+  query/fragment while `path`/`standardizedFileURL`/`deletingLastPathComponent`
+  strip them.
+* **NSDateComponentsFormatter** extended: `spellOut` up to hundreds
+  (`one hundred five`), `zeroFormattingBehavior` (dropTrailing/dropAll),
+  approximation/time-remaining phrases, negative intervals, full unit mask
+  (weeks/months/years). Localized `NSDateFormatter` styles for de/fr/ja/zh and
+  localized grouped/currency `NSNumberFormatter` (de `.`/`,`, fr space/`,`,
+  en `,`/`.`).
+* **NSFileManager enumeration options**: `enumerator(atPath:options:)` (skip
+  descendants bit 0x1, skip hidden bit 0x4), `subpaths(atPath:options:)`,
+  URL variant with error handler.
+* Test: `tests/foundation/relfmt/run.sh` -> `PHASE1_RELFMT_PASS`.
+* `tests/run_all.sh`: 38 tests.

@@ -93,12 +93,84 @@ fn url_of<'a>(p: *const c_void) -> Option<&'a Url> {
     url_obj(normalize_path(&v), true, is_dir != 0)
 }
 
+/// Resolve `rel` (URL reference) against `base` bytes per RFC 3986 §5.
+fn resolve_ref(base: &[u8], rel: &[u8]) -> Vec<u8> {
+    let split = |u: &[u8]| -> (Option<Vec<u8>>, Option<Vec<u8>>, Vec<u8>, Option<Vec<u8>>, Option<Vec<u8>>) {
+        // returns (scheme, authority, path, query, fragment)
+        let mut rest = u;
+        let mut frag = None;
+        if let Some(i) = rest.iter().position(|&c| c == b'#') { frag = Some(rest[i + 1..].to_vec()); rest = &rest[..i]; }
+        let mut query = None;
+        if let Some(i) = rest.iter().position(|&c| c == b'?') { query = Some(rest[i + 1..].to_vec()); rest = &rest[..i]; }
+        let mut scheme = None;
+        if let Some(i) = find_sub(rest, b"://") {
+            scheme = Some(rest[..i].to_vec());
+            rest = &rest[i + 3..];
+        }
+        // authority: up to '/' (or all if no slash)
+        let mut auth = None;
+        let mut path = rest.to_vec();
+        if scheme.is_some() || rest.starts_with(b"//") {
+            let r = if scheme.is_some() { rest } else { &rest[2..] };
+            let end = r.iter().position(|&c| c == b'/').unwrap_or(r.len());
+            auth = Some(r[..end].to_vec());
+            path = r[end..].to_vec();
+        }
+        (scheme, auth, path, query, frag)
+    };
+    let (b_scheme, b_auth, b_path, b_query, _b_frag) = split(base);
+    let (r_scheme, r_auth, r_path, r_query, r_frag) = split(rel);
+    let has_scheme = r_scheme.is_some();
+    let scheme = r_scheme.or(b_scheme.clone());
+    let (auth, path, query) = if has_scheme {
+        (r_auth, normalize_components(&r_path), r_query)
+    } else if r_auth.is_some() {
+        (r_auth, normalize_components(&r_path), r_query)
+    } else if r_path.is_empty() {
+        (b_auth, b_path, r_query.or(b_query))
+    } else if r_path.starts_with(b"/") {
+        (b_auth, normalize_components(&r_path), r_query)
+    } else {
+        // merge paths
+        let mut merged = if b_path.is_empty() { b"/".to_vec() } else {
+            match b_path.iter().rposition(|&c| c == b'/') { Some(i) => b_path[..i + 1].to_vec(), None => b"/".to_vec() }
+        };
+        merged.extend_from_slice(&r_path);
+        (b_auth, normalize_components(&merged), r_query)
+    };
+    let mut out = Vec::new();
+    if let Some(sc) = scheme { out.extend_from_slice(&sc); out.extend_from_slice(b"://"); }
+    if let Some(a) = auth { out.extend_from_slice(&a); }
+    out.extend_from_slice(&path);
+    if let Some(q) = query { out.push(b'?'); out.extend_from_slice(&q); }
+    if let Some(f) = r_frag { out.push(b'#'); out.extend_from_slice(&f); }
+    out
+}
+
 /// CFURLCreateWithString(alloc, URLString, baseURL)
-#[no_mangle] pub extern "C" fn CFURLCreateWithString(_alloc: *const c_void, s: *const c_void, _base: *const c_void) -> *mut c_void {
+#[no_mangle] pub extern "C" fn CFURLCreateWithString(_alloc: *const c_void, s: *const c_void, base: *const c_void) -> *mut c_void {
     let Some(b) = str_bytes(s) else { return std::ptr::null_mut(); };
+    // absolute-with-base resolution (relative references)
+    if !base.is_null() {
+        if !find_sub(&b, b"://").is_some() {
+            let base_bytes: Vec<u8> = if let Some(u) = url_of(base) {
+                if u.is_file { let mut v = b"file://".to_vec(); v.extend_from_slice(&u.bytes); v } else { u.bytes.clone() }
+            } else { Vec::new() };
+            if !base_bytes.is_empty() {
+                let resolved = resolve_ref(&base_bytes, &b);
+                if let Some(rest) = resolved.strip_prefix(b"file://") {
+                    let po = path_only(rest);
+                    let dir = po.ends_with(b"/");
+                    return url_obj(rest.to_vec(), true, dir);
+                }
+                return url_obj(resolved, false, false);
+            }
+        }
+    }
     if let Some(rest) = b.strip_prefix(b"file://") {
-        let path = if rest.is_empty() { b"/".to_vec() } else { rest.to_vec() };
-        return url_obj(path, true, false);
+        let po = path_only(rest);
+        let dir = po.ends_with(b"/");
+        return url_obj(if po.is_empty() { b"/".to_vec() } else { rest.to_vec() }, true, dir);
     }
     url_obj(b, false, false)
 }
@@ -112,6 +184,10 @@ fn find_sub(h: &[u8], n: &[u8]) -> Option<usize> {
     None
 }
 
+fn path_only(b: &[u8]) -> &[u8] {
+    match b.iter().position(|&c| c == b'?' || c == b'#') { Some(i) => &b[..i], None => b }
+}
+
 fn normalize_path(p: &[u8]) -> Vec<u8> {
     if p.is_empty() { return b"/".to_vec(); }
     let mut v = p.to_vec();
@@ -123,7 +199,7 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
 #[no_mangle] pub extern "C" fn CFURLCopyFileSystemPath(url: *const c_void, style: i32) -> *mut c_void {
     if style != 0 { return std::ptr::null_mut(); }
     match url_of(url) {
-        Some(u) if u.is_file => str_obj(u.bytes.clone()),
+        Some(u) if u.is_file => str_obj(path_only(&u.bytes).to_vec()),
         _ => std::ptr::null_mut(),
     }
 }
@@ -131,17 +207,18 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
 /// CFURLGetFileSystemRepresentation(url, resolveAgainstBase, buffer, maxBufLen)
 #[no_mangle] pub extern "C" fn CFURLGetFileSystemRepresentation(url: *const c_void, _resolve: u8, buf: *mut u8, maxlen: isize) -> bool {
     let Some(u) = url_of(url) else { return false; };
+    let pb = path_only(&u.bytes);
     if !u.is_file || buf.is_null() || maxlen <= 0 { return false; }
     let max = (maxlen as usize) - 1;
-    if u.bytes.len() > max { return false; }
-    unsafe { std::ptr::copy_nonoverlapping(u.bytes.as_ptr(), buf, u.bytes.len()); *buf.add(u.bytes.len()) = 0; }
+    if pb.len() > max { return false; }
+    unsafe { std::ptr::copy_nonoverlapping(pb.as_ptr(), buf, pb.len()); *buf.add(pb.len()) = 0; }
     true
 }
 
 /// CFURLCopyLastPathComponent(url) -> CFString
 #[no_mangle] pub extern "C" fn CFURLCopyLastPathComponent(url: *const c_void) -> *mut c_void {
     let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
-    let b = &u.bytes;
+    let b = path_only(&u.bytes);
     let trimmed = if b.len() > 1 && b.ends_with(b"/") { &b[..b.len() - 1] } else { &b[..] };
     let comp = match trimmed.iter().rposition(|&c| c == b'/') {
         Some(i) => &trimmed[i + 1..],
@@ -153,7 +230,7 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
 /// CFURLCopyPathExtension(url) -> CFString
 #[no_mangle] pub extern "C" fn CFURLCopyPathExtension(url: *const c_void) -> *mut c_void {
     let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
-    let b = &u.bytes;
+    let b = path_only(&u.bytes);
     let last = match b.iter().rposition(|&c| c == b'/') { Some(i) => &b[i + 1..], None => &b[..] };
     match last.iter().rposition(|&c| c == b'.') {
         Some(i) if i + 1 < last.len() => str_obj(last[i + 1..].to_vec()),
@@ -217,7 +294,7 @@ fn normalize_components(p: &[u8]) -> Vec<u8> {
 #[no_mangle] pub extern "C" fn CFURLCopyStandardizedURL(url: *const c_void) -> *mut c_void {
     match url_of(url) {
         Some(u) if u.is_file => {
-            let mut v = normalize_components(&u.bytes);
+            let mut v = normalize_components(path_only(&u.bytes));
             if u.is_directory && !v.ends_with(b"/") && v != b"/" { v.push(b'/'); }
             url_obj(v, true, u.is_directory)
         }
@@ -328,7 +405,7 @@ fn url_part(url: *const c_void, marker: u8) -> *mut c_void {
     use crate::{CFArrayCreateMutable, CFArrayAppendValue};
     let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
     let arr = CFArrayCreateMutable(std::ptr::null(), 0, std::ptr::null());
-    let p = if u.is_file { u.bytes.clone() } else {
+    let p = if u.is_file { path_only(&u.bytes).to_vec() } else {
         let ps = CFURLCopyPath(url);
         let bytes = unsafe { obj_of(ps) }.and_then(|o| match &o.obj { Obj::String { utf8, .. } => Some(utf8.clone()), _ => None }).unwrap_or_else(|| b"/".to_vec());
         bytes
@@ -345,10 +422,10 @@ fn url_part(url: *const c_void, marker: u8) -> *mut c_void {
 #[no_mangle] pub extern "C" fn CFURLCopyResolvedFileSystemPath(url: *const c_void) -> *mut c_void {
     let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
     if !u.is_file { return std::ptr::null_mut(); }
-    let p = String::from_utf8_lossy(&u.bytes).into_owned();
+    let p = String::from_utf8_lossy(path_only(&u.bytes)).into_owned();
     match std::fs::canonicalize(&p) {
         Ok(c) => str_obj(c.to_string_lossy().as_bytes().to_vec()),
-        Err(_) => str_obj(u.bytes.clone()),
+        Err(_) => str_obj(path_only(&u.bytes).to_vec()),
     }
 }
 
