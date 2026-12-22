@@ -116,3 +116,20 @@ declare `@objc` classes; our Phase 1 needs a Rust-defined `NSObject` root class
 * Result: `tests/hello/run_print.sh` runs `print("hello swift stdlib")` from
   `tests/hello/print.swift.macho` on the real `libswiftCore.dylib` ->
   `PHASE0_SWIFTLIB_PASS`.
+
+## dyld crate + @objc protocols (Phase 0, 2026-12-22)
+
+* `@objc protocol` + `NSObject` subclasses on the real `libswiftCore.dylib`
+  run: `MyProto` / `MyImpl` dispatch and `@objc` methods with multiple integer
+  arguments (`add(20, 22) == 42`) work (selector = C string, `objc_msgSend`
+  integer-arg trampoline).
+* The Swift runtime discovers type metadata via `_objc_addLoadImageFunc`
+  callbacks (invoked for every registered image) and `getsectiondata`; without
+  them generic type instantiation (`__swift_instantiateConcreteTypeFromMangledName`
+  -> `swift_getTypeByMangledNameInContext2`) returns null even though libswiftCore
+  already contains the conformances.
+* Swift runtime caches use `pthread_getspecific`/`pthread_setspecific` with
+  keys up to 0x64+; the TLS key table is 512 entries.
+* Dynamic linking is now in `crates/dyld` behind `dyld::Host` so the same graph
+  loader/fixup engine runs on the easyos `darwinserver` (frames + vspace maps)
+  without duplicating code.

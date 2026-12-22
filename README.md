@@ -19,6 +19,9 @@ Metal→Vulkan translator).
 
 ```
 crates/loader      Mach-O parser, segment mapper, chained-fixup rebaser, dyld-style binding
+crates/dyld        minimal dynamic linker: dylib dependency graph, fixups, initializers
+                   (platform services behind the `dyld::Host` trait: base-linux mmap
+                   host now; easyos `VSPACE_MAP`/`FRAME_MAP` host in `darwinserver`)
 crates/libsystem   Darwin libc ABI on top of a PlatformBackend (write/mmap/pthread/...)
 crates/objc        objc4 ABI runtime (objc_msgSend, classes, selectors, ARC)
 crates/rt          guest runtime + doorbell/trap glue (easyos supervisor later)
@@ -61,3 +64,13 @@ runs against the real Apple `libswiftCore.dylib` + `libswiftSwiftOnoneSupport.dy
 dependency loading, `__init_offsets` initializers), with Rust libSystem covering
 libc/stdio (asm va_list printf family), libc++ string shims, pthread TLS, Mach
 port stubs, blocks and `dladdr` (image registry), plus the extended objc4 API.
+
+### dyld crate (2026-12-22)
+
+The runner's dynamic-linking logic moved into `crates/dyld` behind a
+`dyld::Host` trait (`map`/`protect`/`copy`/`resolve_host`/`read_file`/
+`is_host_lib`/`find_lib`). `LinuxHost` (mmap) is the base-linux implementation;
+`darwinserver` will provide an easyrt-backed implementation mapping guest
+segments with `UNTYPED_RETYPE(Frame)` + `VSPACE_MAP`. All five Phase 0 tests
+still pass (`PHASE0_PASS`, `PHASE0_OBJC_PASS`, `PHASE0_SWIFTLIB_PASS`,
+`PHASE0_RICH_PASS`, `PHASE0_OBJC2_PASS`).

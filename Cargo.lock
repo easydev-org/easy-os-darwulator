@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "darwulator-dyld"
+version = "0.1.0"
+dependencies = [
+ "darwulator-loader",
+]
+
+[[package]]
 name = "darwulator-libsystem"
 version = "0.1.0"
 
@@ -18,6 +25,7 @@ version = "0.1.0"
 name = "darwulator-rt"
 version = "0.1.0"
 dependencies = [
+ "darwulator-dyld",
  "darwulator-libsystem",
  "darwulator-loader",
  "darwulator-objc",

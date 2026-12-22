@@ -1,0 +1,7 @@
+[package]
+name = "darwulator-dyld"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+darwulator-loader = { path = "../loader" }

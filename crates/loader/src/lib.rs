@@ -332,9 +332,37 @@ pub fn map_image(file0: &[u8], slide: u64) -> Result<(MachO, Vec<(u64, u64)>), S
     Ok((m, mapped))
 }
 
+/// Names of all symbols imported by an image (from the chained fixups import
+/// table), for pre-resolving host symbols without holding a borrow on the host.
+pub fn import_names(file0: &[u8], m: &MachO) -> Result<Vec<String>, String> {
+    let file = x86_64_slice(file0)?;
+    if let Some((dataoff, datasize)) = m.chained_fixups {
+        Ok(chained_imports(file, dataoff as usize, datasize as usize)?.into_iter().map(|x| x.2).collect())
+    } else {
+        Ok(Vec::new())
+    }
+}
+
 /// Apply chained fixups (rebase + bind) and final segment protections for an
 /// image already mapped by `map_image`, and collect its exports.
 pub fn apply_fixups(
+    file0: &[u8],
+    m: &MachO,
+    slide: u64,
+    resolve: &dyn Fn(&str) -> Option<u64>,
+) -> Result<HashMap<String, u64>, String> {
+    let exports = apply_fixups_no_protect(file0, m, slide, resolve)?;
+    for seg in &m.segments {
+        if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
+        let p = prot_of(seg.initprot);
+        unsafe { mprotect((seg.vmaddr + slide) as *mut u8, seg.vmsize as usize, p); }
+    }
+    Ok(exports)
+}
+
+/// Like `apply_fixups` but leaves segment protections to the caller (used when
+/// mappings live in a guest address space managed by a Host).
+pub fn apply_fixups_no_protect(
     file0: &[u8],
     m: &MachO,
     slide: u64,
@@ -418,13 +446,6 @@ pub fn apply_fixups(
                 }
             }
         }
-    }
-
-    // Apply final protections.
-    for seg in &m.segments {
-        if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
-        let p = prot_of(seg.initprot);
-        unsafe { mprotect((seg.vmaddr + slide) as *mut u8, seg.vmsize as usize, p); }
     }
 
     let mut exports = HashMap::new();
