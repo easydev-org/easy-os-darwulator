@@ -165,7 +165,7 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 #[no_mangle] pub extern "C" fn _waitpid(_pid: i32, _status: *mut i32, _opts: i32) -> i32 { -1 }
 #[no_mangle] pub extern "C" fn _posix_spawn(_pid: *mut i32, _path: *const u8, _fa: *const u8, _attr: *const u8, _argv: *const *const u8, _envp: *const *const u8) -> i32 { -1 }
 #[no_mangle] pub extern "C" fn ___stack_chk_fail() -> ! { unsafe { abort() } }
-#[no_mangle] pub static mut ___stack_chk_guard: u64 = 0x595e9fbd94fda766;
+#[no_mangle] pub static mut ___stack_chk_guard: u64 = 0x595e9fbd94fda701;
 
 // ---- dl ----
 

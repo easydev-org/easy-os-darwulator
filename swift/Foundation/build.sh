@@ -17,6 +17,10 @@ LD="${LD64_LLD:-/usr/bin/ld64.lld}"
 INC="$HERE/include"
 OBJ_DIR="$(cd "$HERE/../ObjectiveC" && pwd)"
 SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
+# NOTE: -disable-stack-protector works around a Swift 6.3.3 x86_64 cross-compile
+# issue where the stack canary slot (-0x10(%rbp)) overlaps an
+# Optional<(NSRange, NSDictionary)> temporary in NSAttributedString
+# enumerateAttributes/enumerateAttribute, causing a spurious ___stack_chk_fail.
 OUT="$HERE/build"
 mkdir -p "$OUT"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
@@ -28,7 +32,7 @@ mkdir -p "$OUT"
   "$OUT/ObjectiveC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -lSystem -lswiftCore
 cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule" 2>/dev/null || true
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-  -parse-as-library -whole-module-optimization -I "$INC" -I "$HERE" -I "$OBJ_DIR" \
+  -parse-as-library -whole-module-optimization -Xfrontend -disable-stack-protector -I "$INC" -I "$HERE" -I "$OBJ_DIR" \
   -emit-object -emit-module -emit-module-path "$OUT/Foundation.swiftmodule" \
   -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" \
   "$HERE"/vendor/*.swift
