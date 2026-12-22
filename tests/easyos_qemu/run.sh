@@ -25,7 +25,7 @@ export PATH="${HOME}/.cargo/bin:/root/.cargo/bin:$PATH"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 MACHO="${1:-$HERE/../foundation/app.swift.macho}"
-LIBDIRS="${2:-/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs}"
+LIBDIRS="${2:-/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs:/dw/tests/metal/libs}"
 EASYRT="${EASYRT:-/root/work/easy-os-easyrt}"
 EASY_KERNEL="${EASY_KERNEL:-/root/work/easy-os-kernel}"
 CUBE_SRC="${CUBE_SRC:-/root/work/easy-os-cube}"
@@ -54,6 +54,10 @@ cp "${DW_ROOT:-$ROOT}"/tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 if [ -d "${DW_ROOT:-$ROOT}/tests/ui/libs" ]; then
   mkdir -p "$OUT/rootfs/dw/tests/ui/libs"
   cp "${DW_ROOT:-$ROOT}"/tests/ui/libs/*.dylib "$OUT/rootfs/dw/tests/ui/libs/"
+fi
+if [ -d "${DW_ROOT:-$ROOT}/tests/metal/libs" ]; then
+  mkdir -p "$OUT/rootfs/dw/tests/metal/libs"
+  cp "${DW_ROOT:-$ROOT}"/tests/metal/libs/*.dylib "$OUT/rootfs/dw/tests/metal/libs/"
 fi
 cp "$MACHO" "$OUT/rootfs/dw/tests/foundation/app.swift.macho"
 printf '%s\0' "/dw/darwulator-rt" "/dw/tests/foundation/app.swift.macho" > "$OUT/rootfs/etc/cube/cmd"

@@ -37,12 +37,14 @@ else
     if [ "$d" = "tests/foundation/app.swift.macho" ]; then NAMES+=("main"); else NAMES+=("$(basename "$(dirname "$d")")"); fi
   done
   [ -f tests/ui/app.swift.macho ] && NAMES+=("ui")
+  [ -f tests/metal/app.swift.macho ] && NAMES+=("metal")
 fi
 
 rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
 python3 "$CUBE_SRC/tests/rootfs_min.py" / "$OUT/rootfs" bin/dash bin/cat >/dev/null
 mkdir -p "$OUT/rootfs/dw/tests/machos" "$OUT/rootfs/dw/tests/swiftlibs" "$OUT/rootfs/dw/tests/foundation" "$OUT/rootfs/etc/cube"
 if [ -d tests/ui/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/ui/libs"; cp tests/ui/libs/*.dylib "$OUT/rootfs/dw/tests/ui/libs/"; fi
+if [ -d tests/metal/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/metal/libs"; cp tests/metal/libs/*.dylib "$OUT/rootfs/dw/tests/metal/libs/"; fi
 cp target/release/darwulator-rt "$OUT/rootfs/dw/"
 cp tests/foundation/libFoundation.dylib tests/foundation/libObjectiveC.dylib "$OUT/rootfs/dw/tests/foundation/"
 cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
@@ -50,12 +52,12 @@ cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 BATCH="$OUT/rootfs/dw/run_batch.sh"
 : > "$BATCH"
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
+  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; elif [ "$n" = "metal" ]; then src="tests/metal/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
   [ -f "$src" ] || { echo "missing $src"; exit 1; }
   cp "$src" "$OUT/rootfs/dw/tests/machos/$n.macho"
   cat >> "$BATCH" <<EOF
 echo "==BEGIN $n=="
-DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs TZ=UTC /dw/darwulator-rt /dw/tests/machos/$n.macho 2>/dev/null
+DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs:/dw/tests/metal/libs TZ=UTC /dw/darwulator-rt /dw/tests/machos/$n.macho 2>/dev/null
 echo "==END $n== rc=\$?"
 EOF
 done
@@ -146,7 +148,7 @@ tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 # ---- compare guest output against host run.sh output ----
 pass=0; fail=0
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; else t="tests/foundation/$n/run.sh"; fi
+  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; else t="tests/foundation/$n/run.sh"; fi
   host_out="$(timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"
   guest_out="$(awk -v n="$n" '$0=="==BEGIN "n"=="{f=1; next} /^==END /{f=0} f{print}' "$OUT/serial.txt")"
   if [ "$host_out" = "$guest_out" ] && [ -n "$guest_out" ]; then

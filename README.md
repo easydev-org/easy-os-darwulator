@@ -561,3 +561,29 @@ Swift API and via the ObjC runtime (`dw_objc_msg0`, `objc_getClass`).
   `tests/run_all.sh`: 47 tests. `tests/easyos_qemu/matrix.sh` now covers 32
   tests (foundation + ui), 32 passed; QEMU is stopped as soon as the guest
   batch reports `all guests exited`.
+
+* **P4 Metal -> Vulkan start**: new Swift `@objc`-style module `swift/Metal/Metal.swift`
+  (`libMetal.dylib`, built by `swift/build_ui.sh`). Implements the Metal API
+  surface: `MTLDevice` (`MTLCreateSystemDefaultDevice`, `MTLCopyAllDevices`,
+  `supportsFamily`, `makeBuffer/makeTexture/makeLibrary/makeRenderPipelineState/
+  makeComputePipelineState/makeSamplerState/makeDepthStencilState/
+  makeCommandQueue`, `eventLog` recording Vulkan calls), `MTLBuffer` (contents/
+  setBytes/readFloats), `MTLTexture` (replace/getBytes/getPixel/setPixel,
+  `MTLPixelFormat` raw values + `bytesPerPixel`), `MTLTextureDescriptor`,
+  `MTLSamplerState`/`MTLDepthStencilState`, `MTLLibrary` + `MTLFunction` with a
+  minimal MSL parser (`vertex/fragment/kernel` functions, `return float4(...)`
+  constants, stage-in color usage, kernel body calls), `MTLRenderPipelineDescriptor`
+  / `MTLRenderPipelineState` (+ validation errors), `MTLComputePipelineDescriptor`,
+  `MTLRenderPassDescriptor`/attachments (clear colors/load/store actions),
+  `MTLCommandQueue`/`MTLCommandBuffer` (commit/completed handlers/status),
+  `MTLRenderCommandEncoder` (pipeline/vertex buffers/viewport/scissor/
+  drawPrimitives + `drawCalls`/`drawnVertices`), `MTLComputeCommandEncoder`
+  (dispatchThreadgroups + simple elementwise kernel execution),
+  `MTLBlitCommandEncoder` (copy), `MTLVertexDescriptor`, `_VKCommandRecorder`
+  emitting `vkCmdBeginRenderPass/vkCmdBindPipeline/vkCmdBindVertexBuffers/
+  vkCmdDraw/vkCmdDispatch/vkCmdCopyBuffer/vkCmdEndRenderPass/vkQueueSubmit`
+  plus device `vkCreate*` events. Rasterizer: NDC->viewport transform, triangle/
+  triangle-strip rasterization with barycentric coverage, fragment color from
+  MSL constants or interpolated per-vertex colors, scissor clipping. Test:
+  `tests/metal/run.sh` -> `PHASE4_METAL_PASS` (48/48 host, easyos matrix
+  33/33). `tests/run_all.sh`: 48 tests.
