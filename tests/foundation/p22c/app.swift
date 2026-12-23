@@ -20,14 +20,11 @@ func nsOf(_ i: DispatchTimeInterval) -> Int64 {
     }
 }
 
-@_silgen_name("dw_dispatch_pump")
+@_silgen_name("usleep")
 @discardableResult
-func dw_dispatch_pump() -> UInt64
-@_silgen_name("dw_sleep_ns")
-func dw_sleep_ns(_ ns: UInt64)
-
-func pump() { _ = dw_dispatch_pump() }
-func sleepMs(_ ms: Double) { dw_sleep_ns(UInt64(ms * 1_000_000.0)) }
+func usleep(_ usec: UInt32) -> Int32
+func pump() { _ = usleep(0) }
+func sleepMs(_ ms: Double) { _ = usleep(UInt32(max(1, ms * 1000.0))) }
 func spinWait(_ timeout: Double = 3.0, _ cond: () -> Bool) -> Bool {
     let end = Date().timeIntervalSinceReferenceDate + timeout
     while Date().timeIntervalSinceReferenceDate < end {

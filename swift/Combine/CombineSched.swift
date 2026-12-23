@@ -101,19 +101,40 @@ public struct ImmediateScheduler: Scheduler {
 
 // ---- timing engine -----------------------------------------------------
 
-@_silgen_name("dw_dispatch_after")
-func dw_dispatch_after(_ delayNs: UInt64, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?)
-@_silgen_name("dw_dispatch_async")
-func dw_dispatch_async(_ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?)
-@_silgen_name("dw_sleep_ns")
-func _dwSchedSleep(_ ns: UInt64)
-@_silgen_name("dw_dispatch_pump")
-@discardableResult
-func _dwSchedPump() -> UInt64
-@_silgen_name("dw_dispatch_next_ms")
-func _dwSchedNextMs() -> Int64
-@_silgen_name("dw_mono_ns")
-func _dwSchedMono() -> UInt64
+@_silgen_name("dispatch_get_global_queue")
+func _csGetGlobalQueue(_ identifier: Int, _ flags: UInt) -> UnsafeMutableRawPointer?
+@_silgen_name("dispatch_after_f")
+func _csDispatchAfterF(_ when: UInt64, _ q: UnsafeMutableRawPointer?, _ ctx: UnsafeMutableRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void)
+@_silgen_name("dispatch_async_f")
+func _csDispatchAsyncF(_ q: UnsafeMutableRawPointer?, _ ctx: UnsafeMutableRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void)
+@_silgen_name("dispatch_time")
+func _csDispatchTime(_ when: UInt64, _ delta: Int64) -> UInt64
+@_silgen_name("clock_gettime_nsec_np")
+func _csClockNsec(_ clk: UInt32) -> UInt64
+@_silgen_name("usleep")
+func _csUsleep(_ usec: UInt32) -> Int32
+@_silgen_name("pthread_mutex_init")
+func _csMutexInit(_ m: UnsafeMutableRawPointer?, _ a: UnsafeRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_lock")
+func _csMutexLock(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_unlock")
+func _csMutexUnlock(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_destroy")
+func _csMutexDestroy(_ m: UnsafeMutableRawPointer?) -> Int32
+
+let _csGlobalQueue: UnsafeMutableRawPointer? = _csGetGlobalQueue(0, 0)
+
+func _dwSchedMono() -> UInt64 { return _csClockNsec(8) }
+func _dwSchedSleep(_ ns: UInt64) {
+    var remain = ns
+    while remain > 0 {
+        let chunk = min(remain, 500_000_000)
+        _ = _csUsleep(UInt32(max(1, chunk / 1000)))
+        remain -= chunk
+    }
+}
+func _dwSchedPump() -> UInt64 { _ = _csUsleep(0); return 0 }
+func _dwSchedNextMs() -> Int64 { return -1 }
 
 // ---- cooperative timing engine ------------------------------------------
 // Combine timing operators share the cooperative dispatch queue: due actions
@@ -124,24 +145,20 @@ func _combinePump() { _ = _dwSchedPump() }
 func _combineSleep(_ ns: UInt64) { _dwSchedSleep(ns) }
 func _combineAfter(ns: UInt64, _ work: @escaping () -> Void) {
     let box = Unmanaged.passRetained(_CombineWork(work)).toOpaque()
-    dw_dispatch_after(ns, _combineTramp, box)
+    let delta = Int64(min(ns, UInt64(Int64.max)))
+    _csDispatchAfterF(_csDispatchTime(0, delta), _csGlobalQueue, box, _combineTramp)
 }
 func _combineAsync(_ work: @escaping () -> Void) {
     let box = Unmanaged.passRetained(_CombineWork(work)).toOpaque()
-    dw_dispatch_async(_combineTramp, box)
+    _csDispatchAsyncF(_csGlobalQueue, box, _combineTramp)
 }
-@_silgen_name("dw_mutex_new")
-func _dwSchedLockNew() -> UnsafeMutableRawPointer?
-@_silgen_name("dw_mutex_lock")
-func _dwSchedLock(_ m: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?
-@_silgen_name("dw_mutex_unlock")
-func _dwSchedUnlock(_ m: UnsafeMutableRawPointer?, _ g: UnsafeMutableRawPointer?)
-
 final class _CombineLock {
-    let raw: UnsafeMutableRawPointer? = _dwSchedLockNew()
+    let raw: UnsafeMutableRawPointer = UnsafeMutableRawPointer.allocate(byteCount: 64, alignment: 8)
+    init() { _ = _csMutexInit(raw, nil) }
+    deinit { _ = _csMutexDestroy(raw); raw.deallocate() }
     func withLock<T>(_ body: () -> T) -> T {
-        let g = _dwSchedLock(raw)
-        defer { _dwSchedUnlock(raw, g) }
+        _ = _csMutexLock(raw)
+        defer { _ = _csMutexUnlock(raw) }
         return body()
     }
 }

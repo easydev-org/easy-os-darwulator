@@ -9,56 +9,65 @@
 
 import Combine
 
-// ---- C helpers from libsystem (real worker thread + clocks + sync) ----
+// ---- C helpers from libsystem (standard Apple libdispatch / libSystem ABI) ----
 
-@_silgen_name("dw_dispatch_async")
-func dw_dispatch_async(_ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?)
-@_silgen_name("dw_dispatch_after")
-func dw_dispatch_after(_ delayNs: UInt64, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?)
-@_silgen_name("dw_mono_ns")
-func dw_mono_ns() -> UInt64
-@_silgen_name("dw_wall_ns")
-func dw_wall_ns() -> UInt64
-@_silgen_name("dw_sleep_ns")
-func dw_sleep_ns(_ ns: UInt64)
-@_silgen_name("dw_mutex_lock")
-func dw_mutex_lock(_ m: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?
-@_silgen_name("dw_mutex_unlock")
-func dw_mutex_unlock(_ m: UnsafeMutableRawPointer?, _ guardPtr: UnsafeMutableRawPointer?)
-@_silgen_name("dw_mutex_new")
-func dw_mutex_new() -> UnsafeMutableRawPointer?
-@_silgen_name("dw_mutex_free")
-func dw_mutex_free(_ m: UnsafeMutableRawPointer?)
-@_silgen_name("dw_rec_mutex_new")
-func dw_rec_mutex_new() -> UnsafeMutableRawPointer?
-@_silgen_name("dw_rec_mutex_free")
-func dw_rec_mutex_free(_ m: UnsafeMutableRawPointer?)
-@_silgen_name("dw_rec_mutex_lock")
-func dw_rec_mutex_lock(_ m: UnsafeMutableRawPointer?)
-@_silgen_name("dw_rec_mutex_unlock")
-func dw_rec_mutex_unlock(_ m: UnsafeMutableRawPointer?)
-@_silgen_name("dw_sem_new")
-func dw_sem_new(_ initial: Int64) -> UnsafeMutableRawPointer?
-@_silgen_name("dw_sem_free")
-func dw_sem_free(_ s: UnsafeMutableRawPointer?)
-@_silgen_name("dw_sem_signal")
+@_silgen_name("dispatch_get_global_queue")
+func _dispatchGetGlobalQueue(_ identifier: Int, _ flags: UInt) -> UnsafeMutableRawPointer?
+@_silgen_name("dispatch_async_f")
+func _dispatchAsyncF(_ q: UnsafeMutableRawPointer?, _ ctx: UnsafeMutableRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void)
+@_silgen_name("dispatch_after_f")
+func _dispatchAfterF(_ when: UInt64, _ q: UnsafeMutableRawPointer?, _ ctx: UnsafeMutableRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void)
+@_silgen_name("dispatch_time")
+func _dispatchTime(_ when: UInt64, _ delta: Int64) -> UInt64
+@_silgen_name("dispatch_semaphore_create")
+func _dispatchSemaphoreCreate(_ value: Int) -> UnsafeMutableRawPointer?
+@_silgen_name("dispatch_semaphore_signal")
 @discardableResult
-func dw_sem_signal(_ s: UnsafeMutableRawPointer?) -> Int64
-@_silgen_name("dw_sem_wait")
-func dw_sem_wait(_ s: UnsafeMutableRawPointer?, _ timeoutNs: Int64) -> Int32
-@_silgen_name("dw_dispatch_pump")
-@discardableResult
-func dw_dispatch_pump() -> UInt64
-@_silgen_name("dw_dispatch_next_ms")
-func dw_dispatch_next_ms() -> Int64
+func _dispatchSemaphoreSignal(_ s: UnsafeMutableRawPointer?) -> Int
+@_silgen_name("dispatch_semaphore_wait")
+func _dispatchSemaphoreWait(_ s: UnsafeMutableRawPointer?, _ timeout: UInt64) -> Int
+@_silgen_name("dispatch_release")
+func _dispatchRelease(_ o: UnsafeMutableRawPointer?)
+@_silgen_name("clock_gettime_nsec_np")
+func _clockGettimeNsecNp(_ clk: UInt32) -> UInt64
+@_silgen_name("usleep")
+func _usleep(_ usec: UInt32) -> Int32
+@_silgen_name("pthread_mutex_init")
+func _pthreadMutexInit(_ m: UnsafeMutableRawPointer?, _ attr: UnsafeRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_destroy")
+func _pthreadMutexDestroy(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_lock")
+func _pthreadMutexLock(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_unlock")
+func _pthreadMutexUnlock(_ m: UnsafeMutableRawPointer?) -> Int32
+
+func _nowUptimeNs() -> UInt64 { return _clockGettimeNsecNp(8) }
+func _nowWallNs() -> UInt64 { return _clockGettimeNsecNp(0) }
+func _sleepNs(_ ns: UInt64) {
+    var remain = ns
+    while remain > 0 {
+        let chunk = min(remain, 500_000_000)
+        let usec = UInt32(max(1, chunk / 1000))
+        _ = _usleep(usec)
+        remain -= chunk
+    }
+}
+
+let _dwGlobalQueue: UnsafeMutableRawPointer? = _dispatchGetGlobalQueue(0, 0)
 
 final class _DwLock {
-    let raw: UnsafeMutableRawPointer?
-    init() { raw = dw_mutex_new() }
-    deinit { dw_mutex_free(raw) }
+    let raw: UnsafeMutableRawPointer
+    init() {
+        raw = UnsafeMutableRawPointer.allocate(byteCount: 64, alignment: 8)
+        _ = _pthreadMutexInit(raw, nil)
+    }
+    deinit {
+        _ = _pthreadMutexDestroy(raw)
+        raw.deallocate()
+    }
     func withLock<T>(_ body: () -> T) -> T {
-        let g = dw_mutex_lock(raw)
-        defer { dw_mutex_unlock(raw, g) }
+        _ = _pthreadMutexLock(raw)
+        defer { _ = _pthreadMutexUnlock(raw) }
         return body()
     }
 }
@@ -76,12 +85,14 @@ let _dwDispatchTramp: @convention(c) (UnsafeMutableRawPointer?) -> Void = { p in
 
 func _dwEnqueue(work: @escaping () -> Void) {
     let box = Unmanaged.passRetained(_DwWork(work)).toOpaque()
-    dw_dispatch_async(_dwDispatchTramp, box)
+    _dispatchAsyncF(_dwGlobalQueue, box, _dwDispatchTramp)
 }
 
 func _dwEnqueueAfter(ns: UInt64, work: @escaping () -> Void) {
     let box = Unmanaged.passRetained(_DwWork(work)).toOpaque()
-    dw_dispatch_after(ns, _dwDispatchTramp, box)
+    let delta = Int64(min(ns, UInt64(Int64.max)))
+    let when = _dispatchTime(0, delta)
+    _dispatchAfterF(when, _dwGlobalQueue, box, _dwDispatchTramp)
 }
 
 // ---- time types --------------------------------------------------------
@@ -90,7 +101,7 @@ public typealias dispatch_time_t = UInt64
 
 public struct DispatchTime: Comparable, Sendable {
     public let rawValue: dispatch_time_t
-    public static func now() -> DispatchTime { return DispatchTime(uptimeNanoseconds: dw_mono_ns()) }
+    public static func now() -> DispatchTime { return DispatchTime(uptimeNanoseconds: _nowUptimeNs()) }
     public static let distantFuture = DispatchTime(uptimeNanoseconds: UInt64.max)
     public init(uptimeNanoseconds: UInt64) {
         // libdispatch clamps values below 8 ns to 8 in the raw value; keep the
@@ -105,7 +116,7 @@ public struct DispatchTime: Comparable, Sendable {
 
 public struct DispatchWallTime: Comparable, Sendable {
     public let rawValue: dispatch_time_t
-    public static func now() -> DispatchWallTime { return DispatchWallTime(rawValue: dw_wall_ns()) }
+    public static func now() -> DispatchWallTime { return DispatchWallTime(rawValue: _nowWallNs()) }
     public static let distantFuture = DispatchWallTime(rawValue: UInt64.max)
     public init(rawValue: dispatch_time_t) { self.rawValue = rawValue }
     public static func < (a: DispatchWallTime, b: DispatchWallTime) -> Bool { return a.rawValue < b.rawValue }
@@ -242,23 +253,27 @@ public final class DispatchWorkItem: @unchecked Sendable {
 public class DispatchSemaphore: @unchecked Sendable {
     let raw: UnsafeMutableRawPointer?
     public init(value: Int) {
-        raw = dw_sem_new(Int64(value))
+        raw = _dispatchSemaphoreCreate(value)
     }
-    deinit { dw_sem_free(raw) }
+    deinit { _dispatchRelease(raw) }
     @discardableResult
-    public func signal() -> Int { return Int(dw_sem_signal(raw)) }
-    public func wait() { _ = dw_sem_wait(raw, -1) }
+    public func signal() -> Int { return _dispatchSemaphoreSignal(raw) }
+    public func wait() { _ = _dispatchSemaphoreWait(raw, UInt64.max) }
     public func wait(timeout: DispatchTime) -> DispatchTimeoutResult {
-        if timeout == .distantFuture { _ = dw_sem_wait(raw, -1); return .success }
-        let now = dw_mono_ns()
-        let waitNs: Int64 = timeout.rawValue > now ? Int64(min(UInt64(Int64.max), timeout.rawValue - now)) : 0
-        return dw_sem_wait(raw, waitNs) != 0 ? .success : .timedOut
+        if timeout == .distantFuture { _ = _dispatchSemaphoreWait(raw, UInt64.max); return .success }
+        let now = _dispatchTime(0, 0)
+        let delta: Int64 = timeout.rawValue > now ? Int64(min(UInt64(Int64.max), timeout.rawValue - now)) : 0
+        let when = _dispatchTime(0, delta)
+        return _dispatchSemaphoreWait(raw, when) == 0 ? .success : .timedOut
     }
     public func wait(wallTimeout timeout: DispatchWallTime) -> DispatchTimeoutResult {
-        if timeout == .distantFuture { _ = dw_sem_wait(raw, -1); return .success }
-        let now = dw_wall_ns()
-        let waitNs: Int64 = timeout.rawValue > now ? Int64(min(UInt64(Int64.max), timeout.rawValue - now)) : 0
-        return dw_sem_wait(raw, waitNs) != 0 ? .success : .timedOut
+        if timeout == .distantFuture { _ = _dispatchSemaphoreWait(raw, UInt64.max); return .success }
+        let now = _nowWallNs()
+        let delta: Int64 = timeout.rawValue > now ? Int64(min(UInt64(Int64.max), timeout.rawValue - now)) : 0
+        // dispatch_time is relative to the monotonic clock; wall deadlines are
+        // converted to a relative delta for the semaphore wait.
+        let when = _dispatchTime(0, delta)
+        return _dispatchSemaphoreWait(raw, when) == 0 ? .success : .timedOut
     }
 }
 
@@ -352,7 +367,7 @@ public class DispatchQueue: @unchecked Sendable {
     }
 
     /// Run all work items whose deadline has passed (cooperative scheduler).
-    public static func _dwPump() { _ = dw_dispatch_pump() }
+    public static func _dwPump() { _ = _usleep(0) }
     public class var main: DispatchQueue { return mainQueue }
     public class func global(priority: GlobalQueuePriority) -> DispatchQueue { return globalDefault }
     public class func global(qos: DispatchQoS.QoSClass = .default) -> DispatchQueue { return globalDefault }
@@ -396,7 +411,7 @@ public class DispatchQueue: @unchecked Sendable {
     public func asyncAfter(deadline: DispatchTime, qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], execute work: @escaping @convention(block) () -> Void) {
         var delayNs: UInt64 = 0
         if deadline != .distantFuture {
-            let now = dw_mono_ns()
+            let now = _nowUptimeNs()
             delayNs = deadline.rawValue > now ? deadline.rawValue - now : 0
         } else {
             delayNs = UInt64.max / 2
@@ -407,7 +422,7 @@ public class DispatchQueue: @unchecked Sendable {
         asyncAfter(deadline: deadline, execute: { execute.perform() })
     }
     public func asyncAfter(wallDeadline: DispatchWallTime, qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], execute work: @escaping @convention(block) () -> Void) {
-        let now = dw_wall_ns()
+        let now = _nowWallNs()
         let delayNs: UInt64 = wallDeadline.rawValue > now ? wallDeadline.rawValue - now : 0
         _dwEnqueueAfter(ns: delayNs) { work() }
     }
@@ -503,15 +518,15 @@ public class DispatchSourceTimer: DispatchSourceProtocol, @unchecked Sendable {
         schedule(deadline: deadline, repeating: DispatchTimeInterval.nanoseconds(Int(interval * 1_000_000_000)), leeway: leeway)
     }
     public func schedule(wallDeadline: DispatchWallTime, repeating interval: DispatchTimeInterval = .never, leeway: DispatchTimeInterval = .nanoseconds(0)) {
-        let now = dw_wall_ns()
+        let now = _nowWallNs()
         let n = wallDeadline.rawValue > now ? wallDeadline.rawValue - now : 0
-        schedule(deadline: DispatchTime(raw: dw_mono_ns() &+ n), repeating: interval == .never ? 0 : interval.nanosecondsValue, leeway: leeway)
+        schedule(deadline: DispatchTime(raw: _nowUptimeNs() &+ n), repeating: interval == .never ? 0 : interval.nanosecondsValue, leeway: leeway)
     }
     public func schedule(wallDeadline: DispatchWallTime, repeating interval: Double, leeway: DispatchTimeInterval = .nanoseconds(0)) {
         schedule(wallDeadline: wallDeadline, repeating: .nanoseconds(Int(interval * 1_000_000_000)), leeway: leeway)
     }
     func schedule(deadline: DispatchTime, repeating intervalNs: Int64, leeway: DispatchTimeInterval) {
-        let now = dw_mono_ns()
+        let now = _nowUptimeNs()
         let firstDelay: UInt64 = deadline == .distantFuture ? UInt64.max / 2 : (deadline.rawValue > now ? deadline.rawValue - now : 0)
         repeating = intervalNs > 0
         var fire: (() -> Void)?
@@ -608,13 +623,13 @@ extension DispatchQueue: Combine.Scheduler {
         _dwEnqueue { action() }
     }
     public func schedule(after date: SchedulerTimeType, tolerance: SchedulerTimeType.Stride, options: SchedulerOptions?, _ action: @escaping () -> Void) {
-        let now = dw_mono_ns()
+        let now = _nowUptimeNs()
         let delay: UInt64 = date.dispatchTime.rawValue > now ? date.dispatchTime.rawValue - now : 0
         _dwEnqueueAfter(ns: delay) { action() }
     }
     public func schedule(after date: SchedulerTimeType, interval: SchedulerTimeType.Stride, tolerance: SchedulerTimeType.Stride, options: SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
         let box = _RepeatBox()
-        let now = dw_mono_ns()
+        let now = _nowUptimeNs()
         let delay: UInt64 = date.dispatchTime.rawValue > now ? date.dispatchTime.rawValue - now : 0
         let intervalNs = max(1, interval.nanoseconds)
         var fire: (() -> Void)?

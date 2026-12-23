@@ -15,18 +15,26 @@ extern "C" {
     fn clock_gettime(clk: i32, ts: *mut c_void) -> i32;
 }
 
-// ---- dispatch stubs (single-threaded execution: run blocks inline) ----
+// ---- dispatch (standard libdispatch ABI, cooperative single-thread queue) ----
 static mut DISPATCH_MAIN_Q: [u8; 64] = [0; 64];
 static mut DISPATCH_TIMER_TYPE: [u8; 64] = [0; 64];
 
 #[no_mangle] pub unsafe extern "C" fn _dispatch_async_f(_q: *mut u8, ctx: *mut u8, f: Option<extern "C" fn(*mut u8)>) {
-    if let Some(f) = f { f(ctx); }
+    if let Some(f) = f { dw_enqueue(std::time::Instant::now(), f, ctx); }
 }
 #[no_mangle] pub unsafe extern "C" fn _dispatch_sync_f(_q: *mut u8, ctx: *mut u8, f: Option<extern "C" fn(*mut u8)>) {
     if let Some(f) = f { f(ctx); }
 }
-#[no_mangle] pub unsafe extern "C" fn _dispatch_after_f(_when: u64, _q: *mut u8, ctx: *mut u8, f: Option<extern "C" fn(*mut u8)>) {
-    if let Some(f) = f { f(ctx); }
+#[no_mangle] pub unsafe extern "C" fn _dispatch_after_f(when: u64, _q: *mut u8, ctx: *mut u8, f: Option<extern "C" fn(*mut u8)>) {
+    if let Some(f) = f {
+        let delay = if when == u64::MAX { u64::MAX / 2 } else { when.saturating_sub(dw_mono_ns()) };
+        let at = std::time::Instant::now() + std::time::Duration::from_nanos(delay.min(u64::MAX / 4));
+        dw_enqueue(at, f, ctx);
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_time(when: u64, delta: i64) -> u64 {
+    let base = if when == 0 { dw_mono_ns() } else { when };
+    if delta >= 0 { base.saturating_add(delta as u64) } else { base.saturating_sub(delta.unsigned_abs()) }
 }
 #[no_mangle] pub unsafe extern "C" fn _dispatch_get_global_queue(_priority: i64, _flags: usize) -> *mut u8 {
     return &raw mut DISPATCH_MAIN_Q as *mut u8;
@@ -54,13 +62,13 @@ pub unsafe extern "C" fn _dispatch_assert_queue_v2_b(_q: *mut u8) {}
 // thread pumps the queue (from semaphore waits, sleeps, RunLoop runs and
 // Combine timers). This avoids relying on background pthreads/futex timeouts
 // inside the easyos guest while keeping real wall-clock delays.
-type DwDispFn = extern "C" fn(*mut core::ffi::c_void);
+type DwDispFn = extern "C" fn(*mut u8);
 
 struct DwQueueItem {
     at: std::time::Instant,
     seq: u64,
     f: DwDispFn,
-    ctx: *mut core::ffi::c_void,
+    ctx: *mut u8,
 }
 unsafe impl Send for DwQueueItem {}
 
@@ -111,19 +119,19 @@ fn dw_queue_next_due() -> Option<std::time::Instant> {
     }
 }
 
-fn dw_enqueue(at: std::time::Instant, f: DwDispFn, ctx: *mut core::ffi::c_void) {
+fn dw_enqueue(at: std::time::Instant, f: DwDispFn, ctx: *mut u8) {
     let mut q = DW_Q_MTX.lock().unwrap();
     let seq = DW_Q_SEQ.fetch_add(1, Ordering::Relaxed);
     q.push(DwQueueItem { at, seq, f, ctx });
 }
 
 /// Enqueue `f(ctx)` to run at the next pump.
-#[no_mangle] pub unsafe extern "C" fn dw_dispatch_async(f: DwDispFn, ctx: *mut core::ffi::c_void) {
+#[no_mangle] pub unsafe extern "C" fn dw_dispatch_async(f: DwDispFn, ctx: *mut u8) {
     dw_enqueue(std::time::Instant::now(), f, ctx);
 }
 
 /// Enqueue `f(ctx)` to run no earlier than `delay_ns` nanoseconds from now.
-#[no_mangle] pub unsafe extern "C" fn dw_dispatch_after(delay_ns: u64, f: DwDispFn, ctx: *mut core::ffi::c_void) {
+#[no_mangle] pub unsafe extern "C" fn dw_dispatch_after(delay_ns: u64, f: DwDispFn, ctx: *mut u8) {
     let at = std::time::Instant::now() + std::time::Duration::from_nanos(delay_ns);
     dw_enqueue(at, f, ctx);
 }
@@ -155,6 +163,57 @@ fn dw_enqueue(at: std::time::Instant, f: DwDispFn, ctx: *mut core::ffi::c_void) 
         usleep(slice.max(1));
     }
     dw_dispatch_pump();
+}
+
+/// Darwin `usleep` (standard libSystem): sleeps and pumps due dispatch work.
+/// This is what lets a client that only uses standard POSIX/libdispatch ABI
+/// (no dw_* symbols) drive the cooperative queue on the easyos guest.
+#[no_mangle] pub unsafe extern "C" fn _usleep(usec: u32) -> i32 {
+    if usec == 0 { dw_dispatch_pump(); return 0; }
+    let deadline = std::time::Instant::now() + std::time::Duration::from_micros(usec as u64);
+    loop {
+        dw_dispatch_pump();
+        let now = std::time::Instant::now();
+        if now >= deadline { break; }
+        let remain = deadline - now;
+        let slice = remain.as_micros().min(500) as u32;
+        if slice == 0 { break; }
+        usleep(slice.max(1));
+    }
+    dw_dispatch_pump();
+    0
+}
+
+/// Darwin `clock_gettime_nsec_np(clock_id)` -> nanoseconds.
+/// Darwin ids: 0 realtime, 4 monotonic_raw, 6 monotonic, 8 uptime_raw,
+/// 9 uptime_raw_approx, 12 process cputime, 16 thread cputime.
+#[no_mangle] pub unsafe extern "C" fn _clock_gettime_nsec_np(clk: u32) -> u64 {
+    let linux_clk: i32 = match clk {
+        0 => 0,
+        4 => 4,
+        6 | 8 | 9 => 1,
+        12 => 2,
+        16 => 3,
+        _ => 1,
+    };
+    let mut ts = [0i64; 2];
+    if clock_gettime(linux_clk, ts.as_mut_ptr() as *mut c_void) != 0 { return 0; }
+    (ts[0] as u64).wrapping_mul(1_000_000_000).wrapping_add(ts[1] as u64)
+}
+
+/// Standard libdispatch semaphore ABI (dispatch_semaphore_create/signal/wait),
+/// backed by the same cooperative pumping primitive as dw_sem_*.
+#[no_mangle] pub unsafe extern "C" fn _dispatch_semaphore_create(value: i64) -> *mut c_void {
+    Box::into_raw(Box::new(DwSem { count: Mutex::new(value) })) as *mut c_void
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_semaphore_signal(p: *mut c_void) -> i64 {
+    dw_sem_signal(p)
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_semaphore_wait(p: *mut c_void, timeout: u64) -> i64 {
+    if timeout == u64::MAX { return if dw_sem_wait(p, -1) != 0 { 0 } else { 1 }; }
+    let now = dw_mono_ns();
+    let ns: i64 = if timeout > now { (timeout - now).min(i64::MAX as u64) as i64 } else { 0 };
+    if dw_sem_wait(p, ns) != 0 { 0 } else { 1 }
 }
 
 // ---- synchronization primitives (swift/Dispatch + Combine schedulers) ----
@@ -295,6 +354,12 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_dispatch_async_f", _dispatch_async_f as *const () as usize),
         ("_dispatch_sync_f", _dispatch_sync_f as *const () as usize),
         ("_dispatch_after_f", _dispatch_after_f as *const () as usize),
+        ("_dispatch_time", _dispatch_time as *const () as usize),
+        ("_dispatch_semaphore_create", _dispatch_semaphore_create as *const () as usize),
+        ("_dispatch_semaphore_signal", _dispatch_semaphore_signal as *const () as usize),
+        ("_dispatch_semaphore_wait", _dispatch_semaphore_wait as *const () as usize),
+        ("_clock_gettime_nsec_np", _clock_gettime_nsec_np as *const () as usize),
+        ("_usleep", _usleep as *const () as usize),
         ("_dispatch_get_global_queue", _dispatch_get_global_queue as *const () as usize),
         ("_dispatch_main", _dispatch_main as *const () as usize),
         ("_dispatch_activate", _dispatch_activate as *const () as usize),

@@ -7,10 +7,21 @@ import Combine
 
 @_silgen_name("CFRunLoopRunInMode")
 func _dw_cf_runloop(_ mode: UnsafeRawPointer?, _ seconds: Double, _ after: UInt8) -> Int32
-@_silgen_name("dw_dispatch_async")
-func _dw_rl_async(_ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?)
-@_silgen_name("dw_dispatch_after")
-func _dw_rl_after(_ ns: UInt64, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?)
+@_silgen_name("dispatch_get_global_queue")
+func _rlGlobalQueue(_ identifier: Int, _ flags: UInt) -> UnsafeMutableRawPointer?
+@_silgen_name("dispatch_async_f")
+func _rlDispatchAsyncF(_ q: UnsafeMutableRawPointer?, _ ctx: UnsafeMutableRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void)
+@_silgen_name("dispatch_after_f")
+func _rlDispatchAfterF(_ when: UInt64, _ q: UnsafeMutableRawPointer?, _ ctx: UnsafeMutableRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void)
+@_silgen_name("dispatch_time")
+func _rlDispatchTime(_ when: UInt64, _ delta: Int64) -> UInt64
+let _rlGlobalQueue: UnsafeMutableRawPointer? = _rlGlobalQueue(0, 0)
+func _dw_rl_async(_ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?) {
+    _rlDispatchAsyncF(_rlGlobalQueue, ctx, f)
+}
+func _dw_rl_after(_ ns: UInt64, _ f: @convention(c) (UnsafeMutableRawPointer?) -> Void, _ ctx: UnsafeMutableRawPointer?) {
+    _rlDispatchAfterF(_rlDispatchTime(0, Int64(min(ns, UInt64(Int64.max)))), _rlGlobalQueue, ctx, f)
+}
 
 final class _DwRunLoopWork {
     let f: () -> Void

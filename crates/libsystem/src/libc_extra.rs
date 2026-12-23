@@ -388,11 +388,20 @@ unsafe fn libc_malloc_usable(p: *mut u8) -> usize { if p.is_null() { 0 } else { 
 #[no_mangle] pub extern "C" fn _malloc_good_size(n: usize) -> usize { (n + 15) & !15 }
 #[no_mangle] pub extern "C" fn _malloc_size(p: *mut u8) -> usize { unsafe { libc_malloc_usable(p) } }
 #[no_mangle] pub extern "C" fn _malloc_zone_from_ptr(_p: *mut u8) -> *mut u8 { 1 as *mut u8 }
+extern "C" { fn posix_memalign(memptr: *mut *mut u8, alignment: usize, size: usize) -> i32; }
+/// Standard libSystem ABI: the pointer returned by posix_memalign MUST be
+/// releasable with plain `free()`. Swift's `_swift_slowAlloc`/`_swift_slowDealloc`
+/// rely on that, so delegate to the host allocator instead of returning an
+/// offset interior pointer.
 #[no_mangle] pub extern "C" fn _posix_memalign(out: *mut *mut u8, align: usize, size: usize) -> i32 {
     unsafe {
-        let p = alloc_aligned(align.max(8), size);
-        if p.is_null() { return 12; }
-        *out = p; 0
+        if align < core::mem::size_of::<usize>() { return 22; }
+        if align & (align - 1) != 0 { return 22; }
+        let mut p: *mut u8 = core::ptr::null_mut();
+        let rc = posix_memalign(&mut p, align, size);
+        if rc != 0 { return rc; }
+        *out = p;
+        0
     }
 }
 #[inline(never)]
