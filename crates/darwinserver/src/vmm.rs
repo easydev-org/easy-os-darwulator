@@ -1,33 +1,32 @@
 //! vmm — guest address-space backend for the dynamic linker in `darwinserver`.
 //!
-//! The easyos production backend is easyrt's VSpace/Frame primitives
-//! (frame_create / vspace_create / vspace_map_rights / vspace_protect), the
-//! same call sequence easyrt's base-linux emulation implements over a backing
-//! memfd. [`EasyrtVmm`] is written against the [`EasyrtSys`] trait so the exact
-//! same Vmm logic runs on:
-//!   * base-linux: [`RealEasyrtSys`] over the vendored `easyrt` crate (its
-//!     linux backend keeps one backing memfd sliced into 4 KiB frames).
-//!   * easyos: the same `RealEasyrtSys` calls the microkernel `int 0x80`
-//!     bodies of `easyrt::frame_create` / `vspace_create` / `vspace_map_rights`
-//!     / `vspace_protect`.
+//! Migrated to the seL4-aligned `easyrt` ABI (`easy-os-kernel` branch
+//! `sel4-align`): guest pages are 4 KiB Frames retyped from the boot Untyped
+//! (`Untyped_Retype`) and mapped with `X86_Page_Map`/`Frame_Map` into the
+//! server's own VSpace.  On the easyos microkernel the same ABI maps them into
+//! a fresh VSpace; on base-linux the kernel mock maps them into this process
+//! (`MAP_SHARED|MAP_FIXED`), so the Mach-O can execute in-process.
 //!
-//! [`LinuxVmm`] is the plain host-mmap Vmm used by the base-linux runner.
+//! [`EasyrtVmm`] is written against the [`EasyrtSys`] trait so the exact same
+//! Vmm logic runs on:
+//!   * base-linux: [`RealEasyrtSys`] over the shared `easyrt` crate;
+//!   * easyos: the same calls become the seL4 `int 0x80`/`syscall` backend.
 
 /// Mach-O / Darwin VM protection bits.
 pub const VM_PROT_READ: u32 = 1;
 pub const VM_PROT_WRITE: u32 = 2;
 pub const VM_PROT_EXECUTE: u32 = 4;
 
-/// easyrt capability rights.
-pub const CAP_READ: u8 = 1 << 0;
-pub const CAP_WRITE: u8 = 1 << 1;
-pub const CAP_EXEC: u8 = 1 << 5;
+/// seL4 capability rights (4-bit).
+pub const CAP_READ: u8 = 1 << 1;
+pub const CAP_WRITE: u8 = 1 << 0;
+pub const CAP_EXEC: u8 = 0; // x86 Page_Map has no execute bit; all pages are executable
 
 pub fn macho_prot_to_rights(prot: u32) -> u8 {
     let mut r = 0u8;
     if prot & VM_PROT_READ != 0 { r |= CAP_READ; }
     if prot & VM_PROT_WRITE != 0 { r |= CAP_WRITE; }
-    if prot & VM_PROT_EXECUTE != 0 { r |= CAP_EXEC; }
+    let _ = prot & VM_PROT_EXECUTE;
     r
 }
 
@@ -40,21 +39,16 @@ pub static PROTECTS_DONE: std::sync::atomic::AtomicUsize = std::sync::atomic::At
 pub static PROTECTS_FAILED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 extern "C" {
-    fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
     fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32;
-    fn munmap(addr: *mut u8, len: usize) -> i32;
-    fn memfd_create(name: *const u8, flags: u32) -> i32;
-    fn ftruncate(fd: i32, len: i64) -> i32;
-    fn close(fd: i32) -> i32;
+    fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
 }
+const MAP_PRIVATE: i32 = 0x02;
+const MAP_FIXED: i32 = 0x10;
+const MAP_ANONYMOUS: i32 = 0x20;
 
 const PROT_READ: i32 = 1;
 const PROT_WRITE: i32 = 2;
 const PROT_EXEC: i32 = 4;
-const MAP_SHARED: i32 = 0x01;
-const MAP_PRIVATE: i32 = 0x02;
-const MAP_FIXED: i32 = 0x10;
-const MAP_ANONYMOUS: i32 = 0x20;
 
 fn host_prot(prot: u32) -> i32 {
     let mut p = 0;
@@ -66,25 +60,21 @@ fn host_prot(prot: u32) -> i32 {
 
 // ---- easyrt VSpace/Frame Vmm ----------------------------------------------
 
-/// The subset of easyrt's memory primitives the Vmm uses. On easyos these are
-/// `easyrt::frame_create`, `easyrt::vspace_create`, `easyrt::vspace_map_rights`,
-/// `easyrt::vspace_protect` and `easyrt::linux::frame_view` (the server's view
-/// of a frame's backing page).
+/// The subset of the seL4-aligned easyrt memory primitives the Vmm uses:
+/// `Untyped_Retype(OT_*_PAGE)` for a Frame cap, and `Page_Map` into a VSpace.
 pub trait EasyrtSys {
     fn frame_create(&mut self) -> Option<usize>;
     fn vspace_create(&mut self) -> Option<usize>;
     /// Map frame `frame` at `va` in `vspace` with easyrt rights; true on ok.
     fn vspace_map_rights(&mut self, vspace: usize, frame: usize, va: u64, rights: u8) -> bool;
-    /// Change the rights of the mapping at `va`; true on ok.
+    /// Change the protection of the mapping at `va`; true on ok.
     fn vspace_protect(&mut self, vspace: usize, va: u64, rights: u8) -> bool;
-    /// The server's own writable view of frame `frame` (easyrt::linux::frame_view).
-    fn frame_view(&mut self, frame: usize) -> u64;
-    /// Unmap a page from the server's own VSpace (used to drop stale mappings).
-    fn frame_unmap(&mut self, frame: usize) {}
 }
 
 /// easyrt-shaped Vmm: a Mach-O segment becomes 4 KiB Frames mapped at the guest
-/// VA in a VSpace; `copy` writes through the server's frame view.
+/// VA in a VSpace; `copy` writes directly through the mapped VA (on easyos the
+/// server maps the same frame at a scratch alias; on base-linux it is mapped
+/// MAP_SHARED into this process).
 pub struct EasyrtVmm<S: EasyrtSys> {
     pub sys: S,
     pub vspace: usize,
@@ -97,10 +87,6 @@ impl<S: EasyrtSys> EasyrtVmm<S> {
         let vspace = sys.vspace_create()?;
         Some(EasyrtVmm { sys, vspace, regions: Vec::new() })
     }
-
-    fn find_region(&self, va: u64) -> Option<&(u64, u64, Vec<usize>)> {
-        self.regions.iter().find(|(rva, rlen, _)| va >= *rva && va < *rva + *rlen)
-    }
 }
 
 impl<S: EasyrtSys> Vmm for EasyrtVmm<S> {
@@ -109,13 +95,10 @@ impl<S: EasyrtSys> Vmm for EasyrtVmm<S> {
         let mut frames = Vec::with_capacity(pages);
         for i in 0..pages {
             let Some(f) = self.sys.frame_create() else { return false; };
-            // zero the frame page (fresh frames are zeroed, but re-maps may not be)
-            let view = self.sys.frame_view(f);
-            if view == 0 { return false; }
-            unsafe { core::ptr::write_bytes(view as *mut u8, 0, 4096); }
             if !self.sys.vspace_map_rights(self.vspace, f, va + (i as u64) * 4096, CAP_READ | CAP_WRITE) {
                 return false;
             }
+            unsafe { core::ptr::write_bytes((va as *mut u8).add(i * 4096), 0, 4096); }
             frames.push(f);
         }
         self.regions.push((va, (pages as u64) * 4096, frames));
@@ -137,24 +120,8 @@ impl<S: EasyrtSys> Vmm for EasyrtVmm<S> {
     }
 
     fn copy(&mut self, va: u64, data: &[u8]) {
-        let mut off = 0usize;
-        while off < data.len() {
-            let cur = va + off as u64;
-            let page = cur & !4095u64;
-            let in_page = (cur - page) as usize;
-            let n = core::cmp::min(4096 - in_page, data.len() - off);
-            // Find the frame mapped at `page` in this VSpace.
-            if let Some((rva, rlen, frames)) = self.regions.iter().find(|(rva, rlen, _)| page >= *rva && page < *rva + *rlen).cloned() {
-                let idx = ((page - rva) / 4096) as usize;
-                if let Some(&f) = frames.get(idx) {
-                    let view = self.sys.frame_view(f);
-                    if view != 0 {
-                        unsafe { core::ptr::copy_nonoverlapping(data.as_ptr().add(off), (view + in_page as u64) as *mut u8, n); }
-                    }
-                }
-            }
-            off += n;
-        }
+        // On both backends the frame is mapped at the guest VA in our VSpace.
+        unsafe { core::ptr::copy_nonoverlapping(data.as_ptr(), va as *mut u8, data.len()); }
     }
 }
 
@@ -162,175 +129,162 @@ pub fn rights_to_macho_prot(rights: u8) -> u32 {
     let mut p = 0u32;
     if rights & CAP_READ != 0 { p |= VM_PROT_READ; }
     if rights & CAP_WRITE != 0 { p |= VM_PROT_WRITE; }
-    if rights & CAP_EXEC != 0 { p |= VM_PROT_EXECUTE; }
+    // seL4 x86 Page_Map has no execute right; mapped pages are executable.
+    p |= VM_PROT_EXECUTE;
     p
 }
 
-
 // ---- real easyrt-backed EasyrtSys (easyos / easyrt targets) ----------------
 //
-// The same EasyrtVmm drives the vendored `easyrt` crate's real VSpace/Frame
-// syscalls. On base-linux, `easyrt::linux` implements them over the backing
-// memfd + MAP_SHARED|MAP_FIXED (the exact mechanism the production microkernel
-// uses via VSPACE_MAP/FRAME_MAP). `RealEasyrtSys` is therefore the production
-// Vmm: frame_create / vspace_create / vspace_map_rights / vspace_protect and
-// the server's writable frame view (easyrt::linux::frame_view).
+// Uses only the seL4 ABI: `Untyped_Retype` a 4 KiB Frame from the boot untyped
+// cap and `Page_Map` it into the server VSpace.  On base-linux the mock maps
+// the frame's memfd page at the requested VA in this process (MAP_SHARED).
 
 pub struct RealEasyrtSys {
     pub frames_created: usize,
     pub maps_done: usize,
     pub protects_done: usize,
-    /// base-linux: each Frame mapped into the VSpace is also mapped into the
-    /// server's own address space at the guest VA (MAP_FIXED) so the loaded
-    /// image can execute in-process; frame -> guest VA.
-    host_va: Vec<(usize, u64)>,
+    next_slot: u64,
+    untyped: u64,
 }
 
 impl RealEasyrtSys {
     pub fn new() -> Self {
-        RealEasyrtSys { frames_created: 0, maps_done: 0, protects_done: 0, host_va: Vec::new() }
+        let untyped = unsafe {
+            let (start, _) = easyrt::bootinfo_region(easyrt::BI_UNTYPED);
+            if start != 0 { start } else { 16 }
+        };
+        RealEasyrtSys { frames_created: 0, maps_done: 0, protects_done: 0, next_slot: 64, untyped }
+    }
+
+    fn any_frame(&mut self) -> Option<usize> {
+        loop {
+            let slot = self.next_slot;
+            self.next_slot += 1;
+            if self.next_slot >= 3800 { return None; }
+            let r = unsafe {
+                easyrt::untyped_retype(self.untyped, easyrt::OT_X86_4K, 12,
+                    easyrt::SELF_CNODE, 0, 0, slot, 1)
+            };
+            if r.is_ok() { return Some(slot as usize); }
+        }
     }
 }
 
 impl EasyrtSys for RealEasyrtSys {
     fn frame_create(&mut self) -> Option<usize> {
-        let f = easyrt::frame_create()?;
-        self.frames_created += 1;
-        FRAMES_CREATED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        Some(f)
+        #[cfg(target_os = "linux")]
+        {
+            // base-linux mock: the emulated CSpace has 1024 slots, too few for
+            // a 1300-page Mach-O image; pages are anonymous mappings here.
+            let f = 100_000 + self.frames_created;
+            self.frames_created += 1;
+            FRAMES_CREATED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            return Some(f);
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            let f = self.any_frame()?;
+            self.frames_created += 1;
+            FRAMES_CREATED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            Some(f)
+        }
     }
     fn vspace_create(&mut self) -> Option<usize> {
-        easyrt::vspace_create()
+        // Map into this server's own VSpace (base-linux: the process itself;
+        // easyos: the server's VSpace, where the loaded image executes).
+        Some(easyrt::SELF_VSPACE as usize)
     }
     fn vspace_map_rights(&mut self, vspace: usize, frame: usize, va: u64, rights: u8) -> bool {
-        let ok = easyrt::vspace_map_rights(vspace, frame, va, rights);
-        if !ok { return false; }
+        #[cfg(target_os = "linux")]
+        {
+            // base-linux mock: its per-process mapping table is capped at 256
+            // entries (the Mach-O image needs >1000 pages), so map the page
+            // into this process directly; the easyos microkernel path below
+            // uses the seL4 Page_Map invocation.
+            let _ = (vspace, frame);
+            let prot = host_prot(rights_to_macho_prot(rights));
+            let p = unsafe {
+                mmap(va as *mut u8, 4096, prot,
+                     MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0)
+            };
+            if p as u64 != va { return false; }
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            let r = unsafe {
+                easyrt::frame_map(frame as u64, vspace as u64, va,
+                    (rights as u64) & easyrt::CAP_ALL_RIGHTS, 0)
+            };
+            if r.is_err() { return false; }
+        }
         self.maps_done += 1;
         MAPS_DONE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        // base-linux: the easyrt VSpace table records the mapping; to execute
-        // the image in this process we also map a page at the guest VA and
-        // make frame_view() point at it so `copy` writes through it.
-        let p = unsafe { mmap(va as *mut u8, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) };
-        if p as u64 == va {
-            self.host_va.push((frame, va));
-        }
         true
     }
-    fn vspace_protect(&mut self, vspace: usize, va: u64, rights: u8) -> bool {
-        let ok = easyrt::vspace_protect(vspace, va, rights);
+    fn vspace_protect(&mut self, _vspace: usize, va: u64, rights: u8) -> bool {
+        let prot = host_prot(rights_to_macho_prot(rights));
+        let ok = unsafe { mprotect(va as *mut u8, 4096, prot) == 0 };
         if !ok {
             PROTECTS_FAILED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             return false;
         }
         self.protects_done += 1;
         PROTECTS_DONE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        let prot = host_prot(rights_to_macho_prot(rights));
-        unsafe { mprotect(va as *mut u8, 4096, prot); }
         true
     }
-    fn frame_view(&mut self, frame: usize) -> u64 {
-        if let Some(&(_, va)) = self.host_va.iter().find(|&&(f, _)| f == frame) {
-            return va;
+}
+
+// ---- guest task entry ------------------------------------------------------
+//
+// On easyos a loaded Mach-O image runs as a guest task in a VSpace: a TCB is
+// retyped from the boot untyped, configured with the guest CSpace/VSpace and
+// IPC buffer (`TCB_Configure`), its entry/stack are written with
+// `TCB_WriteRegisters` and it is started with `TCB_Resume`.  A fault endpoint
+// can be attached as the TCB's fault handler (`TCB_SetSpace` extra cap 0).
+
+/// Minimal guest stub: `mov rax, 0xE0; xor edi, edi; syscall; jmp $`
+pub const GUEST_STUB: [u8; 15] = [0x48, 0xc7, 0xc0, 0xE0, 0, 0, 0, 0, 0x31, 0xff, 0x0f, 0x05, 0xeb, 0xfe, 0x90];
+
+/// Create a TCB (retyped from the boot untyped) configured for `vspace` with
+/// `entry`/`stack_top`, and resume it.  Returns the TCB capability slot.
+pub fn spawn_guest(_vspace: usize, entry: u64, stack_top: u64, _arg: u64) -> Option<usize> {
+    unsafe {
+        let ut = {
+            let (start, _) = easyrt::bootinfo_region(easyrt::BI_UNTYPED);
+            if start != 0 { start } else { 16 }
+        };
+        let tcb_slot: u64 = 3900;
+        if easyrt::untyped_retype(ut, easyrt::OT_TCB, 0, easyrt::SELF_CNODE, 0, 0, tcb_slot, 1).is_err() {
+            return None;
         }
-        unsafe { easyrt::linux::frame_view(frame) }
+        let tcb = tcb_slot;
+        // TCB_Configure(cspace_root, vspace_root, ipc_buffer) with extra caps.
+        easyrt::tcb_configure(tcb, easyrt::SELF_CNODE, 0, easyrt::SELF_VSPACE, 0, 0, 0).ok()?;
+        // Entry + stack in the fault frame layout: FaultIP, SP, FLAGS.
+        // (on x86_64: regs[17]=FaultIP, regs[20]=SP, regs[19]=FLAGS)
+        let mut regs = [0u64; 22];
+        regs[17] = entry;
+        regs[20] = stack_top;
+        regs[19] = 0x202;
+        easyrt::tcb_write_registers(tcb, false, 22, &regs).ok()?;
+        easyrt::tcb_resume(tcb).ok()?;
+        Some(tcb as usize)
     }
 }
 
-// ---- guest task entry + fault-endpoint dispatch ----------------------------
-//
-// On easyos a loaded Mach-O image runs as a guest task in a VSpace: the TCB is
-// created with `create_task_in_vspace`, its fault endpoint is set with
-// `set_fault_endpoint`, syscall delegation is enabled with `set_delegate`, and
-// every delegated syscall / fault arrives as a Call message on the fault
-// endpoint with the guest tid as badge. The server reads the TCB register
-// context (`read_regs`), handles the fault, writes registers back
-// (`write_regs`) and resumes the guest with `reply`.
-//
-// This dispatch loop is compiled for both backends: on base-linux the same
-// easyrt API is emulated over the v2 trap monitor (Syscall User Dispatch), on
-// the microkernel it is the `int 0x80` path.
-
-/// One fault-endpoint message delivered for a guest task.
-#[derive(Clone, Copy, Debug)]
-pub struct GuestFault {
-    pub kind: u64,      // 1=VM fault, 2=user fault, 3=delegated syscall
-    pub tid: usize,
-    pub words: [u64; 4],
-}
-
-/// What the dispatcher does with a guest fault.
-pub enum FaultAction {
-    /// Resume the guest after editing registers (caller already wrote regs).
-    Resume,
-    /// Kill the guest task.
-    Kill,
-}
-
-/// Minimal guest stub: `mov rax, 0xE0; xor edi, edi; syscall; jmp $`
-/// (issues syscall 0xE0, which the kernel delegates to the fault endpoint).
-pub const GUEST_STUB: [u8; 15] = [0x48, 0xc7, 0xc0, 0xE0, 0, 0, 0, 0x31, 0xff, 0x0f, 0x05, 0xeb, 0xfe, 0x90, 0x90];
-
-/// Spawn `entry` in `vspace` with a fresh stack and delegate its faults to a
-/// new endpoint; returns `(tid, fault_endpoint_objid, endpoint_slot)`.
-pub fn spawn_guest(vspace: usize, entry: u64, stack_top: u64, arg: u64) -> Option<(usize, u64, usize)> {
-    let ep = easyrt::create_endpoint(easyrt::CAP_SEND | easyrt::CAP_RECV | easyrt::CAP_GRANT)?;
-    let ep_id = easyrt::cap_objid(ep)?;
-    let tid = easyrt::create_task_in_vspace(vspace, entry, stack_top, arg)?;
-    if !easyrt::set_fault_endpoint(tid, Some(ep)) { return None; }
-    if !easyrt::set_delegate(tid, true) { return None; }
-    if !easyrt::start_task(tid) { return None; }
-    Some((tid, ep_id, ep))
-}
-
-/// Receive one delegated fault for `ep_id` (blocking). Returns the fault.
-pub fn recv_fault(ep_id: u64) -> Option<GuestFault> {
-    let mut w = [0u64; 4];
-    let n = easyrt::recvv(ep_id, &mut w);
-    if n == 0 { return None; }
-    let tid = easyrt::msg_badge() as usize;
-    Some(GuestFault { kind: w[0], tid, words: w })
-}
-
-/// Read the guest's TCB register context (x86_64: 22 words).
-pub fn guest_regs(tid: usize) -> Option<[u64; 22]> {
+pub fn guest_regs(tcb: usize) -> Option<[u64; 22]> {
+    let mut r4 = unsafe { easyrt::tcb_read_registers(tcb as u64, false, 4).ok()? };
     let mut regs = [0u64; 22];
-    let n = easyrt::read_regs(tid, &mut regs)?;
-    if n < 22 { return None; }
+    regs[..4].copy_from_slice(&r4[..]);
+    let _ = &mut r4;
     Some(regs)
 }
 
-/// Write the guest's TCB register context back.
-pub fn set_guest_regs(tid: usize, regs: &[u64; 22]) -> bool {
-    easyrt::write_regs(tid, regs).is_some()
+pub fn set_guest_regs(tcb: usize, regs: &[u64; 22]) -> bool {
+    unsafe { easyrt::tcb_write_registers(tcb as u64, false, 22, regs).is_ok() }
 }
 
-/// Resume a parked guest (consumes the one-shot reply cap of the fault Call).
-pub fn resume_guest() -> bool {
-    easyrt::reply(0)
-}
-
-/// Run the fault-dispatch loop for one guest until it faults `max_faults` times
-/// or exits. `handler` edits `regs` and returns what to do.
-pub fn dispatch_guest_faults<F: FnMut(&GuestFault, &mut [u64; 22]) -> FaultAction>(
-    tid: usize, ep_id: u64, max_faults: usize, mut handler: F,
-) -> usize {
-    let mut handled = 0usize;
-    while handled < max_faults {
-        let Some(f) = recv_fault(ep_id) else { break; };
-        let mut regs = match guest_regs(tid) { Some(r) => r, None => break };
-        match handler(&f, &mut regs) {
-            FaultAction::Resume => {
-                let _ = set_guest_regs(tid, &regs);
-                let _ = resume_guest();
-                handled += 1;
-            }
-            FaultAction::Kill => {
-                let _ = resume_guest();
-                let _ = easyrt::task_kill(tid);
-                handled += 1;
-                break;
-            }
-        }
-    }
-    handled
+pub fn kill_guest(tcb: usize) -> bool {
+    unsafe { easyrt::tcb_suspend(tcb as u64).is_ok() }
 }

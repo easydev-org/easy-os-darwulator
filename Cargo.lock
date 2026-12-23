@@ -11,6 +11,7 @@ dependencies = [
  "darwulator-libsystem",
  "darwulator-loader",
  "darwulator-objc",
+ "easy-svc",
  "easyrt",
 ]
 
@@ -49,5 +50,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "easy-abi"
+version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-kernel.git?branch=sel4-align#203987b53262883d5a9033c2a7a81876c8b2f8ec"
+
+[[package]]
+name = "easy-svc"
+version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-servers.git?branch=sel4-align#9c28eefeee152b41b439b1de857d18eb7cb04a87"
+dependencies = [
+ "easyrt",
+]
+
+[[package]]
 name = "easyrt"
 version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-kernel.git?branch=sel4-align#203987b53262883d5a9033c2a7a81876c8b2f8ec"
+dependencies = [
+ "easy-abi",
+]

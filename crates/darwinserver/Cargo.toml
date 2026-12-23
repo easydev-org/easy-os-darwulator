@@ -13,4 +13,5 @@ darwulator-libsystem = { path = "../libsystem" }
 darwulator-objc = { path = "../objc" }
 darwulator-dyld = { path = "../dyld" }
 darwulator-corefoundation = { path = "../corefoundation" }
-easyrt = { path = "../easyrt" }
+easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "sel4-align", default-features = false }
+easy-svc = { git = "https://github.com/easydev-org/easy-os-servers.git", branch = "sel4-align" }
