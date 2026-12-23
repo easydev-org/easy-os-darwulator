@@ -72,10 +72,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<AnyPublisher>",
    "func dropFirst(count: Int) -> AnyPublisher<AnyPublisher.Output, AnyPublisher.Failure>"
   ],
-  "AnyPublisher.filter(_:)": [
-   "func filter(isIncluded: @escaping (AnyPublisher.Output) -> Bool) -> Publishers.Filter<AnyPublisher>",
-   "func filter(isIncluded: @escaping (AnyPublisher.Output) -> Bool) -> AnyPublisher<AnyPublisher.Output, AnyPublisher.Failure>"
-  ],
   "AnyPublisher.first()": [
    "func first() -> Publishers.First<AnyPublisher>",
    "func first() -> AnyPublisher<AnyPublisher.Output, AnyPublisher.Failure>"
@@ -106,7 +102,7 @@
   ],
   "AnyPublisher.map(_:)": [
    "func map<T>(keyPath: KeyPath<AnyPublisher.Output, T>) -> Publishers.MapKeyPath<AnyPublisher, T>",
-   "func map<T>(transform: @escaping (AnyPublisher.Output) -> T) -> AnyPublisher<T, AnyPublisher.Failure>"
+   "func map<T>(transform: @escaping (AnyPublisher.Output) -> T) -> Publishers.Map<AnyPublisher, T>"
   ],
   "AnyPublisher.mapError(_:)": [
    "func mapError<E>(transform: @escaping (AnyPublisher.Failure) -> E) -> Publishers.MapError<AnyPublisher, E>",
@@ -316,10 +312,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<CurrentValueSubject>",
    "func dropFirst(count: Int) -> AnyPublisher<CurrentValueSubject.Output, CurrentValueSubject.Failure>"
   ],
-  "CurrentValueSubject.filter(_:)": [
-   "func filter(isIncluded: @escaping (CurrentValueSubject.Output) -> Bool) -> Publishers.Filter<CurrentValueSubject>",
-   "func filter(isIncluded: @escaping (CurrentValueSubject.Output) -> Bool) -> AnyPublisher<CurrentValueSubject.Output, CurrentValueSubject.Failure>"
-  ],
   "CurrentValueSubject.first()": [
    "func first() -> Publishers.First<CurrentValueSubject>",
    "func first() -> AnyPublisher<CurrentValueSubject.Output, CurrentValueSubject.Failure>"
@@ -346,7 +338,7 @@
   ],
   "CurrentValueSubject.map(_:)": [
    "func map<T>(keyPath: KeyPath<CurrentValueSubject.Output, T>) -> Publishers.MapKeyPath<CurrentValueSubject, T>",
-   "func map<T>(transform: @escaping (CurrentValueSubject.Output) -> T) -> AnyPublisher<T, CurrentValueSubject.Failure>"
+   "func map<T>(transform: @escaping (CurrentValueSubject.Output) -> T) -> Publishers.Map<CurrentValueSubject, T>"
   ],
   "CurrentValueSubject.mapError(_:)": [
    "func mapError<E>(transform: @escaping (CurrentValueSubject.Failure) -> E) -> Publishers.MapError<CurrentValueSubject, E>",
@@ -556,10 +548,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Deferred>",
    "func dropFirst(count: Int) -> AnyPublisher<Deferred.Output, Deferred.Failure>"
   ],
-  "Deferred.filter(_:)": [
-   "func filter(isIncluded: @escaping (Deferred.Output) -> Bool) -> Publishers.Filter<Deferred>",
-   "func filter(isIncluded: @escaping (Deferred.Output) -> Bool) -> AnyPublisher<Deferred.Output, Deferred.Failure>"
-  ],
   "Deferred.first()": [
    "func first() -> Publishers.First<Deferred>",
    "func first() -> AnyPublisher<Deferred.Output, Deferred.Failure>"
@@ -586,7 +574,7 @@
   ],
   "Deferred.map(_:)": [
    "func map<T>(keyPath: KeyPath<Deferred.Output, T>) -> Publishers.MapKeyPath<Deferred, T>",
-   "func map<T>(transform: @escaping (Deferred.Output) -> T) -> AnyPublisher<T, Deferred.Failure>"
+   "func map<T>(transform: @escaping (Deferred.Output) -> T) -> Publishers.Map<Deferred, T>"
   ],
   "Deferred.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Deferred.Failure) -> E) -> Publishers.MapError<Deferred, E>",
@@ -780,10 +768,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Empty>",
    "func dropFirst(count: Int) -> AnyPublisher<Empty.Output, Empty.Failure>"
   ],
-  "Empty.filter(_:)": [
-   "func filter(isIncluded: @escaping (Empty.Output) -> Bool) -> Publishers.Filter<Empty>",
-   "func filter(isIncluded: @escaping (Empty.Output) -> Bool) -> AnyPublisher<Empty.Output, Empty.Failure>"
-  ],
   "Empty.first()": [
    "func first() -> Publishers.First<Empty>",
    "func first() -> AnyPublisher<Empty.Output, Empty.Failure>"
@@ -810,7 +794,7 @@
   ],
   "Empty.map(_:)": [
    "func map<T>(keyPath: KeyPath<Empty.Output, T>) -> Publishers.MapKeyPath<Empty, T>",
-   "func map<T>(transform: @escaping (Empty.Output) -> T) -> AnyPublisher<T, Empty.Failure>"
+   "func map<T>(transform: @escaping (Empty.Output) -> T) -> Publishers.Map<Empty, T>"
   ],
   "Empty.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Empty.Failure) -> E) -> Publishers.MapError<Empty, E>",
@@ -1004,10 +988,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Fail>",
    "func dropFirst(count: Int) -> AnyPublisher<Fail.Output, Fail.Failure>"
   ],
-  "Fail.filter(_:)": [
-   "func filter(isIncluded: @escaping (Fail.Output) -> Bool) -> Publishers.Filter<Fail>",
-   "func filter(isIncluded: @escaping (Fail.Output) -> Bool) -> AnyPublisher<Fail.Output, Fail.Failure>"
-  ],
   "Fail.first()": [
    "func first() -> Publishers.First<Fail>",
    "func first() -> AnyPublisher<Fail.Output, Fail.Failure>"
@@ -1034,7 +1014,7 @@
   ],
   "Fail.map(_:)": [
    "func map<T>(keyPath: KeyPath<Fail.Output, T>) -> Publishers.MapKeyPath<Fail, T>",
-   "func map<T>(transform: @escaping (Fail.Output) -> T) -> AnyPublisher<T, Fail.Failure>"
+   "func map<T>(transform: @escaping (Fail.Output) -> T) -> Publishers.Map<Fail, T>"
   ],
   "Fail.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Fail.Failure) -> E) -> Publishers.MapError<Fail, E>",
@@ -1232,10 +1212,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Future>",
    "func dropFirst(count: Int) -> AnyPublisher<Future.Output, Future.Failure>"
   ],
-  "Future.filter(_:)": [
-   "func filter(isIncluded: @escaping (Future.Output) -> Bool) -> Publishers.Filter<Future>",
-   "func filter(isIncluded: @escaping (Future.Output) -> Bool) -> AnyPublisher<Future.Output, Future.Failure>"
-  ],
   "Future.first()": [
    "func first() -> Publishers.First<Future>",
    "func first() -> AnyPublisher<Future.Output, Future.Failure>"
@@ -1266,7 +1242,7 @@
   ],
   "Future.map(_:)": [
    "func map<T>(keyPath: KeyPath<Future.Output, T>) -> Publishers.MapKeyPath<Future, T>",
-   "func map<T>(transform: @escaping (Future.Output) -> T) -> AnyPublisher<T, Future.Failure>"
+   "func map<T>(transform: @escaping (Future.Output) -> T) -> Publishers.Map<Future, T>"
   ],
   "Future.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Future.Failure) -> E) -> Publishers.MapError<Future, E>",
@@ -1466,7 +1442,7 @@
   ],
   "Just.filter(_:)": [
    "func filter(isIncluded: (Output) -> Bool) -> Optional<Output>.Publisher",
-   "func filter(isIncluded: @escaping (Just.Output) -> Bool) -> AnyPublisher<Just.Output, Just.Failure>"
+   "func filter(isIncluded: @escaping (Just.Output) -> Bool) -> Publishers.Filter<Just>"
   ],
   "Just.first()": [
    "func first() -> Just<Output>",
@@ -1494,7 +1470,7 @@
   ],
   "Just.map(_:)": [
    "func map<T>(transform: (Output) -> T) -> Just<T>",
-   "func map<T>(transform: @escaping (Just.Output) -> T) -> AnyPublisher<T, Just.Failure>"
+   "func map<T>(transform: @escaping (Just.Output) -> T) -> Publishers.Map<Just, T>"
   ],
   "Just.mapError(_:)": [
    "func mapError<E>(transform: (Just<Output>.Failure) -> E) -> Result<Output, E>.Publisher",
@@ -1684,10 +1660,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<ObservableObjectPublisher>",
    "func dropFirst(count: Int) -> AnyPublisher<ObservableObjectPublisher.Output, ObservableObjectPublisher.Failure>"
   ],
-  "ObservableObjectPublisher.filter(_:)": [
-   "func filter(isIncluded: @escaping (ObservableObjectPublisher.Output) -> Bool) -> Publishers.Filter<ObservableObjectPublisher>",
-   "func filter(isIncluded: @escaping (ObservableObjectPublisher.Output) -> Bool) -> AnyPublisher<ObservableObjectPublisher.Output, ObservableObjectPublisher.Failure>"
-  ],
   "ObservableObjectPublisher.first()": [
    "func first() -> Publishers.First<ObservableObjectPublisher>",
    "func first() -> AnyPublisher<ObservableObjectPublisher.Output, ObservableObjectPublisher.Failure>"
@@ -1714,7 +1686,7 @@
   ],
   "ObservableObjectPublisher.map(_:)": [
    "func map<T>(keyPath: KeyPath<ObservableObjectPublisher.Output, T>) -> Publishers.MapKeyPath<ObservableObjectPublisher, T>",
-   "func map<T>(transform: @escaping (ObservableObjectPublisher.Output) -> T) -> AnyPublisher<T, ObservableObjectPublisher.Failure>"
+   "func map<T>(transform: @escaping (ObservableObjectPublisher.Output) -> T) -> Publishers.Map<ObservableObjectPublisher, T>"
   ],
   "ObservableObjectPublisher.mapError(_:)": [
    "func mapError<E>(transform: @escaping (ObservableObjectPublisher.Failure) -> E) -> Publishers.MapError<ObservableObjectPublisher, E>",
@@ -1900,10 +1872,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<PassthroughSubject>",
    "func dropFirst(count: Int) -> AnyPublisher<PassthroughSubject.Output, PassthroughSubject.Failure>"
   ],
-  "PassthroughSubject.filter(_:)": [
-   "func filter(isIncluded: @escaping (PassthroughSubject.Output) -> Bool) -> Publishers.Filter<PassthroughSubject>",
-   "func filter(isIncluded: @escaping (PassthroughSubject.Output) -> Bool) -> AnyPublisher<PassthroughSubject.Output, PassthroughSubject.Failure>"
-  ],
   "PassthroughSubject.first()": [
    "func first() -> Publishers.First<PassthroughSubject>",
    "func first() -> AnyPublisher<PassthroughSubject.Output, PassthroughSubject.Failure>"
@@ -1930,7 +1898,7 @@
   ],
   "PassthroughSubject.map(_:)": [
    "func map<T>(keyPath: KeyPath<PassthroughSubject.Output, T>) -> Publishers.MapKeyPath<PassthroughSubject, T>",
-   "func map<T>(transform: @escaping (PassthroughSubject.Output) -> T) -> AnyPublisher<T, PassthroughSubject.Failure>"
+   "func map<T>(transform: @escaping (PassthroughSubject.Output) -> T) -> Publishers.Map<PassthroughSubject, T>"
   ],
   "PassthroughSubject.mapError(_:)": [
    "func mapError<E>(transform: @escaping (PassthroughSubject.Failure) -> E) -> Publishers.MapError<PassthroughSubject, E>",
@@ -2136,10 +2104,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Published>",
    "func dropFirst(count: Int) -> AnyPublisher<Published.Output, Published.Failure>"
   ],
-  "Published.Publisher.filter(_:)": [
-   "func filter(isIncluded: @escaping (Published.Output) -> Bool) -> Publishers.Filter<Published>",
-   "func filter(isIncluded: @escaping (Published.Output) -> Bool) -> AnyPublisher<Published.Output, Published.Failure>"
-  ],
   "Published.Publisher.first()": [
    "func first() -> Publishers.First<Published>",
    "func first() -> AnyPublisher<Published.Output, Published.Failure>"
@@ -2166,7 +2130,7 @@
   ],
   "Published.Publisher.map(_:)": [
    "func map<T>(keyPath: KeyPath<Published.Output, T>) -> Publishers.MapKeyPath<Published, T>",
-   "func map<T>(transform: @escaping (Published.Output) -> T) -> AnyPublisher<T, Published.Failure>"
+   "func map<T>(transform: @escaping (Published.Output) -> T) -> Publishers.Map<Published, T>"
   ],
   "Published.Publisher.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Published.Failure) -> E) -> Publishers.MapError<Published, E>",
@@ -2368,10 +2332,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publisher>",
    "func dropFirst(count: Int) -> AnyPublisher<Publisher.Output, Publisher.Failure>"
   ],
-  "Publisher.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publisher.Output) -> Bool) -> Publishers.Filter<Publisher>",
-   "func filter(isIncluded: @escaping (Publisher.Output) -> Bool) -> AnyPublisher<Publisher.Output, Publisher.Failure>"
-  ],
   "Publisher.first()": [
    "func first() -> Publishers.First<Publisher>",
    "func first() -> AnyPublisher<Publisher.Output, Publisher.Failure>"
@@ -2395,10 +2355,6 @@
   "Publisher.last(where:)": [
    "func last(predicate: @escaping (Publisher.Output) -> Bool) -> Publishers.LastWhere<Publisher>",
    "func last(predicate: @escaping (Publisher.Output) -> Bool) -> AnyPublisher<Publisher.Output, Publisher.Failure>"
-  ],
-  "Publisher.map(_:)": [
-   "func map<T>(transform: @escaping (Publisher.Output) -> T) -> Publishers.Map<Publisher, T>",
-   "func map<T>(transform: @escaping (Publisher.Output) -> T) -> AnyPublisher<T, Publisher.Failure>"
   ],
   "Publisher.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publisher.Failure) -> E) -> Publishers.MapError<Publisher, E>",
@@ -2592,10 +2548,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.Debounce.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.Debounce.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -2622,7 +2574,7 @@
   ],
   "Publishers.Debounce.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.Debounce.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
@@ -2816,10 +2768,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.Delay.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.Delay.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -2846,7 +2794,7 @@
   ],
   "Publishers.Delay.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.Delay.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
@@ -2988,6 +2936,450 @@
    "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
    "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
   ],
+  "Publishers.Filter.allSatisfy(_:)": [
+   "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.AllSatisfy<Publishers>",
+   "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Filter.append(_:)": [
+   "func append(elements: Publishers.Output...) -> Publishers.Concatenate<Publishers, Publishers.Sequence<[Publishers.Output], Publishers.Failure>>",
+   "func append(elements: Publishers.Output...) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.buffer(size:prefetch:whenFull:)": [
+   "func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Publishers.Failure>) -> Publishers.Buffer<Publishers>",
+   "func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Publishers.Failure>) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.catch(_:)": [
+   "func `catch`<P>(handler: @escaping (Publishers.Failure) -> P) -> Publishers.Catch<Publishers, P>",
+   "func `catch`<P>(handler: @escaping (Publishers.Failure) -> P) -> AnyPublisher<Publishers.Output, P.Failure>"
+  ],
+  "Publishers.Filter.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Filter.collect(_:)": [
+   "func collect(count: Int) -> Publishers.CollectByCount<Publishers>",
+   "func collect(count: Int) -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Filter.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Filter.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Filter.contains(_:)": [
+   "func contains(output: Publishers.Output) -> Publishers.Contains<Publishers>",
+   "func contains(output: Publishers.Output) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Filter.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Filter.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Filter.drop(while:)": [
+   "func drop(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.DropWhile<Publishers>",
+   "func drop(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Filter<Upstream>.Output) -> Bool) -> Publishers.Filter<Upstream>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>"
+  ],
+  "Publishers.Filter.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.first(where:)": [
+   "func first(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.FirstWhere<Publishers>",
+   "func first(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.ignoreOutput()": [
+   "func ignoreOutput() -> Publishers.IgnoreOutput<Publishers>",
+   "func ignoreOutput() -> AnyPublisher<Never, Publishers.Failure>"
+  ],
+  "Publishers.Filter.last()": [
+   "func last() -> Publishers.Last<Publishers>",
+   "func last() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.last(where:)": [
+   "func last(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.LastWhere<Publishers>",
+   "func last(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
+  ],
+  "Publishers.Filter.mapError(_:)": [
+   "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
+   "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Filter.max()": [
+   "func max() -> Publishers.Comparison<Publishers>",
+   "func max() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.max(by:)": [
+   "func max(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.Comparison<Publishers>",
+   "func max(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.min()": [
+   "func min() -> Publishers.Comparison<Publishers>",
+   "func min() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.min(by:)": [
+   "func min(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.Comparison<Publishers>",
+   "func min(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.output(at:)": [
+   "func output(index: Int) -> Publishers.Output<Publishers>",
+   "func output(index: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.output(in:)": [
+   "func output<R>(range: R) -> Publishers.Output<Publishers>",
+   "func output(range: Range<Int>) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.prefix(while:)": [
+   "func prefix(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.PrefixWhile<Publishers>",
+   "func prefix(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.prepend(_:)": [
+   "func prepend(elements: Publishers.Output...) -> Publishers.Concatenate<Publishers.Sequence<[Publishers.Output], Publishers.Failure>, Publishers>",
+   "func prepend(elements: Publishers.Output...) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.reduce(_:_:)": [
+   "func reduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Reduce<Publishers, T>",
+   "func reduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Filter.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.replaceEmpty(with:)": [
+   "func replaceEmpty(output: Publishers.Output) -> Publishers.ReplaceEmpty<Publishers>",
+   "func replaceEmpty(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Filter.replaceNil(with:)": [
+   "func replaceNil<T>(output: T) -> Publishers.Map<Publishers, T>",
+   "func replaceNil<T>(output: T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Filter.retry(_:)": [
+   "func retry(retries: Int) -> Publishers.Retry<Publishers>",
+   "func retry(retries: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Filter.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Filter.switchToLatest()": [
+   "func switchToLatest() -> Publishers.SwitchToLatest<Publishers.Output, Publishers.SetFailureType<Publishers, Publishers.Output.Failure>>",
+   "func switchToLatest() -> AnyPublisher<Publishers.Output.Output, Publishers.Failure>"
+  ],
+  "Publishers.Filter.tryAllSatisfy(_:)": [
+   "func tryAllSatisfy(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryAllSatisfy<Publishers>",
+   "func tryAllSatisfy(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Bool, any Error>"
+  ],
+  "Publishers.Filter.tryCatch(_:)": [
+   "func tryCatch<P>(handler: @escaping (Publishers.Failure) throws -> P) -> Publishers.TryCatch<Publishers, P>",
+   "func tryCatch<P>(handler: @escaping (Publishers.Failure) throws -> P) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Filter.tryCompactMap(_:)": [
+   "func tryCompactMap<T>(transform: @escaping (Publishers.Output) throws -> T?) -> Publishers.TryCompactMap<Publishers, T>",
+   "func tryCompactMap<T>(transform: @escaping (Publishers.Output) throws -> T?) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Filter.tryContains(where:)": [
+   "func tryContains(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryContainsWhere<Publishers>",
+   "func tryContains(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Bool, any Error>"
+  ],
+  "Publishers.Filter.tryDrop(while:)": [
+   "func tryDrop(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryDropWhile<Publishers>",
+   "func tryDrop(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Filter.tryFilter(_:)": [
+   "func tryFilter(isIncluded: @escaping (Publishers.Filter<Upstream>.Output) throws -> Bool) -> Publishers.TryFilter<Upstream>",
+   "func tryFilter(isIncluded: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Filter.tryFirst(where:)": [
+   "func tryFirst(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryFirstWhere<Publishers>",
+   "func tryFirst(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Filter.tryLast(where:)": [
+   "func tryLast(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryLastWhere<Publishers>",
+   "func tryLast(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Filter.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Filter.tryPrefix(while:)": [
+   "func tryPrefix(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryPrefixWhile<Publishers>",
+   "func tryPrefix(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Filter.tryReduce(_:_:)": [
+   "func tryReduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> Publishers.TryReduce<Publishers, T>",
+   "func tryReduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Filter.tryRemoveDuplicates(by:)": [
+   "func tryRemoveDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) throws -> Bool) -> Publishers.TryRemoveDuplicates<Publishers>",
+   "func tryRemoveDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Filter.tryScan(_:_:)": [
+   "func tryScan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> Publishers.TryScan<Publishers, T>",
+   "func tryScan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Filter.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Map.allSatisfy(_:)": [
+   "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.AllSatisfy<Publishers>",
+   "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Map.append(_:)": [
+   "func append(elements: Publishers.Output...) -> Publishers.Concatenate<Publishers, Publishers.Sequence<[Publishers.Output], Publishers.Failure>>",
+   "func append(elements: Publishers.Output...) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.buffer(size:prefetch:whenFull:)": [
+   "func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Publishers.Failure>) -> Publishers.Buffer<Publishers>",
+   "func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Publishers.Failure>) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.catch(_:)": [
+   "func `catch`<P>(handler: @escaping (Publishers.Failure) -> P) -> Publishers.Catch<Publishers, P>",
+   "func `catch`<P>(handler: @escaping (Publishers.Failure) -> P) -> AnyPublisher<Publishers.Output, P.Failure>"
+  ],
+  "Publishers.Map.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Map.collect(_:)": [
+   "func collect(count: Int) -> Publishers.CollectByCount<Publishers>",
+   "func collect(count: Int) -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Map.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Map.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Map.contains(_:)": [
+   "func contains(output: Publishers.Output) -> Publishers.Contains<Publishers>",
+   "func contains(output: Publishers.Output) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Map.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Map.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Map.drop(while:)": [
+   "func drop(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.DropWhile<Publishers>",
+   "func drop(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.first(where:)": [
+   "func first(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.FirstWhere<Publishers>",
+   "func first(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.ignoreOutput()": [
+   "func ignoreOutput() -> Publishers.IgnoreOutput<Publishers>",
+   "func ignoreOutput() -> AnyPublisher<Never, Publishers.Failure>"
+  ],
+  "Publishers.Map.last()": [
+   "func last() -> Publishers.Last<Publishers>",
+   "func last() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.last(where:)": [
+   "func last(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.LastWhere<Publishers>",
+   "func last(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.map(_:)": [
+   "func map<T>(transform: @escaping (Output) -> T) -> Publishers.Map<Upstream, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
+  ],
+  "Publishers.Map.mapError(_:)": [
+   "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
+   "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Map.max()": [
+   "func max() -> Publishers.Comparison<Publishers>",
+   "func max() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.max(by:)": [
+   "func max(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.Comparison<Publishers>",
+   "func max(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.min()": [
+   "func min() -> Publishers.Comparison<Publishers>",
+   "func min() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.min(by:)": [
+   "func min(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.Comparison<Publishers>",
+   "func min(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.output(at:)": [
+   "func output(index: Int) -> Publishers.Output<Publishers>",
+   "func output(index: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.output(in:)": [
+   "func output<R>(range: R) -> Publishers.Output<Publishers>",
+   "func output(range: Range<Int>) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.prefix(while:)": [
+   "func prefix(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.PrefixWhile<Publishers>",
+   "func prefix(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.prepend(_:)": [
+   "func prepend(elements: Publishers.Output...) -> Publishers.Concatenate<Publishers.Sequence<[Publishers.Output], Publishers.Failure>, Publishers>",
+   "func prepend(elements: Publishers.Output...) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.reduce(_:_:)": [
+   "func reduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Reduce<Publishers, T>",
+   "func reduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Map.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.replaceEmpty(with:)": [
+   "func replaceEmpty(output: Publishers.Output) -> Publishers.ReplaceEmpty<Publishers>",
+   "func replaceEmpty(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Map.replaceNil(with:)": [
+   "func replaceNil<T>(output: T) -> Publishers.Map<Publishers, T>",
+   "func replaceNil<T>(output: T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Map.retry(_:)": [
+   "func retry(retries: Int) -> Publishers.Retry<Publishers>",
+   "func retry(retries: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Map.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Map.switchToLatest()": [
+   "func switchToLatest() -> Publishers.SwitchToLatest<Publishers.Output, Publishers.SetFailureType<Publishers, Publishers.Output.Failure>>",
+   "func switchToLatest() -> AnyPublisher<Publishers.Output.Output, Publishers.Failure>"
+  ],
+  "Publishers.Map.tryAllSatisfy(_:)": [
+   "func tryAllSatisfy(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryAllSatisfy<Publishers>",
+   "func tryAllSatisfy(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Bool, any Error>"
+  ],
+  "Publishers.Map.tryCatch(_:)": [
+   "func tryCatch<P>(handler: @escaping (Publishers.Failure) throws -> P) -> Publishers.TryCatch<Publishers, P>",
+   "func tryCatch<P>(handler: @escaping (Publishers.Failure) throws -> P) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Map.tryCompactMap(_:)": [
+   "func tryCompactMap<T>(transform: @escaping (Publishers.Output) throws -> T?) -> Publishers.TryCompactMap<Publishers, T>",
+   "func tryCompactMap<T>(transform: @escaping (Publishers.Output) throws -> T?) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Map.tryContains(where:)": [
+   "func tryContains(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryContainsWhere<Publishers>",
+   "func tryContains(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Bool, any Error>"
+  ],
+  "Publishers.Map.tryDrop(while:)": [
+   "func tryDrop(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryDropWhile<Publishers>",
+   "func tryDrop(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Map.tryFilter(_:)": [
+   "func tryFilter(isIncluded: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryFilter<Publishers>",
+   "func tryFilter(isIncluded: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Map.tryFirst(where:)": [
+   "func tryFirst(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryFirstWhere<Publishers>",
+   "func tryFirst(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Map.tryLast(where:)": [
+   "func tryLast(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryLastWhere<Publishers>",
+   "func tryLast(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Map.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Output) throws -> T) -> Publishers.TryMap<Upstream, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Map.tryPrefix(while:)": [
+   "func tryPrefix(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryPrefixWhile<Publishers>",
+   "func tryPrefix(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Map.tryReduce(_:_:)": [
+   "func tryReduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> Publishers.TryReduce<Publishers, T>",
+   "func tryReduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Map.tryRemoveDuplicates(by:)": [
+   "func tryRemoveDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) throws -> Bool) -> Publishers.TryRemoveDuplicates<Publishers>",
+   "func tryRemoveDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Map.tryScan(_:_:)": [
+   "func tryScan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> Publishers.TryScan<Publishers, T>",
+   "func tryScan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Map.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
   "Publishers.MeasureInterval.allSatisfy(_:)": [
    "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.AllSatisfy<Publishers>",
    "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
@@ -3040,10 +3432,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.MeasureInterval.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.MeasureInterval.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -3070,7 +3458,7 @@
   ],
   "Publishers.MeasureInterval.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.MeasureInterval.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
@@ -3264,10 +3652,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.ReceiveOn.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.ReceiveOn.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -3294,7 +3678,7 @@
   ],
   "Publishers.ReceiveOn.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.ReceiveOn.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
@@ -3488,10 +3872,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.Share.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.Share.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -3518,7 +3898,7 @@
   ],
   "Publishers.Share.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.Share.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
@@ -3720,10 +4100,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.SubscribeOn.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.SubscribeOn.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -3750,7 +4126,7 @@
   ],
   "Publishers.SubscribeOn.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.SubscribeOn.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
@@ -3944,10 +4320,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.Throttle.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.Throttle.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -3974,7 +4346,7 @@
   ],
   "Publishers.Throttle.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.Throttle.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
@@ -4172,10 +4544,6 @@
    "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
    "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
-  "Publishers.Timeout.filter(_:)": [
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
-   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
-  ],
   "Publishers.Timeout.first()": [
    "func first() -> Publishers.First<Publishers>",
    "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
@@ -4206,7 +4574,7 @@
   ],
   "Publishers.Timeout.map(_:)": [
    "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
-   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
   ],
   "Publishers.Timeout.mapError(_:)": [
    "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",

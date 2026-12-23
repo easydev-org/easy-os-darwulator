@@ -101,9 +101,9 @@ comparison, see `tests/oracle/conformance.py`).
 - SwiftUI `@frozen` layouts of `Text`, `Color`, `Font`, `Alignment`,
   `HorizontalAlignment`, `VerticalAlignment`, `EdgeInsets` now match the real
   macOS 14 golden (7/7 in `apple_layout_gate.py`). Apple-SDK client symbol
-  resolution is 14/15 (min_text) and 37/42 (vstack_button); remaining gaps are
-  `CoreGraphics.CGFloat` struct vs `Double` typealias mangling, `NSBundle`
-  module qualification, and `_VariadicView.Tree`.
+  resolution is 14/15 (min_text), 37/42 (vstack_button) and 10/10 (combine_ops,
+  100%); remaining gaps are `CoreGraphics.CGFloat` struct vs `Double` typealias
+  mangling, `NSBundle` module qualification, and `_VariadicView.Tree`.
 - HTTPS/TLS, async URLSession tasks, cookie persistence; full Mach IPC and
   psynch/kevent/workq; Combine true backpressure/async scheduling and operators
   beyond the implemented set (no buffer/retry/switchToLatest); Dispatch is a

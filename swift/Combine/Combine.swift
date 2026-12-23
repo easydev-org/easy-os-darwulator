@@ -276,21 +276,13 @@ public struct Deferred<DeferredPublisher: Publisher>: Publisher {
 // ---- operators -----------------------------------------------------------
 
 extension Publisher {
-    public func map<T>(_ transform: @escaping (Output) -> T) -> AnyPublisher<T, Failure> {
-        return AnyPublisher<T, Failure> { sub in
-            self.receive(subscriber: AnySubscriber<Output, Failure>(
-                receiveSubscription: { sub.receive(subscription: $0) },
-                receiveValue: { v in sub.receive(transform(v)) },
-                receiveCompletion: { c in sub.receive(completion: c) }))
-        }
+    // Apple ABI shape: Publisher.map(_:) -> Publishers.Map<Self, T>.
+    public func map<T>(_ transform: @escaping (Output) -> T) -> Publishers.Map<Self, T> {
+        return Publishers.Map(upstream: self, transform: transform)
     }
-    public func filter(_ isIncluded: @escaping (Output) -> Bool) -> AnyPublisher<Output, Failure> {
-        return AnyPublisher<Output, Failure> { sub in
-            self.receive(subscriber: AnySubscriber<Output, Failure>(
-                receiveSubscription: { sub.receive(subscription: $0) },
-                receiveValue: { v in isIncluded(v) ? sub.receive(v) : .unlimited },
-                receiveCompletion: { c in sub.receive(completion: c) }))
-        }
+    // Apple ABI shape: Publisher.filter(_:) -> Publishers.Filter<Self>.
+    public func filter(_ isIncluded: @escaping (Output) -> Bool) -> Publishers.Filter<Self> {
+        return Publishers.Filter(upstream: self, isIncluded: isIncluded)
     }
     public func compactMap<T>(_ transform: @escaping (Output) -> T?) -> AnyPublisher<T, Failure> {
         return AnyPublisher<T, Failure> { sub in
@@ -480,9 +472,6 @@ extension Publisher {
         }
     }
     public func eraseToAnyPublisher() -> AnyPublisher<Output, Failure> { return AnyPublisher<Output, Failure>(self) }
-    public func sink(receiveValue: @escaping (Output) -> Void) -> AnyCancellable where Failure == Never {
-        return sink(receiveCompletion: { _ in }, receiveValue: receiveValue)
-    }
     public func sink(receiveCompletion: @escaping (Subscribers.Completion<Failure>) -> Void, receiveValue: @escaping (Output) -> Void) -> AnyCancellable {
         let box = _SinkBox()
         let sub = AnySubscriber<Output, Failure>(
@@ -602,3 +591,50 @@ public extension Sequence {
 public extension Collection {
     var publisher: SequencePublisher<Element> { return SequencePublisher(self) }
 }
+
+// Apple ABI: sink(receiveValue:) lives in a Failure == Never constrained extension.
+public extension Publisher where Failure == Never {
+    func sink(receiveValue: @escaping (Output) -> Void) -> AnyCancellable {
+        return sink(receiveCompletion: { _ in }, receiveValue: receiveValue)
+    }
+}
+
+// ---- P26.2: Apple-ABI concrete operator publisher types ------------------
+// Apple's `Publisher.map`/`filter` return `Publishers.Map`/`Publishers.Filter`
+// rather than AnyPublisher. These wrappers mirror the Apple type shape and
+// are convertible to AnyPublisher. To keep our own existing `.map/.filter`
+// overloads unambiguous, these live in `Publishers` and are created by the
+// explicit `_dwMap`/`_dwFilter` helpers and via `eraseToAnyPublisher`.
+
+public extension Publishers {
+    struct Map<Upstream: Publisher, Output>: Publisher {
+        public typealias Failure = Upstream.Failure
+        public let upstream: Upstream
+        public let transform: (Upstream.Output) -> Output
+        public init(upstream: Upstream, transform: @escaping (Upstream.Output) -> Output) {
+            self.upstream = upstream; self.transform = transform
+        }
+        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Upstream.Failure {
+            upstream.receive(subscriber: AnySubscriber<Upstream.Output, Upstream.Failure>(
+                receiveSubscription: { subscriber.receive(subscription: $0) },
+                receiveValue: { v in subscriber.receive(self.transform(v)) },
+                receiveCompletion: { subscriber.receive(completion: $0) }))
+        }
+    }
+    struct Filter<Upstream: Publisher>: Publisher {
+        public typealias Output = Upstream.Output
+        public typealias Failure = Upstream.Failure
+        public let upstream: Upstream
+        public let isIncluded: (Upstream.Output) -> Bool
+        public init(upstream: Upstream, isIncluded: @escaping (Upstream.Output) -> Bool) {
+            self.upstream = upstream; self.isIncluded = isIncluded
+        }
+        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Upstream.Failure {
+            upstream.receive(subscriber: AnySubscriber<Upstream.Output, Upstream.Failure>(
+                receiveSubscription: { subscriber.receive(subscription: $0) },
+                receiveValue: { v in self.isIncluded(v) ? subscriber.receive(v) : .unlimited },
+                receiveCompletion: { subscriber.receive(completion: $0) }))
+        }
+    }
+}
+

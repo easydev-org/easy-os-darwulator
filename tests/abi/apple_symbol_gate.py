@@ -23,7 +23,13 @@ SDK = os.environ.get("MACOSX_SDK", "/root/work/sdk/MacOSX.sdk")
 SWIFTC = os.environ.get("SWIFTC", "/root/work/swift-toolchain/usr/bin/swiftc")
 RES = os.environ.get("SWIFT_RESOURCE_DIR", "/root/work/swift-osx/usr/lib/swift")
 NM = "/usr/bin/llvm-nm"
-LIB = os.path.join(ROOT, "swift", "SwiftUI", "libSwiftUI.dylib")
+# All our framework dylibs participate (SwiftUI, Combine, Observation, ...).
+LIBM = {
+    "SwiftUI": os.path.join(ROOT, "swift", "SwiftUI", "libSwiftUI.dylib"),
+    "Combine": os.path.join(ROOT, "swift", "Combine", "libCombine.dylib"),
+    "Observation": os.path.join(ROOT, "swift", "Observation", "libObservation.dylib"),
+}
+LIB = LIBM["SwiftUI"]
 
 
 def exported_symbols(lib):
@@ -56,7 +62,9 @@ def main():
     if not srcs:
         print("PHASE25_APPLE_SYMGATE_SKIP (no clients)")
         return 0
-    ours = exported_symbols(LIB)
+    ours = set()
+    for lib in LIBM.values():
+        ours |= exported_symbols(lib)
     clients = {}
     tmp = tempfile.mkdtemp(prefix="dw_abi_gate_")
     for src in srcs:

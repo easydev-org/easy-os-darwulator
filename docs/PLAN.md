@@ -1838,7 +1838,16 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
   restored from git because its `_dw_block_invoke_777` stub symbol is only in
   the original build). ABI baseline regenerated (20,375 symbols); conformance
   baseline 1,666 drifts (0 new).
-- Host: 73/73. Tests: `oracle/apple_layouts` 7/7, `oracle/apple_symbols` PASS.
+- P26.2 Apple-ABI Combine operator types: `Publishers.Map<Upstream, Output>`
+  and `Publishers.Filter<Upstream>` (Apple type shape + conditional conformance
+  symbols); `Publisher.map(_:) -> Publishers.Map<Self, T>`,
+  `Publisher.filter(_:) -> Publishers.Filter<Self>`,
+  `Publisher.sink(receiveValue:)` in the `Failure == Never` constrained
+  extension (Apple mangling). `apple_symbol_gate.py` now aggregates exports
+  across SwiftUI/Combine/Observation: combine_ops 0/10 -> **10/10 (100%)**,
+  min_text 14/15 (93.3%), vstack_button 37/42 (88.1%).
+- Host: 73/73. Tests: `oracle/apple_layouts` 7/7, `oracle/apple_symbols` PASS;
+  conformance baseline 1,758 drifts (0 new); ABI baseline 20,375 symbols.
 
 
 
