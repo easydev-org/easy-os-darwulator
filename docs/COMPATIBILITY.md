@@ -93,8 +93,11 @@ comparison, see `tests/oracle/conformance.py`).
   804 recorded declaration drifts (let vs var, struct vs enum, optionality,
   raw types, convenience inits). SwiftUI's symbol graph is not yet compared
   (too large).
-- No live macOS oracle: golden fixtures were produced by our runtime; the
-  "Apple surface" is a recorded SDK symbol graph, not a live macOS run.
+- Live macOS oracle now available for layout/ABI probes: a real macOS 14.8.9
+  guest (QEMU/KVM + OpenCore, `tests/macos_vm/start.sh`) ran Apple-SDK Mach-Os
+  and produced `tests/abi/apple_layouts.json` (MemoryLayout golden + SwiftUI
+  ImageRenderer hash). The 20-app corpus visual/golden comparison on macOS is
+  still pending (P28).
 - HTTPS/TLS, async URLSession tasks, cookie persistence; full Mach IPC and
   psynch/kevent/workq; Combine true backpressure/async scheduling and operators
   beyond the implemented set (no buffer/retry/switchToLatest); Dispatch is a

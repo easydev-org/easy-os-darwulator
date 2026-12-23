@@ -1,0 +1,90 @@
+{
+ "layouts": {
+  "Alignment": {
+   "align": 8,
+   "size": 16,
+   "stride": 16
+  },
+  "Angle": {
+   "align": 8,
+   "size": 8,
+   "stride": 8
+  },
+  "AnyView": {
+   "align": 8,
+   "size": 8,
+   "stride": 8
+  },
+  "Binding<Int>": {
+   "align": 8,
+   "size": 24,
+   "stride": 24
+  },
+  "Color": {
+   "align": 8,
+   "size": 8,
+   "stride": 8
+  },
+  "Edge.Set": {
+   "align": 1,
+   "size": 1,
+   "stride": 1
+  },
+  "EdgeInsets": {
+   "align": 8,
+   "size": 32,
+   "stride": 32
+  },
+  "Font": {
+   "align": 8,
+   "size": 8,
+   "stride": 8
+  },
+  "Font.Weight": {
+   "align": 8,
+   "size": 8,
+   "stride": 8
+  },
+  "HorizontalAlignment": {
+   "align": 8,
+   "size": 8,
+   "stride": 8
+  },
+  "LocalizedStringKey": {
+   "align": 8,
+   "size": 32,
+   "stride": 32
+  },
+  "ModifiedContent<Text, _PaddingLayout>": {
+   "align": 8,
+   "size": 73,
+   "stride": 80
+  },
+  "State<Int>": {
+   "align": 8,
+   "size": 16,
+   "stride": 16
+  },
+  "Text": {
+   "align": 8,
+   "size": 32,
+   "stride": 32
+  },
+  "VStack<TupleView<(Text, Button<Text>)>>": {
+   "align": 8,
+   "size": 192,
+   "stride": 192
+  },
+  "VerticalAlignment": {
+   "align": 8,
+   "size": 8,
+   "stride": 8
+  }
+ },
+ "probe": "tests/abi/apple_layout_probe.swift",
+ "source": "real macOS 14.8.9 (Build 23J631) QEMU/KVM, Apple macOS SDK x86_64-apple-macos14.0",
+ "swiftui": {
+  "os": "Version 14.8.9 (Build 23J631)",
+  "render": "size=48x87,hash=12382245219419903959,ink=5218"
+ }
+}

@@ -74,6 +74,8 @@ fac="$(python3 "$HERE/../abi/apple_facade.py" 2>/dev/null | tail -1)"
 report "oracle/apple_facade" "$fac"
 symg="$(python3 "$HERE/../abi/apple_symbol_gate.py" 2>/dev/null | tail -1)"
 report "oracle/apple_symbols" "$symg"
+lay="$(python3 "$HERE/../abi/apple_layout_gate.py" 2>/dev/null | tail -1)"
+report "oracle/apple_layouts" "$lay"
 
 echo "oracle: $pass passed, $fail failed"
 if [ "$fail" -eq 0 ]; then echo "PHASE23_ORACLE_PASS"; else echo "PHASE23_ORACLE_FAIL"; exit 1; fi

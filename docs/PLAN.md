@@ -1747,6 +1747,32 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
 - 输出：`tests/macos_vm/verify.sh` → `PHASE25_MACOS_VM_PASS`（截图非固件、
   guest `sw_vers` + 一条我们的二进制输出）。
 
+### P25.3 Real macOS 14 VM oracle (DONE, local image)
+- `tests/macos_vm/start.sh`: boots macOS 14.8.9 (Darwin 23.6.0) under QEMU/KVM
+  with the local `macos-14` disk + OpenCore (`macos.rom`/`boot.img`/`vars.fd`,
+  AppleSMC, virtio-vga, xHCI, slirp user-net with SSH hostfwd 2222->22, QMP
+  Unix socket for screendump/input). Guest reaches the host at 10.0.2.2.
+- Host<->guest channel proven: guest login (admin/admin), Terminal via
+  Spotlight, `curl http://10.0.2.2:8090/file/...` pulls host binaries and
+  `POST /out` returns stdout (a tiny HTTP chan server).
+- Apple-SDK Mach-O verified running on real macOS 14.8.9:
+  - `hello` (Apple SDK x86_64-apple-macos14.0, swiftCore+Foundation):
+    `HELLO_FROM_REAL_MACOS / version=14.8.9 / squares=[1, 4, 9, 16]`.
+  - `tests/abi/apple_layout_probe.swift` (Apple SDK, SwiftUI+Foundation):
+    `Text=32/8/32, Color=8/8/8, Font=8/8/8, Font.Weight=8, Alignment=16,
+    HorizontalAlignment=8, VerticalAlignment=8, EdgeInsets=32, Edge.Set=1,
+    Angle=8, Binding<Int>=24, State<Int>=16, AnyView=8, LocalizedStringKey=32,
+    VStack<TupleView<(Text,Button<Text>)>>=192,
+    ModifiedContent<Text,_PaddingLayout>=73(size)/80(stride)`;
+    SwiftUI `ImageRenderer` of `VStack{Text("hi").font(.title);Button("go");Color.red.frame(10,10)}.padding(8)`
+    = `size=48x87, hash=12382245219419903959, ink=5218`.
+- Golden saved as `tests/abi/apple_layouts.json` (with source/os metadata).
+- `tests/abi/apple_layout_gate.py`: builds a MemoryLayout probe against OUR
+  SwiftUI and compares with the real-macOS golden; baseline
+  `apple_layouts_baseline.json` (6 known mismatches, 1 match) ->
+  `PHASE25_APPLE_LAYOUT_PASS`; wired into `tests/oracle/run.sh`
+  (`oracle/apple_layouts`).
+
 ### P25.2 `.swiftinterface` → ABI 声明/布局/符号清单生成器（facade+symbol gate DONE）
 - `tests/abi/apple_facade.py` → `tests/abi/apple_facade.json`：解析 SwiftUI/SwiftUICore/
   Combine 的 `x86_64-apple-macos.swiftinterface`，统计 `@frozen`/`@inlinable`/
@@ -1760,8 +1786,7 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
   门禁：resolved 数不得低于基线、不得出现新的 missing 符号（`DW_ORACLE_REGEN=1` 刷新）。
 - 已接入 `tests/oracle/run.sh` 为 `oracle/apple_facade`、`oracle/apple_symbols`
   两项（`oracle: 8 passed`）。
-- 待做：`apple_layout_probe.swift` + macOS VM 运行生成 `apple_layouts.json`（@frozen
-  大小/对齐/字段偏移 golden）。
+- `apple_layout_probe.swift` + macOS VM 运行生成 `apple_layouts.json` 已完成（见 P25.3）。
 
 ### P25.2-old `.swiftinterface` → ABI 声明/布局/符号清单生成器
 - `tests/abi/apple_facade.py`：解析 Apple `*.swiftinterface`（SwiftUI /
