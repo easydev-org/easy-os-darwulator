@@ -81,11 +81,11 @@ public class CGPath {
         var p = point
         if let t = transform {
             // inverse transform the point
-            let det = t.a * t.d - t.b * t.c
+            let det: Double = Double(t.a) * Double(t.d) - Double(t.b) * Double(t.c)
             if abs(det) < 1e-12 { return false }
             let x = Double(point.x) - Double(t.tx), y = Double(point.y) - Double(t.ty)
-            p = CGPoint(x: (x * Double(t.d) - y * Double(t.c)) / det,
-                        y: (y * Double(t.a) - x * Double(t.b)) / det)
+            p = CGPoint(x: CGFloat((x * Double(t.d) - y * Double(t.c)) / det),
+                        y: CGFloat((y * Double(t.a) - x * Double(t.b)) / det))
         }
         // Flatten to polylines.
         let polys = _flattenedPolygons()

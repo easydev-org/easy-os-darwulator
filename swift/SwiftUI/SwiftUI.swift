@@ -236,10 +236,23 @@ extension _FrameLayout: ViewModifier {
     public typealias Body = Never
     public func body(content: _ViewModifierContent) -> Never { fatalError() }
 }
-public struct _VariadicView {
-    public struct Tree<Content: View>: View {
+// Apple ABI: `_VariadicView` is an enum namespace with `Tree<Root, Content>`
+// (mangling `7SwiftUI13_VariadicViewO4TreeV`).  Our renderer keeps its own
+// content graph; Root is a marker protocol used only for the ABI shape.
+public protocol _VariadicView_Root {}
+public typealias _VariadicView_ViewRoot = _VariadicView_Root
+public protocol _VariadicView_UnaryViewRoot: _VariadicView_Root {}
+public protocol _VariadicView_MultiViewRoot: _VariadicView_Root {}
+public enum _VariadicView {
+    public typealias Root = _VariadicView_Root
+    public typealias ViewRoot = _VariadicView_ViewRoot
+    public typealias UnaryViewRoot = _VariadicView_UnaryViewRoot
+    public typealias MultiViewRoot = _VariadicView_MultiViewRoot
+    @frozen public struct Tree<Root: _VariadicView_Root, Content: View>: View {
+        public var root: Root
         public var content: Content
-        public init(_ content: Content) { self.content = content }
+        public init(root: Root, content: Content) { self.root = root; self.content = content }
+        public init(_ root: Root, @ViewBuilder content: () -> Content) { self.root = root; self.content = content() }
         public var body: Never { fatalError() }
         func _makeNode() -> _VNode { return _renderAny(content) }
     }

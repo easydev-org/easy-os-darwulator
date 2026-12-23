@@ -1,6 +1,98 @@
 @_exported import Foundation
 
-public typealias CGFloat = Double
+@frozen public struct CGFloat: Sendable, Equatable, Comparable, Hashable, Codable, SignedNumeric, LosslessStringConvertible,
+    ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral, CustomStringConvertible {
+    public typealias Magnitude = CGFloat
+    public init?(_ text: Swift.String) { guard let d = Swift.Double(text) else { return nil }; self.native = d }
+    public typealias NativeType = Swift.Double
+    public typealias FloatLiteralType = Swift.Double
+    public typealias IntegerLiteralType = Swift.Int
+    public var native: NativeType
+
+    @_transparent public init() { self.native = 0.0 }
+    @_transparent public init(_ value: Swift.Double) { self.native = value }
+    @_transparent public init(_ value: Swift.Float) { self.native = NativeType(value) }
+    @_transparent public init(_ value: Swift.Int) { self.native = NativeType(value) }
+    public init(integerLiteral value: Swift.Int) { self.native = Swift.Double(value) }
+    public init(floatLiteral value: Swift.Double) { self.native = value }
+    public init(_ value: CoreGraphics.CGFloat) { self.native = value.native }
+
+    @_transparent public static var infinity: CGFloat { CGFloat(NativeType.infinity) }
+    @_transparent public static var nan: CGFloat { CGFloat(NativeType.nan) }
+    @_transparent public static var zero: CGFloat { CGFloat(0) }
+    @_transparent public static var pi: CGFloat { CGFloat(NativeType.pi) }
+    @_transparent public static var greatestFiniteMagnitude: CGFloat { CGFloat(NativeType.greatestFiniteMagnitude) }
+
+    @_transparent public static func + (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native + rhs.native) }
+    @_transparent public static func - (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native - rhs.native) }
+    @_transparent public static func * (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native * rhs.native) }
+    @_transparent public static func / (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native / rhs.native) }
+    @_transparent public static func += (lhs: inout CGFloat, rhs: CGFloat) { lhs.native += rhs.native }
+    @_transparent public static func -= (lhs: inout CGFloat, rhs: CGFloat) { lhs.native -= rhs.native }
+    @_transparent public static func *= (lhs: inout CGFloat, rhs: CGFloat) { lhs.native *= rhs.native }
+    @_transparent public static func /= (lhs: inout CGFloat, rhs: CGFloat) { lhs.native /= rhs.native }
+    @_transparent public static prefix func - (a: CGFloat) -> CGFloat { CGFloat(-a.native) }
+    @_transparent public static func == (a: CGFloat, b: CGFloat) -> Swift.Bool { a.native == b.native }
+    @_transparent public static func < (a: CGFloat, b: CGFloat) -> Swift.Bool { a.native < b.native }
+    @_transparent public var description: Swift.String { native.description }
+    @_transparent public var isFinite: Swift.Bool { native.isFinite }
+    @_transparent public var isInfinite: Swift.Bool { native.isInfinite }
+    @_transparent public var isNaN: Swift.Bool { native.isNaN }
+    @_transparent public var isZero: Swift.Bool { native.isZero }
+    @_transparent public var magnitude: CGFloat { CGFloat(native.magnitude) }
+    @_transparent public mutating func negate() { native.negate() }
+    @_transparent public func squareRoot() -> CGFloat { CGFloat(native.squareRoot()) }
+    @_transparent public func rounded(_ rule: FloatingPointRoundingRule) -> CGFloat { CGFloat(native.rounded(rule)) }
+    @_transparent public mutating func round(_ rule: FloatingPointRoundingRule) { native.round(rule) }
+    @_transparent public func truncatingRemainder(dividingBy other: CGFloat) -> CGFloat { CGFloat(native.truncatingRemainder(dividingBy: other.native)) }
+    @_transparent public func remainder(dividingBy other: CGFloat) -> CGFloat { CGFloat(native.remainder(dividingBy: other.native)) }
+    @_transparent public func addingProduct(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { CGFloat(native.addingProduct(lhs.native, rhs.native)) }
+    @_transparent public static func maximum(_ x: CGFloat, _ y: CGFloat) -> CGFloat { CGFloat(NativeType.maximum(x.native, y.native)) }
+    @_transparent public static func minimum(_ x: CGFloat, _ y: CGFloat) -> CGFloat { CGFloat(NativeType.minimum(x.native, y.native)) }
+    @_transparent public static func random(in range: ClosedRange<CGFloat>) -> CGFloat { CGFloat(NativeType.random(in: range.lowerBound.native...range.upperBound.native)) }
+    @_transparent public init?<T: BinaryInteger>(exactly source: T) {
+        guard let n = NativeType(exactly: source) else { return nil }
+        self.native = n
+    }
+    @_transparent public init<T: BinaryInteger>(_ source: T) { self.native = NativeType(source) }
+    public init(sign: FloatingPointSign, exponentBitPattern: Swift.UInt, significandBitPattern: Swift.UInt) {
+        self.native = NativeType(sign: sign, exponentBitPattern: exponentBitPattern,
+                                 significandBitPattern: NativeType.RawSignificand(significandBitPattern))
+    }
+    public init(signOf: CGFloat, magnitudeOf: CGFloat) {
+        self.native = NativeType(signOf: signOf.native, magnitudeOf: magnitudeOf.native)
+    }
+    @_transparent public var exponentBitPattern: Swift.UInt { native.exponentBitPattern }
+    @_transparent public var significandBitPattern: Swift.UInt { Swift.UInt(native.significandBitPattern) }
+    @_transparent public var sign: FloatingPointSign { native.sign }
+    @_transparent public init(nan payload: Swift.UInt, signaling: Swift.Bool) {
+        self.native = NativeType(nan: NativeType.RawSignificand(payload), signaling: signaling)
+    }
+    @_transparent public var ulp: CGFloat { CGFloat(native.ulp) }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        self.native = try c.decode(Swift.Double.self)
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(native)
+    }
+}
+
+extension Swift.Double {
+    @_transparent public init(_ value: CoreGraphics.CGFloat) { self = Swift.Double(value.native) }
+}
+extension Swift.Float {
+    @_transparent public init(_ value: CoreGraphics.CGFloat) { self = Swift.Float(value.native) }
+}
+extension Swift.Int {
+    @_transparent public init(_ value: CoreGraphics.CGFloat) { self = Swift.Int(value.native) }
+}
+extension Swift.Float80 {
+    @_transparent public init(_ value: CoreGraphics.CGFloat) { self = Swift.Float80(value.native) }
+}
+// Comparable/Hashable from Equatable + <
+
 
 public enum CGLineCap: Int32 {
     case butt = 0, round = 1, square = 2

@@ -1846,8 +1846,19 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
   extension (Apple mangling). `apple_symbol_gate.py` now aggregates exports
   across SwiftUI/Combine/Observation: combine_ops 0/10 -> **10/10 (100%)**,
   min_text 14/15 (93.3%), vstack_button 37/42 (88.1%).
-- Host: 73/73. Tests: `oracle/apple_layouts` 7/7, `oracle/apple_symbols` PASS;
-  conformance baseline 1,758 drifts (0 new); ABI baseline 20,375 symbols.
+- P26.3 Apple ABI: `CoreGraphics.CGFloat` is now a real @frozen struct
+  (single `native: Double`, `SignedNumeric`/`Codable`/`LosslessStringConvertible`
+  + `extension Swift.Double.init(_: CoreGraphics.CGFloat)` and the numeric
+  conversions Apple's CoreFoundation interface exposes), not `typealias = Double`.
+  `_VariadicView` is an Apple-shaped `enum` namespace with
+  `Tree<Root: _VariadicView_Root, Content: View>` (mangling
+  `7SwiftUI13_VariadicViewO4TreeV`). `apple_symbol_gate.py`: vstack_button
+  37/42 -> **41/42 (97.6%)**, min_text 14/15 (93.3%), combine_ops 10/10 (100%);
+  the last gap is `Text.init(_:tableName:bundle:comment:)` whose `NSBundle`
+  argument is an ObjC class (`So8NSBundleC`) on Apple but a Swift class
+  (`10Foundation8NSBundleC` here). `apple_layout_gate.py` still 7/7.
+  All SwiftUI-linked test Mach-Os rebuilt (`rebuild_all_ui.sh`) and the ABI
+  symbol graph baseline regenerated (20,446 symbols). Host 73/73; oracle 9/9.
 
 
 
