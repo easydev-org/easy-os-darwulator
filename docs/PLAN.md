@@ -1437,14 +1437,59 @@ verifiable at every step.
   (20364 symbols; Combine/OSLog/UniformTypeIdentifiers/UserNotifications
   symbol graphs included).
 
+### P22.1 Combine schedulers + timing operators + Dispatch module (follow-up, DONE)
+- `crates/libsystem/src/concurrency_shims.rs`: cooperative single-threaded
+  dispatch queue (`dw_dispatch_async/after/pump/next_ms`), real wall/monotonic
+  clocks (`dw_mono_ns`, `dw_wall_ns`), sleep that pumps due work
+  (`dw_sleep_ns`), mutex/recursive-lock/semaphore helpers. The cooperative
+  model runs identically on the host and inside the easyos guest (no
+  background pthreads/futex timeouts required; the guest's futex wait with
+  timeout hangs in unixulator, so due work is pumped from waits/sleeps/
+  RunLoop).
+- `swift/Dispatch/` (new self-contained module): `DispatchQueue` (main/global/
+  serial ordering/async/sync/asyncAndWait/asyncAfter), `DispatchTime`/
+  `DispatchWallTime`/`DispatchTimeInterval`, `DispatchQoS`, `DispatchWorkItem`
+  (cancel), `DispatchGroup` (enter/leave/wait/notify), `DispatchSemaphore`
+  (wait/timeout), `DispatchSourceTimer` (repeating), and
+  `DispatchQueue: Combine.Scheduler`.
+- `swift/Combine/CombineSched.swift`: `Scheduler`/
+  `SchedulerTimeIntervalConvertible`/`ImmediateScheduler`,
+  `Publishers.SubscribeOn`, `ReceiveOn`, `Debounce`, `Throttle` (latest
+  true/false), `Delay`, `Timeout`, `MeasureInterval`, `Share` (multicast, one
+  upstream subscription), and the `Publisher` conveniences
+  `subscribe(on:)`, `receive(on:)`, `debounce(for:scheduler:)`,
+  `throttle(for:scheduler:latest:)`, `delay(for:...)`,
+  `timeout(_:scheduler:...)`, `measureInterval(using:)`, `share()`.
+- `swift/Foundation/FoundationP22RunLoop.swift`: Swift-native `RunLoop`
+  (`Mode`, `perform`, `run`, `schedule` + `Combine.Scheduler` conformance,
+  `SchedulerTimeType`/`Stride`/`SchedulerOptions`), `Timer` (block/selector
+  inits, `fire()`, `invalidate()`, `publish(every:...)`), `Timer.TimerPublisher`.
+- `crates/corefoundation/src/runloop.rs`: `CFRunLoopRunInMode` pumps the
+  cooperative dispatch queue each iteration so Dispatch/Combine timers fire
+  from RunLoop turns.
+- E2E `tests/foundation/p22c/` → `PHASE22C_DISPATCH_COMBINE_PASS` (19 checks:
+  serial queue order, main/global labels, group wait/notify, semaphore
+  wait/timeout, asyncAfter/delay wall-clock delays, work-item cancel,
+  repeating timer source, scheduler schedule/now, receive(on:),
+  subscribe(on:), delay, debounce (coalescing), throttle first/latest, share
+  multicast, measureInterval, timeout completion+pass-through,
+  ImmediateScheduler, RunLoop perform/schedule/after, Timer).
+  Apple-SDK `-typecheck` also passes (L1 portability). Wired into
+  `tests/run_all.sh` and `matrix.sh p22c`.
+- Host: 72/72. EasyOS: 75/75 (matrix 55/55 incl. `p22c`). ABI baseline now
+  20,265 symbols; conformance baseline 966 drifts (0 new; Combine coverage
+  grew to 2,988/36,420 = 8.2%).
+
 ### P22 remaining
 - Real HTTPS/TLS (HTTP only today; `URLSession` is synchronous, no delegate
   session tasks/upload/download/resume, no cookies/credential storage
   persistence), `NSXMLParser` is a compact parser (no DTD validation,
   namespaces are not expanded, no external entities), `NSFileWrapper` binary
-  format differs from Apple's keyed archive, `Combine` operators are
-  synchronous only (no schedulers/backpressure/timing operators, `share` and
-  `receive(on:)` are pass-throughs), `NSOperationQueue` remains cooperative
+  format differs from Apple's keyed archive, `Combine` operators remain
+  synchronous except the scheduler/timing operators (no backpressure beyond
+  demand, no `buffer`/`retry`/`switchToLatest`/`flatMap` async scheduling),
+  cooperative single-threaded dispatch model (no real preemptive concurrency
+  or per-queue thread pools), `NSOperationQueue` remains cooperative
   single-threaded, `NSRunLoop` modes/sources/timers are minimal,
   `NSMachPort` is an in-process model (no real Mach IPC), `NSUserNotifications`
   has no persistence across launches, `NSAttributedString` CoreText metrics

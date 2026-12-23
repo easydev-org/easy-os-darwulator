@@ -29436,6 +29436,14 @@
     "init(nsdata:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)Timer": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class Timer",
+   "title": [
+    "Timer"
+   ]
+  },
   "c:@M@Foundation@objc(pl)NSFilePresenter": {
    "access": "public",
    "kind": "swift.protocol",
@@ -39819,6 +39827,150 @@
     "fragment()"
    ]
   },
+  "s:10Foundation5TimerC09scheduledB012timeInterval6target8selector8userInfo7repeatsACSd_ypSVypSgSbtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func scheduledTimer(timeInterval ti: TimeInterval, target aTarget: Any, selector aSEL: SEL, userInfo ui: Any?, repeats yesOrNo: Bool) -> Timer",
+   "title": [
+    "Timer",
+    "scheduledTimer(timeInterval:target:selector:userInfo:repeats:)"
+   ]
+  },
+  "s:10Foundation5TimerC09scheduledB016withTimeInterval7repeats5blockACSd_SbyACYbctFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func scheduledTimer(withTimeInterval interval: TimeInterval, repeats: Bool, block: @escaping @Sendable (Timer) -> Void) -> Timer",
+   "title": [
+    "Timer",
+    "scheduledTimer(withTimeInterval:repeats:block:)"
+   ]
+  },
+  "s:10Foundation5TimerC0B9Publishera": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias TimerPublisher = _TimerPublisher",
+   "title": [
+    "Timer",
+    "TimerPublisher"
+   ]
+  },
+  "s:10Foundation5TimerC10invalidateyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func invalidate()",
+   "title": [
+    "Timer",
+    "invalidate()"
+   ]
+  },
+  "s:10Foundation5TimerC12timeInterval6target8selector8userInfo7repeatsACSd_ypSVypSgSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(timeInterval ti: TimeInterval, target aTarget: Any, selector aSEL: SEL, userInfo ui: Any?, repeats yesOrNo: Bool)",
+   "title": [
+    "Timer",
+    "init(timeInterval:target:selector:userInfo:repeats:)"
+   ]
+  },
+  "s:10Foundation5TimerC12timeInterval7repeats5blockACSd_SbyACYbctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(timeInterval interval: TimeInterval, repeats: Bool, block: @escaping @Sendable (Timer) -> Void)",
+   "title": [
+    "Timer",
+    "init(timeInterval:repeats:block:)"
+   ]
+  },
+  "s:10Foundation5TimerC12timeIntervalSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var timeInterval: TimeInterval { get }",
+   "title": [
+    "Timer",
+    "timeInterval"
+   ]
+  },
+  "s:10Foundation5TimerC4fire8interval7repeats5blockAcA4DateV_SdSbyACYbctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(fire date: Date, interval: TimeInterval, repeats: Bool, block: @escaping @Sendable (Timer) -> Void)",
+   "title": [
+    "Timer",
+    "init(fire:interval:repeats:block:)"
+   ]
+  },
+  "s:10Foundation5TimerC4fireyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fire()",
+   "title": [
+    "Timer",
+    "fire()"
+   ]
+  },
+  "s:10Foundation5TimerC6fireAt8interval6target8selector8userInfo7repeatsAcA4DateV_SdypSVSgypSgSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(fireAt date: Date, interval ti: TimeInterval, target t: Any, selector s: SEL?, userInfo ui: Any?, repeats rep: Bool)",
+   "title": [
+    "Timer",
+    "init(fireAt:interval:target:selector:userInfo:repeats:)"
+   ]
+  },
+  "s:10Foundation5TimerC7isValidSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isValid: Bool { get }",
+   "title": [
+    "Timer",
+    "isValid"
+   ]
+  },
+  "s:10Foundation5TimerC7publish5every9tolerance2on2in7optionsAA01_B9PublisherVSd_SdSgAA7RunLoopCAN4ModeVAN16SchedulerOptionsVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func publish(every interval: TimeInterval, tolerance: TimeInterval? = nil, on runLoop: RunLoop, in mode: RunLoop.Mode, options: RunLoop.SchedulerOptions? = nil) -> Timer.TimerPublisher",
+   "title": [
+    "Timer",
+    "publish(every:tolerance:on:in:options:)"
+   ]
+  },
+  "s:10Foundation5TimerC8fireDate8interval7repeats5blockAcA0D0V_SdSbyACYbctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(fireDate date: Date, interval ti: TimeInterval, repeats rep: Bool, block: @escaping @Sendable (Timer) -> Void)",
+   "title": [
+    "Timer",
+    "init(fireDate:interval:repeats:block:)"
+   ]
+  },
+  "s:10Foundation5TimerC8fireDateAA0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fireDate: Date { get set }",
+   "title": [
+    "Timer",
+    "fireDate"
+   ]
+  },
+  "s:10Foundation5TimerC8userInfoypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var userInfo: Any?",
+   "title": [
+    "Timer",
+    "userInfo"
+   ]
+  },
+  "s:10Foundation5TimerC9toleranceSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tolerance: TimeInterval",
+   "title": [
+    "Timer",
+    "tolerance"
+   ]
+  },
   "s:10Foundation6LocaleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -40290,6 +40442,725 @@
    "sig": "typealias Process = NSTask",
    "title": [
     "Process"
+   ]
+  },
+  "s:10Foundation7RunLoopC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class RunLoop",
+   "title": [
+    "RunLoop"
+   ]
+  },
+  "s:10Foundation7RunLoopC08getCFRunC0AA0eC0CyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func getCFRunLoop() -> CFRunLoop",
+   "title": [
+    "RunLoop",
+    "getCFRunLoop()"
+   ]
+  },
+  "s:10Foundation7RunLoopC11acceptInput7forMode6beforeyAC0G0V_AA4DateVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func acceptInput(forMode mode: RunLoop.Mode, before limitDate: Date)",
+   "title": [
+    "RunLoop",
+    "acceptInput(forMode:before:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC11currentModeAC0E0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var currentMode: RunLoop.Mode?",
+   "title": [
+    "RunLoop",
+    "currentMode"
+   ]
+  },
+  "s:10Foundation7RunLoopC13cancelPerform_6target8argumentySV_ypypSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func cancelPerform(_ aSEL: SEL, target: Any, argument arg: Any?)",
+   "title": [
+    "RunLoop",
+    "cancelPerform(_:target:argument:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC16SchedulerOptionsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SchedulerOptions",
+   "title": [
+    "RunLoop",
+    "SchedulerOptions"
+   ]
+  },
+  "s:10Foundation7RunLoopC16SchedulerOptionsVAEycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "RunLoop",
+    "SchedulerOptions",
+    "init()"
+   ]
+  },
+  "s:10Foundation7RunLoopC16minimumToleranceAC17SchedulerTimeTypeV6StrideVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minimumTolerance: RunLoop.SchedulerTimeType.Stride { get }",
+   "title": [
+    "RunLoop",
+    "minimumTolerance"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SchedulerTimeType",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV1goiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: RunLoop.SchedulerTimeType, rhs: RunLoop.SchedulerTimeType) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    ">(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV1loiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (x: RunLoop.SchedulerTimeType, y: RunLoop.SchedulerTimeType) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "<(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (x: RunLoop.SchedulerTimeType, y: RunLoop.SchedulerTimeType) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV2geoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: RunLoop.SchedulerTimeType, rhs: RunLoop.SchedulerTimeType) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    ">=(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV4dateAA4DateVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var date: Date",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "date"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV012FloatLiteralF0a": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FloatLiteralType = Double",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "FloatLiteralType"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV014IntegerLiteralF0a": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias IntegerLiteralType = Double",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "IntegerLiteralType"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV11nanosecondsyAGSiFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func nanoseconds(_ ns: Int) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "nanoseconds(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV12floatLiteralAGSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(floatLiteral value: TimeInterval)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "init(floatLiteral:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV12microsecondsyAGSiFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func microseconds(_ us: Int) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "microseconds(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV12millisecondsyAGSiFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func milliseconds(_ ms: Int) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "milliseconds(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV14integerLiteralAGSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(integerLiteral value: TimeInterval)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "init(integerLiteral:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV1loiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "<(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV1moiyA2G_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func * (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "*(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV1poiyA2G_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "+(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV1soiyA2G_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func - (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "-(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: RunLoop.SchedulerTimeType.Stride, b: RunLoop.SchedulerTimeType.Stride) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV2meoiyyAGz_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func *= (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "*=(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV2peoiyyAGz_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "+=(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV2seoiyyAGz_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func -= (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "-=(_:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV4fromAGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV7exactlyAGSgx_tcSzRzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?<T>(exactly source: T) where T : BinaryInteger",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "init(exactly:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV7secondsSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var seconds: Double",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "seconds"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV7secondsyAGSdFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func seconds(_ s: Double) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "seconds(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV7secondsyAGSiFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func seconds(_ s: Int) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "seconds(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV9Magnitudea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Magnitude = Int",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "Magnitude"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV9magnitudeSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var magnitude: Int",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "magnitude"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideVyAGSdcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ timeInterval: TimeInterval)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "init(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV8advanced2byA2E6StrideV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func advanced(by n: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "advanced(by:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV8distance2toAE6StrideVAE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func distance(to other: RunLoop.SchedulerTimeType) -> RunLoop.SchedulerTimeType.Stride",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "distance(to:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeVyAeA4DateVcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ date: Date)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "init(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC17cancelPerformSELs10withTargetyyp_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func cancelPerformSELs(withTarget target: Any)",
+   "title": [
+    "RunLoop",
+    "cancelPerformSELs(withTarget:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC3add_7forModeyAA6NSPortC_AC0F0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ aPort: NSPort, forMode mode: RunLoop.Mode)",
+   "title": [
+    "RunLoop",
+    "add(_:forMode:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC3nowAC17SchedulerTimeTypeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var now: RunLoop.SchedulerTimeType { get }",
+   "title": [
+    "RunLoop",
+    "now"
+   ]
+  },
+  "s:10Foundation7RunLoopC3run4mode6beforeSbAC4ModeV_AA4DateVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func run(mode: RunLoop.Mode, before limitDate: Date) -> Bool",
+   "title": [
+    "RunLoop",
+    "run(mode:before:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC3run5untilyAA4DateV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func run(until limitDate: Date)",
+   "title": [
+    "RunLoop",
+    "run(until:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC3runyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func run()",
+   "title": [
+    "RunLoop",
+    "run()"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Mode",
+   "title": [
+    "RunLoop",
+    "Mode"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeV10modalPanelAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let modalPanel: RunLoop.Mode",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "modalPanel"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeV13eventTrackingAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let eventTracking: RunLoop.Mode",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "eventTracking"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeV6commonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let common: RunLoop.Mode",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "common"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeV7defaultAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let `default`: RunLoop.Mode",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "default"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeV8rawValueAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: String",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation7RunLoopC4ModeVyAESScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ rawValue: String)",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "init(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC4mainACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var main: RunLoop { get }",
+   "title": [
+    "RunLoop",
+    "main"
+   ]
+  },
+  "s:10Foundation7RunLoopC6remove_7forModeyAA6NSPortC_AC0F0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(_ aPort: NSPort, forMode mode: RunLoop.Mode)",
+   "title": [
+    "RunLoop",
+    "remove(_:forMode:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC7currentACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var current: RunLoop { get }",
+   "title": [
+    "RunLoop",
+    "current"
+   ]
+  },
+  "s:10Foundation7RunLoopC7perform7inModes5blockySayAC4ModeVG_yyYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func perform(inModes modes: [RunLoop.Mode], block: @escaping @Sendable () -> Void)",
+   "title": [
+    "RunLoop",
+    "perform(inModes:block:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC7perform_6target8argument5order5modesySV_ypypSgSiSayAC4ModeVGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func perform(_ aSEL: SEL, target: Any, argument arg: Any?, order: Int, modes: [RunLoop.Mode])",
+   "title": [
+    "RunLoop",
+    "perform(_:target:argument:order:modes:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC7performyyyyYbcF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func perform(_ block: @escaping @Sendable () -> Void)",
+   "title": [
+    "RunLoop",
+    "perform(_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC8schedule5after8interval9tolerance7options_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AL6StrideVAnC0K7OptionsVSgyyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: RunLoop.SchedulerTimeType, interval: RunLoop.SchedulerTimeType.Stride, tolerance: RunLoop.SchedulerTimeType.Stride, options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable",
+   "title": [
+    "RunLoop",
+    "schedule(after:interval:tolerance:options:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC8schedule5after9tolerance7options_yAC17SchedulerTimeTypeV_AI6StrideVAC0H7OptionsVSgyyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: RunLoop.SchedulerTimeType, tolerance: RunLoop.SchedulerTimeType.Stride, options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void)",
+   "title": [
+    "RunLoop",
+    "schedule(after:tolerance:options:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC8schedule7options_yAC16SchedulerOptionsVSg_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void)",
+   "title": [
+    "RunLoop",
+    "schedule(options:_:)"
+   ]
+  },
+  "s:10Foundation7RunLoopC9limitDate7forModeAA0E0VSgAC0G0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func limitDate(forMode mode: RunLoop.Mode) -> Date?",
+   "title": [
+    "RunLoop",
+    "limitDate(forMode:)"
+   ]
+  },
+  "s:10Foundation7RunLoopCACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "RunLoop",
+    "init()"
    ]
   },
   "s:10Foundation8CalendarV": {
@@ -40828,6 +41699,41 @@
     "init(_:)"
    ]
   },
+  "s:10Foundation9CFRunLoopC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CFRunLoop",
+   "title": [
+    "CFRunLoop"
+   ]
+  },
+  "s:10Foundation9CFRunLoopC4mainACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var main: CFRunLoop { get }",
+   "title": [
+    "CFRunLoop",
+    "main"
+   ]
+  },
+  "s:10Foundation9CFRunLoopC7currentACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var current: CFRunLoop { get }",
+   "title": [
+    "CFRunLoop",
+    "current"
+   ]
+  },
+  "s:10Foundation9CFRunLoopCACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CFRunLoop",
+    "init()"
+   ]
+  },
   "s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.struct",
@@ -41169,6 +42075,51 @@
     "subscript(_:)"
    ]
   },
+  "s:7Combine9SchedulerPAAE8schedule5after8interval9tolerance_AA11Cancellable_p0B8TimeTypeQz_AI_6StrideQZALyyctF::SYNTHESIZED::s:10Foundation7RunLoopC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: Self.SchedulerTimeType, interval: Self.SchedulerTimeType.Stride, tolerance: Self.SchedulerTimeType.Stride, _ action: @escaping () -> Void) -> any Cancellable",
+   "title": [
+    "RunLoop",
+    "schedule(after:interval:tolerance:_:)"
+   ]
+  },
+  "s:7Combine9SchedulerPAAE8schedule5after8interval_AA11Cancellable_p0B8TimeTypeQz_AH_6StrideQZyyctF::SYNTHESIZED::s:10Foundation7RunLoopC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: Self.SchedulerTimeType, interval: Self.SchedulerTimeType.Stride, _ action: @escaping () -> Void) -> any Cancellable",
+   "title": [
+    "RunLoop",
+    "schedule(after:interval:_:)"
+   ]
+  },
+  "s:7Combine9SchedulerPAAE8schedule5after9tolerance_y0B8TimeTypeQz_AG_6StrideQZyyctF::SYNTHESIZED::s:10Foundation7RunLoopC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: Self.SchedulerTimeType, tolerance: Self.SchedulerTimeType.Stride, _ action: @escaping () -> Void)",
+   "title": [
+    "RunLoop",
+    "schedule(after:tolerance:_:)"
+   ]
+  },
+  "s:7Combine9SchedulerPAAE8schedule5after_y0B8TimeTypeQz_yyctF::SYNTHESIZED::s:10Foundation7RunLoopC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: Self.SchedulerTimeType, _ action: @escaping () -> Void)",
+   "title": [
+    "RunLoop",
+    "schedule(after:_:)"
+   ]
+  },
+  "s:7Combine9SchedulerPAAE8scheduleyyyycF::SYNTHESIZED::s:10Foundation7RunLoopC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(_ action: @escaping () -> Void)",
+   "title": [
+    "RunLoop",
+    "schedule(_:)"
+   ]
+  },
   "s:SK17_StringProcessingSL7ElementRpzrlE10firstRange2ofSny5IndexQzGSgqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -41331,6 +42282,27 @@
     ">(_:_:)"
    ]
   },
+  "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    ">(_:_:)"
+   ]
+  },
+  "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    ">(_:_:)"
+   ]
+  },
   "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -41355,6 +42327,27 @@
    "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "Date",
+    ">=(_:_:)"
+   ]
+  },
+  "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    ">=(_:_:)"
+   ]
+  },
+  "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
     ">=(_:_:)"
    ]
   },
@@ -41385,6 +42378,27 @@
     "<=(_:_:)"
    ]
   },
+  "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "<=(_:_:)"
+   ]
+  },
+  "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "<=(_:_:)"
+   ]
+  },
   "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -41409,6 +42423,27 @@
    "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
    "title": [
     "Date",
+    "..<(_:_:)"
+   ]
+  },
+  "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "..<(_:_:)"
+   ]
+  },
+  "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
     "..<(_:_:)"
    ]
   },
@@ -41439,6 +42474,27 @@
     "..<(_:)"
    ]
   },
+  "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Self) -> PartialRangeUpTo<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "..<(_:)"
+   ]
+  },
+  "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Self) -> PartialRangeUpTo<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "..<(_:)"
+   ]
+  },
   "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -41463,6 +42519,27 @@
    "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
    "title": [
     "Date",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
     "...(_:)"
    ]
   },
@@ -41493,6 +42570,27 @@
     "...(_:_:)"
    ]
   },
+  "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self, maximum: Self) -> ClosedRange<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "...(_:_:)"
+   ]
+  },
+  "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self, maximum: Self) -> ClosedRange<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "...(_:_:)"
+   ]
+  },
   "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -41517,6 +42615,27 @@
    "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
    "title": [
     "Date",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
     "...(_:)"
    ]
   },
@@ -41859,6 +42978,37 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "NSRange",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC4ModeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "Mode",
     "!=(_:_:)"
    ]
   },
@@ -42274,6 +43424,16 @@
     "hashValue"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation7RunLoopC4ModeV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "RunLoop",
+    "Mode",
+    "hashValue"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation8CalendarV9ComponentO": {
    "access": "public",
    "kind": "swift.property",
@@ -42367,6 +43527,16 @@
     "Date",
     "FormatStyle",
     "DateStyle",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation7RunLoopC4ModeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "RunLoop",
+    "Mode",
     "hash(into:)"
    ]
   },
@@ -42812,6 +43982,26 @@
     "setValue(_:forKey:)"
    ]
   },
+  "s:SxsE1loiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (x: Self, y: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "<(_:_:)"
+   ]
+  },
+  "s:SxsE2eeoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (x: Self, y: Self) -> Bool",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "==(_:_:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.init",
@@ -43010,6 +44200,72 @@
     "NSISO8601DateFormatter",
     "Options",
     "init(_:)"
+   ]
+  },
+  "s:s13SignedNumericPsE1sopyxxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func - (operand: Self) -> Self",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "-(_:)"
+   ]
+  },
+  "s:s13SignedNumericPsE6negateyyF::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func negate()",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "negate()"
+   ]
+  },
+  "s:s18AdditiveArithmeticPsE1popyxxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + (x: Self) -> Self",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "+(_:)"
+   ]
+  },
+  "s:s18AdditiveArithmeticPsE2peoiyyxz_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += (lhs: inout Self, rhs: Self)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "+=(_:_:)"
+   ]
+  },
+  "s:s18AdditiveArithmeticPsE2seoiyyxz_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func -= (lhs: inout Self, rhs: Self)",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "-=(_:_:)"
+   ]
+  },
+  "s:s18AdditiveArithmeticPss27ExpressibleByIntegerLiteralRzrlE4zeroxvpZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var zero: Self { get }",
+   "title": [
+    "RunLoop",
+    "SchedulerTimeType",
+    "Stride",
+    "zero"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {

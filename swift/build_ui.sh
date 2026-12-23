@@ -18,20 +18,23 @@ build_mod() {
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
     -parse-as-library -whole-module-optimization -Xfrontend -disable-stack-protector \
     -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \
-    -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" -I "$ROOT/swift/Combine" -I "$ROOT/swift/OSLog" -I "$ROOT/swift/UniformTypeIdentifiers" -I "$ROOT/swift/UserNotifications" "$@" \
+    -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" -I "$ROOT/swift/Combine" -I "$ROOT/swift/OSLog" -I "$ROOT/swift/UniformTypeIdentifiers" -I "$ROOT/swift/UserNotifications" -I "$ROOT/swift/Dispatch" "$@" \
     -emit-object -emit-module -emit-module-path "$dir/$name.swiftmodule" \
     -module-name "$name" -o "$OUT/$name.o" "$dir"/*.swift
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
     -dylib -install_name @rpath/lib$name.dylib -o "$dir/lib$name.dylib" \
     "$OUT/$name.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
     -L "$ROOT/swift/Combine" -L "$ROOT/swift/Observation" \
-    -lSystem -lswiftCore -lObjectiveC -lFoundation $LINK_EXTRA
+    -lSystem -lswiftCore -lObjectiveC $FND_LIB $LINK_EXTRA
 }
 # ensure the dylib records its dependency even when symbols are only referenced
 # via Swift metadata / weak linkage
 
 LINK_EXTRA=""
+FND_LIB=""
 build_mod Combine "$ROOT/swift/Combine"
+build_mod Dispatch "$ROOT/swift/Dispatch"
+FND_LIB="-lFoundation"
 build_mod OSLog "$ROOT/swift/OSLog"
 build_mod UniformTypeIdentifiers "$ROOT/swift/UniformTypeIdentifiers"
 build_mod UserNotifications "$ROOT/swift/UserNotifications"

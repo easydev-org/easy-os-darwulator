@@ -152,10 +152,15 @@ fn state() -> &'static Mutex<LoopState> {
 /// CFRunLoopRunInMode(mode, seconds, returnAfterSourceHandled) -> i32
 /// (kCFRunLoopRunFinished=1, kCFRunLoopRunStopped=2, kCFRunLoopRunTimedOut=3,
 ///  kCFRunLoopRunHandledSource=4)
+extern "C" { fn dw_dispatch_pump() -> u64; }
+
 #[no_mangle] pub extern "C" fn CFRunLoopRunInMode(_mode: *const c_void, seconds: f64, return_after_source: u8) -> i32 {
     let deadline = if seconds <= 0.0 { f64::NEG_INFINITY } else { CFAbsoluteTimeGetCurrent() + seconds };
     let mut handled = false;
     loop {
+        // Pump due cooperative dispatch work (Dispatch/Combine timers) on the
+        // run-loop thread; the easyos guest has no background worker thread.
+        unsafe { dw_dispatch_pump(); }
         let (next_fire, fired, sources) = {
             let mut st = state().lock().unwrap();
             if st.stopped { st.stopped = false; return 2; }

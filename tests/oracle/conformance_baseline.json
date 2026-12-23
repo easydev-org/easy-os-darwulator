@@ -92,10 +92,6 @@
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<AnyPublisher, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<AnyPublisher.Output, E>"
   ],
-  "AnyPublisher.share()": [
-   "func share() -> Publishers.Share<AnyPublisher>",
-   "func share() -> AnyPublisher<AnyPublisher.Output, AnyPublisher.Failure>"
-  ],
   "AnyPublisher.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (AnyPublisher.Output) throws -> T) -> Publishers.TryMap<AnyPublisher, T>",
    "func tryMap<T>(transform: @escaping (AnyPublisher.Output) throws -> T) -> AnyPublisher<T, any Error>"
@@ -200,10 +196,6 @@
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<CurrentValueSubject, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<CurrentValueSubject.Output, E>"
   ],
-  "CurrentValueSubject.share()": [
-   "func share() -> Publishers.Share<CurrentValueSubject>",
-   "func share() -> AnyPublisher<CurrentValueSubject.Output, CurrentValueSubject.Failure>"
-  ],
   "CurrentValueSubject.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (CurrentValueSubject.Output) throws -> T) -> Publishers.TryMap<CurrentValueSubject, T>",
    "func tryMap<T>(transform: @escaping (CurrentValueSubject.Output) throws -> T) -> AnyPublisher<T, any Error>"
@@ -284,10 +276,6 @@
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Deferred, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Deferred.Output, E>"
   ],
-  "Deferred.share()": [
-   "func share() -> Publishers.Share<Deferred>",
-   "func share() -> AnyPublisher<Deferred.Output, Deferred.Failure>"
-  ],
   "Deferred.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (Deferred.Output) throws -> T) -> Publishers.TryMap<Deferred, T>",
    "func tryMap<T>(transform: @escaping (Deferred.Output) throws -> T) -> AnyPublisher<T, any Error>"
@@ -364,10 +352,6 @@
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Empty, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Empty.Output, E>"
   ],
-  "Empty.share()": [
-   "func share() -> Publishers.Share<Empty>",
-   "func share() -> AnyPublisher<Empty.Output, Empty.Failure>"
-  ],
   "Empty.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (Empty.Output) throws -> T) -> Publishers.TryMap<Empty, T>",
    "func tryMap<T>(transform: @escaping (Empty.Output) throws -> T) -> AnyPublisher<T, any Error>"
@@ -443,10 +427,6 @@
   "Fail.setFailureType(to:)": [
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Fail, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Fail.Output, E>"
-  ],
-  "Fail.share()": [
-   "func share() -> Publishers.Share<Fail>",
-   "func share() -> AnyPublisher<Fail.Output, Fail.Failure>"
   ],
   "Fail.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (Fail.Output) throws -> T) -> Publishers.TryMap<Fail, T>",
@@ -536,10 +516,6 @@
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Future, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Future.Output, E>"
   ],
-  "Future.share()": [
-   "func share() -> Publishers.Share<Future>",
-   "func share() -> AnyPublisher<Future.Output, Future.Failure>"
-  ],
   "Future.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (Future.Output) throws -> T) -> Publishers.TryMap<Future, T>",
    "func tryMap<T>(transform: @escaping (Future.Output) throws -> T) -> AnyPublisher<T, any Error>"
@@ -615,10 +591,6 @@
   "Just.setFailureType(to:)": [
    "func setFailureType<E>(failureType: E.Type) -> Result<Output, E>.Publisher",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Just.Output, E>"
-  ],
-  "Just.share()": [
-   "func share() -> Publishers.Share<Just>",
-   "func share() -> AnyPublisher<Just.Output, Just.Failure>"
   ],
   "Just.tryMap(_:)": [
    "func tryMap<T>(transform: (Output) throws -> T) -> Result<T, any Error>.Publisher",
@@ -699,10 +671,6 @@
   "ObservableObjectPublisher.setFailureType(to:)": [
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<ObservableObjectPublisher, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<ObservableObjectPublisher.Output, E>"
-  ],
-  "ObservableObjectPublisher.share()": [
-   "func share() -> Publishers.Share<ObservableObjectPublisher>",
-   "func share() -> AnyPublisher<ObservableObjectPublisher.Output, ObservableObjectPublisher.Failure>"
   ],
   "ObservableObjectPublisher.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (ObservableObjectPublisher.Output) throws -> T) -> Publishers.TryMap<ObservableObjectPublisher, T>",
@@ -792,10 +760,6 @@
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<PassthroughSubject, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<PassthroughSubject.Output, E>"
   ],
-  "PassthroughSubject.share()": [
-   "func share() -> Publishers.Share<PassthroughSubject>",
-   "func share() -> AnyPublisher<PassthroughSubject.Output, PassthroughSubject.Failure>"
-  ],
   "PassthroughSubject.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (PassthroughSubject.Output) throws -> T) -> Publishers.TryMap<PassthroughSubject, T>",
    "func tryMap<T>(transform: @escaping (PassthroughSubject.Output) throws -> T) -> AnyPublisher<T, any Error>"
@@ -871,10 +835,6 @@
   "Published.Publisher.setFailureType(to:)": [
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Published, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Published.Output, E>"
-  ],
-  "Published.Publisher.share()": [
-   "func share() -> Publishers.Share<Published>",
-   "func share() -> AnyPublisher<Published.Output, Published.Failure>"
   ],
   "Published.Publisher.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (Published.Output) throws -> T) -> Publishers.TryMap<Published, T>",
@@ -960,10 +920,6 @@
    "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publisher, E>",
    "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publisher.Output, E>"
   ],
-  "Publisher.share()": [
-   "func share() -> Publishers.Share<Publisher>",
-   "func share() -> AnyPublisher<Publisher.Output, Publisher.Failure>"
-  ],
   "Publisher.tryMap(_:)": [
    "func tryMap<T>(transform: @escaping (Publisher.Output) throws -> T) -> Publishers.TryMap<Publisher, T>",
    "func tryMap<T>(transform: @escaping (Publisher.Output) throws -> T) -> AnyPublisher<T, any Error>"
@@ -971,6 +927,634 @@
   "Publisher.zip(_:)": [
    "func zip<P>(other: P) -> Publishers.Zip<Publisher, P>",
    "func zip<P>(other: P) -> AnyPublisher<(Publisher.Output, P.Output), Publisher.Failure>"
+  ],
+  "Publishers.Debounce.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Debounce.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Debounce.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Debounce.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Debounce.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Debounce.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Debounce.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Delay.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Delay.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Delay.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Delay.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Delay.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Delay.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Delay.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Delay.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Delay.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Delay.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Delay.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Delay.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.MeasureInterval.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.MeasureInterval.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.MeasureInterval.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.MeasureInterval.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.ReceiveOn.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.ReceiveOn.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.ReceiveOn.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.ReceiveOn.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Share.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Share.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Share.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Share.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Share.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Share.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Share.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.receive(subscriber:)": [
+   "final func receive<S>(subscriber: S)",
+   "func receive<S>(subscriber: S)"
+  ],
+  "Publishers.Share.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Share.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Share.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Share.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Share.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Share.upstream": [
+   "final let upstream: Upstream",
+   "let upstream: Upstream"
+  ],
+  "Publishers.Share.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.SubscribeOn.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.SubscribeOn.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.SubscribeOn.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.SubscribeOn.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Throttle.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Throttle.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Throttle.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Throttle.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Throttle.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Throttle.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Throttle.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Timeout.collect()": [
+   "func collect() -> Publishers.Collect<Publishers>",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Timeout.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Timeout.compactMap(_:)": [
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> Publishers.CompactMap<Publishers, T>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.contains(where:)": [
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.ContainsWhere<Publishers>",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.count()": [
+   "func count() -> Publishers.Count<Publishers>",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.customError": [
+   "let customError: (() -> Publishers.Timeout<Upstream, Context>.Failure)?",
+   "let customError: (() -> Upstream.Failure)?"
+  ],
+  "Publishers.Timeout.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Drop<Publishers>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.filter(_:)": [
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.first()": [
+   "func first() -> Publishers.First<Publishers>",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.init(upstream:interval:scheduler:options:customError:)": [
+   "init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?, customError: (() -> Publishers.Timeout<Upstream, Context>.Failure)?)",
+   "init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?, customError: (() -> Upstream.Failure)?)"
+  ],
+  "Publishers.Timeout.map(_:)": [
+   "func map<T>(keyPath: KeyPath<Publishers.Output, T>) -> Publishers.MapKeyPath<Publishers, T>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Output<Publishers>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Timeout.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> Publishers.Scan<Publishers, T>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Timeout.setFailureType(to:)": [
+   "func setFailureType<E>(failureType: E.Type) -> Publishers.SetFailureType<Publishers, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Timeout.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Timeout.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Scheduler": [
+   "protocol Scheduler<SchedulerTimeType>",
+   "protocol Scheduler"
   ],
   "Subject": [
    "protocol Subject<Output, Failure> : AnyObject, Publisher",
@@ -2498,9 +3082,73 @@
    "var outputFormat: PropertyListDecoder.PropertyListFormat",
    "var outputFormat: PropertyListEncoder.OutputFormat"
   ],
+  "RunLoop.SchedulerTimeType.<(_:_:)": [
+   "static func < (x: RunLoop, y: RunLoop) -> Bool",
+   "static func < (x: RunLoop.SchedulerTimeType, y: RunLoop.SchedulerTimeType) -> Bool"
+  ],
+  "RunLoop.SchedulerTimeType.==(_:_:)": [
+   "static func, y: RunLoop) -> Bool",
+   "static func, y: RunLoop.SchedulerTimeType) -> Bool"
+  ],
+  "RunLoop.SchedulerTimeType.>(_:_:)": [
+   "static func > (lhs: RunLoop, rhs: RunLoop) -> Bool",
+   "static func > (lhs: RunLoop.SchedulerTimeType, rhs: RunLoop.SchedulerTimeType) -> Bool"
+  ],
+  "RunLoop.SchedulerTimeType.>=(_:_:)": [
+   "static func >, rhs: RunLoop) -> Bool",
+   "static func >, rhs: RunLoop.SchedulerTimeType) -> Bool"
+  ],
+  "RunLoop.SchedulerTimeType.Stride.magnitude": [
+   "var magnitude: Double",
+   "var magnitude: Int"
+  ],
+  "RunLoop.add(_:forMode:)": [
+   "func add(aPort: Port, forMode mode: RunLoop.Mode)",
+   "func add(aPort: NSPort, forMode mode: RunLoop.Mode)"
+  ],
+  "RunLoop.cancelPerform(_:target:argument:)": [
+   "func cancelPerform(aSelector: Selector, target: Any, argument arg: Any?)",
+   "func cancelPerform(aSEL: SEL, target: Any, argument arg: Any?)"
+  ],
+  "RunLoop.current": [
+   "class var current: RunLoop",
+   "static var current: RunLoop"
+  ],
+  "RunLoop.main": [
+   "class var main: RunLoop",
+   "static var main: RunLoop"
+  ],
+  "RunLoop.perform(_:target:argument:order:modes:)": [
+   "func perform(aSelector: Selector, target: Any, argument arg: Any?, order: Int, modes: [RunLoop.Mode])",
+   "func perform(aSEL: SEL, target: Any, argument arg: Any?, order: Int, modes: [RunLoop.Mode])"
+  ],
+  "RunLoop.remove(_:forMode:)": [
+   "func remove(aPort: Port, forMode mode: RunLoop.Mode)",
+   "func remove(aPort: NSPort, forMode mode: RunLoop.Mode)"
+  ],
   "TimeZone.init(secondsFromGMT:)": [
    "init?(seconds: Int)",
    "init(secondsFromGMT: Int)"
+  ],
+  "Timer.TimerPublisher": [
+   "class TimerPublisher",
+   "typealias TimerPublisher"
+  ],
+  "Timer.init(fireAt:interval:target:selector:userInfo:repeats:)": [
+   "init(date: Date, interval ti: Double, target t: Any, selector s: Selector, userInfo ui: Any?, repeats rep: Bool)",
+   "init(date: Date, interval ti: Double, target t: Any, selector s: SEL?, userInfo ui: Any?, repeats rep: Bool)"
+  ],
+  "Timer.init(fireDate:interval:repeats:block:)": [
+   "init(date: Date, interval: Double, repeats: Bool, block: @escaping (Timer) -> Void)",
+   "init(date: Date, interval ti: Double, repeats rep: Bool, block: @escaping (Timer) -> Void)"
+  ],
+  "Timer.init(timeInterval:target:selector:userInfo:repeats:)": [
+   "init(ti: Double, target aTarget: Any, selector aSelector: Selector, userInfo: Any?, repeats yesOrNo: Bool)",
+   "init(ti: Double, target aTarget: Any, selector aSEL: SEL, userInfo ui: Any?, repeats yesOrNo: Bool)"
+  ],
+  "Timer.scheduledTimer(timeInterval:target:selector:userInfo:repeats:)": [
+   "class func scheduledTimer(ti: Double, target aTarget: Any, selector aSelector: Selector, userInfo: Any?, repeats yesOrNo: Bool) -> Timer",
+   "class func scheduledTimer(ti: Double, target aTarget: Any, selector aSEL: SEL, userInfo ui: Any?, repeats yesOrNo: Bool) -> Timer"
   ],
   "URL.==(_:_:)": [
    "static func, rhs: URL) -> Bool",

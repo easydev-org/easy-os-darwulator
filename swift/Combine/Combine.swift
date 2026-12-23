@@ -531,12 +531,6 @@ extension Publisher {
                 receiveCompletion: { c in receiveCompletion?(c); sub.receive(completion: c) }))
         }
     }
-    public func subscribe(on scheduler: AnyObject) -> AnyPublisher<Output, Failure> { return eraseToAnyPublisher() }
-    public func receive(on scheduler: AnyObject) -> AnyPublisher<Output, Failure> { return eraseToAnyPublisher() }
-    public func debounce<S: AnyObject>(for dueTime: Double, scheduler: S) -> AnyPublisher<Output, Failure> { return eraseToAnyPublisher() }
-    public func throttle<S: AnyObject>(for interval: Double, scheduler: S) -> AnyPublisher<Output, Failure> { return eraseToAnyPublisher() }
-    public func delay(for interval: Double, scheduler: AnyObject) -> AnyPublisher<Output, Failure> { return eraseToAnyPublisher() }
-    public func share() -> AnyPublisher<Output, Failure> { return eraseToAnyPublisher() }
 }
 
 // ---- ObservableObject / @Published --------------------------------------

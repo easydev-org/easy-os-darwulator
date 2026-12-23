@@ -32,12 +32,12 @@ mkdir -p "$OUT"
   "$OUT/ObjectiveC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -lSystem -lswiftCore
 cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule" 2>/dev/null || true
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-  -parse-as-library -whole-module-optimization -Xfrontend -disable-stack-protector -I "$INC" -I "$HERE" -I "$OBJ_DIR" \
+  -parse-as-library -whole-module-optimization -Xfrontend -disable-stack-protector -I "$INC" -I "$HERE" -I "$OBJ_DIR" -I "$HERE/../Combine" \
   -emit-object -emit-module -emit-module-path "$OUT/Foundation.swiftmodule" \
-  -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" "$HERE/FoundationP21.swift" "$HERE/FoundationP22.swift" \
+  -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" "$HERE/FoundationP21.swift" "$HERE/FoundationP22.swift" "$HERE/FoundationP22RunLoop.swift" \
   "$HERE"/vendor/*.swift
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -dylib -install_name @rpath/libFoundation.dylib -o "$HERE/libFoundation.dylib" \
-  "$OUT/Foundation.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -lSystem -lswiftCore -lObjectiveC
+  "$OUT/Foundation.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -L "$HERE/../Combine" -needed_library "$HERE/../Combine/libCombine.dylib" -lSystem -lswiftCore -lObjectiveC
 cp "$OUT/Foundation.swiftmodule" "$HERE/Foundation.swiftmodule"
 echo "built $HERE/libFoundation.dylib"
