@@ -1481,8 +1481,8 @@ verifiable at every step.
   arguments/argument internal names/`let` vs `var`/trailing `where` clauses;
   reports per-module coverage and drift list; regression gate against
   `conformance_baseline.json` (new or changed drifts fail; `DW_ORACLE_REGEN=1`
-  rewrites the baseline). Current: common=1500, coverage=7.5% of the recorded
-  Apple surface, 551 recorded drifts (known gaps), 0 new drifts.
+  rewrites the baseline). Current: common=1747, coverage=8.7% of the recorded
+  Apple surface, 502 recorded drifts (known gaps), 0 new drifts.
 - `symleak.py`: symbol-leak gate — every dylib's global exports must be Apple
   metadata/API (`_$s`, `_OBJC_*`, `_NS*`, `_CF*`, `_CG*`, ...) or a documented
   private bridge (`_dw*`/`dw*`). Current: 22,552 exports, 0 leaks.
@@ -1514,8 +1514,8 @@ verifiable at every step.
 ### P23 remaining
 - The Apple surface snapshot covers 9 modules (SwiftUI's 408 MB symbol graph
   is excluded; Foundation's full 42 MB surface is not yet compared — only
-  Foundation-based probes), coverage is 7.5% of the recorded Apple surface and
-  551 known declaration drifts remain (let vs var, struct vs enum, optionality,
+  Foundation-based probes), coverage is 8.7% of the recorded Apple surface and
+  502 known declaration drifts remain (let vs var, struct vs enum, optionality,
   raw types, convenience inits).
 - No real macOS host in this environment: the "oracle" is the recorded Apple
   SDK surface + golden fixtures produced by our runtime, not a live macOS run
@@ -1563,7 +1563,7 @@ verifiable at every step.
 - `docs/COMPATIBILITY.md`: compatibility matrix (area × status DONE/PARTIAL ×
   test) covering loader/dyld, libSystem/BSD/Mach, Foundation, system framework
   modules, graphics/UI/Metal, window server, and an honest "known gaps" list
-  (Apple SDK coverage 7.5%, 551 recorded declaration drifts, no live macOS
+  (Apple SDK coverage 8.7%, 502 recorded declaration drifts, no live macOS
   oracle, HTTPS/TLS, Mach IPC, Combine schedulers, MSL→SPIR-V, easyos
   no-Vulkan/no-AF_INET).
 - `docs/DEVELOPER_GUIDE.md`: architecture, layout, build commands, writing and

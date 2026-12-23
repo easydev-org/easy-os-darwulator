@@ -42,6 +42,11 @@ def norm(decl: str) -> str:
     d = re.sub(r"\((_ )?[A-Za-z_][A-Za-z0-9_]* ([A-Za-z_][A-Za-z0-9_]*):",
                lambda m: "(" + (m.group(1) or "") + m.group(2) + ":", d)
     d = d.replace(": TimeInterval", ": Double")
+    # Swift's symbol-graph printer renders self-type references as either the
+    # concrete type name or `Self` depending on the compiler version; they
+    # denote the same type.  Canonicalize to the concrete spelling.
+    d = re.sub(r"\bSelf\.", "__SELF__.", d)
+    d = d.replace("Self", "__SELF__")
     return d
 
 
@@ -77,8 +82,14 @@ def main():
         tot_common += len(common); tot_apple += len(am); tot_ours += len(om)
         drifts = {}
         for k in sorted(common):
-            if norm(am[k]) != norm(om[k]):
-                drifts[k] = [norm(am[k]), norm(om[k])]
+            na, no = norm(am[k]), norm(om[k])
+            # `Self` in a declaration means the enclosing type; expand it to the
+            # symbol's root type so both spellings compare equal.
+            root = k.split(".")[0]
+            na = na.replace("__SELF__", root)
+            no = no.replace("__SELF__", root)
+            if na != no:
+                drifts[k] = [na, no]
         cur[m] = drifts
         cov = len(common) / len(am) * 100.0 if am else 0.0
         report.append((m, len(am), len(om), len(common), len(am) - len(common), len(om) - len(common), cov, len(drifts)))

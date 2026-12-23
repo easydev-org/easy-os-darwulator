@@ -1355,3 +1355,12 @@ extension NSCharacterSet {
         return NSCharacterSet(kind: 4)
     }
 }
+
+/// Root protocol of the Foundation/ObjC class hierarchy (Apple declares this
+/// in ObjectiveC/Foundation).  Here it is a plain marker so Swift classes can
+/// conform to delegate protocols without the ObjC runtime.
+public protocol NSObjectProtocol: AnyObject {}
+
+/// Swift Foundation's top-level `DateComponents` (same value type as
+/// `Calendar.DateComponents`; Apple's Swift overlay exposes it at top level).
+public typealias DateComponents = Calendar.DateComponents

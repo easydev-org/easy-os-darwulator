@@ -1,34 +1,83 @@
 @_exported import Foundation
 
-
 // =====================================================================
 // UniformTypeIdentifiers — self-contained UTType implementation with the
 // standard system type hierarchy (public.item / data / content / text /
 // image / audio / video / archive / folder / application / url ...),
 // conformance checks, preferred filename extensions and MIME types.
+// Declarations follow the Apple macOS 26 SDK surface (UTTagClass,
+// init?(_:), init?(filenameExtension:conformingTo: .data), ...).
 // =====================================================================
 
+public struct UTTagClass: RawRepresentable, Hashable, Codable, CustomStringConvertible, CustomDebugStringConvertible {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let filenameExtension = UTTagClass(rawValue: "public.filename-extension")
+    public static let mimeType = UTTagClass(rawValue: "public.mime-type")
+    public var description: String { return rawValue }
+    public var debugDescription: String { return "UTTagClass(\(rawValue))" }
+}
+
 public struct UTType: Equatable, Hashable, Sendable, Codable {
-    public let identifier: String
+    private let _identifier: String
     private let _superTypes: [String]
     private let _extensions: [String]
     private let _mimeTypes: [String]
     private let _description: String
 
+    public var identifier: String { return _identifier }
+
+    /// Apple's `init?(_ identifier: String)`: nil for identifiers that are
+    /// neither in the catalog nor a plausible reverse-DNS dynamic type.
+    public init?(_ identifier: String) {
+        if UTType._catalog[identifier] == nil && !identifier.contains(".") { return nil }
+        self.init(identifier: identifier)
+    }
+    /// Internal / test-friendly non-optional named initializer (kept for
+    /// existing callers; Apple spells this `init?(_:)`).
     public init(identifier: String) {
         let info = UTType._catalog[identifier]
-        self.identifier = identifier
+        self._identifier = identifier
         self._superTypes = info?.supers ?? []
         self._extensions = info?.exts ?? []
         self._mimeTypes = info?.mimes ?? []
         self._description = info?.desc ?? identifier
     }
-    public init?(filenameExtension ext: String, conformingTo supertype: UTType) {
+
+    public init?(filenameExtension: String, conformingTo supertype: UTType = .data) {
+        let ext = filenameExtension
         let lower = ext.lowercased()
+        for (id, info) in UTType._catalog where info.exts.contains(lower) {
+            let t = UTType(identifier: id)
+            if supertype == .item || supertype == .data || t.conforms(to: supertype) || t.identifier == supertype.identifier {
+                self = t
+                return
+            }
+        }
+        return nil
+    }
+    public init?(filenameExtension: String) { self.init(filenameExtension: filenameExtension, conformingTo: .data) }
+    public init?(mimeType: String, conformingTo supertype: UTType = .data) {
+        let lower = mimeType.lowercased()
+        for (id, info) in UTType._catalog where info.mimes.contains(lower) {
+            let t = UTType(identifier: id)
+            if supertype == .item || supertype == .data || t.conforms(to: supertype) || t.identifier == supertype.identifier {
+                self = t
+                return
+            }
+        }
+        return nil
+    }
+    public init?(mimeType: String) { self.init(mimeType: mimeType, conformingTo: .data) }
+    public init?(tag: String, tagClass: UTTagClass, conformingTo supertype: UTType?) {
+        let lower = tag.lowercased()
         for (id, info) in UTType._catalog {
-            if info.exts.contains(lower) {
+            let matches = tagClass == .filenameExtension ? info.exts.contains(lower) : info.mimes.contains(lower)
+            if matches {
                 let t = UTType(identifier: id)
-                if supertype == .item || t.conforms(to: supertype) || t.identifier == supertype.identifier {
+                if let st = supertype {
+                    if st == .item || st == .data || t.conforms(to: st) { self = t; return }
+                } else {
                     self = t
                     return
                 }
@@ -36,55 +85,73 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
         }
         return nil
     }
-    public init?(filenameExtension ext: String) {
-        self.init(filenameExtension: ext, conformingTo: .item)
+    public init(importedAs identifier: String, conformingTo parentType: UTType? = nil) {
+        self.init(identifier: identifier)
     }
-    public init?(mimeType: String, conformingTo supertype: UTType) {
-        let lower = mimeType.lowercased()
-        for (id, info) in UTType._catalog where info.mimes.contains(lower) {
-            let t = UTType(identifier: id)
-            if supertype == .item || t.conforms(to: supertype) { self = t; return }
-        }
-        return nil
+    public init(exportedAs identifier: String, conformingTo parentType: UTType? = nil) {
+        self.init(identifier: identifier)
     }
-    public init?(mimeType: String) { self.init(mimeType: mimeType, conformingTo: .item) }
-    public init?(filenameExtension ext: String, conformingTo supertype: UTType?) {
-        guard let st = supertype else { self.init(filenameExtension: ext); return }
-        self.init(filenameExtension: ext, conformingTo: st)
-    }
-
-    public var preferredFilenameExtension: String? { return _extensions.first }
-    public var preferredMIMEType: String? { return _mimeTypes.first }
-    public var localizedDescription: String { return _description }
-    public var isDeclared: Bool { return UTType._catalog[identifier] != nil }
-    public var isDynamic: Bool { return !isDeclared }
-    public var tags: [UTTypeTagClass: [String]] {
-        return [.filenameExtension: _extensions, .mimeType: _mimeTypes]
-    }
-    public enum UTTypeTagClass: String { case filenameExtension, mimeType }
-
-    public func conforms(to type: UTType) -> Bool {
-        if identifier == type.identifier { return true }
-        if type.identifier == "public.item" { return true }
-        var seen: Set<String> = []
-        var stack = _superTypes
-        while let cur = stack.popLast() {
-            if cur == type.identifier { return true }
-            if !seen.insert(cur).inserted { continue }
-            if let info = UTType._catalog[cur] { stack.append(contentsOf: info.supers) }
-        }
-        return false
-    }
-    public func conforms(to type: String) -> Bool { return conforms(to: UTType(identifier: type)) }
-    public static func == (a: UTType, b: UTType) -> Bool { return a.identifier == b.identifier }
-    public func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
-
     public static func importedAs(_ identifier: String, conformingTo parent: UTType? = nil) -> UTType {
         return UTType(identifier: identifier)
     }
     public static func exportedAs(_ identifier: String, conformingTo parent: UTType? = nil) -> UTType {
         return UTType(identifier: identifier)
     }
+
+    public var preferredFilenameExtension: String? { return _extensions.first }
+    public var preferredMIMEType: String? { return _mimeTypes.first }
+    public var localizedDescription: String? { return _description }
+    public var isDeclared: Bool { return UTType._catalog[_identifier] != nil }
+    public var isDynamic: Bool { return !isDeclared }
+    public var supertypes: Set<UTType> {
+        var out: Set<UTType> = []
+        var stack = _superTypes
+        var seen: Set<String> = []
+        while let cur = stack.popLast() {
+            if !seen.insert(cur).inserted { continue }
+            out.insert(UTType(identifier: cur))
+            if let info = UTType._catalog[cur] { stack.append(contentsOf: info.supers) }
+        }
+        return out
+    }
+    public var version: Int? { return UTType._catalog[_identifier] == nil ? nil : 0 }
+    public var referenceURL: URL? { return nil }
+    public var tags: [UTTagClass: [String]] {
+        var out: [UTTagClass: [String]] = [:]
+        if !_extensions.isEmpty { out[.filenameExtension] = _extensions }
+        if !_mimeTypes.isEmpty { out[.mimeType] = _mimeTypes }
+        return out
+    }
+    public static func types(tag: String, tagClass: UTTagClass, conformingTo supertype: UTType?) -> [UTType] {
+        let lower = tag.lowercased()
+        var out: [UTType] = []
+        for (id, info) in UTType._catalog {
+            let matches = tagClass == .filenameExtension ? info.exts.contains(lower) : info.mimes.contains(lower)
+            if matches {
+                let t = UTType(identifier: id)
+                if let st = supertype {
+                    if st == .item || st == .data || t.conforms(to: st) { out.append(t) }
+                } else { out.append(t) }
+            }
+        }
+        return out.sorted { $0.identifier < $1.identifier }
+    }
+
+    public func conforms(to type: UTType) -> Bool {
+        if _identifier == type._identifier { return true }
+        if type._identifier == "public.item" { return true }
+        var seen: Set<String> = []
+        var stack = _superTypes
+        while let cur = stack.popLast() {
+            if cur == type._identifier { return true }
+            if !seen.insert(cur).inserted { continue }
+            if let info = UTType._catalog[cur] { stack.append(contentsOf: info.supers) }
+        }
+        return false
+    }
+    public func conforms(to type: String) -> Bool { return conforms(to: UTType(identifier: type)) }
+    public static func == (lhs: UTType, rhs: UTType) -> Bool { return lhs.identifier == rhs.identifier }
+    public func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
 
     // ---- standard types ----
     public static let item = UTType(identifier: "public.item")
@@ -95,27 +162,37 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
     public static let plainText = UTType(identifier: "public.plain-text")
     public static let utf8PlainText = UTType(identifier: "public.utf8-plain-text")
     public static let utf16PlainText = UTType(identifier: "public.utf16-plain-text")
+    public static let utf16ExternalPlainText = UTType(identifier: "public.utf16-external-plain-text")
+    public static let utf8TabSeparatedText = UTType(identifier: "public.utf8-tab-separated-values-text")
+    public static let tabSeparatedText = UTType(identifier: "public.tab-separated-values-text")
     public static let rtf = UTType(identifier: "public.rtf")
+    public static let rtfd = UTType(identifier: "com.apple.rtfd")
     public static let html = UTType(identifier: "public.html")
     public static let xml = UTType(identifier: "public.xml")
     public static let json = UTType(identifier: "public.json")
+    public static let yaml = UTType(identifier: "public.yaml")
     public static let sourceCode = UTType(identifier: "public.source-code")
     public static let swiftSourceCode = UTType(identifier: "public.swift-source")
+    public static let swiftSource = UTType(identifier: "public.swift-source")
     public static let csv = UTType(identifier: "public.comma-separated-values-text")
     public static let propertyList = UTType(identifier: "com.apple.property-list")
     public static let binaryPropertyList = UTType(identifier: "com.apple.binary-property-list")
+    public static let xmlPropertyList = UTType(identifier: "com.apple.xml-property-list")
     public static let url = UTType(identifier: "public.url")
     public static let fileURL = UTType(identifier: "public.file-url")
+    public static let urlBookmarkData = UTType(identifier: "com.apple.bookmark")
     public static let image = UTType(identifier: "public.image")
     public static let png = UTType(identifier: "public.png")
     public static let jpeg = UTType(identifier: "public.jpeg")
     public static let gif = UTType(identifier: "com.compuserve.gif")
     public static let tiff = UTType(identifier: "public.tiff")
     public static let heic = UTType(identifier: "public.heic")
+    public static let webP = UTType(identifier: "org.webmproject.webp")
     public static let bmp = UTType(identifier: "com.microsoft.bmp")
     public static let svg = UTType(identifier: "public.svg-image")
     public static let icns = UTType(identifier: "com.apple.icns")
     public static let pdf = UTType(identifier: "com.adobe.pdf")
+    public static let rawImage = UTType(identifier: "public.camera-raw-image")
     public static let audio = UTType(identifier: "public.audio")
     public static let mp3 = UTType(identifier: "public.mp3")
     public static let wav = UTType(identifier: "com.microsoft.waveform-audio")
@@ -130,6 +207,7 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
     public static let tar = UTType(identifier: "public.tar-archive")
     public static let directory = UTType(identifier: "public.directory")
     public static let folder = UTType(identifier: "public.folder")
+    public static let volume = UTType(identifier: "public.volume")
     public static let application = UTType(identifier: "com.apple.application")
     public static let applicationBundle = UTType(identifier: "com.apple.application-bundle")
     public static let executable = UTType(identifier: "public.executable")
@@ -147,13 +225,17 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
     public static let script = UTType(identifier: "public.script")
     public static let shellScript = UTType(identifier: "public.shell-script")
     public static let pythonScript = UTType(identifier: "public.python-script")
+    public static let rubyScript = UTType(identifier: "public.ruby-script")
     public static let markdown = UTType(identifier: "net.daringfireball.markdown")
     public static let log = UTType(identifier: "public.log")
+    public static let vCard = UTType(identifier: "public.vcard")
     public static let contact = UTType(identifier: "public.vcard")
     public static let calendarEvent = UTType(identifier: "public.calendar-event")
     public static let emailMessage = UTType(identifier: "public.email-message")
     public static let webArchive = UTType(identifier: "com.apple.webarchive")
     public static let epub = UTType(identifier: "org.idpf.epub-container")
+    public static let x509Certificate = UTType(identifier: "public.x509-certificate")
+    public static let pkcs12 = UTType(identifier: "com.apple.pkcs12")
 
     private struct Info { let supers: [String]; let exts: [String]; let mimes: [String]; let desc: String }
     private static let _catalog: [String: Info] = [
@@ -165,26 +247,35 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
         "public.plain-text": Info(supers: ["public.text"], exts: ["txt", "text"], mimes: ["text/plain"], desc: "plain text"),
         "public.utf8-plain-text": Info(supers: ["public.plain-text"], exts: ["txt"], mimes: ["text/plain"], desc: "UTF-8 text"),
         "public.utf16-plain-text": Info(supers: ["public.plain-text"], exts: [], mimes: [], desc: "UTF-16 text"),
+        "public.utf16-external-plain-text": Info(supers: ["public.plain-text"], exts: [], mimes: [], desc: "UTF-16 external text"),
+        "public.utf8-tab-separated-values-text": Info(supers: ["public.tab-separated-values-text"], exts: ["tsv"], mimes: ["text/tab-separated-values"], desc: "TSV"),
+        "public.tab-separated-values-text": Info(supers: ["public.text"], exts: ["tsv"], mimes: ["text/tab-separated-values"], desc: "tab separated text"),
         "public.rtf": Info(supers: ["public.text"], exts: ["rtf"], mimes: ["application/rtf"], desc: "RTF"),
+        "com.apple.rtfd": Info(supers: ["public.composite-content"], exts: ["rtfd"], mimes: [], desc: "RTFD"),
         "public.html": Info(supers: ["public.text"], exts: ["html", "htm"], mimes: ["text/html"], desc: "HTML"),
         "public.xml": Info(supers: ["public.text"], exts: ["xml"], mimes: ["application/xml"], desc: "XML"),
         "public.json": Info(supers: ["public.text"], exts: ["json"], mimes: ["application/json"], desc: "JSON"),
+        "public.yaml": Info(supers: ["public.text"], exts: ["yaml", "yml"], mimes: ["application/yaml"], desc: "YAML"),
         "public.source-code": Info(supers: ["public.text"], exts: ["c", "h", "m"], mimes: [], desc: "source code"),
         "public.swift-source": Info(supers: ["public.source-code"], exts: ["swift"], mimes: [], desc: "Swift source"),
         "public.comma-separated-values-text": Info(supers: ["public.text"], exts: ["csv"], mimes: ["text/csv"], desc: "CSV"),
         "com.apple.property-list": Info(supers: ["public.data"], exts: ["plist"], mimes: [], desc: "property list"),
         "com.apple.binary-property-list": Info(supers: ["com.apple.property-list"], exts: ["plist"], mimes: [], desc: "binary property list"),
+        "com.apple.xml-property-list": Info(supers: ["com.apple.property-list"], exts: ["plist"], mimes: ["application/xml"], desc: "XML property list"),
         "public.url": Info(supers: ["public.data"], exts: [], mimes: [], desc: "URL"),
         "public.file-url": Info(supers: ["public.url"], exts: [], mimes: [], desc: "file URL"),
+        "com.apple.bookmark": Info(supers: ["public.data"], exts: [], mimes: [], desc: "bookmark"),
         "public.image": Info(supers: ["public.data", "public.content"], exts: [], mimes: ["image/*"], desc: "image"),
         "public.png": Info(supers: ["public.image"], exts: ["png"], mimes: ["image/png"], desc: "PNG"),
         "public.jpeg": Info(supers: ["public.image"], exts: ["jpg", "jpeg"], mimes: ["image/jpeg"], desc: "JPEG"),
         "com.compuserve.gif": Info(supers: ["public.image"], exts: ["gif"], mimes: ["image/gif"], desc: "GIF"),
         "public.tiff": Info(supers: ["public.image"], exts: ["tiff", "tif"], mimes: ["image/tiff"], desc: "TIFF"),
         "public.heic": Info(supers: ["public.image"], exts: ["heic"], mimes: ["image/heic"], desc: "HEIC"),
+        "org.webmproject.webp": Info(supers: ["public.image"], exts: ["webp"], mimes: ["image/webp"], desc: "WebP"),
         "com.microsoft.bmp": Info(supers: ["public.image"], exts: ["bmp"], mimes: ["image/bmp"], desc: "BMP"),
         "public.svg-image": Info(supers: ["public.image"], exts: ["svg"], mimes: ["image/svg+xml"], desc: "SVG"),
         "com.apple.icns": Info(supers: ["public.image"], exts: ["icns"], mimes: [], desc: "Apple icon"),
+        "public.camera-raw-image": Info(supers: ["public.image"], exts: [], mimes: [], desc: "raw image"),
         "com.adobe.pdf": Info(supers: ["public.data", "public.composite-content"], exts: ["pdf"], mimes: ["application/pdf"], desc: "PDF"),
         "public.audio": Info(supers: ["public.data", "public.content"], exts: [], mimes: ["audio/*"], desc: "audio"),
         "public.mp3": Info(supers: ["public.audio"], exts: ["mp3"], mimes: ["audio/mpeg"], desc: "MP3"),
@@ -201,6 +292,7 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
         "public.tar-archive": Info(supers: ["public.archive"], exts: ["tar"], mimes: ["application/x-tar"], desc: "tar"),
         "public.directory": Info(supers: ["public.item"], exts: [], mimes: [], desc: "directory"),
         "public.folder": Info(supers: ["public.directory"], exts: [], mimes: [], desc: "folder"),
+        "public.volume": Info(supers: ["public.item"], exts: [], mimes: [], desc: "volume"),
         "com.apple.application": Info(supers: ["public.data"], exts: [], mimes: [], desc: "application"),
         "com.apple.application-bundle": Info(supers: ["com.apple.application", "public.directory"], exts: ["app"], mimes: [], desc: "application bundle"),
         "public.executable": Info(supers: ["public.data"], exts: [], mimes: [], desc: "executable"),
@@ -218,6 +310,7 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
         "public.script": Info(supers: ["public.source-code"], exts: [], mimes: [], desc: "script"),
         "public.shell-script": Info(supers: ["public.script"], exts: ["sh"], mimes: [], desc: "shell script"),
         "public.python-script": Info(supers: ["public.script"], exts: ["py"], mimes: [], desc: "Python script"),
+        "public.ruby-script": Info(supers: ["public.script"], exts: ["rb"], mimes: [], desc: "Ruby script"),
         "net.daringfireball.markdown": Info(supers: ["public.text"], exts: ["md", "markdown"], mimes: ["text/markdown"], desc: "Markdown"),
         "public.log": Info(supers: ["public.text"], exts: ["log"], mimes: [], desc: "log"),
         "public.vcard": Info(supers: ["public.text"], exts: ["vcf"], mimes: ["text/vcard"], desc: "vCard"),
@@ -225,6 +318,8 @@ public struct UTType: Equatable, Hashable, Sendable, Codable {
         "public.email-message": Info(supers: ["public.data", "public.content"], exts: ["eml"], mimes: ["message/rfc822"], desc: "email message"),
         "com.apple.webarchive": Info(supers: ["public.data"], exts: ["webarchive"], mimes: [], desc: "web archive"),
         "org.idpf.epub-container": Info(supers: ["public.archive"], exts: ["epub"], mimes: ["application/epub+zip"], desc: "EPUB"),
+        "public.x509-certificate": Info(supers: ["public.data"], exts: ["cer", "crt", "der"], mimes: ["application/x-x509-ca-cert"], desc: "X.509 certificate"),
+        "com.apple.pkcs12": Info(supers: ["public.data"], exts: ["p12", "pfx"], mimes: [], desc: "PKCS#12"),
     ]
 }
 

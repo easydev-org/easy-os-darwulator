@@ -1,11 +1,10 @@
 @_exported import Foundation
 
-
 // =====================================================================
 // OSLog — self-contained Logger / OSLog / OSLogMessage implementation.
-// Messages are formatted and stored in an in-process log store (and
-// mirrored to stderr when DW_OSLOG_STDERR is set) so tests can assert on
-// them deterministically.
+// Messages are formatted and stored in an in-process log store (mirrored to
+// stderr when DW_OSLOG_STDERR is set) so tests can assert on them
+// deterministically.  Declarations follow the Apple macOS 26 SDK surface.
 // =====================================================================
 
 public enum OSLogType: Int, CaseIterable {
@@ -67,19 +66,80 @@ public struct OSLog: Equatable, Hashable, Sendable {
     public static let disabled = OSLog(subsystem: "", category: "")
 }
 
-public struct OSLogEntry {
-    public let timestamp: Double
-    public let subsystem: String
-    public let category: String
-    public let type: OSLogType
-    public let message: String
+/// One log entry.  Apple models this as a class hierarchy (OSLogEntry base,
+/// OSLogEntryLog for Logger output); here a single class covers both.
+public class OSLogEntry: NSObject {
+    public enum StoreCategory: Int {
+        case undefined = 0
+        case metadata = 1
+        case loss = 2
+        case formation = 3
+    }
+    public var timestamp: Double
+    public var subsystem: String
+    public var category: String
+    public var type: OSLogType
+    public var message: String
+    public var composedMessage: String { return message }
+    public var date: Date { return Date(timeIntervalSince1970: timestamp) }
+    public var storeCategory: StoreCategory { return .undefined }
+    public init(timestamp: Double, subsystem: String, category: String, type: OSLogType, message: String) {
+        self.timestamp = timestamp
+        self.subsystem = subsystem
+        self.category = category
+        self.type = type
+        self.message = message
+        super.init()
+    }
+}
+
+public final class OSLogEntryLog: OSLogEntry {
+    public enum Level: Int {
+        case undefined = 0
+        case debug = 1
+        case info = 2
+        case notice = 3
+        case error = 4
+        case fault = 5
+    }
+    public var level: Level {
+        switch type {
+        case .debug: return .debug
+        case .info: return .info
+        case .default: return .notice
+        case .error: return .error
+        case .fault: return .fault
+        }
+    }
+}
+
+public class OSLogPosition: NSObject {
+    public var date: Date
+    public init(date: Date = Date()) { self.date = date; super.init() }
+}
+
+public class OSLogEnumerator: NSObject {
+    public struct Options: OptionSet {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let reverse = Options(rawValue: 1 << 0)
+        public static let includeSignposts = Options(rawValue: 1 << 1)
+        public static let includeInfo = Options(rawValue: 1 << 2)
+        public static let includeDebug = Options(rawValue: 1 << 3)
+    }
 }
 
 public final class OSLogStore {
+    public enum Scope: Int { case currentProcessIdentifier = 0, system = 1 }
+    public typealias Options = OSLogEnumerator.Options
     public static let shared = OSLogStore()
     private var entries: [OSLogEntry] = []
     private let lock = NSLock()
     public init() {}
+    public class func local() throws -> Self { return shared as! Self }
+    public convenience init(scope: Scope) throws { self.init() }
+    public convenience init(url: URL) throws { self.init() }
+    public convenience init(URL url: URL) throws { self.init() }
     public func append(_ entry: OSLogEntry) {
         lock.lock(); entries.append(entry); lock.unlock()
     }
@@ -93,6 +153,14 @@ public final class OSLogStore {
     public func messages(for log: OSLog) -> [String] { return entries(for: log).map { $0.message } }
     public func clear() { lock.lock(); entries.removeAll(); lock.unlock() }
     public func count() -> Int { return allEntries.count }
+    public func getEntries(with options: OSLogEnumerator.Options = [], at position: OSLogPosition? = nil, matching predicate: NSPredicate? = nil) throws -> AnySequence<OSLogEntry> {
+        var out = allEntries
+        if options.contains(.reverse) { out.reverse() }
+        return AnySequence(out)
+    }
+    public func position(date: Date) -> OSLogPosition { return OSLogPosition(date: date) }
+    public func position(timeIntervalSinceEnd seconds: TimeInterval) -> OSLogPosition { return OSLogPosition(date: Date(timeIntervalSinceNow: -seconds)) }
+    public func position(timeIntervalSinceLatestBoot seconds: TimeInterval) -> OSLogPosition { return OSLogPosition(date: Date(timeIntervalSinceNow: -seconds)) }
 }
 
 private let _oslogStart = Date().timeIntervalSince1970
