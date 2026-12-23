@@ -12,9 +12,30 @@ FND_DIR="$ROOT/swift/Foundation"
 OUT="$ROOT/swift/build_ui"
 mkdir -p "$OUT"
 
+install_name_for() {
+  case "$1" in
+    Foundation) echo "/usr/lib/swift/libswiftFoundation.dylib" ;;
+    ObjectiveC) echo "/usr/lib/swift/libswiftObjectiveC.dylib" ;;
+    Combine) echo "/System/Library/Frameworks/Combine.framework/Versions/A/Combine" ;;
+    Dispatch) echo "/usr/lib/swift/libswiftDispatch.dylib" ;;
+    Observation) echo "/usr/lib/swift/libswiftObservation.dylib" ;;
+    CoreGraphics) echo "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics" ;;
+    QuartzCore) echo "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore" ;;
+    AppKit) echo "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit" ;;
+    SwiftUI) echo "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI" ;;
+    Metal) echo "/System/Library/Frameworks/Metal.framework/Versions/A/Metal" ;;
+    CoreText) echo "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText" ;;
+    OSLog) echo "/System/Library/Frameworks/OSLog.framework/Versions/A/OSLog" ;;
+    UniformTypeIdentifiers) echo "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers" ;;
+    UserNotifications) echo "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications" ;;
+    *) echo "@rpath/lib$1.dylib" ;;
+  esac
+}
+
 build_mod() {
   name="$1"; dir="$2"; shift 2
   echo "[ui] building $name"
+  IN="$(install_name_for "$name")"
   # -enable-library-evolution: emit protocol requirement descriptors (Tq
   # symbols) and resilient metadata for the Apple-ABI SwiftUI facade
   # (SwiftUICore/SwiftUI are library-evolution modules upstream).
@@ -27,7 +48,7 @@ build_mod() {
     -emit-object -emit-module -emit-module-path "$dir/$name.swiftmodule" \
     -module-name "$name" -o "$OUT/$name.o" "$dir"/*.swift
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
-    -dylib -install_name @rpath/lib$name.dylib -o "$dir/lib$name.dylib" \
+    -dylib -install_name "$IN" -o "$dir/lib$name.dylib" \
     "$OUT/$name.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
     -L "$ROOT/swift/Combine" -L "$ROOT/swift/Observation" \
     -lSystem -lswiftCore -lObjectiveC $FND_LIB $LINK_EXTRA
@@ -47,9 +68,10 @@ build_mod Observation "$ROOT/swift/Observation"
 build_mod CoreGraphics "$ROOT/swift/CoreGraphics"
 build_mod QuartzCore "$ROOT/swift/QuartzCore"
 build_mod AppKit "$ROOT/swift/AppKit"
+build_mod CoreText "$ROOT/swift/CoreText"
 LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib -needed_library $ROOT/swift/Combine/libCombine.dylib -needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/AppKit/libAppKit.dylib"
 build_mod SwiftUI "$ROOT/swift/SwiftUI"
-/usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name @rpath/libSwiftUI.dylib -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -needed_library "$ROOT/swift/Combine/libCombine.dylib" -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
+/usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name "$(install_name_for SwiftUI)" -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -needed_library "$ROOT/swift/Combine/libCombine.dylib" -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
 LINK_EXTRA=""
 build_mod Metal "$ROOT/swift/Metal"
 echo "[ui] built"

@@ -42,6 +42,14 @@ pub trait Host {
     fn find_lib_with_dirs(&self, name: &str, _dirs: &[String]) -> Option<String> { self.find_lib(name) }
 }
 
+/// Canonical identity of a dependency for the `seen` set: an Apple framework
+/// or Swift-overlay install name maps to the same key as our same-named
+/// dylib, so a library reached via a system path and via @rpath is loaded once.
+fn dep_key(dep: &str) -> String {
+    if let Some(a) = framework_alias(dep) { return a.to_string(); }
+    base_name(dep)
+}
+
 fn base_name(name: &str) -> String {
     Path::new(name).file_name().and_then(|s| s.to_str()).unwrap_or(name).to_string()
 }
@@ -133,6 +141,7 @@ pub fn framework_alias(name: &str) -> Option<&'static str> {
         let base = base.strip_prefix("macosx/").unwrap_or(base);
         let map: &[(&str, &str)] = &[
             ("libswiftFoundation.dylib", "libFoundation.dylib"),
+            ("libswiftObservation.dylib", "libObservation.dylib"),
             ("libswiftDispatch.dylib", "libDispatch.dylib"),
             ("libswiftObjectiveC.dylib", "libObjectiveC.dylib"),
             ("libswiftMetal.dylib", "libMetal.dylib"),
@@ -430,8 +439,8 @@ fn load_dylibs_inner(
         for (i, dep) in m.dylibs.iter().enumerate() {
             if h.is_host_lib(dep) { continue; }
             let weak = m.dylib_flags.get(i).map(|f| f.0).unwrap_or(false);
-            let dkey = base_name(dep);
-            if seen.contains(&dkey) { continue; }
+            let dkey = dep_key(dep);
+            if seen.contains(&dkey) || dkey == key { continue; }
             let dpath = match resolve_lib(h, dep, &loader_dir, &my_rpaths) {
                 Some(p) => p,
                 None if weak => continue, // weak dylib missing: bind to 0
@@ -473,7 +482,7 @@ fn load_dylibs_inner(
         for (exported, ordinal, imported) in reexports {
             if ordinal >= 1 && ordinal <= m.dylibs.len() {
                 let dep = &m.dylibs[ordinal - 1];
-                let dkey = base_name(dep);
+                let dkey = dep_key(dep);
                 if let Some(dep_lib) = libs.iter().find(|l| l.path == dkey) {
                     if let Some(&addr) = dep_lib.exports.get(&imported).or_else(|| dep_lib.exports.get(imported.trim_start_matches('_'))) {
                         exports.insert(exported, addr);
@@ -502,7 +511,7 @@ fn load_dylibs_inner(
         for (i, dep) in mm.dylibs.iter().enumerate() {
             if h.is_host_lib(dep) { continue; }
             let weak = mm.dylib_flags.get(i).map(|f| f.0).unwrap_or(false);
-            let dkey = base_name(dep);
+            let dkey = dep_key(dep);
             if seen.contains(&dkey) { continue; }
             let dpath = match resolve_lib(h, dep, &loader_dir, &main_rpaths) {
                 Some(p) => p,

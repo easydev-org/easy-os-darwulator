@@ -28,7 +28,7 @@ mkdir -p "$OUT"
   -emit-object -emit-module -emit-module-path "$OBJ_DIR/ObjectiveC.swiftmodule" \
   -module-name ObjectiveC -o "$OUT/ObjectiveC.o" "$OBJ_DIR/ObjectiveC.swift"
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
-  -dylib -install_name @rpath/libObjectiveC.dylib -o "$OBJ_DIR/libObjectiveC.dylib" \
+  -dylib -install_name /usr/lib/swift/libswiftObjectiveC.dylib -o "$OBJ_DIR/libObjectiveC.dylib" \
   "$OUT/ObjectiveC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -lSystem -lswiftCore
 cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule" 2>/dev/null || true
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
@@ -37,7 +37,7 @@ cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule
   -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" "$HERE/FoundationP21.swift" "$HERE/FoundationP22.swift" "$HERE/FoundationP22RunLoop.swift" \
   "$HERE"/vendor/*.swift
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
-  -dylib -install_name @rpath/libFoundation.dylib -o "$HERE/libFoundation.dylib" \
+  -dylib -install_name /usr/lib/swift/libswiftFoundation.dylib -o "$HERE/libFoundation.dylib" \
   "$OUT/Foundation.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -L "$HERE/../Combine" -needed_library "$HERE/../Combine/libCombine.dylib" -lSystem -lswiftCore -lObjectiveC
 cp "$OUT/Foundation.swiftmodule" "$HERE/Foundation.swiftmodule"
 echo "built $HERE/libFoundation.dylib"

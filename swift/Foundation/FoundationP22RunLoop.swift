@@ -248,7 +248,7 @@ public struct _TimerPublisher: Combine.Publisher {
     public func receive<S: Subscriber>(subscriber: S) where S.Input == Date, S.Failure == Never {
         let box = _RunLoopRepeatBox()
         subscriber.receive(subscription: _TimerSub(box: box))
-        let intervalNs = UInt64(max(1_000_000.0, interval * 1_000_000_000.0))
+        let intervalNs = UInt64(Swift.max(1_000_000.0, interval * 1_000_000_000.0))
         var fire: (() -> Void)?
         fire = {
             if box.cancelled { return }
