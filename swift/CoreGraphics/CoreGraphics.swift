@@ -219,6 +219,7 @@ public class CGContext: NSObject {
 
     private func emit(_ name: String, _ args: [CGFloat], _ label: String = "") {
         ops.append(CGContextOp(name: name, args: args, label: label))
+        _rasterBuf = nil
     }
 
     public func saveGState() { gstack.append([fillColor, strokeColor]); emit("saveGState", []) }

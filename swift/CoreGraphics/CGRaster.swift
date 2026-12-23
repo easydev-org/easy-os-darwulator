@@ -237,6 +237,15 @@ public final class _CGRaster {
         let a = max(0, min(1, c.a * alphaMul))
         if a <= 0 { return }
         let i = (y * width + x) * 4
+        // Fast path: fully opaque source in normal blend mode -> store source
+        // colour (bit-identical to the general formula with a == 1).
+        if a >= 1.0 && _blendMode == 0 {
+            pixels[i] = UInt8(max(0, min(255, Int((c.r * 255).rounded()))))
+            pixels[i + 1] = UInt8(max(0, min(255, Int((c.g * 255).rounded()))))
+            pixels[i + 2] = UInt8(max(0, min(255, Int((c.b * 255).rounded()))))
+            pixels[i + 3] = 255
+            return
+        }
         let dr = Double(pixels[i]) / 255.0, dg = Double(pixels[i + 1]) / 255.0
         let db = Double(pixels[i + 2]) / 255.0, da = Double(pixels[i + 3]) / 255.0
         // Separable blend functions B(cb, cs) per W3C compositing spec.
@@ -404,13 +413,25 @@ public final class _CGRaster {
         let x0 = _rFloor(xa), x1 = _rCeil(xb)
         var x = Int(x0)
         let end = Int(x1)
+        let opaque = c.a * alpha >= 1.0 && _blendMode == 0 && _activeClipPath == nil && y >= 0 && y < height
+        let pr = UInt8(max(0, min(255, Int((c.r * 255).rounded()))))
+        let pg = UInt8(max(0, min(255, Int((c.g * 255).rounded()))))
+        let pb = UInt8(max(0, min(255, Int((c.b * 255).rounded()))))
+        let rowBase = y * width
         while x < end {
             let l = max(xa, Double(x)), r = min(xb, Double(x) + 1)
             let cov = r - l
             if cov > 0 {
                 var px = x
                 if let cl = clip { if Double(px) < Double(cl.minX) || Double(px) >= Double(cl.maxX) { x += 1; continue } }
-                if px >= 0 && px < width { blend(px, y, c, alpha * cov) }
+                if px >= 0 && px < width {
+                    if opaque && cov >= 1.0 {
+                        let i = (rowBase + px) * 4
+                        pixels[i] = pr; pixels[i + 1] = pg; pixels[i + 2] = pb; pixels[i + 3] = 255
+                    } else {
+                        blend(px, y, c, alpha * cov)
+                    }
+                }
                 _ = px
             }
             x += 1
@@ -1304,7 +1325,9 @@ extension CGContext {
         if let b = _rasterBuf, b.count == width * height * 4 { return b }
         let r = _CGRaster(width: width, height: height)
         r.render(ops: ops)
-        return r.rgbaBytes()
+        let b = r.rgbaBytes()
+        _rasterBuf = b
+        return b
     }
 
     /// Rasterize into XRGB8888 (little-endian B,G,R,0xFF) for fbdev.
@@ -1317,13 +1340,9 @@ extension CGContext {
     /// Pixel readback from the rasterized command list.
     public func rasterPixel(x: Int, y: Int) -> (r: UInt8, g: UInt8, b: UInt8, a: UInt8) {
         if x < 0 || y < 0 || x >= width || y >= height { return (0, 0, 0, 0) }
-        if let b = _rasterBuf, b.count == width * height * 4 {
-            let i = (y * width + x) * 4
-            return (b[i], b[i + 1], b[i + 2], b[i + 3])
-        }
-        let r = _CGRaster(width: width, height: height)
-        r.render(ops: ops)
-        return r.pixel(x: x, y: y)
+        let b = _rasterBuffer()
+        let i = (y * width + x) * 4
+        return (b[i], b[i + 1], b[i + 2], b[i + 3])
     }
 }
 

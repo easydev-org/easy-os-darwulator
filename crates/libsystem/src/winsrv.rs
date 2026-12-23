@@ -1105,12 +1105,38 @@ pub extern "C" fn dw_ws_event_pop(out: *mut i64) -> i32 {
 
 // ---- compositor ----
 
+#[inline]
 fn blend_px(dst: &mut [u8], i: usize, r: f64, g: f64, b: f64, a: f64) {
     let ia = a.clamp(0.0, 1.0);
+    // Opaque source: the general formula reduces to a direct store (oa == 1,
+    // rr == r), so keep the exact same rounding without any blending math.
+    if ia >= 1.0 {
+        dst[i] = (r * 255.0).round().clamp(0.0, 255.0) as u8;
+        dst[i + 1] = (g * 255.0).round().clamp(0.0, 255.0) as u8;
+        dst[i + 2] = (b * 255.0).round().clamp(0.0, 255.0) as u8;
+        dst[i + 3] = 255;
+        return;
+    }
+    if ia <= 0.0 {
+        return;
+    }
     let dr = dst[i] as f64 / 255.0;
     let dg = dst[i + 1] as f64 / 255.0;
     let db = dst[i + 2] as f64 / 255.0;
     let da = dst[i + 3] as f64 / 255.0;
+    // Opaque destination (the common case: everything is composited over the
+    // desktop background): oa == 1, so skip the division by oa.
+    if dst[i + 3] == 255 {
+        let inv = 1.0 - ia;
+        let rr = r * ia + dr * inv;
+        let gg = g * ia + dg * inv;
+        let bb = b * ia + db * inv;
+        dst[i] = (rr * 255.0).round().clamp(0.0, 255.0) as u8;
+        dst[i + 1] = (gg * 255.0).round().clamp(0.0, 255.0) as u8;
+        dst[i + 2] = (bb * 255.0).round().clamp(0.0, 255.0) as u8;
+        dst[i + 3] = 255;
+        return;
+    }
     let oa = ia + da * (1.0 - ia);
     let rr = if oa > 0.0 { (r * ia + dr * da * (1.0 - ia)) / oa } else { 0.0 };
     let gg = if oa > 0.0 { (g * ia + dg * da * (1.0 - ia)) / oa } else { 0.0 };
@@ -1126,10 +1152,26 @@ fn fill_rect(buf: &mut [u8], sw: usize, sh: usize, x: i32, y: i32, w: i32, h: i3
     let y0 = y.max(0) as usize;
     let x1 = ((x + w).max(0) as usize).min(sw);
     let y1 = ((y + h).max(0) as usize).min(sh);
+    if x0 >= x1 || y0 >= y1 {
+        return;
+    }
+    if a.clamp(0.0, 1.0) >= 1.0 {
+        let pr = (r * 255.0).round().clamp(0.0, 255.0) as u8;
+        let pg = (g * 255.0).round().clamp(0.0, 255.0) as u8;
+        let pb = (b * 255.0).round().clamp(0.0, 255.0) as u8;
+        for yy in y0..y1 {
+            let row = &mut buf[yy * sw * 4..(yy + 1) * sw * 4];
+            for xx in x0..x1 {
+                let i = xx * 4;
+                row[i] = pr; row[i + 1] = pg; row[i + 2] = pb; row[i + 3] = 255;
+            }
+        }
+        return;
+    }
     for yy in y0..y1 {
+        let row_off = yy * sw * 4;
         for xx in x0..x1 {
-            let i = (yy * sw + xx) * 4;
-            blend_px(buf, i, r, g, b, a);
+            blend_px(buf, row_off + xx * 4, r, g, b, a);
         }
     }
 }
@@ -1190,18 +1232,17 @@ pub extern "C" fn dw_ws_composite(out: *mut u8, out_len: usize, w: i32, h: i32) 
         return need as i32;
     }
     let mut buf = vec![0u8; need];
-    // Desktop gradient background (blue-ish).
+    // Desktop gradient background (blue-ish): constant per row, so compute the
+    // row colour once and replicate it.
     for y in 0..hh {
         let t = y as f64 / hh.max(1) as f64;
-        let r = 0.12 + 0.10 * t;
-        let g = 0.22 + 0.12 * t;
-        let b = 0.42 + 0.16 * t;
+        let r = (0.12 + 0.10 * t) * 255.0;
+        let g = (0.22 + 0.12 * t) * 255.0;
+        let b = (0.42 + 0.16 * t) * 255.0;
+        let px = [r as u8, g as u8, b as u8, 255u8];
+        let row = &mut buf[y * ww * 4..(y + 1) * ww * 4];
         for x in 0..ww {
-            let i = (y * ww + x) * 4;
-            buf[i] = (r * 255.0) as u8;
-            buf[i + 1] = (g * 255.0) as u8;
-            buf[i + 2] = (b * 255.0) as u8;
-            buf[i + 3] = 255;
+            row[x * 4..x * 4 + 4].copy_from_slice(&px);
         }
     }
     let s = match st().lock() {
@@ -1251,12 +1292,21 @@ pub extern "C" fn dw_ws_composite(out: *mut u8, out_len: usize, w: i32, h: i32) 
                     let sy = sy.clamp(0, win.pix_h - 1);
                     let si = ((sy * win.pix_w + sx) * 4) as usize;
                     if si + 3 < win.pixels.len() {
-                        let a = win.pixels[si + 3] as f64 / 255.0;
-                        let r = win.pixels[si] as f64 / 255.0;
-                        let g = win.pixels[si + 1] as f64 / 255.0;
-                        let b = win.pixels[si + 2] as f64 / 255.0;
                         let di = (((content_y + yy) as usize).min(hh - 1) * ww + ((x + xx).max(0) as usize).min(ww - 1)) * 4;
-                        blend_px(&mut buf, di, r, g, b, a);
+                        let pa = win.pixels[si + 3];
+                        if pa == 255 {
+                            // opaque content pixel: direct store (same as blend with a=1)
+                            buf[di] = win.pixels[si];
+                            buf[di + 1] = win.pixels[si + 1];
+                            buf[di + 2] = win.pixels[si + 2];
+                            buf[di + 3] = 255;
+                        } else {
+                            let a = pa as f64 / 255.0;
+                            let r = win.pixels[si] as f64 / 255.0;
+                            let g = win.pixels[si + 1] as f64 / 255.0;
+                            let b = win.pixels[si + 2] as f64 / 255.0;
+                            blend_px(&mut buf, di, r, g, b, a);
+                        }
                     }
                 }
             }
@@ -1323,7 +1373,10 @@ pub extern "C" fn dw_ws_composite(out: *mut u8, out_len: usize, w: i32, h: i32) 
         fill_rect(&mut buf, ww, hh, cx + 1, cy + 2, 5, 4, 0.0, 0.0, 0.0, 0.6);
     }
     drop(s);
-    unsafe { std::ptr::copy_nonoverlapping(buf.as_ptr(), out, need); }
+    unsafe {
+        let dst = core::slice::from_raw_parts_mut(out, need);
+        dst.copy_from_slice(&buf);
+    }
     need as i32
 }
 

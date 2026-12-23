@@ -1524,3 +1524,71 @@ verifiable at every step.
   here; no automated `swiftinterface` signature parser (uses symbol graphs).
 - Fuzz corpus is deterministic (33 samples), not coverage-guided; no dylib
   graph fuzzing beyond the single-image corpus.
+
+## P24 — Performance, robustness, docs (DONE, core)
+
+### P24.1 Rendering performance (`swift/CoreGraphics`, `crates/libsystem/src/winsrv.rs`)
+- `CGContext.rasterize()` now caches the rasterized RGBA buffer on the context
+  (`_rasterBuf`); `emit()` invalidates it whenever a new op is recorded, so
+  repeated readback is free (cache hit 0.00 ms) and text/glyph draws that
+  update the shared buffer stay coherent.
+- `_CGRaster.blend` fast path for fully opaque sources in normal blend mode
+  (direct store, bit-identical to the general formula with a == 1);
+  `fillSpanAA` writes opaque full-coverage interior pixels directly.
+- Window-server compositor: opaque `blend_px` direct store, opaque-destination
+  fast path (no division by oa), span fill for opaque `fill_rect`, per-row
+  desktop gradient replication, direct store for opaque window content pixels,
+  `copy_from_slice` for the final scene copy.
+- Measured (`tests/perf/run.sh`, host): build 0.12 ms, layout+record 0.56 ms,
+  rasterize 5.7 ms, cache hit 0.00 ms, 1024x768 two-window composite 5.1 ms,
+  text draw 0.002 ms — all within the 16 ms frame budget.  Framebuffer
+  dirty-rect swap writes only the dirty rows (6400 bytes vs 112000 full).
+
+### P24.2 Robustness / diagnostics (`crates/objc`, `crates/loader`, `crates/dyld`)
+- Swift assertion diagnostics: `dw_assertion_failure` now decodes the Swift
+  `_assertionFailure` ABI (prefix StaticString, message StaticString, file
+  StaticString + line on the stack) and prints
+  `Fatal error: <msg>\n  in file <file>:<line>` to stderr before aborting.
+- ObjC live-object tracking hooks: `dw_objc_live_count()` /
+  `dw_objc_live_reset()` expose the allocator's tracked object set; the test
+  verifies alloc=2 → release 1 → 0.
+- NSZombie-style debugging: `DW_OBJC_ZOMBIE=1` poisons the isa of deallocated
+  ObjC objects (`0xdead0b1e`); a later message send reports
+  `[objc] message sent to deallocated object (zombie): <sel>` instead of
+  crashing in freed memory.
+- Loader/dyld hardening from P23 fuzz corpus is in place (segment/chained-fixup
+  range checks, panic guards).
+
+### P24.3 Documentation
+- `docs/COMPATIBILITY.md`: compatibility matrix (area × status DONE/PARTIAL ×
+  test) covering loader/dyld, libSystem/BSD/Mach, Foundation, system framework
+  modules, graphics/UI/Metal, window server, and an honest "known gaps" list
+  (Apple SDK coverage 7.5%, 551 recorded declaration drifts, no live macOS
+  oracle, HTTPS/TLS, Mach IPC, Combine schedulers, MSL→SPIR-V, easyos
+  no-Vulkan/no-AF_INET).
+- `docs/DEVELOPER_GUIDE.md`: architecture, layout, build commands, writing and
+  compiling darwulator apps, environment variables, porting macOS apps,
+  running host/easyos tests, adding framework classes, easyos ring-3
+  darwinserver notes.
+- `docs/ABI_NOTES.md`: Mach-O fixup details, dependency/rpath resolution,
+  ObjC runtime ABI + debug hooks, Swift ABI/vtable stability rules,
+  `ObjectiveC/objc.h` minimalism, public surface gates (ABI baseline, Apple
+  conformance baseline, symbol-leak gate), easyos ring-3 ABI.
+
+### P24.4 Tests (DONE)
+- `tests/perf/perf.swift` + `robust.m` + `assert.swift` + `run.sh` →
+  `PHASE24_PERF_ROBUST_PASS`: render/raster/cache/composite/text budgets,
+  framebuffer dirty-rect swap, ObjC live count, zombie message, Swift
+  assertion diagnostic (host + easyos `matrix.sh perf`, timings normalized
+  for guest/host comparison).
+- Host: 70/70. `EASYOS_TESTS=1`: 73/73 (matrix 53/53 incl. `perf`,
+  ring3 PASS, desktop_fb PASS). ABI baseline regenerated (20364 symbols).
+
+### P24 remaining
+- Performance numbers are host-only (easyos guest timings differ and are not
+  budget-gated); no glyph atlas or dirty-rect tracking inside the SwiftUI
+  renderer/CGContext (only the framebuffer has dirty rects); no memory budget
+  enforcement beyond `ulimit -v` in host runs; no automated leak checker for
+  CF objects (only the ObjC alloc table hook).
+- Documentation compatibility matrix is manual; the Apple surface conformance
+  numbers remain the machine-checked source of truth.

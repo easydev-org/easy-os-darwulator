@@ -327,6 +327,23 @@ pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize
 #[no_mangle]
 pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
     unsafe {
+        if (start as usize) == ZOMBIE_ISA {
+            let pfx = b"[objc] message sent to deallocated object (zombie): ";
+            let mut msg = [0u8; 160];
+            msg[..pfx.len()].copy_from_slice(pfx);
+            let mut n = pfx.len();
+            let mut i = 0usize;
+            while i < 80 {
+                let c = *sel.add(i);
+                if c == 0 || n >= msg.len() - 1 { break; }
+                msg[n] = c; n += 1; i += 1;
+            }
+            msg[n] = b'\n'; n += 1;
+            unsafe extern "C" { fn write(fd: i32, buf: *const u8, len: usize) -> isize; }
+            write(2, msg.as_ptr(), n);
+            unsafe extern "C" { fn abort() -> !; }
+            abort();
+        }
         if let Some(imp) = lookup_method(start, sel) { return imp; }
         if std::env::var("DW_OBJC_DEBUG").is_ok() {
             let c = (start as usize & !7usize) as *const Class;
@@ -484,6 +501,32 @@ fn alloc_is_tracked(obj: *mut u8) -> bool {
     if let Ok(t) = alloc_table().lock() { t.contains(&(obj as usize)) } else { false }
 }
 
+/// Number of live ObjC-allocated objects (tracked through objc_allocWithZone
+/// and released through objc_release).  Used by the leak-check tests/hooks.
+#[no_mangle]
+pub extern "C" fn dw_objc_live_count() -> u64 {
+    if let Ok(t) = alloc_table().lock() { t.len() as u64 } else { 0 }
+}
+
+/// Reset the allocator's bookkeeping (test hook; does not free memory).
+#[no_mangle]
+pub extern "C" fn dw_objc_live_reset() {
+    if let Ok(mut t) = alloc_table().lock() { t.clear(); }
+}
+
+/// 1 when NSZombie-style debugging is enabled (DW_OBJC_ZOMBIE=1).  In zombie
+/// mode a deallocated ObjC object is not freed: its isa is replaced with a
+/// marker so a later message send reports "message sent to deallocated
+/// object" instead of crashing in freed memory.
+fn zombie_enabled() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("DW_OBJC_ZOMBIE").map(|v| v == "1").unwrap_or(false))
+}
+
+/// Address marker written into a zombie object's isa slot (low bit set so
+/// objc_lookup reports it as a deallocated object).
+const ZOMBIE_ISA: usize = 0xdead_0b1e;
+
 fn is_swift_cls(cls: *const Class) -> bool {
     if cls.is_null() { return false; }
     unsafe { ((*cls).data as usize & 2) != 0 }
@@ -515,6 +558,13 @@ pub extern "C" fn objc_release(obj: *mut u8) {
                 return;
             }
             alloc_untrack(obj);
+            if zombie_enabled() {
+                // NSZombie: keep the allocation and poison the isa so a later
+                // message send is reported as "message sent to deallocated
+                // object" by dw_objc_lookup.
+                *(obj as *mut usize) = ZOMBIE_ISA;
+                return;
+            }
             *(obj as *mut usize) = 0;
             free(obj.sub(8));
         } else {
@@ -929,9 +979,65 @@ unsafe fn init_bowv() {
 
 /// Stub for Swift's fatal assertion path (never reached in passing tests).
 #[no_mangle]
-pub extern "C" fn dw_assertion_failure() -> ! {
-    unsafe extern "C" { fn abort() -> !; }
-    unsafe { abort() }
+pub extern "C" fn dw_assertion_failure(
+    prefix_ptr: *const u8,
+    prefix_len: usize,
+    _prefix_flags: usize,
+    msg_ptr: *const u8,
+    msg_len: usize,
+    _msg_flags: usize,
+    file_ptr: *const u8,
+    file_len: usize,
+    _file_flags: usize,
+    line: usize,
+    _flags: usize,
+) -> ! {
+    // Swift's _assertionFailure(_:_:file:line:flags:) ABI (x86_64):
+    //   rdi/rsi/rdx = prefix StaticString ("Fatal error")
+    //   rcx/r8/r9   = message StaticString
+    //   stack       = file StaticString (ptr,len,flags), line, flags
+    // Print a readable diagnostic before aborting so crashes are actionable
+    // without a debugger.
+    unsafe extern "C" {
+        fn write(fd: i32, buf: *const u8, len: usize) -> isize;
+        fn abort() -> !;
+    }
+    unsafe {
+        if !prefix_ptr.is_null() && prefix_len > 0 {
+            write(2, prefix_ptr, prefix_len);
+        } else {
+            let p = b"Fatal error";
+            write(2, p.as_ptr(), p.len());
+        }
+        let sep = b": ";
+        write(2, sep.as_ptr(), sep.len());
+        if !msg_ptr.is_null() && msg_len > 0 {
+            write(2, msg_ptr, msg_len);
+        } else {
+            let e = b"assertion failed";
+            write(2, e.as_ptr(), e.len());
+        }
+        if !file_ptr.is_null() && file_len > 0 {
+            let sp = b"\n  in file ";
+            write(2, sp.as_ptr(), sp.len());
+            write(2, file_ptr, file_len);
+            let mut lb = [0u8; 32];
+            let mut n = 0usize;
+            lb[n] = b':'; n += 1;
+            let mut v = line;
+            let mut tmp = [0u8; 20];
+            let mut tn = 0usize;
+            if v == 0 { tmp[0] = b'0'; tn = 1; }
+            while v > 0 { tmp[tn] = b'0' + (v % 10) as u8; tn += 1; v /= 10; }
+            while tn > 0 { tn -= 1; lb[n] = tmp[tn]; n += 1; }
+            lb[n] = b'\n'; n += 1;
+            write(2, lb.as_ptr(), n);
+        } else {
+            let nl = b"\n";
+            write(2, nl.as_ptr(), 1);
+        }
+        abort()
+    }
 }
 
 // ---- objc_msgSend (x86_64 asm) -------------------------------------------
@@ -1350,6 +1456,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_retainBlock", objc_retainBlock as *const () as usize),
         ("_objc_getClass", objc_getClass as *const () as usize),
         ("_objc_lookUpClass", objc_lookUpClass as *const () as usize),
+        ("dw_objc_live_count", dw_objc_live_count as *const () as usize),
+        ("dw_objc_live_reset", dw_objc_live_reset as *const () as usize),
         ("_NSClassFromString", NSClassFromString as *const () as usize),
         ("_NSStringFromClass", NSStringFromClass as *const () as usize),
         ("dw_objc_register_class", dw_objc_register_class as *const () as usize),
