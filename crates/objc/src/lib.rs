@@ -719,6 +719,24 @@ pub extern "C" fn objc_getClass(name: *const u8) -> *const Class {
 #[no_mangle]
 pub extern "C" fn objc_lookUpClass(name: *const u8) -> *const Class { objc_getClass(name) }
 
+/// Foundation's `NSClassFromString`: look up a class by name (Darwin exports
+/// the un-underscored C symbol from libobjc/libSystem).
+#[no_mangle]
+pub extern "C" fn NSClassFromString(name: *const u8) -> *const Class {
+    objc_getClass(name)
+}
+
+/// Foundation's `NSStringFromClass`: return the class's C name.
+#[no_mangle]
+pub extern "C" fn NSStringFromClass(cls: *const Class) -> *const u8 {
+    if cls.is_null() { return b"nil\0".as_ptr(); }
+    unsafe {
+        let data = (*((cls as *const u8).add(32) as *const u64) as usize) & !7usize;
+        if data < 0x10000 { return b"nil\0".as_ptr(); }
+        *((data + 0x18) as *const u64) as *const u8
+    }
+}
+
 /// Helper for tests / bridging: look up a class by C-string name and return
 /// its class_ro name pointer (NULL when unknown).
 #[no_mangle]
@@ -1332,6 +1350,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_retainBlock", objc_retainBlock as *const () as usize),
         ("_objc_getClass", objc_getClass as *const () as usize),
         ("_objc_lookUpClass", objc_lookUpClass as *const () as usize),
+        ("_NSClassFromString", NSClassFromString as *const () as usize),
+        ("_NSStringFromClass", NSStringFromClass as *const () as usize),
         ("dw_objc_register_class", dw_objc_register_class as *const () as usize),
         ("dw_objc_class_name_by_name", dw_objc_class_name_by_name as *const () as usize),
         ("dw_objc_msg0", dw_objc_msg0 as *const () as usize),

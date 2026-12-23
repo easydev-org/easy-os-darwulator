@@ -16,6 +16,7 @@ pub const LC_DYLD_CHAINED_FIXUPS: u32 = 0x8000_0034;
 pub const LC_LOAD_DYLIB: u32 = 0x0c;
 pub const LC_LOAD_WEAK_DYLIB: u32 = 0x8000_0018;
 pub const LC_REEXPORT_DYLIB: u32 = 0x8000_001f;
+pub const LC_RPATH: u32 = 0x8000_001c;
 pub const LC_DYLD_EXPORTS_TRIE: u32 = 0x8000_0033;
 pub const MH_EXECUTE: u32 = 2;
 pub const MH_DYLIB: u32 = 6;
@@ -54,6 +55,10 @@ pub struct MachO {
     pub chained_fixups: Option<(u64, u64)>, // (dataoff, datasize) file offsets
     pub exports_trie: Option<(u64, u64)>,   // (dataoff, datasize) file offsets
     pub dylibs: Vec<String>,
+    /// Per-dylib flags: (weak, reexport) parallel to `dylibs`.
+    pub dylib_flags: Vec<(bool, bool)>,
+    /// LC_RPATH entries in load-command order.
+    pub rpaths: Vec<String>,
     pub id_dylib: Option<String>,
     pub base: u64,
 }
@@ -119,6 +124,8 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
     let mut chained_fixups = None;
     let mut exports_trie = None;
     let mut dylibs = Vec::new();
+    let mut dylib_flags: Vec<(bool, bool)> = Vec::new();
+    let mut rpaths: Vec<String> = Vec::new();
     let mut id_dylib = None;
     let mut base = u64::MAX;
 
@@ -159,7 +166,14 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
             }
             LC_LOAD_DYLIB | LC_LOAD_WEAK_DYLIB | LC_REEXPORT_DYLIB => {
                 let name_off = rd32(file, off + 8) as usize;
-                if off + name_off < file.len() { dylibs.push(cstr(file, off + name_off)); }
+                if off + name_off < file.len() {
+                    dylibs.push(cstr(file, off + name_off));
+                    dylib_flags.push((cmd == LC_LOAD_WEAK_DYLIB, cmd == LC_REEXPORT_DYLIB));
+                }
+            }
+            LC_RPATH => {
+                let name_off = rd32(file, off + 8) as usize;
+                if off + name_off < file.len() { rpaths.push(cstr(file, off + name_off)); }
             }
             LC_DYLD_EXPORTS_TRIE => {
                 exports_trie = Some((rd32(file, off + 8) as u64, rd32(file, off + 12) as u64));
@@ -179,7 +193,7 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
             entry = Some(text.vmaddr + entryoff);
         }
     }
-    Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dylibs, id_dylib, base })
+    Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dylibs, dylib_flags, rpaths, id_dylib, base })
 }
 
 extern "C" {
@@ -196,9 +210,15 @@ const MAP_FIXED: i32 = 0x10;
 
 /// Parse chained imports: returns (lib_ordinal, weak_import, symbol name).
 fn chained_imports(file: &[u8], dataoff: usize, datasize: usize) -> Result<Vec<(i32, bool, String)>, String> {
+    if dataoff > file.len() || dataoff.checked_add(datasize).map_or(true, |e| e > file.len()) {
+        return Err("chained imports range exceeds file size".into());
+    }
     let d = &file[dataoff..dataoff + datasize];
     if d.len() < 28 { return Err("fixups too small".into()); }
     let imports_offset = rd32(d, 8) as usize;
+    let imports_count = rd32(d, 12) as usize;
+    let imports_format = rd32(d, 16) as usize;
+    let symbols_offset = rd32(d, 20) as usize;
     let symbols_offset = rd32(d, 12) as usize;
     let imports_count = rd32(d, 16) as usize;
     let imports_format = rd32(d, 20);
@@ -219,6 +239,9 @@ fn chained_imports(file: &[u8], dataoff: usize, datasize: usize) -> Result<Vec<(
             }
             other => return Err(format!("unsupported imports_format {other}")),
         };
+        if symbols_offset + name_offset >= d.len() {
+            return Err("import symbol name out of range".into());
+        }
         let name = cstr(d, symbols_offset + name_offset);
         out.push((lib_ordinal, weak, name));
     }
@@ -250,9 +273,20 @@ fn read_uleb(d: &[u8], pos: &mut usize) -> u64 {
 
 /// Parse the LC_DYLD_EXPORTS_TRIE and return symbol name -> vmaddr (relative to
 /// the image base, i.e. before adding slide/base).
+thread_local! {
+    static REEXPORT_LAST: std::cell::RefCell<Vec<(String, usize, String)>> = std::cell::RefCell::new(Vec::new());
+}
+
+/// Re-exports discovered by the most recent `parse_exports` call:
+/// (exported name, library ordinal, imported name).
+pub fn take_reexports() -> Vec<(String, usize, String)> {
+    REEXPORT_LAST.with(|r| r.borrow().clone())
+}
+
 pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, String> {
     let file = x86_64_slice(file0)?;
     let mut out = HashMap::new();
+    let mut reexports: Vec<(String, usize, String)> = Vec::new();
     let (off, size) = match m.exports_trie { Some(x) => x, None => return Ok(out) };
     let d = &file[off as usize..(off + size) as usize];
     if d.is_empty() { return Ok(out); }
@@ -271,7 +305,11 @@ pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, St
             if kind == 0 { // regular export: address is an offset from the base
                 let addr = read_uleb(d, &mut q);
                 out.insert(prefix.clone(), addr);
-            } else if kind == 1 { // re-export: ordinal + import name; skip
+            } else if kind == 1 { // re-export: ordinal + import name
+                let ordinal = read_uleb(d, &mut q);
+                let import_name = cstr(d, q as usize);
+                out.insert(prefix.clone(), 0);
+                reexports.push((prefix.clone(), ordinal as usize, import_name));
             } else if kind == 2 { // stub resolver; skip
             }
             let _ = end;
@@ -292,6 +330,7 @@ pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, St
             stack.push((child_off, name));
         }
     }
+    REEXPORT_LAST.with(|r| *r.borrow_mut() = reexports);
     Ok(out)
 }
 
@@ -312,6 +351,9 @@ pub fn map_image(file0: &[u8], slide: u64) -> Result<(MachO, Vec<(u64, u64)>), S
     let mut mapped = Vec::new();
     for seg in &m.segments {
         if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
+        if seg.vmsize > 0x8000_0000 || seg.vmaddr.checked_add(seg.vmsize).is_none() {
+            return Err(format!("segment {} has unreasonable vmsize {:#x}", seg.name, seg.vmsize));
+        }
         let len = seg.vmsize as usize;
         let va = seg.vmaddr + slide;
         let p = unsafe {
@@ -323,8 +365,12 @@ pub fn map_image(file0: &[u8], slide: u64) -> Result<(MachO, Vec<(u64, u64)>), S
         }
         let fsz = seg.filesize.min(seg.vmsize) as usize;
         if fsz > 0 {
+            let fo = seg.fileoff as usize;
+            if fo > file.len() || fo + fsz > file.len() {
+                return Err(format!("segment {} file range exceeds file size", seg.name));
+            }
             unsafe {
-                memcpy(va as *mut u8, file[seg.fileoff as usize..].as_ptr(), fsz);
+                memcpy(va as *mut u8, file[fo..].as_ptr(), fsz);
             }
         }
         mapped.push((va, len as u64));
@@ -372,8 +418,13 @@ pub fn apply_fixups_no_protect(
     // Apply chained fixups: rebase internal pointers and bind imports.
     if let Some((dataoff, datasize)) = m.chained_fixups {
         let (doff, dsize) = (dataoff as usize, datasize as usize);
+        if doff > file.len() || doff.checked_add(dsize).map_or(true, |e| e > file.len()) {
+            return Err("chained fixups range exceeds file size".into());
+        }
         let d = &file[doff..doff + dsize];
+        if d.len() < 28 { return Err("chained fixups too small".into()); }
         let starts_offset = rd32(d, 4) as usize;
+        if starts_offset + 4 > d.len() { return Err("bad chained starts offset".into()); }
         let imports = chained_imports(file, doff, dsize)?;
         let seg_count = rd32(d, starts_offset) as usize;
         for si in 0..seg_count {

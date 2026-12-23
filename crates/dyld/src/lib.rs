@@ -36,10 +36,71 @@ pub trait Host {
     fn is_host_lib(&self, name: &str) -> bool;
     /// Search path for a dylib install name.
     fn find_lib(&self, name: &str) -> Option<String>;
+    /// Search for a dylib given an explicit ordered list of search directories
+    /// (used for @rpath/@loader_path/@executable_path resolution).  The default
+    /// implementation falls back to `find_lib`.
+    fn find_lib_with_dirs(&self, name: &str, _dirs: &[String]) -> Option<String> { self.find_lib(name) }
 }
 
 fn base_name(name: &str) -> String {
     Path::new(name).file_name().and_then(|s| s.to_str()).unwrap_or(name).to_string()
+}
+
+/// Directory containing the currently running executable (for @executable_path).
+pub fn executable_dir() -> String {
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(p) = exe.parent() { return p.to_string_lossy().into_owned(); }
+    }
+    String::new()
+}
+
+/// Expand @executable_path / @loader_path / @rpath in an install name given the
+/// loader directory and the ordered rpath list.  Returns candidate paths.
+pub fn expand_install_name(name: &str, loader_dir: &str, rpaths: &[String]) -> Vec<String> {
+    let exe = executable_dir();
+    if let Some(rest) = name.strip_prefix("@executable_path/") {
+        return vec![format!("{}/{}", exe.trim_end_matches('/'), rest)];
+    }
+    if let Some(rest) = name.strip_prefix("@loader_path/") {
+        return vec![format!("{}/{}", loader_dir.trim_end_matches('/'), rest)];
+    }
+    if let Some(rest) = name.strip_prefix("@rpath/") {
+        let mut out = Vec::new();
+        for rp in rpaths {
+            let expanded = if let Some(r) = rp.strip_prefix("@executable_path/") {
+                format!("{}/{}", exe.trim_end_matches('/'), r)
+            } else if let Some(r) = rp.strip_prefix("@loader_path/") {
+                format!("{}/{}", loader_dir.trim_end_matches('/'), r)
+            } else if rp == "@executable_path" {
+                exe.clone()
+            } else if rp == "@loader_path" {
+                loader_dir.to_string()
+            } else {
+                rp.clone()
+            };
+            out.push(format!("{}/{}", expanded.trim_end_matches('/'), rest));
+        }
+        return out;
+    }
+    vec![name.to_string()]
+}
+
+fn path_dir(p: &str) -> String {
+    Path::new(p).parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default()
+}
+
+/// Find a library: try expanded candidate paths (absolute), then bare base name
+/// in the host lib dirs (via find_lib).
+fn resolve_lib(h: &dyn Host, name: &str, loader_dir: &str, rpaths: &[String]) -> Option<String> {
+    for cand in expand_install_name(name, loader_dir, rpaths) {
+        if cand.starts_with('/') && Path::new(&cand).is_file() {
+            return Some(cand);
+        }
+        if let Some(found) = h.find_lib_with_dirs(&cand, &[]) {
+            return Some(found);
+        }
+    }
+    h.find_lib(name)
 }
 
 /// Apple framework install names -> our replacement dylib names (for binaries
@@ -257,13 +318,23 @@ fn map_segments(h: &mut dyn Host, file0: &[u8], m: &MachO, slide: u64) -> Result
     let mut mapped = Vec::new();
     for seg in &m.segments {
         if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
+        if seg.vmsize > 0x8000_0000 || seg.vmaddr.checked_add(seg.vmsize).is_none() {
+            return Err(format!("segment {} has unreasonable vmsize {:#x}", seg.name, seg.vmsize));
+        }
+        if seg.vmaddr % 0x1000 != 0 {
+            return Err(format!("segment {} vmaddr {:#x} is not page aligned", seg.name, seg.vmaddr));
+        }
         let va = seg.vmaddr + slide;
         if !h.map(va, seg.vmsize) {
             return Err(format!("map {} at {:#x} len {:#x} failed", seg.name, va, seg.vmsize));
         }
         let fsz = seg.filesize.min(seg.vmsize) as usize;
         if fsz > 0 {
-            h.copy(va, &file[seg.fileoff as usize..seg.fileoff as usize + fsz]);
+            let fo = seg.fileoff as usize;
+            if fo > file.len() || fo + fsz > file.len() {
+                return Err(format!("segment {} file range exceeds file size", seg.name));
+            }
+            h.copy(va, &file[fo..fo + fsz]);
         }
         mapped.push((va, seg.vmsize));
     }
@@ -288,10 +359,23 @@ pub fn load_dylibs(
     main_file: &[u8],
     next_base: &mut u64,
 ) -> Result<Vec<Lib>, String> {
+    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| load_dylibs_inner(h, main_file, next_base))) {
+        Ok(r) => r,
+        Err(_) => Err("malformed Mach-O image (parser panic)".into()),
+    }
+}
+
+fn load_dylibs_inner(
+    h: &mut dyn Host,
+    main_file: &[u8],
+    next_base: &mut u64,
+) -> Result<Vec<Lib>, String> {
     let mut libs: Vec<Lib> = Vec::new();
     let mut seen: HashSet<String> = HashSet::new();
     let mut all_syms: HashMap<String, u64> = HashMap::new();
 
+    // Per-library search context recorded for the whole load (dependency
+    // resolution happens before mapping, so we carry rpaths down the recursion).
     fn load_one(
         h: &mut dyn Host,
         key: &str,
@@ -301,19 +385,47 @@ pub fn load_dylibs(
         seen: &mut HashSet<String>,
         all_syms: &mut HashMap<String, u64>,
         stack: &mut Vec<String>,
+        inherited_rpaths: &[String],
     ) -> Result<(), String> {
         if seen.contains(key) { return Ok(()); }
         if stack.iter().any(|k| k == key) { return Err(format!("dylib cycle at {key}")); }
         let m = darwulator_loader::parse(&file)?;
         if m.filetype != darwulator_loader::MH_DYLIB { return Ok(()); }
         stack.push(key.to_string());
-        for dep in &m.dylibs {
+        // This image's search paths: its own LC_RPATH entries followed by the
+        // inherited rpaths (dyld semantics: loader's rpaths chain upward).
+        let mut my_rpaths: Vec<String> = m.rpaths.iter().filter(|r| !r.starts_with("@loader_path")).cloned().collect();
+        my_rpaths.extend(inherited_rpaths.iter().cloned());
+        let loader_dir = path_dir(key);
+        for (i, dep) in m.dylibs.iter().enumerate() {
             if h.is_host_lib(dep) { continue; }
+            let weak = m.dylib_flags.get(i).map(|f| f.0).unwrap_or(false);
             let dkey = base_name(dep);
             if seen.contains(&dkey) { continue; }
-            let dpath = h.find_lib(dep).ok_or_else(|| format!("dylib not found: {dep} (needed by {key})"))?;
-            let dfile = h.read_file(&dpath).ok_or_else(|| format!("read {dpath} failed"))?;
-            load_one(h, &dkey, dfile, next_base, libs, seen, all_syms, stack)
+            let dpath = match resolve_lib(h, dep, &loader_dir, &my_rpaths) {
+                Some(p) => p,
+                None if weak => continue, // weak dylib missing: bind to 0
+                None => return Err(format!("dylib not found: {dep} (needed by {key})")),
+            };
+            let dfile = match h.read_file(&dpath) {
+                Some(f) => f,
+                None if weak => continue,
+                None => return Err(format!("read {dpath} failed")),
+            };
+            // A dylib's own @loader_path rpaths are relative to its location.
+            let mut dep_rpaths: Vec<String> = Vec::new();
+            if let Ok(dm) = darwulator_loader::parse(&dfile) {
+                let ddir = path_dir(&dpath);
+                for rp in &dm.rpaths {
+                    if let Some(rest) = rp.strip_prefix("@loader_path/") {
+                        dep_rpaths.push(format!("{}/{}", ddir.trim_end_matches('/'), rest));
+                    } else if rp == "@loader_path" {
+                        dep_rpaths.push(ddir.clone());
+                    }
+                }
+            }
+            dep_rpaths.extend(my_rpaths.iter().cloned());
+            load_one(h, &dkey, dfile, next_base, libs, seen, all_syms, stack, &dep_rpaths)
                 .map_err(|e| format!("{e}\n  in dependency {dep} of {key}"))?;
         }
         stack.pop();
@@ -325,6 +437,20 @@ pub fn load_dylibs(
         for (name, addr) in darwulator_loader::parse_exports(&file, &m)? {
             exports.insert(name, m.base + slide + addr);
         }
+        // Re-exported symbols: forward to the dependency's exports (ordinal is
+        // 1-based into m.dylibs).
+        let reexports = darwulator_loader::take_reexports();
+        for (exported, ordinal, imported) in reexports {
+            if ordinal >= 1 && ordinal <= m.dylibs.len() {
+                let dep = &m.dylibs[ordinal - 1];
+                let dkey = base_name(dep);
+                if let Some(dep_lib) = libs.iter().find(|l| l.path == dkey) {
+                    if let Some(&addr) = dep_lib.exports.get(&imported).or_else(|| dep_lib.exports.get(imported.trim_start_matches('_'))) {
+                        exports.insert(exported, addr);
+                    }
+                }
+            }
+        }
         for (k, v) in &exports { all_syms.insert(k.clone(), *v); }
         libs.push(Lib { path: key.to_string(), file, base, slide, exports, macho: m, mapped });
         seen.insert(key.to_string());
@@ -334,13 +460,43 @@ pub fn load_dylibs(
     let mm = darwulator_loader::parse(main_file)?;
     if mm.filetype == darwulator_loader::MH_EXECUTE {
         let mut stack = Vec::new();
-        for dep in &mm.dylibs {
+        let mut main_rpaths: Vec<String> = mm.rpaths.iter().filter(|r| !r.starts_with("@loader_path")).cloned().collect();
+        let loader_dir = executable_dir();
+        for rp in &mm.rpaths {
+            if let Some(rest) = rp.strip_prefix("@loader_path/") {
+                main_rpaths.push(format!("{}/{}", loader_dir.trim_end_matches('/'), rest));
+            } else if rp == "@loader_path" {
+                main_rpaths.push(loader_dir.clone());
+            }
+        }
+        for (i, dep) in mm.dylibs.iter().enumerate() {
             if h.is_host_lib(dep) { continue; }
+            let weak = mm.dylib_flags.get(i).map(|f| f.0).unwrap_or(false);
             let dkey = base_name(dep);
             if seen.contains(&dkey) { continue; }
-            let dpath = h.find_lib(dep).ok_or_else(|| format!("dylib not found: {dep}"))?;
-            let dfile = h.read_file(&dpath).ok_or_else(|| format!("read {dpath} failed"))?;
-            load_one(h, &dkey, dfile, next_base, &mut libs, &mut seen, &mut all_syms, &mut stack)
+            let dpath = match resolve_lib(h, dep, &loader_dir, &main_rpaths) {
+                Some(p) => p,
+                None if weak => continue,
+                None => return Err(format!("dylib not found: {dep}")),
+            };
+            let dfile = match h.read_file(&dpath) {
+                Some(f) => f,
+                None if weak => continue,
+                None => return Err(format!("read {dpath} failed")),
+            };
+            let mut dep_rpaths: Vec<String> = Vec::new();
+            if let Ok(dm) = darwulator_loader::parse(&dfile) {
+                let ddir = path_dir(&dpath);
+                for rp in &dm.rpaths {
+                    if let Some(rest) = rp.strip_prefix("@loader_path/") {
+                        dep_rpaths.push(format!("{}/{}", ddir.trim_end_matches('/'), rest));
+                    } else if rp == "@loader_path" {
+                        dep_rpaths.push(ddir.clone());
+                    }
+                }
+            }
+            dep_rpaths.extend(main_rpaths.iter().cloned());
+            load_one(h, &dkey, dfile, next_base, &mut libs, &mut seen, &mut all_syms, &mut stack, &dep_rpaths)
                 .map_err(|e| format!("{e}\n  in {dep}"))?;
         }
     }
@@ -387,6 +543,13 @@ fn collect_host_symbols(h: &dyn Host, file: &[u8], m: &MachO) -> Result<HashMap<
 
 /// Map and fix up the main executable (at its preferred vmaddr).
 pub fn load_exec(h: &mut dyn Host, file: &[u8], libs: &[Lib]) -> Result<Lib, String> {
+    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| load_exec_inner(h, file, libs))) {
+        Ok(r) => r,
+        Err(_) => Err("malformed Mach-O image (parser panic)".into()),
+    }
+}
+
+fn load_exec_inner(h: &mut dyn Host, file: &[u8], libs: &[Lib]) -> Result<Lib, String> {
     let m = darwulator_loader::parse(file)?;
     let slide = 0u64;
     let mapped = map_segments(h, file, &m, slide)?;

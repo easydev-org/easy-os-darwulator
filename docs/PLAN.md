@@ -1449,3 +1449,78 @@ verifiable at every step.
   `NSMachPort` is an in-process model (no real Mach IPC), `NSUserNotifications`
   has no persistence across launches, `NSAttributedString` CoreText metrics
   partial, `Process` runs host binaries only (no easyos spawn).
+
+## P23 — macOS oracle + bidirectional conformance suite (DONE, core)
+
+### P23.1 dyld feature matrix (`crates/loader`, `crates/dyld`)
+- `LC_RPATH` parsing, `@executable_path`/`@loader_path`/`@rpath` expansion
+  (per-image rpath chaining: own `LC_RPATH` entries + inherited loader rpaths,
+  `@loader_path` relative to the image's own directory), weak dylib
+  (`LC_LOAD_WEAK_DYLIB`) missing → binds to 0 instead of failing,
+  `LC_REEXPORT_DYLIB` re-export forwarding (exported name → dependency
+  symbol), two-level namespace ordinal binding preserved.
+- `NSClassFromString` / `NSStringFromClass` exported from the objc runtime
+  (Apple SDK-built ObjC binaries link these directly).
+- Loader robustness hardening (from the fuzz corpus): segment file range
+  checks, chained-fixups range checks, chained-imports bounds checks,
+  unreasonable vmsize / unaligned vmaddr rejection, and `catch_unwind`
+  wrappers around `load_dylibs`/`load_exec` so malformed Mach-Os return an
+  error instead of panicking.
+- E2E `tests/oracle/run_dyld_matrix.sh` → `PHASE23_DYLD_MATRIX_PASS`:
+  `@rpath` + `@loader_path` + `@executable_path` resolution, weak import
+  (`weak=-1`), re-exported symbol call, `dlopen`/`dlsym` of an `@rpath`
+  dylib, ObjC category method (`len=105`), `+load` (`load=77`),
+  `NSClassFromString`.
+
+### P23.2 ABI conformance against the Apple SDK surface (`tests/oracle/`)
+- `apple_surface.json.gz`: recorded public symbol graph of the Apple macOS 26
+  SDK for OSLog, UniformTypeIdentifiers, UserNotifications, Combine,
+  Observation, CoreGraphics, QuartzCore, Metal, CoreText (34,188 symbols).
+- `conformance.py`: compares our modules' public symbol graphs with the Apple
+  surface; normalizes whitespace/`final`/`@Sendable`/`@NSCopying`/default
+  arguments/argument internal names/`let` vs `var`/trailing `where` clauses;
+  reports per-module coverage and drift list; regression gate against
+  `conformance_baseline.json` (new or changed drifts fail; `DW_ORACLE_REGEN=1`
+  rewrites the baseline). Current: common=1500, coverage=7.5% of the recorded
+  Apple surface, 551 recorded drifts (known gaps), 0 new drifts.
+- `symleak.py`: symbol-leak gate — every dylib's global exports must be Apple
+  metadata/API (`_$s`, `_OBJC_*`, `_NS*`, `_CF*`, `_CG*`, ...) or a documented
+  private bridge (`_dw*`/`dw*`). Current: 22,552 exports, 0 leaks.
+
+### P23.3 Oracle corpus + screenshot tolerance (`tests/oracle/run.sh`)
+- `tests/oracle/app.swift`: cross-framework deterministic oracle app
+  (Foundation value semantics/JSON/formatter/regex/predicate/keyed archive,
+  Combine, UTType, OSLog, CoreGraphics raster, SwiftUI layout+render hash,
+  AppKit window model, formatting).
+- Golden stdout (`golden.txt`) + golden screenshot RGBA
+  (`golden_shot.rgba`, 360x248 SwiftUI + window chrome) compared with
+  tolerance: dimensions must match; ≤1% of pixels may differ by more than
+  8/255 per channel (currently 0% diff).
+- `run.sh` runs: oracle output vs golden, screenshot tolerance, ABI
+  conformance, symbol leak, dyld matrix, Mach-O fuzz → 6 checks, emits
+  `PHASE23_ORACLE_PASS`.
+- `tests/oracle/fuzz.py`: 33-sample Mach-O fixups fuzz corpus (empty/short/
+  bad magic/truncated/zeroed/fat, header mutations, segment vmsize/vmaddr/
+  fileoff/filesize mutations, chained-fixups header mutations, deterministic
+  random byte flips) → no crash/panic/hang, valid image still runs →
+  `PHASE23_FUZZ_PASS`.
+
+### P23.4 Tests (DONE)
+- Host: 69/69. `EASYOS_TESTS=1`: 72/72 (matrix 52/52 incl. `oracle`,
+  ring3 PASS, desktop_fb PASS). `oracle/run.sh` → `PHASE23_ORACLE_PASS`.
+- `matrix.sh oracle`: guest runs the same oracle app; output matches the host
+  golden lines byte-for-byte.
+
+### P23 remaining
+- The Apple surface snapshot covers 9 modules (SwiftUI's 408 MB symbol graph
+  is excluded; Foundation's full 42 MB surface is not yet compared — only
+  Foundation-based probes), coverage is 7.5% of the recorded Apple surface and
+  551 known declaration drifts remain (let vs var, struct vs enum, optionality,
+  raw types, convenience inits).
+- No real macOS host in this environment: the "oracle" is the recorded Apple
+  SDK surface + golden fixtures produced by our runtime, not a live macOS run
+  of the same binaries; screenshot tolerance is self-consistency only.
+- Cross-build checks (our-SDK-built Mach-O running on macOS) not executable
+  here; no automated `swiftinterface` signature parser (uses symbol graphs).
+- Fuzz corpus is deterministic (33 samples), not coverage-guided; no dylib
+  graph fuzzing beyond the single-image corpus.
