@@ -271,7 +271,9 @@ extension View {
     public func overlay<T: View>(_ overlay: T, alignment: Alignment = .center) -> some View {
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { _renderAny(overlay) }))
     }
-    public func clipped(antialiased: Bool = false) -> some View { return _ModifiedView(self, _Mod(name: "clipped", args: ["aa": antialiased ? "1" : "0"])) }
+    @inlinable public func clipped(antialiased: Bool = false) -> some View {
+        return clipShape(Rectangle(), style: FillStyle(antialiased: antialiased))
+    }
     public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
     public func accessibilityLabel(_ label: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityLabel", args: ["label": label])) }
     public func accessibilityIdentifier(_ id: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityIdentifier", args: ["id": id])) }

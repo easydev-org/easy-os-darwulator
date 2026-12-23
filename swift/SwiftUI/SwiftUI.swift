@@ -183,6 +183,7 @@ public struct _Mod {
     public var menuBuilder: (() -> _VNode)? = nil
     public var safeAreaBuilder: (() -> _VNode)? = nil
     public var popoverBuilder: (() -> _VNode)? = nil
+    public var clipShape: Any? = nil
 }
 
 // A concrete render node produced from a View.
@@ -2844,6 +2845,63 @@ extension _BackgroundShapeModifier: _SwiftUIModifierNode {
     }
 }
 
+@frozen public struct _OpacityEffect: Equatable, Sendable {
+    public var opacity: Double
+    @inlinable public init(opacity: Double) { self.opacity = opacity }
+    public var animatableData: Double {
+        get { opacity }
+        set { opacity = newValue }
+    }
+    public typealias AnimatableData = Double
+    public typealias Body = Never
+}
+extension _OpacityEffect: ViewModifier {}
+extension _OpacityEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "opacity"])
+        node.mod = _Mod(name: "opacity", args: ["value": "\(opacity)"])
+        node.add(content())
+        return node
+    }
+}
+@frozen public struct _ShadowEffect: Equatable, Sendable {
+    public var color: Color
+    public var radius: CGFloat
+    public var offset: CGSize
+    @inlinable public init(color: Color, radius: CGFloat, offset: CGSize) {
+        self.color = color; self.radius = radius; self.offset = offset
+    }
+    public typealias Body = Never
+}
+extension _ShadowEffect: ViewModifier {}
+extension _ShadowEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "shadow"])
+        node.mod = _Mod(name: "shadow", args: ["radius": "\(radius)", "x": "\(offset.width)", "y": "\(offset.height)"], color: color)
+        node.add(content())
+        return node
+    }
+}
+@frozen public struct _ClipEffect<ClipShape: Shape> {
+    public var shape: ClipShape
+    public var style: FillStyle
+    @inlinable public init(shape: ClipShape, style: FillStyle = FillStyle()) {
+        self.shape = shape; self.style = style
+    }
+    public typealias Body = Never
+}
+extension _ClipEffect: ViewModifier {}
+extension _ClipEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "clip"])
+        var mod = _Mod(name: "clip", args: ["shape": "\(ClipShape.self)"])
+        mod.clipShape = shape
+        node.mod = mod
+        node.add(content())
+        return node
+    }
+}
+
 // Layout / appearance modifiers
 extension View {
     @inlinable public func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View {
@@ -2911,8 +2969,8 @@ extension View {
     public func italic() -> some View { return _ModifiedView(self, _Mod(name: "italic", args: [:])) }
     public func underline(_ on: Bool = true, color: Color? = nil) -> some View { return _ModifiedView(self, _Mod(name: "underline", args: ["on": on ? "1" : "0"])) }
     public func strikethrough(_ on: Bool = true, color: Color? = nil) -> some View { return self }
-    public func cornerRadius(_ r: CGFloat, antialiased: Bool = true) -> some View {
-        return _ModifiedView(self, _Mod(name: "cornerRadius", args: ["r": "\(r)"]))
+    @inlinable public func cornerRadius(_ radius: CGFloat, antialiased: Bool = true) -> some View {
+        return clipShape(RoundedRectangle(cornerRadius: radius), style: FillStyle(antialiased: antialiased))
     }
     public func border<S: View>(_ content: S, width: CGFloat = 1) -> some View {
         return _ModifiedView(self, _Mod(name: "border", args: ["w": "\(width)"]))
@@ -2924,8 +2982,8 @@ extension View {
         let n = _renderAny(overlay())
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
     }
-    public func opacity(_ value: Double) -> some View {
-        return _ModifiedView(self, _Mod(name: "opacity", args: ["value": "\(value)"]))
+    @inlinable public func opacity(_ opacity: Double) -> some View {
+        return modifier(_OpacityEffect(opacity: opacity))
     }
     public func hidden() -> some View { return _ModifiedView(self, _Mod(name: "hidden")) }
     public func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View {
@@ -2940,10 +2998,12 @@ extension View {
     public func position(_ p: CGPoint) -> some View {
         return _ModifiedView(self, _Mod(name: "position", args: ["x": "\(p.x)", "y": "\(p.y)"]))
     }
-    public func shadow(color: Color = Color(red: 0, green: 0, blue: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View {
-        return _ModifiedView(self, _Mod(name: "shadow", args: ["radius": "\(radius)", "x": "\(x)", "y": "\(y)"], color: color))
+    @inlinable public func shadow(color: Color = Color(red: 0, green: 0, blue: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View {
+        return modifier(_ShadowEffect(color: color, radius: radius, offset: CGSize(width: x, height: y)))
     }
-    public func clipShape<T: Shape>(_ shape: T, style: FillStyle = FillStyle()) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
+    @inlinable public func clipShape<S: Shape>(_ shape: S, style: FillStyle = FillStyle()) -> some View {
+        return modifier(_ClipEffect(shape: shape, style: style))
+    }
     public func scaledToFit() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFit")) }
     public func scaledToFill() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFill")) }
     public func aspectRatio(_ r: CGFloat? = nil, contentMode: ContentMode = .fit) -> some View {
@@ -4690,7 +4750,28 @@ public final class _SwiftUIRenderer {
             return
         case "clip", "clipped":
             ctx.saveGState()
-            ctx.clip(to: rect)
+            if let rr = m.clipShape as? RoundedRectangle {
+                let r = rr.cornerSize.width
+                ctx.addRoundedRect(in: rect, cornerWidth: r, cornerHeight: r)
+                ctx.clipPath()
+            } else if let shape = m.clipShape as? any Shape, !(shape is Rectangle) {
+                let path = shape.path(in: CGRect(origin: .zero, size: rect.size))
+                let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
+                let p = path.applying(t)
+                ctx.beginPath()
+                for e in p.elements {
+                    switch e {
+                    case .move(let pt): ctx.move(to: pt)
+                    case .line(let pt): ctx.addLine(to: pt)
+                    case .quad(let pt, let c): ctx.addQuadCurve(to: pt, control: c)
+                    case .curve(let pt, let c1, let c2): ctx.addCurve(to: pt, controlPoint1: c1, controlPoint2: c2)
+                    case .close: ctx.closePath()
+                    }
+                }
+                ctx.clipPath()
+            } else {
+                ctx.clip(to: rect)
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             ctx.restoreGState()

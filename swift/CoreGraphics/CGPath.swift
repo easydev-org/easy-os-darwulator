@@ -372,7 +372,7 @@ public final class CGMutablePath: CGPath {
 }
 
 extension CGPoint {
-    public func applying(_ t: CGAffineTransform) -> CGPoint {
+    @_alwaysEmitIntoClient public func applying(_ t: CGAffineTransform) -> CGPoint {
         return CGPoint(x: Double(x) * Double(t.a) + Double(y) * Double(t.c) + Double(t.tx),
                        y: Double(x) * Double(t.b) + Double(y) * Double(t.d) + Double(t.ty))
     }

@@ -1956,6 +1956,34 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
     modifiers are not implemented yet.
   * Host `tests/run_all.sh` 73/73; dual-run gate (apple+ours, -Onone and -O)
     4/4 PASS; layout gate 7/7.
+- P26.3e `CoreGraphics` Clang module + shape effects (So7CGPointV ABI):
+  * `swift/CoreGraphics/module.modulemap` + `CoreGraphics/CGGeometry.h` now
+    declare the C geometry/enum types (`CGFloat` typedef -> `Double`,
+    `CGPoint`/`CGSize`/`CGVector`/`CGRect`/`CGAffineTransform`, `CGLineCap`/
+    `CGLineJoin`/`CGPathDrawingMode`/`CGBlendMode` as open enums) in the
+    Clang `CoreGraphics` module, and `CoreGraphics.swift` does
+    `@_exported import CoreGraphics` + Swift overlay extensions (Equatable/
+    Hashable/Codable/Sendable, `zero`, `minX/maxX/...`, `intern`/etc., the
+    geometry methods, and the ABI mangling now matches Apple: `So7CGPointV`,
+    `So6CGRectV`, `So6CGSizeV`, `So17CGAffineTransformV`, `So9CGLineCapV`).
+    `CGFloat.integerLiteral`/`floatLiteral` stay `@_transparent` and
+    `CGAffineTransform.identity`/`translatedBy/scaledBy/concatenating/isIdentity`
+    + `CGPoint.applying(_:)` are `@_alwaysEmitIntoClient` like Apple.
+  * SwiftUI effect modifiers now use Apple's types: `_OpacityEffect`
+    (`opacity`), `_ShadowEffect` (`color`/`radius`/`offset`),
+    `_ClipEffect<ClipShape>` (`shape`/`style`), with `View.opacity`,
+    `View.shadow`, `View.cornerRadius` (-> `clipShape(RoundedRectangle(...))`),
+    `View.clipShape`, `View.clipped` as `@inlinable`. `_Mod` carries the
+    `clipShape` so the renderer clips with the real shape path (rounded corner
+    pixel test restored).
+  * New Apple-SDK client `tests/abi/apple_clients/shapes.swift`
+    (ZStack/Color/Shape fill+stroke/path/cornerRadius/opacity/shadow):
+    **97/97 (100%)** symbols resolved; `apple_exports.json` macOS snapshot
+    extended to 182 exported symbols. ABI baseline regenerated (20,949
+    symbols; CoreGraphics geometry symbols now use `So*` mangling).
+  * `tests/text/app.swift.macho` rebuilt against the new CoreGraphics.
+  * Host `tests/run_all.sh` 73/73; all gates (`abi`, `apple_symbols` 7
+    clients all 100%, `apple_layouts` 7/7, `apple_dual` 4/4) PASS.
 
 
 

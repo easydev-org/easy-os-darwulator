@@ -1,4 +1,5 @@
 @_exported import Foundation
+@_exported import CoreGraphics
 
 @frozen public struct CGFloat: Sendable, Equatable, Comparable, Hashable, Codable, SignedNumeric, LosslessStringConvertible,
     ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral, CustomStringConvertible {
@@ -94,59 +95,77 @@ extension Swift.Float80 {
 // Comparable/Hashable from Equatable + <
 
 
-public enum CGLineCap: Int32 {
-    case butt = 0, round = 1, square = 2
-}
-public enum CGLineJoin: Int32 {
-    case miter = 0, round = 1, bevel = 2
-}
-public enum CGPathDrawingMode: Int32 {
-    case fill = 0, eoFill = 1, stroke = 2, fillStroke = 3, eoFillStroke = 4
-}
-public enum CGBlendMode: Int32 {
-    case normal = 0, multiply = 1, screen = 2, overlay = 3, darken = 4, lighten = 5
-    case colorDodge = 6, colorBurn = 7, softLight = 8, hardLight = 9, difference = 10
-    case exclusion = 11, hue = 12, saturation = 13, color = 14, luminosity = 15
-    case clear = 16, copy = 17, sourceIn = 18, sourceOut = 19, sourceAtop = 20
-    case destinationOver = 21, destinationIn = 22, destinationOut = 23, destinationAtop = 24
-    case xor = 25, plusDarker = 26, plusLighter = 27
-}
+// ---- Swift overlay for the Clang-imported CoreGraphics geometry types ----
+extension CGLineCap: Sendable {}
+extension CGLineJoin: Sendable {}
+extension CGPathDrawingMode: Sendable {}
+extension CGBlendMode: Sendable {}
 
-
-public struct CGPoint: Equatable, Hashable, Codable, Sendable {
-    public var x: CGFloat
-    public var y: CGFloat
-    public init(x: CGFloat = 0, y: CGFloat = 0) { self.x = x; self.y = y }
-    public static let zero = CGPoint(x: 0, y: 0)
-    public static func == (a: CGPoint, b: CGPoint) -> Bool { a.x == b.x && a.y == b.y }
-    public func hash(into h: inout Hasher) { h.combine(x); h.combine(y) }
-}
-
-public struct CGSize: Equatable, Hashable, Codable, Sendable {
-    public var width: CGFloat
-    public var height: CGFloat
-    public init(width: CGFloat = 0, height: CGFloat = 0) { self.width = width; self.height = height }
-    public static let zero = CGSize(width: 0, height: 0)
-    public static func == (a: CGSize, b: CGSize) -> Bool { a.width == b.width && a.height == b.height }
-    public func hash(into h: inout Hasher) { h.combine(width); h.combine(height) }
-}
-
-public struct CGVector: Equatable, Codable, Sendable {
-    public var dx: CGFloat
-    public var dy: CGFloat
-    public init(dx: CGFloat = 0, dy: CGFloat = 0) { self.dx = dx; self.dy = dy }
-}
-
-public struct CGRect: Equatable, Hashable, Codable, Sendable {
-    public var origin: CGPoint
-    public var size: CGSize
-    public init(origin: CGPoint = .zero, size: CGSize = .zero) { self.origin = origin; self.size = size }
-    public init(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) {
-        self.origin = CGPoint(x: x, y: y); self.size = CGSize(width: width, height: height)
+extension CGPoint: Equatable, Hashable, Codable, Sendable {
+    private enum CodingKeys: String, CodingKey { case x, y }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(x: try c.decode(CGFloat.self, forKey: .x), y: try c.decode(CGFloat.self, forKey: .y))
     }
-    public static let zero = CGRect(x: 0, y: 0, width: 0, height: 0)
-    public static let null = CGRect(x: CGFloat.infinity, y: CGFloat.infinity, width: 0, height: 0)
-    public static let infinite = CGRect(x: -CGFloat.infinity, y: -CGFloat.infinity, width: CGFloat.infinity, height: CGFloat.infinity)
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(x, forKey: .x); try c.encode(y, forKey: .y)
+    }
+    @_transparent public static var zero: CGPoint { CGPoint(x: 0, y: 0) }
+    @_transparent public static func == (a: CGPoint, b: CGPoint) -> Bool { a.x == b.x && a.y == b.y }
+    @_alwaysEmitIntoClient public func hash(into h: inout Hasher) { h.combine(x); h.combine(y) }
+    @_alwaysEmitIntoClient public var hashValue: Int {
+        var h = Hasher(); hash(into: &h); return h.finalize()
+    }
+}
+
+extension CGSize: Equatable, Hashable, Codable, Sendable {
+    private enum CodingKeys: String, CodingKey { case width, height }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(width: try c.decode(CGFloat.self, forKey: .width), height: try c.decode(CGFloat.self, forKey: .height))
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(width, forKey: .width); try c.encode(height, forKey: .height)
+    }
+    @_transparent public static var zero: CGSize { CGSize(width: 0, height: 0) }
+    @_transparent public static func == (a: CGSize, b: CGSize) -> Bool { a.width == b.width && a.height == b.height }
+    @_alwaysEmitIntoClient public func hash(into h: inout Hasher) { h.combine(width); h.combine(height) }
+    @_alwaysEmitIntoClient public var hashValue: Int {
+        var h = Hasher(); hash(into: &h); return h.finalize()
+    }
+}
+
+extension CGVector: Equatable, Codable, Sendable {
+    private enum CodingKeys: String, CodingKey { case dx, dy }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(dx: try c.decode(CGFloat.self, forKey: .dx), dy: try c.decode(CGFloat.self, forKey: .dy))
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(dx, forKey: .dx); try c.encode(dy, forKey: .dy)
+    }
+    @_transparent public static func == (a: CGVector, b: CGVector) -> Bool { a.dx == b.dx && a.dy == b.dy }
+}
+
+extension CGRect: Equatable, Hashable, Codable, Sendable {
+    private enum CodingKeys: String, CodingKey { case origin, size }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(origin: try c.decode(CGPoint.self, forKey: .origin), size: try c.decode(CGSize.self, forKey: .size))
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(origin, forKey: .origin); try c.encode(size, forKey: .size)
+    }
+    @_transparent public init(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) {
+        self.init(origin: CGPoint(x: x, y: y), size: CGSize(width: width, height: height))
+    }
+    public static var zero: CGRect { CGRect(x: 0, y: 0, width: 0, height: 0) }
+    public static var null: CGRect { CGRect(x: CGFloat.infinity, y: CGFloat.infinity, width: 0, height: 0) }
+    public static var infinite: CGRect { CGRect(x: -CGFloat.infinity, y: -CGFloat.infinity, width: CGFloat.infinity, height: CGFloat.infinity) }
     public var width: CGFloat { size.width }
     public var height: CGFloat { size.height }
     public var minX: CGFloat { origin.x }
@@ -189,30 +208,48 @@ public struct CGRect: Equatable, Hashable, Codable, Sendable {
         if x1 <= x0 || y1 <= y0 { return .null }
         return CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
     }
-    public static func == (a: CGRect, b: CGRect) -> Bool { a.origin == b.origin && a.size == b.size }
-    public func hash(into h: inout Hasher) { h.combine(origin); h.combine(size) }
+    @_transparent public static func == (a: CGRect, b: CGRect) -> Bool { a.origin == b.origin && a.size == b.size }
+    @_alwaysEmitIntoClient public func hash(into h: inout Hasher) { h.combine(origin); h.combine(size) }
+    @_alwaysEmitIntoClient public var hashValue: Int {
+        var h = Hasher(); hash(into: &h); return h.finalize()
+    }
 }
 
-public struct CGAffineTransform: Equatable, Codable, Sendable {
-    public var a, b, c, d, tx, ty: CGFloat
-    public init(a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat, tx: CGFloat, ty: CGFloat) {
-        self.a = a; self.b = b; self.c = c; self.d = d; self.tx = tx; self.ty = ty
+extension CGAffineTransform: Equatable, Codable, Sendable {
+    private enum CodingKeys: String, CodingKey { case a, b, c, d, tx, ty }
+    public init(from decoder: Decoder) throws {
+        let cont = try decoder.container(keyedBy: CodingKeys.self)
+        let a = try cont.decode(CGFloat.self, forKey: .a), b = try cont.decode(CGFloat.self, forKey: .b)
+        let c = try cont.decode(CGFloat.self, forKey: .c), d = try cont.decode(CGFloat.self, forKey: .d)
+        let tx = try cont.decode(CGFloat.self, forKey: .tx), ty = try cont.decode(CGFloat.self, forKey: .ty)
+        self.init(a: a, b: b, c: c, d: d, tx: tx, ty: ty)
     }
-    public init() { self.init(a: 1, b: 0, c: 0, d: 1, tx: 0, ty: 0) }
-    public static let identity = CGAffineTransform()
-    public func translatedBy(x: CGFloat, y: CGFloat) -> CGAffineTransform {
+    public func encode(to encoder: Encoder) throws {
+        var cont = encoder.container(keyedBy: CodingKeys.self)
+        try cont.encode(a, forKey: .a); try cont.encode(b, forKey: .b); try cont.encode(c, forKey: .c)
+        try cont.encode(d, forKey: .d); try cont.encode(tx, forKey: .tx); try cont.encode(ty, forKey: .ty)
+    }
+    @_transparent public init(_ a: CGFloat, _ b: CGFloat, _ c: CGFloat, _ d: CGFloat, _ tx: CGFloat, _ ty: CGFloat) {
+        self.init(a: a, b: b, c: c, d: d, tx: tx, ty: ty)
+    }
+    @_transparent public static var identity: CGAffineTransform { CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: 0, ty: 0) }
+    @_transparent public init() { self.init(a: 1, b: 0, c: 0, d: 1, tx: 0, ty: 0) }
+    @_alwaysEmitIntoClient public func translatedBy(x: CGFloat, y: CGFloat) -> CGAffineTransform {
         return CGAffineTransform(a: a, b: b, c: c, d: d, tx: tx + x * a + y * c, ty: ty + x * b + y * d)
     }
-    public func scaledBy(x: CGFloat, y: CGFloat) -> CGAffineTransform {
+    @_alwaysEmitIntoClient public func scaledBy(x: CGFloat, y: CGFloat) -> CGAffineTransform {
         return CGAffineTransform(a: a * x, b: b * x, c: c * y, d: d * y, tx: tx, ty: ty)
     }
-    public func concatenating(_ t: CGAffineTransform) -> CGAffineTransform {
+    @_alwaysEmitIntoClient public func concatenating(_ t: CGAffineTransform) -> CGAffineTransform {
         return CGAffineTransform(
             a: a * t.a + b * t.c, b: a * t.b + b * t.d,
             c: c * t.a + d * t.c, d: c * t.b + d * t.d,
             tx: tx * t.a + ty * t.c + t.tx, ty: tx * t.b + ty * t.d + t.ty)
     }
-    public var isIdentity: Bool { a == 1 && b == 0 && c == 0 && d == 1 && tx == 0 && ty == 0 }
+    @_alwaysEmitIntoClient public var isIdentity: Bool { a == 1 && b == 0 && c == 0 && d == 1 && tx == 0 && ty == 0 }
+    @_transparent public static func == (a: CGAffineTransform, b: CGAffineTransform) -> Bool {
+        a.a == b.a && a.b == b.b && a.c == b.c && a.d == b.d && a.tx == b.tx && a.ty == b.ty
+    }
 }
 
 public final class CGColorSpace: NSObject {
