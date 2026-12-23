@@ -1342,3 +1342,110 @@ verifiable at every step.
   service manager out of process scope), drag image rendering/animation,
   multi-display per-window placement and HiDPI scaling in the compositor,
   menu bar dropdown rendering and keyboard shortcuts.
+
+## P22 — Foundation / system framework completeness (DONE, core)
+
+### P22.1 BSD socket layer + host helpers (`crates/libsystem/src/net_shims.rs`, new)
+- Darwin-compatible BSD socket entry points over the host libc sockets:
+  `socket/bind/listen/accept/connect/send/recv/sendto/recvfrom/shutdown/
+  setsockopt/getsockopt/getsockname/getpeername`, `htons/ntohs/htonl/ntohl`,
+  `inet_pton/inet_ntop`, `getaddrinfo/freeaddrinfo` (numeric IPv4 +
+  localhost), `gethostbyname`, `poll`, with Darwin<->Linux `sockaddr_in`
+  layout conversion (sin_len byte) and errno mapping.
+- `dw_net_available()` (0 when AF_INET is unavailable, e.g. easyos linuxserver),
+  `dw_net_test_server_start()` (one-shot loopback HTTP server for E2E),
+  `dw_net_http_request` / `dw_net_http_request_raw` (blocking HTTP/1.1 client:
+  request line + headers, body, chunked decoding, header/body buffers),
+  `dw_net_parse_headers`, `dw_net_free`, `dw_proc_run` (host process exec
+  with stdin/stdout/stderr capture for Foundation `Process`/`NSTask`).
+
+### P22.2 Foundation additions (`swift/Foundation/FoundationP22.swift`, new)
+- `NSTimeZone` (system/default/local, timeZoneWithName/Abbreviation,
+  knownTimeZoneNames, secondsFromGMT, abbreviation, equality),
+  `NSFormatter`, `NSISO8601DateFormatter` (formatOptions withInternetDateTime/
+  withFractionalSeconds/timezone offsets; parse + format + ObjC bridges),
+  `NSMeasurement` + `NSUnit`/`NSDimension`/`NSUnitLength`/`NSUnitMass`/
+  `NSUnitDuration`/`NSUnitTemperature`/`NSUnitArea`/`NSUnitVolume`
+  (converting/adding/subtracting/isEqual), `NSProgress` (total/completed/
+  fraction/finished/cancel/completion/cancellation handlers/children),
+  `NSPipe` + `NSTask` (`Process`) host exec, `NSXMLParser` (well-formedness,
+  elements, attributes, character data, entity decoding, CDATA, comments/PI/
+  DOCTYPE, error reporting, delegate), `NSHost`, `NSItemProvider`
+  (register/load data/object/conformance), `NSUserActivity`,
+  `NSPort`/`NSMachPort`/`NSMessagePort`, `NSFileWrapper` (directory/regular/
+  symlink, add/remove/child wrappers, serializedRepresentation/init with
+  binary plist, read/write/matchesContentsOfURL), `NSURLCache` +
+  `CachedURLResponse`, `NSURLSessionConfiguration` (default/ephemeral/
+  background, timeouts, headers, cache), `NSURLCredential`,
+  `NSURLProtectionSpace`, `NSURLAuthenticationChallenge`,
+  `NSKeyedArchiverDelegate`/`NSKeyedUnarchiverDelegate` protocols (delegate
+  hooks in NSKeyedArchiver), `NSCharacterSet.whitespaceAndNewlineCharacterSet`.
+- `Foundation.swift`: `NSURLSession`/`NSURLSessionDataTask` now perform real
+  HTTP(S) requests over the net shim (status/body/headers, offline error
+  code -1004 when AF_INET is absent); `NSNumber.intValue()` handles
+  CFBoolean values (JSON `true`/`false`); NSKeyedArchiver notifies its
+  delegate on encode/finish.
+
+### P22.3 New system framework modules
+- `Combine` (`swift/Combine/Combine.swift`): `Publisher`/`Subscriber`/
+  `Subscription`/`AnyPublisher`/`AnySubscriber`/`AnyCancellable`/`Subscribers.
+  Demand`/`Completion`, `PassthroughSubject`, `CurrentValueSubject`, `Just`,
+  `Empty`, `Fail`, `SequencePublisher`, `Future`, `Deferred`, operators
+  (`map`, `tryMap`, `filter`, `compactMap`, `removeDuplicates`, `dropFirst`,
+  `prefix`, `first`, `count`, `scan`, `contains`, `flatMap`, `merge`,
+  `combineLatest`, `zip`, `collect`, `replaceError`, `setFailureType`,
+  `eraseToAnyPublisher`, `handleEvents`, `sink` (both overloads with real
+  cancellation), `assign`), `@Published` + `ObservableObject` +
+  `ObservableObjectPublisher` (published writes notify `objectWillChange`).
+- `OSLog` (`swift/OSLog/OSLog.swift`): `Logger`, `OSLog`, `OSLogType`,
+  `OSLogMessage` string interpolation with `OSLogPrivacy` (public/private/
+  sensitive/hash), `OSLogStore` in-process log store.
+- `UniformTypeIdentifiers` (`swift/UniformTypeIdentifiers/...swift`): `UTType`
+  with ~80 standard system types, supertype conformance closure,
+  filenameExtension/MIME lookup, preferred extension/MIME, tag classes,
+  `URL.utType`.
+- `UserNotifications` (`swift/UserNotifications/...swift`):
+  `UNAuthorizationOptions`/`UNAuthorizationStatus`/`UNNotificationSettings`,
+  `UNNotificationContent`/`UNMutableNotificationContent`/`UNNotificationSound`/
+  `UNNotificationAttachment`, `UNNotificationRequest`, time-interval/calendar
+  triggers, `UNNotification`, `UNNotificationResponse`, `UNNotificationAction`/
+  `UNTextInputNotificationAction`, `UNNotificationCategory`,
+  `UNUserNotificationCenter` (authorization/settings/categories/add/pending/
+  delivered/deliver/respond/delegate) in-process model.
+- `SwiftUI`: `@_exported import Combine` (single `ObservableObject`), `onReceive`
+  with a real `Publisher` (sinks into the view), `onChange(of: publisher:)`,
+  `task` stub; build wired into `swift/build_ui.sh` (Combine built first,
+  SwiftUI links Combine).
+
+### P22.4 Tests (DONE)
+- Host E2E `tests/foundation/p22/app.swift` + `run.sh` →
+  `PHASE22_FOUNDATION_COMPLETE_PASS` (22 lines): timezone, ISO8601,
+  formatter, measurements, progress, pipe/process exec, XML parse (valid +
+  malformed), host, item provider, activity, ports, file wrapper (serialize +
+  disk round-trip), real HTTP via NSURLSession against the loopback test
+  server (200 body+header, 404, JSON), cache, configuration, auth objects,
+  archiver delegate. With `DW_P22_OFFLINE=1` (easyos QEMU) process/HTTP/
+  disk-filewrapper report degraded results and the host runs the same flag.
+- Host E2E `tests/foundation/p22b/app.swift` + `run.sh` →
+  `PHASE22B_COMBINE_SYSTEM_PASS` (12 lines): Combine subjects/operators/
+  concrete publishers/cancellation/@Published+objectWillChange, OSLog
+  formatting+privacy+store, UTType catalog/conformance, UserNotifications
+  authorization/add/pending/deliver/respond/delegate suppression, SwiftUI
+  `onReceive` with `Just`.
+- Host: 68/68. `EASYOS_TESTS=1`: 71/71 (matrix 51/51 incl. `p22`/`p22b`,
+  ring3 PASS, desktop_fb PASS). ABI baseline regenerated with the new modules
+  (20364 symbols; Combine/OSLog/UniformTypeIdentifiers/UserNotifications
+  symbol graphs included).
+
+### P22 remaining
+- Real HTTPS/TLS (HTTP only today; `URLSession` is synchronous, no delegate
+  session tasks/upload/download/resume, no cookies/credential storage
+  persistence), `NSXMLParser` is a compact parser (no DTD validation,
+  namespaces are not expanded, no external entities), `NSFileWrapper` binary
+  format differs from Apple's keyed archive, `Combine` operators are
+  synchronous only (no schedulers/backpressure/timing operators, `share` and
+  `receive(on:)` are pass-throughs), `NSOperationQueue` remains cooperative
+  single-threaded, `NSRunLoop` modes/sources/timers are minimal,
+  `NSMachPort` is an in-process model (no real Mach IPC), `NSUserNotifications`
+  has no persistence across launches, `NSAttributedString` CoreText metrics
+  partial, `Process` runs host binaries only (no easyos spawn).

@@ -17,6 +17,7 @@ mod pthread_shim;
 pub mod dl_shim;
 pub mod text_shims;
 pub mod winsrv;
+pub mod net_shims;
 mod vulkan_shims;
 pub mod fs_session;
 pub mod fs_shims;
@@ -241,5 +242,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.extend(concurrency_shims::symbol_table());
     t.extend(vulkan_shims::symbol_table());
     t.extend(winsrv::symbol_table());
+    t.extend(net_shims::symbol_table());
     t
 }

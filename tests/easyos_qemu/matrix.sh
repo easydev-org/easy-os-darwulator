@@ -99,6 +99,20 @@ echo "==BEGIN $n=="
 DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/text/libs TZ=UTC /dw/darwulator-rt /dw/tests/machos/text.macho 2>/dev/null
 echo "==END $n== rc=\$?"
 EOF
+  elif [ "$n" = "p22" ]; then
+    cp tests/foundation/p22/app.swift.macho "$OUT/rootfs/dw/tests/machos/p22.macho"
+    cat >> "$BATCH" <<EOF
+echo "==BEGIN $n=="
+DW_P22_OFFLINE=1 DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation TZ=UTC /dw/darwulator-rt /dw/tests/machos/p22.macho 2>/dev/null
+echo "==END $n== rc=\$?"
+EOF
+  elif [ "$n" = "p22b" ]; then
+    cp tests/foundation/p22b/app.swift.macho "$OUT/rootfs/dw/tests/machos/p22b.macho"
+    cat >> "$BATCH" <<EOF
+echo "==BEGIN $n=="
+DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs TZ=UTC /dw/darwulator-rt /dw/tests/machos/p22b.macho 2>/dev/null
+echo "==END $n== rc=\$?"
+EOF
   elif [ "$n" = "p20" ]; then
     cp tests/metal/p20.swift.macho "$OUT/rootfs/dw/tests/machos/p20.macho"
     cat >> "$BATCH" <<EOF
@@ -214,7 +228,9 @@ tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 pass=0; fail=0
 for n in "${NAMES[@]}"; do
   if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "ui2" ]; then t="tests/ui/run2.sh"; elif [ "$n" = "fb" ]; then t="tests/ui/run_fb.sh"; elif [ "$n" = "input" ]; then t="tests/ui/run_input.sh"; elif [ "$n" = "p12" ]; then t="tests/ui/run_p12.sh"; elif [ "$n" = "vector_text" ]; then t="tests/ui/run_vector_text.sh"; elif [ "$n" = "p12_conc" ]; then t="tests/ui/run_p12_conc.sh"; elif [ "$n" = "p12_kvo" ]; then t="tests/ui/run_p12_kvo.sh"; elif [ "$n" = "p12_blocks" ]; then t="tests/ui/run_p12_blocks.sh"; elif [ "$n" = "p17" ]; then t="tests/ui/run_p17.sh"; elif [ "$n" = "p18" ]; then t="tests/ui/run_p18.sh"; elif [ "$n" = "p19" ]; then t="tests/ui/run_p19.sh"; elif [ "$n" = "p21" ]; then t="tests/ui/run_p21.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; elif [ "$n" = "p13" ]; then t="tests/metal/run_p13.sh"; elif [ "$n" = "p20" ]; then t="tests/metal/run_p20.sh"; elif [ "$n" = "abi" ]; then t="tests/abi/run.sh"; elif [ "$n" = "text" ]; then t="tests/text/run.sh"; else t="tests/foundation/$n/run.sh"; fi
-  if [ "$n" = "p20" ]; then
+  if [ "$n" = "p22" ]; then
+    host_out="$(DW_P22_OFFLINE=1 timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"
+  elif [ "$n" = "p20" ]; then
     host_out="$(DW_P20_NO_VK=1 timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"
   else
     host_out="$(timeout 25 bash "$t" 2>/dev/null | grep -vE '^PHASE.*(PASS|FAIL)$' || true)"

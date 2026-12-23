@@ -223,6 +223,7 @@ public class NSNumber: NSObject {
     }
 
     @objc public func intValue() -> Int64 {
+        if CFGetTypeID(cf) == CF_TYPE_BOOLEAN { return CFBooleanGetValue(cf) != 0 ? 1 : 0 }
         var v: Int64 = 0
         _ = CFNumberGetValue(cf, 4, &v)
         return v
@@ -6486,11 +6487,13 @@ public class NSKeyedArchiver: NSObject {
 
     @objc public func encodeObject(_ obj: NSObject?, forKey key: NSString) {
         if let obj {
+            _p22ArchiverNotifyWillEncode(self, obj)
             let uid = addObject(obj)
             top.setObject(keyedUID(uid), forKey: key)
         }
     }
     @objc public func finishEncoding() {
+        _p22ArchiverNotifyDidFinish(self)
         let root = NSDictionary()
         root.setNumber(keyedKey("$version"), NSNumber(int64: 100000))
         root.setString(keyedKey("$archiver"), keyedKey("NSKeyedArchiver"))
@@ -6821,7 +6824,29 @@ public class NSHTTPURLResponse: NSURLResponse {
 }
 
 private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse?, NSError?) {
-    guard let u = req.url, let p = u.path() else {
+    guard let u = req.url else {
+        let ui = NSDictionary()
+        ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "unsupported URL"))
+        return (nil, nil, NSError(domain: "NSURLErrorDomain", code: -1002, userInfo: ui))
+    }
+    // Real HTTP(S) path over the host socket layer (net_shims).
+    if let absP = u.absoluteString(), let absStr = String(validatingUTF8: absP),
+       absStr.hasPrefix("http://") || absStr.hasPrefix("https://") {
+        let method = String(cString: req.httpMethod().utf8String()!)
+        let body: Data? = req.HTTPBody().map { Data($0) }
+        let res = _dwNetHTTP(absStr, method: method, body: body)
+        if res.error != 0 {
+            let ui = NSDictionary()
+            ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The Internet connection appears to be offline."))
+            return (nil, nil, NSError(domain: "NSURLErrorDomain", code: Int64(res.error), userInfo: ui))
+        }
+        let hdrs = NSDictionary()
+        for (k, v) in res.headers { hdrs.setString(NSString(utf8String: k), NSString(utf8String: v)) }
+        let resp = NSHTTPURLResponse(url: u, statusCode: res.status, httpVersion: NSString(utf8String: "HTTP/1.1"), headerFields: hdrs)
+        resp.expectedLen = Int64(res.body.count)
+        return (res.body.ns, resp, nil)
+    }
+    guard let p = u.path() else {
         let ui = NSDictionary()
         ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "unsupported URL"))
         return (nil, nil, NSError(domain: "NSURLErrorDomain", code: -1002, userInfo: ui))

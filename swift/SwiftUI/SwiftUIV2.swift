@@ -7,6 +7,9 @@
 
 // ---- Gestures ------------------------------------------------------------
 
+
+var _dwOnReceiveCancellables: [AnyCancellable] = []
+
 public struct DragGesture {
     public struct Value {
         public var startLocation: CGPoint
@@ -308,7 +311,23 @@ extension View {
     }
     public func onDrag(_ data: @escaping () -> NSItemProvider) -> some View { return _ModifiedView(self, _Mod(name: "onDrag")) }
     public func onOpenURL(perform action: @escaping (URL) -> Void) -> some View { return self }
-    public func onReceive<P>(_ publisher: P, perform action: @escaping (Any) -> Void) -> some View { return self }
+    public func onReceive<P: Publisher>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P.Failure == Never {
+        let cancellable = publisher.sink(receiveCompletion: { _ in }, receiveValue: { v in action(v) })
+        _dwOnReceiveCancellables.append(cancellable)
+        return _ModifiedView(self, _Mod(name: "onReceive", args: ["value": String(describing: cancellable)]))
+    }
+    public func onChange<P: Publisher>(of publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P.Failure == Never {
+        return onReceive(publisher, perform: action)
+    }
+    public func task<P: Publisher>(_ publisher: P, priority: TaskPriority? = nil, _ action: @escaping (P.Output) async -> Void) -> some View where P.Failure == Never {
+        return self
+    }
+    public func onReceive<P>(_ publisher: P, perform action: @escaping (Any) -> Void) -> some View {
+        if let pub = publisher as? AnyPublisher<Any, Never> {
+            return AnyView(onReceive(pub, perform: action))
+        }
+        return AnyView(self)
+    }
     public func allowsHitTesting(_ enabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "allowsHitTesting", args: ["enabled": enabled ? "1" : "0"])) }
     public func contentShape<S: Shape>(_ shape: S) -> some View { return self }
     public func hoverEffect(_ effect: Int = 0) -> some View { return self }

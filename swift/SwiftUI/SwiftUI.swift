@@ -2,6 +2,7 @@
 @_exported import CoreGraphics
 @_exported import AppKit
 @_exported import Observation
+@_exported import Combine
 
 // =====================================================================
 // SwiftUI declarative layer — value-type Views, property wrappers, a real
@@ -444,8 +445,6 @@ public struct StateObject<ObjectType: ObservableObject> {
     public var wrappedValue: ObjectType { return storage }
     public var projectedValue: ObservedObject<ObjectType>.Wrapper { return ObservedObject<ObjectType>.Wrapper(obj: storage) }
 }
-
-public protocol ObservableObject: AnyObject {}
 
 @propertyWrapper
 public struct ObservedObject<ObjectType: ObservableObject> {
