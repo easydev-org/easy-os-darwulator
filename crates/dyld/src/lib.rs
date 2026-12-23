@@ -106,14 +106,44 @@ fn resolve_lib(h: &dyn Host, name: &str, loader_dir: &str, rpaths: &[String]) ->
 /// Apple framework install names -> our replacement dylib names (for binaries
 /// built against the Apple SDK, e.g. ObjC/Clang-built apps).
 pub fn framework_alias(name: &str) -> Option<&'static str> {
-    if name.starts_with("/System/Library/Frameworks/Foundation.framework/") { return Some("libFoundation.dylib"); }
-    if name.starts_with("/System/Library/Frameworks/AppKit.framework/") { return Some("libAppKit.dylib"); }
-    if name.starts_with("/System/Library/Frameworks/CoreGraphics.framework/") { return Some("libCoreGraphics.dylib"); }
-    if name.starts_with("/System/Library/Frameworks/QuartzCore.framework/") { return Some("libQuartzCore.dylib"); }
-    if name.starts_with("/System/Library/Frameworks/SwiftUI.framework/") { return Some("libSwiftUI.dylib"); }
-    if name.starts_with("/System/Library/Frameworks/Metal.framework/") { return Some("libMetal.dylib"); }
-    if name.starts_with("/System/Library/Frameworks/Foundation.framework/") { return Some("libFoundation.dylib"); }
-    if name.starts_with("/System/Library/Frameworks/Observation.framework/") { return Some("libObservation.dylib"); }
+    // Apple framework install names (as recorded in LC_LOAD_DYLIB by a client
+    // linked against the real macOS SDK) map to our same-named dylibs.
+    const ALIASES: &[(&str, &str)] = &[
+        ("Foundation.framework", "libFoundation.dylib"),
+        ("AppKit.framework", "libAppKit.dylib"),
+        ("CoreGraphics.framework", "libCoreGraphics.dylib"),
+        ("QuartzCore.framework", "libQuartzCore.dylib"),
+        ("SwiftUI.framework", "libSwiftUI.dylib"),
+        ("Combine.framework", "libCombine.dylib"),
+        ("Dispatch.framework", "libDispatch.dylib"),
+        ("Metal.framework", "libMetal.dylib"),
+        ("CoreText.framework", "libCoreText.dylib"),
+        ("Observation.framework", "libObservation.dylib"),
+        ("OSLog.framework", "libOSLog.dylib"),
+        ("UniformTypeIdentifiers.framework", "libUniformTypeIdentifiers.dylib"),
+        ("UserNotifications.framework", "libUserNotifications.dylib"),
+    ];
+    for (fw, lib) in ALIASES {
+        if name.starts_with(&format!("/System/Library/Frameworks/{}/", fw)) { return Some(lib); }
+    }
+    // Swift overlay dylibs under /usr/lib/swift: the overlay for Foundation is
+    // merged into our libFoundation.dylib, and the other overlays map to the
+    // matching same-named module.
+    if let Some(base) = name.strip_prefix("/usr/lib/swift/") {
+        let base = base.strip_prefix("macosx/").unwrap_or(base);
+        let map: &[(&str, &str)] = &[
+            ("libswiftFoundation.dylib", "libFoundation.dylib"),
+            ("libswiftDispatch.dylib", "libDispatch.dylib"),
+            ("libswiftObjectiveC.dylib", "libObjectiveC.dylib"),
+            ("libswiftMetal.dylib", "libMetal.dylib"),
+            ("libswiftQuartzCore.dylib", "libQuartzCore.dylib"),
+            ("libswiftOSLog.dylib", "libOSLog.dylib"),
+            ("libswiftUniformTypeIdentifiers.dylib", "libUniformTypeIdentifiers.dylib"),
+        ];
+        for (from, to) in map {
+            if base == *from { return Some(to); }
+        }
+    }
     None
 }
 
