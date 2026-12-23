@@ -1805,6 +1805,43 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
 
 ## P26 — SwiftUICore/SwiftUI 的 L2 最小可运行子集（Apple 客户端真跑起来）
 
+### P26.1 ABI facade + @frozen 布局对齐 (DONE, first slice)
+- `swift/build_ui.sh`: SwiftUI built with `-enable-library-evolution` (like Apple's
+  library-evolution frameworks) so protocol requirement descriptors (`Tq`) are
+  emitted; `SwiftUI.swift` imports Foundation for `NSBundle` mangling.
+- `View` protocol: added Apple's 3 static requirements (`_makeView(view:inputs:)`,
+  `_makeViewList(view:inputs:)`, `_viewListCount(inputs:)`) with default
+  implementations; added graph ABI placeholder types `_Graph`, `_GraphValue`,
+  `_ViewInputs`, `_ViewOutputs`, `_ViewListInputs`, `_ViewListOutputs`,
+  `_ViewListCountInputs`; `LocalizedStringKey` (ExpressibleByStringLiteral +
+  StringInterpolation); `Text.init(_:LocalizedStringKey)` /
+  `init(_:tableName:bundle:comment:)`; `Text.font(_:) -> Text` accumulating a
+  font/foreground on the Text value (materialised as the same "font" modifier
+  node at render time); `Button(_ LocalizedStringKey, action:)`;
+  `ModifiedContent` conditional `View` conformance (Apple shape);
+  `_VStackLayout`/`_HStackLayout`/`_PaddingLayout`/`_FrameLayout`/`_VariadicView`.
+- `@frozen` layout aligned to the real macOS 14 golden (`apple_layouts.json`):
+  - `Text` 32/8/32 (box pointer + padding fields, computed `content`),
+  - `Color` 8/8/8 (single `provider` box pointer, computed r/g/b/a),
+  - `Font` 8/8/8 (single `provider` box pointer, computed size/weight/design),
+  - `Alignment` 16 (two 8-byte IDs), `HorizontalAlignment`/`VerticalAlignment` 8,
+  - `EdgeInsets` 32 (unchanged).
+  `apple_layout_gate.py`: 7/7 match (was 1/7) -> `PHASE25_APPLE_LAYOUT_PASS`.
+- `apple_symbol_gate.py`: Apple-SDK client undefined-symbol resolution rose
+  from min_text 6/15 (40%) -> **14/15 (93.3%)**, vstack_button 21/42 (50%) ->
+  **37/42 (88.1%)**; combine_ops 0/10. Remaining gaps are módulo-name mangling
+  differences: `CGFloat` is `CoreGraphics.CGFloat` struct on Apple vs
+  `typealias CGFloat = Double` here (7SwiftUI frame/padding/VStack symbols
+  encode `12CoreGraphics7CGFloatV`), and `NSBundle` is in Foundation on Apple;
+  `_VariadicView.Tree` Mn uses a different generic shape.
+- All SwiftUI-linked test Mach-Os rebuilt (`/root/rebuild_all_ui.sh`; p12_blocks
+  restored from git because its `_dw_block_invoke_777` stub symbol is only in
+  the original build). ABI baseline regenerated (20,375 symbols); conformance
+  baseline 1,666 drifts (0 new).
+- Host: 73/73. Tests: `oracle/apple_layouts` 7/7, `oracle/apple_symbols` PASS.
+
+
+
 目标：Apple SDK 编译的 `Text("hi").font(.title)` 级 app 能在 darwulator 上加载、
 渲染并被我们的测试识别；原型阶段用 macOS VM 跑同一 source 对照输出。
 

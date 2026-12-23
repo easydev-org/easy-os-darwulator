@@ -15,8 +15,13 @@ mkdir -p "$OUT"
 build_mod() {
   name="$1"; dir="$2"; shift 2
   echo "[ui] building $name"
+  # -enable-library-evolution: emit protocol requirement descriptors (Tq
+  # symbols) and resilient metadata for the Apple-ABI SwiftUI facade
+  # (SwiftUICore/SwiftUI are library-evolution modules upstream).
+  EVO=""
+  if [ "$name" = "SwiftUI" ]; then EVO="-enable-library-evolution"; fi
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-    -parse-as-library -whole-module-optimization -Xfrontend -disable-stack-protector \
+    -parse-as-library -whole-module-optimization $EVO -Xfrontend -disable-stack-protector \
     -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \
     -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" -I "$ROOT/swift/Combine" -I "$ROOT/swift/OSLog" -I "$ROOT/swift/UniformTypeIdentifiers" -I "$ROOT/swift/UserNotifications" -I "$ROOT/swift/Dispatch" "$@" \
     -emit-object -emit-module -emit-module-path "$dir/$name.swiftmodule" \

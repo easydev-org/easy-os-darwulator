@@ -56446,18 +56446,9 @@
   "s:7SwiftUI15ModifiedContentV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct ModifiedContent<Content, Modifier> where Content : View, Modifier : ViewModifier",
+   "sig": "struct ModifiedContent<Content, Modifier>",
    "title": [
     "ModifiedContent"
-   ]
-  },
-  "s:7SwiftUI15ModifiedContentV4bodys5NeverOvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var body: Never { get }",
-   "title": [
-    "ModifiedContent",
-    "body"
    ]
   },
   "s:7SwiftUI15ModifiedContentV7content8modifierACyxq_Gx_q_tcfc": {
@@ -56485,6 +56476,15 @@
    "title": [
     "ModifiedContent",
     "modifier"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A4ViewRzAA0E8ModifierR_rlE4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "ModifiedContent",
+    "body"
    ]
   },
   "s:7SwiftUI15NavigationStackV": {
@@ -57333,10 +57333,37 @@
     "firstTextBaseline"
    ]
   },
+  "s:7SwiftUI17VerticalAlignmentV2idACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(id: Int)",
+   "title": [
+    "VerticalAlignment",
+    "init(id:)"
+   ]
+  },
+  "s:7SwiftUI17VerticalAlignmentV2idSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let id: Int",
+   "title": [
+    "VerticalAlignment",
+    "id"
+   ]
+  },
+  "s:7SwiftUI17VerticalAlignmentV3rawACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(raw: String)",
+   "title": [
+    "VerticalAlignment",
+    "init(raw:)"
+   ]
+  },
   "s:7SwiftUI17VerticalAlignmentV3rawSSvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "let raw: String",
+   "sig": "var raw: String { get }",
    "title": [
     "VerticalAlignment",
     "raw"
@@ -57369,6 +57396,90 @@
     "center"
    ]
   },
+  "s:7SwiftUI18LocalizedStringKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct LocalizedStringKey",
+   "title": [
+    "LocalizedStringKey"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct StringInterpolation",
+   "title": [
+    "LocalizedStringKey",
+    "StringInterpolation"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0_9specifieryx_SStlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendInterpolation<T>(_ value: T, specifier: String)",
+   "title": [
+    "LocalizedStringKey",
+    "StringInterpolation",
+    "appendInterpolation(_:specifier:)"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0yyxlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendInterpolation<T>(_ value: T)",
+   "title": [
+    "LocalizedStringKey",
+    "StringInterpolation",
+    "appendInterpolation(_:)"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV13appendLiteralyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendLiteral(_ literal: String)",
+   "title": [
+    "LocalizedStringKey",
+    "StringInterpolation",
+    "appendLiteral(_:)"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV15literalCapacity18interpolationCountAESi_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(literalCapacity: Int, interpolationCount: Int)",
+   "title": [
+    "LocalizedStringKey",
+    "StringInterpolation",
+    "init(literalCapacity:interpolationCount:)"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV13stringLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringLiteral value: String)",
+   "title": [
+    "LocalizedStringKey",
+    "init(stringLiteral:)"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV19stringInterpolationA2C0dG0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringInterpolation: LocalizedStringKey.StringInterpolation)",
+   "title": [
+    "LocalizedStringKey",
+    "init(stringInterpolation:)"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyVyACSScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ value: String)",
+   "title": [
+    "LocalizedStringKey",
+    "init(_:)"
+   ]
+  },
   "s:7SwiftUI19HorizontalAlignmentV": {
    "access": "public",
    "kind": "swift.struct",
@@ -57377,10 +57488,37 @@
     "HorizontalAlignment"
    ]
   },
+  "s:7SwiftUI19HorizontalAlignmentV2idACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(id: Int)",
+   "title": [
+    "HorizontalAlignment",
+    "init(id:)"
+   ]
+  },
+  "s:7SwiftUI19HorizontalAlignmentV2idSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let id: Int",
+   "title": [
+    "HorizontalAlignment",
+    "id"
+   ]
+  },
+  "s:7SwiftUI19HorizontalAlignmentV3rawACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(raw: String)",
+   "title": [
+    "HorizontalAlignment",
+    "init(raw:)"
+   ]
+  },
   "s:7SwiftUI19HorizontalAlignmentV3rawSSvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "let raw: String",
+   "sig": "var raw: String { get }",
    "title": [
     "HorizontalAlignment",
     "raw"
@@ -58721,10 +58859,19 @@
   "s:7SwiftUI4FontV12isMonospacedSbvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var isMonospaced: Bool",
+   "sig": "var isMonospaced: Bool { get set }",
    "title": [
     "Font",
     "isMonospaced"
+   ]
+  },
+  "s:7SwiftUI4FontV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Font, rhs: Font) -> Bool",
+   "title": [
+    "Font",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI4FontV4bodyACvpZ": {
@@ -58757,7 +58904,7 @@
   "s:7SwiftUI4FontV4sizeSdvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var size: CGFloat",
+   "sig": "var size: CGFloat { get set }",
    "title": [
     "Font",
     "size"
@@ -58952,7 +59099,7 @@
   "s:7SwiftUI4FontV6designSSvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var design: String",
+   "sig": "var design: String { get set }",
    "title": [
     "Font",
     "design"
@@ -59024,7 +59171,7 @@
   "s:7SwiftUI4FontV6weightAC6WeightOvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var weight: Font.Weight",
+   "sig": "var weight: Font.Weight { get set }",
    "title": [
     "Font",
     "weight"
@@ -59087,7 +59234,7 @@
   "s:7SwiftUI4FontV8isItalicSbvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var isItalic: Bool",
+   "sig": "var isItalic: Bool { get set }",
    "title": [
     "Font",
     "isItalic"
@@ -59667,6 +59814,24 @@
     "Text"
    ]
   },
+  "s:7SwiftUI4TextV15foregroundColoryAcA0E0VSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func foregroundColor(_ color: Color?) -> Text",
+   "title": [
+    "Text",
+    "foregroundColor(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV15foregroundStyleyAcA5ColorVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func foregroundStyle(_ color: Color) -> Text",
+   "title": [
+    "Text",
+    "foregroundStyle(_:)"
+   ]
+  },
   "s:7SwiftUI4TextV1poiyA2C_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -59674,6 +59839,15 @@
    "title": [
     "Text",
     "+(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Text, rhs: Text) -> Bool",
+   "title": [
+    "Text",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI4TextV4bodys5NeverOvp": {
@@ -59685,10 +59859,19 @@
     "body"
    ]
   },
+  "s:7SwiftUI4TextV4fontyAcA4FontVSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func font(_ font: Font?) -> Text",
+   "title": [
+    "Text",
+    "font(_:)"
+   ]
+  },
   "s:7SwiftUI4TextV7contentSSvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var content: String",
+   "sig": "var content: String { get set }",
    "title": [
     "Text",
     "content"
@@ -59701,6 +59884,15 @@
    "title": [
     "Text",
     "init(verbatim:)"
+   ]
+  },
+  "s:7SwiftUI4TextV_9tableName6bundle7commentAcA18LocalizedStringKeyV_SSSg10Foundation8NSBundleCSgs06StaticI0VSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ key: LocalizedStringKey, tableName: String?, bundle: NSBundle?, comment: StaticString?)",
+   "title": [
+    "Text",
+    "init(_:tableName:bundle:comment:)"
    ]
   },
   "s:7SwiftUI4TextVyACSScfc": {
@@ -59734,6 +59926,15 @@
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ v: S) where S : LosslessStringConvertible",
+   "title": [
+    "Text",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextVyAcA18LocalizedStringKeyVcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ key: LocalizedStringKey)",
    "title": [
     "Text",
     "init(_:)"
@@ -63878,6 +64079,15 @@
     "background(_:in:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10background_2inQrAA5ColorV_qd__tAA5ShapeRd__lF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<S>(_ color: Color, in shape: S) -> some View where S : Shape\n",
+   "title": [
+    "ModifiedContent",
+    "background(_:in:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10backgroundyQrAA5ColorVF": {
    "access": "public",
    "kind": "swift.method",
@@ -64571,6 +64781,15 @@
     "background(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10backgroundyQrqd__AA10ShapeStyleRd__lF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<S>(_ style: S) -> some View where S : ShapeStyle\n",
+   "title": [
+    "ModifiedContent",
+    "background(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10backgroundyQrqd__AA19NSViewRepresentableRd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -64580,12 +64799,30 @@
     "background(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10backgroundyQrqd__AA19NSViewRepresentableRd__lF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<R>(_ representable: R) -> some View where R : NSViewRepresentable\n",
+   "title": [
+    "ModifiedContent",
+    "background(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10backgroundyQrqd__yXEAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func background<Background>(@ViewBuilder _ background: () -> Background) -> some View where Background : View\n",
    "title": [
     "View",
+    "background(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10backgroundyQrqd__yXEAaBRd__lF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<Background>(@ViewBuilder _ background: () -> Background) -> some View where Background : View\n",
+   "title": [
+    "ModifiedContent",
     "background(_:)"
    ]
   },
@@ -98429,15 +98666,6 @@
     "foregroundColor(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE15foregroundColoryQrAA0E0VSgF::SYNTHESIZED::s:7SwiftUI4TextV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func foregroundColor(_ color: Color?) -> some View\n",
-   "title": [
-    "Text",
-    "foregroundColor(_:)"
-   ]
-  },
   "s:7SwiftUI4ViewPAAE15foregroundColoryQrAA0E0VSgF::SYNTHESIZED::s:7SwiftUI5ColorV": {
    "access": "public",
    "kind": "swift.method",
@@ -99104,15 +99332,6 @@
     "foregroundStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE15foregroundStyleyQrAA5ColorVF::SYNTHESIZED::s:7SwiftUI4TextV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func foregroundStyle(_ color: Color) -> some View\n",
-   "title": [
-    "Text",
-    "foregroundStyle(_:)"
-   ]
-  },
   "s:7SwiftUI4ViewPAAE15foregroundStyleyQrAA5ColorVF::SYNTHESIZED::s:7SwiftUI5ColorV": {
    "access": "public",
    "kind": "swift.method",
@@ -99434,6 +99653,15 @@
    "sig": "func foregroundStyle<S>(_ style: S) -> some View where S : ShapeStyle\n",
    "title": [
     "View",
+    "foregroundStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE15foregroundStyleyQrqd__AA05ShapeE0Rd__lF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func foregroundStyle<S>(_ style: S) -> some View where S : ShapeStyle\n",
+   "title": [
+    "ModifiedContent",
     "foregroundStyle(_:)"
    ]
   },
@@ -131252,15 +131480,6 @@
     "font(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE4fontyQrAA4FontVSgF::SYNTHESIZED::s:7SwiftUI4TextV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func font(_ font: Font?) -> some View\n",
-   "title": [
-    "Text",
-    "font(_:)"
-   ]
-  },
   "s:7SwiftUI4ViewPAAE4fontyQrAA4FontVSgF::SYNTHESIZED::s:7SwiftUI5ColorV": {
    "access": "public",
    "kind": "swift.method",
@@ -142517,6 +142736,15 @@
    "sig": "func border<S>(_ content: S, width: CGFloat = 1) -> some View where S : View\n",
    "title": [
     "View",
+    "border(_:width:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE6border_5widthQrqd___SdtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func border<S>(_ content: S, width: CGFloat = 1) -> some View where S : View\n",
+   "title": [
+    "ModifiedContent",
     "border(_:width:)"
    ]
   },
@@ -160979,6 +161207,690 @@
     "disabled(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "View",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI10AsyncImageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "AsyncImage",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI10ButtonMenuV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ButtonMenu",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI10LazyHStackV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "LazyHStack",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI10LazyVStackV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "LazyVStack",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI10MenuButtonV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "MenuButton",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI10ScrollViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ScrollView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI11ColorPickerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ColorPicker",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI11SecureFieldV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "SecureField",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI11TableColumnV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "TableColumn",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI11ToolbarItemV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ToolbarItem",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI12EmptyGestureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "EmptyGesture",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI12OutlineGroupV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "OutlineGroup",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI12ProgressViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ProgressView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI12TimelineViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "TimelineView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI12ViewThatFitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ViewThatFits",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI13PhaseAnimatorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "PhaseAnimator",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI14GeometryReaderV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "GeometryReader",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI14LabeledContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "LabeledContent",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI14LinearGradientV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "LinearGradient",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI14NavigationLinkV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "NavigationLink",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI14NavigationViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "NavigationView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI14RadialGradientV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "RadialGradient",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI15AngularGradientV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "AngularGradient",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI15DisclosureGroupV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "DisclosureGroup",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ModifiedContent",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI15NavigationStackV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "NavigationStack",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "KeyframeAnimator",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "RoundedRectangle",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI16ToolbarItemGroupV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ToolbarItemGroup",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI17NavigationStackV2V": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "NavigationStackV2",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI19NavigationSplitViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "NavigationSplitView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "UnevenRoundedRectangle",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI3TabV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Tab",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI4FormV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Form",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI4GridV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Grid",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI4LinkV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Link",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI4ListV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "List",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI4MenuV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Menu",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI4PathV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Path",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI4TextV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Text",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI5ColorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Color",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI5GroupV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Group",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI5ImageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Image",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI5LabelV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Label",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI5TableV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Table",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6ButtonV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Button",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6CanvasV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Canvas",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Circle",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6HStackV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "HStack",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6PickerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Picker",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6SliderV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Slider",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6SpacerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Spacer",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6ToggleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Toggle",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6VStackV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "VStack",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI6ZStackV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ZStack",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7AnyViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "AnyView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Capsule",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7DividerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Divider",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Ellipse",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7ForEachV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ForEach",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7GridRowV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "GridRow",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7SectionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Section",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7StepperV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Stepper",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI7TabViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "TabView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "AnyShape",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI8GroupBoxV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "GroupBox",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9ColorViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ColorView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9EmptyViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "EmptyView",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9LazyHGridV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "LazyHGrid",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9LazyVGridV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "LazyVGrid",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "Rectangle",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9ShareLinkV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "ShareLink",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9TabViewV2V": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "TabViewV2",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9TextFieldV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "TextField",
+    "makeNode()"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI9TupleViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "TupleView",
+    "makeNode()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE8modifieryAA15ModifiedContentVyxqd__Gqd__AA0C8ModifierRd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -176793,7 +177705,7 @@
   "s:7SwiftUI5ColorV1aSdvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var a: Double",
+   "sig": "var a: Double { get }",
    "title": [
     "Color",
     "a"
@@ -176802,7 +177714,7 @@
   "s:7SwiftUI5ColorV1bSdvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var b: Double",
+   "sig": "var b: Double { get }",
    "title": [
     "Color",
     "b"
@@ -176811,7 +177723,7 @@
   "s:7SwiftUI5ColorV1gSdvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var g: Double",
+   "sig": "var g: Double { get }",
    "title": [
     "Color",
     "g"
@@ -176820,10 +177732,19 @@
   "s:7SwiftUI5ColorV1rSdvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var r: Double",
+   "sig": "var r: Double { get }",
    "title": [
     "Color",
     "r"
+   ]
+  },
+  "s:7SwiftUI5ColorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Color, rhs: Color) -> Bool",
+   "title": [
+    "Color",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI5ColorV3hue10saturation10brightness7opacityACSd_S3dtcfc": {
@@ -176896,6 +177817,15 @@
    "title": [
     "Color",
     "gray"
+   ]
+  },
+  "s:7SwiftUI5ColorV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Color",
+    "hash(into:)"
    ]
   },
   "s:7SwiftUI5ColorV4mintACvpZ": {
@@ -178098,6 +179028,15 @@
    "title": [
     "Button",
     "init(_:action:label:)"
+   ]
+  },
+  "s:7SwiftUI6ButtonVA2A4TextVRszrlE_6actionACyAEGAA18LocalizedStringKeyV_yyctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, action: @escaping () -> Void)",
+   "title": [
+    "Button",
+    "init(_:action:)"
    ]
   },
   "s:7SwiftUI6ButtonVA2A4TextVRszrlE_6actionACyAEGSS_yyctcfc": {
@@ -180883,6 +181822,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI18LocalizedStringKeyV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "LocalizedStringKey",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI19HorizontalAlignmentV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -181946,6 +182894,24 @@
    "title": [
     "Edge",
     "init(_:)"
+   ]
+  },
+  "s:s26ExpressibleByStringLiteralPs0cD4TypeQz023ExtendedGraphemeClusterdE0RtzrlE08extendedghD0xAF_tcfc::SYNTHESIZED::s:7SwiftUI18LocalizedStringKeyV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Self.StringLiteralType)",
+   "title": [
+    "LocalizedStringKey",
+    "init(extendedGraphemeClusterLiteral:)"
+   ]
+  },
+  "s:s43ExpressibleByExtendedGraphemeClusterLiteralPs013UnicodeScalarF4TypeQz0cdefI0RtzrlE07unicodehF0xAF_tcfc::SYNTHESIZED::s:7SwiftUI18LocalizedStringKeyV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "LocalizedStringKey",
+    "init(unicodeScalarLiteral:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:7SwiftUI4AxisO3SetV": {

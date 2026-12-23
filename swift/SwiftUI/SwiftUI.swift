@@ -1,3 +1,4 @@
+import Foundation
 @_exported import Foundation
 @_exported import CoreGraphics
 @_exported import AppKit
@@ -13,6 +14,68 @@
 public protocol View {
     associatedtype Body: View
     @ViewBuilder var body: Self.Body { get }
+    // Apple SwiftUI ABI requirements (SwiftUICore.View). We keep our renderer;
+    // the graph values only carry the view/node forward.
+    static func _makeView(view: _GraphValue<Self>, inputs: _ViewInputs) -> _ViewOutputs
+    static func _makeViewList(view: _GraphValue<Self>, inputs: _ViewListInputs) -> _ViewListOutputs
+    static func _viewListCount(inputs: _ViewListCountInputs) -> Int?
+}
+extension View {
+    public static func _makeView(view: _GraphValue<Self>, inputs: _ViewInputs) -> _ViewOutputs {
+        return _ViewOutputs(node: view.makeNode())
+    }
+    public static func _makeViewList(view: _GraphValue<Self>, inputs: _ViewListInputs) -> _ViewListOutputs {
+        return _ViewListOutputs(nodes: [view.makeNode()])
+    }
+    public static func _viewListCount(inputs: _ViewListCountInputs) -> Int? { return 1 }
+    public func makeNode() -> _VNode { return _renderAny(self) }
+}
+
+// ---- SwiftUI graph ABI placeholders (P26) -------------------------------
+public struct _Graph {
+    public init() {}
+}
+public struct _GraphValue<Value> {
+    public var value: Value
+    public init(_ value: Value) { self.value = value }
+    public init(value: Value) { self.value = value }
+    public func makeNode() -> _VNode {
+        if let v = value as? any View { return _renderAny(v) }
+        return _VNode(kind: "Empty")
+    }
+}
+public struct _ViewInputs {
+    public init() {}
+}
+public struct _ViewOutputs {
+    public var node: _VNode
+    public init(node: _VNode = _VNode(kind: "Empty")) { self.node = node }
+}
+public struct _ViewListInputs {
+    public init() {}
+}
+public struct _ViewListOutputs {
+    public var nodes: [_VNode]
+    public init(nodes: [_VNode] = []) { self.nodes = nodes }
+}
+public struct _ViewListCountInputs {
+    public init() {}
+}
+
+/// Apple-compatible LocalizedStringKey (SwiftUICore @frozen, 32 bytes).
+public struct LocalizedStringKey: Equatable, ExpressibleByStringLiteral, ExpressibleByStringInterpolation {
+    var key: String
+    var hasFormatting: Bool = false
+    public init(_ value: String) { self.key = value }
+    public init(stringLiteral value: String) { self.key = value }
+    public init(stringInterpolation: StringInterpolation) { self.key = stringInterpolation.key }
+    public struct StringInterpolation: StringInterpolationProtocol {
+        var key: String = ""
+        public init(literalCapacity: Int, interpolationCount: Int) {}
+        public mutating func appendLiteral(_ literal: String) { key += literal }
+        public mutating func appendInterpolation<T>(_ value: T) { key += "\(value)" }
+        public mutating func appendInterpolation<T>(_ value: T, specifier: String) { key += "\(value)" }
+    }
 }
 
 // A View that draws nothing — used as the base case and for conditionals.
@@ -134,12 +197,71 @@ func _makeShapeNode(_ s: any Shape) -> _VNode {
     return n
 }
 
+// ---- Apple internal layout/modifier helper types (ABI names) -------------
+
+public struct _VStackLayout: Equatable {
+    public var alignment: HorizontalAlignment
+    public var spacing: CGFloat?
+    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil) {
+        self.alignment = alignment; self.spacing = spacing
+    }
+}
+public struct _HStackLayout: Equatable {
+    public var alignment: VerticalAlignment
+    public var spacing: CGFloat?
+    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil) {
+        self.alignment = alignment; self.spacing = spacing
+    }
+}
+public struct _PaddingLayout: Equatable {
+    public var edges: Edge.Set
+    public var insets: EdgeInsets?
+    public init(edges: Edge.Set = .all, insets: EdgeInsets? = nil) {
+        self.edges = edges; self.insets = insets
+    }
+}
+public struct _FrameLayout: Equatable {
+    public var width: CGFloat?
+    public var height: CGFloat?
+    public var alignment: Alignment
+    public init(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) {
+        self.width = width; self.height = height; self.alignment = alignment
+    }
+}
+extension _PaddingLayout: ViewModifier {
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+extension _FrameLayout: ViewModifier {
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+public struct _VariadicView {
+    public struct Tree<Content: View>: View {
+        public var content: Content
+        public init(_ content: Content) { self.content = content }
+        public var body: Never { fatalError() }
+        func _makeNode() -> _VNode { return _renderAny(content) }
+    }
+}
+
 // ---- Colors ----
 
 public struct Color: Equatable, Hashable {
-    public var r: Double, g: Double, b: Double, a: Double
+    // Apple ABI: @frozen single 8-byte `provider` (AnyColorBox). We keep the
+    // RGBA in an internal box so MemoryLayout matches the real macOS golden
+    // while existing callers of .r/.g/.b/.a/.hexString keep compiling.
+    final class Box {
+        var r: Double, g: Double, b: Double, a: Double
+        init(_ r: Double, _ g: Double, _ b: Double, _ a: Double) { self.r = r; self.g = g; self.b = b; self.a = a }
+    }
+    var provider: Box
+    public var r: Double { provider.r }
+    public var g: Double { provider.g }
+    public var b: Double { provider.b }
+    public var a: Double { provider.a }
     public init(red: Double, green: Double, blue: Double, opacity: Double = 1) {
-        self.r = red; self.g = green; self.b = blue; self.a = opacity
+        self.provider = Box(red, green, blue, opacity)
     }
     public init(hue: Double, saturation: Double, brightness: Double, opacity: Double = 1) {
         let hh = (hue - _swFloor(hue)) * 6
@@ -192,6 +314,10 @@ public struct Color: Equatable, Hashable {
         let f = max(0, min(1, fraction))
         return Color(red: r + (other.r - r) * f, green: g + (other.g - g) * f, blue: b + (other.b - b) * f, opacity: a + (other.a - a) * f)
     }
+    public static func == (lhs: Color, rhs: Color) -> Bool {
+        return lhs.r == rhs.r && lhs.g == rhs.g && lhs.b == rhs.b && lhs.a == rhs.a
+    }
+    public func hash(into hasher: inout Hasher) { hasher.combine(r); hasher.combine(g); hasher.combine(b); hasher.combine(a) }
     public var hexString: String {
         func h(_ v: Double) -> String {
             let n = max(0, min(255, Int((v * 255).rounded())))
@@ -215,15 +341,48 @@ private func _swCeil(_ v: Double) -> Double { let t = Double(Int64(v)); return t
 public struct Font: Equatable {
     public enum Weight: String { case ultraLight, thin, light, regular, medium, semibold, bold, heavy, black }
     public enum Design: String { case `default`, serif, rounded, monospaced }
-    public var size: CGFloat
-    public var weight: Weight
-    public var design: String
-    public var isMonospaced: Bool = false
-    public var isItalic: Bool = false
-    public init(size: CGFloat, weight: Weight = .regular) {
-        self.size = size; self.weight = weight; self.design = "default"
+    // Apple ABI: 8-byte @frozen (a provider pointer). Internal state lives in a box.
+    final class Box {
+        var size: CGFloat
+        var weight: Weight
+        var design: String
+        var isMonospaced: Bool
+        var isItalic: Bool
+        init(size: CGFloat, weight: Weight, design: String, isMonospaced: Bool = false, isItalic: Bool = false) {
+            self.size = size; self.weight = weight; self.design = design; self.isMonospaced = isMonospaced; self.isItalic = isItalic
+        }
     }
-    public init(_ name: String, size: CGFloat) { self.size = size; self.weight = .regular; self.design = name }
+    var provider: Box
+    // Value semantics: mutating any field allocates a fresh box so shared
+    // Font values (e.g. the static `title`/`body`) are never modified in place.
+    private mutating func _freshBox() {
+        let b = provider
+        provider = Box(size: b.size, weight: b.weight, design: b.design, isMonospaced: b.isMonospaced, isItalic: b.isItalic)
+    }
+    public var size: CGFloat {
+        get { provider.size }
+        set { _freshBox(); provider.size = newValue }
+    }
+    public var weight: Weight {
+        get { provider.weight }
+        set { _freshBox(); provider.weight = newValue }
+    }
+    public var design: String {
+        get { provider.design }
+        set { _freshBox(); provider.design = newValue }
+    }
+    public var isMonospaced: Bool {
+        get { provider.isMonospaced }
+        set { _freshBox(); provider.isMonospaced = newValue }
+    }
+    public var isItalic: Bool {
+        get { provider.isItalic }
+        set { _freshBox(); provider.isItalic = newValue }
+    }
+    public init(size: CGFloat, weight: Weight = .regular) {
+        self.provider = Box(size: size, weight: weight, design: "default")
+    }
+    public init(_ name: String, size: CGFloat) { self.provider = Box(size: size, weight: .regular, design: name) }
     public init(_ style: TextStyle) { self = style.font }
     public static func system(size: CGFloat, weight: Weight = .regular, design: Design = .default) -> Font {
         var f = Font(size: size, weight: weight)
@@ -251,6 +410,10 @@ public struct Font: Equatable {
         var f = Font(size: size, weight: weight); f.design = design.rawValue; return f
     }
     public static func custom(_ name: String, size: CGFloat) -> Font { return Font(name, size: size) }
+    public static func == (lhs: Font, rhs: Font) -> Bool {
+        return lhs.size == rhs.size && lhs.weight == rhs.weight && lhs.design == rhs.design
+            && lhs.isMonospaced == rhs.isMonospaced && lhs.isItalic == rhs.isItalic
+    }
 }
 
 public struct TextStyle: Equatable {
@@ -270,9 +433,33 @@ public struct TextStyle: Equatable {
 
 // ---- alignment / edge sets / unit point ----
 
-public struct HorizontalAlignment: Equatable { public let raw: String; public static let leading = HorizontalAlignment(raw: "leading"); public static let center = HorizontalAlignment(raw: "center"); public static let trailing = HorizontalAlignment(raw: "trailing") }
-public struct VerticalAlignment: Equatable { public let raw: String; public static let top = VerticalAlignment(raw: "top"); public static let center = VerticalAlignment(raw: "center"); public static let bottom = VerticalAlignment(raw: "bottom"); public static let firstTextBaseline = VerticalAlignment(raw: "firstTextBaseline"); public static let lastTextBaseline = VerticalAlignment(raw: "lastTextBaseline") }
+public struct HorizontalAlignment: Equatable {
+    // Apple ABI: 8-byte @frozen (Alignment.ID). "raw" stays as the legacy label.
+    public let id: Int
+    public var raw: String {
+        switch id { case 1: return "leading"; case 2: return "trailing"; default: return "center" }
+    }
+    public static let leading = HorizontalAlignment(id: 1)
+    public static let center = HorizontalAlignment(id: 0)
+    public static let trailing = HorizontalAlignment(id: 2)
+    public init(id: Int) { self.id = id }
+    public init(raw: String) { self.init(id: raw == "leading" ? 1 : (raw == "trailing" ? 2 : 0)) }
+}
+public struct VerticalAlignment: Equatable {
+    public let id: Int
+    public var raw: String {
+        switch id { case 1: return "top"; case 2: return "bottom"; case 3: return "firstTextBaseline"; case 4: return "lastTextBaseline"; default: return "center" }
+    }
+    public static let top = VerticalAlignment(id: 1)
+    public static let center = VerticalAlignment(id: 0)
+    public static let bottom = VerticalAlignment(id: 2)
+    public static let firstTextBaseline = VerticalAlignment(id: 3)
+    public static let lastTextBaseline = VerticalAlignment(id: 4)
+    public init(id: Int) { self.id = id }
+    public init(raw: String) { self.init(id: raw == "top" ? 1 : (raw == "bottom" ? 2 : (raw == "firstTextBaseline" ? 3 : (raw == "lastTextBaseline" ? 4 : 0)))) }
+}
 public struct Alignment: Equatable {
+    // Apple ABI: 16 bytes (two 8-byte Alignment.ID values).
     public let h: HorizontalAlignment
     public let v: VerticalAlignment
     public init(horizontal: HorizontalAlignment, vertical: VerticalAlignment) { self.h = horizontal; self.v = vertical }
@@ -570,16 +757,19 @@ public protocol ViewModifier {
     @ViewBuilder func body(content: Self.Content) -> Self.Body
 }
 
-public struct ModifiedContent<Content: View, Modifier: ViewModifier>: View, _SwiftUIViewNode {
+public struct ModifiedContent<Content, Modifier> {
     public let content: Content
     public let modifier: Modifier
     public init(content: Content, modifier: Modifier) { self.content = content; self.modifier = modifier }
+}
+extension ModifiedContent: _SwiftUIViewNode where Content: View, Modifier: ViewModifier {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let inner = _ViewModifierContent(node: _renderAny(content))
         return _renderAny(modifier.body(content: inner))
     }
 }
+extension ModifiedContent: View where Content: View, Modifier: ViewModifier {}
 
 extension View {
     public func modifier<T: ViewModifier>(_ modifier: T) -> ModifiedContent<Self, T> {
@@ -980,15 +1170,73 @@ extension Shape {
 // MARK: - Primitive views (leaf nodes)
 
 public struct Text: View, _SwiftUIViewNode {
-    public var content: String
-    public init(_ s: String) { self.content = s }
-    public init(verbatim s: String) { self.content = s }
-    public init<F: BinaryFloatingPoint>(_ v: F) { self.content = "\(v)" }
-    public init(_ v: Int) { self.content = "\(v)" }
-    public init<S: LosslessStringConvertible>(_ v: S) { self.content = String(v) }
+    // Apple ABI: @frozen 32 bytes = enum Storage (String payload) + [Modifier].
+    // Internal storage is a String box so MemoryLayout matches the macOS golden.
+    final class Box {
+        var content: String
+        var font: Font? = nil
+        var color: Color? = nil
+        init(_ s: String) { self.content = s }
+    }
+    var box: Box
+    // padding to the Apple @frozen 32-byte Text (storage 24 + modifiers 8)
+    var _pad1: UInt64 = 0
+    var _pad2: UInt64 = 0
+    var _pad3: UInt64 = 0
+    public var content: String {
+        get { box.content }
+        set { box.content = newValue }
+    }
+    public init(_ s: String) { self.box = Box(s) }
+    public init(verbatim s: String) { self.box = Box(s) }
+    public init<F: BinaryFloatingPoint>(_ v: F) { self.box = Box("\(v)") }
+    public init(_ v: Int) { self.box = Box("\(v)") }
+    public init<S: LosslessStringConvertible>(_ v: S) { self.box = Box(String(v)) }
+    public init(_ key: LocalizedStringKey) { self.box = Box(key.key) }
+    public init(_ key: LocalizedStringKey, tableName: String?, bundle: NSBundle?, comment: StaticString?) {
+        self.box = Box(key.key)
+    }
     public static func + (a: Text, b: Text) -> Text { return Text(a.content + b.content) }
     public var body: Never { fatalError() }
-    func _makeNode() -> _VNode { return _VNode(kind: "Text", props: ["text": content]) }
+    func _makeNode() -> _VNode {
+        var n = _VNode(kind: "Text", props: ["text": content])
+        if let f = box.font {
+            let m = _VNode(kind: "Modified", props: ["mod": "font"])
+            m.mod = _Mod(name: "font", args: ["size": "\(f.size)", "weight": f.weight.rawValue,
+                                              "mono": f.isMonospaced ? "1" : "0", "italic": f.isItalic ? "1" : "0"])
+            m.add(n)
+            n = m
+        }
+        if let c = box.color {
+            let m = _VNode(kind: "Modified", props: ["mod": "foreground"])
+            m.mod = _Mod(name: "foreground", args: ["hex": c.hexString], color: c)
+            m.add(n)
+            n = m
+        }
+        return n
+    }
+    /// Apple ABI: Text.font(_:) accumulates the font into the Text value itself
+    /// (it must return Text, not a modified View). We materialise it as the same
+    /// "font" modifier node at render time.
+    public func font(_ font: Font?) -> Text {
+        let t = Text(verbatim: content)
+        t.box.font = font
+        t.box.color = box.color
+        return t
+    }
+    public func foregroundColor(_ color: Color?) -> Text {
+        let t = Text(verbatim: content)
+        t.box.font = box.font
+        t.box.color = color
+        return t
+    }
+    public func foregroundStyle(_ color: Color) -> Text {
+        let t = Text(verbatim: content)
+        t.box.font = box.font
+        t.box.color = color
+        return t
+    }
+    public static func == (lhs: Text, rhs: Text) -> Bool { return lhs.content == rhs.content }
 }
 
 public struct Image: View, _SwiftUIViewNode {
@@ -1563,6 +1811,9 @@ public struct Button<Label: View>: View, _SwiftUIViewNode {
     }
 }
 extension Button where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, action: @escaping () -> Void) {
+        self.init(action: action, label: { Text(titleKey.key) })
+    }
     public init(_ titleKey: String, action: @escaping () -> Void) {
         self.init(action: action, label: { Text(titleKey) })
     }
