@@ -54576,7 +54576,7 @@
   "s:7SwiftUI11StrokeStyleV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct StrokeStyle",
+   "sig": "@frozen struct StrokeStyle",
    "title": [
     "StrokeStyle"
    ]
@@ -54590,6 +54590,15 @@
     "miterLimit"
    ]
   },
+  "s:7SwiftUI11StrokeStyleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: StrokeStyle, b: StrokeStyle) -> Bool",
+   "title": [
+    "StrokeStyle",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI11StrokeStyleV4dashSay12CoreGraphics7CGFloatVGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -54599,117 +54608,19 @@
     "dash"
    ]
   },
-  "s:7SwiftUI11StrokeStyleV7LineCapO": {
-   "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum LineCap",
-   "title": [
-    "StrokeStyle",
-    "LineCap"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV7LineCapO4buttyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case butt",
-   "title": [
-    "StrokeStyle",
-    "LineCap",
-    "butt"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV7LineCapO5roundyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case round",
-   "title": [
-    "StrokeStyle",
-    "LineCap",
-    "round"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV7LineCapO6squareyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case square",
-   "title": [
-    "StrokeStyle",
-    "LineCap",
-    "square"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV7LineCapO8rawValueAESgSi_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init?(rawValue: Int)",
-   "title": [
-    "StrokeStyle",
-    "LineCap",
-    "init(rawValue:)"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV7lineCapAC04LineF0Ovp": {
+  "s:7SwiftUI11StrokeStyleV7lineCap12CoreGraphics06CGLineF0Ovp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var lineCap: StrokeStyle.LineCap",
+   "sig": "var lineCap: CGLineCap",
    "title": [
     "StrokeStyle",
     "lineCap"
    ]
   },
-  "s:7SwiftUI11StrokeStyleV8LineJoinO": {
-   "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum LineJoin",
-   "title": [
-    "StrokeStyle",
-    "LineJoin"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV8LineJoinO5bevelyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case bevel",
-   "title": [
-    "StrokeStyle",
-    "LineJoin",
-    "bevel"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV8LineJoinO5miteryA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case miter",
-   "title": [
-    "StrokeStyle",
-    "LineJoin",
-    "miter"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV8LineJoinO5roundyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case round",
-   "title": [
-    "StrokeStyle",
-    "LineJoin",
-    "round"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV8LineJoinO8rawValueAESgSi_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init?(rawValue: Int)",
-   "title": [
-    "StrokeStyle",
-    "LineJoin",
-    "init(rawValue:)"
-   ]
-  },
-  "s:7SwiftUI11StrokeStyleV8lineJoinAC04LineF0Ovp": {
+  "s:7SwiftUI11StrokeStyleV8lineJoin12CoreGraphics06CGLineF0Ovp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var lineJoin: StrokeStyle.LineJoin",
+   "sig": "var lineJoin: CGLineJoin",
    "title": [
     "StrokeStyle",
     "lineJoin"
@@ -54724,10 +54635,10 @@
     "dashPhase"
    ]
   },
-  "s:7SwiftUI11StrokeStyleV9lineWidth0E3Cap0E4Join10miterLimit4dash0K5PhaseAC12CoreGraphics7CGFloatV_AC04LineG0OAC0pH0OALSayALGALtcfc": {
+  "s:7SwiftUI11StrokeStyleV9lineWidth0E3Cap0E4Join10miterLimit4dash0K5PhaseAC12CoreGraphics7CGFloatV_AJ06CGLineG0OAJ0pH0OALSayALGALtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(lineWidth: CGFloat = 1, lineCap: StrokeStyle.LineCap = .butt, lineJoin: StrokeStyle.LineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0)",
+   "sig": "init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0)",
    "title": [
     "StrokeStyle",
     "init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)"
@@ -57118,6 +57029,32 @@
     "DynamicProperty"
    ]
   },
+  "s:7SwiftUI15InsettableShapeP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol InsettableShape : Shape",
+   "title": [
+    "InsettableShape"
+   ]
+  },
+  "s:7SwiftUI15InsettableShapeP05InsetD0Qa": {
+   "access": "public",
+   "kind": "swift.associatedtype",
+   "sig": "associatedtype InsetShape : Shape",
+   "title": [
+    "InsettableShape",
+    "InsetShape"
+   ]
+  },
+  "s:7SwiftUI15InsettableShapeP5inset2by05InsetD0Qz12CoreGraphics7CGFloatV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func inset(by amount: CGFloat) -> Self.InsetShape",
+   "title": [
+    "InsettableShape",
+    "inset(by:)"
+   ]
+  },
   "s:7SwiftUI15ModifiedContentV": {
    "access": "public",
    "kind": "swift.struct",
@@ -57283,6 +57220,77 @@
    "title": [
     "SequenceGesture",
     "init(_:_:)"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "@frozen struct StrokeShapeView<Content, Style, Background> where Content : Shape, Style : ShapeStyle, Background : View",
+   "title": [
+    "StrokeShapeView"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV10backgroundq0_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var background: Background",
+   "title": [
+    "StrokeShapeView",
+    "background"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV11strokeStyleAA0cG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var strokeStyle: StrokeStyle",
+   "title": [
+    "StrokeShapeView",
+    "strokeStyle"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV13isAntialiasedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isAntialiased: Bool",
+   "title": [
+    "StrokeShapeView",
+    "isAntialiased"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "StrokeShapeView",
+    "body"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV5shape5style11strokeStyle13isAntialiased10backgroundACyxq_q0_Gx_q_AA0cI0VSbq0_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(shape: Content, style: Style, strokeStyle: StrokeStyle, isAntialiased: Bool, background: Background)",
+   "title": [
+    "StrokeShapeView",
+    "init(shape:style:strokeStyle:isAntialiased:background:)"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV5shapexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var shape: Content",
+   "title": [
+    "StrokeShapeView",
+    "shape"
+   ]
+  },
+  "s:7SwiftUI15StrokeShapeViewV5styleq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var style: Style",
+   "title": [
+    "StrokeShapeView",
+    "style"
    ]
   },
   "s:7SwiftUI15withTransactionyxSi_xyKXEtKlF": {
@@ -57533,15 +57541,24 @@
   "s:7SwiftUI16RoundedRectangleV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct RoundedRectangle",
+   "sig": "@frozen struct RoundedRectangle",
    "title": [
     "RoundedRectangle"
    ]
   },
-  "s:7SwiftUI16RoundedRectangleV10cornerSize5styleAC12CoreGraphics6CGSizeV_Sitcfc": {
+  "s:7SwiftUI16RoundedRectangleV10cornerSize12CoreGraphics6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var cornerSize: CGSize",
+   "title": [
+    "RoundedRectangle",
+    "cornerSize"
+   ]
+  },
+  "s:7SwiftUI16RoundedRectangleV10cornerSize5styleAC12CoreGraphics6CGSizeV_AA0C11CornerStyleOtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(cornerSize: CGSize, style: Int = 0)",
+   "sig": "init(cornerSize: CGSize, style: RoundedCornerStyle = .continuous)",
    "title": [
     "RoundedRectangle",
     "init(cornerSize:style:)"
@@ -57556,37 +57573,19 @@
     "init(cornerRadii:)"
    ]
   },
-  "s:7SwiftUI16RoundedRectangleV11cornerWidth12CoreGraphics7CGFloatVvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var cornerWidth: CGFloat",
-   "title": [
-    "RoundedRectangle",
-    "cornerWidth"
-   ]
-  },
-  "s:7SwiftUI16RoundedRectangleV12cornerHeight12CoreGraphics7CGFloatVvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var cornerHeight: CGFloat",
-   "title": [
-    "RoundedRectangle",
-    "cornerHeight"
-   ]
-  },
   "s:7SwiftUI16RoundedRectangleV12cornerRadius12CoreGraphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var cornerRadius: CGFloat",
+   "sig": "var cornerRadius: CGFloat { get }",
    "title": [
     "RoundedRectangle",
     "cornerRadius"
    ]
   },
-  "s:7SwiftUI16RoundedRectangleV12cornerRadius5styleAC12CoreGraphics7CGFloatV_Sitcfc": {
+  "s:7SwiftUI16RoundedRectangleV12cornerRadius5styleAC12CoreGraphics7CGFloatV_AA0C11CornerStyleOtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(cornerRadius: CGFloat, style: Int = 0)",
+   "sig": "init(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous)",
    "title": [
     "RoundedRectangle",
     "init(cornerRadius:style:)"
@@ -57601,10 +57600,10 @@
     "path(in:)"
    ]
   },
-  "s:7SwiftUI16RoundedRectangleV5styleSivp": {
+  "s:7SwiftUI16RoundedRectangleV5styleAA0C11CornerStyleOvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var style: Int",
+   "sig": "var style: RoundedCornerStyle",
    "title": [
     "RoundedRectangle",
     "style"
@@ -58164,6 +58163,32 @@
    "title": [
     "LocalizedStringKey",
     "init(_:)"
+   ]
+  },
+  "s:7SwiftUI18RoundedCornerStyleO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum RoundedCornerStyle",
+   "title": [
+    "RoundedCornerStyle"
+   ]
+  },
+  "s:7SwiftUI18RoundedCornerStyleO10continuousyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case continuous",
+   "title": [
+    "RoundedCornerStyle",
+    "continuous"
+   ]
+  },
+  "s:7SwiftUI18RoundedCornerStyleO8circularyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case circular",
+   "title": [
+    "RoundedCornerStyle",
+    "circular"
    ]
   },
   "s:7SwiftUI19HorizontalAlignmentV": {
@@ -59640,7 +59665,7 @@
   "s:7SwiftUI4FontV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Font",
+   "sig": "@frozen struct Font",
    "title": [
     "Font"
    ]
@@ -59690,6 +59715,35 @@
     "==(_:_:)"
    ]
   },
+  "s:7SwiftUI4FontV3BoxC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class Box",
+   "title": [
+    "Font",
+    "Box"
+   ]
+  },
+  "s:7SwiftUI4FontV3BoxC4size12CoreGraphics7CGFloatVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var size: CGFloat",
+   "title": [
+    "Font",
+    "Box",
+    "size"
+   ]
+  },
+  "s:7SwiftUI4FontV3BoxC4size6weight6design12isMonospaced0H6ItalicAE12CoreGraphics7CGFloatV_AC6WeightVSSS2btcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(size: CGFloat, weight: Font.Weight, design: String, isMonospaced: Bool = false, isItalic: Bool = false)",
+   "title": [
+    "Font",
+    "Box",
+    "init(size:weight:design:isMonospaced:isItalic:)"
+   ]
+  },
   "s:7SwiftUI4FontV4bodyACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -59717,7 +59771,7 @@
     "size"
    ]
   },
-  "s:7SwiftUI4FontV4size6weightAC12CoreGraphics7CGFloatV_AC6WeightOtcfc": {
+  "s:7SwiftUI4FontV4size6weightAC12CoreGraphics7CGFloatV_AC6WeightVtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(size: CGFloat, weight: Font.Weight = .regular)",
@@ -59794,96 +59848,106 @@
     "init(rawValue:)"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO": {
+  "s:7SwiftUI4FontV6WeightV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum Weight",
+   "kind": "swift.struct",
+   "sig": "@frozen struct Weight",
    "title": [
     "Font",
     "Weight"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO10ultraLightyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV10ultraLightAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case ultraLight",
+   "kind": "swift.type.property",
+   "sig": "static let ultraLight: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "ultraLight"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO4boldyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV4boldAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case bold",
+   "kind": "swift.type.property",
+   "sig": "static let bold: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "bold"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO4thinyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV4thinAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case thin",
+   "kind": "swift.type.property",
+   "sig": "static let thin: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "thin"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO5blackyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV5blackAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case black",
+   "kind": "swift.type.property",
+   "sig": "static let black: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "black"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO5heavyyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV5heavyAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case heavy",
+   "kind": "swift.type.property",
+   "sig": "static let heavy: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "heavy"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO5lightyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV5lightAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case light",
+   "kind": "swift.type.property",
+   "sig": "static let light: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "light"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO6mediumyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV5value12CoreGraphics7CGFloatVvp": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case medium",
+   "kind": "swift.property",
+   "sig": "var value: CGFloat",
+   "title": [
+    "Font",
+    "Weight",
+    "value"
+   ]
+  },
+  "s:7SwiftUI4FontV6WeightV6mediumAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let medium: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "medium"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO7regularyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV7regularAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case regular",
+   "kind": "swift.type.property",
+   "sig": "static let regular: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "regular"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO8rawValueAESgSS_tcfc": {
+  "s:7SwiftUI4FontV6WeightV8rawValueAESgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init?(rawValue: String)",
@@ -59893,14 +59957,34 @@
     "init(rawValue:)"
    ]
   },
-  "s:7SwiftUI4FontV6WeightO8semiboldyA2EmF": {
+  "s:7SwiftUI4FontV6WeightV8rawValueSSvp": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case semibold",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "Font",
+    "Weight",
+    "rawValue"
+   ]
+  },
+  "s:7SwiftUI4FontV6WeightV8semiboldAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let semibold: Font.Weight",
    "title": [
     "Font",
     "Weight",
     "semibold"
+   ]
+  },
+  "s:7SwiftUI4FontV6WeightVyAE12CoreGraphics7CGFloatVcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ value: CGFloat)",
+   "title": [
+    "Font",
+    "Weight",
+    "init(_:)"
    ]
   },
   "s:7SwiftUI4FontV6custom_4sizeACSS_12CoreGraphics7CGFloatVtFZ": {
@@ -59939,7 +60023,7 @@
     "italic()"
    ]
   },
-  "s:7SwiftUI4FontV6system4size6weight6designAC12CoreGraphics7CGFloatV_AC6WeightOAC6DesignOtFZ": {
+  "s:7SwiftUI4FontV6system4size6weight6designAC12CoreGraphics7CGFloatV_AC6WeightVAC6DesignOtFZ": {
    "access": "public",
    "kind": "swift.type.method",
    "sig": "static func system(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font",
@@ -59948,7 +60032,16 @@
     "system(size:weight:design:)"
    ]
   },
-  "s:7SwiftUI4FontV6system4size6weightAC12CoreGraphics7CGFloatV_AC6WeightOtF": {
+  "s:7SwiftUI4FontV6system4size6weight6designAC12CoreGraphics7CGFloatV_AC6WeightVSgAC6DesignOSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func system(size: CGFloat, weight: Font.Weight? = nil, design: Font.Design? = nil) -> Font",
+   "title": [
+    "Font",
+    "system(size:weight:design:)"
+   ]
+  },
+  "s:7SwiftUI4FontV6system4size6weightAC12CoreGraphics7CGFloatV_AC6WeightVtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func system(size: CGFloat, weight: Font.Weight = .regular) -> Font",
@@ -59957,7 +60050,7 @@
     "system(size:weight:)"
    ]
   },
-  "s:7SwiftUI4FontV6system_6weight6designAC12CoreGraphics7CGFloatV_AC6WeightOAC6DesignOtFZ": {
+  "s:7SwiftUI4FontV6system_6weight6designAC12CoreGraphics7CGFloatV_AC6WeightVAC6DesignOtFZ": {
    "access": "public",
    "kind": "swift.type.method",
    "sig": "static func system(_ size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default) -> Font",
@@ -59984,7 +60077,7 @@
     "title3"
    ]
   },
-  "s:7SwiftUI4FontV6weightAC6WeightOvp": {
+  "s:7SwiftUI4FontV6weightAC6WeightVvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var weight: Font.Weight { get set }",
@@ -59993,7 +60086,7 @@
     "weight"
    ]
   },
-  "s:7SwiftUI4FontV6weightyA2C6WeightOF": {
+  "s:7SwiftUI4FontV6weightyA2C6WeightVF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func weight(_ w: Font.Weight) -> Font",
@@ -60054,6 +60147,15 @@
    "title": [
     "Font",
     "isItalic"
+   ]
+  },
+  "s:7SwiftUI4FontV8providerAC3BoxCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var provider: Font.Box",
+   "title": [
+    "Font",
+    "provider"
    ]
   },
   "s:7SwiftUI4FontV_4sizeACSS_12CoreGraphics7CGFloatVtcfc": {
@@ -60378,33 +60480,51 @@
   "s:7SwiftUI4PathV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Path",
+   "sig": "@frozen struct Path",
    "title": [
     "Path"
    ]
   },
-  "s:7SwiftUI4PathV10addEllipse2iny12CoreGraphics6CGRectV_tF": {
+  "s:7SwiftUI4PathV10addEllipse2in9transformy12CoreGraphics6CGRectV_AG17CGAffineTransformVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func addEllipse(in rect: CGRect)",
+   "sig": "mutating func addEllipse(in rect: CGRect, transform: CGAffineTransform = .identity)",
    "title": [
     "Path",
-    "addEllipse(in:)"
+    "addEllipse(in:transform:)"
    ]
   },
-  "s:7SwiftUI4PathV11roundedRect12cornerRadiusAC12CoreGraphics6CGRectV_AF7CGFloatVtcfc": {
+  "s:7SwiftUI4PathV11descriptionSSvp": {
    "access": "public",
-   "kind": "swift.init",
-   "sig": "init(roundedRect rect: CGRect, cornerRadius: CGFloat)",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
    "title": [
     "Path",
-    "init(roundedRect:cornerRadius:)"
+    "description"
+   ]
+  },
+  "s:7SwiftUI4PathV11roundedRect10cornerSize5styleAC12CoreGraphics6CGRectV_AG6CGSizeVAA18RoundedCornerStyleOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(roundedRect rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous)",
+   "title": [
+    "Path",
+    "init(roundedRect:cornerSize:style:)"
+   ]
+  },
+  "s:7SwiftUI4PathV11roundedRect12cornerRadius5styleAC12CoreGraphics6CGRectV_AG7CGFloatVAA18RoundedCornerStyleOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(roundedRect rect: CGRect, cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous)",
+   "title": [
+    "Path",
+    "init(roundedRect:cornerRadius:style:)"
    ]
   },
   "s:7SwiftUI4PathV12addQuadCurve2to7controly12CoreGraphics7CGPointV_AItF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func addQuadCurve(to p: CGPoint, control c: CGPoint)",
+   "sig": "mutating func addQuadCurve(to end: CGPoint, control: CGPoint)",
    "title": [
     "Path",
     "addQuadCurve(to:control:)"
@@ -60428,19 +60548,19 @@
     "closeSubpath()"
    ]
   },
-  "s:7SwiftUI4PathV14addRoundedRect2in10cornerSizey12CoreGraphics6CGRectV_AG6CGSizeVtF": {
+  "s:7SwiftUI4PathV14addRoundedRect2in10cornerSize5style9transformy12CoreGraphics6CGRectV_AI6CGSizeVAA0E11CornerStyleOAI17CGAffineTransformVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize)",
+   "sig": "mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous, transform: CGAffineTransform = .identity)",
    "title": [
     "Path",
-    "addRoundedRect(in:cornerSize:)"
+    "addRoundedRect(in:cornerSize:style:transform:)"
    ]
   },
   "s:7SwiftUI4PathV4move2toy12CoreGraphics7CGPointV_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func move(to p: CGPoint)",
+   "sig": "mutating func move(to end: CGPoint)",
    "title": [
     "Path",
     "move(to:)"
@@ -60526,19 +60646,19 @@
   "s:7SwiftUI4PathV7addLine2toy12CoreGraphics7CGPointV_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func addLine(to p: CGPoint)",
+   "sig": "mutating func addLine(to end: CGPoint)",
    "title": [
     "Path",
     "addLine(to:)"
    ]
   },
-  "s:7SwiftUI4PathV7addRectyy12CoreGraphics6CGRectVF": {
+  "s:7SwiftUI4PathV7addRect_9transformy12CoreGraphics6CGRectV_AF17CGAffineTransformVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func addRect(_ rect: CGRect)",
+   "sig": "mutating func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity)",
    "title": [
     "Path",
-    "addRect(_:)"
+    "addRect(_:transform:)"
    ]
   },
   "s:7SwiftUI4PathV7forEachyyyAC7ElementOXEF": {
@@ -60562,7 +60682,7 @@
   "s:7SwiftUI4PathV8addCurve2to8control18control2y12CoreGraphics7CGPointV_A2JtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func addCurve(to p: CGPoint, control1 c1: CGPoint, control2 c2: CGPoint)",
+   "sig": "mutating func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint)",
    "title": [
     "Path",
     "addCurve(to:control1:control2:)"
@@ -60613,10 +60733,37 @@
     "init()"
    ]
   },
+  "s:7SwiftUI4PathV_10cornerSizeAC12CoreGraphics6CGRectV_AE6CGSizeVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ rect: CGRect, cornerSize: CGSize)",
+   "title": [
+    "Path",
+    "init(_:cornerSize:)"
+   ]
+  },
   "s:7SwiftUI4PathVyAC12CoreGraphics6CGRectVcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ rect: CGRect)",
+   "title": [
+    "Path",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI4PathVyACSgSScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(_ string: String)",
+   "title": [
+    "Path",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI4PathVyACyACzXEcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ callback: (inout Path) -> ())",
    "title": [
     "Path",
     "init(_:)"
@@ -60688,7 +60835,7 @@
     "AnyTextModifier"
    ]
   },
-  "s:7SwiftUI4TextV10fontWeightyAcA4FontV0E0OSgF": {
+  "s:7SwiftUI4TextV10fontWeightyAcA4FontV0E0VSgF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ weight: Font.Weight?) -> Text",
@@ -60856,7 +61003,7 @@
     "italic"
    ]
   },
-  "s:7SwiftUI4TextV8ModifierO6weightyAeA4FontV6WeightOSgcAEmF": {
+  "s:7SwiftUI4TextV8ModifierO6weightyAeA4FontV6WeightVSgcAEmF": {
    "access": "public",
    "kind": "swift.enum.case",
    "sig": "case weight(Font.Weight?)",
@@ -61226,6 +61373,15 @@
    "sig": "func navigationSplitViewStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "navigationSplitViewStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE015navigationSplitC5StyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func navigationSplitViewStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "navigationSplitViewStyle(_:)"
    ]
   },
@@ -61913,6 +62069,15 @@
     "tabViewStyle(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE03tabC5StyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tabViewStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "tabViewStyle(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE03tabC5StyleyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -62594,6 +62759,15 @@
    "sig": "func background(ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View\n",
    "title": [
     "NavigationStack",
+    "background(ignoresSafeAreaEdges:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10background20ignoresSafeAreaEdgesQrAA4EdgeO3SetV_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background(ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "background(ignoresSafeAreaEdges:)"
    ]
   },
@@ -63281,6 +63455,15 @@
     "background(in:fillStyle:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10background2in9fillStyleQrqd___AA04FillG0VtAA5ShapeRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<S>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View where S : Shape\n",
+   "title": [
+    "StrokeShapeView",
+    "background(in:fillStyle:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10background2in9fillStyleQrqd___AA04FillG0VtAA5ShapeRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -63962,6 +64145,15 @@
    "sig": "func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View\n",
    "title": [
     "NavigationStack",
+    "background(alignment:content:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10background9alignment7contentQrAA9AlignmentV_qd__yXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View\n",
+   "title": [
+    "StrokeShapeView",
     "background(alignment:content:)"
    ]
   },
@@ -64649,6 +64841,15 @@
     "background(_:ignoresSafeAreaEdges:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10background_20ignoresSafeAreaEdgesQrqd___AA4EdgeO3SetVtAA10ShapeStyleRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle\n",
+   "title": [
+    "StrokeShapeView",
+    "background(_:ignoresSafeAreaEdges:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10background_20ignoresSafeAreaEdgesQrqd___AA4EdgeO3SetVtAA10ShapeStyleRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -65330,6 +65531,15 @@
    "sig": "func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape\n",
    "title": [
     "NavigationStack",
+    "background(_:in:fillStyle:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10background_2in9fillStyleQrqd___qd_0_AA04FillG0VtAA05ShapeG0Rd__AA0I0Rd_0_r0_lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape\n",
+   "title": [
+    "StrokeShapeView",
     "background(_:in:fillStyle:)"
    ]
   },
@@ -66017,6 +66227,15 @@
     "background(_:alignment:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10background_9alignmentQrqd___AA9AlignmentVtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<Background>(_ background: Background, alignment: Alignment = .center) -> some View where Background : View\n",
+   "title": [
+    "StrokeShapeView",
+    "background(_:alignment:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10background_9alignmentQrqd___AA9AlignmentVtAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -66701,6 +66920,15 @@
     "background(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10backgroundyQrqd__AA19NSViewRepresentableRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func background<R>(_ representable: R) -> some View where R : NSViewRepresentable\n",
+   "title": [
+    "StrokeShapeView",
+    "background(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10backgroundyQrqd__AA19NSViewRepresentableRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -67142,7 +67370,7 @@
     "background(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67151,7 +67379,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI10AsyncImageV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI10AsyncImageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67160,7 +67388,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI10ButtonMenuV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI10ButtonMenuV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67169,7 +67397,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI10LazyHStackV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI10LazyHStackV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67178,7 +67406,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI10LazyVStackV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI10LazyVStackV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67187,7 +67415,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI10MenuButtonV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI10MenuButtonV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67196,7 +67424,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI10ScrollViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI10ScrollViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67205,7 +67433,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI11ColorPickerV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI11ColorPickerV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67214,7 +67442,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI11SecureFieldV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI11SecureFieldV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67223,7 +67451,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI11TableColumnV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI11TableColumnV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67232,7 +67460,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI11ToolbarItemV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI11ToolbarItemV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67241,7 +67469,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI12EmptyGestureV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI12EmptyGestureV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67250,7 +67478,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI12OutlineGroupV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI12OutlineGroupV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67259,7 +67487,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI12ProgressViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI12ProgressViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67268,7 +67496,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI12TimelineViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI12TimelineViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67277,7 +67505,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI12ViewThatFitsV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI12ViewThatFitsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67286,7 +67514,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI13PhaseAnimatorV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI13PhaseAnimatorV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67295,7 +67523,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI14GeometryReaderV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI14GeometryReaderV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67304,7 +67532,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI14LabeledContentV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI14LabeledContentV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67313,7 +67541,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI14LinearGradientV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI14LinearGradientV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67322,7 +67550,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI14NavigationLinkV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI14NavigationLinkV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67331,7 +67559,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI14NavigationViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI14NavigationViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67340,7 +67568,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI14RadialGradientV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI14RadialGradientV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67349,7 +67577,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI15AngularGradientV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI15AngularGradientV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67358,7 +67586,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI15DisclosureGroupV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI15DisclosureGroupV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67367,7 +67595,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI15ModifiedContentV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67376,7 +67604,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI15NavigationStackV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI15NavigationStackV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67385,7 +67613,16 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "fontWeight(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67394,7 +67631,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67403,7 +67640,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI16ToolbarItemGroupV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI16ToolbarItemGroupV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67412,7 +67649,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI17NavigationStackV2V": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI17NavigationStackV2V": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67421,7 +67658,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI19NavigationSplitViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI19NavigationSplitViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67430,7 +67667,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67439,7 +67676,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI3TabV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI3TabV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67448,7 +67685,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI4FormV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI4FormV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67457,7 +67694,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI4GridV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI4GridV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67466,7 +67703,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI4LinkV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI4LinkV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67475,7 +67712,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI4ListV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI4ListV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67484,7 +67721,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI4MenuV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI4MenuV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67493,7 +67730,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI4PathV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI4PathV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67502,7 +67739,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI5ColorV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI5ColorV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67511,7 +67748,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI5GroupV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI5GroupV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67520,7 +67757,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI5ImageV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI5ImageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67529,7 +67766,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI5LabelV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI5LabelV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67538,7 +67775,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI5TableV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI5TableV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67547,7 +67784,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6ButtonV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6ButtonV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67556,7 +67793,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6CanvasV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6CanvasV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67565,7 +67802,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6CircleV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67574,7 +67811,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6HStackV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6HStackV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67583,7 +67820,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6PickerV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6PickerV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67592,7 +67829,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6SliderV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6SliderV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67601,7 +67838,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6SpacerV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6SpacerV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67610,7 +67847,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6ToggleV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6ToggleV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67619,7 +67856,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6VStackV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6VStackV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67628,7 +67865,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI6ZStackV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI6ZStackV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67637,7 +67874,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7AnyViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7AnyViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67646,7 +67883,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67655,7 +67892,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7DividerV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7DividerV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67664,7 +67901,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67673,7 +67910,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7ForEachV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7ForEachV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67682,7 +67919,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7GridRowV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7GridRowV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67691,7 +67928,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7SectionV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7SectionV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67700,7 +67937,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7StepperV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7StepperV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67709,7 +67946,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI7TabViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI7TabViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67718,7 +67955,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67727,7 +67964,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI8GroupBoxV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI8GroupBoxV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67736,7 +67973,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9ColorViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9ColorViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67745,7 +67982,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9EmptyViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9EmptyViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67754,7 +67991,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9LazyHGridV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9LazyHGridV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67763,7 +68000,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9LazyVGridV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9LazyVGridV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67772,7 +68009,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67781,7 +68018,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9ShareLinkV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9ShareLinkV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67790,7 +68027,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9TabViewV2V": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9TabViewV2V": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67799,7 +68036,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9TextFieldV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9TextFieldV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -67808,7 +68045,7 @@
     "fontWeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0OSgF::SYNTHESIZED::s:7SwiftUI9TupleViewV": {
+  "s:7SwiftUI4ViewPAAE10fontWeightyQrAA4FontV0E0VSgF::SYNTHESIZED::s:7SwiftUI9TupleViewV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func fontWeight(_ w: Font.Weight?) -> some View\n",
@@ -68057,6 +68294,15 @@
    "sig": "func imageScale(_ scale: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "imageScale(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10imageScaleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func imageScale(_ scale: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "imageScale(_:)"
    ]
   },
@@ -68732,6 +68978,15 @@
    "sig": "func labelStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "labelStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10labelStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func labelStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "labelStyle(_:)"
    ]
   },
@@ -69419,6 +69674,15 @@
     "preference(key:value:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10preference3key5valueQrqd__m_5ValueQyd__tAA13PreferenceKeyRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func preference<K>(key: K.Type = K.self, value: K.Value) -> some View where K : PreferenceKey\n",
+   "title": [
+    "StrokeShapeView",
+    "preference(key:value:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10preference3key5valueQrqd__m_5ValueQyd__tAA13PreferenceKeyRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -70100,6 +70364,15 @@
    "sig": "func searchable(text: Binding<String>, isPresented: Binding<Bool>, placement: Int = 0, prompt: String? = nil) -> some View\n",
    "title": [
     "NavigationStack",
+    "searchable(text:isPresented:placement:prompt:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10searchable4text11isPresented9placement6promptQrAA7BindingVySSG_AJySbGSiSSSgtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func searchable(text: Binding<String>, isPresented: Binding<Bool>, placement: Int = 0, prompt: String? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "searchable(text:isPresented:placement:prompt:)"
    ]
   },
@@ -70787,6 +71060,15 @@
     "searchable(text:placement:prompt:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10searchable4text9placement6promptQrAA7BindingVySSG_SiSSSgtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func searchable(text: Binding<String>, placement: Int = 0, prompt: String? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "searchable(text:placement:prompt:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10searchable4text9placement6promptQrAA7BindingVySSG_SiSSSgtF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -71468,6 +71750,15 @@
    "sig": "func tableStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "tableStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10tableStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tableStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "tableStyle(_:)"
    ]
   },
@@ -72155,6 +72446,15 @@
     "transition(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10transitionyQrAA13AnyTransitionVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transition(_ t: AnyTransition) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "transition(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10transitionyQrAA13AnyTransitionVF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -72836,6 +73136,15 @@
    "sig": "func accentColor(_ c: Color?) -> some View\n",
    "title": [
     "NavigationStack",
+    "accentColor(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11accentColoryQrAA0E0VSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accentColor(_ c: Color?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "accentColor(_:)"
    ]
   },
@@ -73523,6 +73832,15 @@
     "aspectRatio(_:contentMode:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11aspectRatio_11contentModeQr12CoreGraphics7CGFloatVSg_AA07ContentG0OtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func aspectRatio(_ r: CGFloat? = nil, contentMode: ContentMode = .fit) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "aspectRatio(_:contentMode:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11aspectRatio_11contentModeQr12CoreGraphics7CGFloatVSg_AA07ContentG0OtF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -74195,6 +74513,15 @@
    "sig": "func buttonStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "buttonStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11buttonStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func buttonStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "buttonStyle(_:)"
    ]
   },
@@ -74882,6 +75209,15 @@
     "contextMenu(forSelectionType:menu:primaryAction:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11contextMenu16forSelectionType4menu13primaryActionQrqd__m_qd_0_Shyqd__GcyAHcSgtSHRd__AaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contextMenu<I, M>(forSelectionType itemType: I.Type = Int.self, @ViewBuilder menu: @escaping (Set<I>) -> M, primaryAction: ((Set<I>) -> Void)? = nil) -> some View where I : Hashable, M : View\n",
+   "title": [
+    "StrokeShapeView",
+    "contextMenu(forSelectionType:menu:primaryAction:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11contextMenu16forSelectionType4menu13primaryActionQrqd__m_qd_0_Shyqd__GcyAHcSgtSHRd__AaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -75563,6 +75899,15 @@
    "sig": "func contextMenu<M>(@ViewBuilder menuItems: () -> M) -> some View where M : View\n",
    "title": [
     "NavigationStack",
+    "contextMenu(menuItems:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11contextMenu9menuItemsQrqd__yXE_tAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contextMenu<M>(@ViewBuilder menuItems: () -> M) -> some View where M : View\n",
+   "title": [
+    "StrokeShapeView",
     "contextMenu(menuItems:)"
    ]
   },
@@ -76250,6 +76595,15 @@
     "controlSize(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11controlSizeyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func controlSize(_ size: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "controlSize(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11controlSizeyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -76931,6 +77285,15 @@
    "sig": "func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View\n",
    "title": [
     "NavigationStack",
+    "environment(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11environmentyQrs15WritableKeyPathCyAA17EnvironmentValuesVqd__G_qd__tlF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "environment(_:_:)"
    ]
   },
@@ -77618,6 +77981,15 @@
     "hoverEffect(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11hoverEffectyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hoverEffect(_ effect: Int = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "hoverEffect(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11hoverEffectyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -78299,6 +78671,15 @@
    "sig": "func lineSpacing(_ value: CGFloat) -> some View\n",
    "title": [
     "NavigationStack",
+    "lineSpacing(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11lineSpacingyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lineSpacing(_ value: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "lineSpacing(_:)"
    ]
   },
@@ -78986,6 +79367,15 @@
     "onDisappear(perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11onDisappear7performQryycSg_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onDisappear(perform action: (() -> Void)? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "onDisappear(perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11onDisappear7performQryycSg_tF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -79667,6 +80057,15 @@
    "sig": "func pickerStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "pickerStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11pickerStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func pickerStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "pickerStyle(_:)"
    ]
   },
@@ -80354,6 +80753,15 @@
     "refreshable(action:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11refreshable6actionQryyYaYbc_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func refreshable(action: @escaping @Sendable () async -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "refreshable(action:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11refreshable6actionQryyYaYbc_tF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -81038,6 +81446,15 @@
     "scaledToFit()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11scaledToFitQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scaledToFit() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "scaledToFit()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11scaledToFitQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -81710,6 +82127,15 @@
    "sig": "func submitLabel(_ label: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "submitLabel(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11submitLabelyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func submitLabel(_ label: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "submitLabel(_:)"
    ]
   },
@@ -82397,6 +82823,15 @@
     "toggleStyle(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11toggleStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toggleStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "toggleStyle(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11toggleStyleyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -83078,6 +83513,15 @@
    "sig": "func clippedShape<T>(_ shape: T) -> some View where T : Shape\n",
    "title": [
     "NavigationStack",
+    "clippedShape(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE12clippedShapeyQrqd__AA0E0Rd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func clippedShape<T>(_ shape: T) -> some View where T : Shape\n",
+   "title": [
+    "StrokeShapeView",
     "clippedShape(_:)"
    ]
   },
@@ -83765,6 +84209,15 @@
     "contentShape(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE12contentShapeyQrqd__AA0E0Rd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contentShape<S>(_ shape: S) -> some View where S : Shape\n",
+   "title": [
+    "StrokeShapeView",
+    "contentShape(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE12contentShapeyQrqd__AA0E0Rd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -84446,6 +84899,15 @@
    "sig": "func cornerRadius(_ r: CGFloat, antialiased: Bool = true) -> some View\n",
    "title": [
     "NavigationStack",
+    "cornerRadius(_:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE12cornerRadius_11antialiasedQr12CoreGraphics7CGFloatV_SbtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func cornerRadius(_ r: CGFloat, antialiased: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "cornerRadius(_:antialiased:)"
    ]
   },
@@ -85133,6 +85595,15 @@
     "drawingGroup(opaque:colorMode:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE12drawingGroup6opaque9colorModeQrSb_SitF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawingGroup(opaque: Bool = false, colorMode: Int = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "drawingGroup(opaque:colorMode:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE12drawingGroup6opaque9colorModeQrSb_SitF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -85814,6 +86285,15 @@
    "sig": "func fileExporter(isPresented: Binding<Bool>, document: Any?, contentType: String, defaultFilename: String? = nil, onCompletion: @escaping (Result<URL, any Error>) -> Void) -> some View\n",
    "title": [
     "NavigationStack",
+    "fileExporter(isPresented:document:contentType:defaultFilename:onCompletion:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE12fileExporter11isPresented8document11contentType15defaultFilename12onCompletionQrAA7BindingVySbG_ypSgS2SSgys6ResultOy10Foundation3URLVs5Error_pGctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fileExporter(isPresented: Binding<Bool>, document: Any?, contentType: String, defaultFilename: String? = nil, onCompletion: @escaping (Result<URL, any Error>) -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "fileExporter(isPresented:document:contentType:defaultFilename:onCompletion:)"
    ]
   },
@@ -86501,6 +86981,15 @@
     "fileImporter(isPresented:allowedContentTypes:onCompletion:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE12fileImporter11isPresented19allowedContentTypes12onCompletionQrAA7BindingVySbG_SaySSGys6ResultOySay10Foundation3URLVGs5Error_pGctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fileImporter(isPresented: Binding<Bool>, allowedContentTypes: [String], onCompletion: @escaping (Result<[URL], any Error>) -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "fileImporter(isPresented:allowedContentTypes:onCompletion:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE12fileImporter11isPresented19allowedContentTypes12onCompletionQrAA7BindingVySbG_SaySSGys6ResultOySay10Foundation3URLVGs5Error_pGctF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -87182,6 +87671,15 @@
    "sig": "func keyboardType(_ t: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "keyboardType(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE12keyboardTypeyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func keyboardType(_ t: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "keyboardType(_:)"
    ]
   },
@@ -87869,6 +88367,15 @@
     "onTapGesture(count:perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE12onTapGesture5count7performQrSi_yyctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "onTapGesture(count:perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE12onTapGesture5count7performQrSi_yyctF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -88553,6 +89060,15 @@
     "scaledToFill()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE12scaledToFillQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scaledToFill() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "scaledToFill()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE12scaledToFillQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -89225,6 +89741,15 @@
    "sig": "func scenePadding(_ edges: Edge.Set = .all) -> some View\n",
    "title": [
     "NavigationStack",
+    "scenePadding(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE12scenePaddingyQrAA4EdgeO3SetVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scenePadding(_ edges: Edge.Set = .all) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "scenePadding(_:)"
    ]
   },
@@ -89912,6 +90437,15 @@
     "visualEffect(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE12visualEffectyQryyp_12CoreGraphics6CGSizeVtcF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func visualEffect(_ effect: @escaping (Any, CGSize) -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "visualEffect(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE12visualEffectyQryyp_12CoreGraphics6CGSizeVtcF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -90593,6 +91127,15 @@
    "sig": "func groupBoxStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "groupBoxStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE13groupBoxStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func groupBoxStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "groupBoxStyle(_:)"
    ]
   },
@@ -91280,6 +91823,15 @@
     "listRowInsets(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE13listRowInsetsyQrAA04EdgeF0VSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func listRowInsets(_ insets: EdgeInsets?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "listRowInsets(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE13listRowInsetsyQrAA04EdgeF0VSgF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -91961,6 +92513,15 @@
    "sig": "func safeAreaInset<V>(edge: Edge, alignment: Alignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> V) -> some View where V : View\n",
    "title": [
     "NavigationStack",
+    "safeAreaInset(edge:alignment:spacing:content:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE13safeAreaInset4edge9alignment7spacing7contentQrAA4EdgeO_AA9AlignmentV12CoreGraphics7CGFloatVSgqd__yXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func safeAreaInset<V>(edge: Edge, alignment: Alignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> V) -> some View where V : View\n",
+   "title": [
+    "StrokeShapeView",
     "safeAreaInset(edge:alignment:spacing:content:)"
    ]
   },
@@ -92648,6 +93209,15 @@
     "strikethrough(_:color:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE13strikethrough_5colorQrSb_AA5ColorVSgtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func strikethrough(_ on: Bool = true, color: Color? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "strikethrough(_:color:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE13strikethrough_5colorQrSb_AA5ColorVSgtF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -93329,6 +93899,15 @@
    "sig": "func textSelection(_ enabled: Bool) -> some View\n",
    "title": [
     "NavigationStack",
+    "textSelection(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE13textSelectionyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func textSelection(_ enabled: Bool) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "textSelection(_:)"
    ]
   },
@@ -94016,6 +94595,15 @@
     "alignmentGuide(_:computeValue:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE14alignmentGuide_12computeValueQrAA17VerticalAlignmentV_12CoreGraphics7CGFloatVAA0C10DimensionsVctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func alignmentGuide(_ g: VerticalAlignment, computeValue: @escaping (ViewDimensions) -> CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "alignmentGuide(_:computeValue:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE14alignmentGuide_12computeValueQrAA17VerticalAlignmentV_12CoreGraphics7CGFloatVAA0C10DimensionsVctF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -94697,6 +95285,15 @@
    "sig": "func alignmentGuide(_ g: HorizontalAlignment, computeValue: @escaping (ViewDimensions) -> CGFloat) -> some View\n",
    "title": [
     "NavigationStack",
+    "alignmentGuide(_:computeValue:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE14alignmentGuide_12computeValueQrAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVAA0C10DimensionsVctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func alignmentGuide(_ g: HorizontalAlignment, computeValue: @escaping (ViewDimensions) -> CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "alignmentGuide(_:computeValue:)"
    ]
   },
@@ -95384,6 +95981,15 @@
     "baselineOffset(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE14baselineOffsetyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func baselineOffset(_ value: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "baselineOffset(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE14baselineOffsetyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -96065,6 +96671,15 @@
    "sig": "func layoutPriority(_ p: Double) -> some View\n",
    "title": [
     "NavigationStack",
+    "layoutPriority(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE14layoutPriorityyQrSdF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func layoutPriority(_ p: Double) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "layoutPriority(_:)"
    ]
   },
@@ -96752,6 +97367,15 @@
     "scrollPosition(id:anchor:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE14scrollPosition2id6anchorQrAA7BindingVySSSgG_SitF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scrollPosition(id: Binding<String?>, anchor: Int = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "scrollPosition(id:anchor:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE14scrollPosition2id6anchorQrAA7BindingVySSSgG_SitF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -97433,6 +98057,15 @@
    "sig": "func textFieldStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "textFieldStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE14textFieldStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func textFieldStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "textFieldStyle(_:)"
    ]
   },
@@ -98120,6 +98753,15 @@
     "truncationMode(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE14truncationModeyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func truncationMode(_ mode: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "truncationMode(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE14truncationModeyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -98801,6 +99443,15 @@
    "sig": "func coordinateSpace<T>(name: T) -> some View\n",
    "title": [
     "NavigationStack",
+    "coordinateSpace(name:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE15coordinateSpace4nameQrqd___tlF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func coordinateSpace<T>(name: T) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "coordinateSpace(name:)"
    ]
   },
@@ -99488,6 +100139,15 @@
     "coordinateSpace(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE15coordinateSpaceyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func coordinateSpace(_ name: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "coordinateSpace(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE15coordinateSpaceyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -100169,6 +100829,15 @@
    "sig": "func dynamicTypeSize(_ size: CGFloat) -> some View\n",
    "title": [
     "NavigationStack",
+    "dynamicTypeSize(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE15dynamicTypeSizeyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dynamicTypeSize(_ size: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "dynamicTypeSize(_:)"
    ]
   },
@@ -100856,6 +101525,15 @@
     "foregroundColor(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE15foregroundColoryQrAA0E0VSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func foregroundColor(_ color: Color?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "foregroundColor(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE15foregroundColoryQrAA0E0VSgF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -101519,6 +102197,15 @@
    "sig": "func foregroundStyle<S>(_ style: S) -> some View where S : ShapeStyle\n",
    "title": [
     "NavigationStack",
+    "foregroundStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE15foregroundStyleyQrqd__AA05ShapeE0Rd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func foregroundStyle<S>(_ style: S) -> some View where S : ShapeStyle\n",
+   "title": [
+    "StrokeShapeView",
     "foregroundStyle(_:)"
    ]
   },
@@ -102206,6 +102893,15 @@
     "fullScreenCover(isPresented:content:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE15fullScreenCover11isPresented7contentQrAA7BindingVySbG_qd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fullScreenCover<Content>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View\n",
+   "title": [
+    "StrokeShapeView",
+    "fullScreenCover(isPresented:content:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE15fullScreenCover11isPresented7contentQrAA7BindingVySbG_qd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -102887,6 +103583,15 @@
    "sig": "func ignoresSafeArea(_ regions: Int = 0, edges: Edge.Set = .all) -> some View\n",
    "title": [
     "NavigationStack",
+    "ignoresSafeArea(_:edges:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE15ignoresSafeArea_5edgesQrSi_AA4EdgeO3SetVtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ignoresSafeArea(_ regions: Int = 0, edges: Edge.Set = .all) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "ignoresSafeArea(_:edges:)"
    ]
   },
@@ -103574,6 +104279,15 @@
     "monospacedDigit()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE15monospacedDigitQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func monospacedDigit() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "monospacedDigit()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE15monospacedDigitQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -104255,6 +104969,15 @@
    "sig": "func navigationTitle(_ title: String) -> some View\n",
    "title": [
     "NavigationStack",
+    "navigationTitle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE15navigationTitleyQrSSF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func navigationTitle(_ title: String) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "navigationTitle(_:)"
    ]
   },
@@ -104942,6 +105665,15 @@
     "safeAreaPadding(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE15safeAreaPaddingyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func safeAreaPadding(_ length: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "safeAreaPadding(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE15safeAreaPaddingyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -105623,6 +106355,15 @@
    "sig": "func allowsHitTesting(_ enabled: Bool) -> some View\n",
    "title": [
     "NavigationStack",
+    "allowsHitTesting(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allowsHitTesting(_ enabled: Bool) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "allowsHitTesting(_:)"
    ]
   },
@@ -106310,6 +107051,15 @@
     "compositingGroup()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE16compositingGroupQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compositingGroup() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "compositingGroup()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE16compositingGroupQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -106991,6 +107741,15 @@
    "sig": "func keyboardShortcut(_ key: String, modifiers: Int = 0) -> some View\n",
    "title": [
     "NavigationStack",
+    "keyboardShortcut(_:modifiers:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE16keyboardShortcut_9modifiersQrSS_SitF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func keyboardShortcut(_ key: String, modifiers: Int = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "keyboardShortcut(_:modifiers:)"
    ]
   },
@@ -107678,6 +108437,15 @@
     "listRowSeparator(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE16listRowSeparatoryQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func listRowSeparator(_ visible: Bool) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "listRowSeparator(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE16listRowSeparatoryQrSbF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -108350,6 +109118,15 @@
    "sig": "func privacySensitive(_ sensitive: Bool = true) -> some View\n",
    "title": [
     "NavigationStack",
+    "privacySensitive(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE16privacySensitiveyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func privacySensitive(_ sensitive: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "privacySensitive(_:)"
    ]
   },
@@ -109037,6 +109814,15 @@
     "accessibilityHint(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE17accessibilityHintyQrSSF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityHint(_ hint: String) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "accessibilityHint(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE17accessibilityHintyQrSSF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -109718,6 +110504,15 @@
    "sig": "func environmentObject<T>(_ object: T) -> some View where T : ObservableObject\n",
    "title": [
     "NavigationStack",
+    "environmentObject(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE17environmentObjectyQrqd__7Combine010ObservableE0Rd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func environmentObject<T>(_ object: T) -> some View where T : ObservableObject\n",
+   "title": [
+    "StrokeShapeView",
     "environmentObject(_:)"
    ]
   },
@@ -110405,6 +111200,15 @@
     "focusedSceneValue(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE17focusedSceneValueyQrqd__SglF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func focusedSceneValue<T>(_ value: T?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "focusedSceneValue(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE17focusedSceneValueyQrqd__SglF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -111086,6 +111890,15 @@
    "sig": "func selectionDisabled(_ disabled: Bool = true) -> some View\n",
    "title": [
     "NavigationStack",
+    "selectionDisabled(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE17selectionDisabledyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func selectionDisabled(_ disabled: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "selectionDisabled(_:)"
    ]
   },
@@ -111773,6 +112586,15 @@
     "toolbarBackground(_:for:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE17toolbarBackground_3forQrqd___SitAA10ShapeStyleRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toolbarBackground<S>(_ style: S, for bars: Int = 0) -> some View where S : ShapeStyle\n",
+   "title": [
+    "StrokeShapeView",
+    "toolbarBackground(_:for:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE17toolbarBackground_3forQrqd___SitAA10ShapeStyleRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -112454,6 +113276,15 @@
    "sig": "func accessibilityLabel(_ label: String) -> some View\n",
    "title": [
     "NavigationStack",
+    "accessibilityLabel(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE18accessibilityLabelyQrSSF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityLabel(_ label: String) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "accessibilityLabel(_:)"
    ]
   },
@@ -113141,6 +113972,15 @@
     "accessibilityValue(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE18accessibilityValueyQrSSF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityValue(_ value: String) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "accessibilityValue(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE18accessibilityValueyQrSSF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -113822,6 +114662,15 @@
    "sig": "func confirmationDialog<A, M>(_ titleKey: String, isPresented: Binding<Bool>, titleVisibility: Int = 0, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> M) -> some View where A : View, M : View\n",
    "title": [
     "NavigationStack",
+    "confirmationDialog(_:isPresented:titleVisibility:actions:message:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actions7messageQrSS_AA7BindingVySbGSiqd__yXEqd_0_yXEtAaBRd__AaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func confirmationDialog<A, M>(_ titleKey: String, isPresented: Binding<Bool>, titleVisibility: Int = 0, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> M) -> some View where A : View, M : View\n",
+   "title": [
+    "StrokeShapeView",
     "confirmationDialog(_:isPresented:titleVisibility:actions:message:)"
    ]
   },
@@ -114509,6 +115358,15 @@
     "confirmationDialog(_:isPresented:titleVisibility:actions:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actionsQrSS_AA7BindingVySbGSiqd__yXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func confirmationDialog<A>(_ titleKey: String, isPresented: Binding<Bool>, titleVisibility: Int = 0, @ViewBuilder actions: () -> A) -> some View where A : View\n",
+   "title": [
+    "StrokeShapeView",
+    "confirmationDialog(_:isPresented:titleVisibility:actions:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actionsQrSS_AA7BindingVySbGSiqd__yXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -115190,6 +116048,15 @@
    "sig": "func minimumScaleFactor(_ factor: CGFloat) -> some View\n",
    "title": [
     "NavigationStack",
+    "minimumScaleFactor(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE18minimumScaleFactoryQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func minimumScaleFactor(_ factor: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "minimumScaleFactor(_:)"
    ]
   },
@@ -115877,6 +116744,15 @@
     "navigationBarTitle(_:displayMode:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE18navigationBarTitle_11displayModeQrSS_SitF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func navigationBarTitle(_ title: String, displayMode: Int = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "navigationBarTitle(_:displayMode:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE18navigationBarTitle_11displayModeQrSS_SitF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -116558,6 +117434,15 @@
    "sig": "func onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform action: @escaping () -> Void, onPressingChanged: ((Bool) -> Void)? = nil) -> some View\n",
    "title": [
     "NavigationStack",
+    "onLongPressGesture(minimumDuration:maximumDistance:perform:onPressingChanged:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE18onLongPressGesture15minimumDuration15maximumDistance7perform0D15PressingChangedQrSd_12CoreGraphics7CGFloatVyycySbcSgtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform action: @escaping () -> Void, onPressingChanged: ((Bool) -> Void)? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "onLongPressGesture(minimumDuration:maximumDistance:perform:onPressingChanged:)"
    ]
   },
@@ -117245,6 +118130,15 @@
     "onPreferenceChange(_:perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE18onPreferenceChange_7performQrqd__m_y5ValueQyd__ctAA0E3KeyRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onPreferenceChange<K>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View where K : PreferenceKey\n",
+   "title": [
+    "StrokeShapeView",
+    "onPreferenceChange(_:perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE18onPreferenceChange_7performQrqd__m_y5ValueQyd__ctAA0E3KeyRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -117926,6 +118820,15 @@
    "sig": "func scrollClipDisabled(_ disabled: Bool = true) -> some View\n",
    "title": [
     "NavigationStack",
+    "scrollClipDisabled(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE18scrollClipDisabledyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scrollClipDisabled(_ disabled: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "scrollClipDisabled(_:)"
    ]
   },
@@ -118613,6 +119516,15 @@
     "scrollTargetLayout(isEnabled:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE18scrollTargetLayout9isEnabledQrSb_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scrollTargetLayout(isEnabled: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "scrollTargetLayout(isEnabled:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE18scrollTargetLayout9isEnabledQrSb_tF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -119294,6 +120206,15 @@
    "sig": "func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View\n",
    "title": [
     "NavigationStack",
+    "accessibilityAction(named:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE19accessibilityAction5named_QrSS_yyctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "accessibilityAction(named:_:)"
    ]
   },
@@ -119981,6 +120902,15 @@
     "accessibilityHidden(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE19accessibilityHiddenyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityHidden(_ hidden: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "accessibilityHidden(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE19accessibilityHiddenyQrSbF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -120662,6 +121592,15 @@
    "sig": "func highPriorityGesture<T>(_ gesture: T) -> some View\n",
    "title": [
     "NavigationStack",
+    "highPriorityGesture(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE19highPriorityGestureyQrqd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func highPriorityGesture<T>(_ gesture: T) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "highPriorityGesture(_:)"
    ]
   },
@@ -121349,6 +122288,15 @@
     "simultaneousGesture(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE19simultaneousGestureyQrqd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func simultaneousGesture<T>(_ gesture: T) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "simultaneousGesture(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE19simultaneousGestureyQrqd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -122030,6 +122978,15 @@
    "sig": "func symbolRenderingMode(_ mode: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "symbolRenderingMode(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE19symbolRenderingModeyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func symbolRenderingMode(_ mode: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "symbolRenderingMode(_:)"
    ]
   },
@@ -122717,6 +123674,15 @@
     "accessibilityElement(children:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE20accessibilityElement8childrenQrSi_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityElement(children: Int = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "accessibilityElement(children:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE20accessibilityElement8childrenQrSi_tF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -123398,6 +124364,15 @@
    "sig": "func preferredColorScheme(_ scheme: ColorScheme?) -> some View\n",
    "title": [
     "NavigationStack",
+    "preferredColorScheme(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE20preferredColorSchemeyQrAA0eF0OSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func preferredColorScheme(_ scheme: ColorScheme?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "preferredColorScheme(_:)"
    ]
   },
@@ -124085,6 +125060,15 @@
     "scrollTargetBehavior(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE20scrollTargetBehavioryQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scrollTargetBehavior(_ behavior: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "scrollTargetBehavior(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE20scrollTargetBehavioryQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -124766,6 +125750,15 @@
    "sig": "func navigationDestination<D, Destination>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> Destination) -> some View where D : Hashable, Destination : View\n",
    "title": [
     "NavigationStack",
+    "navigationDestination(for:destination:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE21navigationDestination3for11destinationQrqd__m_qd_0_qd__ctSHRd__AaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func navigationDestination<D, Destination>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> Destination) -> some View where D : Hashable, Destination : View\n",
+   "title": [
+    "StrokeShapeView",
     "navigationDestination(for:destination:)"
    ]
   },
@@ -125453,6 +126446,15 @@
     "accessibilityAddTraits(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE22accessibilityAddTraitsyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAddTraits(_ traits: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "accessibilityAddTraits(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE22accessibilityAddTraitsyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -126134,6 +127136,15 @@
    "sig": "func autocorrectionDisabled(_ d: Bool = true) -> some View\n",
    "title": [
     "NavigationStack",
+    "autocorrectionDisabled(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE22autocorrectionDisabledyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func autocorrectionDisabled(_ d: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "autocorrectionDisabled(_:)"
    ]
   },
@@ -126821,6 +127832,15 @@
     "containerRelativeFrame(_:alignment:_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE22containerRelativeFrame_9alignment_QrSi_AA9AlignmentV12CoreGraphics7CGFloatVAJ_SitctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func containerRelativeFrame(_ axes: Int, alignment: Alignment = .center, _ length: @escaping (CGFloat, Int) -> CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "containerRelativeFrame(_:alignment:_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE22containerRelativeFrame_9alignment_QrSi_AA9AlignmentV12CoreGraphics7CGFloatVAJ_SitctF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -127502,6 +128522,15 @@
    "sig": "func multilineTextAlignment(_ a: TextAlignment) -> some View\n",
    "title": [
     "NavigationStack",
+    "multilineTextAlignment(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE22multilineTextAlignmentyQrAA0eF0OF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func multilineTextAlignment(_ a: TextAlignment) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "multilineTextAlignment(_:)"
    ]
   },
@@ -128189,6 +129218,15 @@
     "multilineTextAlignment(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE22multilineTextAlignmentyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func multilineTextAlignment(_ a: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "multilineTextAlignment(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE22multilineTextAlignmentyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -128870,6 +129908,15 @@
    "sig": "func overlayPreferenceValue<K, V>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View where K : PreferenceKey, V : View\n",
    "title": [
     "NavigationStack",
+    "overlayPreferenceValue(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE22overlayPreferenceValueyQrqd__m_qd_0_0F0Qyd__ctAA0E3KeyRd__AaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func overlayPreferenceValue<K, V>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View where K : PreferenceKey, V : View\n",
+   "title": [
+    "StrokeShapeView",
     "overlayPreferenceValue(_:_:)"
    ]
   },
@@ -129557,6 +130604,15 @@
     "accessibilityIdentifier(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE23accessibilityIdentifieryQrSSF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityIdentifier(_ id: String) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "accessibilityIdentifier(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE23accessibilityIdentifieryQrSSF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -130238,6 +131294,15 @@
    "sig": "func backgroundPreferenceValue<K, V>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View where K : PreferenceKey, V : View\n",
    "title": [
     "NavigationStack",
+    "backgroundPreferenceValue(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE25backgroundPreferenceValueyQrqd__m_qd_0_0F0Qyd__ctAA0E3KeyRd__AaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func backgroundPreferenceValue<K, V>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View where K : PreferenceKey, V : View\n",
+   "title": [
+    "StrokeShapeView",
     "backgroundPreferenceValue(_:_:)"
    ]
   },
@@ -130925,6 +131990,15 @@
     "textInputAutocapitalization(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE27textInputAutocapitalizationyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func textInputAutocapitalization(_ s: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "textInputAutocapitalization(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE27textInputAutocapitalizationyQrSiF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -131606,6 +132680,15 @@
    "sig": "func id<ID>(_ id: ID) -> some View where ID : Hashable\n",
    "title": [
     "NavigationStack",
+    "id(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE2idyQrqd__SHRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func id<ID>(_ id: ID) -> some View where ID : Hashable\n",
+   "title": [
+    "StrokeShapeView",
     "id(_:)"
    ]
   },
@@ -132293,6 +133376,15 @@
     "tag(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE3tagyQrqd__SHRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tag<V>(_ tag: V) -> some View where V : Hashable\n",
+   "title": [
+    "StrokeShapeView",
+    "tag(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE3tagyQrqd__SHRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -132974,6 +134066,15 @@
    "sig": "func bold(_ on: Bool = true) -> some View\n",
    "title": [
     "NavigationStack",
+    "bold(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE4boldyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func bold(_ on: Bool = true) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "bold(_:)"
    ]
   },
@@ -133661,6 +134762,15 @@
     "font(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE4fontyQrAA4FontVSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func font(_ font: Font?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "font(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE4fontyQrAA4FontVSgF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -134324,6 +135434,15 @@
    "sig": "func help(_ text: String) -> some View\n",
    "title": [
     "NavigationStack",
+    "help(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE4helpyQrSSF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func help(_ text: String) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "help(_:)"
    ]
   },
@@ -135011,6 +136130,15 @@
     "mask(alignment:_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE4mask9alignment_QrAA9AlignmentV_qd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func mask<S>(alignment: Alignment = .center, @ViewBuilder _ mask: @escaping () -> S) -> some View where S : View\n",
+   "title": [
+    "StrokeShapeView",
+    "mask(alignment:_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE4mask9alignment_QrAA9AlignmentV_qd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -135692,6 +136820,15 @@
    "sig": "func task<T>(id value: T, priority: Int = 0, _ action: @escaping @Sendable () async -> Void) -> some View where T : Equatable\n",
    "title": [
     "NavigationStack",
+    "task(id:priority:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE4task2id8priority_Qrqd___SiyyYaYbctSQRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func task<T>(id value: T, priority: Int = 0, _ action: @escaping @Sendable () async -> Void) -> some View where T : Equatable\n",
+   "title": [
+    "StrokeShapeView",
     "task(id:priority:_:)"
    ]
   },
@@ -136379,6 +137516,15 @@
     "task(priority:_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE4task8priority_QrSi_yyYaYbctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func task(priority: Int = 0, _ action: @escaping @Sendable () async -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "task(priority:_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE4task8priority_QrSi_yyYaYbctF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -137060,6 +138206,15 @@
    "sig": "func task<P>(_ publisher: P, priority: TaskPriority? = nil, _ action: @escaping (P.Output) async -> Void) -> some View where P : Publisher, P.Failure == Never\n",
    "title": [
     "NavigationStack",
+    "task(_:priority:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE4task_8priority_Qrqd___ScPSgy6OutputQyd__Yact7Combine9PublisherRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func task<P>(_ publisher: P, priority: TaskPriority? = nil, _ action: @escaping (P.Output) async -> Void) -> some View where P : Publisher, P.Failure == Never\n",
+   "title": [
+    "StrokeShapeView",
     "task(_:priority:_:)"
    ]
   },
@@ -137747,6 +138902,15 @@
     "tint(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE4tintyQrAA5ColorVSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tint(_ c: Color?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "tint(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE4tintyQrAA5ColorVSgF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -138428,6 +139592,15 @@
    "sig": "func alert<A>(_ titleKey: String, isPresented: Binding<Bool>, @ViewBuilder actions: () -> A, message: () -> Text) -> some View where A : View\n",
    "title": [
     "NavigationStack",
+    "alert(_:isPresented:actions:message:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE5alert_11isPresented7actions7messageQrSS_AA7BindingVySbGqd__yXEAA4TextVyXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func alert<A>(_ titleKey: String, isPresented: Binding<Bool>, @ViewBuilder actions: () -> A, message: () -> Text) -> some View where A : View\n",
+   "title": [
+    "StrokeShapeView",
     "alert(_:isPresented:actions:message:)"
    ]
   },
@@ -139115,6 +140288,15 @@
     "alert(_:isPresented:actions:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE5alert_11isPresented7actionsQrSS_AA7BindingVySbGqd__yXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func alert<Content>(_ titleKey: String, isPresented: Binding<Bool>, @ViewBuilder actions: () -> Content) -> some View where Content : View\n",
+   "title": [
+    "StrokeShapeView",
+    "alert(_:isPresented:actions:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE5alert_11isPresented7actionsQrSS_AA7BindingVySbGqd__yXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -139796,6 +140978,15 @@
    "sig": "func alert(_ titleKey: String, isPresented: Binding<Bool>) -> some View\n",
    "title": [
     "NavigationStack",
+    "alert(_:isPresented:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE5alert_11isPresentedQrSS_AA7BindingVySbGtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func alert(_ titleKey: String, isPresented: Binding<Bool>) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "alert(_:isPresented:)"
    ]
   },
@@ -140483,6 +141674,15 @@
     "frame(width:height:alignment:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_AkA9AlignmentVtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "frame(width:height:alignment:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_AkA9AlignmentVtF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -141164,6 +142364,15 @@
    "sig": "func frame(minWidth: CGFloat? = nil, maxWidth: CGFloat? = nil) -> some View\n",
    "title": [
     "NavigationStack",
+    "frame(minWidth:maxWidth:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE5frame8minWidth03maxF0Qr12CoreGraphics7CGFloatVSg_AJtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func frame(minWidth: CGFloat? = nil, maxWidth: CGFloat? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "frame(minWidth:maxWidth:)"
    ]
   },
@@ -141851,6 +143060,15 @@
     "frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -142532,6 +143750,15 @@
    "sig": "func frame(minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> some View\n",
    "title": [
     "NavigationStack",
+    "frame(minHeight:maxHeight:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE5frame9minHeight03maxF0Qr12CoreGraphics7CGFloatVSg_AJtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func frame(minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "frame(minHeight:maxHeight:)"
    ]
   },
@@ -143219,6 +144446,15 @@
     "frame()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE5frameQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func frame() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "frame()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE5frameQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -143900,6 +145136,15 @@
    "sig": "func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View\n",
    "title": [
     "NavigationStack",
+    "sheet(isPresented:onDismiss:content:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE5sheet11isPresented9onDismiss7contentQrAA7BindingVySbG_yycSgqd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View\n",
+   "title": [
+    "StrokeShapeView",
     "sheet(isPresented:onDismiss:content:)"
    ]
   },
@@ -144587,6 +145832,15 @@
     "sheet(item:content:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE5sheet4item7contentQrAA7BindingVyqd__SgG_qd_0_qd__ctAaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sheet<Item, Content>(item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Content) -> some View where Content : View\n",
+   "title": [
+    "StrokeShapeView",
+    "sheet(item:content:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE5sheet4item7contentQrAA7BindingVyqd__SgG_qd_0_qd__ctAaBRd_0_r0_lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -145268,6 +146522,15 @@
    "sig": "func border(_ color: Color, width: CGFloat = 1) -> some View\n",
    "title": [
     "NavigationStack",
+    "border(_:width:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE6border_5widthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func border(_ color: Color, width: CGFloat = 1) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "border(_:width:)"
    ]
   },
@@ -145973,6 +147236,15 @@
     "hidden()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE6hiddenQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hidden() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "hidden()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE6hiddenQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -146657,6 +147929,15 @@
     "italic()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE6italicQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func italic() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "italic()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE6italicQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -147329,6 +148610,15 @@
    "sig": "func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View\n",
    "title": [
     "NavigationStack",
+    "offset(x:y:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE6offset1x1yQr12CoreGraphics7CGFloatV_AItF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "offset(x:y:)"
    ]
   },
@@ -148016,6 +149306,15 @@
     "offset(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE6offsetyQr12CoreGraphics7CGPointVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func offset(_ p: CGPoint) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "offset(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE6offsetyQr12CoreGraphics7CGPointVF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -148697,6 +149996,15 @@
    "sig": "func onDrag(_ data: @escaping () -> NSItemProvider) -> some View\n",
    "title": [
     "NavigationStack",
+    "onDrag(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE6onDragyQrAA14NSItemProviderCycF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onDrag(_ data: @escaping () -> NSItemProvider) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "onDrag(_:)"
    ]
   },
@@ -149384,6 +150692,15 @@
     "onDrop(of:isTargeted:perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE6onDrop2of10isTargeted7performQrSaySSG_AA7BindingVySbGSgSbSayypGctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onDrop(of types: [String], isTargeted: Binding<Bool>? = nil, perform action: @escaping ([Any]) -> Bool) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "onDrop(of:isTargeted:perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE6onDrop2of10isTargeted7performQrSaySSG_AA7BindingVySbGSgSbSayypGctF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -150065,6 +151382,15 @@
    "sig": "func shadow(color: Color = Color(red: 0, green: 0, blue: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View\n",
    "title": [
     "NavigationStack",
+    "shadow(color:radius:x:y:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE6shadow5color6radius1x1yQrAA5ColorV_12CoreGraphics7CGFloatVA2MtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shadow(color: Color = Color(red: 0, green: 0, blue: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "shadow(color:radius:x:y:)"
    ]
   },
@@ -150752,6 +152078,15 @@
     "zIndex(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE6zIndexyQrSdF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func zIndex(_ v: Double) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "zIndex(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE6zIndexyQrSdF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -151433,6 +152768,15 @@
    "sig": "func clipped(antialiased: Bool = false) -> some View\n",
    "title": [
     "NavigationStack",
+    "clipped(antialiased:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7clipped11antialiasedQrSb_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func clipped(antialiased: Bool = false) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "clipped(antialiased:)"
    ]
   },
@@ -152120,6 +153464,15 @@
     "focused(_:onFocusChange:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7focused_13onFocusChangeQrAA7BindingVySbG_ySbcSgtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func focused(_ binding: Binding<Bool>, onFocusChange: ((Bool) -> Void)? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "focused(_:onFocusChange:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7focused_13onFocusChangeQrAA7BindingVySbG_ySbcSgtF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -152801,6 +154154,15 @@
    "sig": "func gesture<T>(_ gesture: T) -> some View\n",
    "title": [
     "NavigationStack",
+    "gesture(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7gestureyQrqd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func gesture<T>(_ gesture: T) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "gesture(_:)"
    ]
   },
@@ -153488,6 +154850,15 @@
     "kerning(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7kerningyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func kerning(_ value: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "kerning(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7kerningyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -154169,6 +155540,15 @@
    "sig": "func onHover(perform action: @escaping (Bool) -> Void) -> some View\n",
    "title": [
     "NavigationStack",
+    "onHover(perform:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7onHover7performQrySbc_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onHover(perform action: @escaping (Bool) -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "onHover(perform:)"
    ]
   },
@@ -154856,6 +156236,15 @@
     "opacity(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7opacityyQrSdF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func opacity(_ value: Double) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "opacity(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7opacityyQrSdF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -155528,6 +156917,15 @@
    "sig": "func overlay<Overlay>(alignment: Alignment = .center, @ViewBuilder _ overlay: () -> Overlay) -> some View where Overlay : View\n",
    "title": [
     "NavigationStack",
+    "overlay(alignment:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7overlay9alignment_QrAA9AlignmentV_qd__yXEtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func overlay<Overlay>(alignment: Alignment = .center, @ViewBuilder _ overlay: () -> Overlay) -> some View where Overlay : View\n",
+   "title": [
+    "StrokeShapeView",
     "overlay(alignment:_:)"
    ]
   },
@@ -156215,6 +157613,15 @@
     "overlay(_:in:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7overlay_2inQrqd___SitAA10ShapeStyleRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func overlay<S>(_ style: S, in shape: Int = 0) -> some View where S : ShapeStyle\n",
+   "title": [
+    "StrokeShapeView",
+    "overlay(_:in:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7overlay_2inQrqd___SitAA10ShapeStyleRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -156896,6 +158303,15 @@
    "sig": "func overlay<R>(_ representable: R, alignment: Alignment = .center) -> some View where R : NSViewRepresentable\n",
    "title": [
     "NavigationStack",
+    "overlay(_:alignment:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7overlay_9alignmentQrqd___AA9AlignmentVtAA19NSViewRepresentableRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func overlay<R>(_ representable: R, alignment: Alignment = .center) -> some View where R : NSViewRepresentable\n",
+   "title": [
+    "StrokeShapeView",
     "overlay(_:alignment:)"
    ]
   },
@@ -157583,6 +158999,15 @@
     "overlay(_:alignment:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7overlay_9alignmentQrqd___AA9AlignmentVtAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func overlay<T>(_ overlay: T, alignment: Alignment = .center) -> some View where T : View\n",
+   "title": [
+    "StrokeShapeView",
+    "overlay(_:alignment:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7overlay_9alignmentQrqd___AA9AlignmentVtAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -158264,6 +159689,15 @@
    "sig": "func padding(_ length: CGFloat) -> some View\n",
    "title": [
     "NavigationStack",
+    "padding(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7paddingyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func padding(_ length: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "padding(_:)"
    ]
   },
@@ -158951,6 +160385,15 @@
     "padding(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7paddingyQrAA10EdgeInsetsVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func padding(_ insets: EdgeInsets) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "padding(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7paddingyQrAA10EdgeInsetsVF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -159632,6 +161075,15 @@
    "sig": "func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View\n",
    "title": [
     "NavigationStack",
+    "padding(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7paddingyQrAA4EdgeO3SetV_12CoreGraphics7CGFloatVSgtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "padding(_:_:)"
    ]
   },
@@ -160319,6 +161771,15 @@
     "popover(isPresented:attachmentAnchor:arrowEdge:content:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7popover11isPresented16attachmentAnchor9arrowEdge7contentQrAA7BindingVySbG_SiAA0J0Oqd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func popover<Content>(isPresented: Binding<Bool>, attachmentAnchor: Int = 0, arrowEdge: Edge = .top, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View\n",
+   "title": [
+    "StrokeShapeView",
+    "popover(isPresented:attachmentAnchor:arrowEdge:content:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7popover11isPresented16attachmentAnchor9arrowEdge7contentQrAA7BindingVySbG_SiAA0J0Oqd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -161000,6 +162461,15 @@
    "sig": "func tabItem<L>(@ViewBuilder _ label: () -> L) -> some View where L : View\n",
    "title": [
     "NavigationStack",
+    "tabItem(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7tabItemyQrqd__yXEAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tabItem<L>(@ViewBuilder _ label: () -> L) -> some View where L : View\n",
+   "title": [
+    "StrokeShapeView",
     "tabItem(_:)"
    ]
   },
@@ -161687,6 +163157,15 @@
     "toolbar(content:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7toolbar7contentQrqd__yXE_tAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toolbar<Content>(@ViewBuilder content: () -> Content) -> some View where Content : View\n",
+   "title": [
+    "StrokeShapeView",
+    "toolbar(content:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7toolbar7contentQrqd__yXE_tAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -162368,6 +163847,15 @@
    "sig": "func toolbar(removing defaultItemKind: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "toolbar(removing:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7toolbar8removingQrSi_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toolbar(removing defaultItemKind: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "toolbar(removing:)"
    ]
   },
@@ -163055,6 +164543,15 @@
     "toolbar(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7toolbaryQrypF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toolbar(_ content: Any) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "toolbar(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7toolbaryQrypF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -163736,6 +165233,15 @@
    "sig": "func disabled(_ d: Bool) -> some View\n",
    "title": [
     "NavigationStack",
+    "disabled(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8disabledyQrSbF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func disabled(_ d: Bool) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "disabled(_:)"
    ]
   },
@@ -164423,6 +165929,15 @@
     "makeNode()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeNode() -> _VNode",
+   "title": [
+    "StrokeShapeView",
+    "makeNode()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE8makeNodeAA6_VNodeCyF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -165104,6 +166619,15 @@
    "sig": "func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> where T : ViewModifier",
    "title": [
     "NavigationStack",
+    "modifier(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8modifieryAA15ModifiedContentVyxqd__Gqd__AA0C8ModifierRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> where T : ViewModifier",
+   "title": [
+    "StrokeShapeView",
     "modifier(_:)"
    ]
   },
@@ -165791,6 +167315,15 @@
     "onAppear(perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE8onAppear7performQryycSg_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onAppear(perform action: (() -> Void)? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "onAppear(perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE8onAppear7performQryycSg_tF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -166472,6 +168005,15 @@
    "sig": "func onChange<P>(of publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never\n",
    "title": [
     "NavigationStack",
+    "onChange(of:perform:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8onChange2of7performQrqd___y6OutputQyd__ct7Combine9PublisherRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onChange<P>(of publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never\n",
+   "title": [
+    "StrokeShapeView",
     "onChange(of:perform:)"
    ]
   },
@@ -167159,6 +168701,15 @@
     "onChange(of:perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE8onChange2of7performQrqd___yqd__ctSQRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onChange<V>(of value: V, perform action: @escaping (V) -> Void) -> some View where V : Equatable\n",
+   "title": [
+    "StrokeShapeView",
+    "onChange(of:perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE8onChange2of7performQrqd___yqd__ctSQRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -167840,6 +169391,15 @@
    "sig": "func onSubmit(of trigger: Int = 0, _ action: @escaping () -> Void) -> some View\n",
    "title": [
     "NavigationStack",
+    "onSubmit(of:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8onSubmit2of_QrSi_yyctF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onSubmit(of trigger: Int = 0, _ action: @escaping () -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "onSubmit(of:_:)"
    ]
   },
@@ -168527,6 +170087,15 @@
     "position(x:y:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE8position1x1yQr12CoreGraphics7CGFloatV_AItF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func position(x: CGFloat, y: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "position(x:y:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE8position1x1yQr12CoreGraphics7CGFloatV_AItF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -169208,6 +170777,15 @@
    "sig": "func position(_ p: CGPoint) -> some View\n",
    "title": [
     "NavigationStack",
+    "position(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8positionyQr12CoreGraphics7CGPointVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func position(_ p: CGPoint) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "position(_:)"
    ]
   },
@@ -169895,6 +171473,15 @@
     "redacted(reason:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE8redacted6reasonQrSi_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func redacted(reason: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "redacted(reason:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE8redacted6reasonQrSi_tF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -170576,6 +172163,15 @@
    "sig": "func textCase(_ mode: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "textCase(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8textCaseyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func textCase(_ mode: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "textCase(_:)"
    ]
   },
@@ -171263,6 +172859,15 @@
     "tracking(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE8trackingyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tracking(_ value: CGFloat) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "tracking(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE8trackingyQr12CoreGraphics7CGFloatVF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -171944,6 +173549,15 @@
    "sig": "func animation<V>(_ animation: Animation?, value: V) -> some View where V : Equatable\n",
    "title": [
     "NavigationStack",
+    "animation(_:value:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE9animation_5valueQrAA9AnimationVSg_qd__tSQRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func animation<V>(_ animation: Animation?, value: V) -> some View where V : Equatable\n",
+   "title": [
+    "StrokeShapeView",
     "animation(_:value:)"
    ]
   },
@@ -172631,6 +174245,15 @@
     "animation(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE9animationyQrAA9AnimationVSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func animation(_ animation: Animation?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "animation(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE9animationyQrAA9AnimationVSgF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -173312,6 +174935,15 @@
    "sig": "func blendMode(_ mode: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "blendMode(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE9blendModeyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func blendMode(_ mode: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "blendMode(_:)"
    ]
   },
@@ -173999,6 +175631,15 @@
     "clipShape(_:style:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE9clipShape_5styleQrqd___AA9FillStyleVtAA0E0Rd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func clipShape<T>(_ shape: T, style: FillStyle = FillStyle()) -> some View where T : Shape\n",
+   "title": [
+    "StrokeShapeView",
+    "clipShape(_:style:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE9clipShape_5styleQrqd___AA9FillStyleVtAA0E0Rd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -174680,6 +176321,15 @@
    "sig": "func fixedSize(horizontal: Bool, vertical: Bool) -> some View\n",
    "title": [
     "NavigationStack",
+    "fixedSize(horizontal:vertical:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE9fixedSize10horizontal8verticalQrSb_SbtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fixedSize(horizontal: Bool, vertical: Bool) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "fixedSize(horizontal:vertical:)"
    ]
   },
@@ -175367,6 +177017,15 @@
     "fixedSize()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE9fixedSizeQryF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fixedSize() -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "fixedSize()"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE9fixedSizeQryF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -176048,6 +177707,15 @@
    "sig": "func formStyle(_ style: Int) -> some View\n",
    "title": [
     "NavigationStack",
+    "formStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE9formStyleyQrSiF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formStyle(_ style: Int) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "formStyle(_:)"
    ]
   },
@@ -176735,6 +178403,15 @@
     "inspector(isPresented:content:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE9inspector11isPresented7contentQrAA7BindingVySbG_qd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func inspector<Content>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View\n",
+   "title": [
+    "StrokeShapeView",
+    "inspector(isPresented:content:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE9inspector11isPresented7contentQrAA7BindingVySbG_qd__yctAaBRd__lF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -177416,6 +179093,15 @@
    "sig": "func lineLimit(_ n: Int?) -> some View\n",
    "title": [
     "NavigationStack",
+    "lineLimit(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE9lineLimityQrSiSgF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lineLimit(_ n: Int?) -> some View\n",
+   "title": [
+    "StrokeShapeView",
     "lineLimit(_:)"
    ]
   },
@@ -178103,6 +179789,15 @@
     "onOpenURL(perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE9onOpenURL7performQry10Foundation0F0Vc_tF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onOpenURL(perform action: @escaping (URL) -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "onOpenURL(perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE9onOpenURL7performQry10Foundation0F0Vc_tF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -178784,6 +180479,15 @@
    "sig": "func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never\n",
    "title": [
     "NavigationStack",
+    "onReceive(_:perform:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE9onReceive_7performQrqd___y6OutputQyd__ct7Combine9PublisherRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never\n",
+   "title": [
+    "StrokeShapeView",
     "onReceive(_:perform:)"
    ]
   },
@@ -179471,6 +181175,15 @@
     "onReceive(_:perform:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE9onReceive_7performQrqd___yypctlF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onReceive<P>(_ publisher: P, perform action: @escaping (Any) -> Void) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "onReceive(_:perform:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE9onReceive_7performQrqd___yypctlF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -180155,6 +181868,15 @@
     "underline(_:color:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE9underline_5colorQrSb_AA5ColorVSgtF::SYNTHESIZED::s:7SwiftUI15StrokeShapeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func underline(_ on: Bool = true, color: Color? = nil) -> some View\n",
+   "title": [
+    "StrokeShapeView",
+    "underline(_:color:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE9underline_5colorQrSb_AA5ColorVSgtF::SYNTHESIZED::s:7SwiftUI16KeyframeAnimatorV": {
    "access": "public",
    "kind": "swift.method",
@@ -180836,15 +182558,6 @@
     "mix(with:by:)"
    ]
   },
-  "s:7SwiftUI5ColorV3red5green4blue7opacityACSd_S3dtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(red: Double, green: Double, blue: Double, opacity: Double = 1)",
-   "title": [
-    "Color",
-    "init(red:green:blue:opacity:)"
-   ]
-  },
   "s:7SwiftUI5ColorV3redACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -181465,82 +183178,82 @@
     "path(in:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "Shape",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "RoundedRectangle",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "UnevenRoundedRectangle",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI4PathV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI4PathV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "Path",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI6CircleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "Circle",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "Capsule",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "Ellipse",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "AnyShape",
     "strokeBorder(_:lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+  "s:7SwiftUI5ShapePAAE12strokeBorder_9lineWidthQrqd___12CoreGraphics7CGFloatVtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func strokeBorder<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle\n",
    "title": [
     "Rectangle",
     "strokeBorder(_:lineWidth:)"
@@ -181627,82 +183340,244 @@
     "body"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF": {
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "Shape",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "RoundedRectangle",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "UnevenRoundedRectangle",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI4PathV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "Path",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "Circle",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "Capsule",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "Ellipse",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "AnyShape",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill5styleQrAA9FillStyleV_tF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill(style: FillStyle = FillStyle()) -> some View\n",
+   "title": [
+    "Rectangle",
+    "fill(style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "Shape",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "RoundedRectangle",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "UnevenRoundedRectangle",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI4PathV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI4PathV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "Path",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI6CircleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "Circle",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "Capsule",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "Ellipse",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
    "title": [
     "AnyShape",
     "fill(_:style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE4fill_5styleQrAA5ColorV_AA9FillStyleVtF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+  "s:7SwiftUI5ShapePAAE4fill_5styleAA01_C4ViewVyxqd__Gqd___AA9FillStyleVtAA0cH0Rd__lF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View\n",
+   "sig": "func fill<S>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> where S : ShapeStyle",
+   "title": [
+    "Rectangle",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "Shape",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "RoundedRectangle",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "UnevenRoundedRectangle",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI4PathV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "Path",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "Circle",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "Capsule",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "Ellipse",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
+   "title": [
+    "AnyShape",
+    "fill(_:style:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE4fill_5styleQrqd___AA9FillStyleVtAA0cG0Rd__lF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle\n",
    "title": [
     "Rectangle",
     "fill(_:style:)"
@@ -181789,166 +183664,328 @@
     "inset(by:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "Shape",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "RoundedRectangle",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "UnevenRoundedRectangle",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI4PathV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI4PathV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "Path",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI6CircleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "Circle",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "Capsule",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "Ellipse",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "AnyShape",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_5styleQrAA5ColorV_AA11StrokeStyleVtF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+  "s:7SwiftUI5ShapePAAE6stroke5styleQrAA11StrokeStyleV_tF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, style: StrokeStyle) -> some View\n",
+   "sig": "func stroke(style: StrokeStyle) -> some Shape\n",
    "title": [
     "Rectangle",
-    "stroke(_:style:)"
+    "stroke(style:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "Shape",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "RoundedRectangle",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "UnevenRoundedRectangle",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI4PathV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI4PathV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "Path",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI6CircleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "Circle",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "Capsule",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "Ellipse",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "AnyShape",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
    ]
   },
-  "s:7SwiftUI5ShapePAAE6stroke_9lineWidthQrAA5ColorV_12CoreGraphics7CGFloatVtF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+  "s:7SwiftUI5ShapePAAE6stroke9lineWidthQr12CoreGraphics7CGFloatV_tF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View\n",
+   "sig": "func stroke(lineWidth: CGFloat = 1) -> some Shape\n",
    "title": [
     "Rectangle",
-    "stroke(_:lineWidth:)"
+    "stroke(lineWidth:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Shape",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "RoundedRectangle",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "UnevenRoundedRectangle",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI4PathV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Path",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Circle",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Capsule",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Ellipse",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "AnyShape",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_5style11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyH0VGqd___AA0G5StyleVSbtAA0cJ0Rd__lF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Rectangle",
+    "stroke(_:style:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Shape",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI16RoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "RoundedRectangle",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI22UnevenRoundedRectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "UnevenRoundedRectangle",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI4PathV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Path",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI6CircleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Circle",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI7CapsuleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Capsule",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI7EllipseV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Ellipse",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI8AnyShapeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "AnyShape",
+    "stroke(_:lineWidth:antialiased:)"
+   ]
+  },
+  "s:7SwiftUI5ShapePAAE6stroke_9lineWidth11antialiasedAA06StrokeC4ViewVyxqd__AA05EmptyI0VGqd___12CoreGraphics7CGFloatVSbtAA0C5StyleRd__lF::SYNTHESIZED::s:7SwiftUI9RectangleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke<S>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> where S : ShapeStyle",
+   "title": [
+    "Rectangle",
+    "stroke(_:lineWidth:antialiased:)"
    ]
   },
   "s:7SwiftUI5StateV": {
@@ -182211,7 +184248,7 @@
   "s:7SwiftUI6CircleV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Circle",
+   "sig": "@frozen struct Circle",
    "title": [
     "Circle"
    ]
@@ -182837,7 +184874,7 @@
   "s:7SwiftUI7CapsuleV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Capsule",
+   "sig": "@frozen struct Capsule",
    "title": [
     "Capsule"
    ]
@@ -182851,10 +184888,19 @@
     "path(in:)"
    ]
   },
-  "s:7SwiftUI7CapsuleV5styleACSi_tcfc": {
+  "s:7SwiftUI7CapsuleV5styleAA18RoundedCornerStyleOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var style: RoundedCornerStyle",
+   "title": [
+    "Capsule",
+    "style"
+   ]
+  },
+  "s:7SwiftUI7CapsuleV5styleAcA18RoundedCornerStyleO_tcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(style: Int = 0)",
+   "sig": "init(style: RoundedCornerStyle = .continuous)",
    "title": [
     "Capsule",
     "init(style:)"
@@ -182889,7 +184935,7 @@
   "s:7SwiftUI7EllipseV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Ellipse",
+   "sig": "@frozen struct Ellipse",
    "title": [
     "Ellipse"
    ]
@@ -184181,7 +186227,7 @@
   "s:7SwiftUI9RectangleV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Rectangle",
+   "sig": "@frozen struct Rectangle",
    "title": [
     "Rectangle"
    ]
@@ -184801,26 +186847,6 @@
     "!=(_:_:)"
    ]
   },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI11StrokeStyleV7LineCapO": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
-   "title": [
-    "StrokeStyle",
-    "LineCap",
-    "!=(_:_:)"
-   ]
-  },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI11StrokeStyleV8LineJoinO": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
-   "title": [
-    "StrokeStyle",
-    "LineJoin",
-    "!=(_:_:)"
-   ]
-  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI13TextAlignmentO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -184863,6 +186889,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "LocalizedStringKey",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI18RoundedCornerStyleO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "RoundedCornerStyle",
     "!=(_:_:)"
    ]
   },
@@ -184977,7 +187012,7 @@
     "!=(_:_:)"
    ]
   },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI4FontV6WeightO": {
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:7SwiftUI4FontV6WeightV": {
    "access": "public",
    "kind": "swift.func.op",
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
@@ -185382,26 +187417,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:7SwiftUI11StrokeStyleV7LineCapO": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StrokeStyle",
-    "LineCap",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:7SwiftUI11StrokeStyleV8LineJoinO": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StrokeStyle",
-    "LineJoin",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:7SwiftUI22UserInterfaceSizeClassO": {
    "access": "public",
    "kind": "swift.property",
@@ -185430,16 +187445,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:7SwiftUI4FontV6WeightO": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "Font",
-    "Weight",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:7SwiftUI9AnimationV4KindO": {
    "access": "public",
    "kind": "swift.property",
@@ -185456,26 +187461,6 @@
    "sig": "func hash(into hasher: inout Hasher)",
    "title": [
     "ColorScheme",
-    "hash(into:)"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:7SwiftUI11StrokeStyleV7LineCapO": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "StrokeStyle",
-    "LineCap",
-    "hash(into:)"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:7SwiftUI11StrokeStyleV8LineJoinO": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "StrokeStyle",
-    "LineJoin",
     "hash(into:)"
    ]
   },
@@ -185504,16 +187489,6 @@
    "title": [
     "Font",
     "Design",
-    "hash(into:)"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:7SwiftUI4FontV6WeightO": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "Font",
-    "Weight",
     "hash(into:)"
    ]
   },

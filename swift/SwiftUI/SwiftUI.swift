@@ -151,6 +151,9 @@ extension CGFloat: _FormatSpecifiable {
 extension Never: View {
     public var body: Never { fatalError() }
 }
+extension Optional: View where Wrapped: View {
+    public var body: Never { fatalError() }
+}
 
 extension View {
     public func _render() -> _VNode { return _renderAny(self) }
@@ -300,6 +303,36 @@ func _makeShapeNode(_ s: any Shape) -> _VNode {
         self.edges = edges; self.insets = nil
     }
     public typealias Body = Never
+}
+@frozen public struct _FlexFrameLayout: Equatable, Sendable {
+    @usableFromInline let minWidth: CGFloat?
+    @usableFromInline let idealWidth: CGFloat?
+    @usableFromInline let maxWidth: CGFloat?
+    @usableFromInline let minHeight: CGFloat?
+    @usableFromInline let idealHeight: CGFloat?
+    @usableFromInline let maxHeight: CGFloat?
+    @usableFromInline let alignment: Alignment
+    @usableFromInline init(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment) {
+        self.minWidth = minWidth; self.idealWidth = idealWidth; self.maxWidth = maxWidth
+        self.minHeight = minHeight; self.idealHeight = idealHeight; self.maxHeight = maxHeight
+        self.alignment = alignment
+    }
+    public typealias Body = Never
+}
+extension _FlexFrameLayout: ViewModifier {}
+extension _FlexFrameLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let child = content()
+        let node = _VNode(kind: "Modified", props: ["mod": "frame.flex"])
+        node.mod = _Mod(name: "frame.flex", args: [
+            "minW": "\(minWidth ?? 0)", "idealW": "\(idealWidth ?? 0)", "maxW": "\(maxWidth ?? -1)",
+            "minH": "\(minHeight ?? 0)", "idealH": "\(idealHeight ?? 0)", "maxH": "\(maxHeight ?? -1)",
+            "hasW": minWidth != nil || idealWidth != nil || maxWidth != nil ? "1" : "0",
+            "hasH": minHeight != nil || idealHeight != nil || maxHeight != nil ? "1" : "0",
+            "align": "\(alignment.h.raw)/\(alignment.v.raw)"])
+        node.add(child)
+        return node
+    }
 }
 @frozen public struct _FrameLayout: Equatable, Sendable {
     @usableFromInline let width: CGFloat?
@@ -484,21 +517,58 @@ public struct _VariadicView_Children: View {
 
 // ---- Font ----
 
-public struct Font: Equatable {
-    public enum Weight: String { case ultraLight, thin, light, regular, medium, semibold, bold, heavy, black }
+@frozen public struct Font: Equatable, Sendable {
+    @frozen public struct Weight: Hashable, Sendable {
+        public var value: CGFloat
+        @inlinable public init(_ value: CGFloat) { self.value = value }
+        public static let ultraLight = Weight(-0.8)
+        public static let thin = Weight(-0.6)
+        public static let light = Weight(-0.4)
+        public static let regular = Weight(0.0)
+        public static let medium = Weight(0.23)
+        public static let semibold = Weight(0.3)
+        public static let bold = Weight(0.4)
+        public static let heavy = Weight(0.56)
+        public static let black = Weight(0.62)
+        public var rawValue: String {
+            if value < -0.7 { return "ultraLight" }
+            if value < -0.5 { return "thin" }
+            if value < -0.3 { return "light" }
+            if value < 0.1 { return "regular" }
+            if value < 0.26 { return "medium" }
+            if value < 0.35 { return "semibold" }
+            if value < 0.45 { return "bold" }
+            if value < 0.6 { return "heavy" }
+            return "black"
+        }
+        public init?(rawValue: String) {
+            switch rawValue {
+            case "ultraLight": self = .ultraLight
+            case "thin": self = .thin
+            case "light": self = .light
+            case "regular": self = .regular
+            case "medium": self = .medium
+            case "semibold": self = .semibold
+            case "bold": self = .bold
+            case "heavy": self = .heavy
+            case "black": self = .black
+            default: return nil
+            }
+        }
+    }
     public enum Design: String { case `default`, serif, rounded, monospaced }
     // Apple ABI: 8-byte @frozen (a provider pointer). Internal state lives in a box.
-    final class Box {
-        var size: CGFloat
+    public final class Box {
+        public var size: CGFloat
         var weight: Weight
         var design: String
         var isMonospaced: Bool
         var isItalic: Bool
-        init(size: CGFloat, weight: Weight, design: String, isMonospaced: Bool = false, isItalic: Bool = false) {
+        public init(size: CGFloat, weight: Weight, design: String, isMonospaced: Bool = false, isItalic: Bool = false) {
             self.size = size; self.weight = weight; self.design = design; self.isMonospaced = isMonospaced; self.isItalic = isItalic
         }
     }
-    var provider: Box
+    public var provider: Box
     // Value semantics: mutating any field allocates a fresh box so shared
     // Font values (e.g. the static `title`/`body`) are never modified in place.
     private mutating func _freshBox() {
@@ -530,7 +600,12 @@ public struct Font: Equatable {
     }
     public init(_ name: String, size: CGFloat) { self.provider = Box(size: size, weight: .regular, design: name) }
     public init(_ style: TextStyle) { self = style.font }
-    public static func system(size: CGFloat, weight: Weight = .regular, design: Design = .default) -> Font {
+    public static func system(size: CGFloat, weight: Weight? = nil, design: Design? = nil) -> Font {
+        var f = Font(size: size, weight: weight ?? .regular)
+        f.design = (design ?? .default).rawValue
+        return f
+    }
+    @_disfavoredOverload public static func system(size: CGFloat, weight: Weight = .regular, design: Design = .default) -> Font {
         var f = Font(size: size, weight: weight)
         f.design = design.rawValue
         return f
@@ -946,7 +1021,7 @@ extension ViewModifier where Self.Body == Never {
 @frozen public struct ModifiedContent<Content, Modifier> {
     public var content: Content
     public var modifier: Modifier
-    @_alwaysEmitIntoClient public init(content: Content, modifier: Modifier) {
+    @inlinable public init(content: Content, modifier: Modifier) {
         self.content = content
         self.modifier = modifier
     }
@@ -1141,7 +1216,7 @@ extension _ConditionalContent: _SwiftUIViewNode where TrueContent: View, FalseCo
 
 // MARK: - Path / Shape
 
-public struct Path: Equatable {
+@frozen public struct Path: Equatable, LosslessStringConvertible, @unchecked Sendable {
     public enum Element: Equatable {
         case move(CGPoint)
         case line(CGPoint)
@@ -1151,28 +1226,41 @@ public struct Path: Equatable {
     }
     public var elements: [Element] = []
     public init() {}
+    public init(_ callback: (inout Path) -> ()) {
+        var p = Path()
+        callback(&p)
+        self = p
+    }
+    public init?(_ string: String) { return nil }
+    public var description: String { return "Path(elements: \(elements.count))" }
     public init(_ rect: CGRect) {
         addRect(rect)
     }
-    public init(roundedRect rect: CGRect, cornerRadius: CGFloat) {
-        addRoundedRect(in: rect, cornerSize: CGSize(width: cornerRadius, height: cornerRadius))
+    public init(roundedRect rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous) {
+        addRoundedRect(in: rect, cornerSize: cornerSize, style: style)
+    }
+    public init(roundedRect rect: CGRect, cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) {
+        addRoundedRect(in: rect, cornerSize: CGSize(width: cornerRadius, height: cornerRadius), style: style)
     }
     public init(ellipseIn rect: CGRect) {
         addEllipse(in: rect)
     }
-    public mutating func move(to p: CGPoint) { elements.append(.move(p)) }
-    public mutating func addLine(to p: CGPoint) { elements.append(.line(p)) }
-    public mutating func addQuadCurve(to p: CGPoint, control c: CGPoint) { elements.append(.quad(p, c)) }
-    public mutating func addCurve(to p: CGPoint, control1 c1: CGPoint, control2 c2: CGPoint) { elements.append(.curve(p, c1, c2)) }
+    public init(_ rect: CGRect, cornerSize: CGSize) {
+        addRoundedRect(in: rect, cornerSize: cornerSize)
+    }
+    public mutating func move(to end: CGPoint) { elements.append(.move(end)) }
+    public mutating func addLine(to end: CGPoint) { elements.append(.line(end)) }
+    public mutating func addQuadCurve(to end: CGPoint, control: CGPoint) { elements.append(.quad(end, control)) }
+    public mutating func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint) { elements.append(.curve(end, control1, control2)) }
     public mutating func closeSubpath() { elements.append(.close) }
-    public mutating func addRect(_ rect: CGRect) {
+    public mutating func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
         move(to: CGPoint(x: rect.minX, y: rect.minY))
         addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
         addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
         addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
         closeSubpath()
     }
-    public mutating func addEllipse(in rect: CGRect) {
+    public mutating func addEllipse(in rect: CGRect, transform: CGAffineTransform = .identity) {
         let cx = rect.midX, cy = rect.midY
         let rx = rect.size.width / 2, ry = rect.size.height / 2
         let k: CGFloat = 0.5522847498
@@ -1183,7 +1271,7 @@ public struct Path: Equatable {
         addCurve(to: CGPoint(x: cx + rx, y: cy), control1: CGPoint(x: cx + rx * k, y: cy - ry), control2: CGPoint(x: cx + rx, y: cy - ry * k))
         closeSubpath()
     }
-    public mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize) {
+    public mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous, transform: CGAffineTransform = .identity) {
         let rx = min(cornerSize.width, rect.size.width / 2)
         let ry = min(cornerSize.height, rect.size.height / 2)
         let k: CGFloat = 0.5522847498
@@ -1283,49 +1371,52 @@ public struct FillStyle: Equatable {
     public init(eoFill: Bool = false, antialiased: Bool = true) { self.isEOFilled = eoFill; self.isAntialiased = antialiased }
 }
 
-public struct StrokeStyle: Equatable {
-    public enum LineCap: Int { case butt, round, square }
-    public enum LineJoin: Int { case miter, round, bevel }
+public enum RoundedCornerStyle: Hashable, Sendable {
+    case circular
+    case continuous
+}
+@frozen public struct StrokeStyle: Equatable, Sendable {
     public var lineWidth: CGFloat
-    public var lineCap: LineCap
-    public var lineJoin: LineJoin
+    public var lineCap: CGLineCap
+    public var lineJoin: CGLineJoin
     public var miterLimit: CGFloat
     public var dash: [CGFloat]
     public var dashPhase: CGFloat
-    public init(lineWidth: CGFloat = 1, lineCap: LineCap = .butt, lineJoin: LineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) {
+    @inlinable public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) {
         self.lineWidth = lineWidth; self.lineCap = lineCap; self.lineJoin = lineJoin
         self.miterLimit = miterLimit; self.dash = dash; self.dashPhase = dashPhase
     }
+    public static func == (a: StrokeStyle, b: StrokeStyle) -> Bool {
+        return a.lineWidth == b.lineWidth && a.lineCap == b.lineCap && a.lineJoin == b.lineJoin
+            && a.miterLimit == b.miterLimit && a.dash == b.dash && a.dashPhase == b.dashPhase
+    }
 }
 
-public struct Rectangle: Shape {
-    public init() {}
+@frozen public struct Rectangle: Shape {
+    @inlinable public init() {}
     public func path(in rect: CGRect) -> Path { var p = Path(); p.addRect(rect); return p }
 }
 
-public struct RoundedRectangle: Shape {
-    public var cornerRadius: CGFloat
-    public var style: Int
-    public var cornerWidth: CGFloat
-    public var cornerHeight: CGFloat
-    public init(cornerRadius: CGFloat, style: Int = 0) {
-        self.cornerRadius = cornerRadius; self.style = style
-        self.cornerWidth = cornerRadius; self.cornerHeight = cornerRadius
+@frozen public struct RoundedRectangle: Shape {
+    public var cornerSize: CGSize
+    public var style: RoundedCornerStyle
+    @inlinable public init(cornerSize: CGSize, style: RoundedCornerStyle = .continuous) {
+        self.cornerSize = cornerSize; self.style = style
     }
-    public init(cornerSize: CGSize, style: Int = 0) {
-        self.cornerRadius = cornerSize.width; self.style = style
-        self.cornerWidth = cornerSize.width; self.cornerHeight = cornerSize.height
+    @inlinable public init(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) {
+        self.init(cornerSize: CGSize(width: cornerRadius, height: cornerRadius), style: style)
     }
-    public init(cornerRadii: Int = 0) { self.cornerRadius = 8; self.style = 0; self.cornerWidth = 8; self.cornerHeight = 8 }
+    public var cornerRadius: CGFloat { return cornerSize.width }
+    public init(cornerRadii: Int = 0) { self.cornerSize = CGSize(width: 8, height: 8); self.style = .continuous }
     public func path(in rect: CGRect) -> Path {
         var p = Path()
-        p.addRoundedRect(in: rect, cornerSize: CGSize(width: cornerWidth, height: cornerHeight))
+        p.addRoundedRect(in: rect, cornerSize: cornerSize, style: style)
         return p
     }
 }
 
-public struct Circle: Shape {
-    public init() {}
+@frozen public struct Circle: Shape {
+    @inlinable public init() {}
     public func path(in rect: CGRect) -> Path {
         let d = min(rect.size.width, rect.size.height)
         var p = Path()
@@ -1334,16 +1425,17 @@ public struct Circle: Shape {
     }
 }
 
-public struct Ellipse: Shape {
-    public init() {}
+@frozen public struct Ellipse: Shape {
+    @inlinable public init() {}
     public func path(in rect: CGRect) -> Path { var p = Path(); p.addEllipse(in: rect); return p }
 }
 
-public struct Capsule: Shape {
-    public init(style: Int = 0) {}
+@frozen public struct Capsule: Shape {
+    public var style: RoundedCornerStyle
+    @inlinable public init(style: RoundedCornerStyle = .continuous) { self.style = style }
     public func path(in rect: CGRect) -> Path {
         var p = Path()
-        p.addRoundedRect(in: rect, cornerSize: CGSize(width: rect.size.height / 2, height: rect.size.height / 2))
+        p.addRoundedRect(in: rect, cornerSize: CGSize(width: rect.size.height / 2, height: rect.size.height / 2), style: style)
         return p
     }
 }
@@ -1371,21 +1463,84 @@ public struct AnyShape: Shape {
     public func path(in rect: CGRect) -> Path { return builder(rect) }
 }
 
+@frozen public struct _ShapeView<Content: Shape, Style: ShapeStyle>: View, _SwiftUIViewNode {
+    public var shape: Content
+    public var style: Style
+    public var fillStyle: FillStyle
+    @inlinable public init(shape: Content, style: Style, fillStyle: FillStyle = FillStyle()) {
+        self.shape = shape; self.style = style; self.fillStyle = fillStyle
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Shape", props: ["shape": "\(Content.self)", "eo": fillStyle.isEOFilled ? "1" : "0"])
+        n.shape = shape
+        let m = _VNode(kind: "Modified", props: ["mod": "fill"])
+        m.mod = _Mod(name: "fill", args: ["eo": fillStyle.isEOFilled ? "1" : "0"], color: style as? Color)
+        m.add(n)
+        return m
+    }
+}
+@frozen public struct _StrokedShape<S: Shape>: Shape {
+    public var shape: S
+    public var style: StrokeStyle
+    @inlinable public init(shape: S, style: StrokeStyle) {
+        self.shape = shape; self.style = style
+    }
+    public func path(in rect: CGRect) -> Path { return shape.path(in: rect) }
+}
+@frozen public struct StrokeShapeView<Content: Shape, Style: ShapeStyle, Background: View>: View, _SwiftUIViewNode {
+    public var shape: Content
+    public var style: Style
+    public var strokeStyle: StrokeStyle
+    public var isAntialiased: Bool
+    public var background: Background
+    @inlinable public init(shape: Content, style: Style, strokeStyle: StrokeStyle, isAntialiased: Bool, background: Background) {
+        self.shape = shape; self.style = style; self.strokeStyle = strokeStyle
+        self.isAntialiased = isAntialiased; self.background = background
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Shape", props: ["shape": "\(Content.self)", "stroke": "1", "lineWidth": "\(strokeStyle.lineWidth)"])
+        n.shape = shape
+        let m = _VNode(kind: "Modified", props: ["mod": "stroke"])
+        m.mod = _Mod(name: "stroke", args: ["lineWidth": "\(strokeStyle.lineWidth)", "lineCap": "\(strokeStyle.lineCap.rawValue)", "lineJoin": "\(strokeStyle.lineJoin.rawValue)"], color: style as? Color)
+        m.add(n)
+        return m
+    }
+}
+public protocol InsettableShape: Shape {
+    associatedtype InsetShape: Shape
+    func inset(by amount: CGFloat) -> InsetShape
+}
 extension Shape {
-    public func fill(_ color: Color, style: FillStyle = FillStyle()) -> some View {
-        return _ModifiedView(self, _Mod(name: "fill", args: ["eo": style.isEOFilled ? "1" : "0"], color: color))
+    @inlinable public func stroke(style: StrokeStyle) -> some Shape {
+        return _StrokedShape(shape: self, style: style)
     }
-    public func stroke(_ color: Color, lineWidth: CGFloat = 1) -> some View {
-        return _ModifiedView(self, _Mod(name: "stroke", args: ["lineWidth": "\(lineWidth)"], color: color))
+    @inlinable public func stroke(lineWidth: CGFloat = 1) -> some Shape {
+        return stroke(style: StrokeStyle(lineWidth: lineWidth))
     }
-    public func stroke(_ color: Color, style: StrokeStyle) -> some View {
-        return _ModifiedView(self, _Mod(name: "stroke", args: ["lineWidth": "\(style.lineWidth)", "lineCap": "\(style.lineCap.rawValue)", "lineJoin": "\(style.lineJoin.rawValue)"], color: color))
+    @inlinable @_disfavoredOverload public func fill<S: ShapeStyle>(_ content: S, style: FillStyle = FillStyle()) -> some View {
+        return _ShapeView(shape: self, style: content, fillStyle: style)
     }
-    public func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> some View {
-        return stroke(color, lineWidth: lineWidth)
+    @inlinable @_disfavoredOverload public func fill(style: FillStyle = FillStyle()) -> some View {
+        return _ShapeView(shape: self, style: Color.primary, fillStyle: style)
+    }
+    @inlinable @_disfavoredOverload public func strokeBorder<S: ShapeStyle>(_ content: S, lineWidth: CGFloat = 1) -> some View {
+        return StrokeShapeView(shape: self, style: content, strokeStyle: StrokeStyle(lineWidth: lineWidth), isAntialiased: true, background: EmptyView())
     }
     public func inset(by amount: CGFloat) -> some View {
         return _ModifiedView(self, _Mod(name: "inset", args: ["amount": "\(amount)"]))
+    }
+}
+extension Shape {
+    @_alwaysEmitIntoClient public func stroke<S: ShapeStyle>(_ content: S, style: StrokeStyle, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> {
+        return StrokeShapeView(shape: self, style: content, strokeStyle: style, isAntialiased: antialiased, background: EmptyView())
+    }
+    @_alwaysEmitIntoClient public func stroke<S: ShapeStyle>(_ content: S, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeShapeView<Self, S, EmptyView> {
+        return stroke(content, style: StrokeStyle(lineWidth: lineWidth), antialiased: antialiased)
+    }
+    @_alwaysEmitIntoClient public func fill<S: ShapeStyle>(_ content: S = Color.primary, style: FillStyle = FillStyle()) -> _ShapeView<Self, S> {
+        return _ShapeView(shape: self, style: content, fillStyle: style)
     }
 }
 
@@ -2707,7 +2862,7 @@ extension View {
     @inlinable public func padding(_ length: CGFloat) -> some View {
         return padding(.all, length)
     }
-    @_alwaysEmitIntoClient public func foregroundColor(_ color: Color?) -> some View {
+    @inlinable public func foregroundColor(_ color: Color?) -> some View {
         return environment(\.foregroundColor, color)
     }
     @inlinable public func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View {
@@ -2737,20 +2892,16 @@ extension View {
     @inlinable public func background<S: ShapeStyle, T: Shape>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View {
         return modifier(_BackgroundShapeModifier(style: style, shape: shape, fillStyle: fillStyle))
     }
-    public func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil,
+    @inlinable public func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil,
                       minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil,
                       alignment: Alignment = .center) -> some View {
-        return _ModifiedView(self, _Mod(name: "frame.flex", args: [
-            "minW": "\(minWidth ?? 0)", "idealW": "\(idealWidth ?? 0)", "maxW": "\(maxWidth ?? -1)",
-            "minH": "\(minHeight ?? 0)", "idealH": "\(idealHeight ?? 0)", "maxH": "\(maxHeight ?? -1)",
-            "hasW": minWidth != nil || idealWidth != nil || maxWidth != nil ? "1" : "0",
-            "hasH": minHeight != nil || idealHeight != nil || maxHeight != nil ? "1" : "0",
-            "align": "\(alignment.h.raw)/\(alignment.v.raw)"]))
+        return modifier(_FlexFrameLayout(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth,
+            minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight, alignment: alignment))
     }
-    public func frame(minWidth: CGFloat? = nil, maxWidth: CGFloat? = nil) -> some View {
+    @inlinable public func frame(minWidth: CGFloat? = nil, maxWidth: CGFloat? = nil) -> some View {
         return frame(minWidth: minWidth, idealWidth: nil, maxWidth: maxWidth, minHeight: nil, idealHeight: nil, maxHeight: nil)
     }
-    public func frame(minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> some View {
+    @inlinable public func frame(minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> some View {
         return frame(minWidth: nil, idealWidth: nil, maxWidth: nil, minHeight: minHeight, idealHeight: nil, maxHeight: maxHeight)
     }
     public func fontWeight(_ w: Font.Weight?) -> some View {

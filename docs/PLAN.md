@@ -1928,6 +1928,34 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
     `apple_symbol_gate.py` now includes the new client (dual_swiftui 78/78 =
     100%); ABI baseline regenerated (20,712 symbols). Host
     `tests/run_all.sh` 73/73.
+- P26.3d more Apple-ABI shape alignment + wider Apple-SDK client samples:
+  * `Font.Weight` is now Apple's `@frozen struct { value: CGFloat }` (`regular/semibold/
+    heavy/...` as `static let`, plus `rawValue` string bridge for our renderer);
+    `Font.system(size:weight:design:)` gains Apple's optional-argument overload
+    (`@_disfavoredOverload` keeps the non-optional old one).
+  * `_FlexFrameLayout` + `@inlinable View.frame(minWidth:idealWidth:maxWidth:
+    minHeight:idealHeight:maxHeight:alignment:)` (Apple shape; no longer
+    `_ModifiedView("frame.flex")`), `Optional: View where Wrapped: View`,
+    `View.foregroundColor` is `@inlinable` (Apple exports it).
+  * Shapes: `RoundedCornerStyle`, Apple-shaped `StrokeStyle` (`CGLineCap`/
+    `CGLineJoin`), `@frozen Path` with Apple inits/`move(to:)/addLine(to:)...`,
+    `@frozen RoundedRectangle` (`cornerSize`/`style`), `@frozen Capsule(style:)`,
+    `@frozen Rectangle/Circle/Ellipse`, `_ShapeView` / `_StrokedShape` /
+    `StrokeShapeView`, `Shape.fill`/`stroke` (inline contract like Apple),
+    `InsettableShape`.
+  * New Apple-SDK clients in `tests/abi/apple_clients/`: `text_styles.swift`
+    (60/60 symbols resolved, 100%) and `stack_layout.swift` (78/78, 100%);
+    `apple_symbol_gate.json` baseline updated. ABI baseline regenerated (20,933
+    symbols). `tests/abi/apple_exports.json` macOS snapshot extended (99 symbols;
+    `Text.Modifier.N` confirmed exported on macOS 14).
+  * Known remaining gap for the shape client (`client_shapes.swift`, not yet
+    wired into the gate): Apple's `CGPoint/CGSize/CGRect/CGLineCap/CGLineJoin`
+    are Clang-imported C types (`So7CGPointV`), ours are Swift structs
+    (`12CoreGraphics7CGPointV`), so `Path.move(to:)`/`StrokeStyle.init(...)`
+    mangle differently; also `_OpacityEffect`/`_ShadowEffect`/`_ClipEffect`
+    modifiers are not implemented yet.
+  * Host `tests/run_all.sh` 73/73; dual-run gate (apple+ours, -Onone and -O)
+    4/4 PASS; layout gate 7/7.
 
 
 
