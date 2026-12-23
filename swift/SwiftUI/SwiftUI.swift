@@ -441,7 +441,6 @@ public struct StateObject<ObjectType: ObservableObject> {
     public init(wrappedValue thunk: @autoclosure @escaping () -> ObjectType) {
         self.storage = thunk()
     }
-    public init(wrappedValue value: ObjectType) { self.storage = value }
     public var wrappedValue: ObjectType { return storage }
     public var projectedValue: ObservedObject<ObjectType>.Wrapper { return ObservedObject<ObjectType>.Wrapper(obj: storage) }
 }
@@ -1237,7 +1236,7 @@ public struct ScrollView<Content: View>: View, _SwiftUIViewNode {
     public var axes: Int
     public var showsIndicators: Bool
     public var content: Content
-    public init(_ axes: Int = 1, showsIndicators: Bool = true, @ViewBuilder content: () -> Content) {
+    public init(_ axes: Int, showsIndicators: Bool = true, @ViewBuilder content: () -> Content) {
         self.axes = axes; self.showsIndicators = showsIndicators; self.content = content()
     }
     public init(_ axes: Axis.Set = .vertical, showsIndicators: Bool = true, @ViewBuilder content: () -> Content) {
@@ -1770,12 +1769,13 @@ public struct CanvasProxy {
 
 public struct Link<Label: View>: View, _SwiftUIViewNode {
     public var destination: String
+    public var url: URL? = nil
     public var label: Label
-    public init(_ titleKey: String, destination: String) where Label == Text {
-        self.destination = destination; self.label = Text(titleKey)
+    public init(_ titleKey: String, destination: URL) where Label == Text {
+        self.destination = destination.absoluteString; self.url = destination; self.label = Text(titleKey)
     }
-    public init(destination: String, @ViewBuilder label: () -> Label) {
-        self.destination = destination; self.label = label()
+    public init(destination: URL, @ViewBuilder label: () -> Label) {
+        self.destination = destination.absoluteString; self.url = destination; self.label = label()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -2012,11 +2012,6 @@ extension View {
             "w": width.map { "\($0)" } ?? "nil", "h": height.map { "\($0)" } ?? "nil",
             "align": "\(alignment.h.raw)/\(alignment.v.raw)"]))
     }
-    public func frame(width: CGFloat? = nil, height: CGFloat? = nil) -> some View {
-        return _ModifiedView(self, _Mod(name: "frame", args: [
-            "w": width.map { "\($0)" } ?? "nil", "h": height.map { "\($0)" } ?? "nil",
-            "align": "center/center"]))
-    }
     public func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil,
                       minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil,
                       alignment: Alignment = .center) -> some View {
@@ -2123,10 +2118,6 @@ extension View {
     public func shadow(color: Color = Color(red: 0, green: 0, blue: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View {
         return _ModifiedView(self, _Mod(name: "shadow", args: ["radius": "\(radius)", "x": "\(x)", "y": "\(y)"], color: color))
     }
-    public func shadow(radius: CGFloat) -> some View {
-        return _ModifiedView(self, _Mod(name: "shadow", args: ["radius": "\(radius)", "x": "0", "y": "0"]))
-    }
-    public func clipShape<T: Shape>(_ shape: T) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
     public func clipShape<T: Shape>(_ shape: T, style: FillStyle = FillStyle()) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
     public func scaledToFit() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFit")) }
     public func scaledToFill() -> some View { return _ModifiedView(self, _Mod(name: "scaledToFill")) }

@@ -54,6 +54,7 @@ else
   [ -f tests/metal/p20.swift.macho ] && NAMES+=("p20")
   [ -f tests/oracle/app.swift.macho ] && NAMES+=("oracle")
   [ -f tests/perf/perf.swift.macho ] && NAMES+=("perf")
+  [ -f tests/corpus/counter/ContentView.swift ] && NAMES+=("corpus")
   [ -f tests/abi/objc_exc.macho ] && NAMES+=("abi")
   [ -f tests/text/app.swift.macho ] && NAMES+=("text")
 fi
@@ -89,7 +90,7 @@ cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 BATCH="$OUT/rootfs/dw/run_batch.sh"
 : > "$BATCH"
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; elif [ "$n" = "ui2" ]; then src="tests/ui/app2.swift.macho"; elif [ "$n" = "fb" ]; then src="tests/ui/fb.swift.macho"; elif [ "$n" = "input" ]; then src="tests/ui/input.swift.macho"; elif [ "$n" = "p12" ]; then src="tests/ui/p12.swift.macho"; elif [ "$n" = "vector_text" ]; then src="tests/ui/vector_text.swift.macho"; elif [ "$n" = "p12_conc" ]; then src="tests/ui/p12_conc.swift.macho"; elif [ "$n" = "p12_kvo" ]; then src="tests/ui/p12_kvo.swift.macho"; elif [ "$n" = "p12_blocks" ]; then src="tests/ui/p12_blocks.swift.macho"; elif [ "$n" = "p17" ]; then src="tests/ui/p17.swift.macho"; elif [ "$n" = "p18" ]; then src="tests/ui/p18.swift.macho"; elif [ "$n" = "p19" ]; then src="tests/ui/p19.swift.macho"; elif [ "$n" = "p21" ]; then src="tests/ui/p21.swift.macho"; elif [ "$n" = "metal" ]; then src="tests/metal/app.swift.macho"; elif [ "$n" = "p13" ]; then src="tests/metal/p13.swift.macho"; elif [ "$n" = "p20" ]; then src="tests/metal/p20.swift.macho"; elif [ "$n" = "oracle" ]; then src="tests/oracle/app.swift.macho"; elif [ "$n" = "perf" ]; then src="tests/perf/perf.swift.macho"; elif [ "$n" = "abi" ]; then src="tests/abi/objc_exc.macho"; elif [ "$n" = "text" ]; then src="tests/text/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
+  if [ "$n" = "main" ]; then src="tests/foundation/app.swift.macho"; elif [ "$n" = "ui" ]; then src="tests/ui/app.swift.macho"; elif [ "$n" = "ui2" ]; then src="tests/ui/app2.swift.macho"; elif [ "$n" = "fb" ]; then src="tests/ui/fb.swift.macho"; elif [ "$n" = "input" ]; then src="tests/ui/input.swift.macho"; elif [ "$n" = "p12" ]; then src="tests/ui/p12.swift.macho"; elif [ "$n" = "vector_text" ]; then src="tests/ui/vector_text.swift.macho"; elif [ "$n" = "p12_conc" ]; then src="tests/ui/p12_conc.swift.macho"; elif [ "$n" = "p12_kvo" ]; then src="tests/ui/p12_kvo.swift.macho"; elif [ "$n" = "p12_blocks" ]; then src="tests/ui/p12_blocks.swift.macho"; elif [ "$n" = "p17" ]; then src="tests/ui/p17.swift.macho"; elif [ "$n" = "p18" ]; then src="tests/ui/p18.swift.macho"; elif [ "$n" = "p19" ]; then src="tests/ui/p19.swift.macho"; elif [ "$n" = "p21" ]; then src="tests/ui/p21.swift.macho"; elif [ "$n" = "metal" ]; then src="tests/metal/app.swift.macho"; elif [ "$n" = "p13" ]; then src="tests/metal/p13.swift.macho"; elif [ "$n" = "p20" ]; then src="tests/metal/p20.swift.macho"; elif [ "$n" = "oracle" ]; then src="tests/oracle/app.swift.macho"; elif [ "$n" = "perf" ]; then src="tests/perf/perf.swift.macho"; elif [ "$n" = "corpus" ]; then src="tests/corpus/counter/ContentView.swift"; elif [ "$n" = "abi" ]; then src="tests/abi/objc_exc.macho"; elif [ "$n" = "text" ]; then src="tests/text/app.swift.macho"; else src="tests/foundation/$n/app.swift.macho"; fi
   [ -f "$src" ] || { echo "missing $src"; exit 1; }
   if [ "$n" = "text" ]; then
     mkdir -p "$OUT/rootfs/dw/tests/machos" "$OUT/rootfs/dw/tests/text/libs" "$OUT/rootfs/dw/fonts"
@@ -113,6 +114,23 @@ EOF
     cat >> "$BATCH" <<EOF
 echo "==BEGIN $n=="
 DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs TZ=UTC /dw/darwulator-rt /dw/tests/machos/p22b.macho 2>/dev/null
+echo "==END $n== rc=\$?"
+EOF
+  elif [ "$n" = "corpus" ]; then
+    mkdir -p "$OUT/rootfs/dw/tests/corpus"
+    for cd in tests/corpus/*/; do
+      cnm=$(basename "$cd")
+      if [ -f "$cd/app.macho" ]; then
+        mkdir -p "$OUT/rootfs/dw/tests/corpus/$cnm"
+        cp "$cd/app.macho" "$OUT/rootfs/dw/tests/corpus/$cnm/app.macho"
+      fi
+    done
+    cat >> "$BATCH" <<EOF
+echo "==BEGIN $n=="
+for nm in canvas combine counter form foundation geometry gradient grid groupbox labels list logging menu modifiers nav picker scroll shapes tabs uti; do
+  echo "==CORPUS \$nm=="
+  DARWULATOR_LIBDIRS=/dw/tests/swiftlibs:/dw/tests/foundation:/dw/tests/ui/libs TZ=UTC /dw/darwulator-rt "/dw/tests/corpus/\$nm/app.macho" 2>/dev/null
+done
 echo "==END $n== rc=\$?"
 EOF
   elif [ "$n" = "perf" ]; then
@@ -223,11 +241,11 @@ rustc --edition 2021 --target $TGT $CFLAGS --extern easyrt="$LIB" -o "$OUT/launc
 
 # ---- boot easyos in QEMU ----
 LOG="$OUT/serial.log"
-qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 512M \
+qemu-system-x86_64 -machine "microvm,accel=$ACCEL" -cpu "$CPU" -smp 1 -m 1024M \
   -nographic -no-reboot -global virtio-mmio.force-legacy=false \
   -kernel "$KERNEL" -initrd "$OUT/launch" > "$LOG" 2>&1 &
 QPID=$!
-deadline=$(( $(date +%s) + ${QEMU_TIMEOUT:-600} ))
+deadline=$(( $(date +%s) + ${QEMU_TIMEOUT:-1800} ))
 while kill -0 "$QPID" 2>/dev/null; do
   if grep -aq "all guests exited" "$LOG" 2>/dev/null || [ "$(date +%s)" -ge "$deadline" ]; then
     kill -TERM "$QPID" 2>/dev/null || true
@@ -243,8 +261,10 @@ tr -d '\000\r' < "$LOG" > "$OUT/serial.txt"
 # ---- compare guest output against host run.sh output ----
 pass=0; fail=0
 for n in "${NAMES[@]}"; do
-  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "ui2" ]; then t="tests/ui/run2.sh"; elif [ "$n" = "fb" ]; then t="tests/ui/run_fb.sh"; elif [ "$n" = "input" ]; then t="tests/ui/run_input.sh"; elif [ "$n" = "p12" ]; then t="tests/ui/run_p12.sh"; elif [ "$n" = "vector_text" ]; then t="tests/ui/run_vector_text.sh"; elif [ "$n" = "p12_conc" ]; then t="tests/ui/run_p12_conc.sh"; elif [ "$n" = "p12_kvo" ]; then t="tests/ui/run_p12_kvo.sh"; elif [ "$n" = "p12_blocks" ]; then t="tests/ui/run_p12_blocks.sh"; elif [ "$n" = "p17" ]; then t="tests/ui/run_p17.sh"; elif [ "$n" = "p18" ]; then t="tests/ui/run_p18.sh"; elif [ "$n" = "p19" ]; then t="tests/ui/run_p19.sh"; elif [ "$n" = "p21" ]; then t="tests/ui/run_p21.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; elif [ "$n" = "p13" ]; then t="tests/metal/run_p13.sh"; elif [ "$n" = "p20" ]; then t="tests/metal/run_p20.sh"; elif [ "$n" = "oracle" ]; then t="tests/oracle/run.sh"; elif [ "$n" = "perf" ]; then t="tests/perf/run.sh"; elif [ "$n" = "abi" ]; then t="tests/abi/run.sh"; elif [ "$n" = "text" ]; then t="tests/text/run.sh"; else t="tests/foundation/$n/run.sh"; fi
-  if [ "$n" = "perf" ]; then
+  if [ "$n" = "main" ]; then t="tests/foundation/run.sh"; elif [ "$n" = "ui" ]; then t="tests/ui/run.sh"; elif [ "$n" = "ui2" ]; then t="tests/ui/run2.sh"; elif [ "$n" = "fb" ]; then t="tests/ui/run_fb.sh"; elif [ "$n" = "input" ]; then t="tests/ui/run_input.sh"; elif [ "$n" = "p12" ]; then t="tests/ui/run_p12.sh"; elif [ "$n" = "vector_text" ]; then t="tests/ui/run_vector_text.sh"; elif [ "$n" = "p12_conc" ]; then t="tests/ui/run_p12_conc.sh"; elif [ "$n" = "p12_kvo" ]; then t="tests/ui/run_p12_kvo.sh"; elif [ "$n" = "p12_blocks" ]; then t="tests/ui/run_p12_blocks.sh"; elif [ "$n" = "p17" ]; then t="tests/ui/run_p17.sh"; elif [ "$n" = "p18" ]; then t="tests/ui/run_p18.sh"; elif [ "$n" = "p19" ]; then t="tests/ui/run_p19.sh"; elif [ "$n" = "p21" ]; then t="tests/ui/run_p21.sh"; elif [ "$n" = "metal" ]; then t="tests/metal/run.sh"; elif [ "$n" = "p13" ]; then t="tests/metal/run_p13.sh"; elif [ "$n" = "p20" ]; then t="tests/metal/run_p20.sh"; elif [ "$n" = "oracle" ]; then t="tests/oracle/run.sh"; elif [ "$n" = "perf" ]; then t="tests/perf/run.sh"; elif [ "$n" = "corpus" ]; then t="tests/corpus/run.sh"; elif [ "$n" = "abi" ]; then t="tests/abi/run.sh"; elif [ "$n" = "text" ]; then t="tests/text/run.sh"; else t="tests/foundation/$n/run.sh"; fi
+  if [ "$n" = "corpus" ]; then
+    host_out="$(for d in tests/corpus/*/; do nm=$(basename "$d"); echo "==CORPUS $nm=="; cat "$d/golden.txt"; done)"
+  elif [ "$n" = "perf" ]; then
     host_out="$(timeout 60 bash "$t" 2>/dev/null | grep -E '^perf_cache_ms|^perf_fb=|^perf_raster_ms=|^P24_PERF_DONE' | sed -e 's/perf_cache_ms=[0-9.]*/perf_cache_ms=X/' -e 's/perf_raster_ms=[0-9.]*/perf_raster_ms=X/' || true)"
   elif [ "$n" = "oracle" ]; then
     host_out="$(timeout 30 bash "$t" 2>/dev/null | sed -n '/^ORACLE\|^date=\|^url=\|^data=\|^str=\|^json=\|^format=\|^regex=\|^pred=\|^archive=\|^combine=\|^uti=\|^oslog=\|^cg=\|^swiftui\|^render_hash=\|^appkit=\|^fmt=\|^ORACLE_DONE/p' || true)"

@@ -1474,15 +1474,17 @@ verifiable at every step.
 
 ### P23.2 ABI conformance against the Apple SDK surface (`tests/oracle/`)
 - `apple_surface.json.gz`: recorded public symbol graph of the Apple macOS 26
-  SDK for OSLog, UniformTypeIdentifiers, UserNotifications, Combine,
-  Observation, CoreGraphics, QuartzCore, Metal, CoreText (34,188 symbols).
+  SDK for Foundation + OSLog, UniformTypeIdentifiers, UserNotifications,
+  Combine, Observation, CoreGraphics, QuartzCore, Metal, CoreText
+  (36,420 symbols; Foundation's 16,367-symbol surface is included).
 - `conformance.py`: compares our modules' public symbol graphs with the Apple
   surface; normalizes whitespace/`final`/`@Sendable`/`@NSCopying`/default
   arguments/argument internal names/`let` vs `var`/trailing `where` clauses;
   reports per-module coverage and drift list; regression gate against
   `conformance_baseline.json` (new or changed drifts fail; `DW_ORACLE_REGEN=1`
-  rewrites the baseline). Current: common=1747, coverage=8.7% of the recorded
-  Apple surface, 502 recorded drifts (known gaps), 0 new drifts.
+  rewrites the baseline). Current: common=2409, coverage=6.6% of the recorded
+  Apple surface (Foundation included), 804 recorded drifts (known gaps), 0 new
+  drifts.
 - `symleak.py`: symbol-leak gate — every dylib's global exports must be Apple
   metadata/API (`_$s`, `_OBJC_*`, `_NS*`, `_CF*`, `_CG*`, ...) or a documented
   private bridge (`_dw*`/`dw*`). Current: 22,552 exports, 0 leaks.
@@ -1505,11 +1507,45 @@ verifiable at every step.
   random byte flips) → no crash/panic/hang, valid image still runs →
   `PHASE23_FUZZ_PASS`.
 
-### P23.4 Tests (DONE)
-- Host: 69/69. `EASYOS_TESTS=1`: 72/72 (matrix 52/52 incl. `oracle`,
-  ring3 PASS, desktop_fb PASS). `oracle/run.sh` → `PHASE23_ORACLE_PASS`.
+### P23.4 SwiftUI/Foundation app corpus (`tests/corpus/`)
+- 20 macOS-style apps (`canvas`, `combine`, `counter`, `form`, `foundation`,
+  `geometry`, `gradient`, `grid`, `groupbox`, `labels`, `list`, `logging`,
+  `menu`, `modifiers`, `nav`, `picker`, `scroll`, `shapes`, `tabs`, `uti`),
+  each with a portable `ContentView.swift` (pure SwiftUI/Foundation/Combine/
+  OSLog/UTI source) plus a darwulator `main.swift` harness.
+- `tests/corpus/run.sh`: (1) every app's portable source typechecks against
+  the Apple macOS 26 SDK (`-typecheck`, L1 source portability); (2) compiles
+  and links against darwulator's modules and runs on the host; stdout
+  (`texts`/`ops`/render hash/`checks()`) matches a recorded `golden.txt`;
+  `DW_CORPUS_REGEN=1` rewrites goldens. Emits `PHASE23_CORPUS_PASS`.
+- easyos `matrix.sh corpus` copies the 20 built Mach-Os into the guest rootfs
+  and runs them all inside one real QEMU boot; guest output matches the host
+  goldens for every app.
+
+### P23.5 SwiftUI public-API de-duplication (source-compat fix)
+- Removed duplicate/ambiguous SwiftUI overloads (redundant
+  `frame(width:height:)`, `shadow(radius:)`, `clipShape(_:)`,
+  `StateObject.init(wrappedValue:)`, duplicated `ScrollView` initializer),
+  added `Link(destination: URL)` initializers. All SwiftUI-linked test
+  Mach-Os and the ABI baseline were rebuilt (20,138 symbols).
+
+### P23.6 easyos kernel task-slot leak fix (easy-os-kernel)
+- `alloc_task_slot_locked` and `reclaim_dead` only recycled DEAD task slots
+  with `cr3 != 0`. After `destroy_proc_space` deleted the VSpace,
+  `detach_vspace` zeroed `cr3`, so every exited process leaked a slot in the
+  fixed `MAX_TASKS` table; after ~59 processes the next `fork`/`exec` failed
+  (`Cannot fork` in the guest). Both reclaim paths now also recycle
+  `cr3 == 0` DEAD slots (skipping `free_user_space` for them). With this fix
+  the full 54-test easyos matrix (including the 20-app corpus) passes in one
+  QEMU boot.
+
+### P23.7 Tests (DONE)
+- Host: 71/71 (incl. `oracle`, `corpus`). `EASYOS_TESTS=1`: 74/74 (matrix
+  54/54 incl. `oracle`, `perf`, `corpus`, ring3 PASS, desktop_fb PASS).
+  `oracle/run.sh` → `PHASE23_ORACLE_PASS`; `corpus/run.sh` →
+  `PHASE23_CORPUS_PASS`.
 - `matrix.sh oracle`: guest runs the same oracle app; output matches the host
-  golden lines byte-for-byte.
+  golden lines byte-for-byte. `matrix.sh corpus`: 20/20 app outputs match.
 
 ### P23 remaining
 - The Apple surface snapshot covers 9 modules (SwiftUI's 408 MB symbol graph
@@ -1581,8 +1617,10 @@ verifiable at every step.
   framebuffer dirty-rect swap, ObjC live count, zombie message, Swift
   assertion diagnostic (host + easyos `matrix.sh perf`, timings normalized
   for guest/host comparison).
-- Host: 70/70. `EASYOS_TESTS=1`: 73/73 (matrix 53/53 incl. `perf`,
-  ring3 PASS, desktop_fb PASS). ABI baseline regenerated (20364 symbols).
+- Host: 71/71. `EASYOS_TESTS=1`: 74/74 (matrix 54/54 incl. `perf`,
+  ring3 PASS, desktop_fb PASS). ABI baseline regenerated (20138 symbols).
+- `matrix.sh` QEMU guest memory 512M → 1024M and default QEMU timeout 600s →
+  1800s so the full 54-test boot (20-app corpus included) completes reliably.
 
 ### P24 remaining
 - Performance numbers are host-only (easyos guest timings differ and are not
