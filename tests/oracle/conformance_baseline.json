@@ -1329,6 +1329,1216 @@
    "static var right: CTTextAlignment"
   ]
  },
+ "Foundation": {
+  "CachedURLResponse": [
+   "class CachedURLResponse",
+   "struct CachedURLResponse"
+  ],
+  "CachedURLResponse.init(response:data:)": [
+   "init(response: URLResponse, data: Data)",
+   "init(response: NSURLResponse, data: Data)"
+  ],
+  "CachedURLResponse.response": [
+   "var response: URLResponse",
+   "var response: NSURLResponse"
+  ],
+  "CachedURLResponse.storagePolicy": [
+   "var storagePolicy: URLCache.StoragePolicy",
+   "var storagePolicy: Int"
+  ],
+  "CachedURLResponse.userInfo": [
+   "var userInfo: [AnyHashable : Any]?",
+   "var userInfo: [AnyHashable : Any]"
+  ],
+  "Calendar.component(_:from:)": [
+   "func component(component: Calendar.Component, from date: Date) -> Int",
+   "func component(comp: Calendar.Component, from date: Date) -> Int"
+  ],
+  "Calendar.date(from:)": [
+   "func date(components: DateComponents) -> Date?",
+   "func date(comps: Calendar.DateComponents) -> Date?"
+  ],
+  "Calendar.dateComponents(_:from:)": [
+   "func dateComponents(components: Set<Calendar.Component>, from date: Date) -> DateComponents",
+   "func dateComponents(comps: Set<Calendar.Component>, from date: Date) -> Calendar.DateComponents"
+  ],
+  "Calendar.dateComponents(in:from:)": [
+   "func dateComponents(timeZone: TimeZone, from date: Date) -> DateComponents",
+   "func dateComponents(timeZone: TimeZone, from date: Date) -> Calendar.DateComponents"
+  ],
+  "Calendar.dateInterval(of:for:)": [
+   "func dateInterval(component: Calendar.Component, for date: Date) -> DateInterval?",
+   "func dateInterval(comps: Set<Calendar.Component>, for date: Date) -> (start: Date, duration: Double)?"
+  ],
+  "Calendar.identifier": [
+   "var identifier: Calendar.Identifier",
+   "var identifier: String"
+  ],
+  "Calendar.init(identifier:)": [
+   "init(identifier: Calendar.Identifier)",
+   "init(identifier: String)"
+  ],
+  "Calendar.isDate(_:inSameDayAs:)": [
+   "func isDate(date1: Date, inSameDayAs date2: Date) -> Bool",
+   "func isDate(a: Date, inSameDayAs b: Date) -> Bool"
+  ],
+  "Data": [
+   "@frozen struct Data",
+   "struct Data"
+  ],
+  "Data.==(_:_:)": [
+   "static func, d2: Data) -> Bool",
+   "static func, b: Data) -> Bool"
+  ],
+  "Data.append(_:)": [
+   "mutating func append<SourceType>(buffer: UnsafeBufferPointer<SourceType>)",
+   "mutating func append(other: Data)"
+  ],
+  "Data.append(contentsOf:)": [
+   "mutating func append<S>(elements: S)",
+   "mutating func append(bytes: [UInt8])"
+  ],
+  "Data.base64EncodedString(options:)": [
+   "func base64EncodedString(options: Data.Base64EncodingOptions) -> String",
+   "func base64EncodedString(options: Int) -> String"
+  ],
+  "Data.endIndex": [
+   "var endIndex: Data.Index",
+   "var endIndex: Int"
+  ],
+  "Data.init(_:)": [
+   "init<S>(elements: S)",
+   "init(bytes: [UInt8])"
+  ],
+  "Data.init(base64Encoded:options:)": [
+   "init?(base64Data: Data, options: Data.Base64DecodingOptions)",
+   "init?(string: String, options: Int)"
+  ],
+  "Data.startIndex": [
+   "var startIndex: Data.Index",
+   "var startIndex: Int"
+  ],
+  "Data.subdata(in:)": [
+   "func subdata(range: Range<Data.Index>) -> Data",
+   "func subdata(range: Range<Int>) -> Data"
+  ],
+  "Data.subscript(_:)": [
+   "subscript<R>(rangeExpression: R) -> Data",
+   "subscript(index: Int) -> UInt8"
+  ],
+  "Data.withUnsafeBytes(_:)": [
+   "func withUnsafeBytes<ResultType>(body: (UnsafeRawBufferPointer) throws -> ResultType) rethrows -> ResultType",
+   "func withUnsafeBytes<Result>(body: (UnsafeRawBufferPointer) throws -> Result) rethrows -> Result"
+  ],
+  "Date.+(_:_:)": [
+   "static func + (lhs: Date, rhs: Double) -> Date",
+   "static func + (a: Date, b: Double) -> Date"
+  ],
+  "Date.-(_:_:)": [
+   "static func - (lhs: Date, rhs: Double) -> Date",
+   "static func - (a: Date, b: Date) -> Double"
+  ],
+  "Date.<(_:_:)": [
+   "static func < (lhs: Date, rhs: Date) -> Bool",
+   "static func < (a: Date, b: Date) -> Bool"
+  ],
+  "Date.FormatStyle.DateStyle": [
+   "struct DateStyle",
+   "enum DateStyle"
+  ],
+  "Date.FormatStyle.DateStyle.abbreviated": [
+   "static var abbreviated: Date.FormatStyle.DateStyle",
+   "case abbreviated"
+  ],
+  "Date.FormatStyle.DateStyle.long": [
+   "static var long: Date.FormatStyle.DateStyle",
+   "case long"
+  ],
+  "Date.FormatStyle.DateStyle.numeric": [
+   "static var numeric: Date.FormatStyle.DateStyle",
+   "case numeric"
+  ],
+  "Date.FormatStyle.TimeStyle": [
+   "struct TimeStyle",
+   "enum TimeStyle"
+  ],
+  "Date.FormatStyle.format(_:)": [
+   "func format(value: Date) -> String",
+   "func format(d: Date) -> String"
+  ],
+  "Date.addTimeInterval(_:)": [
+   "mutating func addTimeInterval(timeInterval: Double)",
+   "mutating func addTimeInterval(t: Double)"
+  ],
+  "Date.addingTimeInterval(_:)": [
+   "func addingTimeInterval(timeInterval: Double) -> Date",
+   "func addingTimeInterval(t: Double) -> Date"
+  ],
+  "Date.formatted(_:)": [
+   "func formatted<F>(format: F) -> F.FormatOutput",
+   "func formatted(style: ISO8601DateFormatter) -> String"
+  ],
+  "Date.init(timeIntervalSinceReferenceDate:)": [
+   "init(ti: Double)",
+   "init(timeIntervalSinceReferenceDate: Double)"
+  ],
+  "Date.timeIntervalSince(_:)": [
+   "func timeIntervalSince(date: Date) -> TimeInterval",
+   "func timeIntervalSince(d: Date) -> Double"
+  ],
+  "DateComponents": [
+   "struct DateComponents",
+   "typealias DateComponents"
+  ],
+  "DateInterval.<(_:_:)": [
+   "static func < (lhs: DateInterval, rhs: DateInterval) -> Bool",
+   "static func < (a: DateInterval, b: DateInterval) -> Bool"
+  ],
+  "DateInterval.==(_:_:)": [
+   "static func, rhs: DateInterval) -> Bool",
+   "static func, b: DateInterval) -> Bool"
+  ],
+  "DateInterval.compare(_:)": [
+   "func compare(dateInterval: DateInterval) -> ComparisonResult",
+   "func compare(other: DateInterval) -> ComparisonResult"
+  ],
+  "DateInterval.intersection(with:)": [
+   "func intersection(dateInterval: DateInterval) -> DateInterval?",
+   "func intersection(other: DateInterval) -> DateInterval?"
+  ],
+  "DateInterval.intersects(_:)": [
+   "func intersects(dateInterval: DateInterval) -> Bool",
+   "func intersects(other: DateInterval) -> Bool"
+  ],
+  "FloatingPointFormatStyle": [
+   "struct FloatingPointFormatStyle<Value>",
+   "struct FloatingPointFormatStyle"
+  ],
+  "FloatingPointFormatStyle.Configuration": [
+   "typealias Configuration",
+   "struct Configuration"
+  ],
+  "FloatingPointFormatStyle.format(_:)": [
+   "func format(value: Value) -> String",
+   "func format(value: Double) -> String"
+  ],
+  "FloatingPointFormatStyle.grouping(_:)": [
+   "func grouping(group: FloatingPointFormatStyle<Value>.Configuration.Grouping) -> FloatingPointFormatStyle<Value>",
+   "func grouping(g: Bool) -> FloatingPointFormatStyle"
+  ],
+  "FloatingPointFormatStyle.locale(_:)": [
+   "func locale(locale: Locale) -> FloatingPointFormatStyle<Value>",
+   "func locale(l: Locale) -> FloatingPointFormatStyle"
+  ],
+  "FloatingPointFormatStyle.precision(_:)": [
+   "func precision(p: FloatingPointFormatStyle<Value>.Configuration.Precision) -> FloatingPointFormatStyle<Value>",
+   "func precision(p: FloatingPointFormatStyle.Configuration.Precision) -> FloatingPointFormatStyle"
+  ],
+  "ISO8601DateFormatter": [
+   "class ISO8601DateFormatter",
+   "@objc(ISO8601DateFormatter) class ISO8601DateFormatter"
+  ],
+  "ISO8601DateFormatter.date(from:)": [
+   "func date(string: String) -> Date?",
+   "func date(string: NSString) -> Date?"
+  ],
+  "ISO8601DateFormatter.init()": [
+   "init()",
+   "override init()"
+  ],
+  "IntegerFormatStyle": [
+   "struct IntegerFormatStyle<Value>",
+   "struct IntegerFormatStyle"
+  ],
+  "IntegerFormatStyle.format(_:)": [
+   "func format(value: Value) -> String",
+   "func format(value: Int64) -> String"
+  ],
+  "IntegerFormatStyle.grouping(_:)": [
+   "func grouping(group: IntegerFormatStyle<Value>.Configuration.Grouping) -> IntegerFormatStyle<Value>",
+   "func grouping(g: Bool) -> IntegerFormatStyle"
+  ],
+  "IntegerFormatStyle.locale(_:)": [
+   "func locale(locale: Locale) -> IntegerFormatStyle<Value>",
+   "func locale(l: Locale) -> IntegerFormatStyle"
+  ],
+  "JSONEncoder.OutputFormatting.init(rawValue:)": [
+   "init(rawValue: UInt)",
+   "init(rawValue: Int)"
+  ],
+  "JSONEncoder.OutputFormatting.rawValue": [
+   "let rawValue: UInt",
+   "let rawValue: Int"
+  ],
+  "NSAppleEventDescriptor.atIndex(_:)": [
+   "func atIndex(index: Int) -> NSAppleEventDescriptor?",
+   "func atIndex(i: Int) -> NSAppleEventDescriptor?"
+  ],
+  "NSAppleEventDescriptor.booleanValue": [
+   "var booleanValue: Bool",
+   "var booleanValue: Bool?"
+  ],
+  "NSAppleEventDescriptor.descriptorType": [
+   "var descriptorType: DescType",
+   "var descriptorType: NSAppleEventDescriptor.DescriptorType"
+  ],
+  "NSAppleEventManager.setEventHandler(_:andSelector:forEventClass:andEventID:)": [
+   "func setEventHandler(handler: Any, andSelector handleEventSelector: Selector, forEventClass eventClass: AEEventClass, andEventID eventID: AEEventID)",
+   "func setEventHandler(handler: NSObject, andSelector handleSelector: String, forEventClass eventClass: AEEventClass, andEventID eventID: AEEventID)"
+  ],
+  "NSAppleScript": [
+   "class NSAppleScript",
+   "@objc(NSAppleScript) class NSAppleScript"
+  ],
+  "NSAppleScript.executeAndReturnError(_:)": [
+   "func executeAndReturnError(errorInfo: AutoreleasingUnsafeMutablePointer<NSDictionary?>?) -> NSAppleEventDescriptor",
+   "func executeAndReturnError(error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSAppleEventDescriptor"
+  ],
+  "NSAppleScript.source": [
+   "var source: String?",
+   "let source: String"
+  ],
+  "NSArray": [
+   "class NSArray",
+   "@objc(NSArray) class NSArray"
+  ],
+  "NSArray.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSArray.object(at:)": [
+   "func object(index: Int) -> Any",
+   "func object(i: Int) -> NSObject!"
+  ],
+  "NSArray.objectEnumerator()": [
+   "func objectEnumerator() -> NSEnumerator",
+   "@objc func objectEnumerator() -> NSEnumerator"
+  ],
+  "NSArray.reverseObjectEnumerator()": [
+   "func reverseObjectEnumerator() -> NSEnumerator",
+   "@objc func reverseObjectEnumerator() -> NSEnumerator"
+  ],
+  "NSAttributedString": [
+   "class NSAttributedString",
+   "@objc(NSAttributedString) class NSAttributedString"
+  ],
+  "NSAttributedString.attribute(_:at:effectiveRange:)": [
+   "func attribute(attrName: NSAttributedString.Key, at location: Int, effectiveRange range: NSRangePointer?) -> Any?",
+   "func attribute(name: NSString, at i: Int, effectiveRange range: UnsafeMutablePointer<NSRange>?) -> NSObject?"
+  ],
+  "NSAttributedString.attributes(at:effectiveRange:)": [
+   "func attributes(location: Int, effectiveRange range: NSRangePointer?) -> [NSAttributedString.Key : Any]",
+   "func attributes(i: Int, effectiveRange range: UnsafeMutablePointer<NSRange>?) -> NSDictionary?"
+  ],
+  "NSAttributedString.init(string:)": [
+   "init(str: String)",
+   "init(string: String)"
+  ],
+  "NSAttributedString.init(string:attributes:)": [
+   "init(str: String, attributes attrs: [NSAttributedString.Key : Any]?)",
+   "init(string: String, attributes: NSDictionary?)"
+  ],
+  "NSCalendar": [
+   "class NSCalendar",
+   "@objc(NSCalendar) class NSCalendar"
+  ],
+  "NSCalendar.components(_:from:)": [
+   "func components(unitFlags: NSCalendar.Unit, from date: Date) -> DateComponents",
+   "@objc func components(unitFlags: UInt, from date: NSDate) -> NSDateComponents"
+  ],
+  "NSCalendar.date(from:)": [
+   "func date(comps: DateComponents) -> Date?",
+   "@objc func date(components: NSDateComponents) -> NSDate?"
+  ],
+  "NSCalendar.init(identifier:)": [
+   "init?(calendarIdentifierConstant: NSCalendar.Identifier)",
+   "init(identifier: String)"
+  ],
+  "NSCalendar.isDate(_:inSameDayAs:)": [
+   "func isDate(date1: Date, inSameDayAs date2: Date) -> Bool",
+   "@objc func isDate(a: NSDate, inSameDayAs b: NSDate) -> Int32"
+  ],
+  "NSCharacterSet": [
+   "class NSCharacterSet",
+   "@objc(NSCharacterSet) class NSCharacterSet"
+  ],
+  "NSComparisonPredicate": [
+   "class NSComparisonPredicate",
+   "@objc(NSComparisonPredicate) class NSComparisonPredicate"
+  ],
+  "NSComparisonPredicate.options": [
+   "var options: NSComparisonPredicate.Options",
+   "var options: Int"
+  ],
+  "NSCompoundPredicate": [
+   "class NSCompoundPredicate",
+   "@objc(NSCompoundPredicate) class NSCompoundPredicate"
+  ],
+  "NSCompoundPredicate.init(type:subpredicates:)": [
+   "init(type: NSCompoundPredicate.LogicalType, subpredicates: [NSPredicate])",
+   "init(type: Int, subpredicates: [NSPredicate])"
+  ],
+  "NSCompoundPredicate.subpredicates": [
+   "var subpredicates: [Any]",
+   "var subpredicates: [NSPredicate]"
+  ],
+  "NSCondition": [
+   "class NSCondition",
+   "@objc(NSCondition) class NSCondition"
+  ],
+  "NSCondition.broadcast()": [
+   "func broadcast()",
+   "@objc func broadcast()"
+  ],
+  "NSCondition.signal()": [
+   "func signal()",
+   "@objc func signal()"
+  ],
+  "NSCondition.wait()": [
+   "func wait()",
+   "@objc func wait() -> Int32"
+  ],
+  "NSData": [
+   "class NSData",
+   "@objc(NSData) class NSData"
+  ],
+  "NSData.init(base64EncodedString:options:)": [
+   "init?(base64String: String, options: NSData.Base64DecodingOptions)",
+   "@objc(initWithBase64EncodedString:options:) init?(s: NSString, options: Int)"
+  ],
+  "NSData.init(contentsOfFile:)": [
+   "init?(path: String)",
+   "@objc(initWithContentsOfFile:) init?(path: UnsafePointer<CChar>?)"
+  ],
+  "NSDate": [
+   "class NSDate",
+   "@objc(NSDate) class NSDate"
+  ],
+  "NSDate.compare(_:)": [
+   "func compare(other: Date) -> ComparisonResult",
+   "@objc func compare(other: NSDate) -> Int32"
+  ],
+  "NSDate.earlierDate(_:)": [
+   "func earlierDate(anotherDate: Date) -> Date",
+   "@objc func earlierDate(other: NSDate) -> NSDate"
+  ],
+  "NSDate.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSDate.init(timeIntervalSince1970:)": [
+   "init(secs: Double)",
+   "@objc init(v: Double)"
+  ],
+  "NSDate.laterDate(_:)": [
+   "func laterDate(anotherDate: Date) -> Date",
+   "@objc func laterDate(other: NSDate) -> NSDate"
+  ],
+  "NSDateComponents": [
+   "class NSDateComponents",
+   "@objc(NSDateComponents) class NSDateComponents"
+  ],
+  "NSDateComponents.day": [
+   "var day: Int",
+   "var day: Int?"
+  ],
+  "NSDateComponents.hour": [
+   "var hour: Int",
+   "var hour: Int?"
+  ],
+  "NSDateComponents.minute": [
+   "var minute: Int",
+   "var minute: Int?"
+  ],
+  "NSDateComponents.month": [
+   "var month: Int",
+   "var month: Int?"
+  ],
+  "NSDateComponents.second": [
+   "var second: Int",
+   "var second: Int?"
+  ],
+  "NSDateComponents.weekOfYear": [
+   "var weekOfYear: Int",
+   "var weekOfYear: Int?"
+  ],
+  "NSDateComponents.weekday": [
+   "var weekday: Int",
+   "var weekday: Int?"
+  ],
+  "NSDateComponents.year": [
+   "var year: Int",
+   "var year: Int?"
+  ],
+  "NSDecimalNumber": [
+   "class NSDecimalNumber",
+   "@objc(NSDecimalNumber) class NSDecimalNumber"
+  ],
+  "NSDictionary": [
+   "class NSDictionary",
+   "@objc(NSDictionary) class NSDictionary"
+  ],
+  "NSDictionary.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSDictionary.keyEnumerator()": [
+   "func keyEnumerator() -> NSEnumerator",
+   "@objc func keyEnumerator() -> NSEnumerator"
+  ],
+  "NSDictionary.object(forKey:)": [
+   "func object(aKey: Any) -> Any?",
+   "func object(key: NSString!) -> NSObject!"
+  ],
+  "NSEnumerator": [
+   "class NSEnumerator",
+   "@objc(NSEnumerator) class NSEnumerator"
+  ],
+  "NSEnumerator.nextObject()": [
+   "func nextObject() -> Any?",
+   "@objc func nextObject() -> NSObject?"
+  ],
+  "NSError": [
+   "class NSError",
+   "@objc(NSError) class NSError"
+  ],
+  "NSError.init(domain:code:userInfo:)": [
+   "init(domain: String, code: Int, userInfo dict: [String : Any]?)",
+   "@objc init(domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?)"
+  ],
+  "NSException": [
+   "class NSException",
+   "@objc(NSException) class NSException"
+  ],
+  "NSExpression": [
+   "class NSExpression",
+   "@objc(NSExpression) class NSExpression"
+  ],
+  "NSExpression.expressionType": [
+   "var expressionType: NSExpression.ExpressionType",
+   "var expressionType: NSExpressionType"
+  ],
+  "NSFileCoordinator": [
+   "class NSFileCoordinator",
+   "@objc(NSFileCoordinator) class NSFileCoordinator"
+  ],
+  "NSFileCoordinator.cancel()": [
+   "func cancel()",
+   "@objc func cancel()"
+  ],
+  "NSFileCoordinator.init(filePresenter:)": [
+   "init(filePresenterOrNil: (any NSFilePresenter)?)",
+   "@objc init(presenter: NSObject?)"
+  ],
+  "NSFilePresenter": [
+   "protocol NSFilePresenter : NSObjectProtocol",
+   "@objc protocol NSFilePresenter"
+  ],
+  "NSFilePresenter.presentedItemURL": [
+   "var presentedItemURL: URL?",
+   "var presentedItemURL: NSURL?"
+  ],
+  "NSIndexPath": [
+   "class NSIndexPath",
+   "@objc(NSIndexPath) class NSIndexPath"
+  ],
+  "NSIndexPath.init(index:)": [
+   "init(index: Int)",
+   "init!(i: Int)"
+  ],
+  "NSIndexSet": [
+   "class NSIndexSet",
+   "@objc(NSIndexSet) class NSIndexSet"
+  ],
+  "NSIndexSet.contains(_:)": [
+   "func contains(indexSet: IndexSet) -> Bool",
+   "func contains(i: Int) -> Bool"
+  ],
+  "NSIndexSet.init(index:)": [
+   "init(value: Int)",
+   "init!(i: Int)"
+  ],
+  "NSItemProvider": [
+   "class NSItemProvider",
+   "@objc(NSItemProvider) class NSItemProvider"
+  ],
+  "NSItemProvider.canLoadObject(ofClass:)": [
+   "func canLoadObject(aClass: any NSItemProviderReading.Type) -> Bool",
+   "@objc func canLoadObject(cls: AnyClass) -> Int32"
+  ],
+  "NSItemProvider.hasItemConformingToTypeIdentifier(_:)": [
+   "func hasItemConformingToTypeIdentifier(typeIdentifier: String) -> Bool",
+   "@objc func hasItemConformingToTypeIdentifier(type: NSString) -> Int32"
+  ],
+  "NSItemProvider.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSItemProvider.loadDataRepresentation(forTypeIdentifier:completionHandler:)": [
+   "func loadDataRepresentation(typeIdentifier: String, completionHandler: @escaping (Data?, (any Error)?) -> Void) -> Progress",
+   "@objc func loadDataRepresentation(type: NSString, completionHandler: @escaping (NSData?, NSError?) -> Void)"
+  ],
+  "NSItemProvider.loadObject(ofClass:completionHandler:)": [
+   "func loadObject(aClass: any NSItemProviderReading.Type, completionHandler: @escaping ((any NSItemProviderReading)?, (any Error)?) -> Void) -> Progress",
+   "func loadObject<T>(cls: T.Type, completionHandler: @escaping (T?, (any Error)?) -> Void)"
+  ],
+  "NSKeyedArchiver": [
+   "class NSKeyedArchiver",
+   "@objc(NSKeyedArchiver) class NSKeyedArchiver"
+  ],
+  "NSKeyedArchiver.archivedData(withRootObject:)": [
+   "class func archivedData(rootObject: Any) -> Data",
+   "class func archivedData(root: NSObject) -> NSData"
+  ],
+  "NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)": [
+   "class func archivedData(object: Any, requiringSecureCoding requiresSecureCoding: Bool) throws -> Data",
+   "@objc class func archivedData(root: NSObject, requiringSecureCoding: Int32) -> NSData"
+  ],
+  "NSKeyedArchiver.encode(_:forKey:)": [
+   "func encode(value: Double, forKey key: String)",
+   "func encode(obj: NSObject!, forKey key: NSString!)"
+  ],
+  "NSKeyedArchiver.finishEncoding()": [
+   "func finishEncoding()",
+   "@objc func finishEncoding()"
+  ],
+  "NSKeyedArchiver.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSKeyedArchiver.init(forWritingWith:)": [
+   "init(data: NSMutableData)",
+   "@objc(initForWritingWithMutableData:) init(data: NSData?)"
+  ],
+  "NSKeyedArchiver.requiresSecureCoding": [
+   "var requiresSecureCoding: Bool",
+   "var requiresSecureCoding: Int32"
+  ],
+  "NSKeyedArchiverDelegate": [
+   "protocol NSKeyedArchiverDelegate : NSObjectProtocol",
+   "protocol NSKeyedArchiverDelegate : AnyObject"
+  ],
+  "NSKeyedArchiverDelegate.archiver(_:didEncode:)": [
+   "optional func archiver(archiver: NSKeyedArchiver, didEncode object: Any?)",
+   "func archiver(archiver: NSKeyedArchiver, didEncode object: Any?)"
+  ],
+  "NSKeyedArchiverDelegate.archiver(_:willEncode:)": [
+   "optional func archiver(archiver: NSKeyedArchiver, willEncode object: Any) -> Any?",
+   "func archiver(archiver: NSKeyedArchiver, willEncode object: Any)"
+  ],
+  "NSKeyedArchiverDelegate.archiverDidFinish(_:)": [
+   "optional func archiverDidFinish(archiver: NSKeyedArchiver)",
+   "func archiverDidFinish(archiver: NSKeyedArchiver)"
+  ],
+  "NSKeyedArchiverDelegate.archiverWillFinish(_:)": [
+   "optional func archiverWillFinish(archiver: NSKeyedArchiver)",
+   "func archiverWillFinish(archiver: NSKeyedArchiver)"
+  ],
+  "NSKeyedUnarchiver": [
+   "class NSKeyedUnarchiver",
+   "@objc(NSKeyedUnarchiver) class NSKeyedUnarchiver"
+  ],
+  "NSKeyedUnarchiver.containsValue(forKey:)": [
+   "func containsValue(key: String) -> Bool",
+   "func containsValue(key: NSString) -> Int32"
+  ],
+  "NSKeyedUnarchiver.decodeObject(forKey:)": [
+   "func decodeObject(key: String) -> Any?",
+   "func decodeObject(key: NSString) -> NSObject?"
+  ],
+  "NSKeyedUnarchiver.init(forReadingWith:)": [
+   "init(data: Data)",
+   "@objc(initForReadingWithData:) init(data: NSData)"
+  ],
+  "NSKeyedUnarchiver.init(forReadingWithData:)": [
+   "init(data: Data)",
+   "init!(data: NSData!)"
+  ],
+  "NSKeyedUnarchiver.requiresSecureCoding": [
+   "var requiresSecureCoding: Bool",
+   "var requiresSecureCoding: Int32"
+  ],
+  "NSKeyedUnarchiver.unarchiveObject(with:)": [
+   "class func unarchiveObject(data: Data) -> Any?",
+   "class func unarchiveObject(data: NSData) -> NSObject?"
+  ],
+  "NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(_:)": [
+   "@nonobjc class func unarchiveTopLevelObjectWithData(data: Data) throws -> Any?",
+   "class func unarchiveTopLevelObjectWithData(data: NSData) -> NSObject?"
+  ],
+  "NSKeyedUnarchiverDelegate": [
+   "protocol NSKeyedUnarchiverDelegate : NSObjectProtocol",
+   "protocol NSKeyedUnarchiverDelegate : AnyObject"
+  ],
+  "NSKeyedUnarchiverDelegate.unarchiver(_:cannotDecodeObjectOfClassName:originalClasses:)": [
+   "optional func unarchiver(unarchiver: NSKeyedUnarchiver, cannotDecodeObjectOfClassName name: String, originalClasses classNames: [String]) -> AnyClass?",
+   "func unarchiver(unarchiver: NSKeyedUnarchiver, cannotDecodeObjectOfClassName name: String, originalClasses classNames: [String]) -> AnyClass?"
+  ],
+  "NSKeyedUnarchiverDelegate.unarchiver(_:didDecode:)": [
+   "optional func unarchiver(unarchiver: NSKeyedUnarchiver, didDecode object: Any?) -> Any?",
+   "func unarchiver(unarchiver: NSKeyedUnarchiver, didDecode object: Any?) -> Any?"
+  ],
+  "NSKeyedUnarchiverDelegate.unarchiverDidFinish(_:)": [
+   "optional func unarchiverDidFinish(unarchiver: NSKeyedUnarchiver)",
+   "func unarchiverDidFinish(unarchiver: NSKeyedUnarchiver)"
+  ],
+  "NSLocale": [
+   "class NSLocale",
+   "@objc(NSLocale) class NSLocale"
+  ],
+  "NSLocale.displayName(forKey:value:)": [
+   "func displayName(key: NSLocale.Key, value: Any) -> String?",
+   "@objc func displayName(key: NSString, value: NSString) -> NSString?"
+  ],
+  "NSLocale.init(localeIdentifier:)": [
+   "init(string: String)",
+   "init!(id: UnsafePointer<CChar>!)"
+  ],
+  "NSLock": [
+   "class NSLock",
+   "@objc(NSLock) class NSLock"
+  ],
+  "NSLog(_:_:)": [
+   "func NSLog(format: String, _ args: any CVarArg...)",
+   "func NSLog(format: String, _ args: Any...)"
+  ],
+  "NSMachPort": [
+   "class NSMachPort",
+   "@objc(NSMachPort) class NSMachPort"
+  ],
+  "NSMeasurement": [
+   "class NSMeasurement",
+   "@objc(NSMeasurement) class NSMeasurement"
+  ],
+  "NSMeasurement.adding(_:)": [
+   "func adding(measurement: Measurement<Unit>) -> Measurement<Unit>",
+   "func adding(m: NSMeasurement) -> NSMeasurement"
+  ],
+  "NSMeasurement.converting(to:)": [
+   "func converting(unit: Unit) -> Measurement<Unit>",
+   "func converting(other: NSUnit) -> NSMeasurement"
+  ],
+  "NSMeasurement.doubleValue": [
+   "var doubleValue: Double",
+   "let doubleValue: Double"
+  ],
+  "NSMeasurement.init(doubleValue:unit:)": [
+   "init(doubleValue: Double, unit: Unit)",
+   "init(doubleValue: Double, unit: NSUnit)"
+  ],
+  "NSMeasurement.subtracting(_:)": [
+   "func subtracting(measurement: Measurement<Unit>) -> Measurement<Unit>",
+   "func subtracting(m: NSMeasurement) -> NSMeasurement"
+  ],
+  "NSMeasurement.unit": [
+   "var unit: Unit",
+   "let unit: NSUnit"
+  ],
+  "NSMutableArray": [
+   "class NSMutableArray",
+   "@objc(NSMutableArray) class NSMutableArray"
+  ],
+  "NSMutableArray.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSMutableArray.removeAllObjects()": [
+   "func removeAllObjects()",
+   "@objc func removeAllObjects()"
+  ],
+  "NSMutableArray.removeLastObject()": [
+   "func removeLastObject()",
+   "@objc func removeLastObject()"
+  ],
+  "NSMutableArray.setArray(_:)": [
+   "func setArray(otherArray: [Any])",
+   "@objc func setArray(a: NSArray)"
+  ],
+  "NSMutableAttributedString": [
+   "class NSMutableAttributedString",
+   "@objc(NSMutableAttributedString) class NSMutableAttributedString"
+  ],
+  "NSMutableAttributedString.addAttribute(_:value:range:)": [
+   "func addAttribute(name: NSAttributedString.Key, value: Any, range: NSRange)",
+   "func addAttribute(name: NSString, value: NSObject, range: NSRange)"
+  ],
+  "NSMutableAttributedString.addAttributes(_:range:)": [
+   "func addAttributes(attrs: [NSAttributedString.Key : Any], range: NSRange)",
+   "func addAttributes(attrs: NSDictionary, range: NSRange)"
+  ],
+  "NSMutableAttributedString.append(_:)": [
+   "func append(attrString: NSAttributedString)",
+   "func append(other: NSAttributedString!)"
+  ],
+  "NSMutableAttributedString.removeAttribute(_:range:)": [
+   "func removeAttribute(name: NSAttributedString.Key, range: NSRange)",
+   "func removeAttribute(name: NSString, range: NSRange)"
+  ],
+  "NSMutableAttributedString.replaceCharacters(in:with:)": [
+   "func replaceCharacters(range: NSRange, with attrString: NSAttributedString)",
+   "func replaceCharacters(range: NSRange, with string: NSString)"
+  ],
+  "NSMutableAttributedString.setAttributes(_:range:)": [
+   "func setAttributes(attrs: [NSAttributedString.Key : Any]?, range: NSRange)",
+   "func setAttributes(attrs: NSDictionary?, range: NSRange)"
+  ],
+  "NSMutableData": [
+   "class NSMutableData",
+   "@objc(NSMutableData) class NSMutableData"
+  ],
+  "NSMutableData.setData(_:)": [
+   "func setData(data: Data)",
+   "@objc func setData(other: NSData)"
+  ],
+  "NSMutableDictionary": [
+   "class NSMutableDictionary",
+   "@objc(NSMutableDictionary) class NSMutableDictionary"
+  ],
+  "NSMutableDictionary.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSMutableDictionary.removeAllObjects()": [
+   "func removeAllObjects()",
+   "@objc func removeAllObjects()"
+  ],
+  "NSMutableDictionary.setDictionary(_:)": [
+   "func setDictionary(otherDictionary: [AnyHashable : Any])",
+   "@objc func setDictionary(other: NSDictionary)"
+  ],
+  "NSMutableIndexSet": [
+   "class NSMutableIndexSet",
+   "@objc(NSMutableIndexSet) class NSMutableIndexSet"
+  ],
+  "NSMutableIndexSet.add(_:)": [
+   "func add(value: Int)",
+   "func add(i: Int)"
+  ],
+  "NSMutableIndexSet.remove(_:)": [
+   "func remove(value: Int)",
+   "func remove(i: Int)"
+  ],
+  "NSMutableIndexSet.removeAllIndexes()": [
+   "func removeAllIndexes()",
+   "@objc func removeAllIndexes()"
+  ],
+  "NSMutableOrderedSet": [
+   "class NSMutableOrderedSet",
+   "@objc(NSMutableOrderedSet) class NSMutableOrderedSet"
+  ],
+  "NSMutableOrderedSet.add(_:)": [
+   "func add(object: Any)",
+   "func add(o: NSObject!)"
+  ],
+  "NSMutableOrderedSet.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSMutableOrderedSet.insert(_:at:)": [
+   "func insert(objects: [Any], at indexes: IndexSet)",
+   "func insert(o: NSObject!, at i: Int)"
+  ],
+  "NSMutableOrderedSet.remove(_:)": [
+   "func remove(object: Any)",
+   "func remove(o: NSObject!)"
+  ],
+  "NSMutableOrderedSet.removeAllObjects()": [
+   "func removeAllObjects()",
+   "@objc func removeAllObjects()"
+  ],
+  "NSMutableSet": [
+   "class NSMutableSet",
+   "@objc(NSMutableSet) class NSMutableSet"
+  ],
+  "NSMutableSet.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSMutableSet.removeAllObjects()": [
+   "func removeAllObjects()",
+   "@objc func removeAllObjects()"
+  ],
+  "NSMutableSet.setSet(_:)": [
+   "func setSet(otherSet: Set<AnyHashable>)",
+   "@objc func setSet(other: NSSet)"
+  ],
+  "NSMutableString": [
+   "class NSMutableString",
+   "@objc(NSMutableString) class NSMutableString"
+  ],
+  "NSMutableString.append(_:)": [
+   "func append(aString: String)",
+   "func append(other: NSString!)"
+  ],
+  "NSMutableString.setString(_:)": [
+   "func setString(aString: String)",
+   "@objc func setString(s: NSString)"
+  ],
+  "NSMutableURLRequest": [
+   "class NSMutableURLRequest",
+   "@objc(NSMutableURLRequest) class NSMutableURLRequest"
+  ],
+  "NSNotFound": [
+   "var NSNotFound: Int",
+   "let NSNotFound: Int"
+  ],
+  "NSNotification": [
+   "class NSNotification",
+   "@objc(NSNotification) class NSNotification"
+  ],
+  "NSNotification.init(name:object:userInfo:)": [
+   "init(name: NSNotification.Name, object: Any?, userInfo: [AnyHashable : Any]?)",
+   "@objc init(name: NSString, object: NSObject?, userInfo: NSDictionary?)"
+  ],
+  "NSNull": [
+   "class NSNull",
+   "@objc(NSNull) class NSNull"
+  ],
+  "NSNumber": [
+   "class NSNumber",
+   "@objc(NSNumber) class NSNumber"
+  ],
+  "NSNumber.compare(_:)": [
+   "func compare(otherNumber: NSNumber) -> ComparisonResult",
+   "@objc func compare(other: NSNumber) -> Int32"
+  ],
+  "NSNumber.init(bool:)": [
+   "init(value: Bool)",
+   "@objc init(value: Int32)"
+  ],
+  "NSNumber.init(double:)": [
+   "init(value: Double)",
+   "@objc init(value: Double)"
+  ],
+  "NSOrderedSet": [
+   "class NSOrderedSet",
+   "@objc(NSOrderedSet) class NSOrderedSet"
+  ],
+  "NSOrderedSet.contains(_:)": [
+   "func contains(object: Any) -> Bool",
+   "func contains(o: NSObject!) -> Bool"
+  ],
+  "NSOrderedSet.index(of:)": [
+   "func index(object: Any) -> Int",
+   "func index(o: NSObject!) -> Int"
+  ],
+  "NSOrderedSet.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSOrderedSet.init(array:)": [
+   "init(array: [Any])",
+   "init(array: [NSObject])"
+  ],
+  "NSOrderedSet.object(at:)": [
+   "func object(idx: Int) -> Any",
+   "func object(i: Int) -> NSObject!"
+  ],
+  "NSPredicate": [
+   "class NSPredicate",
+   "@objc(NSPredicate) class NSPredicate"
+  ],
+  "NSPredicate.evaluate(with:)": [
+   "func evaluate(object: Any?) -> Bool",
+   "func evaluate(o: NSObject!) -> Bool"
+  ],
+  "NSRange": [
+   "typealias NSRange",
+   "struct NSRange"
+  ],
+  "NSRecursiveLock": [
+   "class NSRecursiveLock",
+   "@objc(NSRecursiveLock) class NSRecursiveLock"
+  ],
+  "NSRegularExpression": [
+   "class NSRegularExpression",
+   "@objc(NSRegularExpression) class NSRegularExpression"
+  ],
+  "NSRegularExpression.escapedPattern(for:)": [
+   "class func escapedPattern(string: String) -> String",
+   "@objc class func escapedPattern(string: NSString) -> NSString"
+  ],
+  "NSRegularExpression.firstMatch(in:options:range:)": [
+   "func firstMatch(string: String, options: NSRegularExpression.MatchingOptions, range: NSRange) -> NSTextCheckingResult?",
+   "func firstMatch(s: NSString, options: UInt, range: NSRange) -> NSTextCheckingResult?"
+  ],
+  "NSRegularExpression.init(pattern:options:)": [
+   "init(pattern: String, options: NSRegularExpression.Options) throws",
+   "init(pattern: String, options: UInt)"
+  ],
+  "NSRegularExpression.matches(in:options:range:)": [
+   "func matches(string: String, options: NSRegularExpression.MatchingOptions, range: NSRange) -> [NSTextCheckingResult]",
+   "func matches(s: NSString, options: UInt, range: NSRange) -> NSArray"
+  ],
+  "NSRegularExpression.numberOfMatches(in:options:range:)": [
+   "func numberOfMatches(string: String, options: NSRegularExpression.MatchingOptions, range: NSRange) -> Int",
+   "func numberOfMatches(s: NSString, options: UInt, range: NSRange) -> Int"
+  ],
+  "NSRegularExpression.options": [
+   "var options: NSRegularExpression.Options",
+   "var options: UInt"
+  ],
+  "NSRegularExpression.replacementString(for:in:offset:template:)": [
+   "func replacementString(result: NSTextCheckingResult, in string: String, offset: Int, template templ: String) -> String",
+   "func replacementString(result: NSTextCheckingResult, in s: NSString, offset: Int, template: NSString) -> NSString"
+  ],
+  "NSRegularExpression.stringByReplacingMatches(in:options:range:withTemplate:)": [
+   "func stringByReplacingMatches(string: String, options: NSRegularExpression.MatchingOptions, range: NSRange, withTemplate templ: String) -> String",
+   "func stringByReplacingMatches(s: NSString, options: UInt, range: NSRange, withTemplate template: NSString) -> NSString"
+  ],
+  "NSSet": [
+   "class NSSet",
+   "@objc(NSSet) class NSSet"
+  ],
+  "NSSet.anyObject()": [
+   "func anyObject() -> Any?",
+   "@objc func anyObject() -> NSObject?"
+  ],
+  "NSSet.contains(_:)": [
+   "func contains(anObject: Any) -> Bool",
+   "@objc func contains(o: NSObject) -> Int32"
+  ],
+  "NSSet.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSSet.init(array:)": [
+   "init(array: [Any])",
+   "init!(a: NSArray!)"
+  ],
+  "NSSet.objectEnumerator()": [
+   "func objectEnumerator() -> NSEnumerator",
+   "@objc func objectEnumerator() -> NSEnumerator"
+  ],
+  "NSSortDescriptor": [
+   "class NSSortDescriptor",
+   "@objc(NSSortDescriptor) class NSSortDescriptor"
+  ],
+  "NSSortDescriptor.init(key:ascending:)": [
+   "init(key: String?, ascending: Bool)",
+   "@objc(initWithKey:ascending:) init(key: NSString, ascending: Bool)"
+  ],
+  "NSString": [
+   "class NSString",
+   "@objc(NSString) class NSString"
+  ],
+  "NSString.caseInsensitiveCompare(_:)": [
+   "func caseInsensitiveCompare(string: String) -> ComparisonResult",
+   "@objc func caseInsensitiveCompare(other: NSString) -> Int32"
+  ],
+  "NSString.compare(_:)": [
+   "func compare(string: String) -> ComparisonResult",
+   "@objc func compare(other: NSString) -> Int32"
+  ],
+  "NSString.compare(_:options:)": [
+   "func compare(string: String, options mask: NSString.CompareOptions) -> ComparisonResult",
+   "@objc(compare:options:) func compare(other: NSString, options: Int) -> Int32"
+  ],
+  "NSString.hasPrefix(_:)": [
+   "func hasPrefix(str: String) -> Bool",
+   "@objc func hasPrefix(p: NSString) -> Int32"
+  ],
+  "NSString.hasSuffix(_:)": [
+   "func hasSuffix(str: String) -> Bool",
+   "@objc func hasSuffix(p: NSString) -> Int32"
+  ],
+  "NSString.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSString.init(UTF8String:)": [
+   "init?(nullTerminatedCString: UnsafePointer<CChar>)",
+   "init!(s: UnsafePointer<CChar>!)"
+  ],
+  "NSString.init(data:encoding:)": [
+   "init?(data: Data, encoding: UInt)",
+   "@objc(initWithData:encoding:) init?(data: NSData, encoding: Int)"
+  ],
+  "NSString.init(format:_:)": [
+   "init(format: NSString, _ args: any CVarArg...)",
+   "init(format: String, _ args: Any...)"
+  ],
+  "NSString.init(utf8String:)": [
+   "init?(nullTerminatedCString: UnsafePointer<CChar>)",
+   "@objc(initWithUTF8String:) init(utf8String: UnsafePointer<CChar>?)"
+  ],
+  "NSString.localizedCaseInsensitiveCompare(_:)": [
+   "func localizedCaseInsensitiveCompare(string: String) -> ComparisonResult",
+   "@objc func localizedCaseInsensitiveCompare(other: NSString) -> Int32"
+  ],
+  "NSString.localizedCompare(_:)": [
+   "func localizedCompare(string: String) -> ComparisonResult",
+   "@objc func localizedCompare(other: NSString) -> Int32"
+  ],
+  "NSString.replacingOccurrences(of:with:)": [
+   "func replacingOccurrences(target: String, with replacement: String) -> String",
+   "@objc func replacingOccurrences(target: NSString, with replacement: NSString) -> NSString"
+  ],
+  "NSTextCheckingResult": [
+   "class NSTextCheckingResult",
+   "@objc(NSTextCheckingResult) class NSTextCheckingResult"
+  ],
+  "NSTextCheckingResult.range(at:)": [
+   "func range(idx: Int) -> NSRange",
+   "func range(i: Int) -> NSRange"
+  ],
+  "NSTimeZone": [
+   "class NSTimeZone",
+   "@objc(NSTimeZone) class NSTimeZone"
+  ],
+  "NSTimeZone.abbreviation(for:)": [
+   "func abbreviation(aDate: Date) -> String?",
+   "@objc(abbreviationForDate:) func abbreviation(date: NSDate) -> NSString"
+  ],
+  "NSTimeZone.init(name:)": [
+   "init?(tzName: String)",
+   "init(name: String)"
+  ],
+  "NSTimeZone.secondsFromGMT(for:)": [
+   "func secondsFromGMT(aDate: Date) -> Int",
+   "@objc(secondsFromGMTForDate:) func secondsFromGMT(date: NSDate) -> Int"
+  ],
+  "NSURL": [
+   "class NSURL",
+   "@objc(NSURL) class NSURL"
+  ],
+  "NSURL.appendingPathComponent(_:)": [
+   "func appendingPathComponent(pathComponent: String) -> URL?",
+   "@objc func appendingPathComponent(comp: UnsafePointer<CChar>?) -> NSURL"
+  ],
+  "NSURL.init(string:)": [
+   "init?(URLString: String)",
+   "init?(string: String)"
+  ],
+  "NSURL.init(string:relativeTo:)": [
+   "init?(URLString: String, relativeTo baseURL: URL?)",
+   "init?(string: String, relativeTo base: NSURL?)"
+  ],
+  "NSURLComponents.init(string:)": [
+   "init?(URLString: String)",
+   "init!(s: NSString!)"
+  ],
+  "NSURLQueryItem.init(name:value:)": [
+   "init(name: String, value: String?)",
+   "init!(name: NSString!, value: NSString!)"
+  ],
+  "NSURLRequest": [
+   "class NSURLRequest",
+   "@objc(NSURLRequest) class NSURLRequest"
+  ],
+  "NSURLRequest.init(URL:)": [
+   "init(URL: URL)",
+   "init!(url: NSURL!)"
+  ],
+  "NSURLRequest.init(url:)": [
+   "init(URL: URL)",
+   "@objc(initWithURL:) init(url: NSURL?)"
+  ],
+  "NSURLRequest.init(url:cachePolicy:timeoutInterval:)": [
+   "init(URL: URL, cachePolicy: NSURLRequest.CachePolicy, timeoutInterval: Double)",
+   "@objc(initWithURL:cachePolicy:timeoutInterval:) init(url: NSURL?, cachePolicy: Int, timeoutInterval: Double)"
+  ],
+  "NSUUID": [
+   "class NSUUID",
+   "@objc(NSUUID) class NSUUID"
+  ],
+  "NSUUID.getBytes(_:)": [
+   "func getBytes(uuid: UnsafeMutablePointer<UInt8>)",
+   "@objc func getBytes(out: UnsafeMutablePointer<UInt8>?) -> Int32"
+  ],
+  "NSUUID.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSUUID.init(uuidBytes:)": [
+   "init(bytes: UnsafePointer<UInt8>?)",
+   "init(uuidBytes: [UInt8])"
+  ],
+  "NSUUID.init(uuidString:)": [
+   "init?(string: String)",
+   "@objc(initWithUUIDString:) init?(s: NSString?)"
+  ],
+  "NSUserActivity": [
+   "class NSUserActivity",
+   "@objc(NSUserActivity) class NSUserActivity"
+  ],
+  "NSUserActivity.activityType": [
+   "var activityType: String",
+   "let activityType: String"
+  ],
+  "NSUserActivity.addUserInfoEntries(from:)": [
+   "func addUserInfoEntries(otherDictionary: [AnyHashable : Any])",
+   "func addUserInfoEntries(other: [String : Any])"
+  ],
+  "NSUserActivity.delegate": [
+   "weak var delegate: (any NSUserActivityDelegate)?",
+   "var delegate: AnyObject?"
+  ],
+  "NSUserActivity.keywords": [
+   "var keywords: Set<String>",
+   "var keywords: [String]"
+  ],
+  "NSUserActivity.userInfo": [
+   "var userInfo: [AnyHashable : Any]?",
+   "var userInfo: [String : Any]"
+  ],
+  "NSValue": [
+   "class NSValue",
+   "@objc(NSValue) class NSValue"
+  ],
+  "Process": [
+   "class Process",
+   "typealias Process"
+  ],
+  "PropertyListEncoder.encode(_:)": [
+   "func encode<Value>(value: Value) throws -> Data",
+   "func encode<T>(value: T) throws -> Data"
+  ],
+  "PropertyListEncoder.outputFormat": [
+   "var outputFormat: PropertyListDecoder.PropertyListFormat",
+   "var outputFormat: PropertyListEncoder.OutputFormat"
+  ],
+  "TimeZone.init(secondsFromGMT:)": [
+   "init?(seconds: Int)",
+   "init(secondsFromGMT: Int)"
+  ],
+  "URL.==(_:_:)": [
+   "static func, rhs: URL) -> Bool",
+   "static func, b: URL) -> Bool"
+  ],
+  "URL.appendingPathComponent(_:)": [
+   "func appendingPathComponent(pathComponent: String) -> URL",
+   "func appendingPathComponent(c: String) -> URL"
+  ],
+  "URL.appendingPathComponent(_:isDirectory:)": [
+   "func appendingPathComponent(pathComponent: String, isDirectory: Bool) -> URL",
+   "func appendingPathComponent(c: String, isDirectory: Bool) -> URL"
+  ],
+  "URL.appendingPathExtension(_:)": [
+   "func appendingPathExtension(pathExtension: String) -> URL",
+   "func appendingPathExtension(ext: String) -> URL"
+  ],
+  "URL.init(_:)": [
+   "init?(path: FilePath)",
+   "init(ns: NSURL)"
+  ],
+  "URL.init(string:relativeTo:)": [
+   "init?(string: String, relativeTo url: URL?)",
+   "init?(string: String, relativeTo base: URL?)"
+  ],
+  "URL.standardized": [
+   "var standardized: URL",
+   "var standardized: URL?"
+  ],
+  "UUID.==(_:_:)": [
+   "static func, rhs: UUID) -> Bool",
+   "static func, b: UUID) -> Bool"
+  ],
+  "UUID.uuid": [
+   "var uuid: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)",
+   "var uuid: [UInt8]"
+  ]
+ },
  "Metal": {
   "MTLBlitCommandEncoder": [
    "protocol MTLBlitCommandEncoder : MTLCommandEncoder",

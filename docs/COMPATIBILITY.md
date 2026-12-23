@@ -84,8 +84,8 @@ comparison, see `tests/oracle/conformance.py`).
 
 ## 6. Known gaps (honest status)
 
-- Apple SDK surface coverage measured by `tests/oracle/conformance.py`: 1747
-  common symbols of 20,053 recorded (8.7%); 502 recorded declaration drifts
+- Apple SDK surface coverage measured by `tests/oracle/conformance.py`: 2409
+  common symbols of 36,420 recorded (6.6%, Foundation added); 804 recorded declaration drifts
   (let vs var, struct vs enum, optionality, raw types, convenience inits).
   SwiftUI and Foundation full symbol graphs are not yet compared.
 - No live macOS oracle: golden fixtures were produced by our runtime; the

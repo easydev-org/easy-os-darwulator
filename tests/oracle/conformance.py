@@ -26,7 +26,7 @@ SYM_DIR = os.path.join(ROOT, "tests", "abi", "symbolgraphs")
 APPLE = os.path.join(HERE, "apple_surface.json.gz")
 BASELINE = os.path.join(HERE, "conformance_baseline.json")
 
-MODULES = ["OSLog", "UniformTypeIdentifiers", "UserNotifications", "Combine",
+MODULES = ["Foundation", "OSLog", "UniformTypeIdentifiers", "UserNotifications", "Combine",
            "Observation", "CoreGraphics", "QuartzCore", "Metal", "CoreText"]
 
 
