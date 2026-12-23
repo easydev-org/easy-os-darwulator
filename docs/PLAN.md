@@ -1939,3 +1939,42 @@ P25（工具+VM）→ P26（SwiftUI 最小子集 L2）→ P27（宽面覆盖）�
   renderer 承担（不能保证 Apple 内部图算法逐位一致，只保证可见渲染结果一致）。
 - 无 Apple 源码/私有头文件：字段名/类型以 `.swiftinterface` 为准；`package`
   /`internal` 类型按 interface 中出现的 `@usableFromInline` 声明镜像。
+
+## P30 — 迁移到 sel4-align 新内核（issue easy-os-darwulator#1，进行中）
+
+目标：把 darwulator 的 easyos 后端从旧 easyos 扩展 ABI 迁到
+`easy-os-kernel` 分支 `sel4-align`（seL4 ABI，`easyrt` 已合并进 kernel，
+旧 `easy-os-easyrt` 已删）以及 `easy-os-servers` 的 `easy-svc` + 共享 core
+servers（init / vfsd / fs-image / console / timer / virtio-*）。
+
+### 已完成（host 侧）
+- 删除仓库内 vendored 的旧 `crates/easyrt`（旧 `ClientSession`/`SharedBuffer`/
+  `create_endpoint`/`vspace_create`/`spawn_*` ABI）。
+- `crates/darwinserver/Cargo.toml` 改为 git 依赖：
+  `easyrt`（easy-os-kernel@sel4-align）+ `easy-svc`（easy-os-servers@sel4-align）。
+- `crates/darwinserver/src/vmm.rs` 重写为 seL4 ABI：`Untyped_Retype(OT_X86_4K)`
+  + `Page_Map` + `TCB_Configure/WriteRegisters/Resume`；base-linux mock 下用匿名
+  映射（其 CSpace/映射表只支持 1024/256 项，装不下 1000+ 页的 Mach-O）。
+- `crates/darwinserver/src/fsproto.rs` 对齐 `easy-svc::fs` 线协议
+  （`EasyrtImageSrv: easy_svc::Server`、`LocalImageTransport`、`EasyrtFsTransport`
+  走 seL4 `Call` + extra cap 数据帧）；main.rs 用 `serve_image`/`easy_svc` session。
+- 验证：host `darwinserver --selftest` → `PHASE1_DARWINSERVER_PASS`
+  （fsclient 走 easy-svc handler；dyld 通过 easyrt Vmm：libs=9, mapped_pages=4070）；
+  host `tests/run_all.sh` 73/73。
+
+### 已完成（easyos 侧最小验证）
+- `tests/easyos_qemu/sel4_smoke.rs`：freestanding seL4 ABI root task
+  （读 bootinfo → Untyped_Retype 4K Frame → X86_Page_Map → 写读校验 → log）。
+- `tests/easyos_qemu/run_sel4_abi.sh`：用 `easy-os-kernel/sel4-align` 构建
+  `easyrt` + `kernel.elf`，QEMU microvm/KVM 启动，校验
+  `seL4 root task boot` + `[sel4_smoke] OK` + `[tag] a00100`
+  → `PHASE30_SEL4_ABI_EASYOS_PASS`（已接入 run_all.sh 的 EASYOS_TESTS 段）。
+
+### 剩余（未完成，honest status）
+- `tests/easyos_qemu/{run.sh,matrix.sh,run_ring3.sh,run_desktop_fb.sh,
+  run_display.sh,run_fb.sh,run_input_fb.sh}` 与 `ring3_darwinserver.rs` /
+  `ring3_launch.rs` 仍依赖旧 ABI（`easy-os-easyrt`、`imagefs_rs`、
+  `spawn_suspended_chunks`/`build_startup_page`/`cap_copy_named`），需要改为
+  `easy-svc` manifest + `init` 启动共享 `fs-image`/`console`/`timer`/`virtio-gpu`
+  服务器 + seL4 fault-endpoint 派发 guest Darwin syscall。
+- `tests/easyos_qemu/embed/*` 启动器改 `easy-svc::manifest` 格式。
