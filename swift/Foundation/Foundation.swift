@@ -2515,19 +2515,56 @@ public class NSBundle: NSObject {
         super.init()
     }
     @objc public class func mainBundle() -> NSBundle { return _main! }
-    @objc public func bundlePath() -> UnsafePointer<CChar>? { return path }
-    @objc public func resourcePath() -> UnsafePointer<CChar>? { return path }
+    @objc public func bundlePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_rootPath)!) }
+    @objc public func resourcePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_resourcesPath)!) }
     @objc public func pathForResource(_ name: NSString) -> UnsafePointer<CChar>? {
-        let p = String(cString: path) + "/" + String(cString: name.utf8String()!)
+        let p = _resourcesPath + "/" + String(cString: name.utf8String()!)
         return UnsafePointer(dw_strdup(p)!)
     }
     @objc(pathForResource:ofType:)
     public func pathForResource(_ name: NSString, ofType ext: NSString?) -> UnsafePointer<CChar>? {
-        let base = String(cString: path) + "/" + String(cString: name.utf8String()!)
-        var full = base
-        if let ext, let e = ext.utf8String() { full += "." + String(cString: e) }
-        if full.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(full)!) }
+        let nm = String(cString: name.utf8String()!)
+        var suffix = nm
+        if let ext, let e = ext.utf8String() { suffix += "." + String(cString: e) }
+        for base in [_resourcesPath, _rootPath, _contentsPath] {
+            let full = base + "/" + suffix
+            if full.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(full)!) }
+        }
         return nil
+    }
+}
+
+// P21: .app bundle layout helpers (kept in an extension so the NSBundle class
+// vtable layout stays ABI-compatible with prebuilt binaries).
+extension NSBundle {
+    public convenience init(path: String) {
+        self.init(path: path.withCString { UnsafePointer(dw_strdup($0)!) })
+    }
+    /// Bundle root: `.../Foo.app` for an app-bundle executable
+    /// (`.../Foo.app/Contents/MacOS/Foo`), else the configured path.
+    public var _rootPath: String {
+        let stored = String(cString: path)
+        if stored != "/" { return stored }
+        let exe = dw_argv(0).map { String(cString: $0) } ?? ""
+        if let r = exe.range(of: "/Contents/MacOS/") {
+            return String(exe[..<r.lowerBound])
+        }
+        return stored
+    }
+    public var _contentsPath: String { return _rootPath + "/Contents" }
+    public var _resourcesPath: String {
+        let r = _contentsPath + "/Resources"
+        if r.withCString({ dw_fs_exists($0) }) != 0 { return r }
+        return _rootPath
+    }
+    /// Path to the bundle Info.plist (Contents/Info.plist), if present.
+    public var _infoPlistPath: String? {
+        let p = _contentsPath + "/Info.plist"
+        return p.withCString({ dw_fs_exists($0) }) != 0 ? p : nil
+    }
+    public func _loadInfoPlist() -> NSDictionary? {
+        guard let p = _infoPlistPath, let d = NSData(contentsOfFile: p) else { return nil }
+        return NSPropertyListSerialization.propertyList(with: d, options: 0, format: nil, error: nil) as? NSDictionary
     }
 }
 
@@ -7938,9 +7975,11 @@ extension NSUserDefaults {
 
 extension NSBundle {
     @objc public func bundleIdentifier() -> NSString? {
+        if let b = _loadInfoPlist()?.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString { return b }
         return NSString(utf8String: "org.darwulator.bundle")
     }
     @objc public func infoDictionary() -> NSDictionary? {
+        if let d = _loadInfoPlist() { return d }
         let d = NSMutableDictionary()
         d.setObject(NSString(utf8String: "darwulator"), forKey: NSString(utf8String: "CFBundleName"))
         d.setObject(NSString(utf8String: "1.0"), forKey: NSString(utf8String: "CFBundleShortVersionString"))
@@ -8978,14 +9017,18 @@ extension NSBundle {
         return key
     }
     @objc public func bundleURL() -> NSURL {
-        return NSURL(filePath: path)
+        return NSURL(filePath: _rootPath)
     }
     @objc public func resourceURL() -> NSURL? {
-        return NSURL(filePath: path)
+        return NSURL(filePath: _resourcesPath)
     }
     @objc public func load() -> Int32 { return 1 }
     @objc public func isLoaded() -> Int32 { return 0 }
     @objc public func executablePath() -> UnsafePointer<CChar>? {
+        if let pl = _loadInfoPlist(), let e = pl.objectForKey(NSString(utf8String: "CFBundleExecutable")) as? NSString {
+            let p = _contentsPath + "/MacOS/" + String(cString: e.utf8String()!)
+            if p.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(p)!) }
+        }
         return dw_argv(0)
     }
 }

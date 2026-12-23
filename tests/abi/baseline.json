@@ -125,6 +125,14 @@
     "NSControl"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSCursor": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSCursor) class NSCursor",
+   "title": [
+    "NSCursor"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSDocument": {
    "access": "open",
    "kind": "swift.class",
@@ -148,6 +156,39 @@
    "sig": "@objc(NSDocumentController) class NSDocumentController",
    "title": [
     "NSDocumentController"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSDraggingInfo": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSDraggingInfo) class NSDraggingInfo",
+   "title": [
+    "NSDraggingInfo"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSDraggingItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSDraggingItem) class NSDraggingItem",
+   "title": [
+    "NSDraggingItem"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSDraggingSession": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSDraggingSession) class NSDraggingSession",
+   "title": [
+    "NSDraggingSession"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSDraggingSession(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSDraggingSession",
+    "init()"
    ]
   },
   "c:@M@AppKit@objc(cs)NSEvent": {
@@ -393,6 +434,14 @@
     "init()"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSRunningApplication": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSRunningApplication) class NSRunningApplication",
+   "title": [
+    "NSRunningApplication"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSSavePanel": {
    "access": "open",
    "kind": "swift.class",
@@ -408,6 +457,14 @@
    "title": [
     "NSSavePanel",
     "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSScreen": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSScreen) class NSScreen",
+   "title": [
+    "NSScreen"
    ]
   },
   "c:@M@AppKit@objc(cs)NSScrollView": {
@@ -846,6 +903,40 @@
    "sig": "override init()",
    "title": [
     "NSWindowController",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSWorkspace": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(NSWorkspace) class NSWorkspace",
+   "title": [
+    "NSWorkspace"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSWorkspace(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSWorkspace",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSWorkspaceOpenConfiguration": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class NSWorkspaceOpenConfiguration",
+   "title": [
+    "NSWorkspaceOpenConfiguration"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSWorkspaceOpenConfiguration(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
     "init()"
    ]
   },
@@ -2978,6 +3069,316 @@
     "isBezeled"
    ]
   },
+  "s:6AppKit11NSWorkspaceC09BundleP21A0V": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct BundleP21App",
+   "title": [
+    "NSWorkspace",
+    "BundleP21App"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC09BundleP21A0V10executable10Foundation3URLVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var executable: URL?",
+   "title": [
+    "NSWorkspace",
+    "BundleP21App",
+    "executable"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC09BundleP21A0V16bundleIdentifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bundleIdentifier: String",
+   "title": [
+    "NSWorkspace",
+    "BundleP21App",
+    "bundleIdentifier"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC09BundleP21A0V3url10Foundation3URLVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var url: URL",
+   "title": [
+    "NSWorkspace",
+    "BundleP21App",
+    "url"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC09BundleP21A0V4nameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var name: String",
+   "title": [
+    "NSWorkspace",
+    "BundleP21App",
+    "name"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC10bundleInfo2atAC09BundleP21A0V10Foundation3URLV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func bundleInfo(at url: URL) -> NSWorkspace.BundleP21App",
+   "title": [
+    "NSWorkspace",
+    "bundleInfo(at:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC10fileLabelsSaySSGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fileLabels: [String]",
+   "title": [
+    "NSWorkspace",
+    "fileLabels"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC10openedURLsSay10Foundation3URLVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var openedURLs: [URL] { get }",
+   "title": [
+    "NSWorkspace",
+    "openedURLs"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC10selectFile_02inE18ViewerRootedAtPathSbSSSg_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func selectFile(_ fullPath: String?, inFileViewerRootedAtPath rootFullPath: String) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "selectFile(_:inFileViewerRootedAtPath:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC12launchedURLsSay10Foundation3URLVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var launchedURLs: [URL] { get }",
+   "title": [
+    "NSWorkspace",
+    "launchedURLs"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC12recycledURLsSay10Foundation3URLVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var recycledURLs: [URL] { get }",
+   "title": [
+    "NSWorkspace",
+    "recycledURLs"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC14menuBarVisibleSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var menuBarVisible: Bool { get }",
+   "title": [
+    "NSWorkspace",
+    "menuBarVisible"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC15fileLabelColorsSayAA7NSColorCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fileLabelColors: [NSColor]",
+   "title": [
+    "NSWorkspace",
+    "fileLabelColors"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC15openApplication2at13configuration17completionHandlery10Foundation3URLV_AA0C17OpenConfigurationCyAA09NSRunningE0CSg_s5Error_pSgtcSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func openApplication(at url: URL, configuration: NSWorkspaceOpenConfiguration, completionHandler: ((NSRunningApplication?, (any Error)?) -> Void)?)",
+   "title": [
+    "NSWorkspace",
+    "openApplication(at:configuration:completionHandler:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC15sharedWorkspaceACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func sharedWorkspace() -> NSWorkspace",
+   "title": [
+    "NSWorkspace",
+    "sharedWorkspace()"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC17URLForApplication20withBundleIdentifier10Foundation3URLVSgSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func URLForApplication(withBundleIdentifier bundleIdentifier: String) -> URL?",
+   "title": [
+    "NSWorkspace",
+    "URLForApplication(withBundleIdentifier:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC17activeApplicationAA09NSRunningE0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var activeApplication: NSRunningApplication? { get }",
+   "title": [
+    "NSWorkspace",
+    "activeApplication"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC17launchApplication2at7options13configuration17completionHandlery10Foundation3URLV_SDySSypGAA0C17OpenConfigurationCSgyAA09NSRunningE0CSg_s5Error_pSgtcSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func launchApplication(at url: URL, options: [String : Any], configuration: NSWorkspaceOpenConfiguration?, completionHandler: ((NSRunningApplication?, (any Error)?) -> Void)?)",
+   "title": [
+    "NSWorkspace",
+    "launchApplication(at:options:configuration:completionHandler:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC17launchApplication2at7options13configurationAA09NSRunningE0CSg10Foundation3URLV_SiAA0C17OpenConfigurationCSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func launchApplication(at url: URL, options: Int, configuration: NSWorkspaceOpenConfiguration?) -> NSRunningApplication?",
+   "title": [
+    "NSWorkspace",
+    "launchApplication(at:options:configuration:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC17launchApplicationySbAA09NSRunningE0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func launchApplication(_ app: NSRunningApplication) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "launchApplication(_:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC18notificationCenter10Foundation014NSNotificationE0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var notificationCenter: NSNotificationCenter",
+   "title": [
+    "NSWorkspace",
+    "notificationCenter"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC19runningApplicationsSayAA20NSRunningApplicationCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var runningApplications: [NSRunningApplication] { get }",
+   "title": [
+    "NSWorkspace",
+    "runningApplications"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC20frontmostApplicationAA09NSRunningE0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var frontmostApplication: NSRunningApplication? { get }",
+   "title": [
+    "NSWorkspace",
+    "frontmostApplication"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC21unhideAllApplicationsyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func unhideAllApplications()",
+   "title": [
+    "NSWorkspace",
+    "unhideAllApplications()"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC23lastLaunchedApplicationAA09NSRunningF0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lastLaunchedApplication: NSRunningApplication? { get }",
+   "title": [
+    "NSWorkspace",
+    "lastLaunchedApplication"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC24menuBarOwningApplicationAA09NSRunningG0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var menuBarOwningApplication: NSRunningApplication? { get }",
+   "title": [
+    "NSWorkspace",
+    "menuBarOwningApplication"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC27activateFileViewerSelectingySbSay10Foundation3URLVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func activateFileViewerSelecting(_ fileURLs: [URL]) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "activateFileViewerSelecting(_:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC4hideyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hide()",
+   "title": [
+    "NSWorkspace",
+    "hide()"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC4open_7options13configuration17completionHandlery10Foundation3URLV_SDySSypGAA0C17OpenConfigurationCSgyAA20NSRunningApplicationCSg_s5Error_pSgtcSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func open(_ url: URL, options: [String : Any], configuration: NSWorkspaceOpenConfiguration?, completionHandler: ((NSRunningApplication?, (any Error)?) -> Void)?)",
+   "title": [
+    "NSWorkspace",
+    "open(_:options:configuration:completionHandler:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC4openySb10Foundation3URLVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func open(_ url: URL) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "open(_:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC6revealySb10Foundation3URLVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func reveal(_ url: URL) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "reveal(_:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC7recycleySbSay10Foundation3URLVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func recycle(_ urls: [URL]) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "recycle(_:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC8openFile_15withApplicationSbSS_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func openFile(_ fullPath: String, withApplication appName: String) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "openFile(_:withApplication:)"
+   ]
+  },
+  "s:6AppKit11NSWorkspaceC8openFileySbSSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func openFile(_ fullPath: String) -> Bool",
+   "title": [
+    "NSWorkspace",
+    "openFile(_:)"
+   ]
+  },
   "s:6AppKit12NSBezierPathC06bezierD0ACyFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -4978,6 +5379,168 @@
     "undoStack"
    ]
   },
+  "s:6AppKit14NSDraggingInfoC10pasteboard8location10sourceMask8sequence10validItemsAcA12NSPasteboardC_12CoreGraphics7CGPointVS3itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(pasteboard: NSPasteboard, location: CGPoint, sourceMask: Int = 1, sequence: Int = 1, validItems: Int = 1)",
+   "title": [
+    "NSDraggingInfo",
+    "init(pasteboard:location:sourceMask:sequence:validItems:)"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC12draggedTypesSaySSGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var draggedTypes: [String]",
+   "title": [
+    "NSDraggingInfo",
+    "draggedTypes"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC14draggingSourceyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var draggingSource: AnyObject?",
+   "title": [
+    "NSDraggingInfo",
+    "draggingSource"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC16draggingLocation12CoreGraphics7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let draggingLocation: CGPoint",
+   "title": [
+    "NSDraggingInfo",
+    "draggingLocation"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC17draggingFormationSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var draggingFormation: Int",
+   "title": [
+    "NSDraggingInfo",
+    "draggingFormation"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC18draggingPasteboardAA12NSPasteboardCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let draggingPasteboard: NSPasteboard",
+   "title": [
+    "NSDraggingInfo",
+    "draggingPasteboard"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC21animatesToDestinationSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var animatesToDestination: Bool",
+   "title": [
+    "NSDraggingInfo",
+    "animatesToDestination"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC22draggingSequenceNumberSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let draggingSequenceNumber: Int",
+   "title": [
+    "NSDraggingInfo",
+    "draggingSequenceNumber"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC22enumerateDraggingItems7options3for7classes13searchOptions5usingySDySSypG_AA6NSViewCSgSayyXlXpGAJyAA0C4ItemC_SiSpys5Int32VGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerateDraggingItems(options: [String : Any], for view: NSView?, classes: [AnyClass], searchOptions: [String : Any], using block: (NSDraggingItem, Int, UnsafeMutablePointer<Int32>) -> Void)",
+   "title": [
+    "NSDraggingInfo",
+    "enumerateDraggingItems(options:for:classes:searchOptions:using:)"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC22slidingImageComponentsSayypGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func slidingImageComponents() -> [Any]",
+   "title": [
+    "NSDraggingInfo",
+    "slidingImageComponents()"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC25numberOfValidItemsForDropSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let numberOfValidItemsForDrop: Int",
+   "title": [
+    "NSDraggingInfo",
+    "numberOfValidItemsForDrop"
+   ]
+  },
+  "s:6AppKit14NSDraggingInfoC27draggingSourceOperationMaskSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let draggingSourceOperationMask: Int",
+   "title": [
+    "NSDraggingInfo",
+    "draggingSourceOperationMask"
+   ]
+  },
+  "s:6AppKit14NSDraggingItemC13draggingFrame12CoreGraphics6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var draggingFrame: CGRect",
+   "title": [
+    "NSDraggingItem",
+    "draggingFrame"
+   ]
+  },
+  "s:6AppKit14NSDraggingItemC16pasteboardWriterACyXlSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(pasteboardWriter: AnyObject?)",
+   "title": [
+    "NSDraggingItem",
+    "init(pasteboardWriter:)"
+   ]
+  },
+  "s:6AppKit14NSDraggingItemC16pasteboardWriteryXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let pasteboardWriter: AnyObject?",
+   "title": [
+    "NSDraggingItem",
+    "pasteboardWriter"
+   ]
+  },
+  "s:6AppKit14NSDraggingItemC16setDraggingFrame_8contentsy12CoreGraphics6CGRectV_ypSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setDraggingFrame(_ frame: CGRect, contents: Any?)",
+   "title": [
+    "NSDraggingItem",
+    "setDraggingFrame(_:contents:)"
+   ]
+  },
+  "s:6AppKit14NSDraggingItemC23imageComponentsProviderSayypGycSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var imageComponentsProvider: (() -> [Any])?",
+   "title": [
+    "NSDraggingItem",
+    "imageComponentsProvider"
+   ]
+  },
+  "s:6AppKit14NSDraggingItemC4itemypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var item: Any?",
+   "title": [
+    "NSDraggingItem",
+    "item"
+   ]
+  },
   "s:6AppKit14NSLayoutAnchorC": {
    "access": "public",
    "kind": "swift.class",
@@ -5558,6 +6121,50 @@
    "title": [
     "NSCollectionView",
     "indexPath(for:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourceP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSDraggingSource : AnyObject",
+   "title": [
+    "NSDraggingSource"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourceP15draggingSession_22sourceOperationMaskForSiAA0cF0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: Int) -> Int",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:sourceOperationMaskFor:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourceP15draggingSession_7endedAt9operationyAA0cF0C_12CoreGraphics7CGPointVSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: CGPoint, operation: Int)",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:endedAt:operation:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_22sourceOperationMaskForSiAA0cF0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: Int) -> Int",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:sourceOperationMaskFor:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_7endedAt9operationyAA0cF0C_12CoreGraphics7CGPointVSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: CGPoint, operation: Int)",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:endedAt:operation:)"
    ]
   },
   "s:6AppKit16NSLayoutPriorityO": {
@@ -6284,6 +6891,87 @@
    "title": [
     "NSWindowDelegate",
     "windowDidDeminiaturize(_:)"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC10sourceViewAA6NSViewCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var sourceView: NSView?",
+   "title": [
+    "NSDraggingSession",
+    "sourceView"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC16draggingLocation12CoreGraphics7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var draggingLocation: CGPoint",
+   "title": [
+    "NSDraggingSession",
+    "draggingLocation"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC17draggingFormationSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var draggingFormation: Int",
+   "title": [
+    "NSDraggingSession",
+    "draggingFormation"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC18draggingPasteboardAA12NSPasteboardCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var draggingPasteboard: NSPasteboard",
+   "title": [
+    "NSDraggingSession",
+    "draggingPasteboard"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC29enumerateDraggingItemsOptionsSDySSypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var enumerateDraggingItemsOptions: [String : Any]",
+   "title": [
+    "NSDraggingSession",
+    "enumerateDraggingItemsOptions"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC41animatesToStartingPositionsOnCancelOrFailSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var animatesToStartingPositionsOnCancelOrFail: Bool",
+   "title": [
+    "NSDraggingSession",
+    "animatesToStartingPositionsOnCancelOrFail"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC5endedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var ended: Bool",
+   "title": [
+    "NSDraggingSession",
+    "ended"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC5itemsSayAA0C4ItemCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var items: [NSDraggingItem]",
+   "title": [
+    "NSDraggingSession",
+    "items"
+   ]
+  },
+  "s:6AppKit17NSDraggingSessionC6resultSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var result: Int",
+   "title": [
+    "NSDraggingSession",
+    "result"
    ]
   },
   "s:6AppKit17NSGraphicsContextC02cgD012CoreGraphics9CGContextCyF": {
@@ -7577,6 +8265,222 @@
     "NSEventModifierFlags"
    ]
   },
+  "s:6AppKit20NSRunningApplicationC10terminatedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var terminated: Bool",
+   "title": [
+    "NSRunningApplication",
+    "terminated"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC12isTerminatedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isTerminated: Bool { get }",
+   "title": [
+    "NSRunningApplication",
+    "isTerminated"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC13executableURL10Foundation0F0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var executableURL: URL? { get }",
+   "title": [
+    "NSRunningApplication",
+    "executableURL"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC13localizedNameSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var localizedName: String? { get }",
+   "title": [
+    "NSRunningApplication",
+    "localizedName"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC14forceTerminateSbyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func forceTerminate() -> Bool",
+   "title": [
+    "NSRunningApplication",
+    "forceTerminate()"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC16activationPolicySivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var activationPolicy: Int { get }",
+   "title": [
+    "NSRunningApplication",
+    "activationPolicy"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC16bundleIdentifierSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bundleIdentifier: String? { get }",
+   "title": [
+    "NSRunningApplication",
+    "bundleIdentifier"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC17finishedLaunchingSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var finishedLaunching: Bool",
+   "title": [
+    "NSRunningApplication",
+    "finishedLaunching"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC17processIdentifiers5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var processIdentifier: Int32 { get }",
+   "title": [
+    "NSRunningApplication",
+    "processIdentifier"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC19isFinishedLaunchingSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isFinishedLaunching: Bool { get }",
+   "title": [
+    "NSRunningApplication",
+    "isFinishedLaunching"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC19runningApplications20withBundleIdentifierSayACGSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func runningApplications(withBundleIdentifier bundleIdentifier: String) -> [NSRunningApplication]",
+   "title": [
+    "NSRunningApplication",
+    "runningApplications(withBundleIdentifier:)"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC3pid4name8bundleID6active6hiddenACs5Int32V_S2SS2btcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(pid: Int32, name: String, bundleID: String, active: Bool, hidden: Bool)",
+   "title": [
+    "NSRunningApplication",
+    "init(pid:name:bundleID:active:hidden:)"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC3pids5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pid: Int32",
+   "title": [
+    "NSRunningApplication",
+    "pid"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC4hideSbyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func hide() -> Bool",
+   "title": [
+    "NSRunningApplication",
+    "hide()"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC4nameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var name: String",
+   "title": [
+    "NSRunningApplication",
+    "name"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC6activeSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var active: Bool",
+   "title": [
+    "NSRunningApplication",
+    "active"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC6hiddenSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hidden: Bool",
+   "title": [
+    "NSRunningApplication",
+    "hidden"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC6unhideSbyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func unhide() -> Bool",
+   "title": [
+    "NSRunningApplication",
+    "unhide()"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC8activate7optionsSbSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func activate(options: Int = 0) -> Bool",
+   "title": [
+    "NSRunningApplication",
+    "activate(options:)"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC8bundleIDSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bundleID: String",
+   "title": [
+    "NSRunningApplication",
+    "bundleID"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC8isActiveSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isActive: Bool { get }",
+   "title": [
+    "NSRunningApplication",
+    "isActive"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC8isHiddenSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isHidden: Bool { get }",
+   "title": [
+    "NSRunningApplication",
+    "isHidden"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC9bundleURL10Foundation0F0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bundleURL: URL? { get }",
+   "title": [
+    "NSRunningApplication",
+    "bundleURL"
+   ]
+  },
+  "s:6AppKit20NSRunningApplicationC9terminateSbyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func terminate() -> Bool",
+   "title": [
+    "NSRunningApplication",
+    "terminate()"
+   ]
+  },
   "s:6AppKit21NSApplicationDelegateP": {
    "access": "public",
    "kind": "swift.protocol",
@@ -7745,6 +8649,140 @@
    "title": [
     "NSApplicationDelegate",
     "applicationShouldTerminateAfterLastWindowClosed(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSDraggingDestination : AnyObject",
+   "title": [
+    "NSDraggingDestination"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP13draggingEndedyyAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingEnded(_ sender: NSDraggingInfo)",
+   "title": [
+    "NSDraggingDestination",
+    "draggingEnded(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP14draggingExitedyyAA0C4InfoCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingExited(_ sender: NSDraggingInfo?)",
+   "title": [
+    "NSDraggingDestination",
+    "draggingExited(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP15draggingEnteredySiAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingEntered(_ sender: NSDraggingInfo) -> Int",
+   "title": [
+    "NSDraggingDestination",
+    "draggingEntered(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP15draggingUpdatedySiAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingUpdated(_ sender: NSDraggingInfo) -> Int",
+   "title": [
+    "NSDraggingDestination",
+    "draggingUpdated(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP20performDragOperationySbAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func performDragOperation(_ sender: NSDraggingInfo) -> Bool",
+   "title": [
+    "NSDraggingDestination",
+    "performDragOperation(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP21concludeDragOperationyyAA0C4InfoCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func concludeDragOperation(_ sender: NSDraggingInfo?)",
+   "title": [
+    "NSDraggingDestination",
+    "concludeDragOperation(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationP23prepareForDragOperationySbAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prepareForDragOperation(_ sender: NSDraggingInfo) -> Bool",
+   "title": [
+    "NSDraggingDestination",
+    "prepareForDragOperation(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationPAAE13draggingEndedyyAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingEnded(_ sender: NSDraggingInfo)",
+   "title": [
+    "NSDraggingDestination",
+    "draggingEnded(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationPAAE14draggingExitedyyAA0C4InfoCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingExited(_ sender: NSDraggingInfo?)",
+   "title": [
+    "NSDraggingDestination",
+    "draggingExited(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationPAAE15draggingEnteredySiAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingEntered(_ sender: NSDraggingInfo) -> Int",
+   "title": [
+    "NSDraggingDestination",
+    "draggingEntered(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationPAAE15draggingUpdatedySiAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingUpdated(_ sender: NSDraggingInfo) -> Int",
+   "title": [
+    "NSDraggingDestination",
+    "draggingUpdated(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationPAAE20performDragOperationySbAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func performDragOperation(_ sender: NSDraggingInfo) -> Bool",
+   "title": [
+    "NSDraggingDestination",
+    "performDragOperation(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationPAAE21concludeDragOperationyyAA0C4InfoCSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func concludeDragOperation(_ sender: NSDraggingInfo?)",
+   "title": [
+    "NSDraggingDestination",
+    "concludeDragOperation(_:)"
+   ]
+  },
+  "s:6AppKit21NSDraggingDestinationPAAE23prepareForDragOperationySbAA0C4InfoCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prepareForDragOperation(_ sender: NSDraggingInfo) -> Bool",
+   "title": [
+    "NSDraggingDestination",
+    "prepareForDragOperation(_:)"
    ]
   },
   "s:6AppKit21NSOutlineViewDelegateP": {
@@ -8243,6 +9281,125 @@
    "title": [
     "NSCollectionViewDataSource",
     "numberOfSections(in:)"
+   ]
+  },
+  "s:6AppKit28NSWorkspaceOpenConfigurationC10appleEvent10Foundation07NSAppleG10DescriptorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var appleEvent: NSAppleEventDescriptor?",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
+    "appleEvent"
+   ]
+  },
+  "s:6AppKit28NSWorkspaceOpenConfigurationC11environmentSDyS2SGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var environment: [String : String]",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
+    "environment"
+   ]
+  },
+  "s:6AppKit28NSWorkspaceOpenConfigurationC13configurationACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func configuration() -> NSWorkspaceOpenConfiguration",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
+    "configuration()"
+   ]
+  },
+  "s:6AppKit28NSWorkspaceOpenConfigurationC29createsNewApplicationInstanceSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var createsNewApplicationInstance: Bool",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
+    "createsNewApplicationInstance"
+   ]
+  },
+  "s:6AppKit28NSWorkspaceOpenConfigurationC5hidesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hides: Bool",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
+    "hides"
+   ]
+  },
+  "s:6AppKit28NSWorkspaceOpenConfigurationC9activatesSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var activates: Bool",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
+    "activates"
+   ]
+  },
+  "s:6AppKit28NSWorkspaceOpenConfigurationC9argumentsSaySSGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var arguments: [String]",
+   "title": [
+    "NSWorkspaceOpenConfiguration",
+    "arguments"
+   ]
+  },
+  "s:6AppKit39NSWorkspaceScreensDidChangeNotificationSSvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let NSWorkspaceScreensDidChangeNotification: String",
+   "title": [
+    "NSWorkspaceScreensDidChangeNotification"
+   ]
+  },
+  "s:6AppKit41NSWorkspaceDidHideApplicationNotificationSSvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let NSWorkspaceDidHideApplicationNotification: String",
+   "title": [
+    "NSWorkspaceDidHideApplicationNotification"
+   ]
+  },
+  "s:6AppKit43NSWorkspaceDidLaunchApplicationNotificationSSvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let NSWorkspaceDidLaunchApplicationNotification: String",
+   "title": [
+    "NSWorkspaceDidLaunchApplicationNotification"
+   ]
+  },
+  "s:6AppKit43NSWorkspaceDidUnhideApplicationNotificationSSvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let NSWorkspaceDidUnhideApplicationNotification: String",
+   "title": [
+    "NSWorkspaceDidUnhideApplicationNotification"
+   ]
+  },
+  "s:6AppKit44NSWorkspaceWillLaunchApplicationNotificationSSvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let NSWorkspaceWillLaunchApplicationNotification: String",
+   "title": [
+    "NSWorkspaceWillLaunchApplicationNotification"
+   ]
+  },
+  "s:6AppKit45NSWorkspaceDidActivateApplicationNotificationSSvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let NSWorkspaceDidActivateApplicationNotification: String",
+   "title": [
+    "NSWorkspaceDidActivateApplicationNotification"
+   ]
+  },
+  "s:6AppKit46NSWorkspaceDidTerminateApplicationNotificationSSvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "let NSWorkspaceDidTerminateApplicationNotification: String",
+   "title": [
+    "NSWorkspaceDidTerminateApplicationNotification"
    ]
   },
   "s:6AppKit6NSFontC10lineHeightSdvp": {
@@ -9233,6 +10390,15 @@
     "accessibilityEnabled"
    ]
   },
+  "s:6AppKit6NSViewC20beginDraggingSession4with5event6sourceAA010NSDraggingF0CSayAA0J4ItemCG_AA7NSEventCyXlSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginDraggingSession(with items: [NSDraggingItem], event: NSEvent, source: AnyObject?) -> NSDraggingSession",
+   "title": [
+    "NSView",
+    "beginDraggingSession(with:event:source:)"
+   ]
+  },
   "s:6AppKit6NSViewC20intrinsicContentSize12CoreGraphics6CGSizeVvp": {
    "access": "open",
    "kind": "swift.property",
@@ -9305,6 +10471,24 @@
     "isAccessibilityElement"
    ]
   },
+  "s:6AppKit6NSViewC22registeredDraggedTypesSayAA16NSPasteboardTypeVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var registeredDraggedTypes: [NSPasteboardType] { get }",
+   "title": [
+    "NSView",
+    "registeredDraggedTypes"
+   ]
+  },
+  "s:6AppKit6NSViewC22unregisterDraggedTypesyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func unregisterDraggedTypes()",
+   "title": [
+    "NSView",
+    "unregisterDraggedTypes()"
+   ]
+  },
   "s:6AppKit6NSViewC23accessibilityIdentifierSSSgyF": {
    "access": "public",
    "kind": "swift.method",
@@ -9312,6 +10496,15 @@
    "title": [
     "NSView",
     "accessibilityIdentifier()"
+   ]
+  },
+  "s:6AppKit6NSViewC23registerForDraggedTypesyySayAA16NSPasteboardTypeVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func registerForDraggedTypes(_ newTypes: [NSPasteboardType])",
+   "title": [
+    "NSView",
+    "registerForDraggedTypes(_:)"
    ]
   },
   "s:6AppKit6NSViewC25setContentHuggingPriority_3forySf_SitF": {
@@ -11473,6 +12666,413 @@
     "mouseDown(with:)"
    ]
   },
+  "s:6AppKit8NSCursorC10closedHandACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var closedHand: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "closedHand"
+   ]
+  },
+  "s:6AppKit8NSCursorC12pointingHandACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var pointingHand: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "pointingHand"
+   ]
+  },
+  "s:6AppKit8NSCursorC12resizeUpDownACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var resizeUpDown: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "resizeUpDown"
+   ]
+  },
+  "s:6AppKit8NSCursorC15resizeLeftRightACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var resizeLeftRight: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "resizeLeftRight"
+   ]
+  },
+  "s:6AppKit8NSCursorC19currentSystemCursorACSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var currentSystemCursor: NSCursor? { get }",
+   "title": [
+    "NSCursor",
+    "currentSystemCursor"
+   ]
+  },
+  "s:6AppKit8NSCursorC22disappearingItemCursorACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var disappearingItemCursor: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "disappearingItemCursor"
+   ]
+  },
+  "s:6AppKit8NSCursorC24setHiddenUntilMouseMovesyySbFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func setHiddenUntilMouseMoves(_ flag: Bool)",
+   "title": [
+    "NSCursor",
+    "setHiddenUntilMouseMoves(_:)"
+   ]
+  },
+  "s:6AppKit8NSCursorC25operationNotAllowedCursorACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var operationNotAllowedCursor: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "operationNotAllowedCursor"
+   ]
+  },
+  "s:6AppKit8NSCursorC3popyyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func pop()",
+   "title": [
+    "NSCursor",
+    "pop()"
+   ]
+  },
+  "s:6AppKit8NSCursorC3setyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func set()",
+   "title": [
+    "NSCursor",
+    "set()"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum Kind",
+   "title": [
+    "NSCursor",
+    "Kind"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO10closedHandyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case closedHand",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "closedHand"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO12pointingHandyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pointingHand",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "pointingHand"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO12resizeUpDownyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case resizeUpDown",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "resizeUpDown"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO15resizeLeftRightyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case resizeLeftRight",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "resizeLeftRight"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO16disappearingItemyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case disappearingItem",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "disappearingItem"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO19operationNotAllowedyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case operationNotAllowed",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "operationNotAllowed"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO5arrowyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case arrow",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "arrow"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO5iBeamyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case iBeam",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "iBeam"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO8openHandyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case openHand",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "openHand"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO8rawValueAESgs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int32)",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit8NSCursorC4KindO9crosshairyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case crosshair",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "crosshair"
+   ]
+  },
+  "s:6AppKit8NSCursorC4hideyyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func hide()",
+   "title": [
+    "NSCursor",
+    "hide()"
+   ]
+  },
+  "s:6AppKit8NSCursorC4kind7hotSpotA2C4KindO_12CoreGraphics7CGPointVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(kind: NSCursor.Kind, hotSpot: CGPoint = .zero)",
+   "title": [
+    "NSCursor",
+    "init(kind:hotSpot:)"
+   ]
+  },
+  "s:6AppKit8NSCursorC4kindAC4KindOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let kind: NSCursor.Kind",
+   "title": [
+    "NSCursor",
+    "kind"
+   ]
+  },
+  "s:6AppKit8NSCursorC4pushyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func push()",
+   "title": [
+    "NSCursor",
+    "push()"
+   ]
+  },
+  "s:6AppKit8NSCursorC5arrowACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var arrow: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "arrow"
+   ]
+  },
+  "s:6AppKit8NSCursorC5iBeamACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var iBeam: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "iBeam"
+   ]
+  },
+  "s:6AppKit8NSCursorC6unhideyyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func unhide()",
+   "title": [
+    "NSCursor",
+    "unhide()"
+   ]
+  },
+  "s:6AppKit8NSCursorC7currentACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func current() -> NSCursor",
+   "title": [
+    "NSCursor",
+    "current()"
+   ]
+  },
+  "s:6AppKit8NSCursorC7hotSpot12CoreGraphics7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let hotSpot: CGPoint",
+   "title": [
+    "NSCursor",
+    "hotSpot"
+   ]
+  },
+  "s:6AppKit8NSCursorC8openHandACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var openHand: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "openHand"
+   ]
+  },
+  "s:6AppKit8NSCursorC9crosshairACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var crosshair: NSCursor { get }",
+   "title": [
+    "NSCursor",
+    "crosshair"
+   ]
+  },
+  "s:6AppKit8NSScreenC10mainScreenACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var mainScreen: NSScreen { get }",
+   "title": [
+    "NSScreen",
+    "mainScreen"
+   ]
+  },
+  "s:6AppKit8NSScreenC12displayIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var displayIndex: Int",
+   "title": [
+    "NSScreen",
+    "displayIndex"
+   ]
+  },
+  "s:6AppKit8NSScreenC12screensValueSayACGyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func screensValue() -> [NSScreen]",
+   "title": [
+    "NSScreen",
+    "screensValue()"
+   ]
+  },
+  "s:6AppKit8NSScreenC12visibleFrame12CoreGraphics6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var visibleFrame: CGRect",
+   "title": [
+    "NSScreen",
+    "visibleFrame"
+   ]
+  },
+  "s:6AppKit8NSScreenC13localizedNameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var localizedName: String",
+   "title": [
+    "NSScreen",
+    "localizedName"
+   ]
+  },
+  "s:6AppKit8NSScreenC17deviceDescriptionSDySSypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var deviceDescription: [String : Any]",
+   "title": [
+    "NSScreen",
+    "deviceDescription"
+   ]
+  },
+  "s:6AppKit8NSScreenC17visibleFrameValue12CoreGraphics6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var visibleFrameValue: CGRect { get }",
+   "title": [
+    "NSScreen",
+    "visibleFrameValue"
+   ]
+  },
+  "s:6AppKit8NSScreenC18backingScaleFactorSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var backingScaleFactor: CGFloat",
+   "title": [
+    "NSScreen",
+    "backingScaleFactor"
+   ]
+  },
+  "s:6AppKit8NSScreenC5frame12CoreGraphics6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var frame: CGRect",
+   "title": [
+    "NSScreen",
+    "frame"
+   ]
+  },
+  "s:6AppKit8NSScreenC5index5frame5scale4nameACSi_12CoreGraphics6CGRectVSdSStcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(index: Int, frame: CGRect, scale: CGFloat, name: String)",
+   "title": [
+    "NSScreen",
+    "init(index:frame:scale:name:)"
+   ]
+  },
+  "s:6AppKit8NSScreenC7screensSayACGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var screens: [NSScreen] { get }",
+   "title": [
+    "NSScreen",
+    "screens"
+   ]
+  },
   "s:6AppKit8NSSliderC08maxValueE0SdyF": {
    "access": "public",
    "kind": "swift.method",
@@ -12213,6 +13813,15 @@
    "title": [
     "NSWindow",
     "acceptsFirstResponder"
+   ]
+  },
+  "s:6AppKit8NSWindowC21isDraggingDestinationSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isDraggingDestination: Bool { get set }",
+   "title": [
+    "NSWindow",
+    "isDraggingDestination"
    ]
   },
   "s:6AppKit8NSWindowC21selectPreviousKeyViewyyyXlSgF": {
@@ -13038,6 +14647,16 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit8NSCursorC4KindO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit8NSWindowC10ButtonKindO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -13438,6 +15057,16 @@
     "hashValue"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:6AppKit8NSCursorC4KindO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSCursor",
+    "Kind",
+    "hashValue"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:6AppKit8NSWindowC10ButtonKindO": {
    "access": "public",
    "kind": "swift.property",
@@ -13484,6 +15113,16 @@
    "title": [
     "NSEvent",
     "EventType",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:6AppKit8NSCursorC4KindO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSCursor",
+    "Kind",
     "hash(into:)"
    ]
   },
@@ -20141,6 +21780,48 @@
     "stringFromDate(_:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSAppleEventDescriptor": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSAppleEventManager": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class NSAppleEventManager",
+   "title": [
+    "NSAppleEventManager"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSAppleEventManager(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSAppleEventManager",
+    "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSAppleEventManager(im)setEventHandler:andSelector:forEventClass:andEventID:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(setEventHandler:andSelector:forEventClass:andEventID:) func setEventHandler(_ handler: NSObject, andSelector handleSelector: UnsafePointer<CChar>?, forEventClass eventClass: UInt32, andEventID eventID: UInt32)",
+   "title": [
+    "NSAppleEventManager",
+    "setEventHandler(_:andSelector:forEventClass:andEventID:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSAppleScript": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "@objc(NSAppleScript) class NSAppleScript",
+   "title": [
+    "NSAppleScript"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSArray": {
    "access": "public",
    "kind": "swift.class",
@@ -21768,6 +23449,41 @@
    "title": [
     "NSDictionary",
     "stringForKey(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDistributedNotificationCenter": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "@objc(NSDistributedNotificationCenter) class NSDistributedNotificationCenter",
+   "title": [
+    "NSDistributedNotificationCenter"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDistributedNotificationCenter(im)addObserver:selector:name:object:suspensionBehavior:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(addObserver:selector:name:object:suspensionBehavior:) func addObserver(_ observer: NSObject, selector aSelector: UnsafePointer<CChar>?, name aName: NSString?, object anObject: NSString?, suspensionBehavior: Int)",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "addObserver(_:selector:name:object:suspensionBehavior:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDistributedNotificationCenter(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDistributedNotificationCenter(im)postNotificationName:object:userInfo:deliverImmediately:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(postNotificationName:object:userInfo:deliverImmediately:) func postNotificationName(_ name: NSString, object: NSString?, userInfo: NSDictionary?, deliverImmediately: Bool)",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "postNotificationName(_:object:userInfo:deliverImmediately:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSEnumerator": {
@@ -29995,6 +31711,41 @@
     "sel_getName(_:)"
    ]
   },
+  "s:10Foundation12AEEventClassV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AEEventClass",
+   "title": [
+    "AEEventClass"
+   ]
+  },
+  "s:10Foundation12AEEventClassV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "AEEventClass",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation12AEEventClassV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: UInt32",
+   "title": [
+    "AEEventClass",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation12AEEventClassVyACs6UInt32Vcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ raw: UInt32)",
+   "title": [
+    "AEEventClass",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation12DateIntervalV": {
    "access": "public",
    "kind": "swift.struct",
@@ -30304,6 +32055,33 @@
    "sig": "func imp_getBlock(_ imp: IMP?) -> UnsafeRawPointer?",
    "title": [
     "imp_getBlock(_:)"
+   ]
+  },
+  "s:10Foundation13NSAppleScriptC21executeAndReturnErroryAA0B15EventDescriptorCSpySVSgGSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func executeAndReturnError(_ error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleScript",
+    "executeAndReturnError(_:)"
+   ]
+  },
+  "s:10Foundation13NSAppleScriptC6sourceACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(source: String)",
+   "title": [
+    "NSAppleScript",
+    "init(source:)"
+   ]
+  },
+  "s:10Foundation13NSAppleScriptC6sourceSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let source: String",
+   "title": [
+    "NSAppleScript",
+    "source"
    ]
   },
   "s:10Foundation13NSFileManagerC10enumerator2at26includingPropertiesForKeys7options12errorHandlerAA12NSEnumeratorCSgAA3URLV_AA7NSArrayCSgSis5Int32VAA5NSURLC_AA7NSErrorCtXLSgtF": {
@@ -31364,6 +33142,94 @@
     "init()"
    ]
   },
+  "s:10Foundation18AEEventIDConstantsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AEEventIDConstants",
+   "title": [
+    "AEEventIDConstants"
+   ]
+  },
+  "s:10Foundation18AEEventIDConstantsV16kAEOpenDocumentsAA0B2IDVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kAEOpenDocuments: AEEventID",
+   "title": [
+    "AEEventIDConstants",
+    "kAEOpenDocuments"
+   ]
+  },
+  "s:10Foundation18AEEventIDConstantsV17kAEPrintDocumentsAA0B2IDVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kAEPrintDocuments: AEEventID",
+   "title": [
+    "AEEventIDConstants",
+    "kAEPrintDocuments"
+   ]
+  },
+  "s:10Foundation18AEEventIDConstantsV18kAEOpenApplicationAA0B2IDVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kAEOpenApplication: AEEventID",
+   "title": [
+    "AEEventIDConstants",
+    "kAEOpenApplication"
+   ]
+  },
+  "s:10Foundation18AEEventIDConstantsV18kAEQuitApplicationAA0B2IDVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kAEQuitApplication: AEEventID",
+   "title": [
+    "AEEventIDConstants",
+    "kAEQuitApplication"
+   ]
+  },
+  "s:10Foundation18AEEventIDConstantsV20kAEReopenApplicationAA0B2IDVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kAEReopenApplication: AEEventID",
+   "title": [
+    "AEEventIDConstants",
+    "kAEReopenApplication"
+   ]
+  },
+  "s:10Foundation18AEEventIDConstantsV9kAEGetURLAA0B2IDVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kAEGetURL: AEEventID",
+   "title": [
+    "AEEventIDConstants",
+    "kAEGetURL"
+   ]
+  },
+  "s:10Foundation18AEKeywordConstantsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AEKeywordConstants",
+   "title": [
+    "AEKeywordConstants"
+   ]
+  },
+  "s:10Foundation18AEKeywordConstantsV15keyDirectObjectAA0B0VvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let keyDirectObject: AEKeyword",
+   "title": [
+    "AEKeywordConstants",
+    "keyDirectObject"
+   ]
+  },
+  "s:10Foundation18AEKeywordConstantsV25keyEventParamDirectObjectAA0B0VvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let keyEventParamDirectObject: AEKeyword",
+   "title": [
+    "AEKeywordConstants",
+    "keyEventParamDirectObject"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -31532,6 +33398,78 @@
    "title": [
     "NSAttributedString",
     "attribute(_:at:effectiveRange:)"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC011sharedApplecD0ACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func sharedAppleEventManager() -> NSAppleEventManager",
+   "title": [
+    "NSAppleEventManager",
+    "sharedAppleEventManager()"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC012currentAppleC0AA0bC10DescriptorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var currentAppleEvent: NSAppleEventDescriptor?",
+   "title": [
+    "NSAppleEventManager",
+    "currentAppleEvent"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC017currentReplyAppleC0AA0bC10DescriptorCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var currentReplyAppleEvent: NSAppleEventDescriptor?",
+   "title": [
+    "NSAppleEventManager",
+    "currentReplyAppleEvent"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC03setC7Handler_11andSelector03forC5Class0gC2IDySo8NSObjectC_SSAA07AEEventJ0VAA0mK0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setEventHandler(_ handler: NSObject, andSelector handleSelector: String, forEventClass eventClass: AEEventClass, andEventID eventID: AEEventID)",
+   "title": [
+    "NSAppleEventManager",
+    "setEventHandler(_:andSelector:forEventClass:andEventID:)"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC06removeC7Handler03forC5Class03andC2IDyAA07AEEventH0V_AA0kJ0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeEventHandler(forEventClass eventClass: AEEventClass, andEventID eventID: AEEventID)",
+   "title": [
+    "NSAppleEventManager",
+    "removeEventHandler(forEventClass:andEventID:)"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC08dispatchC010eventClass0F2ID0F0yXlSgAA07AEEventG0V_AA0iH0VAA0bC10DescriptorCtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func dispatchEvent(eventClass: AEEventClass, eventID: AEEventID, event: NSAppleEventDescriptor) -> AnyObject?",
+   "title": [
+    "NSAppleEventManager",
+    "dispatchEvent(eventClass:eventID:event:)"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC10dispatchedSays6UInt32V_AFSStGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var dispatched: [(UInt32, UInt32, String)]",
+   "title": [
+    "NSAppleEventManager",
+    "dispatched"
+   ]
+  },
+  "s:10Foundation19NSAppleEventManagerC12handlerCountSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func handlerCount() -> Int",
+   "title": [
+    "NSAppleEventManager",
+    "handlerCount()"
    ]
   },
   "s:10Foundation19NSCompoundPredicateC13subpredicatesSayAA11NSPredicateCGvp": {
@@ -31937,6 +33875,32 @@
     "captured"
    ]
   },
+  "s:10Foundation21AEEventClassConstantsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AEEventClassConstants",
+   "title": [
+    "AEEventClassConstants"
+   ]
+  },
+  "s:10Foundation21AEEventClassConstantsV010kCoreEventC0AA0bC0VvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kCoreEventClass: AEEventClass",
+   "title": [
+    "AEEventClassConstants",
+    "kCoreEventClass"
+   ]
+  },
+  "s:10Foundation21AEEventClassConstantsV014kInternetEventC0AA0bC0VvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let kInternetEventClass: AEEventClass",
+   "title": [
+    "AEEventClassConstants",
+    "kInternetEventClass"
+   ]
+  },
   "s:10Foundation21NSAttributedStringKeyO": {
    "access": "public",
    "kind": "swift.enum",
@@ -32086,6 +34050,248 @@
    "sig": "let OBJC_ASSOCIATION_COPY: Int32",
    "title": [
     "OBJC_ASSOCIATION_COPY"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC04listD0ACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func listDescriptor() -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor",
+    "listDescriptor()"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum DescriptorType",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO19processSerialNumberyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case processSerialNumber",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "processSerialNumber"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO4listyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case list",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "list"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO4nullyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case null",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "null"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO6stringyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case string",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "string"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO7booleanyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case boolean",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "boolean"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO7fileURLyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case fileURL",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "fileURL"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO7integeryA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case integer",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "integer"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC0D4TypeO8rawValueAESgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC10descriptor10withStringACSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func descriptor(withString s: String) -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor",
+    "descriptor(withString:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC10descriptor7withURLAcA0G0V_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func descriptor(withURL u: URL) -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor",
+    "descriptor(withURL:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC10descriptor9withInt32ACs0G0V_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func descriptor(withInt32 v: Int32) -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor",
+    "descriptor(withInt32:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC11stringValueSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stringValue: String?",
+   "title": [
+    "NSAppleEventDescriptor",
+    "stringValue"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC12booleanValueSbSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var booleanValue: Bool?",
+   "title": [
+    "NSAppleEventDescriptor",
+    "booleanValue"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC12integerValueSiSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var integerValue: Int?",
+   "title": [
+    "NSAppleEventDescriptor",
+    "integerValue"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC13numberOfItemsSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfItems() -> Int",
+   "title": [
+    "NSAppleEventDescriptor",
+    "numberOfItems()"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC14descriptorTypeAC0dF0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var descriptorType: NSAppleEventDescriptor.DescriptorType",
+   "title": [
+    "NSAppleEventDescriptor",
+    "descriptorType"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC20descriptorForKeywordyACSgAA9AEKeywordVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func descriptorForKeyword(_ kw: AEKeyword) -> NSAppleEventDescriptor?",
+   "title": [
+    "NSAppleEventDescriptor",
+    "descriptorForKeyword(_:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC3urlAA3URLVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var url: URL?",
+   "title": [
+    "NSAppleEventDescriptor",
+    "url"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC4nullACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func null() -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor",
+    "null()"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC4typeA2C0D4TypeO_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(type: NSAppleEventDescriptor.DescriptorType)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "init(type:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC5countSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var count: Int { get }",
+   "title": [
+    "NSAppleEventDescriptor",
+    "count"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC5itemsSayACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var items: [NSAppleEventDescriptor]",
+   "title": [
+    "NSAppleEventDescriptor",
+    "items"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC6insert_7atIndexyAC_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insert(_ d: NSAppleEventDescriptor, atIndex i: Int)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "insert(_:atIndex:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC7atIndexyACSgSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func atIndex(_ i: Int) -> NSAppleEventDescriptor?",
+   "title": [
+    "NSAppleEventDescriptor",
+    "atIndex(_:)"
    ]
   },
   "s:10Foundation22objc_AssociationPolicya": {
@@ -32637,6 +34843,114 @@
    "sig": "func method_exchangeImplementations(_ m1: UnsafeRawPointer?, _ m2: UnsafeRawPointer?)",
    "title": [
     "method_exchangeImplementations(_:_:)"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC04postC4Name_6object8userInfoySS_SSSgAA12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func postNotificationName(_ name: String, object: String? = nil, userInfo: NSDictionary? = nil)",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "postNotificationName(_:object:userInfo:)"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC07defaultD0ACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func defaultCenter() -> NSDistributedNotificationCenter",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "defaultCenter()"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC11addObserver7forName6object5queue5usingSo8NSObjectCSSSg_AkA16NSOperationQueueCSgyAA14NSNotificationCctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObserver(forName name: String?, object obj: String?, queue: NSOperationQueue? = nil, using block: @escaping (NSNotification) -> Void) -> NSObject",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "addObserver(forName:object:queue:using:)"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC11addObserver_8selector4name6objectySo8NSObjectC_SSSgA2JtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObserver(_ observer: NSObject, selector aSelector: String?, name: String?, object: String?)",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "addObserver(_:selector:name:object:)"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC12pendingCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pendingCount: Int { get }",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "pendingCount"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC12setSuspendedyySbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setSuspended(_ s: Bool)",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "setSuspended(_:)"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC13observerCountSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func observerCount() -> Int",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "observerCount()"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC14removeObserver_4name6objectySo8NSObjectC_SSSgAItF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObserver(_ observer: NSObject, name: String?, object: String?)",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "removeObserver(_:name:object:)"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC14removeObserveryySo8NSObjectCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObserver(_ observer: NSObject)",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "removeObserver(_:)"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC18deliverImmediatelySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var deliverImmediately: Bool",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "deliverImmediately"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC5flushyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flush()",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "flush()"
+   ]
+  },
+  "s:10Foundation31NSDistributedNotificationCenterC9suspendedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var suspended: Bool",
+   "title": [
+    "NSDistributedNotificationCenter",
+    "suspended"
    ]
   },
   "s:10Foundation31OBJC_ASSOCIATION_COPY_NONATOMICs5Int32Vvp": {
@@ -34267,6 +36581,15 @@
     "gregorian"
    ]
   },
+  "s:10Foundation8NSBundleC4pathACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(path: String)",
+   "title": [
+    "NSBundle",
+    "init(path:)"
+   ]
+  },
   "s:10Foundation8NSLocaleC10identifierACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -34390,6 +36713,76 @@
    "title": [
     "TimeZone",
     "current"
+   ]
+  },
+  "s:10Foundation9AEEventIDV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AEEventID",
+   "title": [
+    "AEEventID"
+   ]
+  },
+  "s:10Foundation9AEEventIDV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "AEEventID",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation9AEEventIDV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: UInt32",
+   "title": [
+    "AEEventID",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation9AEEventIDVyACs6UInt32Vcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ raw: UInt32)",
+   "title": [
+    "AEEventID",
+    "init(_:)"
+   ]
+  },
+  "s:10Foundation9AEKeywordV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AEKeyword",
+   "title": [
+    "AEKeyword"
+   ]
+  },
+  "s:10Foundation9AEKeywordV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "AEKeyword",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation9AEKeywordV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: UInt32",
+   "title": [
+    "AEKeyword",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation9AEKeywordVyACs6UInt32Vcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ raw: UInt32)",
+   "title": [
+    "AEKeyword",
+    "init(_:)"
    ]
   },
   "s:10Foundation9IndexPathV": {
@@ -35229,6 +37622,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation12AEEventClassV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "AEEventClass",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -35290,6 +37692,16 @@
    "title": [
     "PropertyListEncoder",
     "OutputFormat",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation22NSAppleEventDescriptorC0D4TypeO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
     "!=(_:_:)"
    ]
   },
@@ -35432,6 +37844,24 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "TimeZone",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation9AEEventIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "AEEventID",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation9AEKeywordV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "AEKeyword",
     "!=(_:_:)"
    ]
   },
@@ -35723,6 +38153,15 @@
     "encode(to:)"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation12AEEventClassV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AEEventClass",
+    "hashValue"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation16ComparisonResultO": {
    "access": "public",
    "kind": "swift.property",
@@ -35738,6 +38177,16 @@
    "sig": "var hashValue: Int { get }",
    "title": [
     "NSExpressionType",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation22NSAppleEventDescriptorC0D4TypeO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
     "hashValue"
    ]
   },
@@ -35782,6 +38231,33 @@
     "hashValue"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation9AEEventIDV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AEEventID",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation9AEKeywordV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AEKeyword",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation12AEEventClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "AEEventClass",
+    "hash(into:)"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation16ComparisonResultO": {
    "access": "public",
    "kind": "swift.method",
@@ -35797,6 +38273,16 @@
    "sig": "func hash(into hasher: inout Hasher)",
    "title": [
     "NSExpressionType",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation22NSAppleEventDescriptorC0D4TypeO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "DescriptorType",
     "hash(into:)"
    ]
   },
@@ -35838,6 +38324,24 @@
    "title": [
     "Calendar",
     "Component",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation9AEEventIDV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "AEEventID",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation9AEKeywordV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "AEKeyword",
     "hash(into:)"
    ]
   },

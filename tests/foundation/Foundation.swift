@@ -1,6 +1,60 @@
 import ObjectiveC
 @_exported import Foundation
 
+// ---- Objective-C runtime entry points (C ABI, exported by darwulator-objc) ----
+// Declared here with @_silgen_name rather than in ObjectiveCClang's header
+// because introducing ObjC `id`/`SEL` typedefs into the Clang module makes
+// Swift's ClangImporter reinterpret SwiftShims' ObjCShims.h placeholders.
+public typealias SEL = UnsafeRawPointer
+public typealias IMP = UnsafeRawPointer
+public typealias Method = UnsafeRawPointer
+public typealias Class = UnsafeRawPointer
+public typealias objc_AssociationPolicy = Int32
+public let OBJC_ASSOCIATION_ASSIGN: Int32 = 0
+public let OBJC_ASSOCIATION_RETAIN_NONATOMIC: Int32 = 1
+public let OBJC_ASSOCIATION_COPY_NONATOMIC: Int32 = 3
+public let OBJC_ASSOCIATION_RETAIN: Int32 = 0x301
+public let OBJC_ASSOCIATION_COPY: Int32 = 0x303
+
+@_silgen_name("objc_setAssociatedObject")
+public func objc_setAssociatedObject(_ object: AnyObject?, _ key: UnsafeRawPointer?, _ value: AnyObject?, _ policy: Int32)
+@_silgen_name("objc_getAssociatedObject")
+public func objc_getAssociatedObject(_ object: AnyObject?, _ key: UnsafeRawPointer?) -> AnyObject?
+@_silgen_name("objc_removeAssociatedObjects")
+public func objc_removeAssociatedObjects(_ object: AnyObject?)
+@_silgen_name("class_getInstanceMethod")
+public func class_getInstanceMethod(_ cls: UnsafeRawPointer?, _ name: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("method_getImplementation")
+public func method_getImplementation(_ m: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("method_setImplementation")
+public func method_setImplementation(_ m: UnsafeRawPointer?, _ imp: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("method_exchangeImplementations")
+public func method_exchangeImplementations(_ m1: UnsafeRawPointer?, _ m2: UnsafeRawPointer?)
+@_silgen_name("method_getName")
+public func method_getName(_ m: UnsafeRawPointer?) -> UnsafeRawPointer?
+@_silgen_name("class_addMethod")
+public func class_addMethod(_ cls: UnsafeRawPointer?, _ name: UnsafeRawPointer?, _ imp: UnsafeRawPointer?, _ types: UnsafePointer<CChar>?) -> Bool
+@_silgen_name("class_replaceMethod")
+public func class_replaceMethod(_ cls: UnsafeRawPointer?, _ name: UnsafeRawPointer?, _ imp: UnsafeRawPointer?, _ types: UnsafePointer<CChar>?) -> UnsafeRawPointer?
+@_silgen_name("sel_registerName")
+public func sel_registerName(_ name: UnsafePointer<CChar>?) -> UnsafeRawPointer?
+@_silgen_name("sel_getName")
+public func sel_getName(_ sel: UnsafeRawPointer?) -> UnsafePointer<CChar>?
+@_silgen_name("object_getClass")
+public func object_getClass(_ obj: AnyObject?) -> UnsafeRawPointer?
+@_silgen_name("class_getName")
+public func class_getName(_ cls: UnsafeRawPointer?) -> UnsafePointer<CChar>?
+@_silgen_name("class_respondsToSelector")
+public func class_respondsToSelector(_ cls: UnsafeRawPointer?, _ sel: UnsafeRawPointer?) -> Bool
+@_silgen_name("imp_implementationWithBlock")
+public func imp_implementationWithBlock(_ block: UnsafeRawPointer?) -> IMP?
+@_silgen_name("imp_getBlock")
+public func imp_getBlock(_ imp: IMP?) -> UnsafeRawPointer?
+@_silgen_name("imp_removeBlock")
+public func imp_removeBlock(_ imp: IMP?) -> Bool
+@_silgen_name("objc_getClass")
+public func objc_getClass(_ name: UnsafePointer<CChar>?) -> UnsafeRawPointer?
+
 // Rust CoreFoundation C ABI (symbols provided by the host runtime).
 @_silgen_name("CFStringCreateWithCString")
 func CFStringCreateWithCString(_ alloc: UnsafeRawPointer?, _ s: UnsafePointer<CChar>?, _ enc: UInt32) -> UnsafeRawPointer?
@@ -957,7 +1011,85 @@ extension NSObject {
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())
         return dw_objc_isKindOf(raw, name.utf8String().map { String(cString: $0) } ?? "") ? 1 : 0
     }
+    // ---- Key-Value Coding / Observing (minimal) ----
+    private static var _kvoStore: [String: [(NSObject, String, UnsafeMutableRawPointer?)]] = [:]
+    private static var _kvcValues: [String: [String: NSObject]] = [:]
+    private func _kvoID() -> String { return "\(UInt(bitPattern: Unmanaged.passUnretained(self).toOpaque()))" }
+    public func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: Int = 0, context: UnsafeMutableRawPointer? = nil) {
+        let id = _kvoID()
+        var list = NSObject._kvoStore[id] ?? []
+        list.append((observer, keyPath, context))
+        NSObject._kvoStore[id] = list
+    }
+    public func removeObserver(_ observer: NSObject, forKeyPath keyPath: String) {
+        let id = _kvoID()
+        var list = NSObject._kvoStore[id] ?? []
+        list.removeAll { $0.0 === observer && $0.1 == keyPath }
+        NSObject._kvoStore[id] = list
+    }
+    public func setValue(_ value: NSObject?, forKey key: String) {
+        let cap = key.prefix(1).uppercased() + key.dropFirst()
+        let sel = "set" + cap + ":"
+        var stored = false
+        if let v = value, _responds(self, sel) {
+            _ = _sendSelector(self, sel, v)
+            stored = true
+        }
+        if !stored {
+            let id = _kvoID()
+            var d = NSObject._kvcValues[id] ?? [:]
+            d[key] = value
+            NSObject._kvcValues[id] = d
+        }
+        let id = _kvoID()
+        if let list = NSObject._kvoStore[id] {
+            for (obs, path, ctx) in list where path == key {
+                let kp = NSString(utf8String: key)
+                let change = NSDictionary()
+                change.setObject(NSNumber(int64: 0), forKey: NSString(utf8String: "kind"))
+                if _responds(obs, "observeValueForKeyPath:ofObject:change:context:") {
+                    _ = _sendSelector4Raw(obs, "observeValueForKeyPath:ofObject:change:context:", kp, self, change, ctx)
+                }
+            }
+        }
+    }
+    public func value(forKey key: String) -> NSObject? {
+        let cap = key.prefix(1).uppercased() + key.dropFirst()
+        let sel = "get" + cap
+        if _responds(self, sel) {
+            let r = _sendSelector(self, sel, nil)
+            if let r = r { return Unmanaged<NSObject>.fromOpaque(r).takeUnretainedValue() }
+        }
+        if _responds(self, key) {
+            let r = _sendSelector(self, key, nil)
+            if let r = r { return Unmanaged<NSObject>.fromOpaque(r).takeUnretainedValue() }
+        }
+        return NSObject._kvcValues[_kvoID()]?[key]
+    }
+    // ObjC-visible entry points (NSString selectors) for KVC/KVO.
+    @objc(addObserver:forKeyPath:options:context:)
+    public func _objcAddObserver(_ observer: NSObject, forKeyPath keyPath: NSString, options: Int, context: UnsafeMutableRawPointer?) {
+        addObserver(observer, forKeyPath: _dwNSStringString(keyPath), options: options, context: context)
+    }
+    @objc(removeObserver:forKeyPath:)
+    public func _objcRemoveObserver(_ observer: NSObject, forKeyPath keyPath: NSString) {
+        removeObserver(observer, forKeyPath: _dwNSStringString(keyPath))
+    }
+    @objc(setValue:forKey:)
+    public func _objcSetValue(_ value: NSObject?, forKey key: NSString) {
+        setValue(value, forKey: _dwNSStringString(key))
+    }
+    @objc(valueForKey:)
+    public func _objcValueForKey(_ key: NSString) -> NSObject? {
+        return value(forKey: _dwNSStringString(key))
+    }
+    public func observeValue(forKeyPath keyPath: NSString?, of object: NSObject?, change: NSDictionary?, context: UnsafeMutableRawPointer?) {
+        // Default no-op; subclasses may define an @objc observeValueForKeyPath:... method.
+    }
+
 }
+
+func _dwNSStringString(_ s: NSString) -> String { return String(cString: s.utf8String()!) }
 
 // ---- NSMutableString / NSMutableArray / NSMutableDictionary / NSMutableData ----
 
@@ -1204,8 +1336,45 @@ public func dw_foundation_json_arr_num(_ a: UnsafeRawPointer?, _ i: Int) -> Doub
 
 @_silgen_name("dw_objc_msg0")
 func dw_objc_msg0(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?) -> UnsafeRawPointer?
+@_silgen_name("dw_objc_msg4")
+func dw_objc_msg4(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?, _ a0: UnsafeRawPointer?, _ a1: UnsafeRawPointer?, _ a2: UnsafeRawPointer?, _ a3: UnsafeRawPointer?) -> UnsafeRawPointer?
+
+func _sendSelector4Raw(_ target: AnyObject, _ name: String, _ a0: AnyObject?, _ a1: AnyObject?, _ a2: AnyObject?, _ a3: UnsafeMutableRawPointer?) -> UnsafeRawPointer? {
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(target).toOpaque())
+    let sel = name + "\0"
+    let p0 = a0.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    let p1 = a1.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    let p2 = a2.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    return sel.withCString { p in dw_objc_msg4(raw, p, p0, p1, p2, a3) }
+}
+
+func _sendSelector4(_ target: AnyObject, _ name: String, _ a0: AnyObject?, _ a1: AnyObject?, _ a2: AnyObject?, _ a3: AnyObject?) -> UnsafeRawPointer? {
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(target).toOpaque())
+    let sel = name + "\0"
+    let p0 = a0.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    let p1 = a1.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    let p2 = a2.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    let p3 = a3.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    return sel.withCString { p in dw_objc_msg4(raw, p, p0, p1, p2, p3) }
+}
+
 @_silgen_name("dw_objc_msg1")
 func dw_objc_msg1(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?, _ arg: UnsafeRawPointer?) -> UnsafeRawPointer?
+
+func _responds(_ target: AnyObject, _ name: String) -> Bool {
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(target).toOpaque())
+    let sel = name + "\0"
+    let rs = "respondsToSelector:\0"
+    let r = sel.withCString { sp in rs.withCString { rp in dw_objc_msg1(raw, rp, UnsafeRawPointer(sp)) } }
+    return r != nil
+}
+
+func _sendSelector(_ target: AnyObject, _ name: String, _ arg: AnyObject? = nil) -> UnsafeRawPointer? {
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(target).toOpaque())
+    let sel = name + "\0"
+    let a = arg.map { UnsafeRawPointer(Unmanaged.passUnretained($0).toOpaque()) }
+    return sel.withCString { p in dw_objc_msg1(raw, p, a) }
+}
 @_silgen_name("dw_format_time")
 func dw_format_time(_ secs: Double, _ fmt: UnsafePointer<CChar>?, _ out: UnsafeMutablePointer<CChar>?, _ outlen: Int) -> Int32
 @_silgen_name("CFNotificationCenterGetLocalCenter")
@@ -2346,19 +2515,56 @@ public class NSBundle: NSObject {
         super.init()
     }
     @objc public class func mainBundle() -> NSBundle { return _main! }
-    @objc public func bundlePath() -> UnsafePointer<CChar>? { return path }
-    @objc public func resourcePath() -> UnsafePointer<CChar>? { return path }
+    @objc public func bundlePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_rootPath)!) }
+    @objc public func resourcePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_resourcesPath)!) }
     @objc public func pathForResource(_ name: NSString) -> UnsafePointer<CChar>? {
-        let p = String(cString: path) + "/" + String(cString: name.utf8String()!)
+        let p = _resourcesPath + "/" + String(cString: name.utf8String()!)
         return UnsafePointer(dw_strdup(p)!)
     }
     @objc(pathForResource:ofType:)
     public func pathForResource(_ name: NSString, ofType ext: NSString?) -> UnsafePointer<CChar>? {
-        let base = String(cString: path) + "/" + String(cString: name.utf8String()!)
-        var full = base
-        if let ext, let e = ext.utf8String() { full += "." + String(cString: e) }
-        if full.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(full)!) }
+        let nm = String(cString: name.utf8String()!)
+        var suffix = nm
+        if let ext, let e = ext.utf8String() { suffix += "." + String(cString: e) }
+        for base in [_resourcesPath, _rootPath, _contentsPath] {
+            let full = base + "/" + suffix
+            if full.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(full)!) }
+        }
         return nil
+    }
+}
+
+// P21: .app bundle layout helpers (kept in an extension so the NSBundle class
+// vtable layout stays ABI-compatible with prebuilt binaries).
+extension NSBundle {
+    public convenience init(path: String) {
+        self.init(path: path.withCString { UnsafePointer(dw_strdup($0)!) })
+    }
+    /// Bundle root: `.../Foo.app` for an app-bundle executable
+    /// (`.../Foo.app/Contents/MacOS/Foo`), else the configured path.
+    public var _rootPath: String {
+        let stored = String(cString: path)
+        if stored != "/" { return stored }
+        let exe = dw_argv(0).map { String(cString: $0) } ?? ""
+        if let r = exe.range(of: "/Contents/MacOS/") {
+            return String(exe[..<r.lowerBound])
+        }
+        return stored
+    }
+    public var _contentsPath: String { return _rootPath + "/Contents" }
+    public var _resourcesPath: String {
+        let r = _contentsPath + "/Resources"
+        if r.withCString({ dw_fs_exists($0) }) != 0 { return r }
+        return _rootPath
+    }
+    /// Path to the bundle Info.plist (Contents/Info.plist), if present.
+    public var _infoPlistPath: String? {
+        let p = _contentsPath + "/Info.plist"
+        return p.withCString({ dw_fs_exists($0) }) != 0 ? p : nil
+    }
+    public func _loadInfoPlist() -> NSDictionary? {
+        guard let p = _infoPlistPath, let d = NSData(contentsOfFile: p) else { return nil }
+        return NSPropertyListSerialization.propertyList(with: d, options: 0, format: nil, error: nil) as? NSDictionary
     }
 }
 
@@ -7769,9 +7975,11 @@ extension NSUserDefaults {
 
 extension NSBundle {
     @objc public func bundleIdentifier() -> NSString? {
+        if let b = _loadInfoPlist()?.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString { return b }
         return NSString(utf8String: "org.darwulator.bundle")
     }
     @objc public func infoDictionary() -> NSDictionary? {
+        if let d = _loadInfoPlist() { return d }
         let d = NSMutableDictionary()
         d.setObject(NSString(utf8String: "darwulator"), forKey: NSString(utf8String: "CFBundleName"))
         d.setObject(NSString(utf8String: "1.0"), forKey: NSString(utf8String: "CFBundleShortVersionString"))
@@ -8809,14 +9017,18 @@ extension NSBundle {
         return key
     }
     @objc public func bundleURL() -> NSURL {
-        return NSURL(filePath: path)
+        return NSURL(filePath: _rootPath)
     }
     @objc public func resourceURL() -> NSURL? {
-        return NSURL(filePath: path)
+        return NSURL(filePath: _resourcesPath)
     }
     @objc public func load() -> Int32 { return 1 }
     @objc public func isLoaded() -> Int32 { return 0 }
     @objc public func executablePath() -> UnsafePointer<CChar>? {
+        if let pl = _loadInfoPlist(), let e = pl.objectForKey(NSString(utf8String: "CFBundleExecutable")) as? NSString {
+            let p = _contentsPath + "/MacOS/" + String(cString: e.utf8String()!)
+            if p.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(p)!) }
+        }
         return dw_argv(0)
     }
 }

@@ -1215,3 +1215,130 @@ verifiable at every step.
   depth/blend state mapping, `MTLBlitCommandEncoder` Vulkan path, compute
   buffer binding + readback on Vulkan, `CAMetalLayer`/`MTKView` framebuffer
   present, Vulkan on easyos (no lavapipe in QEMU; software fallback used).
+
+## P21 — Window server / desktop integration (DONE, core)
+
+### P21.1 Window server + compositor (`crates/libsystem/src/winsrv.rs`, new)
+- Process table: apps (pid/name/bundle_id/active/hidden/order), register,
+  activate, hide/unhide, terminate, active pid.
+- Windows: create/update/visibility/focus/key/main/minimize/zoom/fullscreen
+  (save/restore frame)/close, content RGBA8 pixel upload, accept-drop flag,
+  hit-testing (`dw_ws_window_at`, `dw_ws_dock_hit`), `window_info(-1)` for the
+  key window, titles.
+- Compositor (`dw_ws_composite`/`dw_ws_scene_pixel`): desktop gradient
+  background, menu bar with app-name + menu-item blocks and separators, Dock
+  strip with per-app tiles (active highlighted), windows in z-order with drop
+  shadow, content pixels (scaled), title bar (key vs inactive tint), three
+  traffic-light buttons, title block, border, blue focus ring; cursor arrow.
+  Row-major RGBA8, deterministic, headless-readable.
+- Global menu bar model: `menu_clear`/`menu_add` (title/action/key/separator/
+  disabled/checked)/count/item text/flags/app name/`menu_select` (toggles
+  check state for action items, rejects separators/disabled).
+- Clipboard: clear/set/get/has/types/type-at/change-count (multi-type entries).
+- Cursor: set/clamp/get/kind. Displays: add/count/info/text (w,h,scale,name).
+- Drag and drop: begin(kind,data)/drop(x,y) resolving the topmost accepting
+  window / kind/data/target.
+- Input routing: `dw_ws_input(kind,gx,gy,code,flags,ch)` routes pointer events
+  to the topmost visible window under the pointer (mouse-down focuses that
+  window and its app), keyboard events to the key window, scroll to the
+  pointer window; stores events with window-local + global coordinates;
+  `event_count`/`event_pop`.
+
+### P21.2 AppKit / Foundation system APIs
+- `swift/AppKit/AppKitP21.swift` (new): all `dw_ws_*` C ABI bridges,
+  `NSScreen` (screens/mainScreen/frame/visibleFrame/backingScaleFactor/
+  deviceDescription/localizedName), `NSCursor` (kinds, current/push/pop/set,
+  synced to the window server), `NSRunningApplication` (pid/name/bundleID/
+  active/hidden/activate/hide/unhide/terminate/runningApplications),
+  `NSWorkspace` (sharedWorkspace, runningApplications, frontmostApplication,
+  launchApplication(at:options:configuration:), open(URL) routing http(s) to
+  `kAEGetURL` and files to `kAEOpenDocuments`, openFile/reveal/recycle,
+  bundleInfo(at:) parsing `Contents/Info.plist`, URLForApplication(withBundleIdentifier:)),
+  `NSWorkspaceOpenConfiguration`, `NSDraggingItem`/`NSDraggingSession`/
+  `NSDraggingSource`/`NSDraggingDestination`/`NSDraggingInfo`,
+  NSWindow `_wsSync()`/`_wsClose()`/`isDraggingDestination`/content snapshot
+  upload, NSApplication `_wsRegister()`/`_wsSyncMenu()`/
+  `_wsPerformMenuSelection(_:)` (target-aware action dispatch)/
+  `_wsPumpEvents()` (window-server events -> NSEvent -> sendEvent),
+  NSPasteboard `_wsPublish()`/`_wsPull()`, NSView
+  `registerForDraggedTypes`/`beginDraggingSession`/`_wsEndDrag(at:)`,
+  `_DWWindowServer` (reset/composite/pixel/presentScene(to:width:height:)).
+- `swift/AppKit/AppKit.swift`: NSWindow makeKeyAndOrderFront/orderFront/
+  orderOut/makeKey/close/setFrame/setFrameOrigin/setTitle/toggleFullScreen/
+  miniaturize/deminiaturize call `_wsSync()`/`_wsClose()`; NSApplication run()
+  registers + pumps window-server events, pumpAndDispatch pumps them,
+  terminate unregisters the app.
+- `swift/AppKit/AppKitP18.swift`: NSPasteboard `_items` internal,
+  clearContents/setString/setData publish to the window-server clipboard and
+  bump changeCount.
+- `swift/Foundation/FoundationP21.swift` (new): `NSDistributedNotificationCenter`
+  (selector + block observers, name/object filtering, suspended/pending/flush),
+  `AEEventClass`/`AEEventID`/`AEKeyword` + constants,
+  `NSAppleEventDescriptor` (string/url/int/list/null),
+  `NSAppleEventManager` (setEventHandler/removeEventHandler/dispatchEvent with
+  currentAppleEvent + dispatch log), minimal `NSAppleScript`.
+- `swift/Foundation/Foundation.swift`: `NSBundle` supports the
+  `.app/Contents/{Info.plist,MacOS,Resources}` layout (bundleIdentifier/
+  infoDictionary/objectForInfoDictionaryKey/bundleURL/resourceURL/
+  executablePath/pathForResource); helpers kept in `extension NSBundle` so the
+  class vtable stays ABI-compatible with prebuilt Mach-Os.
+- `crates/objc/src/lib.rs`: `dw_objc_msg2`/`dw_objc_msg3` exported for
+  selector dispatch of up to 3 arguments.
+
+### P21.3 easyos ring-3 Darwin BSD/Mach system-call layer
+- `tests/easyos_qemu/ring3_darwinserver.rs`: every guest Frame is mapped both
+  into the guest VSpace and into darwinserver (alias VA), and a `GuestMem`
+  table translates guest addresses for the delegated-syscall handler; a
+  per-thread dispatch loop (badge -> tid) answers Darwin syscalls from ring 3:
+  - BSD: exit, read, write, open, close, unlink(EROFS), chdir, getpid,
+    getuid/geteuid, dup/dup2, sigprocmask/__pthread_sigmask, ioctl, readlink,
+    munmap, mprotect (VSpace protect), fcntl, select, fsync, gettimeofday
+    (Darwin epoch + monotonic clock), mkdir(EROFS), stat/fstat/stat64/fstat64
+    (144-byte Darwin struct stat), getdirentries/getdirentries64,
+    getrlimit/setrlimit, mmap (real Frame allocation + VSpace map + alias),
+    lseek, getattrlist, poll, gettid, psynch_* (uncontended success),
+    issetugid/__pthread_*, bsdthread_create (creates a TCB in the same VSpace
+    with fault endpoint + delegation, shared memory), bsdthread_terminate,
+    bsdthread_register, workq_open, thread_selfid, getentropy.
+  - Mach traps (0x1000000+): mach_absolute_time, mach_reply_port,
+    task_self_trap, thread_self_trap, host_self_trap, mach_msg_trap.
+  - Files come from the imagefs FsSession (stat/size/read_all/write_all).
+- `tests/easyos_qemu/run_ring3.sh` guest now exercises the layer: write/exit,
+  getpid, open/read/lseek/close of /etc/motd, stat64 (mode 0100644, size 24),
+  mmap/mprotect/munmap, Mach traps, bsdthread_create + second thread running
+  in the shared VSpace (thread_ran=42), exit(7) — guest_syscalls=68,
+  opens=2 stats=1 mmaps=1 threads=1 mach=4.
+
+### P21.4 Tests (DONE)
+- Host E2E `tests/ui/p21.swift` + `run_p21.sh` → `PHASE21_WINSRV_DESKTOP_PASS`
+  (17 lines): bundle (.app Info.plist/Resources/MacOS), workspace
+  launch/bundleInfo, runningApplications/activate/hide/unhide, two windows +
+  compositor pixel checks, focus switching, scene (window/bg/menu bar/Dock),
+  chrome (title bar/close button/heights), input routing (hit/local/key),
+  windowops (minimize/zoom 1024x744/fullscreen 1024x768/restore 140x90),
+  clipboard get/set/pull, menu bar + disabled + target action dispatch,
+  cursor + displays (2 screens, scale, visibleFrame), distributed
+  notifications (selector + block), Apple events (open URL + documents),
+  drag-and-drop (target/kind/data), lifecycle (close/terminate).
+- easyos: `matrix.sh p21` PASS (guest runs the same binary with the `.app`
+  bundle pre-seeded in the read-only rootfs).
+- easyos multi-window desktop scanout E2E: `tests/ui/desktop_fb.swift` +
+  `tests/easyos_qemu/desktop_fb_verify.c` + `run_desktop_fb.sh` →
+  `PHASE21_DESKTOP_FB_EASYOS_PASS`: two apps, red/blue windows, menu bar/Dock/
+  title bar/traffic light, clipboard sync, input focus switch, composite +
+  `presentScene` to /dev/fb0 (200x140), verifier reads /dev/fb0 back and
+  confirms red window (255,0,0), blue overlap (0,0,255), menu bar (237),
+  Dock (40), title bar (242).
+- Host: 66/66. `EASYOS_TESTS=1`: 69/69 (matrix 49/49, ring3 PASS,
+  desktop_fb PASS). ABI baseline regenerated.
+
+### P21 remaining
+- Real cross-process window-server protocol (currently an in-process C ABI
+  shared library; a separate window-server process over Mach/BSD IPC is not
+  wired yet).
+- Real cross-process Mach IPC (`mach_msg_trap` only implements a minimal
+  in-process receive path), full psynch/read-write locks, bsdthread_register
+  TLS layout, kevent/workq, real process spawning from NSWorkspace (the
+  service manager out of process scope), drag image rendering/animation,
+  multi-display per-window placement and HiDPI scaling in the compositor,
+  menu bar dropdown rendering and keyboard shortcuts.

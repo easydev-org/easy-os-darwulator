@@ -756,6 +756,26 @@ pub extern "C" fn dw_objc_msg1(obj: *mut u8, sel: *const u8, a0: usize) -> usize
     }
 }
 #[no_mangle]
+pub extern "C" fn dw_objc_msg2(obj: *mut u8, sel: *const u8, a0: usize, a1: usize) -> usize {
+    unsafe {
+        if obj.is_null() { return 0; }
+        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
+        let imp = dw_objc_lookup(isa, sel);
+        let f: extern "C" fn(*mut u8, *const u8, usize, usize) -> usize = core::mem::transmute(imp);
+        f(obj, sel, a0, a1)
+    }
+}
+#[no_mangle]
+pub extern "C" fn dw_objc_msg3(obj: *mut u8, sel: *const u8, a0: usize, a1: usize, a2: usize) -> usize {
+    unsafe {
+        if obj.is_null() { return 0; }
+        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
+        let imp = dw_objc_lookup(isa, sel);
+        let f: extern "C" fn(*mut u8, *const u8, usize, usize, usize) -> usize = core::mem::transmute(imp);
+        f(obj, sel, a0, a1, a2)
+    }
+}
+#[no_mangle]
 pub extern "C" fn dw_objc_msg4(obj: *mut u8, sel: *const u8, a0: usize, a1: usize, a2: usize, a3: usize) -> usize {
     unsafe {
         if obj.is_null() { return 0; }
@@ -1318,6 +1338,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_objc_isKindOf", dw_objc_isKindOf as *const () as usize),
         ("dw_objc_className", dw_objc_className as *const () as usize),
         ("dw_objc_msg1", dw_objc_msg1 as *const () as usize),
+        ("dw_objc_msg2", dw_objc_msg2 as *const () as usize),
+        ("dw_objc_msg3", dw_objc_msg3 as *const () as usize),
         ("dw_objc_msg4", dw_objc_msg4 as *const () as usize),
         ("dw_objc_register_category", dw_objc_register_category as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),

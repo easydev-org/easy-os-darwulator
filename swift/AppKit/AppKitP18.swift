@@ -52,7 +52,7 @@ open class NSPasteboard: NSObject {
     public let name: String
     public var changeCount: Int = 0
     public var types: [NSPasteboardType] = []
-    private var _items: [[NSPasteboardType: NSObject]] = []
+    var _items: [[NSPasteboardType: NSObject]] = []
 
     public override init() { self.name = "default"; super.init() }
 
@@ -78,6 +78,7 @@ open class NSPasteboard: NSObject {
         types = []
         NSPasteboard._changeCount += 1
         changeCount = NSPasteboard._changeCount
+        if name == "Apple CFPasteboard general" { _ = _wsClipboardClear() }
         return changeCount
     }
     @discardableResult
@@ -101,6 +102,9 @@ open class NSPasteboard: NSObject {
         ensureItem(0)
         _items[0][dataType] = NSString(utf8String: string)
         if !types.contains(dataType) { types.append(dataType) }
+        NSPasteboard._changeCount += 1
+        changeCount = NSPasteboard._changeCount
+        if name == "Apple CFPasteboard general" { _wsPublish() }
         return true
     }
     public func string(forType dataType: NSPasteboardType) -> String? {
@@ -112,6 +116,9 @@ open class NSPasteboard: NSObject {
         ensureItem(0)
         _items[0][dataType] = data.ns
         if !types.contains(dataType) { types.append(dataType) }
+        NSPasteboard._changeCount += 1
+        changeCount = NSPasteboard._changeCount
+        if name == "Apple CFPasteboard general" { _wsPublish() }
         return true
     }
     public func data(forType dataType: NSPasteboardType) -> Data? {

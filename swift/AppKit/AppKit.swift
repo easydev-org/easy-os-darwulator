@@ -746,12 +746,14 @@ open class NSApplication: NSResponder {
     /// `stopWhenQueueEmpty` is true the loop returns once the queue is empty.
     open func run() {
         isRunning = true
+        _wsRegister()
         finishLaunching()
         if let d = delegate, let dd = d as? NSApplicationDelegate {
             dd.applicationDidBecomeActive(_nsNote("NSApplicationDidBecomeActiveNotification", self))
         }
         while isRunning {
             if let p = inputPump { _ = p.pump(into: self) }
+            _ = _wsPumpEvents()
             guard let e = nextEventMatchingMask(Int.max, until: nil, inMode: nil, dequeue: 1) else {
                 if stopWhenQueueEmpty { break }
                 break
@@ -767,6 +769,7 @@ open class NSApplication: NSResponder {
     @discardableResult
     open func pumpAndDispatch(window: NSWindow? = nil) -> Int {
         var n = 0
+        n += _wsPumpEvents()
         if let p = inputPump { n += p.pump(into: self, window: window) }
         while let e = nextEventMatchingMask(Int.max, until: nil, inMode: nil, dequeue: 1) {
             runIterations += 1
@@ -786,6 +789,7 @@ open class NSApplication: NSResponder {
             _ = _safeSendSelector(d, "applicationWillTerminate:", self)
         }
         isRunning = false
+        _ = _wsAppTerminate(_wsGetpid())
     }
     public func nextEventMatchingMask(_ mask: Int, until date: NSDate?, inMode mode: String?, dequeue deq: Int32) -> NSEvent? {
         if eventQueue.isEmpty { return nil }
@@ -2043,7 +2047,7 @@ open class NSWindow: NSResponder {
     open var canBecomeMain: Bool { return true }
     open override var acceptsFirstResponder: Bool { return true }
 
-    public func setTitle(_ t: String?) { title = t ?? "" }
+    public func setTitle(_ t: String?) { title = t ?? ""; _wsSync() }
     public func titleString() -> String { return title }
     public func setContentView(_ v: NSView) {
         v.removeFromSuperview()
@@ -2067,13 +2071,15 @@ open class NSWindow: NSResponder {
         if app.mainWindow == nil { app.mainWindow = self }
         becomeKey()
         contentView.viewDidMoveToWindow()
+        _wsSync()
     }
     public func orderFront(_ sender: AnyObject?) {
         isVisible = true
         let app = NSApplication.sharedApplication()
         if !app.windows.contains(where: { $0 === self }) { app.windows.append(self) }
+        _wsSync()
     }
-    public func orderOut(_ sender: AnyObject?) { isVisible = false }
+    public func orderOut(_ sender: AnyObject?) { isVisible = false; _wsSync() }
     public func makeKey() {
         let app = NSApplication.sharedApplication()
         if app.keyWindow !== self {
@@ -2081,6 +2087,7 @@ open class NSWindow: NSResponder {
             app.keyWindow = self
             becomeKey()
         }
+        _wsSync()
     }
     public func makeMain() {
         let app = NSApplication.sharedApplication()
@@ -2118,14 +2125,17 @@ open class NSWindow: NSResponder {
         if app.windows.isEmpty, let d = app.delegate as? NSApplicationDelegate, d.applicationShouldTerminateAfterLastWindowClosed(app) {
             app.terminate(nil)
         }
+        _wsClose()
     }
     public func setFrame(_ r: CGRect, display flag: Int32) {
         frame = r; _ = flag
         _delegateCall("windowDidResize:") { $0.windowDidResize(_nsNote("NSWindowDidResizeNotification", self)) }
+        _wsSync()
     }
     public func setFrameOrigin(_ p: CGPoint) {
         frame.origin = p
         _delegateCall("windowDidMove:") { $0.windowDidMove(_nsNote("NSWindowDidMoveNotification", self)) }
+        _wsSync()
     }
     public func setFrameTopLeftPoint(_ p: CGPoint) { frame.origin = p }
     public func setBackgroundColor(_ c: NSColor) { backgroundColor = c }
@@ -2146,15 +2156,17 @@ open class NSWindow: NSResponder {
     }
     public func selectNextKeyView(_ sender: AnyObject?) {}
     public func selectPreviousKeyView(_ sender: AnyObject?) {}
-    public func toggleFullScreen(_ sender: AnyObject?) { isZoomed.toggle() }
+    public func toggleFullScreen(_ sender: AnyObject?) { isZoomed.toggle(); _wsSync() }
     public func miniaturize(_ sender: AnyObject?) {
         isMiniaturized = true
         (delegate as? NSWindowDelegate)?.windowWillMiniaturize(_nsNote("NSWindowWillMiniaturizeNotification", self))
         (delegate as? NSWindowDelegate)?.windowDidMiniaturize(_nsNote("NSWindowDidMiniaturizeNotification", self))
+        _wsSync()
     }
     public func deminiaturize(_ sender: AnyObject?) {
         isMiniaturized = false
         (delegate as? NSWindowDelegate)?.windowDidDeminiaturize(_nsNote("NSWindowDidDeminiaturizeNotification", self))
+        _wsSync()
     }
     public func fieldEditor(_ create: Bool, for object: Any?) -> Any? { return nil }
     public func endEditing(for object: Any?) {}
