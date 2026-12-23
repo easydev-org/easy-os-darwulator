@@ -284,22 +284,6 @@ extension Publisher {
                 receiveCompletion: { c in sub.receive(completion: c) }))
         }
     }
-    public func tryMap<T>(_ transform: @escaping (Output) throws -> T) -> AnyPublisher<T, Error> {
-        return AnyPublisher<T, Error> { sub in
-            self.receive(subscriber: AnySubscriber<Output, Failure>(
-                receiveSubscription: { sub.receive(subscription: $0) },
-                receiveValue: { v in
-                    do { return sub.receive(try transform(v)) }
-                    catch { sub.receive(completion: .failure(error)); return .none }
-                },
-                receiveCompletion: { c in
-                    switch c {
-                    case .finished: sub.receive(completion: .finished)
-                    case .failure(let e): sub.receive(completion: .failure(e))
-                    }
-                }))
-        }
-    }
     public func filter(_ isIncluded: @escaping (Output) -> Bool) -> AnyPublisher<Output, Failure> {
         return AnyPublisher<Output, Failure> { sub in
             self.receive(subscriber: AnySubscriber<Output, Failure>(
@@ -608,4 +592,13 @@ public struct Published<Value> {
                 receiveCompletion: { _ in }))
         }
     }
+}
+
+// ---- Collection.publisher (Apple's Sequence.publisher convenience) ------
+
+public extension Sequence {
+    var publisher: SequencePublisher<Element> { return SequencePublisher(self) }
+}
+public extension Collection {
+    var publisher: SequencePublisher<Element> { return SequencePublisher(self) }
 }

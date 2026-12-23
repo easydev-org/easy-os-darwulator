@@ -65,6 +65,7 @@ comparison, see `tests/oracle/conformance.py`).
 | Combine (Publisher/Subscriber/Subject/PassthroughSubject/CurrentValueSubject/Just/Empty/Fail/SequencePublisher/Future/Deferred, operators map/filter/compactMap/removeDuplicates/dropFirst/prefix/first/count/scan/contains/flatMap/merge/combineLatest/zip/collect/replaceError/setFailureType/sink/assign/handleEvents, @Published, ObservableObject) | DONE | `tests/foundation/p22b/run.sh` |
 | Combine schedulers + timing operators (`Scheduler`, `ImmediateScheduler`, `receive(on:)`, `subscribe(on:)`, `debounce`, `throttle`, `delay`, `timeout`, `measureInterval`, `share`, `Publishers.*`) | DONE | `tests/foundation/p22c/run.sh` |
 | Dispatch (`DispatchQueue`, `DispatchGroup`, `DispatchSemaphore`, `DispatchWorkItem`, `DispatchSourceTimer`, `DispatchTime`, Combine `Scheduler`; cooperative single-threaded worker) | DONE | `tests/foundation/p22c/run.sh` |
+| Combine extra operators (catch/tryCatch/mapError, reduce, allSatisfy, ignoreOutput, first/last/output, replaceEmpty, prepend/append, collect(count), drop/prefix(while:), replaceNil, min/max, try* variants, retry, switchToLatest, buffer) + Sequence.publisher | DONE | `tests/foundation/p22d/run.sh` |
 | Foundation Swift `RunLoop` / `Timer` / `Timer.TimerPublisher` (incl. `RunLoop: Combine.Scheduler`) | DONE | `tests/foundation/p22c/run.sh` |
 | OSLog (Logger, OSLog, OSLogType, OSLogMessage interpolation + OSLogPrivacy, in-process OSLogStore) | DONE | `tests/foundation/p22b/run.sh` |
 | UniformTypeIdentifiers (UTType catalog ~80 types, conformance, extension/MIME lookup, tags) | DONE | `tests/foundation/p22b/run.sh` |
@@ -95,7 +96,7 @@ comparison, see `tests/oracle/conformance.py`).
 - No live macOS oracle: golden fixtures were produced by our runtime; the
   "Apple surface" is a recorded SDK symbol graph, not a live macOS run.
 - HTTPS/TLS, async URLSession tasks, cookie persistence; full Mach IPC and
-  psynch/kevent/workq; Combine backpressure/async scheduling and operators
+  psynch/kevent/workq; Combine true backpressure/async scheduling and operators
   beyond the implemented set (no buffer/retry/switchToLatest); Dispatch is a
   cooperative single-threaded model (no preemptive thread pool);
   NSXMLParser DTD validation/namespaces/external entities; NSFileWrapper

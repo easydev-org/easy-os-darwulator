@@ -1480,6 +1480,24 @@ verifiable at every step.
   20,265 symbols; conformance baseline 966 drifts (0 new; Combine coverage
   grew to 2,988/36,420 = 8.2%).
 
+### P22.2 Combine extra operators + Sequence.publisher (follow-up, DONE)
+- `swift/Combine/CombineOps.swift`: `catch(_:)`/`tryCatch(_:)`/`mapError(_:)`,
+  `reduce`/`tryReduce`, `allSatisfy`/`tryAllSatisfy`, `ignoreOutput`,
+  `first(where:)`, `last`/`last(where:)`, `output(at:)`/`output(in:)`,
+  `replaceEmpty`, `prepend(_:)`/`append(_:)` (publishers and elements),
+  `collect(_ count:)`, `drop(while:)`, `prefix(while:)`, `replaceNil`,
+  `min`/`max` (+`by:`), `tryMap`/`tryFilter`/`tryCompactMap`/`tryDrop`/
+  `tryPrefix`/`tryFirst`/`tryLast`/`tryRemoveDuplicates`/`tryScan`/
+  `tryContains`, `retry`, `switchToLatest`, `buffer(size:prefetch:whenFull:)`
+  with `Publishers.PrefetchStrategy`/`BufferingStrategy`, `contains(_:)`.
+- `swift/Combine/Combine.swift`: `Sequence.publisher` / `Collection.publisher`
+  convenience.
+- E2E `tests/foundation/p22d/` → `PHASE22D_COMBINE_OPS_PASS` (12 lines;
+  Apple-SDK `-typecheck` passes). Wired into `tests/run_all.sh` and
+  `matrix.sh p22d`.
+- ABI baseline 20,268 symbols; conformance baseline 1,666 drifts (0 new;
+  Combine coverage grew to 3,696/36,420 = 10.1%).
+
 ### P22 remaining
 - Real HTTPS/TLS (HTTP only today; `URLSession` is synchronous, no delegate
   session tasks/upload/download/resume, no cookies/credential storage
@@ -1493,7 +1511,10 @@ verifiable at every step.
   single-threaded, `NSRunLoop` modes/sources/timers are minimal,
   `NSMachPort` is an in-process model (no real Mach IPC), `NSUserNotifications`
   has no persistence across launches, `NSAttributedString` CoreText metrics
-  partial, `Process` runs host binaries only (no easyos spawn).
+  partial, `Process` runs host binaries only (no easyos spawn). Operators
+  return `AnyPublisher` rather than concrete `Publishers.*` types (the
+  conformance drifts), and `retry`/`switchToLatest`/`buffer` are synchronous
+  models without true backpressure/demand accounting.
 
 ## P23 — macOS oracle + bidirectional conformance suite (DONE, core)
 
