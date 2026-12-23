@@ -147,6 +147,37 @@ pub static mut OBJC_METACLASS_NSOBJECT: Class = Class {
     vtable: core::ptr::null_mut(), data: core::ptr::null(),
 };
 
+/// Native NSBundle class (declared in the Foundation Clang module, implemented
+/// by Swift extensions as categories). Foundation (Apple and our overlay) is a
+/// Clang-imported ObjC class there, so the class object lives in the runtime.
+#[repr(C)]
+struct NSBundleStorage {
+    class: Class,
+    meta: Class,
+    ro: ClassRO,
+    meta_ro: ClassRO,
+    name: [u8; 16],
+}
+
+static mut NSB: NSBundleStorage = NSBundleStorage {
+    class: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
+    meta: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
+    ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
+    meta_ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
+    name: [0u8; 16],
+};
+
+#[no_mangle]
+pub static mut OBJC_CLASS_NSBUNDLE: Class = Class {
+    isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
+    vtable: core::ptr::null_mut(), data: core::ptr::null(),
+};
+#[no_mangle]
+pub static mut OBJC_METACLASS_NSBUNDLE: Class = Class {
+    isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
+    vtable: core::ptr::null_mut(), data: core::ptr::null(),
+};
+
 #[no_mangle]
 pub static mut __objc_empty_cache: [u64; 2] = [0, 0];
 
@@ -271,6 +302,34 @@ pub fn objc_init() {
         OBJC_METACLASS_NSOBJECT.isa = meta;
         OBJC_METACLASS_NSOBJECT.superclass = cls;
         OBJC_METACLASS_NSOBJECT.data = (*meta).data;
+
+        // NSBundle: subclass of NSObject, instance size 8, no native methods
+        // (all methods come from Foundation.swift extensions / categories).
+        let nb = &raw mut NSB as *mut NSBundleStorage;
+        let np = (*nb).name.as_mut_ptr(); core::ptr::copy_nonoverlapping(b"NSBundle\0".as_ptr(), np, 9);
+        (*nb).ro.flags = 0;
+        (*nb).ro.instance_size = 8;
+        (*nb).ro.instance_start = 8;
+        (*nb).ro.name = (*nb).name.as_ptr();
+        (*nb).meta_ro.flags = 1; // RO_META
+        (*nb).meta_ro.instance_size = 40;
+        (*nb).meta_ro.instance_start = 40;
+        (*nb).meta_ro.name = (*nb).name.as_ptr();
+        let ncls = &mut (*nb).class as *mut Class;
+        let nmeta = &mut (*nb).meta as *mut Class;
+        (*ncls).isa = nmeta;
+        (*ncls).superclass = &raw const OBJC_CLASS_NSOBJECT;
+        (*ncls).cache = &raw mut __objc_empty_cache as *mut u8;
+        (*ncls).data = &(*nb).ro as *const ClassRO as *const u8;
+        (*nmeta).isa = OBJC_CLASS_NSOBJECT.isa; // NSObject's metaclass
+        (*nmeta).superclass = OBJC_CLASS_NSOBJECT.isa; // root meta inherits root class methods
+        (*nmeta).cache = &raw mut __objc_empty_cache as *mut u8;
+        (*nmeta).data = &(*nb).meta_ro as *const ClassRO as *const u8;
+        OBJC_CLASS_NSBUNDLE = (*ncls).clone();
+        OBJC_METACLASS_NSBUNDLE = (*nmeta).clone();
+        OBJC_CLASS_NSBUNDLE.isa = nmeta;
+        OBJC_METACLASS_NSBUNDLE.isa = OBJC_CLASS_NSOBJECT.isa;
+        OBJC_METACLASS_NSBUNDLE.superclass = OBJC_CLASS_NSOBJECT.isa;
     }
     unwind::init_constant_string();
 }
@@ -760,6 +819,7 @@ pub extern "C" fn objc_getClass(name: *const u8) -> *const Class {
         let ns = &raw const NS as *const NSObjectStorage;
         let cname = (*ns).name.as_ptr();
         if cstr_eq(name, cname) { return &raw const OBJC_CLASS_NSOBJECT; }
+        if cstr_eq(name, b"NSBundle\0".as_ptr()) { return &raw const OBJC_CLASS_NSBUNDLE; }
         for i in 0..CLASS_COUNT {
             if cstr_eq(CLASS_NAMES[i], name) { return CLASS_PTRS[i]; }
         }
@@ -1472,6 +1532,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_objc_register_category", dw_objc_register_category as *const () as usize),
         ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),
         ("_OBJC_METACLASS_$_NSObject", &raw const OBJC_METACLASS_NSOBJECT as *const () as usize),
+        ("_OBJC_CLASS_$_NSBundle", &raw const OBJC_CLASS_NSBUNDLE as *const () as usize),
+        ("_OBJC_METACLASS_$_NSBundle", &raw const OBJC_METACLASS_NSBUNDLE as *const () as usize),
         ("__objc_empty_cache", &raw mut __objc_empty_cache as *const () as usize),
         ("_swift_isaMask", &raw mut swift_isaMask as *const () as usize),
         ("swift_isaMask", &raw mut swift_isaMask as *const () as usize),

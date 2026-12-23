@@ -190,8 +190,18 @@ fn register_objc_classes(file: &[u8], macho: &darwulator_loader::MachO, slide: u
             unsafe {
                 let cls = *cat.add(1) as usize;
                 let methods = *cat.add(2) as usize;
+                let class_methods = *cat.add(3) as usize;
                 if cls != 0 && methods != 0 {
                     darwulator_objc::dw_objc_register_category(cls as *const darwulator_objc::Class, methods as *const darwulator_objc::MethodList);
+                }
+                if cls != 0 && class_methods != 0 {
+                    // Category class methods are attached to the metaclass
+                    // (class->isa), which is where objc_msgSend lookups start
+                    // for class-method messages.
+                    let meta = (*(cls as *const u64) as usize) & !7usize;
+                    if meta != 0 {
+                        darwulator_objc::dw_objc_register_category(meta as *const darwulator_objc::Class, class_methods as *const darwulator_objc::MethodList);
+                    }
                 }
             }
         }

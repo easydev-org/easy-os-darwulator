@@ -2507,18 +2507,30 @@ public class NSIndexPath: NSObject {
     }
 }
 
-@objc(NSBundle)
-public class NSBundle: NSObject {
-    private static let _main: NSBundle? = NSBundle(path: "/")
-    var path: UnsafePointer<CChar>
-    init(path: UnsafePointer<CChar>) {
-        self.path = UnsafePointer(dw_strdup(path)!)
-        super.init()
+// NSBundle is declared as an ObjC class in the Clang Foundation module
+// (mangling So8NSBundleC, matching Apple ABI); the runtime provides the class
+// object and these extensions compile to categories on it. Stored paths are
+// kept in a side table keyed by the object pointer (categories cannot add
+// ivars).
+nonisolated(unsafe) private var _nsbPaths: [UInt: String] = [:]
+nonisolated(unsafe) private var _nsbMain: NSBundle? = nil
+
+@inline(__always) private func _nsbKey(_ b: NSBundle) -> UInt {
+    return UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(b).toOpaque()))
+}
+
+// P21: .app bundle layout helpers (kept in extensions so the NSBundle class
+// layout stays ABI-compatible with prebuilt binaries).
+extension NSBundle {
+    @objc(mainBundle) public class func mainBundle() -> NSBundle {
+        if let m = _nsbMain { return m }
+        let m = NSBundle(path: "/")
+        _nsbMain = m
+        return m
     }
-    @objc public class func mainBundle() -> NSBundle { return _main! }
-    @objc public func bundlePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_rootPath)!) }
-    @objc public func resourcePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_resourcesPath)!) }
-    @objc public func pathForResource(_ name: NSString) -> UnsafePointer<CChar>? {
+    @objc(bundlePath) public func bundlePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_rootPath)!) }
+    @objc(resourcePath) public func resourcePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_resourcesPath)!) }
+    @objc(pathForResource:) public func pathForResource(_ name: NSString) -> UnsafePointer<CChar>? {
         let p = _resourcesPath + "/" + String(cString: name.utf8String()!)
         return UnsafePointer(dw_strdup(p)!)
     }
@@ -2533,18 +2545,18 @@ public class NSBundle: NSObject {
         }
         return nil
     }
-}
-
-// P21: .app bundle layout helpers (kept in an extension so the NSBundle class
-// vtable layout stays ABI-compatible with prebuilt binaries).
-extension NSBundle {
     public convenience init(path: String) {
-        self.init(path: path.withCString { UnsafePointer(dw_strdup($0)!) })
+        self.init()
+        _nsbPaths[_nsbKey(self)] = path
+    }
+    public convenience init(path: UnsafePointer<CChar>) {
+        self.init()
+        _nsbPaths[_nsbKey(self)] = String(cString: path)
     }
     /// Bundle root: `.../Foo.app` for an app-bundle executable
     /// (`.../Foo.app/Contents/MacOS/Foo`), else the configured path.
     public var _rootPath: String {
-        let stored = String(cString: path)
+        let stored = _nsbPaths[_nsbKey(self)] ?? "/"
         if stored != "/" { return stored }
         let exe = dw_argv(0).map { String(cString: $0) } ?? ""
         if let r = exe.range(of: "/Contents/MacOS/") {

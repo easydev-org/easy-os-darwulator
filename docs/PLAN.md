@@ -1859,6 +1859,23 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
   (`10Foundation8NSBundleC` here). `apple_layout_gate.py` still 7/7.
   All SwiftUI-linked test Mach-Os rebuilt (`rebuild_all_ui.sh`) and the ABI
   symbol graph baseline regenerated (20,446 symbols). Host 73/73; oracle 9/9.
+- P26.3b `NSBundle` is an Objective-C class (Apple `So8NSBundleC` mangling):
+  `swift/Foundation/include/Foundation/NSBundle.h` declares `@interface
+  NSBundle : NSObject @end` (Clang Foundation module); the Rust objc4 runtime
+  exports `_OBJC_CLASS_$_NSBundle` / `_OBJC_METACLASS_$_NSBundle` (metaclass
+  inherits NSObject's metaclass, `objc_getClass("NSBundle")` resolves); the
+  Swift Foundation overlay implements every method in `extension NSBundle`
+  (`@objc(mainBundle)`/`bundlePath`/`pathForResource:`/`pathForResource:ofType:`
+  class/instance methods), which compile to category method lists. Storage
+  (`path`) moved to a global `_nsbPaths` table keyed by object pointer (no
+  ivars added). `crates/rt` now registers `__objc_catlist` class methods
+  (`category_t + 24`) on the class metaclass. `Text.init(_:tableName:bundle:
+  comment:)` now mangles with `So8NSBundleCSg`: `apple_symbol_gate.py`:
+  vstack_button **42/42 (100%)**, min_text 15/15 (100%), combine_ops 10/10
+  (100%); ABI baseline regenerated (20,442 symbols; expected NSBundle/@objc
+  USR shift `c:@M@Foundation@objc(cs)NSBundle` -> `c:objc(cs)NSBundle` and
+  SwiftUI Text.init -> `So8NSBundle...`). All Foundation/UI test Mach-Os
+  rebuilt + dylibs synced; host `tests/run_all.sh` 73/73; layout gate 7/7.
 
 
 

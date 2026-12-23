@@ -6633,7 +6633,7 @@
     "dismiss(_:)"
    ]
   },
-  "s:6AppKit16NSViewControllerC7nibName6bundleACSSSg_10Foundation8NSBundleCSgtcfc": {
+  "s:6AppKit16NSViewControllerC7nibName6bundleACSSSg_So8NSBundleCSgtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(nibName: String?, bundle: NSBundle?)",
@@ -20962,6 +20962,141 @@
     "dw_nsurl_new(_:)"
    ]
   },
+  "c:@CM@Foundation@@objc(cs)NSBundle(cm)mainBundle": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(mainBundle) class func mainBundle() -> NSBundle",
+   "title": [
+    "NSBundle",
+    "mainBundle()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)URLForResource:withExtension:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func URLForResource(_ name: NSString, withExtension ext: NSString?) -> NSURL?",
+   "title": [
+    "NSBundle",
+    "URLForResource(_:withExtension:)"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundleIdentifier": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func bundleIdentifier() -> NSString?",
+   "title": [
+    "NSBundle",
+    "bundleIdentifier()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundlePath": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(bundlePath) func bundlePath() -> UnsafePointer<CChar>?",
+   "title": [
+    "NSBundle",
+    "bundlePath()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundleURL": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func bundleURL() -> NSURL",
+   "title": [
+    "NSBundle",
+    "bundleURL()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)executablePath": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func executablePath() -> UnsafePointer<CChar>?",
+   "title": [
+    "NSBundle",
+    "executablePath()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)infoDictionary": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func infoDictionary() -> NSDictionary?",
+   "title": [
+    "NSBundle",
+    "infoDictionary()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)isLoaded": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func isLoaded() -> Int32",
+   "title": [
+    "NSBundle",
+    "isLoaded()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)load": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func load() -> Int32",
+   "title": [
+    "NSBundle",
+    "load()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)localizedStringForKey:value:table:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func localizedString(forKey key: NSString, value: NSString?, table: NSString?) -> NSString",
+   "title": [
+    "NSBundle",
+    "localizedString(forKey:value:table:)"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)objectForInfoDictionaryKey:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func objectForInfoDictionaryKey(_ key: NSString) -> NSObject?",
+   "title": [
+    "NSBundle",
+    "objectForInfoDictionaryKey(_:)"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)pathForResource:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(pathForResource:) func pathForResource(_ name: NSString) -> UnsafePointer<CChar>?",
+   "title": [
+    "NSBundle",
+    "pathForResource(_:)"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)pathForResource:ofType:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(pathForResource:ofType:) func pathForResource(_ name: NSString, ofType ext: NSString?) -> UnsafePointer<CChar>?",
+   "title": [
+    "NSBundle",
+    "pathForResource(_:ofType:)"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)resourcePath": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(resourcePath) func resourcePath() -> UnsafePointer<CChar>?",
+   "title": [
+    "NSBundle",
+    "resourcePath()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)resourceURL": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func resourceURL() -> NSURL?",
+   "title": [
+    "NSBundle",
+    "resourceURL()"
+   ]
+  },
   "c:@CM@Foundation@@objc(cs)NSObject(im)className": {
    "access": "public",
    "kind": "swift.method",
@@ -21104,96 +21239,6 @@
    "title": [
     "NSArray",
     "sortedArrayUsingSelector(_:)"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)URLForResource:withExtension:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func URLForResource(_ name: NSString, withExtension ext: NSString?) -> NSURL?",
-   "title": [
-    "NSBundle",
-    "URLForResource(_:withExtension:)"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)bundleIdentifier": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func bundleIdentifier() -> NSString?",
-   "title": [
-    "NSBundle",
-    "bundleIdentifier()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)bundleURL": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func bundleURL() -> NSURL",
-   "title": [
-    "NSBundle",
-    "bundleURL()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)executablePath": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func executablePath() -> UnsafePointer<CChar>?",
-   "title": [
-    "NSBundle",
-    "executablePath()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)infoDictionary": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func infoDictionary() -> NSDictionary?",
-   "title": [
-    "NSBundle",
-    "infoDictionary()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)isLoaded": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func isLoaded() -> Int32",
-   "title": [
-    "NSBundle",
-    "isLoaded()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)load": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func load() -> Int32",
-   "title": [
-    "NSBundle",
-    "load()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)localizedStringForKey:value:table:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func localizedString(forKey key: NSString, value: NSString?, table: NSString?) -> NSString",
-   "title": [
-    "NSBundle",
-    "localizedString(forKey:value:table:)"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)objectForInfoDictionaryKey:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func objectForInfoDictionaryKey(_ key: NSString) -> NSObject?",
-   "title": [
-    "NSBundle",
-    "objectForInfoDictionaryKey(_:)"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSBundle(im)resourceURL": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func resourceURL() -> NSURL?",
-   "title": [
-    "NSBundle",
-    "resourceURL()"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSCharacterSet(cm)whitespaceAndNewlineCharacterSet": {
@@ -22770,59 +22815,6 @@
    "title": [
     "NSBlockPredicate",
     "evaluateWithObject(_:)"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSBundle": {
-   "access": "public",
-   "kind": "swift.class",
-   "sig": "@objc(NSBundle) class NSBundle",
-   "title": [
-    "NSBundle"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSBundle(cm)mainBundle": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func mainBundle() -> NSBundle",
-   "title": [
-    "NSBundle",
-    "mainBundle()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSBundle(im)bundlePath": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func bundlePath() -> UnsafePointer<CChar>?",
-   "title": [
-    "NSBundle",
-    "bundlePath()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSBundle(im)pathForResource:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func pathForResource(_ name: NSString) -> UnsafePointer<CChar>?",
-   "title": [
-    "NSBundle",
-    "pathForResource(_:)"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSBundle(im)pathForResource:ofType:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc(pathForResource:ofType:) func pathForResource(_ name: NSString, ofType ext: NSString?) -> UnsafePointer<CChar>?",
-   "title": [
-    "NSBundle",
-    "pathForResource(_:ofType:)"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSBundle(im)resourcePath": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func resourcePath() -> UnsafePointer<CChar>?",
-   "title": [
-    "NSBundle",
-    "resourcePath()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSByteCountFormatter": {
@@ -30325,42 +30317,6 @@
    "sig": "class NSBundle",
    "title": [
     "NSBundle"
-   ]
-  },
-  "c:objc(cs)NSBundle(cm)mainBundle": {
-   "access": "open",
-   "kind": "swift.type.method",
-   "sig": "class func main() -> Self!",
-   "title": [
-    "NSBundle",
-    "main()"
-   ]
-  },
-  "c:objc(cs)NSBundle(im)bundlePath": {
-   "access": "open",
-   "kind": "swift.method",
-   "sig": "func bundlePath() -> UnsafePointer<CChar>!",
-   "title": [
-    "NSBundle",
-    "bundlePath()"
-   ]
-  },
-  "c:objc(cs)NSBundle(im)pathForResource:": {
-   "access": "open",
-   "kind": "swift.method",
-   "sig": "func path(forResource name: NSString!) -> UnsafePointer<CChar>!",
-   "title": [
-    "NSBundle",
-    "path(forResource:)"
-   ]
-  },
-  "c:objc(cs)NSBundle(im)resourcePath": {
-   "access": "open",
-   "kind": "swift.method",
-   "sig": "func resourcePath() -> UnsafePointer<CChar>!",
-   "title": [
-    "NSBundle",
-    "resourcePath()"
    ]
   },
   "c:objc(cs)NSByteCountFormatter": {
@@ -42143,15 +42099,6 @@
     "gregorian"
    ]
   },
-  "s:10Foundation8NSBundleC4pathACSS_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init(path: String)",
-   "title": [
-    "NSBundle",
-    "init(path:)"
-   ]
-  },
   "s:10Foundation8NSLocaleC10identifierACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -44592,6 +44539,24 @@
    "title": [
     "objc_object",
     "init()"
+   ]
+  },
+  "s:So8NSBundleC10FoundationE4pathABSPys4Int8VG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(path: UnsafePointer<CChar>)",
+   "title": [
+    "NSBundle",
+    "init(path:)"
+   ]
+  },
+  "s:So8NSBundleC10FoundationE4pathABSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(path: String)",
+   "title": [
+    "NSBundle",
+    "init(path:)"
    ]
   },
   "s:So8NSObjectC10FoundationE11addObserver_10forKeyPath7options7contextyAB_SSSiSvSgtF": {
@@ -60525,7 +60490,7 @@
     "init(verbatim:)"
    ]
   },
-  "s:7SwiftUI4TextV_9tableName6bundle7commentAcA18LocalizedStringKeyV_SSSg10Foundation8NSBundleCSgs06StaticI0VSgtcfc": {
+  "s:7SwiftUI4TextV_9tableName6bundle7commentAcA18LocalizedStringKeyV_SSSgSo8NSBundleCSgs06StaticI0VSgtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ key: LocalizedStringKey, tableName: String?, bundle: NSBundle?, comment: StaticString?)",
