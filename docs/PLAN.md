@@ -1696,3 +1696,175 @@ verifiable at every step.
   CF objects (only the ObjC alloc table hook).
 - Documentation compatibility matrix is manual; the Apple surface conformance
   numbers remain the machine-checked source of truth.
+
+---
+
+# P25+ — 真正的 Apple ABI 对齐（L2）与 macOS VM 双向验证（P25–P29）
+
+P15–P24 完成的是 **自洽实现**：L1（源码可移植，Apple SDK `-typecheck` 通过）、
+自研模块的 L2（darwulator 内部）、L3（自产 golden 的截图/输出对比）。P23 的
+“oracle”是录制的 Apple `.swiftinterface` 符号表，**不是真实 macOS 运行**，且
+SwiftUI/AppKit/Foundation 的对外“形状”与 Apple 二进制不兼容：真实 Apple SDK
+编译出的客户端无法链接我们的库。本节把 L2/L3 真正补齐。
+
+## 0. P25 之前实测的 ABI 差距基线（2026-12-23）
+
+对 macOS 15 SDK（`/root/work/sdk/MacOSX.sdk`，SwiftUICore + SwiftUI 拆分）实测：
+
+| 指标 | Apple | 我们（`libSwiftUI.dylib`） |
+|---|---|---|
+| `View` 协议 requirements | `_makeView`/`_makeViewList`/`_viewListCount` + `Body` + `body` | 仅 `Body` + `body`（且多出 `_SwiftUIViewNode`） |
+| `Text` 布局 | `@frozen`：`storage: Storage` + `modifiers: [Modifier]` | 单个 `String content` |
+| `Color` 布局 | `@frozen`：`provider: AnyColorBox`（8 字节） | `r,g,b,a: Double`（32 字节） |
+| `@frozen public struct/enum` | 158 个 | 0 |
+| `@inlinable`/`@usableFromInline` | 1210 处 | 0 |
+| 唯一 `$s7SwiftUI…` 导出符号 | 60,702（SwiftUI 16,863 + SwiftUICore 43,839） | 4,325（与 Apple 重合 1,093 = 25.3%） |
+| `ViewP` 的 `_makeView` 等描述符 | 有 | 0（`llvm-nm` 查无） |
+| Apple SDK 最小客户端 `VStack{Text("hi").font(.title);Button("go");Color.red.frame(...)}.padding(8)` | 77 个未定义符号 | 可解析 21，缺 56（含 `ViewP05_makeC0…Tq`、`ViewPAAE05_makeC0…FZ`、`Text.font`、`Button` init、`LocalizedStringKey.stringLiteral`、`ModifiedContent` conditional conformance、`frame`/`padding` extension） |
+
+结论：**我们是“同名模块 + 自己的声明/布局”，能编译自己的调用方，但不是
+Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@inlinable`
+内联体、`@usableFromInline` 内部符号、SwiftUICore/SwiftUI 双模块、`@_originallyDefinedIn`
+六项是对齐的硬前提。ObjC 侧（AppKit/Foundation 的 `@objc` 类）因 non-fragile ABI
+宽松许多，主要是 selector/KVC/KVO/协议一致性/`+load` 时机。
+
+## P25 — Apple ABI 门面工具链 + 真实 macOS VM oracle（基础设施）
+
+目标：把“Apple 契约”变成机器可读、可回归、可度量的门禁，并让真实 macOS 参与验证。
+
+### P25.1 macOS VM 测试环境（本地盘 / GHCR slim 盘）
+- 已有可用路径（2026-12-23 实测）：pod 内 `/dev/kvm` + `qemu-system-x86_64`，
+  `/disks/work/mac14test/` 用 `/host-disks-ro/work/repo-disks/macos-14-ehyp.raw`
+  （64 GiB 稀疏）+ `macfw/{macos.rom,macos.vars,boot-nv2.img}` 启动到桌面
+  （OpenCore + AppleSMC + virtio-vga + xHCI；`serial.log` 有 XNU 日志；QMP
+  `screendump` 1920×1080）。
+- 脚本化 `tests/macos_vm/`：`start.sh`（启动、等桌面、QMP 截图）、
+  `push.sh`（往 guest 拷文件：9p / ISO / 网络）、`exec.sh`（SSH 或 LaunchDaemon
+  执行命令并取回 stdout）、`stop.sh`。优先修通 **SSH（remote login）** 或
+  自启 agent，作为“在 macOS 上执行任意我们的二进制/脚本”的通道。
+- 验证素材：`macos14-slim` / `macos26-slim`（`ghcr.io/easydev-org/easyvm-macos`，
+  压缩 10.2 GB / 14.6 GB，OCI `pull-artifact.sh` 可拉）；作为 CI 可选盘。
+- 输出：`tests/macos_vm/verify.sh` → `PHASE25_MACOS_VM_PASS`（截图非固件、
+  guest `sw_vers` + 一条我们的二进制输出）。
+
+### P25.2 `.swiftinterface` → ABI 声明/布局/符号清单生成器（facade+symbol gate DONE）
+- `tests/abi/apple_facade.py` → `tests/abi/apple_facade.json`：解析 SwiftUI/SwiftUICore/
+  Combine 的 `x86_64-apple-macos.swiftinterface`，统计 `@frozen`/`@inlinable`/
+  `@usableFromInline`/协议 requirements/`@_originallyDefinedIn`（SwiftUI frozen=88、
+  inlinable=172、usableFromInline=262、445 types、35 protocols；SwiftUICore frozen=251、
+  inlinable=516、usableFromInline=260、382 types、41 protocols）。
+- `tests/abi/apple_symbol_gate.py` + `tests/abi/apple_clients/{min_text,vstack_button,combine_ops}.swift`：
+  用 Apple SDK 编译客户端 `.o`，`llvm-nm -u` 取 SwiftUI/Combine 未定义符号对照
+  `libSwiftUI.dylib` 导出，基线在 `apple_symbol_gate.json`。当前：`min_text` 15 未定义/
+  解析 6（40%）、`vstack_button` 42/21（50%）、`combine_ops` 10/0（0%）。
+  门禁：resolved 数不得低于基线、不得出现新的 missing 符号（`DW_ORACLE_REGEN=1` 刷新）。
+- 已接入 `tests/oracle/run.sh` 为 `oracle/apple_facade`、`oracle/apple_symbols`
+  两项（`oracle: 8 passed`）。
+- 待做：`apple_layout_probe.swift` + macOS VM 运行生成 `apple_layouts.json`（@frozen
+  大小/对齐/字段偏移 golden）。
+
+### P25.2-old `.swiftinterface` → ABI 声明/布局/符号清单生成器
+- `tests/abi/apple_facade.py`：解析 Apple `*.swiftinterface`（SwiftUI /
+  SwiftUICore / AppKit Swift overlay / Foundation Swift overlay / Combine 等），
+  抽取：类型（`@frozen`/`@_fixed_layout` 字段顺序与类型）、协议（requirement
+  集合与顺序）、`@inlinable`/`@usableFromInline` 声明、`@_originallyDefinedIn`、
+  模块归属；生成 `tests/abi/apple_facade.json`。
+- `tests/abi/apple_layout_probe.swift`：用 Apple SDK 编译并**在 macOS VM 上运行**
+  一个探针，打印关键类型的 `MemoryLayout.size/alignment/stride` 与
+  `offset(of:)` → `tests/abi/apple_layouts.json`（布局 golden）。
+- `tests/abi/apple_symbol_gate.py`：对一批 Apple SDK 编译的“客户端样例 .o”
+  用 `llvm-nm -u` 抽未定义符号，对照我们的 dylib 报“解析率/缺失清单”，
+  并把该清单作为 L2 待办基线（当前样例 21/77）。
+- 门禁接入 `tests/oracle/run.sh`（`oracle/apple_abi`），`DW_ORACLE_REGEN=1`
+  重生成基线。
+
+## P26 — SwiftUICore/SwiftUI 的 L2 最小可运行子集（Apple 客户端真跑起来）
+
+目标：Apple SDK 编译的 `Text("hi").font(.title)` 级 app 能在 darwulator 上加载、
+渲染并被我们的测试识别；原型阶段用 macOS VM 跑同一 source 对照输出。
+
+### P26.1 模块与契约
+- 拆出 `swift/SwiftUICore/`（`Text`/`Color`/`Font`/`View`/`ViewBuilder`/`Alignment`/
+  `ModifiedContent`/`TupleView` 等）与 `swift/SwiftUI/`（`VStack`/`Button`/`Image`/
+  修饰符扩展等），dylib 名 `libSwiftUICore.dylib` + `libSwiftUI.dylib`，符号
+  mangle 保持 `7SwiftUI`（`@_originallyDefinedIn(module: "SwiftUI", macOS 15.0)`），
+  并生成对应 `.tbd`。
+- `View` 协议补齐 3 个静态 requirement（加 `@preconcurrency @MainActor` 匹配 Apple）。
+- `ViewBuilder`/`TupleView`/`ModifiedContent` 的 Apple 签名与 conformance。
+
+### P26.2 `@frozen` 布局对齐（按 apple_layouts.json）
+- `Text`：字段改为 Apple 的 `storage: Text.Storage`（`enum Storage { verbatim(String); anyTextStorage(AnyTextStorage) }`）
+  + `modifiers: [Text.Modifier]`；内部把 `verbatim` 映射到我们的渲染。
+- `Color`：单字段 `provider: AnyColorBox`（8 字节 box 指针），内部接我们的颜色；
+- `Font`、`Alignment`、`HorizontalAlignment`、`VerticalAlignment`、`Edge`、
+  `EdgeInsets` 等按 Apple 布局重排；所有 `@inlinable` 公共 init/方法提供同签名
+  实现（mangling 自动一致）。
+- 所有 `View` 扩展的 `@inlinable` 默认实现符号（`ViewPAAE05_makeC0…`、`frame`、
+  `padding` 等）用同签名补出并转发到我们的 `_makeNode` 渲染。
+
+### P26.3 图适配层
+- 实现 Apple 形状的 `_GraphValue`/`_ViewInputs`/`_ViewOutputs`/`_ViewListInputs`/
+  `_ViewListOutputs`/`_ViewListCountInputs`/`_Graph`（`@frozen`/`@usableFromInline`
+  按 interface 字段对齐，内部仅携带 `_VNode` 盒子）；`_makeView` 把
+  `_GraphValue<Self>` 转成我们的节点树，`_ViewOutputs` 回传。
+- `Apple-SDK` 客户端测试：`tests/l2/apple_min.swift`（用 Apple SDK 编译成
+  Mach-O），darwulator 加载运行并输出 `texts`；macOS VM 跑同 source 对比。
+- 门禁：`tests/l2/run.sh` → `PHASE26_L2_APPLE_SWIFTUI_PASS`，并接入
+  `run_all.sh`/`matrix.sh`。
+
+## P27 — 扩大 L2 覆盖面（AppKit/Foundation/Combine/Observation）
+
+- `Observation`：`@Observable` 宏展开依赖的访问器/`ObservationRegistrar` 符号
+  按 Apple ABI 对齐；`withObservationTracking`。
+- `Combine`：`NotificationCenter.publisher`、`@Published` 内部符号与 `Subscribers.*`
+  的 Apple 签名；`RunLoop`/`DispatchQueue` 的 Combine `SchedulerTimeType` 字段布局。
+- `Foundation` Swift overlay 的 `@frozen/@inlinable` 类型（`URL`/`Date`/`Data`/
+  `IndexPath`/`Calendar` 等）与 ObjC 类（`NSString`/`NSArray`/`NSDictionary`/`NSURL`）
+  selector/KVC/协议一致性对齐，逐步把“Apple 客户端缺符号清单”压下去。
+- `AppKit`：`NSView`/`NSWindow`/`NSApplication` 的 ObjC 方法族补齐、协议一致性、
+  `+load` 时机、KVC/KVO 绑定。
+- 门禁：`oracle/apple_abi` 解析率目标逐阶段提升（P26: 最小子集 100%；
+  P27: 样例集 ≥ 80%）。
+
+## P28 — 全量 L3 双向验证（真实 macOS ↔ darwulator）
+
+- 用 macOS VM 跑 20 个语料 app 的 **Apple SDK 编译版**，记录真实 macOS 的
+  输出/截图 golden（替换现在自产 golden）；`tests/oracle/run.sh` 改为与真实
+  macOS golden 对比（≤1% 像素容差）。
+- 反向：把 **我们 SDK 编译的 Mach-O** 拷进 macOS VM 运行（真实 dyld/chained
+  fixups/ObjC sections/LC_*），修复不兼容点；`tests/l2/run_on_macos.sh`。
+- 双向语料门禁：`PHASE28_BIDIRECTIONAL_PASS`（L1 source 同源 + macOS golden 对比 +
+  our-SDK 在 macOS 运行）。
+
+## P29 — 剩余系统能力与文档收口
+
+- P22 剩余：HTTPS/TLS、异步 URLSession、Combine 真背压/`buffer` 按需、
+  `NSXMLParser` DTD/命名空间/外部实体、`NSFileWrapper` Apple 格式、
+  `NSUserNotifications` 持久化、`NSMachPort` 真 Mach IPC、easyos `Process`。
+- P20 剩余：MSL → SPIR-V 完整编译（现在只简单 passthrough/常量）。
+- P24 剩余：easyos guest 性能预算、glyph atlas、CGContext dirty-rect、
+  CF 泄漏检查。
+- 文档：`docs/ABI_NOTES.md` 增加 Apple 契约章节；`COMPATIBILITY.md` 用
+  apple_abi 解析率替换/补充覆盖率数字；PLAN 各阶段 remaining 与状态同步。
+
+## 执行顺序与验收
+
+P25（工具+VM）→ P26（SwiftUI 最小子集 L2）→ P27（宽面覆盖）→ P28（双向 L3）→ P29（收口）。
+
+每个里程碑：
+1. host `bash tests/run_all.sh` 全绿；
+2. `EASYOS_TESTS=1 bash tests/run_all.sh` 全绿（新增用例接入 `matrix.sh`）；
+3. 新增 L2/L3 门禁脚本（Apple SDK 客户端 / 布局 golden / macOS VM golden）；
+4. 更新 `docs/PLAN.md`、`docs/COMPATIBILITY.md`、`docs/ABI_NOTES.md`；
+5. 按约定提交并推送，工作区 clean。
+
+### 风险与约束
+- macOS VM 需要 OpenCore + KVM，启动慢（分钟级）且占 8 GiB；CI 中作为可选
+  门禁（`DW_MACOS_VM=1`），本 pod 内可常驻调试。
+- `@frozen`/`@inlinable` 对齐可能触发我们现有 SwiftUI 调用方 ABI 变化：
+  与 P23.5 一样需重建全部依赖 SwiftUI 的测试 Mach-O 与 ABI baseline。
+- Apple `@inlinable` 函数体语义（图构建）若被客户端内联，必须保证它们调用到的
+  内部符号存在；我们只保证 `_ViewOutputs`/`_Graph` 的“形状”一致，语义由我们的
+  renderer 承担（不能保证 Apple 内部图算法逐位一致，只保证可见渲染结果一致）。
+- 无 Apple 源码/私有头文件：字段名/类型以 `.swiftinterface` 为准；`package`
+  /`internal` 类型按 interface 中出现的 `@usableFromInline` 声明镜像。

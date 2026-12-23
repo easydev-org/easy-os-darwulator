@@ -69,5 +69,11 @@ report "oracle/dyld_matrix" "$dyld"
 fuzz="$(python3 "$HERE/fuzz.py" 2>/dev/null | tail -1)"
 report "oracle/fuzz" "$fuzz"
 
+# ---- 7. Apple ABI facade + Apple-SDK client symbol-resolution gate (P25) ----
+fac="$(python3 "$HERE/../abi/apple_facade.py" 2>/dev/null | tail -1)"
+report "oracle/apple_facade" "$fac"
+symg="$(python3 "$HERE/../abi/apple_symbol_gate.py" 2>/dev/null | tail -1)"
+report "oracle/apple_symbols" "$symg"
+
 echo "oracle: $pass passed, $fail failed"
 if [ "$fail" -eq 0 ]; then echo "PHASE23_ORACLE_PASS"; else echo "PHASE23_ORACLE_FAIL"; exit 1; fi
