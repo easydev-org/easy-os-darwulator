@@ -1876,6 +1876,58 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
   USR shift `c:@M@Foundation@objc(cs)NSBundle` -> `c:objc(cs)NSBundle` and
   SwiftUI Text.init -> `So8NSBundle...`). All Foundation/UI test Mach-Os
   rebuilt + dylibs synced; host `tests/run_all.sh` 73/73; layout gate 7/7.
+- P26.3c `@inlinable`/`@_alwaysEmitIntoClient` ABI alignment: SwiftUI public
+  implementations now mirror Apple's `.swiftinterface` inlining contract so the
+  SAME client compiles and runs against the Apple SDK on real macOS 14 and
+  against our modules on darwulator (`-Onone` and `-O`):
+  * `@_alwaysEmitIntoClient` (Apple does not export these symbols; they are
+    inlined into the client): `ViewBuilder.buildBlock` (incl. parameter-pack
+    `each Content`), `buildEither`/`buildIf`/`buildOptional`/
+    `buildLimitedAvailability`/`buildExpression`/`buildArray`,
+    `ModifiedContent.init(content:modifier:)`, `View.modifier(_:)`,
+    `View.foregroundColor(_:)`/`foregroundStyle(_:)`, `Text.init(verbatim:)`,
+    `Text.init(_ value: Int)`, `Text.init<S: LosslessStringConvertible>(_:)`,
+    `Text.init<F: BinaryFloatingPoint>(_:)`, `Text.init<S: StringProtocol>(_:)`,
+    `Text.font/foregroundColor/foregroundStyle/fontWeight/bold/italic/+(_:)`,
+    `Text.AnyTextStorage.init`, `Button` title initializers,
+    `_ConditionalContent.init(_storage:)`, `Edge.Set(rawValue:)`/`init(_:)`,
+    `Edge.init?(rawValue:)`.
+  * `@inlinable` (always exported, may also be inlined): `View.padding`
+    (`EdgeInsets` / `Edge.Set,_ length` / `CGFloat`),
+    `View.frame(width:height:alignment:)`, `View.background` (View / closure /
+    `ShapeStyle` + ignoresSafeAreaEdges / shapes), `View.environment`,
+    `TupleView.init`, `EmptyView.init`, `_VariadicView.Tree` inits,
+    `_VStackLayout`/`_HStackLayout`/`_ZStackLayout`/`_PaddingLayout` inits,
+    `EdgeInsets` inits + `init(_all:)`, `Color` colorspace/white/hue inits,
+    `Button.init(action:label:)`/`init(role:action:label:)`, `ButtonRole`
+    initializers.
+  * `CGFloat` (`CoreGraphics`): `integerLiteral`/`floatLiteral` are
+    `@_transparent` (inline) and `init<T: BinaryInteger>` is
+    `@_alwaysEmitIntoClient` (Apple does not export it from CoreGraphics).
+  * Public type shapes changed to match Apple's ABI: `Edge` is now `enum: Int8`
+    (`top=0,leading=1,bottom=2,trailing=3`) with nested `Edge.Set: OptionSet`
+    (`Int8`, all=15, horizontal=10, vertical=5); `EdgeInsets` `@frozen` with
+    non-defaulted `init(top:leading:bottom:trailing:)` + `init()`; `VStack`/
+    `HStack`/`ZStack` are `@frozen` wrappers over
+    `_VariadicView.Tree<_VStackLayout, Content>`; `Text` is `@frozen` with
+    Apple's `Storage`/`Modifier` enums; `Color` is `@frozen` with nested
+    `RGBColorSpace`; `Button` is `@frozen` with `role: ButtonRole?`; module
+    gains `_FormatSpecifiable` (+ Int/UInt/Float/Double/CGFloat conformances),
+    `LocalizedStringKey.StringInterpolation.appendInterpolation(_:specifier:)`,
+    `_EnvironmentKeyWritingModifier`, `_ForegroundStyleModifier`,
+    `_BackgroundModifier`, `_BackgroundStyleModifier`,
+    `_BackgroundShapeModifier`, `_VariadicView_ViewRoot` protocol shape.
+  * `swift/build_ui.sh`: AppKit now `-needed_library`s CoreGraphics/QuartzCore
+    so clients that only link SwiftUI+Foundation still load our AppKit.
+  * New gate `tests/abi/dual_run_gate.py` (`PHASE26_DUAL_RUN_PASS`, wired into
+    `tests/oracle/run.sh` as `oracle/apple_dual`): compiles
+    `tests/abi/apple_clients/dual_swiftui.swift` with both SDKs at
+    `-Onone`/`-O`, checks every referenced SwiftUI/Foundation/CoreGraphics
+    symbol is exported by real macOS 14 (`tests/abi/apple_exports.json`
+    snapshot from a dlsym probe), and runs each Mach-O on darwulator.
+    `apple_symbol_gate.py` now includes the new client (dual_swiftui 78/78 =
+    100%); ABI baseline regenerated (20,712 symbols). Host
+    `tests/run_all.sh` 73/73.
 
 
 

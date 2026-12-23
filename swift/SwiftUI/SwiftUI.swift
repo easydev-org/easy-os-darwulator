@@ -62,25 +62,89 @@ public struct _ViewListCountInputs {
     public init() {}
 }
 
+public protocol _FormatSpecifiable: Equatable {
+    associatedtype _Arg: CVarArg
+    var _arg: _Arg { get }
+    var _specifier: String { get }
+}
+extension Int: _FormatSpecifiable {
+    public var _arg: Int64 { Int64(self) }
+    public var _specifier: String { "%lld" }
+}
+extension Int8: _FormatSpecifiable {
+    public var _arg: Int32 { Int32(self) }
+    public var _specifier: String { "%d" }
+}
+extension Int16: _FormatSpecifiable {
+    public var _arg: Int32 { Int32(self) }
+    public var _specifier: String { "%d" }
+}
+extension Int32: _FormatSpecifiable {
+    public var _arg: Int32 { self }
+    public var _specifier: String { "%d" }
+}
+extension Int64: _FormatSpecifiable {
+    public var _arg: Int64 { self }
+    public var _specifier: String { "%lld" }
+}
+extension UInt: _FormatSpecifiable {
+    public var _arg: UInt64 { UInt64(self) }
+    public var _specifier: String { "%llu" }
+}
+extension UInt8: _FormatSpecifiable {
+    public var _arg: UInt32 { UInt32(self) }
+    public var _specifier: String { "%u" }
+}
+extension UInt16: _FormatSpecifiable {
+    public var _arg: UInt32 { UInt32(self) }
+    public var _specifier: String { "%u" }
+}
+extension UInt32: _FormatSpecifiable {
+    public var _arg: UInt32 { self }
+    public var _specifier: String { "%u" }
+}
+extension UInt64: _FormatSpecifiable {
+    public var _arg: UInt64 { self }
+    public var _specifier: String { "%llu" }
+}
+extension Float: _FormatSpecifiable {
+    public var _arg: Double { Double(self) }
+    public var _specifier: String { "%g" }
+}
+extension Double: _FormatSpecifiable {
+    public var _arg: Double { self }
+    public var _specifier: String { "%g" }
+}
+extension CGFloat: _FormatSpecifiable {
+    public var _arg: Double { Double(native) }
+    public var _specifier: String { "%g" }
+}
+
 /// Apple-compatible LocalizedStringKey (SwiftUICore @frozen, 32 bytes).
-public struct LocalizedStringKey: Equatable, ExpressibleByStringLiteral, ExpressibleByStringInterpolation {
-    var key: String
+@frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringLiteral, ExpressibleByStringInterpolation {
+    public var key: String
     var hasFormatting: Bool = false
     public init(_ value: String) { self.key = value }
     public init(stringLiteral value: String) { self.key = value }
     public init(stringInterpolation: StringInterpolation) { self.key = stringInterpolation.key }
     public struct StringInterpolation: StringInterpolationProtocol {
-        var key: String = ""
+        @usableFromInline var key: String = ""
         public init(literalCapacity: Int, interpolationCount: Int) {}
         public mutating func appendLiteral(_ literal: String) { key += literal }
+        @_transparent public mutating func appendInterpolation<T: _FormatSpecifiable>(_ value: T) {
+            appendInterpolation(value, specifier: value._specifier)
+        }
+        @inlinable public mutating func appendInterpolation<T: _FormatSpecifiable>(_ value: T, specifier: String) {
+            key += String(describing: value)
+        }
         public mutating func appendInterpolation<T>(_ value: T) { key += "\(value)" }
         public mutating func appendInterpolation<T>(_ value: T, specifier: String) { key += "\(value)" }
     }
 }
 
 // A View that draws nothing — used as the base case and for conditionals.
-public struct EmptyView: View, _SwiftUIViewNode {
-    public init() {}
+@frozen public struct EmptyView: View, _SwiftUIViewNode {
+    @inlinable public init() {}
     public var body: Never { fatalError("EmptyView has no body") }
     func _makeNode() -> _VNode { return _VNode(kind: "Empty") }
 }
@@ -174,6 +238,7 @@ public final class _VNode {
 }
 
 protocol _SwiftUIViewNode { func _makeNode() -> _VNode }
+protocol _SwiftUIModifierNode { func _makeModNode(_ content: () -> _VNode) -> _VNode }
 
 // A View whose body is opaque (AnyView).
 public struct AnyView: View, _SwiftUIViewNode {
@@ -199,82 +264,151 @@ func _makeShapeNode(_ s: any Shape) -> _VNode {
 
 // ---- Apple internal layout/modifier helper types (ABI names) -------------
 
-public struct _VStackLayout: Equatable {
+@frozen public struct _VStackLayout: Equatable, Sendable, _VariadicView_UnaryViewRoot {
     public var alignment: HorizontalAlignment
     public var spacing: CGFloat?
-    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil) {
+    @inlinable public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil) {
         self.alignment = alignment; self.spacing = spacing
     }
+    public typealias Body = Never
+    public func body(children: _VariadicView.Children) -> Never { fatalError() }
 }
-public struct _HStackLayout: Equatable {
+@frozen public struct _HStackLayout: Equatable, Sendable, _VariadicView_UnaryViewRoot {
     public var alignment: VerticalAlignment
     public var spacing: CGFloat?
-    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil) {
+    @inlinable public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil) {
         self.alignment = alignment; self.spacing = spacing
     }
+    public typealias Body = Never
+    public func body(children: _VariadicView.Children) -> Never { fatalError() }
 }
-public struct _PaddingLayout: Equatable {
+@frozen public struct _ZStackLayout: Equatable, Sendable, _VariadicView_UnaryViewRoot {
+    public var alignment: Alignment
+    @inlinable public init(alignment: Alignment = .center) {
+        self.alignment = alignment
+    }
+    public typealias Body = Never
+    public func body(children: _VariadicView.Children) -> Never { fatalError() }
+}
+@frozen public struct _PaddingLayout: Equatable, Sendable {
     public var edges: Edge.Set
     public var insets: EdgeInsets?
-    public init(edges: Edge.Set = .all, insets: EdgeInsets? = nil) {
+    @inlinable public init(edges: Edge.Set = .all, insets: EdgeInsets?) {
         self.edges = edges; self.insets = insets
     }
+    @usableFromInline init(edges: Edge.Set = .all) {
+        self.edges = edges; self.insets = nil
+    }
+    public typealias Body = Never
 }
-public struct _FrameLayout: Equatable {
-    public var width: CGFloat?
-    public var height: CGFloat?
-    public var alignment: Alignment
-    public init(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) {
+@frozen public struct _FrameLayout: Equatable, Sendable {
+    @usableFromInline let width: CGFloat?
+    @usableFromInline let height: CGFloat?
+    @usableFromInline let alignment: Alignment
+    @usableFromInline init(width: CGFloat?, height: CGFloat?, alignment: Alignment) {
         self.width = width; self.height = height; self.alignment = alignment
     }
-}
-extension _PaddingLayout: ViewModifier {
     public typealias Body = Never
-    public func body(content: _ViewModifierContent) -> Never { fatalError() }
 }
-extension _FrameLayout: ViewModifier {
-    public typealias Body = Never
-    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+extension _PaddingLayout: ViewModifier {}
+extension _FrameLayout: ViewModifier {}
+extension _PaddingLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let child = content()
+        if let ins = insets {
+            let args: [String: String] = ["edges": "\(edges.rawValue)", "length": "\(ins.top)", "top": "\(ins.top)", "leading": "\(ins.leading)", "bottom": "\(ins.bottom)", "trailing": "\(ins.trailing)"]
+            let node = _VNode(kind: "Modified", props: ["mod": "padding.insets"])
+            node.mod = _Mod(name: "padding.insets", args: args)
+            node.add(child)
+            return node
+        }
+        let l = 8.0
+        let node = _VNode(kind: "Modified", props: ["mod": "padding"])
+        node.mod = _Mod(name: "padding", args: ["edges": "\(edges.rawValue)", "length": "\(l)"])
+        node.add(child)
+        return node
+    }
+}
+extension _FrameLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let child = content()
+        let node = _VNode(kind: "Modified", props: ["mod": "frame"])
+        node.mod = _Mod(name: "frame", args: [
+            "w": width.map { "\($0)" } ?? "nil", "h": height.map { "\($0)" } ?? "nil",
+            "align": "\(alignment.h.raw)/\(alignment.v.raw)"])
+        node.add(child)
+        return node
+    }
 }
 // Apple ABI: `_VariadicView` is an enum namespace with `Tree<Root, Content>`
 // (mangling `7SwiftUI13_VariadicViewO4TreeV`).  Our renderer keeps its own
 // content graph; Root is a marker protocol used only for the ABI shape.
-public protocol _VariadicView_Root {}
-public typealias _VariadicView_ViewRoot = _VariadicView_Root
-public protocol _VariadicView_UnaryViewRoot: _VariadicView_Root {}
-public protocol _VariadicView_MultiViewRoot: _VariadicView_Root {}
+public protocol _VariadicView_Root {
+    static var _viewListOptions: Int { get }
+}
+extension _VariadicView_Root {
+    public static var _viewListOptions: Int { 0 }
+    public static func _viewListCount(inputs: _ViewListCountInputs, body: (_ViewListCountInputs) -> Int?) -> Int? {
+        return body(inputs)
+    }
+}
+public protocol _VariadicView_ViewRoot: _VariadicView_Root {
+    associatedtype Body: View
+    @ViewBuilder func body(children: _VariadicView.Children) -> Self.Body
+}
+extension _VariadicView_ViewRoot where Self.Body == Never {
+    public func body(children: _VariadicView.Children) -> Never { fatalError() }
+}
+public protocol _VariadicView_UnaryViewRoot: _VariadicView_ViewRoot {}
+public protocol _VariadicView_MultiViewRoot: _VariadicView_ViewRoot {}
 public enum _VariadicView {
     public typealias Root = _VariadicView_Root
     public typealias ViewRoot = _VariadicView_ViewRoot
+    public typealias Children = _VariadicView_Children
     public typealias UnaryViewRoot = _VariadicView_UnaryViewRoot
     public typealias MultiViewRoot = _VariadicView_MultiViewRoot
-    @frozen public struct Tree<Root: _VariadicView_Root, Content: View>: View {
+    @frozen public struct Tree<Root: _VariadicView_Root, Content: View> {
         public var root: Root
         public var content: Content
-        public init(root: Root, content: Content) { self.root = root; self.content = content }
-        public init(_ root: Root, @ViewBuilder content: () -> Content) { self.root = root; self.content = content() }
-        public var body: Never { fatalError() }
-        func _makeNode() -> _VNode { return _renderAny(content) }
+        @inlinable public init(root: Root, content: Content) { self.root = root; self.content = content }
+        @inlinable public init(_ root: Root, @ViewBuilder content: () -> Content) { self.root = root; self.content = content() }
     }
+}
+extension _VariadicView.Tree: View where Root: _VariadicView_ViewRoot, Content: View {
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _VariadicView.Tree: _SwiftUIViewNode where Root: _VariadicView_ViewRoot, Content: View {
+    func _makeNode() -> _VNode { return _renderAny(content) }
+}
+public struct _VariadicView_Children: View {
+    public var body: Never { fatalError() }
 }
 
 // ---- Colors ----
 
-public struct Color: Equatable, Hashable {
+@frozen public struct Color: Equatable, Hashable, Sendable {
     // Apple ABI: @frozen single 8-byte `provider` (AnyColorBox). We keep the
     // RGBA in an internal box so MemoryLayout matches the real macOS golden
     // while existing callers of .r/.g/.b/.a/.hexString keep compiling.
-    final class Box {
-        var r: Double, g: Double, b: Double, a: Double
-        init(_ r: Double, _ g: Double, _ b: Double, _ a: Double) { self.r = r; self.g = g; self.b = b; self.a = a }
+    public final class Box {
+        public var r: Double, g: Double, b: Double, a: Double
+        public init(_ r: Double, _ g: Double, _ b: Double, _ a: Double) { self.r = r; self.g = g; self.b = b; self.a = a }
     }
-    var provider: Box
+    public var provider: Box
     public var r: Double { provider.r }
     public var g: Double { provider.g }
     public var b: Double { provider.b }
     public var a: Double { provider.a }
-    public init(red: Double, green: Double, blue: Double, opacity: Double = 1) {
+    public enum RGBColorSpace: Sendable, Hashable {
+        case sRGB, sRGBLinear, displayP3
+    }
+    @usableFromInline static func _touchColorSpace() -> RGBColorSpace { return .sRGB }
+    public init(_ colorSpace: RGBColorSpace = .sRGB, red: Double, green: Double, blue: Double, opacity: Double = 1) {
         self.provider = Box(red, green, blue, opacity)
+    }
+    public init(_ colorSpace: RGBColorSpace = .sRGB, white: Double, opacity: Double = 1) {
+        self.provider = Box(white, white, white, opacity)
     }
     public init(hue: Double, saturation: Double, brightness: Double, opacity: Double = 1) {
         let hh = (hue - _swFloor(hue)) * 6
@@ -290,14 +424,13 @@ public struct Color: Equatable, Hashable {
         case 4: rr = t; gg = p; bb = brightness
         default: rr = brightness; gg = p; bb = q
         }
-        self.init(red: rr, green: gg, blue: bb, opacity: opacity)
+        self.provider = Box(rr, gg, bb, opacity)
     }
     public init(_ color: NSColor) {
         let c = color.cgColorValue.components
         if c.count >= 4 { self.init(red: c[0], green: c[1], blue: c[2], opacity: c[3]) }
         else { self.init(red: c[0], green: c[0], blue: c[0], opacity: c[1]) }
     }
-    public init(white: Double, opacity: Double = 1) { self.init(red: white, green: white, blue: white, opacity: opacity) }
     public static let black = Color(red: 0, green: 0, blue: 0)
     public static let white = Color(red: 1, green: 1, blue: 1)
     public static let red = Color(red: 1, green: 0, blue: 0)
@@ -346,8 +479,8 @@ public struct Color: Equatable, Hashable {
     }
 }
 
-private func _swFloor(_ v: Double) -> Double { let t = Double(Int64(v)); return t > v ? t - 1 : t }
-private func _swCeil(_ v: Double) -> Double { let t = Double(Int64(v)); return t < v ? t + 1 : t }
+@usableFromInline func _swFloor(_ v: Double) -> Double { let t = Double(Int64(v)); return t > v ? t - 1 : t }
+@usableFromInline func _swCeil(_ v: Double) -> Double { let t = Double(Int64(v)); return t < v ? t + 1 : t }
 
 // ---- Font ----
 
@@ -486,22 +619,59 @@ public struct Alignment: Equatable {
     public static let bottomLeading = Alignment(horizontal: .leading, vertical: .bottom)
     public static let bottomTrailing = Alignment(horizontal: .trailing, vertical: .bottom)
 }
-public struct Edge: OptionSet {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
-    public static let top = Edge(rawValue: 1)
-    public static let leading = Edge(rawValue: 2)
-    public static let bottom = Edge(rawValue: 4)
-    public static let trailing = Edge(rawValue: 8)
-    public static let all: Edge = [.top, .leading, .bottom, .trailing]
-    public static let horizontal: Edge = [.leading, .trailing]
-    public static let vertical: Edge = [.top, .bottom]
-    public typealias Set = Edge
+@frozen public enum Edge: Int8, CaseIterable, Sendable {
+    case top, leading, bottom, trailing
+    @frozen public struct Set: OptionSet, Sendable {
+        public typealias Element = Set
+        public let rawValue: Int8
+        @inlinable public init(rawValue: Int8) { self.rawValue = rawValue }
+        public static let top = Set(rawValue: 1 << 0)
+        public static let leading = Set(rawValue: 1 << 1)
+        public static let bottom = Set(rawValue: 1 << 2)
+        public static let trailing = Set(rawValue: 1 << 3)
+        public static let all: Set = [.top, .leading, .bottom, .trailing]
+        public static let horizontal: Set = [.leading, .trailing]
+        public static let vertical: Set = [.top, .bottom]
+        @inlinable public init(_ e: Edge) {
+            switch e {
+            case .top: self = .top
+            case .leading: self = .leading
+            case .bottom: self = .bottom
+            case .trailing: self = .trailing
+            }
+        }
+        public typealias ArrayLiteralElement = Set.Element
+        public typealias RawValue = Int8
+    }
+    @inlinable public init?(rawValue: Int8) {
+        switch rawValue {
+        case 0: self = .top
+        case 1: self = .leading
+        case 2: self = .bottom
+        case 3: self = .trailing
+        default: return nil
+        }
+    }
+    public typealias AllCases = [Edge]
+    public typealias RawValue = Int8
+    public static var allCases: [Edge] { [.top, .leading, .bottom, .trailing] }
+    public var rawValue: Int8 {
+        switch self {
+        case .top: return 0
+        case .leading: return 1
+        case .bottom: return 2
+        case .trailing: return 3
+        }
+    }
 }
-public struct EdgeInsets: Equatable {
+@frozen public struct EdgeInsets: Equatable, Sendable {
     public var top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat
-    public init(top: CGFloat = 0, leading: CGFloat = 0, bottom: CGFloat = 0, trailing: CGFloat = 0) {
+    @inlinable public init(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) {
         self.top = top; self.leading = leading; self.bottom = bottom; self.trailing = trailing
+    }
+    @inlinable public init() { self.init(top: 0, leading: 0, bottom: 0, trailing: 0) }
+    @usableFromInline init(_all: CGFloat) {
+        self.init(top: _all, leading: _all, bottom: _all, trailing: _all)
     }
     public static let zero = EdgeInsets()
 }
@@ -695,8 +865,8 @@ public struct EnvironmentValues {
     public var lineSpacing: CGFloat = 0
     public var accessibilityReduceMotion: Bool = false
     public var controlSize: Int = 0
-    public var font: Font? = nil
-    public var foregroundColor: Color? = nil
+    @usableFromInline var font: Font? = nil
+    @usableFromInline var foregroundColor: Color? = nil
     public var openWindowHandler: ((String, Any?) -> Void)? = nil
     public var openURLHandler: ((String) -> Bool)? = nil
     public var dismissHandler: (() -> Void)? = nil
@@ -764,28 +934,36 @@ public struct _ViewModifierContent: View, _SwiftUIViewNode {
     func _makeNode() -> _VNode { return node }
 }
 
-public protocol ViewModifier {
+@preconcurrency public protocol ViewModifier {
     associatedtype Body: View
     typealias Content = _ViewModifierContent
     @ViewBuilder func body(content: Self.Content) -> Self.Body
 }
+extension ViewModifier where Self.Body == Never {
+    public func body(content: Self.Content) -> Self.Body { fatalError() }
+}
 
-public struct ModifiedContent<Content, Modifier> {
-    public let content: Content
-    public let modifier: Modifier
-    public init(content: Content, modifier: Modifier) { self.content = content; self.modifier = modifier }
+@frozen public struct ModifiedContent<Content, Modifier> {
+    public var content: Content
+    public var modifier: Modifier
+    @_alwaysEmitIntoClient public init(content: Content, modifier: Modifier) {
+        self.content = content
+        self.modifier = modifier
+    }
 }
 extension ModifiedContent: _SwiftUIViewNode where Content: View, Modifier: ViewModifier {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let inner = _ViewModifierContent(node: _renderAny(content))
-        return _renderAny(modifier.body(content: inner))
+        if let m = modifier as? _SwiftUIModifierNode { return m._makeModNode { _renderAny(content) } }
+        let inner = _renderAny(content)
+        let vc = _ViewModifierContent(node: inner)
+        return _renderAny(modifier.body(content: vc))
     }
 }
 extension ModifiedContent: View where Content: View, Modifier: ViewModifier {}
 
 extension View {
-    public func modifier<T: ViewModifier>(_ modifier: T) -> ModifiedContent<Self, T> {
+    @_alwaysEmitIntoClient public func modifier<T: ViewModifier>(_ modifier: T) -> ModifiedContent<Self, T> {
         return ModifiedContent(content: self, modifier: modifier)
     }
 }
@@ -843,28 +1021,51 @@ extension View {
 
 @resultBuilder
 public struct ViewBuilder {
-    public static func buildBlock() -> EmptyView { return EmptyView() }
-    public static func buildBlock<Content: View>(_ content: Content) -> Content { return content }
-    public static func buildBlock<C0: View, C1: View>(_ c0: C0, _ c1: C1) -> TupleView<(C0, C1)> { return TupleView((c0, c1)) }
-    public static func buildBlock<C0: View, C1: View, C2: View>(_ c0: C0, _ c1: C1, _ c2: C2) -> TupleView<(C0, C1, C2)> { return TupleView((c0, c1, c2)) }
-    public static func buildBlock<C0: View, C1: View, C2: View, C3: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3) -> TupleView<(C0, C1, C2, C3)> { return TupleView((c0, c1, c2, c3)) }
-    public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4) -> TupleView<(C0, C1, C2, C3, C4)> { return TupleView((c0, c1, c2, c3, c4)) }
-    public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5) -> TupleView<(C0, C1, C2, C3, C4, C5)> { return TupleView((c0, c1, c2, c3, c4, c5)) }
-    public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6) -> TupleView<(C0, C1, C2, C3, C4, C5, C6)> { return TupleView((c0, c1, c2, c3, c4, c5, c6)) }
-    public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View, C7: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7) -> TupleView<(C0, C1, C2, C3, C4, C5, C6, C7)> { return TupleView((c0, c1, c2, c3, c4, c5, c6, c7)) }
-    public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View, C7: View, C8: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7, _ c8: C8) -> TupleView<(C0, C1, C2, C3, C4, C5, C6, C7, C8)> { return TupleView((c0, c1, c2, c3, c4, c5, c6, c7, c8)) }
-    public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View, C7: View, C8: View, C9: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7, _ c8: C8, _ c9: C9) -> TupleView<(C0, C1, C2, C3, C4, C5, C6, C7, C8, C9)> { return TupleView((c0, c1, c2, c3, c4, c5, c6, c7, c8, c9)) }
-    public static func buildEither<TrueContent: View, FalseContent: View>(first: TrueContent) -> _ConditionalContent<TrueContent, FalseContent> {
-        return _ConditionalContent(storage: .trueContent(first))
+    @_alwaysEmitIntoClient public static func buildBlock() -> EmptyView { return EmptyView() }
+    @_alwaysEmitIntoClient public static func buildBlock<Content: View>(_ content: Content) -> Content { return content }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View>(_ c0: C0, _ c1: C1) -> TupleView<(C0, C1)> {
+        let c = (c0, c1); return TupleView(c)
     }
-    public static func buildEither<TrueContent: View, FalseContent: View>(second: FalseContent) -> _ConditionalContent<TrueContent, FalseContent> {
-        return _ConditionalContent(storage: .falseContent(second))
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View>(_ c0: C0, _ c1: C1, _ c2: C2) -> TupleView<(C0, C1, C2)> {
+        let c = (c0, c1, c2); return TupleView(c)
     }
-    public static func buildIf<Content: View>(_ content: Content?) -> Content? { return content }
-    public static func buildOptional<Content: View>(_ content: Content?) -> Content? { return content }
-    public static func buildLimitedAvailability<Content: View>(_ content: Content) -> Content { return content }
-    public static func buildExpression<Content: View>(_ expression: Content) -> Content { return expression }
-    public static func buildArray<Content: View>(_ components: [Content]) -> _ArrayContent<Content> { return _ArrayContent(components: components) }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View, C3: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3) -> TupleView<(C0, C1, C2, C3)> {
+        let c = (c0, c1, c2, c3); return TupleView(c)
+    }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4) -> TupleView<(C0, C1, C2, C3, C4)> {
+        let c = (c0, c1, c2, c3, c4); return TupleView(c)
+    }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5) -> TupleView<(C0, C1, C2, C3, C4, C5)> {
+        let c = (c0, c1, c2, c3, c4, c5); return TupleView(c)
+    }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6) -> TupleView<(C0, C1, C2, C3, C4, C5, C6)> {
+        let c = (c0, c1, c2, c3, c4, c5, c6); return TupleView(c)
+    }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View, C7: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7) -> TupleView<(C0, C1, C2, C3, C4, C5, C6, C7)> {
+        let c = (c0, c1, c2, c3, c4, c5, c6, c7); return TupleView(c)
+    }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View, C7: View, C8: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7, _ c8: C8) -> TupleView<(C0, C1, C2, C3, C4, C5, C6, C7, C8)> {
+        let c = (c0, c1, c2, c3, c4, c5, c6, c7, c8); return TupleView(c)
+    }
+    @_alwaysEmitIntoClient public static func buildBlock<C0: View, C1: View, C2: View, C3: View, C4: View, C5: View, C6: View, C7: View, C8: View, C9: View>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7, _ c8: C8, _ c9: C9) -> TupleView<(C0, C1, C2, C3, C4, C5, C6, C7, C8, C9)> {
+        let c = (c0, c1, c2, c3, c4, c5, c6, c7, c8, c9); return TupleView(c)
+    }
+    @_disfavoredOverload @_alwaysEmitIntoClient public static func buildBlock<each Content>(_ content: repeat each Content) -> TupleView<(repeat each Content)> where repeat each Content: View {
+        return TupleView((repeat each content))
+    }
+    @_alwaysEmitIntoClient public static func buildEither<TrueContent: View, FalseContent: View>(first: TrueContent) -> _ConditionalContent<TrueContent, FalseContent> {
+        return _ConditionalContent(_storage: .trueContent(first))
+    }
+    @_alwaysEmitIntoClient public static func buildEither<TrueContent: View, FalseContent: View>(second: FalseContent) -> _ConditionalContent<TrueContent, FalseContent> {
+        return _ConditionalContent(_storage: .falseContent(second))
+    }
+    @_alwaysEmitIntoClient public static func buildIf<Content: View>(_ content: Content?) -> Content? { return content }
+    @_alwaysEmitIntoClient public static func buildOptional<Content: View>(_ content: Content?) -> Content? { return content }
+    @_alwaysEmitIntoClient public static func buildLimitedAvailability<Content: View>(_ content: Content) -> AnyView { return AnyView(content) }
+    @_alwaysEmitIntoClient public static func buildExpression<Content: View>(_ expression: Content) -> Content { return expression }
+    @_alwaysEmitIntoClient public static func buildArray<Content: View>(_ components: [Content]) -> _ArrayContent<Content> {
+        return _ArrayContent(components: components)
+    }
 }
 
 public struct _ArrayContent<Content: View>: View, _SwiftUIViewNode {
@@ -878,9 +1079,9 @@ public struct _ArrayContent<Content: View>: View, _SwiftUIViewNode {
     }
 }
 
-public struct TupleView<T>: View, _SwiftUIViewNode {
-    public let value: T
-    public init(_ value: T) { self.value = value }
+@frozen public struct TupleView<T>: View, _SwiftUIViewNode {
+    public var value: T
+    @inlinable public init(_ value: T) { self.value = value }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let node = _VNode(kind: "Group")
@@ -916,10 +1117,18 @@ extension Optional: OptionalProtocol {
     }
 }
 
-public struct _ConditionalContent<TrueContent: View, FalseContent: View>: View, _SwiftUIViewNode {
-    enum Storage { case trueContent(TrueContent); case falseContent(FalseContent) }
-    let storage: Storage
+@frozen public struct _ConditionalContent<TrueContent, FalseContent> {
+    @frozen public enum Storage { case trueContent(TrueContent); case falseContent(FalseContent) }
+    public let storage: Storage
+}
+extension _ConditionalContent where TrueContent: View, FalseContent: View {
+    @_alwaysEmitIntoClient public init(_storage: Storage) { self.storage = _storage }
+    @usableFromInline init(storage: Storage) { self.storage = storage }
+}
+extension _ConditionalContent: View where TrueContent: View, FalseContent: View {
     public var body: Never { fatalError() }
+}
+extension _ConditionalContent: _SwiftUIViewNode where TrueContent: View, FalseContent: View {
     func _makeNode() -> _VNode {
         let node = _VNode(kind: "Group")
         switch storage {
@@ -1182,45 +1391,126 @@ extension Shape {
 
 // MARK: - Primitive views (leaf nodes)
 
-public struct Text: View, _SwiftUIViewNode {
-    // Apple ABI: @frozen 32 bytes = enum Storage (String payload) + [Modifier].
-    // Internal storage is a String box so MemoryLayout matches the macOS golden.
-    final class Box {
-        var content: String
-        var font: Font? = nil
-        var color: Color? = nil
-        init(_ s: String) { self.content = s }
+@frozen public struct Text: View, _SwiftUIViewNode {
+    // Apple ABI: @frozen 32 bytes = Storage (enum, 24 bytes) + [Modifier] (8 bytes).
+    @frozen public enum Storage {
+        case verbatim(String)
+        case anyTextStorage(AnyTextStorage)
     }
-    var box: Box
-    // padding to the Apple @frozen 32-byte Text (storage 24 + modifiers 8)
-    var _pad1: UInt64 = 0
-    var _pad2: UInt64 = 0
-    var _pad3: UInt64 = 0
+    @frozen public enum Modifier {
+        case color(Color?)
+        case font(Font?)
+        case italic
+        case weight(Font.Weight?)
+        case kerning(CGFloat)
+        case tracking(CGFloat)
+        case baseline(CGFloat)
+        case rounded
+        case anyTextModifier(AnyTextModifier)
+    }
+    @usableFromInline var storage: Storage
+    @usableFromInline var modifiers: [Modifier] = []
+    public final class AnyTextStorage {
+        public let content: String
+        public let font: Font?
+        public let color: Color?
+        public init(content: String, font: Font? = nil, color: Color? = nil) {
+            self.content = content; self.font = font; self.color = color
+        }
+    }
+    public final class AnyTextModifier {
+        let font: Font?
+        let color: Color?
+        let weight: Font.Weight?
+        let italic: Bool
+        let rounded: Bool
+        let kerning: CGFloat?
+        let tracking: CGFloat?
+        let baseline: CGFloat?
+        init(font: Font? = nil, color: Color? = nil, weight: Font.Weight? = nil, italic: Bool = false, rounded: Bool = false, kerning: CGFloat? = nil, tracking: CGFloat? = nil, baseline: CGFloat? = nil) {
+            self.font = font; self.color = color; self.weight = weight; self.italic = italic; self.rounded = rounded
+            self.kerning = kerning; self.tracking = tracking; self.baseline = baseline
+        }
+    }
     public var content: String {
-        get { box.content }
-        set { box.content = newValue }
+        switch storage {
+        case .verbatim(let s): return s
+        case .anyTextStorage(let b): return b.content
+        }
     }
-    public init(_ s: String) { self.box = Box(s) }
-    public init(verbatim s: String) { self.box = Box(s) }
-    public init<F: BinaryFloatingPoint>(_ v: F) { self.box = Box("\(v)") }
-    public init(_ v: Int) { self.box = Box("\(v)") }
-    public init<S: LosslessStringConvertible>(_ v: S) { self.box = Box(String(v)) }
-    public init(_ key: LocalizedStringKey) { self.box = Box(key.key) }
-    public init(_ key: LocalizedStringKey, tableName: String?, bundle: NSBundle?, comment: StaticString?) {
-        self.box = Box(key.key)
+    @inlinable public init(verbatim content: String) {
+        self.storage = .verbatim(content)
     }
-    public static func + (a: Text, b: Text) -> Text { return Text(a.content + b.content) }
+    @_disfavoredOverload @inlinable public init<S: StringProtocol>(_ content: S) {
+        self.storage = .verbatim(String(content))
+    }
+    @_alwaysEmitIntoClient public init<F: BinaryFloatingPoint>(_ v: F) {
+        self.storage = .verbatim("\(v)")
+    }
+    @_alwaysEmitIntoClient public init(_ v: Int) {
+        self.storage = .verbatim("\(v)")
+    }
+    @_alwaysEmitIntoClient public init<S: LosslessStringConvertible>(_ v: S) {
+        self.storage = .verbatim(String(v))
+    }
+    public init(_ key: LocalizedStringKey, tableName: String? = nil, bundle: NSBundle? = nil, comment: StaticString? = nil) {
+        self.storage = .anyTextStorage(AnyTextStorage(content: key.key))
+    }
+    @inlinable public static func + (a: Text, b: Text) -> Text {
+        return Text(verbatim: a.content + b.content)
+    }
     public var body: Never { fatalError() }
+    func _resolvedFont() -> Font? {
+        var f: Font? = nil
+        var w: Font.Weight? = nil
+        var italic = false
+        var rounded = false
+        var explicit = false
+        if case .anyTextStorage(let b) = storage { f = b.font; if f != nil { explicit = true } }
+        for m in modifiers {
+            switch m {
+            case .font(let ff): f = ff; explicit = true
+            case .weight(let ww): w = ww; explicit = true
+            case .italic: italic = true; explicit = true
+            case .rounded: rounded = true; explicit = true
+            case .anyTextModifier(let tm):
+                if let ff = tm.font { f = ff; explicit = true }
+                if let ww = tm.weight { w = ww; explicit = true }
+                if tm.italic { italic = true; explicit = true }
+                if tm.rounded { rounded = true; explicit = true }
+            default: break
+            }
+        }
+        if !explicit { return nil }
+        var base: Font = f ?? Font.body
+        if let ww = w { base = base.weight(ww) }
+        if italic { base = base.italic() }
+        if rounded { base = base.design(.rounded) }
+        return base
+    }
+    func _resolvedColor() -> Color? {
+        var c: Color? = nil
+        if case .anyTextStorage(let b) = storage { c = b.color }
+        for m in modifiers {
+            switch m {
+            case .color(let cc): c = cc
+            case .anyTextModifier(let tm):
+                if let cc = tm.color { c = cc }
+            default: break
+            }
+        }
+        return c
+    }
     func _makeNode() -> _VNode {
         var n = _VNode(kind: "Text", props: ["text": content])
-        if let f = box.font {
+        if let f = _resolvedFont() {
             let m = _VNode(kind: "Modified", props: ["mod": "font"])
             m.mod = _Mod(name: "font", args: ["size": "\(f.size)", "weight": f.weight.rawValue,
                                               "mono": f.isMonospaced ? "1" : "0", "italic": f.isItalic ? "1" : "0"])
             m.add(n)
             n = m
         }
-        if let c = box.color {
+        if let c = _resolvedColor() {
             let m = _VNode(kind: "Modified", props: ["mod": "foreground"])
             m.mod = _Mod(name: "foreground", args: ["hex": c.hexString], color: c)
             m.add(n)
@@ -1228,28 +1518,33 @@ public struct Text: View, _SwiftUIViewNode {
         }
         return n
     }
-    /// Apple ABI: Text.font(_:) accumulates the font into the Text value itself
-    /// (it must return Text, not a modified View). We materialise it as the same
-    /// "font" modifier node at render time.
-    public func font(_ font: Font?) -> Text {
-        let t = Text(verbatim: content)
-        t.box.font = font
-        t.box.color = box.color
+    @inlinable public func font(_ font: Font?) -> Text {
+        var t = self
+        t.modifiers.append(.font(font))
         return t
     }
-    public func foregroundColor(_ color: Color?) -> Text {
-        let t = Text(verbatim: content)
-        t.box.font = box.font
-        t.box.color = color
+    @inlinable public func foregroundColor(_ color: Color?) -> Text {
+        var t = self
+        t.modifiers.append(.color(color))
         return t
     }
-    public func foregroundStyle(_ color: Color) -> Text {
-        let t = Text(verbatim: content)
-        t.box.font = box.font
-        t.box.color = color
+    @inlinable public func foregroundStyle<S: ShapeStyle>(_ style: S) -> Text {
+        var t = self
+        if let c = style as? Color { t.modifiers.append(.color(c)) }
         return t
     }
-    public static func == (lhs: Text, rhs: Text) -> Bool { return lhs.content == rhs.content }
+    @inlinable public func fontWeight(_ weight: Font.Weight?) -> Text {
+        var t = self
+        t.modifiers.append(.weight(weight))
+        return t
+    }
+    @inlinable public func bold() -> Text { return fontWeight(.bold) }
+    @inlinable public func italic() -> Text {
+        var t = self
+        t.modifiers.append(.italic)
+        return t
+    }
+    @inlinable public static func == (lhs: Text, rhs: Text) -> Bool { return lhs.content == rhs.content }
 }
 
 public struct Image: View, _SwiftUIViewNode {
@@ -1419,46 +1714,41 @@ public enum Axis2 { case horizontal, vertical }
 
 // MARK: - Stacks and layout containers
 
-public struct VStack<Content: View>: View, _SwiftUIViewNode {
-    public var alignment: HorizontalAlignment
-    public var spacing: CGFloat?
-    public var content: Content
-    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
-        self.alignment = alignment; self.spacing = spacing; self.content = content()
+@frozen public struct VStack<Content: View>: View, _SwiftUIViewNode {
+    @usableFromInline var _tree: _VariadicView.Tree<_VStackLayout, Content>
+    @inlinable public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
+        _tree = .init(_VStackLayout(alignment: alignment, spacing: spacing)) { content() }
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "VStack", props: ["alignment": alignment.raw, "spacing": "\(spacing ?? 8)"])
-        n.add(_renderAny(content))
+        let n = _VNode(kind: "VStack", props: ["alignment": _tree.root.alignment.raw, "spacing": "\(_tree.root.spacing ?? 8)"])
+        n.add(_renderAny(_tree.content))
         return n
     }
 }
 
-public struct HStack<Content: View>: View, _SwiftUIViewNode {
-    public var alignment: VerticalAlignment
-    public var spacing: CGFloat?
-    public var content: Content
-    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
-        self.alignment = alignment; self.spacing = spacing; self.content = content()
+@frozen public struct HStack<Content: View>: View, _SwiftUIViewNode {
+    @usableFromInline var _tree: _VariadicView.Tree<_HStackLayout, Content>
+    @inlinable public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
+        _tree = .init(_HStackLayout(alignment: alignment, spacing: spacing)) { content() }
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "HStack", props: ["alignment": alignment.raw, "spacing": "\(spacing ?? 8)"])
-        n.add(_renderAny(content))
+        let n = _VNode(kind: "HStack", props: ["alignment": _tree.root.alignment.raw, "spacing": "\(_tree.root.spacing ?? 8)"])
+        n.add(_renderAny(_tree.content))
         return n
     }
 }
 
-public struct ZStack<Content: View>: View, _SwiftUIViewNode {
-    public var alignment: Alignment
-    public var content: Content
-    public init(alignment: Alignment = .center, @ViewBuilder content: () -> Content) {
-        self.alignment = alignment; self.content = content()
+@frozen public struct ZStack<Content: View>: View, _SwiftUIViewNode {
+    @usableFromInline var _tree: _VariadicView.Tree<_ZStackLayout, Content>
+    @inlinable public init(alignment: Alignment = .center, @ViewBuilder content: () -> Content) {
+        _tree = .init(_ZStackLayout(alignment: alignment)) { content() }
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "ZStack", props: ["alignment": "\(alignment.h.raw)/\(alignment.v.raw)"])
-        n.add(_renderAny(content))
+        let n = _VNode(kind: "ZStack", props: ["alignment": "\(_tree.root.alignment.h.raw)/\(_tree.root.alignment.v.raw)"])
+        n.add(_renderAny(_tree.content))
         return n
     }
 }
@@ -1808,38 +2098,47 @@ public struct ViewDimensions {
 
 // MARK: - Controls
 
-public struct Button<Label: View>: View, _SwiftUIViewNode {
+@frozen public struct Button<Label: View>: View, _SwiftUIViewNode {
+    public var role: ButtonRole?
     public var action: () -> Void
     public var label: Label
-    public var role: String?
-    public init(role: String? = nil, action: @escaping () -> Void, @ViewBuilder label: () -> Label) {
-        self.action = action; self.label = label(); self.role = role
+    @inlinable public init(role: ButtonRole? = nil, action: @escaping () -> Void, @ViewBuilder label: () -> Label) {
+        self.role = role; self.action = action; self.label = label()
+    }
+    @inlinable public init(action: @escaping () -> Void, @ViewBuilder label: () -> Label) {
+        self.role = nil; self.action = action; self.label = label()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "Button", props: ["role": role ?? ""])
+        let n = _VNode(kind: "Button", props: ["role": role?.name ?? ""])
         n.action = action
         n.add(_renderAny(label))
         return n
     }
 }
+public struct ButtonRole: Equatable, Sendable {
+    public let name: String
+    public init(name: String) { self.name = name }
+    public static let destructive = ButtonRole(name: "destructive")
+    public static let cancel = ButtonRole(name: "cancel")
+}
 extension Button where Label == Text {
-    public init(_ titleKey: LocalizedStringKey, action: @escaping () -> Void) {
-        self.init(action: action, label: { Text(titleKey.key) })
-    }
-    public init(_ titleKey: String, action: @escaping () -> Void) {
+    @inlinable public init(_ titleKey: LocalizedStringKey, action: @escaping () -> Void) {
         self.init(action: action, label: { Text(titleKey) })
     }
-    public init(role: String? = nil, _ titleKey: String, action: @escaping () -> Void) {
+    @inlinable @_disfavoredOverload public init<S: StringProtocol>(_ title: S, action: @escaping () -> Void) {
+        self.init(action: action, label: { Text(title) })
+    }
+    @inlinable public init(_ titleKey: LocalizedStringKey, role: ButtonRole?, action: @escaping () -> Void) {
         self.init(role: role, action: action, label: { Text(titleKey) })
     }
-    public init(_ titleKey: String, action: @escaping () -> Void, label: () -> Text) {
-        self.init(action: action, label: label)
+    @inlinable @_disfavoredOverload public init<S: StringProtocol>(_ title: S, role: ButtonRole?, action: @escaping () -> Void) {
+        self.init(role: role, action: action, label: { Text(title) })
     }
 }
 extension Button where Label == Image {
-    public init(action: @escaping () -> Void, @ViewBuilder label: () -> Image) {
-        self.action = action; self.label = label()
+    @inlinable public init(action: @escaping () -> Void, @ViewBuilder label: () -> Image) {
+        self.role = nil; self.action = action; self.label = label()
     }
 }
 
@@ -2269,12 +2568,174 @@ private func _makeMod(_ name: String, _ args: [String: String] = [:], color: Col
     return _Mod(name: name, args: args, color: color, action: action)
 }
 
+// Apple-ABI modifier helper types (ViewModifier wrappers used by @inlinable modifiers).
+@frozen public struct _EnvironmentKeyWritingModifier<Value>: ViewModifier {
+    public var keyPath: WritableKeyPath<EnvironmentValues, Value>
+    public var value: Value
+    @inlinable public init(keyPath: WritableKeyPath<EnvironmentValues, Value>, value: Value) {
+        self.keyPath = keyPath; self.value = value
+    }
+    public typealias Body = Never
+}
+extension _EnvironmentKeyWritingModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        if Value.self == Color?.self, let kp = keyPath as? WritableKeyPath<EnvironmentValues, Color?>, kp == \EnvironmentValues.foregroundColor {
+            let c: Color? = (value as Any) as? Color
+            let node = _VNode(kind: "Modified", props: ["mod": "foreground"])
+            node.mod = _Mod(name: "foreground", args: ["hex": c?.hexString ?? "nil"], color: c)
+            node.add(content())
+            return node
+        }
+        if Value.self == Font?.self, let kp = keyPath as? WritableKeyPath<EnvironmentValues, Font?>, kp == \EnvironmentValues.font {
+            let ff: Font = ((value as Any) as? Font) ?? .body
+            let node = _VNode(kind: "Modified", props: ["mod": "font"])
+            node.mod = _Mod(name: "font", args: ["size": "\(ff.size)", "weight": ff.weight.rawValue, "mono": ff.isMonospaced ? "1" : "0", "italic": ff.isItalic ? "1" : "0"])
+            node.add(content())
+            return node
+        }
+        let kp = keyPath
+        let v = value
+        let prev = EnvironmentValues.current
+        EnvironmentValues.current[keyPath: kp] = v
+        let child = content()
+        EnvironmentValues.current = prev
+        let node = _VNode(kind: "Modified", props: ["mod": "environment"])
+        node.mod = _Mod(name: "environment", keyPathSet: { env in env[keyPath: kp] = v })
+        node.add(child)
+        return node
+    }
+}
+@frozen public struct _ForegroundStyleModifier<Style: ShapeStyle>: ViewModifier {
+    public var style: Style
+    @inlinable public init(style: Style) { self.style = style }
+    public typealias Body = Never
+}
+extension _ForegroundStyleModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "foreground"])
+        if let c = style as? Color {
+            node.mod = _Mod(name: "foreground", args: ["hex": c.hexString], color: c)
+        } else {
+            node.mod = _Mod(name: "foreground", args: ["hex": "nil"], color: nil)
+        }
+        node.add(content())
+        return node
+    }
+}
+@frozen public struct _BackgroundModifier<Background: View>: ViewModifier {
+    public var background: Background
+    public var alignment: Alignment
+    @inlinable public init(background: Background, alignment: Alignment = .center) {
+        self.background = background; self.alignment = alignment
+    }
+    public typealias Body = Never
+}
+extension _BackgroundModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let n = _renderAny(background)
+        let child = content()
+        let node = _VNode(kind: "Modified", props: ["mod": "background.view"])
+        node.mod = _Mod(name: "background.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n })
+        node.add(child)
+        return node
+    }
+}
+@frozen public struct _BackgroundStyleModifier<Style: ShapeStyle>: ViewModifier {
+    public var style: Style
+    public var ignoresSafeAreaEdges: Edge.Set
+    @inlinable public init(style: Style, ignoresSafeAreaEdges: Edge.Set) {
+        self.style = style; self.ignoresSafeAreaEdges = ignoresSafeAreaEdges
+    }
+    public typealias Body = Never
+}
+extension _BackgroundStyleModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let child = content()
+        if let c = style as? Color {
+            let node = _VNode(kind: "Modified", props: ["mod": "background.color"])
+            node.mod = _Mod(name: "background.color", args: ["hex": c.hexString], color: c)
+            node.add(child)
+            return node
+        }
+        if let v = style as? any View {
+            let n = _renderAny(v)
+            let node = _VNode(kind: "Modified", props: ["mod": "background.view"])
+            node.mod = _Mod(name: "background.view", builder: { n })
+            node.add(child)
+            return node
+        }
+        return child
+    }
+}
+@frozen public struct _BackgroundShapeModifier<Style: ShapeStyle, Bounds: Shape>: ViewModifier {
+    public var style: Style
+    public var shape: Bounds
+    public var fillStyle: FillStyle
+    @inlinable public init(style: Style, shape: Bounds, fillStyle: FillStyle) {
+        self.style = style; self.shape = shape; self.fillStyle = fillStyle
+    }
+    public typealias Body = Never
+}
+extension _BackgroundShapeModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let child = content()
+        if let c = style as? Color {
+            let node = _VNode(kind: "Modified", props: ["mod": "background.color"])
+            node.mod = _Mod(name: "background.color", args: ["hex": c.hexString, "shape": "\(Bounds.self)"], color: c)
+            node.add(child)
+            return node
+        }
+        return child
+    }
+}
+
 // Layout / appearance modifiers
 extension View {
-    public func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View {
-        return _ModifiedView(self, _Mod(name: "frame", args: [
-            "w": width.map { "\($0)" } ?? "nil", "h": height.map { "\($0)" } ?? "nil",
-            "align": "\(alignment.h.raw)/\(alignment.v.raw)"]))
+    @inlinable public func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View {
+        return modifier(_FrameLayout(width: width, height: height, alignment: alignment))
+    }
+    @inlinable public func frame() -> some View {
+        return frame(width: nil, height: nil, alignment: .center)
+    }
+    @inlinable public func padding(_ insets: EdgeInsets) -> some View {
+        return modifier(_PaddingLayout(edges: .all, insets: insets))
+    }
+    @inlinable public func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View {
+        let insets = length.map { EdgeInsets(_all: $0) }
+        return modifier(_PaddingLayout(edges: edges, insets: insets))
+    }
+    @inlinable public func padding(_ length: CGFloat) -> some View {
+        return padding(.all, length)
+    }
+    @_alwaysEmitIntoClient public func foregroundColor(_ color: Color?) -> some View {
+        return environment(\.foregroundColor, color)
+    }
+    @inlinable public func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View {
+        return modifier(_EnvironmentKeyWritingModifier(keyPath: keyPath, value: value))
+    }
+    @inlinable public func font(_ font: Font?) -> some View {
+        return environment(\.font, font)
+    }
+    @_alwaysEmitIntoClient public func foregroundStyle<S: ShapeStyle>(_ style: S) -> some View {
+        return modifier(_ForegroundStyleModifier(style: style))
+    }
+    @inlinable @_disfavoredOverload public func background<Background: View>(_ background: Background, alignment: Alignment = .center) -> some View {
+        return modifier(_BackgroundModifier(background: background, alignment: alignment))
+    }
+    @inlinable public func background<V: View>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View {
+        return modifier(_BackgroundModifier(background: content(), alignment: alignment))
+    }
+    @inlinable public func background<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
+        return modifier(_BackgroundStyleModifier(style: style, ignoresSafeAreaEdges: edges))
+    }
+    @inlinable public func background(ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
+        return background(Color.clear, ignoresSafeAreaEdges: edges)
+    }
+    @inlinable public func background<S: Shape>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View {
+        return modifier(_BackgroundShapeModifier(style: Color.clear, shape: shape, fillStyle: fillStyle))
+    }
+    @inlinable public func background<S: ShapeStyle, T: Shape>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View {
+        return modifier(_BackgroundShapeModifier(style: style, shape: shape, fillStyle: fillStyle))
     }
     public func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil,
                       minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil,
@@ -2291,57 +2752,6 @@ extension View {
     }
     public func frame(minHeight: CGFloat? = nil, maxHeight: CGFloat? = nil) -> some View {
         return frame(minWidth: nil, idealWidth: nil, maxWidth: nil, minHeight: minHeight, idealHeight: nil, maxHeight: maxHeight)
-    }
-    public func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View {
-        let l = length ?? 8
-        return _ModifiedView(self, _Mod(name: "padding", args: ["edges": "\(edges.rawValue)", "length": "\(l)"]))
-    }
-    public func padding(_ length: CGFloat) -> some View {
-        return _ModifiedView(self, _Mod(name: "padding", args: ["edges": "\(Edge.Set.all.rawValue)", "length": "\(length)"]))
-    }
-    public func padding(_ insets: EdgeInsets) -> some View {
-        return _ModifiedView(self, _Mod(name: "padding.insets", args: [
-            "top": "\(insets.top)", "leading": "\(insets.leading)", "bottom": "\(insets.bottom)", "trailing": "\(insets.trailing)"]))
-    }
-    public func foregroundColor(_ color: Color?) -> some View {
-        return _ModifiedView(self, _Mod(name: "foreground", args: ["hex": color?.hexString ?? "nil"], color: color))
-    }
-    public func foregroundStyle(_ color: Color) -> some View {
-        return _ModifiedView(self, _Mod(name: "foreground", args: ["hex": color.hexString], color: color))
-    }
-    public func foregroundStyle<S: ShapeStyle>(_ style: S) -> some View {
-        if let c = style as? Color {
-            return AnyView(_ModifiedView(self, _Mod(name: "foreground", args: ["hex": c.hexString], color: c)))
-        }
-        return AnyView(self)
-    }
-    public func background(_ color: Color) -> some View {
-        return _ModifiedView(self, _Mod(name: "background.color", args: ["hex": color.hexString], color: color))
-    }
-    public func background<S: ShapeStyle>(_ style: S) -> some View {
-        if let v = style as? any View {
-            let n = _renderAny(v)
-            return AnyView(_ModifiedView(self, _Mod(name: "background.view", builder: { n })))
-        }
-        return AnyView(self)
-    }
-    public func background<Background: View>(@ViewBuilder _ background: () -> Background) -> some View {
-        let n = _renderAny(background())
-        return _ModifiedView(self, _Mod(name: "background.view", builder: { n }))
-    }
-    public func background<Background: View>(alignment: Alignment = .center, @ViewBuilder _ background: () -> Background) -> some View {
-        let n = _renderAny(background())
-        return _ModifiedView(self, _Mod(name: "background.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
-    }
-    public func background(_ style: Color, in shape: Int = 0) -> some View {
-        return _ModifiedView(self, _Mod(name: "background.color", args: ["hex": style.hexString], color: style))
-    }
-    public func background<S: Shape>(_ color: Color, in shape: S) -> some View {
-        return _ModifiedView(self, _Mod(name: "background.color", args: ["hex": color.hexString, "shape": "\(S.self)"], color: color))
-    }
-    public func font(_ font: Font?) -> some View {
-        let f = font ?? .body
-        return _ModifiedView(self, _Mod(name: "font", args: ["size": "\(f.size)", "weight": f.weight.rawValue, "mono": f.isMonospaced ? "1" : "0", "italic": f.isItalic ? "1" : "0"]))
     }
     public func fontWeight(_ w: Font.Weight?) -> some View {
         return _ModifiedView(self, _Mod(name: "font.weight", args: ["weight": (w ?? .regular).rawValue]))
@@ -2398,9 +2808,6 @@ extension View {
     public func disabled(_ d: Bool) -> some View { return _ModifiedView(self, _Mod(name: "disabled", args: ["d": d ? "1" : "0"])) }
     public func accentColor(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
     public func tint(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
-    public func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View {
-        return _ModifiedView(self, _Mod(name: "environment", args: ["key": "\(keyPath)"], keyPathSet: { env in env[keyPath: keyPath] = value }))
-    }
     public func environmentObject<T: ObservableObject>(_ object: T) -> some View { return self }
     public func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "onTap", args: ["count": "\(count)"], action: action))

@@ -13,8 +13,8 @@
     @_transparent public init(_ value: Swift.Double) { self.native = value }
     @_transparent public init(_ value: Swift.Float) { self.native = NativeType(value) }
     @_transparent public init(_ value: Swift.Int) { self.native = NativeType(value) }
-    public init(integerLiteral value: Swift.Int) { self.native = Swift.Double(value) }
-    public init(floatLiteral value: Swift.Double) { self.native = value }
+    @_transparent public init(integerLiteral value: Swift.Int) { self.native = Swift.Double(value) }
+    @_transparent public init(floatLiteral value: Swift.Double) { self.native = value }
     public init(_ value: CoreGraphics.CGFloat) { self.native = value.native }
 
     @_transparent public static var infinity: CGFloat { CGFloat(NativeType.infinity) }
@@ -54,7 +54,7 @@
         guard let n = NativeType(exactly: source) else { return nil }
         self.native = n
     }
-    @_transparent public init<T: BinaryInteger>(_ source: T) { self.native = NativeType(source) }
+    @_alwaysEmitIntoClient public init<T: BinaryInteger>(_ source: T) { self.native = NativeType(source) }
     public init(sign: FloatingPointSign, exponentBitPattern: Swift.UInt, significandBitPattern: Swift.UInt) {
         self.native = NativeType(sign: sign, exponentBitPattern: exponentBitPattern,
                                  significandBitPattern: NativeType.RawSignificand(significandBitPattern))

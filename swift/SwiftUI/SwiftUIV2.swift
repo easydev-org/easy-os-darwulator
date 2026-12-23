@@ -241,7 +241,7 @@ extension View {
         let n = _renderAny(content())
         return _ModifiedView(self, _Mod(name: "safeAreaInset", args: ["edge": "\(edge.rawValue)", "spacing": "\(spacing ?? 0)"], safeAreaBuilder: { n }))
     }
-    public func ignoresSafeArea(_ regions: Int = 0, edges: Edge = .all) -> some View {
+    public func ignoresSafeArea(_ regions: Int = 0, edges: Edge.Set = .all) -> some View {
         return _ModifiedView(self, _Mod(name: "ignoresSafeArea", args: ["edges": "\(edges.rawValue)"]))
     }
     public func safeAreaPadding(_ length: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["l": "\(length)"])) }
@@ -270,14 +270,6 @@ extension View {
     public func overlay<S: ShapeStyle>(_ style: S, in shape: Int = 0) -> some View { return self }
     public func overlay<T: View>(_ overlay: T, alignment: Alignment = .center) -> some View {
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { _renderAny(overlay) }))
-    }
-    public func background<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
-        if let c = style as? Color { return AnyView(background(c)) }
-        return AnyView(self)
-    }
-    public func background<S: ShapeStyle>(_ style: S, in shape: Int, fillStyle: FillStyle = FillStyle()) -> some View {
-        if let c = style as? Color { return AnyView(background(c)) }
-        return AnyView(self)
     }
     public func clipped(antialiased: Bool = false) -> some View { return _ModifiedView(self, _Mod(name: "clipped", args: ["aa": antialiased ? "1" : "0"])) }
     public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
