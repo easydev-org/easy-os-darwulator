@@ -283,10 +283,70 @@ pub fn take_reexports() -> Vec<(String, usize, String)> {
     REEXPORT_LAST.with(|r| r.borrow().clone())
 }
 
+thread_local! {
+    /// Absolute (`N_ABS`) exported symbols discovered by the most recent
+    /// `parse_exports` call: (name, value).  These are not offsets from the
+    /// image base; the value itself is the symbol address (e.g.
+    /// `__swiftImmortalRefCount` in libswiftCore).
+    static ABS_LAST: std::cell::RefCell<Vec<(String, u64)>> = std::cell::RefCell::new(Vec::new());
+}
+
+/// Absolute symbols discovered by the most recent `parse_exports` call.
+pub fn take_absolute_exports() -> Vec<(String, u64)> {
+    ABS_LAST.with(|r| r.borrow().clone())
+}
+
+/// Parse `LC_SYMTAB` for external absolute (`N_ABS`) symbols.
+fn parse_absolute_symbols(file: &[u8]) -> Vec<(String, u64)> {
+    let mut out = Vec::new();
+    let ncmds = rd32(file, 16) as usize;
+    let end = (32 + rd32(file, 20) as usize).min(file.len());
+    let mut off = 32usize;
+    let mut symoff = 0usize;
+    let mut nsyms = 0usize;
+    let mut stroff = 0usize;
+    let mut strsize = 0usize;
+    for _ in 0..ncmds {
+        if off + 8 > end { break; }
+        let cmd = rd32(file, off);
+        let cmdsize = rd32(file, off + 4) as usize;
+        if cmdsize < 8 || off + cmdsize > file.len() { break; }
+        if cmd == 0x2 { // LC_SYMTAB
+            symoff = rd32(file, off + 8) as usize;
+            nsyms = rd32(file, off + 12) as usize;
+            stroff = rd32(file, off + 16) as usize;
+            strsize = rd32(file, off + 20) as usize;
+        }
+        off += cmdsize;
+    }
+    if symoff == 0 || nsyms == 0 || stroff == 0 || strsize == 0 { return out; }
+    if symoff + nsyms * 16 > file.len() || stroff + strsize > file.len() { return out; }
+    for i in 0..nsyms.min(1_000_000) {
+        let e = symoff + i * 16;
+        let n_strx = rd32(file, e) as usize;
+        let n_type = file[e + 4];
+        let n_sect = file[e + 5];
+        let n_value = rd64(file, e + 8);
+        // N_ABS (0x02) and N_EXT (0x01), not a stab (N_STAB 0xe0).
+        if (n_type & 0x0e) == 0x02 && (n_type & 0x01) != 0 && (n_type & 0xe0) == 0 && n_sect == 0 {
+            if n_strx < strsize {
+                let p = stroff + n_strx;
+                let mut q = p;
+                while q < stroff + strsize && file[q] != 0 { q += 1; }
+                let name = String::from_utf8_lossy(&file[p..q]).into_owned();
+                if !name.is_empty() { out.push((name, n_value)); }
+            }
+        }
+    }
+    out
+}
+
 pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, String> {
     let file = x86_64_slice(file0)?;
     let mut out = HashMap::new();
     let mut reexports: Vec<(String, usize, String)> = Vec::new();
+    let abs_syms = parse_absolute_symbols(file);
+    ABS_LAST.with(|r| *r.borrow_mut() = abs_syms);
     let (off, size) = match m.exports_trie { Some(x) => x, None => return Ok(out) };
     let d = &file[off as usize..(off + size) as usize];
     if d.is_empty() { return Ok(out); }
@@ -502,6 +562,9 @@ pub fn apply_fixups_no_protect(
     let mut exports = HashMap::new();
     for (name, addr) in parse_exports(file, m)? {
         exports.insert(name, m.base + slide + addr);
+    }
+    for (name, value) in take_absolute_exports() {
+        exports.insert(name, value);
     }
     Ok(exports)
 }

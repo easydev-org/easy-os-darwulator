@@ -2698,9 +2698,7 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
     public func makeIterator() -> Data.Iterator {
         return Iterator(self, at: startIndex)
     }
-    public init(_ bytes: [UInt8]) { self.ns = NSData(bytes: bytes, count: bytes.count) }
     public var count: Int { ns.length() }
-    public var isEmpty: Bool { ns.length() == 0 }
     public var startIndex: Int { 0 }
     public var endIndex: Int { ns.length() }
     public var bytes: [UInt8] {

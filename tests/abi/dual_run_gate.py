@@ -20,7 +20,18 @@ import json, os, subprocess, sys, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 HERE = os.path.join(ROOT, "tests", "abi")
-SRC = os.path.join(HERE, "apple_clients", "dual_swiftui.swift")
+# (name, source, expected stdout, run_apple_build)
+# Apple's @frozen Data inlines its internal _Representation machinery at -O,
+# so an Apple-SDK -O build references Apple-internal Foundation symbols (which
+# macOS exports but darwulator does not reimplement).  For those clients the
+# Apple build is still required to compile/link and reference only symbols the
+# real macOS exports; the darwulator run check uses our-SDK builds.
+CLIENTS = [
+    ("dual_swiftui", "apple_clients/dual_swiftui.swift",
+     ["DUAL_SWIFTUI Demo", "TVERB Text(", "DONE"], True),
+    ("foundation_values", "apple_clients/foundation_values.swift",
+     ["foundation_values_ok=true"], False),
+]
 SNAP = os.path.join(HERE, "apple_exports.json")
 SDK = os.environ.get("MACOSX_SDK", "/root/work/sdk/MacOSX.sdk")
 SWIFTC = os.environ.get("SWIFTC", "/root/work/swift-toolchain/usr/bin/swiftc")
@@ -31,7 +42,6 @@ RT = os.path.join(ROOT, "target", "release", "darwulator-rt")
 MODS = ["Foundation", "ObjectiveC", "CoreGraphics", "QuartzCore", "AppKit", "SwiftUI",
         "Observation", "Metal", "Combine", "OSLog", "UniformTypeIdentifiers",
         "UserNotifications", "Dispatch"]
-WANT = ["DUAL_SWIFTUI Demo", "TVERB Text(", "DONE"]
 KEEP = ("7SwiftUI", "So8NSBundle", "10Foundation", "12CoreGraphics", "QuartzCore",
         "AppKit", "Combine", "7Combine")
 
@@ -64,13 +74,10 @@ def undef(path):
     return sorted(set(syms))
 
 
-def main():
-    if not os.path.isfile(SNAP):
-        print("PHASE26_DUAL_SKIP (no apple_exports.json)")
-        return 0
-    have = set(json.load(open(SNAP)).get("have", []))
+def run_client(name, src_rel, want, have, tmp, run_apple=True):
+    global SRC
+    SRC = os.path.join(HERE, src_rel)
     failures = []
-    tmp = tempfile.mkdtemp(prefix="dw_dual_")
     env = dict(os.environ)
     env["TZ"] = "UTC"
     env["DARWULATOR_LIBDIRS"] = ":".join([
@@ -81,8 +88,8 @@ def main():
     for apple in (True, False):
         tag = "apple" if apple else "ours"
         for opt in ("Onone", "O"):
-            obj = os.path.join(tmp, f"{tag}_{opt}.o")
-            exe = os.path.join(tmp, f"{tag}_{opt}")
+            obj = os.path.join(tmp, f"{name}_{tag}_{opt}.o")
+            exe = os.path.join(tmp, f"{name}_{tag}_{opt}")
             cmd = [SWIFTC, "-target", "x86_64-apple-macosx26.0", "-sdk", SDK,
                    "-resource-dir", RES, "-parse-as-library", "-" + opt]
             if not apple:
@@ -90,29 +97,47 @@ def main():
             cmd += ["-emit-object", "-o", obj, SRC]
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode != 0:
-                failures.append(f"{tag}/{opt}: compile failed: {r.stderr[-300:]}")
+                failures.append(f"{name} {tag}/{opt}: compile failed: {r.stderr[-300:]}")
                 continue
             r = subprocess.run([LD, "-arch", "x86_64", "-platform_version", "macos",
                                 "26.0", "26.0", "-undefined", "dynamic_lookup",
                                 "-o", exe, obj] + links(apple),
                                capture_output=True, text=True)
             if r.returncode != 0:
-                failures.append(f"{tag}/{opt}: link failed: {r.stderr[-300:]}")
+                failures.append(f"{name} {tag}/{opt}: link failed: {r.stderr[-300:]}")
                 continue
-            notm = [s for s in undef(obj) if s not in have]
+            notm = [sy for sy in undef(obj) if sy not in have]
             if notm:
-                failures.append(f"{tag}/{opt}: symbols not exported by macOS 14: {notm}")
+                failures.append(f"{name} {tag}/{opt}: symbols not exported by macOS 14: {notm}")
+            if apple and not run_apple:
+                print(f"dual {name} {tag}/{opt}: LINK-OK ({len(undef(obj))} refs, all macOS-exported)")
+                continue
             try:
                 rr = subprocess.run([RT, exe], capture_output=True, text=True,
                                     env=env, timeout=30)
                 out = rr.stdout
             except Exception as e:
                 out = ""
-                failures.append(f"{tag}/{opt}: run failed: {e}")
-            if rr.returncode != 0 or not all(w in out for w in WANT):
-                failures.append(f"{tag}/{opt}: unexpected output rc={rr.returncode} out={out[-300:]!r} err={rr.stderr[-300:]!r}")
+                failures.append(f"{name} {tag}/{opt}: run failed: {e}")
+                continue
+            if rr.returncode != 0 or not all(w in out for w in want):
+                failures.append(f"{name} {tag}/{opt}: unexpected output rc={rr.returncode} out={out[-300:]!r} err={rr.stderr[-300:]!r}")
             else:
-                print(f"dual {tag}/{opt}: PASS ({len(undef(obj))} refs, all macOS-exported)")
+                print(f"dual {name} {tag}/{opt}: PASS ({len(undef(obj))} refs, all macOS-exported)")
+    return failures
+
+
+def main():
+    if not os.path.isfile(SNAP):
+        print("PHASE26_DUAL_SKIP (no apple_exports.json)")
+        return 0
+    have = set(json.load(open(SNAP)).get("have", []))
+    failures = []
+    tmp = tempfile.mkdtemp(prefix="dw_dual_")
+    for name, src_rel, want, run_apple in CLIENTS:
+        if not os.path.isfile(os.path.join(HERE, src_rel)):
+            continue
+        failures += run_client(name, src_rel, want, have, tmp, run_apple)
     if failures:
         for f in failures:
             print("DUAL_FAIL", f)

@@ -2034,6 +2034,33 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
     (our-SDK build prints `foundation_values_ok=true`).
 
 
+- P27.2a Observation Apple surface + dual-run foundation_values:
+  * `Observation` now matches the Apple 6.3 interface: `Observable` is an empty
+    protocol (no `AnyObject`), `ObservationIgnored()` is `@attached(accessor)`,
+    `ObservationRegistrar` conforms to `Codable`/`Hashable` (`encode(to:)`
+    non-throwing, `==`, `hash(into:)`, `hashValue`), and the macOS 26
+    `Observations<Element, Failure>` `AsyncSequence` (`Iteration`,
+    `Iterator.next()`/`next(isolation:)`, `untilFinished`, `init(_:)`) is
+    implemented.  `@Observable` expansion (`access`/`willSet`/`didSet`/
+    `withMutation`) runs end to end on darwulator.
+  * Foundation runtime semantics for the new client: non-file `URL.path`
+    returns the URL path component (`CFURLCopyFileSystemPath`),
+    `URL.appendingPathComponent` keeps `?query`/`#fragment`, `Decimal`
+    parses/describes plain decimal strings from the `NSDecimal` fields, and
+    `Data` now has Apple's 16-byte `@frozen` layout (second word `_abiPad`)
+    so Apple-SDK callers pass/return values with the same calling convention.
+  * Mach-O loader: `N_ABS` exported symbols (e.g. `__swiftImmortalRefCount` in
+    libswiftCore) are parsed from `LC_SYMTAB` and bound to their literal
+    value, so `-O` clients that reference them resolve.
+  * `tests/abi/dual_run_gate.py` now runs multiple clients: `dual_swiftui` and
+    `foundation_values` (our-SDK builds at -Onone/-O run on darwulator and all
+    referenced symbols are macOS-exported; Apple-SDK builds compile/link and
+    only reference macOS-exported symbols).  macOS export snapshot regenerated
+    (`tests/abi/regen_apple_exports.py`, 341 have / 3 miss).
+  * ABI baseline 21,154 symbols; conformance 0 new drift (5 fixed);
+    host `tests/run_all.sh` 73/73.
+
+
 目标：Apple SDK 编译的 `Text("hi").font(.title)` 级 app 能在 darwulator 上加载、
 渲染并被我们的测试识别；原型阶段用 macOS VM 跑同一 source 对照输出。
 

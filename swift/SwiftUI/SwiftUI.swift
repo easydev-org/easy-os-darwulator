@@ -1495,7 +1495,7 @@ public struct AnyShape: Shape {
     public var strokeStyle: StrokeStyle
     public var isAntialiased: Bool
     public var background: Background
-    @inlinable public init(shape: Content, style: Style, strokeStyle: StrokeStyle, isAntialiased: Bool, background: Background) {
+    @_alwaysEmitIntoClient public init(shape: Content, style: Style, strokeStyle: StrokeStyle, isAntialiased: Bool, background: Background) {
         self.shape = shape; self.style = style; self.strokeStyle = strokeStyle
         self.isAntialiased = isAntialiased; self.background = background
     }

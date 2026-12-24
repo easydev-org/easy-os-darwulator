@@ -476,6 +476,10 @@ fn load_dylibs_inner(
         for (name, addr) in darwulator_loader::parse_exports(&file, &m)? {
             exports.insert(name, m.base + slide + addr);
         }
+        // Absolute exports (N_ABS) keep their literal value as the address.
+        for (name, value) in darwulator_loader::take_absolute_exports() {
+            exports.insert(name, value);
+        }
         // Re-exported symbols: forward to the dependency's exports (ordinal is
         // 1-based into m.dylibs).
         let reexports = darwulator_loader::take_reexports();

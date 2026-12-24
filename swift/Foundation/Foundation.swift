@@ -2666,6 +2666,11 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
     public typealias Indices = Range<Int>
     public typealias Element = UInt8
     public var ns: NSData
+    /// Apple's `@frozen Data` occupies 2 words in the arm64/x86_64 ABI
+    /// (its internal `_Representation` enum).  Our first word is the NSData
+    /// reference; keep the second word so callers compiled against Apple's
+    /// module (size 16) pass values with the same calling convention.
+    @usableFromInline internal var _abiPad: UInt64 = 0
     public init() { self.ns = NSData(bytes: nil, count: 0) }
     public init(_ ns: NSData) { self.ns = ns }
     public init(count: Int) {
@@ -2698,9 +2703,7 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
     public func makeIterator() -> Data.Iterator {
         return Iterator(self, at: startIndex)
     }
-    public init(_ bytes: [UInt8]) { self.ns = NSData(bytes: bytes, count: bytes.count) }
     public var count: Int { ns.length() }
-    public var isEmpty: Bool { ns.length() == 0 }
     public var startIndex: Int { 0 }
     public var endIndex: Int { ns.length() }
     public var bytes: [UInt8] {

@@ -39980,15 +39980,6 @@
     "Indices"
    ]
   },
-  "s:10Foundation4DataV7isEmptySbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var isEmpty: Bool { get }",
-   "title": [
-    "Data",
-    "isEmpty"
-   ]
-  },
   "s:10Foundation4DataV7subdata2inACSnySiG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -40061,15 +40052,6 @@
    "title": [
     "Data",
     "init()"
-   ]
-  },
-  "s:10Foundation4DataVyACSays5UInt8VGcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ bytes: [UInt8])",
-   "title": [
-    "Data",
-    "init(_:)"
    ]
   },
   "s:10Foundation4DataVyACxcSTRzs5UInt8V7ElementRtzlufc": {
@@ -45653,6 +45635,15 @@
    "title": [
     "IndexPath",
     "indices(where:)"
+   ]
+  },
+  "s:SlsE7isEmptySbvp::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "Data",
+    "isEmpty"
    ]
   },
   "s:SlsE7isEmptySbvp::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -52578,7 +52569,7 @@
   "s:11Observation0A7Ignoredyycfm": {
    "access": "public",
    "kind": "swift.macro",
-   "sig": "@attached(accessor, names: named(willSet)) macro ObservationIgnored()",
+   "sig": "@attached(accessor) macro ObservationIgnored()",
    "title": [
     "ObservationIgnored()"
    ]
@@ -52608,6 +52599,33 @@
     "withMutation(of:keyPath:_:)"
    ]
   },
+  "s:11Observation0A9RegistrarV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: ObservationRegistrar, rhs: ObservationRegistrar) -> Bool",
+   "title": [
+    "ObservationRegistrar",
+    "==(_:_:)"
+   ]
+  },
+  "s:11Observation0A9RegistrarV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "ObservationRegistrar",
+    "init(from:)"
+   ]
+  },
+  "s:11Observation0A9RegistrarV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "ObservationRegistrar",
+    "hash(into:)"
+   ]
+  },
   "s:11Observation0A9RegistrarV6access_7keyPathyx_s03KeyE0Cyxq_GtAA10ObservableRzr0_lF": {
    "access": "public",
    "kind": "swift.method",
@@ -52626,6 +52644,15 @@
     "didSet(_:keyPath:)"
    ]
   },
+  "s:11Observation0A9RegistrarV6encode2toys7Encoder_p_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder)",
+   "title": [
+    "ObservationRegistrar",
+    "encode(to:)"
+   ]
+  },
   "s:11Observation0A9RegistrarV7willSet_7keyPathyx_s03KeyF0Cyxq_GtAA10ObservableRzr0_lF": {
    "access": "public",
    "kind": "swift.method",
@@ -52633,6 +52660,15 @@
    "title": [
     "ObservationRegistrar",
     "willSet(_:keyPath:)"
+   ]
+  },
+  "s:11Observation0A9RegistrarV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ObservationRegistrar",
+    "hashValue"
    ]
   },
   "s:11Observation0A9RegistrarVACycfc": {
@@ -52647,7 +52683,7 @@
   "s:11Observation10ObservableP": {
    "access": "public",
    "kind": "swift.protocol",
-   "sig": "protocol Observable : AnyObject",
+   "sig": "protocol Observable",
    "title": [
     "Observable"
    ]
@@ -52658,6 +52694,352 @@
    "sig": "@attached(member, names: named(_$observationRegistrar), named(access), named(withMutation), named(shouldNotifyObservers)) @attached(memberAttribute) @attached(extension, conformances: Observable) macro Observable()",
    "title": [
     "Observable()"
+   ]
+  },
+  "s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Observations<Element, Failure> where Element : Sendable, Failure : Error",
+   "title": [
+    "Observations"
+   ]
+  },
+  "s:11Observation12ObservationsV13untilFinishedyACyxq_GAC9IterationOyxq__GyYbq_YKYAcFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func untilFinished(_ emit: @escaping @isolated(any) @Sendable () throws(Failure) -> Observations<Element, Failure>.Iteration) -> Observations<Element, Failure>",
+   "title": [
+    "Observations",
+    "untilFinished(_:)"
+   ]
+  },
+  "s:11Observation12ObservationsV17makeAsyncIteratorAC0E0Vyxq__GyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeAsyncIterator() -> Observations<Element, Failure>.Iterator",
+   "title": [
+    "Observations",
+    "makeAsyncIterator()"
+   ]
+  },
+  "s:11Observation12ObservationsV8IteratorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Iterator",
+   "title": [
+    "Observations",
+    "Iterator"
+   ]
+  },
+  "s:11Observation12ObservationsV8IteratorV4next9isolationxSgScA_pSgYi_tYaq_YKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation iterationIsolation: isolated (any Actor)? = #isolation) async throws(Failure) -> Element?",
+   "title": [
+    "Observations",
+    "Iterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:11Observation12ObservationsV9IterationO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum Iteration",
+   "title": [
+    "Observations",
+    "Iteration"
+   ]
+  },
+  "s:11Observation12ObservationsV9IterationO4nextyAEyxq__GxcAGms8SendableRzs5ErrorR_r0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case next(Element)",
+   "title": [
+    "Observations",
+    "Iteration",
+    "next(_:)"
+   ]
+  },
+  "s:11Observation12ObservationsV9IterationO6finishyAEyxq__GAGms8SendableRzs5ErrorR_r0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case finish",
+   "title": [
+    "Observations",
+    "Iteration",
+    "finish"
+   ]
+  },
+  "s:11Observation12ObservationsVyACyxq_GxyYbq_YKYAccfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ emit: @escaping @isolated(any) @Sendable () throws(Failure) -> Element)",
+   "title": [
+    "Observations",
+    "init(_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:11Observation0A9RegistrarV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "ObservationRegistrar",
+    "!=(_:_:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next7ElementQzSgyYa7FailureQzYKF::SYNTHESIZED::s:11Observation12ObservationsV8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "Observations",
+    "Iterator",
+    "next()"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:11Observation12ObservationsV8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "Observations",
+    "Iterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10allSatisfyyS2b7ElementQzYaKXEYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "Observations",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "Observations",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "Observations",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "Observations",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "Observations",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "Observations",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "Observations",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "Observations",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "Observations",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE5first5where7ElementQzSgSbAEYaKXE_tYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "Observations",
+    "first(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA19AsyncFilterSequenceVyxGSb7ElementQzYacF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self>",
+   "title": [
+    "Observations",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA27AsyncThrowingFilterSequenceVyxGSb7ElementQzYaKcF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingFilterSequence<Self>",
+   "title": [
+    "Observations",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA24AsyncPrefixWhileSequenceVyxGSb7ElementQzYac_tKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self>",
+   "title": [
+    "Observations",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA32AsyncThrowingPrefixWhileSequenceVyxGSb7ElementQzYaKc_tKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) rethrows -> AsyncThrowingPrefixWhileSequence<Self>",
+   "title": [
+    "Observations",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "Observations",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "Observations",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "Observations",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "Observations",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "Observations",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "Observations",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "Observations",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE8contains5whereS2b7ElementQzYaKXE_tYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "Observations",
+    "contains(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "Observations",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3maxACSgyYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() async rethrows -> Self.Element?",
+   "title": [
+    "Observations",
+    "max()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3minACSgyYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() async rethrows -> Self.Element?",
+   "title": [
+    "Observations",
+    "min()"
+   ]
+  },
+  "s:Sci12_ConcurrencySQ7ElementRpzrlE8containsySbACYaKF::SYNTHESIZED::s:11Observation12ObservationsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: Self.Element) async rethrows -> Bool",
+   "title": [
+    "Observations",
+    "contains(_:)"
    ]
   }
  },
