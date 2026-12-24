@@ -23663,6 +23663,162 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "digitalCrownRotation",
+            "printedName": "digitalCrownRotation(_:from:through:by:sensitivity:isContinuous:isHapticFeedbackEnabled:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaqueTypeArchetype",
+                "printedName": "some SwiftUI.View",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "View",
+                    "printedName": "SwiftUI.View",
+                    "usr": "s:7SwiftUI4ViewP"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Binding",
+                "printedName": "SwiftUI.Binding<τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:7SwiftUI7BindingV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_1_0.Stride?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_1_0.Stride"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DigitalCrownRotationalSensitivity",
+                "printedName": "SwiftUI.DigitalCrownRotationalSensitivity",
+                "hasDefaultArg": true,
+                "usr": "s:7SwiftUI33DigitalCrownRotationalSensitivityV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE20digitalCrownRotation_4from7through2by11sensitivity12isContinuous0K21HapticFeedbackEnabledQrAA7BindingVyqd__G_qd__qd__6StrideQyd__SgAA07DigitalE21RotationalSensitivityVS2btSBRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE20digitalCrownRotation_4from7through2by11sensitivity12isContinuous0K21HapticFeedbackEnabledQrAA7BindingVyqd__G_qd__qd__6StrideQyd__SgAA07DigitalE21RotationalSensitivityVS2btSBRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Swift.BinaryFloatingPoint>",
+            "sugared_genericSig": "<Self, V where Self : SwiftUI.View, V : Swift.BinaryFloatingPoint>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "digitalCrownRotation",
+            "printedName": "digitalCrownRotation(_:sensitivity:isContinuous:isHapticFeedbackEnabled:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaqueTypeArchetype",
+                "printedName": "some SwiftUI.View",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "View",
+                    "printedName": "SwiftUI.View",
+                    "usr": "s:7SwiftUI4ViewP"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Binding",
+                "printedName": "SwiftUI.Binding<τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:7SwiftUI7BindingV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DigitalCrownRotationalSensitivity",
+                "printedName": "SwiftUI.DigitalCrownRotationalSensitivity",
+                "hasDefaultArg": true,
+                "usr": "s:7SwiftUI33DigitalCrownRotationalSensitivityV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE20digitalCrownRotation_11sensitivity12isContinuous0H21HapticFeedbackEnabledQrAA7BindingVyqd__G_AA07DigitalE21RotationalSensitivityVS2btSBRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE20digitalCrownRotation_11sensitivity12isContinuous0H21HapticFeedbackEnabledQrAA7BindingVyqd__G_AA07DigitalE21RotationalSensitivityVS2btSBRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Swift.BinaryFloatingPoint>",
+            "sugared_genericSig": "<Self, V where Self : SwiftUI.View, V : Swift.BinaryFloatingPoint>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Protocol",
@@ -321092,6 +321248,34 @@
       "offset": 21832,
       "length": 3,
       "value": "0.5"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "BooleanLiteral",
+      "offset": 22659,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "BooleanLiteral",
+      "offset": 22698,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "BooleanLiteral",
+      "offset": 22978,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "BooleanLiteral",
+      "offset": 23017,
+      "length": 4,
+      "value": "true"
     }
   ]
 }

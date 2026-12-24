@@ -2429,3 +2429,5 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   类型符号，因此这两个新客户端暂只加入 our-SDK 双跑门禁（Apple 侧由 `apple_symbol_gate.py`
   编译验证符号解析）。
 - 门禁：oracle 11/11；host `tests/run_all.sh` **73/73**；ABI 11,980；conformance 0 new drift。
+- 收尾：`digitalCrownRotation`（V: BinaryFloatingPoint 两重载）补齐 → View 修饰符 **426/449**
+  （其余 32 个全部是下划线内部 API 或需 macOS 26 才出现的 private 类型）；ABI baseline 重生成。

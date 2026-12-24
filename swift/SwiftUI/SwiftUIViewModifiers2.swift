@@ -202,3 +202,12 @@ extension View {
     }
 }
 extension ButtonStyle where Self == BorderlessButtonStyle { public static var automatic: DefaultButtonStyle { return DefaultButtonStyle() } }
+
+extension View {
+    @_disfavoredOverload public func digitalCrownRotation<V: BinaryFloatingPoint>(_ binding: Binding<V>, from minValue: V, through maxValue: V, by stride: V.Stride? = nil, sensitivity: DigitalCrownRotationalSensitivity = .high, isContinuous: Bool = false, isHapticFeedbackEnabled: Bool = true) -> some View {
+        return _ModifiedView(self, _Mod(name: "digitalCrownRotation"))
+    }
+    @_disfavoredOverload public func digitalCrownRotation<V: BinaryFloatingPoint>(_ binding: Binding<V>, sensitivity: DigitalCrownRotationalSensitivity = .high, isContinuous: Bool = false, isHapticFeedbackEnabled: Bool = true) -> some View {
+        return _ModifiedView(self, _Mod(name: "digitalCrownRotation"))
+    }
+}
