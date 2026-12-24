@@ -2418,3 +2418,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   验证 36 行输出一致（`Context`/`AL false`/`RAD true`/`SHADOW true`/`DONE`）。
 - 门禁：host `tests/run_all.sh` **73/73**；`apple_symbol_gate` 10 个客户端全 100%；ABI baseline
   11,980；`conformance` 0 new drift。
+
+### P27.3k — our-SDK 双跑门禁（swiftui_surface/swiftui_conformances）
+
+- 新增 `tests/abi/run_dual_our.sh` 并接入 `tests/oracle/run.sh`（`oracle/apple_dual3`）：
+  用我们 SDK 以 `-Onone` 和 `-O` 编译并链接两个 Apple-ABI 客户端，在 darwulator 上运行并
+  校验输出（`dual3 swiftui_surface/ours/{Onone,O} PASS`、`dual3 swiftui_conformances/ours/{Onone,O} PASS`
+  → `PHASE27_SWIFTUI_DUAL3_PASS`）。
+- 说明：`dual_run_gate.py` 的 `apple_exports.json` 是 macOS 14 快照，缺少 macOS 26 新增
+  类型符号，因此这两个新客户端暂只加入 our-SDK 双跑门禁（Apple 侧由 `apple_symbol_gate.py`
+  编译验证符号解析）。
+- 门禁：oracle 11/11；host `tests/run_all.sh` **73/73**；ABI 11,980；conformance 0 new drift。
