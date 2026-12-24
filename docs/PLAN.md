@@ -2214,3 +2214,69 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   `easy-svc` manifest + `init` 启动共享 `fs-image`/`console`/`timer`/`virtio-gpu`
   服务器 + seL4 fault-endpoint 派发 guest Darwin syscall。
 - `tests/easyos_qemu/embed/*` 启动器改 `easy-svc::manifest` 格式。
+
+### P27.3a — SwiftUI 值/枚举/协议基础对齐（已完成）
+
+- 新增 `swift/SwiftUI/SwiftUIValue.swift`：按 Apple `SwiftUICore`/`SwiftUI` swiftinterface
+  补齐 `Angle`、`EventModifiers`、`Axis`(+`.Set`)、`Transaction`/`TransactionKey`/
+  `withTransaction(Transaction)`、`Namespace`、`Animatable`/`AnimatablePair`/
+  `EmptyAnimatableData`/`VectorArithmetic`、`ProjectionTransform`、`ColorMatrix`、
+  `UnitCurve`、`Spring`、`DynamicTypeSize`/`ControlSize`/`ContentSizeCategory`/
+  `ColorSchemeContrast`/`Prominence`/`Visibility`/`LayoutDirection`/`LayoutDirectionBehavior`/
+  `ShapeRole`/`ControlActiveState`/`ButtonBorderShape`/`ButtonRepeatBehavior`/
+  `LegibilityWeight`/`ContentShapeKinds`/`RedactionReasons`/`ContentTransition`/`Material`/
+  `ShadowStyle`/`ViewSpacing`/`LayoutProperties`/`LayoutValueKey`/`KeyEquivalent`/
+  `KeyboardShortcut`/`Anchor`/`AlignmentID`/`AlignmentKey`/`Bindable`/`ScaledMetric`/
+  `RectangleCornerRadii`/`UnevenRoundedRectangle`(重写对齐 `cornerRadii/style/animatableData`)/
+  `ContainerRelativeShape`/`OffsetShape`/`ScaledShape`/`RotatedShape`/`TransformedShape`/
+  `EllipticalGradient`/`ImagePaint`/`GraphicsContext`(含 Shading/Filter/Path 绘制)/
+  `Shader`/`ShaderFunction`/`ShaderLibrary`/`SymbolRenderingMode`/`SymbolVariants`/
+  `BackgroundProminence`/`MenuOrder`/`SpringLoadingBehavior`/`TabBarPlacement`/`ScenePhase`/
+  `PresentationMode`/`PushWindowAction`/`RefreshAction`/`ScrollIndicatorVisibility`/
+  `ScrollDismissesKeyboardMode`/`ScrollBounceBehavior`/`DismissSearchAction`/
+  `SearchSuggestionsPlacement`/`DocumentConfiguration`/`OpenSettingsAction`/`ResetFocusAction`/
+  `PencilPreferredAction`/`TextSelectionAffinity`/`ToolbarLabelStyle`/`DismissWindowAction`/
+  `RenameAction`/`BadgeProminence`/`NewDocumentAction`/`OpenDocumentAction`/`SubmitLabel`/
+  `SubmitTriggers`/`EditMode`/`GestureMask`/`CoordinateSpace`(+Global/Local/Named/Protocol)/
+  `AnimationState`/`AnimationContext`/`FocusedValues`/`FocusInteractions`/`KeyPress`/
+  `BlendMode` 与全部 ShapeStyle 家族（`ForegroundStyle`/`BackgroundStyle`/`TintShapeStyle`/
+  `SelectionShapeStyle`/`SeparatorShapeStyle`/`FillShapeStyle`/`LinkShapeStyle`/
+  `PlaceholderTextShapeStyle`/`HierarchicalShapeStyle`/`AnyShapeStyle`/`AnyGradient`）。
+- `ShapeStyle` 协议对齐 Apple：`Resolved` 关联类型 + `_apply`/`resolve`；`ShapeStyle`
+  扩展提供全部 Apple 静态工厂（linear/radial/elliptical/angular/conic gradient、
+  image/fill/placeholder/link/tint/background/foreground/separator/selection、材质、颜色、
+  `opacity`/`blendMode`/`shadow`/`in`/`materialActiveAppearance`）。
+- `Shape` 协议对齐：`Animatable`、`Body = _ShapeView<Self, ForegroundStyle>`、`role`/
+  `layoutDirectionBehavior`/`sizeThatFits` 及 `offset/scale/rotation/transform` 返回真实
+  `OffsetShape/ScaledShape/RotatedShape/TransformedShape` 类型；`rect/capsule/ellipse/circle/
+  containerRelative` 工厂；各标准形状补齐 `AnimatableData`。
+- `Path`：`Element` case 改为 Apple 标签（`move(to:)`/`line(to:)`/`quadCurve(to:control:)`/
+  `curve(to:control1:control2:)`/`closeSubpath`）；补齐 `cgPath`/`init(CGPath)`/
+  `init(roundedRect:cornerRadii:style:)`/`currentPoint`/`addRects`/`addLines`/
+  `addRoundedRect(cornerRadii:)`/`addRelativeArc`/`addArc(Angle)`/`addArc(tangent1End:...)`/
+  `addPath`/`strokedPath`/`trimmedPath`/`normalized`/集合布尔/`offsetBy`；`contains(_:eoFill:)`。
+- `TextAlignment`/`ContentMode`/`ColorScheme`/`UserInterfaceSizeClass` 升级为 Apple 枚举
+  （CaseIterable/Hashable/Equatable）；`Alignment` 增加 `horizontal/vertical`/基线常量；
+  `HorizontalAlignment`/`VerticalAlignment` 增加 `key`/`combineExplicit`/
+  `listRowSeparatorLeading/Trailing`。
+- `View`/`EnvironmentValues`/`State` 等：`DynamicProperty._makeProperty`/`update`/
+  `_propertyBehaviors`；`State`/`Binding`/`StateObject`/`ObservedObject`/`Environment`/
+  `EnvironmentObject`/`AppStorage`/`FocusState`/`ScaledMetric`/`Namespace` 接入；
+  `Binding.transaction`；`EnvironmentValues` 补齐 Apple 环境属性（`layoutDirection`、
+  `redactionReasons`、`backgroundMaterial`、`symbolRenderingMode`、`multilineTextAlignment`、
+  `truncationMode`、`allowsTightening`、`minimumScaleFactor`、`lineLimit`、`sizeCategory`、
+  `contentTransition`、`imageScale`、`displayScale`、`pixelLength`、`legibilityWeight`、
+  `timeZone`、`controlActiveState`、`colorSchemeContrast`、`accessibility*`、`dismiss`、
+  `openWindow`、`scenePhase`、`presentationMode`、`isSearching`、`undoManager`、`keyboardShortcut`、
+  `labelsVisibility`、`toolbarLabelStyle`、`refresh` 等）及 Observable 下标。
+- `Layout`/`LayoutSubviews`/`LayoutSubview`/`AnyLayout`/`ViewDimensions`/`ProposedViewSize`：
+  函数式 `makeCache`/`updateCache`/`spacing`/`explicitAlignment`/`_makeLayoutView`、
+  `LayoutProperties`、`LayoutValueKey`、`_trait`/`priority`/`dimensions`/`containerValues`。
+- `Animation` 补齐 Apple 静态工厂（interpolatingSpring/interactiveSpring/smooth/snappy/bouncy/
+  timingCurve/spring）与 Hashable；`Font`/`Color`/`Gradient`/`UnitPoint`/`EdgeInsets`
+  Hashable/Animatable；`CommandGroupPlacement` 改为 `Hashable` 结构体并补齐
+  `systemServices/windowList/singleWindowList/text/textEditing`。
+- 门禁：`apple_layouts`/`apple_symbol_gate` 未回归；`DW_ABI_REGEN` 后 ABI 25,202 符号；
+  host `tests/run_all.sh` 73/73；`conformance` 0 new drift。
+- 度量（`p273_measure.py`）：Apple 顶层类型 479 / 我们 290（present 178 / missing 301）；
+  present 类型成员覆盖 394/653 = 60.3%（此前 106/251 = 42.2%）。

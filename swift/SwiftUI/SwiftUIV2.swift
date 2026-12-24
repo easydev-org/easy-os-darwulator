@@ -350,7 +350,13 @@ extension View {
     }
 }
 
-public enum TextAlignment: Equatable { case leading, center, trailing }
+public enum TextAlignment: CaseIterable { case leading, center, trailing
+    public static var allCases: [TextAlignment] { return [.leading, .center, .trailing] } }
+extension TextAlignment: Equatable {}
+extension TextAlignment: Hashable {
+    public func hash(into hasher: inout Hasher) { hasher.combine(self == .leading ? 0 : (self == .center ? 1 : 2)) }
+    public var hashValue: Int { return self == .leading ? 0 : (self == .center ? 1 : 2) }
+}
 
 public struct _DragWrapper<Content: View>: View, _SwiftUIViewNode {
     let content: Content
@@ -890,12 +896,32 @@ public struct CommandMenu: Scene {
     public init(_ name: String, @ViewBuilder content: @escaping () -> Any) { self.title = name; self.content = content }
     public var _sceneNode: _SceneNode { let n = _SceneNode(kind: "CommandMenu"); n.title = title; return n }
 }
-public struct CommandGroupPlacement {
-    public static let appInfo = 0, appSettings = 1, appVisibility = 2, appTermination = 3
-    public static let newItem = 4, saveItem = 5, importExport = 6, printItem = 7
-    public static let undoRedo = 8, pasteboard = 9, textEditing = 10, textFormatting = 11
-    public static let toolbar = 12, sidebar = 13, windowSize = 14, windowArrangement = 15
-    public static let help = 16, view = 17, window = 18
+public struct CommandGroupPlacement: Hashable, Sendable {
+    public var rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let appInfo = CommandGroupPlacement(rawValue: 0)
+    public static let appSettings = CommandGroupPlacement(rawValue: 1)
+    public static let appVisibility = CommandGroupPlacement(rawValue: 2)
+    public static let appTermination = CommandGroupPlacement(rawValue: 3)
+    public static let newItem = CommandGroupPlacement(rawValue: 4)
+    public static let saveItem = CommandGroupPlacement(rawValue: 5)
+    public static let importExport = CommandGroupPlacement(rawValue: 6)
+    public static let printItem = CommandGroupPlacement(rawValue: 7)
+    public static let undoRedo = CommandGroupPlacement(rawValue: 8)
+    public static let pasteboard = CommandGroupPlacement(rawValue: 9)
+    public static let textEditing = CommandGroupPlacement(rawValue: 10)
+    public static let textFormatting = CommandGroupPlacement(rawValue: 11)
+    public static let toolbar = CommandGroupPlacement(rawValue: 12)
+    public static let sidebar = CommandGroupPlacement(rawValue: 13)
+    public static let windowSize = CommandGroupPlacement(rawValue: 14)
+    public static let windowArrangement = CommandGroupPlacement(rawValue: 15)
+    public static let help = CommandGroupPlacement(rawValue: 16)
+    public static let view = CommandGroupPlacement(rawValue: 17)
+    public static let window = CommandGroupPlacement(rawValue: 18)
+    public static let systemServices = CommandGroupPlacement(rawValue: 19)
+    public static let windowList = CommandGroupPlacement(rawValue: 20)
+    public static let singleWindowList = CommandGroupPlacement(rawValue: 21)
+    public static let text = CommandGroupPlacement(rawValue: 22)
 }
 
 public struct ToolbarItem<Content: View>: View, _SwiftUIViewNode {
