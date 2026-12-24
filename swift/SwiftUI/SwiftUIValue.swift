@@ -893,6 +893,10 @@ extension Anchor: Hashable where Value: Hashable {
     public var hashValue: Int { return 0 }
 }
 extension Anchor: Sendable where Value: Sendable {}
+extension Anchor.Source where Value == CGRect {
+    public static var bounds: Anchor<CGRect>.Source { return Anchor<CGRect>.Source(CGRect.zero) }
+    public static func rect(_ r: CGRect) -> Anchor<CGRect>.Source { return Anchor<CGRect>.Source(r) }
+}
 
 public protocol AlignmentID {
     static func defaultValue(in context: ViewDimensions) -> CGFloat

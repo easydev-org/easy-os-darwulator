@@ -2830,3 +2830,21 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   `gestureTab=texts=G,TabOne kinds=drag drags=true insert=true resolved=1.0`，`run_p273.sh` 同步。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；dual-run/layout gate PASS；ABI baseline 12,712 符号；顶层类型 479/479；
   SwiftUI 成员 1170/1170 = 100%；公开修饰符 417/417 = 100%。
+
+## P27.3z+1 — Scene non-escaping inits / Canvas inout / Rectangle InsettableShape / Anchor.bounds / Label·Link·Stepper 补全
+
+- `WindowGroup`/`Settings`/`MenuBarExtra`/`Window` 的 `@ViewBuilder` 初始化器改为 non-escaping（eager 求值后转存闭包），
+  补齐 `WindowGroup(id:content:)`、`WindowGroup(_ titleKey: LocalizedStringKey, content:)`、`Window(_ title: S ` +
+  `where S: StringProtocol, ...)`、`MenuBarExtra(_:isInserted:content:)`，使 Apple-SDK 客户端的 non-escaping 重载 mangle
+  与我们导出符号一致（`WindowGroup.init(_:content:)`、`Settings.init(content:)`、`Window.init(_:id:content:)` 等）。
+- `Canvas<Symbols>`：`colorMode: ColorRenderingMode`（非 Int），新增 `isOpaque/colorMode/rendersAsynchronously` 属性，
+  `extension Canvas where Symbols == EmptyView` 提供 `renderer: @escaping (inout GraphicsContext, CGSize) -> Void` 重载
+  （内部转 `(GraphicsContext, CGSize)` 调用），保留 `CGContext` 便捷重载。
+- `Anchor.Source where Value == CGRect`：`static var bounds` + `static func rect(_:)`（`Anchor<CGRect>.Source`）。
+- `Rectangle: InsettableShape` + `Rectangle._Inset: InsettableShape`（`amount`/`path(in:)`/`inset(by:)`）。
+- `Label`（`Title == Text, Icon == Image`）：补 `LocalizedStringKey`/`StringProtocol` 的 `image name:`/`systemImage name:` init。
+- `Link`：`Label == Text` 的 init 移到 `extension Link where Label == Text`（含 `StringProtocol` 重载）。
+- `Stepper`（`Label == Text`）：补 `Strideable` 泛型 init（`value:in:step:onEditingChanged:` 及无 bounds 版本，含 `StringProtocol` 重载）。
+- conformance 归一化：`typealias (Cache|Content|Indices|InsetShape)` 只看别名存在（`Rectangle.InsetShape = Rectangle._Inset`）。
+- 结果：`swiftui_types` 未解析 29 → **19**（846 中 827 resolved = 97.8%），`swiftui_p273z` 194/204，`swiftui_surface` 296/300；
+  conformance SwiftUI 0 / SwiftUICore 0（基线 1,834）；门禁 host 74/74、oracle 12/12、dual/layout/ABI/symgate 全 PASS。

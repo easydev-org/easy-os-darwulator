@@ -160,8 +160,8 @@ def norm(decl: str) -> str:
         d = "typealias Body"
     elif re.match(r"typealias AnimatableData\b", d):
         d = "typealias AnimatableData"
-    elif re.match(r"typealias (Cache|Content|Indices)\b", d):
-        d = re.match(r"(typealias (?:Cache|Content|Indices))", d).group(1)
+    elif re.match(r"typealias (Cache|Content|Indices|InsetShape)\b", d):
+        d = re.match(r"(typealias (?:Cache|Content|Indices|InsetShape))", d).group(1)
     elif re.match(r"typealias \w+ = some ", d):
         d = re.sub(r" = some .*$", "", d)
     # Property-wrapper attribute noise (@Binding/@State on API-visible projections).

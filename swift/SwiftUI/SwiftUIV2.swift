@@ -1170,14 +1170,17 @@ public struct Window<Content: View>: Scene {
     public var content: () -> Content
     public var title: String
     public var id: String
-    public init(_ titleKey: String, id: String, @ViewBuilder content: @escaping () -> Content) {
-        self.title = titleKey; self.id = id; self.content = content
+    public init(_ titleKey: String, id: String, @ViewBuilder content: () -> Content) {
+        self.title = titleKey; self.id = id; let v = content(); self.content = { v }
     }
-    public init(_ titleKey: LocalizedStringKey, id: String, @ViewBuilder content: @escaping () -> Content) {
-        self.title = titleKey.key; self.id = id; self.content = content
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, id: String, @ViewBuilder content: () -> Content) {
+        self.title = String(title); self.id = id; let v = content(); self.content = { v }
     }
-    public init(_ title: Text, id: String, @ViewBuilder content: @escaping () -> Content) {
-        self.title = _textString(title); self.id = id; self.content = content
+    public init(_ titleKey: LocalizedStringKey, id: String, @ViewBuilder content: () -> Content) {
+        self.title = titleKey.key; self.id = id; let v = content(); self.content = { v }
+    }
+    public init(_ title: Text, id: String, @ViewBuilder content: () -> Content) {
+        self.title = _textString(title); self.id = id; let v = content(); self.content = { v }
     }
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "Window")

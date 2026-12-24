@@ -1860,6 +1860,22 @@ public enum RoundedCornerStyle: Hashable, Sendable {
     public typealias AnimatableData = EmptyAnimatableData
     public func path(in rect: CGRect) -> Path { var p = Path(); p.addRect(rect); return p }
 }
+extension Rectangle: InsettableShape {
+    public typealias InsetShape = Rectangle._Inset
+    @inlinable public func inset(by amount: CGFloat) -> Rectangle._Inset {
+        return Rectangle._Inset(amount: amount)
+    }
+    @frozen public struct _Inset: InsettableShape {
+        public typealias Body = _ShapeView<Rectangle._Inset, ForegroundStyle>
+        @usableFromInline var amount: CGFloat
+        @inlinable public init(amount: CGFloat) { self.amount = amount }
+        @inlinable public func path(in rect: CGRect) -> Path {
+            var p = Path(); p.addRect(rect.insetBy(dx: amount, dy: amount)); return p
+        }
+        public typealias InsetShape = Rectangle._Inset
+        public func inset(by amount: CGFloat) -> Rectangle._Inset { return _Inset(amount: self.amount + amount) }
+    }
+}
 
 @frozen public struct RoundedRectangle: Shape {
     public typealias Body = _ShapeView<RoundedRectangle, ForegroundStyle>
@@ -3044,6 +3060,18 @@ extension Stepper where Label == Text {
     public init(_ title: String, value: Binding<Int>, in bounds: ClosedRange<Int>) {
         self.value = value; self.label = Text(title); self.bounds = bounds; self.step = 1
     }
+    public init<V: Strideable>(_ titleKey: LocalizedStringKey, value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
+        self.value = Binding.constant(0); self.label = Text(titleKey); self.bounds = nil; self.step = 1
+    }
+    @_disfavoredOverload public init<S: StringProtocol, V: Strideable>(_ title: S, value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
+        self.value = Binding.constant(0); self.label = Text(String(title)); self.bounds = nil; self.step = 1
+    }
+    public init<V: Strideable>(_ titleKey: LocalizedStringKey, value: Binding<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
+        self.value = Binding.constant(0); self.label = Text(titleKey); self.bounds = nil; self.step = 1
+    }
+    @_disfavoredOverload public init<S: StringProtocol, V: Strideable>(_ title: S, value: Binding<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
+        self.value = Binding.constant(0); self.label = Text(String(title)); self.bounds = nil; self.step = 1
+    }
 }
 
 @frozen public struct TextField<Label: View>: View, _SwiftUIViewNode {
@@ -3213,6 +3241,18 @@ extension Label where Title == Text, Icon == Image {
     public init(_ titleKey: String, image: String) {
         self.title = Text(titleKey); self.icon = Image(image)
     }
+    public init(_ titleKey: LocalizedStringKey, image name: String) {
+        self.title = Text(titleKey); self.icon = Image(name)
+    }
+    public init(_ titleKey: LocalizedStringKey, systemImage name: String) {
+        self.title = Text(titleKey); self.icon = Image(systemName: name)
+    }
+    public init<S: StringProtocol>(_ title: S, image name: String) {
+        self.title = Text(String(title)); self.icon = Image(name)
+    }
+    public init<S: StringProtocol>(_ title: S, systemImage name: String) {
+        self.title = Text(String(title)); self.icon = Image(systemName: name)
+    }
 }
 extension Label where Title == Text, Icon == Image {
     public init(_ titleKey: String, systemImage: String, icon: () -> Image) {
@@ -3223,21 +3263,18 @@ extension Label where Title == Text, Icon == Image {
 public struct Canvas<Symbols: View>: View, _SwiftUIViewNode {
     public var renderer: (GraphicsContext, CGSize) -> Void
     public var symbols: Symbols
-    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
-                renderer: @escaping (GraphicsContext, CGSize) -> Void) where Symbols == EmptyView {
-        self.renderer = renderer; self.symbols = EmptyView() as! Symbols
-    }
-    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
+    public var isOpaque: Bool = false
+    public var colorMode: ColorRenderingMode = .nonLinear
+    public var rendersAsynchronously: Bool = false
+    public init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false,
                 renderer: @escaping (GraphicsContext, CGSize) -> Void, @ViewBuilder symbols: () -> Symbols) {
         self.renderer = renderer; self.symbols = symbols()
+        self.isOpaque = opaque; self.colorMode = colorMode; self.rendersAsynchronously = rendersAsynchronously
     }
-    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
-                renderer: @escaping (CGContext, CGSize) -> Void) where Symbols == EmptyView {
-        self.renderer = { ctx, size in renderer(ctx.cgContext, size) }; self.symbols = EmptyView() as! Symbols
-    }
-    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
+    public init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false,
                 renderer: @escaping (CGContext, CGSize) -> Void, @ViewBuilder symbols: () -> Symbols) {
         self.renderer = { ctx, size in renderer(ctx.cgContext, size) }; self.symbols = symbols()
+        self.isOpaque = opaque; self.colorMode = colorMode; self.rendersAsynchronously = rendersAsynchronously
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -3246,6 +3283,23 @@ public struct Canvas<Symbols: View>: View, _SwiftUIViewNode {
             renderer(GraphicsContext(ctx: cg), size)
         }
         return n
+    }
+}
+extension Canvas where Symbols == EmptyView {
+    public init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false,
+                renderer: @escaping (inout GraphicsContext, CGSize) -> Void) {
+        self.renderer = { ctx, size in
+            var c = ctx
+            renderer(&c, size)
+        }
+        self.symbols = EmptyView() as! Symbols
+        self.isOpaque = opaque; self.colorMode = colorMode; self.rendersAsynchronously = rendersAsynchronously
+    }
+    public init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false,
+                renderer: @escaping (CGContext, CGSize) -> Void) {
+        self.renderer = { ctx, size in renderer(ctx.cgContext, size) }
+        self.symbols = EmptyView() as! Symbols
+        self.isOpaque = opaque; self.colorMode = colorMode; self.rendersAsynchronously = rendersAsynchronously
     }
 }
 
@@ -3257,12 +3311,6 @@ public struct Link<Label: View>: View, _SwiftUIViewNode {
     public var destination: String
     public var url: URL? = nil
     public var label: Label
-    public init(_ titleKey: String, destination: URL) where Label == Text {
-        self.destination = destination.absoluteString; self.url = destination; self.label = Text(titleKey)
-    }
-    public init(_ titleKey: LocalizedStringKey, destination: URL) where Label == Text {
-        self.destination = destination.absoluteString; self.url = destination; self.label = Text(titleKey)
-    }
     public init(destination: URL, @ViewBuilder label: () -> Label) {
         self.destination = destination.absoluteString; self.url = destination; self.label = label()
     }
@@ -3270,6 +3318,17 @@ public struct Link<Label: View>: View, _SwiftUIViewNode {
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Link", props: ["destination": destination])
         n.add(_renderAny(label)); return n
+    }
+}
+extension Link where Label == Text {
+    public init(_ titleKey: String, destination: URL) {
+        self.destination = destination.absoluteString; self.url = destination; self.label = Text(titleKey)
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, destination: URL) {
+        self.destination = destination.absoluteString; self.url = destination; self.label = Text(String(title))
+    }
+    public init(_ titleKey: LocalizedStringKey, destination: URL) {
+        self.destination = destination.absoluteString; self.url = destination; self.label = Text(titleKey)
     }
 }
 
@@ -4028,13 +4087,19 @@ public final class _SceneNode {
 public struct WindowGroup<Content: View>: Scene {
     public var content: () -> Content
     public var title: String
-    public init(_ titleKey: String = "", @ViewBuilder content: @escaping () -> Content) {
-        self.title = titleKey; self.content = content
+    public init(_ titleKey: String = "", @ViewBuilder content: () -> Content) {
+        self.title = titleKey; let v = content(); self.content = { v }
     }
-    public init(@ViewBuilder content: @escaping () -> Content) { self.title = ""; self.content = content }
-    public init(_ title: Text, @ViewBuilder content: @escaping () -> Content) { self.title = _textString(title); self.content = content }
+    public init(@ViewBuilder content: () -> Content) { self.title = ""; let v = content(); self.content = { v } }
+    public init(_ title: Text, @ViewBuilder content: () -> Content) { self.title = _textString(title); let v = content(); self.content = { v } }
     public init(id: String?, title: Text?, lazyContent: @escaping () -> Content) {
         self.title = title.map { _textString($0) } ?? ""; self.content = lazyContent
+    }
+    public init(id: String, @ViewBuilder content: () -> Content) {
+        self.title = ""; let v = content(); self.content = { v }
+    }
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.title = titleKey.key; let v = content(); self.content = { v }
     }
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "WindowGroup")
@@ -4046,7 +4111,7 @@ public struct WindowGroup<Content: View>: Scene {
 
 public struct Settings<Content: View>: Scene {
     public var content: () -> Content
-    public init(@ViewBuilder content: @escaping () -> Content) { self.content = content }
+    public init(@ViewBuilder content: () -> Content) { let v = content(); self.content = { v } }
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "Settings")
         n.rootBuilder = { _renderAny(self.content()) }
@@ -4058,11 +4123,11 @@ public struct MenuBarExtra<Label: View, Content: View>: Scene {
     public var content: () -> Content
     public var label: Label
     public var isInserted: Binding<Bool>?
-    public init(isInserted: Binding<Bool>, @ViewBuilder content: @escaping () -> Content, @ViewBuilder label: () -> Label) {
-        self.isInserted = isInserted; self.content = content; self.label = label()
+    public init(isInserted: Binding<Bool>, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.isInserted = isInserted; let v = content(); self.content = { v }; self.label = label()
     }
-    public init(@ViewBuilder content: @escaping () -> Content, @ViewBuilder label: () -> Label) {
-        self.isInserted = nil; self.content = content; self.label = label()
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.isInserted = nil; let v = content(); self.content = { v }; self.label = label()
     }
     public var title: String { return _labelText(_renderAny(label)) }
     public var _sceneNode: _SceneNode {
@@ -4072,16 +4137,22 @@ public struct MenuBarExtra<Label: View, Content: View>: Scene {
     }
 }
 extension MenuBarExtra where Label == Text {
-    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping () -> Content) {
-        self.isInserted = nil; self.content = content; self.label = Text(titleKey)
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.isInserted = nil; let v = content(); self.content = { v }; self.label = Text(titleKey)
     }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: @escaping () -> Content) {
-        self.isInserted = nil; self.content = content; self.label = Text(title)
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) {
+        self.isInserted = nil; let v = content(); self.content = { v }; self.label = Text(title)
+    }
+    public init(_ titleKey: LocalizedStringKey, isInserted: Binding<Bool>, @ViewBuilder content: () -> Content) {
+        self.isInserted = isInserted; let v = content(); self.content = { v }; self.label = Text(titleKey)
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, isInserted: Binding<Bool>, @ViewBuilder content: () -> Content) {
+        self.isInserted = isInserted; let v = content(); self.content = { v }; self.label = Text(title)
     }
 }
 extension MenuBarExtra where Label == SwiftUI.Label<Text, Image> {
-    public init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: @escaping () -> Content) {
-        self.isInserted = nil; self.content = content; self.label = Label(title: { Text(titleKey) }, icon: { Image(systemName: systemImage) })
+    public init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) {
+        self.isInserted = nil; let v = content(); self.content = { v }; self.label = Label(title: { Text(titleKey) }, icon: { Image(systemName: systemImage) })
     }
 }
 
