@@ -137662,6 +137662,282 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(content:header:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Section",
+                "printedName": "SwiftUI.Section<τ_0_0, τ_0_1, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:7SwiftUI7SectionV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> τ_1_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE7content6headerACyAA0d6HeadereF0Vyqd__qd_0_Gq_AA05EmptydeF0Vyqd__GGq_yXE_qd_0_yXEtcAIRszALRs0_0dE5ValueQy_Rsd__AA4ViewRd_0_r0_lufc",
+            "mangledName": "$s7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE7content6headerACyAA0d6HeadereF0Vyqd__qd_0_Gq_AA05EmptydeF0Vyqd__GGq_yXE_qd_0_yXEtcAIRszALRs0_0dE5ValueQy_Rsd__AA4ViewRd_0_r0_lufc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_1_0, τ_1_1 where τ_0_0 == SwiftUI.TableHeaderRowContent<τ_1_0, τ_1_1>, τ_0_1 : SwiftUI.TableRowContent, τ_0_2 == SwiftUI.EmptyTableRowContent<τ_1_0>, τ_1_0 == τ_0_1.TableRowValue, τ_1_1 : SwiftUI.View>",
+            "sugared_genericSig": "<Parent, Content, Footer, V, H where Parent == SwiftUI.TableHeaderRowContent<V, H>, Content : SwiftUI.TableRowContent, Footer == SwiftUI.EmptyTableRowContent<V>, V == Content.TableRowValue, H : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:content:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Section",
+                "printedName": "SwiftUI.Section<τ_0_0, τ_0_1, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:7SwiftUI7SectionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizedStringKey",
+                "printedName": "SwiftUI.LocalizedStringKey",
+                "usr": "s:7SwiftUI18LocalizedStringKeyV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE_7contentACyAA0d6HeadereF0Vyqd__AA4TextVGq_AA05EmptydeF0Vyqd__GGAA18LocalizedStringKeyV_q_yXEtcAJRszAMRs0_0dE5ValueQy_Rsd__lufc",
+            "mangledName": "$s7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE_7contentACyAA0d6HeadereF0Vyqd__AA4TextVGq_AA05EmptydeF0Vyqd__GGAA18LocalizedStringKeyV_q_yXEtcAJRszAMRs0_0dE5ValueQy_Rsd__lufc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_1_0 where τ_0_0 == SwiftUI.TableHeaderRowContent<τ_1_0, SwiftUI.Text>, τ_0_1 : SwiftUI.TableRowContent, τ_0_2 == SwiftUI.EmptyTableRowContent<τ_1_0>, τ_1_0 == τ_0_1.TableRowValue>",
+            "sugared_genericSig": "<Parent, Content, Footer, V where Parent == SwiftUI.TableHeaderRowContent<V, SwiftUI.Text>, Content : SwiftUI.TableRowContent, Footer == SwiftUI.EmptyTableRowContent<V>, V == Content.TableRowValue>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:content:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Section",
+                "printedName": "SwiftUI.Section<τ_0_0, τ_0_1, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:7SwiftUI7SectionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE_7contentACyAA0d6HeadereF0Vyqd__AA4TextVGq_AA05EmptydeF0Vyqd__GGqd_0__q_yXEtcAJRszAMRs0_0dE5ValueQy_Rsd__SyRd_0_r0_lufc",
+            "mangledName": "$s7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE_7contentACyAA0d6HeadereF0Vyqd__AA4TextVGq_AA05EmptydeF0Vyqd__GGqd_0__q_yXEtcAJRszAMRs0_0dE5ValueQy_Rsd__SyRd_0_r0_lufc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_1_0, τ_1_1 where τ_0_0 == SwiftUI.TableHeaderRowContent<τ_1_0, SwiftUI.Text>, τ_0_1 : SwiftUI.TableRowContent, τ_0_2 == SwiftUI.EmptyTableRowContent<τ_1_0>, τ_1_0 == τ_0_1.TableRowValue, τ_1_1 : Swift.StringProtocol>",
+            "sugared_genericSig": "<Parent, Content, Footer, V, S where Parent == SwiftUI.TableHeaderRowContent<V, SwiftUI.Text>, Content : SwiftUI.TableRowContent, Footer == SwiftUI.EmptyTableRowContent<V>, V == Content.TableRowValue, S : Swift.StringProtocol>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(content:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Section",
+                "printedName": "SwiftUI.Section<τ_0_0, τ_0_1, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:7SwiftUI7SectionV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE7contentACyAA05EmptydeF0Vyqd__Gq_AHGq_yXE_tcAHRszAHRs0_0dE5ValueQy_Rsd__lufc",
+            "mangledName": "$s7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE7contentACyAA05EmptydeF0Vyqd__Gq_AHGq_yXE_tcAHRszAHRs0_0dE5ValueQy_Rsd__lufc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_1_0 where τ_0_0 == SwiftUI.EmptyTableRowContent<τ_1_0>, τ_0_1 : SwiftUI.TableRowContent, τ_0_2 == SwiftUI.EmptyTableRowContent<τ_1_0>, τ_1_0 == τ_0_1.TableRowValue>",
+            "sugared_genericSig": "<Parent, Content, Footer, V where Parent == SwiftUI.EmptyTableRowContent<V>, Content : SwiftUI.TableRowContent, Footer == SwiftUI.EmptyTableRowContent<V>, V == Content.TableRowValue>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
             "kind": "Function",
             "name": "collapsible",
             "printedName": "collapsible(_:)",
@@ -137744,6 +138020,40 @@
             ],
             "usr": "s:7SwiftUI4ViewP",
             "mangledName": "$s7SwiftUI4ViewP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "TableRowContent",
+            "printedName": "TableRowContent",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "TableRowValue",
+                "printedName": "TableRowValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_1.TableRowValue"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "TableRowBody",
+                "printedName": "TableRowBody",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Never",
+                    "printedName": "Swift.Never",
+                    "usr": "s:s5NeverO"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7SwiftUI15TableRowContentP",
+            "mangledName": "$s7SwiftUI15TableRowContentP"
           }
         ]
       },
@@ -247273,54 +247583,6 @@
           },
           {
             "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TableColumnCustomization",
-                "printedName": "SwiftUI.TableColumnCustomization<τ_0_0>",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "GenericTypeParam",
-                    "printedName": "τ_0_0"
-                  }
-                ],
-                "usr": "s:7SwiftUI24TableColumnCustomizationV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TableColumnCustomization",
-                "printedName": "SwiftUI.TableColumnCustomization<τ_0_0>",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "GenericTypeParam",
-                    "printedName": "τ_0_0"
-                  }
-                ],
-                "usr": "s:7SwiftUI24TableColumnCustomizationV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI24TableColumnCustomizationV2eeoiySbACyxG_AEtFZ",
-            "mangledName": "$s7SwiftUI24TableColumnCustomizationV2eeoiySbACyxG_AEtFZ",
-            "moduleName": "SwiftUI",
-            "genericSig": "<τ_0_0 where τ_0_0 : Swift.Identifiable>",
-            "sugared_genericSig": "<RowValue where RowValue : Swift.Identifiable>",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "resetVisibility",
             "printedName": "resetVisibility()",
             "children": [
@@ -247366,6 +247628,57 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TableColumnCustomization",
+                "printedName": "SwiftUI.TableColumnCustomization<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:7SwiftUI24TableColumnCustomizationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TableColumnCustomization",
+                "printedName": "SwiftUI.TableColumnCustomization<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:7SwiftUI24TableColumnCustomizationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI24TableColumnCustomizationV2eeoiySbACyxG_AEtFZ",
+            "mangledName": "$s7SwiftUI24TableColumnCustomizationV2eeoiySbACyxG_AEtFZ",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : Swift.Identifiable>",
+            "sugared_genericSig": "<RowValue where RowValue : Swift.Identifiable>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -272911,6 +273224,55 @@
                   "AccessControl"
                 ],
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "cancel",
+                "printedName": "cancel(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Button",
+                    "printedName": "SwiftUI.Alert.Button",
+                    "usr": "s:7SwiftUI5AlertV6ButtonV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(() -> ())?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "() -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ]
+                      }
+                    ],
+                    "hasDefaultArg": true,
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI5AlertV6ButtonV6cancelyAEyycSgFZ",
+                "mangledName": "$s7SwiftUI5AlertV6ButtonV6cancelyAEyycSgFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -283266,7 +283628,10 @@
                 "mangledName": "$s7SwiftUI15SensoryFeedbackV11FlexibilityV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -341067,6 +341432,64 @@
           },
           {
             "kind": "Var",
+            "name": "tableRowBody",
+            "printedName": "tableRowBody",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaqueTypeArchetype",
+                "printedName": "some SwiftUI.TableRowContent",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TableRowContent",
+                    "printedName": "SwiftUI.TableRowContent",
+                    "usr": "s:7SwiftUI15TableRowContentP"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA15TableRowContentR0_q1_Rs0_q2_Rs1_0gH5ValueQy0_ADRtzrlE05tableH4BodyQrvp",
+            "mangledName": "$s7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA15TableRowContentR0_q1_Rs0_q2_Rs1_0gH5ValueQy0_ADRtzrlE05tableH4BodyQrvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some SwiftUI.TableRowContent",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TableRowContent",
+                        "printedName": "SwiftUI.TableRowContent",
+                        "usr": "s:7SwiftUI15TableRowContentP"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA15TableRowContentR0_q1_Rs0_q2_Rs1_0gH5ValueQy0_ADRtzrlE05tableH4BodyQrvg",
+                "mangledName": "$s7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA15TableRowContentR0_q1_Rs0_q2_Rs1_0gH5ValueQy0_ADRtzrlE05tableH4BodyQrvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3, τ_0_4 where τ_0_0 : Swift.RandomAccessCollection, τ_0_1 == τ_0_0.Element.ID, τ_0_2 : SwiftUI.TableRowContent, τ_0_2 == τ_0_3, τ_0_3 == τ_0_4, τ_0_0.Element == τ_0_2.TableRowValue>",
+                "sugared_genericSig": "<Data, ID, Parent, Leaf, Subgroup where Data : Swift.RandomAccessCollection, ID == Data.Element.ID, Parent : SwiftUI.TableRowContent, Parent == Leaf, Leaf == Subgroup, Data.Element == Parent.TableRowValue>",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "body",
             "printedName": "body",
             "children": [
@@ -341537,6 +341960,47 @@
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
             "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "TableRowContent",
+            "printedName": "TableRowContent",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "TableRowValue",
+                "printedName": "TableRowValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_2.TableRowValue"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "TableRowBody",
+                "printedName": "TableRowBody",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some SwiftUI.TableRowContent",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TableRowContent",
+                        "printedName": "SwiftUI.TableRowContent",
+                        "usr": "s:7SwiftUI15TableRowContentP"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7SwiftUI15TableRowContentP",
+            "mangledName": "$s7SwiftUI15TableRowContentP"
           },
           {
             "kind": "Conformance",
@@ -417107,6 +417571,63 @@
           },
           {
             "kind": "Function",
+            "name": "_apply",
+            "printedName": "_apply(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "_ShapeStyle_Shape",
+                "printedName": "SwiftUI._ShapeStyle_Shape",
+                "paramValueOwnership": "InOut",
+                "usr": "s:7SwiftUI012_ShapeStyle_C0V"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI6ShaderV6_apply2toyAA012_ShapeStyle_F0Vz_tF",
+            "mangledName": "$s7SwiftUI6ShaderV6_apply2toyAA012_ShapeStyle_F0Vz_tF",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_apply",
+            "printedName": "_apply(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "_ShapeStyle_ShapeType",
+                "printedName": "SwiftUI._ShapeStyle_ShapeType",
+                "paramValueOwnership": "InOut",
+                "usr": "s:7SwiftUI012_ShapeStyle_C4TypeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI6ShaderV6_apply2toyAA012_ShapeStyle_F4TypeVz_tFZ",
+            "mangledName": "$s7SwiftUI6ShaderV6_apply2toyAA012_ShapeStyle_F4TypeVz_tFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "resolve",
             "printedName": "resolve(in:)",
             "children": [
@@ -417865,6 +418386,28 @@
             "printedName": "Copyable",
             "usr": "s:s8CopyableP",
             "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ShapeStyle",
+            "printedName": "ShapeStyle",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Resolved",
+                "printedName": "Resolved",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Never",
+                    "printedName": "Swift.Never",
+                    "usr": "s:s5NeverO"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7SwiftUI10ShapeStyleP",
+            "mangledName": "$s7SwiftUI10ShapeStyleP"
           },
           {
             "kind": "Conformance",
@@ -436775,91 +437318,91 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 43864,
+      "offset": 43975,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 44220,
+      "offset": 44331,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 44590,
+      "offset": 44701,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 45300,
+      "offset": 45411,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 46168,
+      "offset": 46279,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 46631,
+      "offset": 46742,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 47364,
+      "offset": 47475,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 48543,
+      "offset": 48654,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 49123,
+      "offset": 49234,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "IntegerLiteral",
-      "offset": 51200,
+      "offset": 51311,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "BooleanLiteral",
-      "offset": 51240,
+      "offset": 51351,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "BooleanLiteral",
-      "offset": 51360,
+      "offset": 51471,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "IntegerLiteral",
-      "offset": 51907,
+      "offset": 52018,
       "length": 1,
       "value": "1"
     },

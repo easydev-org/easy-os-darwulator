@@ -816,6 +816,7 @@ public struct TableHeaderRowContent<Value: Identifiable, Content: View>: TableRo
     public var value: Value
     public var content: Content
     public init(_ value: Value, @ViewBuilder content: () -> Content) { self.value = value; self.content = content() }
+    init(@ViewBuilder content: () -> Content) { self.value = EmptyView() as! Value; self.content = content() }
     public var tableRowBody: some TableRowContent { return EmptyTableRowContent<Value>() }
 }
 

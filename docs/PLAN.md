@@ -3030,3 +3030,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   - 移除 `SwiftUIEquatableP27.swift` 中与 `Text.Layout/Line/Run` 重复的 `==`。
 - 结果：SwiftUICore 覆盖率 **80.6% → 84.7%**（common 7,987 → 8,388），过滤合成成员后的实际缺口 SwiftUICore 129 → **33**、
   SwiftUI 99；conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 13,774 符号。
+
+## P27.3z+10 — 渐变/Shader Resolved、FileDocument 类型别名、Section/OutlineGroup TableRowContent、Set RawValue、Alert.Button.cancel
+
+- 新增 `swift/SwiftUI/SwiftUIMembers2P27.swift`：
+  - `Alert.Button.cancel(_ action:)`；`FileDocument`/`ReferenceFileDocument` 的 `ReadConfiguration`/`WriteConfiguration` 类型别名；
+    `AngularGradient/EllipticalGradient/Gradient/LinearGradient/MeshGradient/RadialGradient/Shader` 的 `Resolved = Never`；
+    `Shader: ShapeStyle`（`_apply(to:)`/`_apply(to type:)`）。
+  - `FrameResizeDirection.Set`/`SearchSuggestionsPlacement.Set`/`GraphicsContext.BlendMode`/`HorizontalDirection.Set`/`VerticalDirection.Set`
+    的 `RawValue` 别名；`SensoryFeedback.Flexibility ==`、`TableColumnCustomization ==`。
+  - `Section: TableRowContent`（`where Parent/Content/Footer: TableRowContent`，`TableRowValue = Content.TableRowValue`、`TableRowBody = Never`，
+    以及 `TableRowBuilder` 的 content/header/titleKey init）；`OutlineGroup: TableRowContent`（`where ID == Data.Element.ID, Parent: TableRowContent,
+    Parent == Leaf, Leaf == Subgroup, Data.Element == Parent.TableRowValue`，`tableRowBody`）；`TableHeaderRowContent` 增 `init(@ViewBuilder content:)`。
+- 结果：SwiftUI 覆盖率 75.0%（common 44,768），SwiftUICore **84.7% → 84.8%**（common 8,403）；
+  过滤合成成员后的实际缺口 SwiftUI 99 → **87**、SwiftUICore 33 → **22**；conformance 0/0（基线 1,833）；12 个客户端 100%；
+  host 74/74、oracle 12/12、ABI 基线 13,801 符号。

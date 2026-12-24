@@ -66508,6 +66508,24 @@
     "writableContentTypes"
    ]
   },
+  "s:7SwiftUI12FileDocumentPAAE17ReadConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ReadConfiguration = FileDocumentReadConfiguration",
+   "title": [
+    "FileDocument",
+    "ReadConfiguration"
+   ]
+  },
+  "s:7SwiftUI12FileDocumentPAAE18WriteConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias WriteConfiguration = FileDocumentWriteConfiguration",
+   "title": [
+    "FileDocument",
+    "WriteConfiguration"
+   ]
+  },
   "s:7SwiftUI12FileDocumentPAAE20writableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -67106,6 +67124,15 @@
     "height"
    ]
   },
+  "s:7SwiftUI12MeshGradientV8Resolveda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "MeshGradient",
+    "Resolved"
+   ]
+  },
   "s:7SwiftUI12MeshGradientV9LocationsO": {
    "access": "public",
    "kind": "swift.enum",
@@ -67249,6 +67276,24 @@
    "title": [
     "OutlineGroup",
     "body"
+   ]
+  },
+  "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA15TableRowContentR0_q1_Rs0_q2_Rs1_0gH5ValueQy0_ADRtzrlE05tableH4BodyQrvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tableRowBody: some TableRowContent { get }",
+   "title": [
+    "OutlineGroup",
+    "tableRowBody"
+   ]
+  },
+  "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA15TableRowContentR0_q1_Rs0_q2_Rs1_0gH5ValueQy0_ADRtzrlEAHa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias TableRowValue = Leaf.TableRowValue",
+   "title": [
+    "OutlineGroup",
+    "TableRowValue"
    ]
   },
   "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA4ViewR0_q1_Rs0_AA010DisclosureD0Vyq0_AA0C16SubgroupChildrenVGRs2_s12IdentifiableADRpzrlE_8children7contentACySayqd__Gq_q0_q0_ALGqd___s7KeyPathCyqd__AQSgGq0_qd__ctcAQRszAEQyd__Rs_sAMRd__lufc": {
@@ -72958,6 +73003,15 @@
     "colors"
    ]
   },
+  "s:7SwiftUI14LinearGradientV8Resolveda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "LinearGradient",
+    "Resolved"
+   ]
+  },
   "s:7SwiftUI14LinearGradientV8endPointAA04UnitF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -73755,6 +73809,15 @@
    "title": [
     "RadialGradient",
     "colors"
+   ]
+  },
+  "s:7SwiftUI14RadialGradientV8Resolveda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "RadialGradient",
+    "Resolved"
    ]
   },
   "s:7SwiftUI14RadialGradientV8gradient6center11startRadius03endH0AcA0D0V_AA9UnitPointV12CoreGraphics7CGFloatVANtcfc": {
@@ -74702,6 +74765,15 @@
    "title": [
     "AngularGradient",
     "colors"
+   ]
+  },
+  "s:7SwiftUI15AngularGradientV8Resolveda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "AngularGradient",
+    "Resolved"
    ]
   },
   "s:7SwiftUI15AngularGradientV8endAngle12CoreGraphics7CGFloatVvp": {
@@ -76995,6 +77067,16 @@
     "overlay"
    ]
   },
+  "s:7SwiftUI15GraphicsContextV9BlendModeV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int32",
+   "title": [
+    "GraphicsContext",
+    "BlendMode",
+    "RawValue"
+   ]
+  },
   "s:7SwiftUI15GraphicsContextV9BlendModeV8multiplyAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -78206,6 +78288,16 @@
    "title": [
     "SensoryFeedback",
     "Flexibility"
+   ]
+  },
+  "s:7SwiftUI15SensoryFeedbackV11FlexibilityV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SensoryFeedback.Flexibility, b: SensoryFeedback.Flexibility) -> Bool",
+   "title": [
+    "SensoryFeedback",
+    "Flexibility",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15SensoryFeedbackV11FlexibilityV4softAEvpZ": {
@@ -85038,6 +85130,16 @@
     "down"
    ]
   },
+  "s:7SwiftUI17VerticalDirectionO3SetV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int8",
+   "title": [
+    "VerticalDirection",
+    "Set",
+    "RawValue"
+   ]
+  },
   "s:7SwiftUI17VerticalDirectionO3SetV8rawValueAEs4Int8V_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -85734,6 +85836,15 @@
    "title": [
     "EllipticalGradient",
     "colors"
+   ]
+  },
+  "s:7SwiftUI18EllipticalGradientV8Resolveda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "EllipticalGradient",
+    "Resolved"
    ]
   },
   "s:7SwiftUI18EllipticalGradientV8gradient6center19startRadiusFraction03endhI0AcA0D0V_AA9UnitPointV12CoreGraphics7CGFloatVANtcfc": {
@@ -88229,6 +88340,16 @@
     "leading"
    ]
   },
+  "s:7SwiftUI19HorizontalDirectionO3SetV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int8",
+   "title": [
+    "HorizontalDirection",
+    "Set",
+    "RawValue"
+   ]
+  },
   "s:7SwiftUI19HorizontalDirectionO3SetV8rawValueAEs4Int8V_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -90008,6 +90129,16 @@
     "FrameResizeDirection",
     "Set",
     "outward"
+   ]
+  },
+  "s:7SwiftUI20FrameResizeDirectionO3SetV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int8",
+   "title": [
+    "FrameResizeDirection",
+    "Set",
+    "RawValue"
    ]
   },
   "s:7SwiftUI20FrameResizeDirectionO3SetV8rawValueAEs4Int8V_tcfc": {
@@ -92444,6 +92575,24 @@
    "title": [
     "ReferenceFileDocument",
     "snapshot(contentType:)"
+   ]
+  },
+  "s:7SwiftUI21ReferenceFileDocumentPAAE17ReadConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ReadConfiguration = FileDocumentReadConfiguration",
+   "title": [
+    "ReferenceFileDocument",
+    "ReadConfiguration"
+   ]
+  },
+  "s:7SwiftUI21ReferenceFileDocumentPAAE18WriteConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias WriteConfiguration = FileDocumentWriteConfiguration",
+   "title": [
+    "ReferenceFileDocument",
+    "WriteConfiguration"
    ]
   },
   "s:7SwiftUI21ReferenceFileDocumentPAAE20writableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
@@ -98375,6 +98524,15 @@
     "resetVisibility()"
    ]
   },
+  "s:7SwiftUI24TableColumnCustomizationV2eeoiySbACyxG_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TableColumnCustomization<RowValue>, b: TableColumnCustomization<RowValue>) -> Bool",
+   "title": [
+    "TableColumnCustomization",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI24TableColumnCustomizationV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -100251,6 +100409,16 @@
     "SearchSuggestionsPlacement",
     "Set",
     "content"
+   ]
+  },
+  "s:7SwiftUI26SearchSuggestionsPlacementV3SetV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "SearchSuggestionsPlacement",
+    "Set",
+    "RawValue"
    ]
   },
   "s:7SwiftUI26SearchSuggestionsPlacementV3SetV8rawValueAESi_tcfc": {
@@ -114906,6 +115074,16 @@
     "cancel(_:action:)"
    ]
   },
+  "s:7SwiftUI5AlertV6ButtonV6cancelyAEyycSgFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func cancel(_ action: (() -> Void)? = {}) -> Alert.Button",
+   "title": [
+    "Alert",
+    "Button",
+    "cancel(_:)"
+   ]
+  },
   "s:7SwiftUI5AlertV6ButtonV7default_6actionAeA4TextV_yyctFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -118401,6 +118579,15 @@
     "float4(_:_:_:_:)"
    ]
   },
+  "s:7SwiftUI6ShaderV8Resolveda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "Shader",
+    "Resolved"
+   ]
+  },
   "s:7SwiftUI6ShaderV8function9argumentsAcA0C8FunctionV_SayAC8ArgumentVGtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -119901,6 +120088,60 @@
     "content"
    ]
   },
+  "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE0dE4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias TableRowBody = Never",
+   "title": [
+    "Section",
+    "TableRowBody"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE0dE5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias TableRowValue = Content.TableRowValue",
+   "title": [
+    "Section",
+    "TableRowValue"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE7content6headerACyAA0d6HeadereF0Vyqd__qd_0_Gq_AA05EmptydeF0Vyqd__GGq_yXE_qd_0_yXEtcAIRszALRs0_0dE5ValueQy_Rsd__AA4ViewRd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<V, H>(@TableRowBuilder<V> content: () -> Content, @ViewBuilder header: () -> H) where Parent == TableHeaderRowContent<V, H>, Footer == EmptyTableRowContent<V>, V == Content.TableRowValue, H : View",
+   "title": [
+    "Section",
+    "init(content:header:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE7contentACyAA05EmptydeF0Vyqd__Gq_AHGq_yXE_tcAHRszAHRs0_0dE5ValueQy_Rsd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<V>(@TableRowBuilder<V> content: () -> Content) where Parent == EmptyTableRowContent<V>, Footer == EmptyTableRowContent<V>, V == Content.TableRowValue",
+   "title": [
+    "Section",
+    "init(content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE_7contentACyAA0d6HeadereF0Vyqd__AA4TextVGq_AA05EmptydeF0Vyqd__GGAA18LocalizedStringKeyV_q_yXEtcAJRszAMRs0_0dE5ValueQy_Rsd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<V>(_ titleKey: LocalizedStringKey, @TableRowBuilder<V> content: () -> Content) where Parent == TableHeaderRowContent<V, Text>, Footer == EmptyTableRowContent<V>, V == Content.TableRowValue",
+   "title": [
+    "Section",
+    "init(_:content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A15TableRowContentRzAaDR_AaDR0_rlE_7contentACyAA0d6HeadereF0Vyqd__AA4TextVGq_AA05EmptydeF0Vyqd__GGqd_0__q_yXEtcAJRszAMRs0_0dE5ValueQy_Rsd__SyRd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<V, S>(_ title: S, @TableRowBuilder<V> content: () -> Content) where Parent == TableHeaderRowContent<V, Text>, Footer == EmptyTableRowContent<V>, V == Content.TableRowValue, S : StringProtocol",
+   "title": [
+    "Section",
+    "init(_:content:)"
+   ]
+  },
   "s:7SwiftUI7SectionVA2A4TextVRszAA4ViewR_AA05EmptyE0VRs0_rlE_7contentACyAEq_AHGAA18LocalizedStringKeyV_q_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -120811,6 +121052,15 @@
    "title": [
     "Gradient",
     "colors"
+   ]
+  },
+  "s:7SwiftUI8GradientV8Resolveda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "Gradient",
+    "Resolved"
    ]
   },
   "s:7SwiftUI8GradientV9hashValueSivp": {
