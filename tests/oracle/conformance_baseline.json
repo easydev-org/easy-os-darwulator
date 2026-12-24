@@ -1219,8 +1219,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<AnyPublisher.Output, AnyPublisher.Failure>"
   ],
   "AnyPublisher.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<AnyPublisher, P>",
-   "func `catch`(_) -> AnyPublisher<AnyPublisher.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<AnyPublisher, P>",
+   "func `catch`() -> AnyPublisher<AnyPublisher.Output, P.Failure>"
   ],
   "AnyPublisher.collect()": [
    "func collect() -> Publishers.Collect<AnyPublisher>",
@@ -1451,8 +1451,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<CurrentValueSubject.Output, CurrentValueSubject.Failure>"
   ],
   "CurrentValueSubject.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<CurrentValueSubject, P>",
-   "func `catch`(_) -> AnyPublisher<CurrentValueSubject.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<CurrentValueSubject, P>",
+   "func `catch`() -> AnyPublisher<CurrentValueSubject.Output, P.Failure>"
   ],
   "CurrentValueSubject.collect()": [
    "func collect() -> Publishers.Collect<CurrentValueSubject>",
@@ -1687,8 +1687,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Deferred.Output, Deferred.Failure>"
   ],
   "Deferred.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Deferred, P>",
-   "func `catch`(_) -> AnyPublisher<Deferred.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Deferred, P>",
+   "func `catch`() -> AnyPublisher<Deferred.Output, P.Failure>"
   ],
   "Deferred.collect()": [
    "func collect() -> Publishers.Collect<Deferred>",
@@ -1907,8 +1907,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Empty.Output, Empty.Failure>"
   ],
   "Empty.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Empty, P>",
-   "func `catch`(_) -> AnyPublisher<Empty.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Empty, P>",
+   "func `catch`() -> AnyPublisher<Empty.Output, P.Failure>"
   ],
   "Empty.collect()": [
    "func collect() -> Publishers.Collect<Empty>",
@@ -2127,8 +2127,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Fail.Output, Fail.Failure>"
   ],
   "Fail.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Fail, P>",
-   "func `catch`(_) -> AnyPublisher<Fail.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Fail, P>",
+   "func `catch`() -> AnyPublisher<Fail.Output, P.Failure>"
   ],
   "Fail.collect()": [
    "func collect() -> Publishers.Collect<Fail>",
@@ -2351,8 +2351,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Future.Output, Future.Failure>"
   ],
   "Future.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Future, P>",
-   "func `catch`(_) -> AnyPublisher<Future.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Future, P>",
+   "func `catch`() -> AnyPublisher<Future.Output, P.Failure>"
   ],
   "Future.collect()": [
    "func collect() -> Publishers.Collect<Future>",
@@ -2575,8 +2575,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Just.Output, Just.Failure>"
   ],
   "Just.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Just, P>",
-   "func `catch`(_) -> AnyPublisher<Just.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Just, P>",
+   "func `catch`() -> AnyPublisher<Just.Output, P.Failure>"
   ],
   "Just.collect()": [
    "func collect() -> Just<[Output]>",
@@ -2799,8 +2799,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<ObservableObjectPublisher.Output, ObservableObjectPublisher.Failure>"
   ],
   "ObservableObjectPublisher.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<ObservableObjectPublisher, P>",
-   "func `catch`(_) -> AnyPublisher<ObservableObjectPublisher.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<ObservableObjectPublisher, P>",
+   "func `catch`() -> AnyPublisher<ObservableObjectPublisher.Output, P.Failure>"
   ],
   "ObservableObjectPublisher.collect()": [
    "func collect() -> Publishers.Collect<ObservableObjectPublisher>",
@@ -3007,8 +3007,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<PassthroughSubject.Output, PassthroughSubject.Failure>"
   ],
   "PassthroughSubject.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<PassthroughSubject, P>",
-   "func `catch`(_) -> AnyPublisher<PassthroughSubject.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<PassthroughSubject, P>",
+   "func `catch`() -> AnyPublisher<PassthroughSubject.Output, P.Failure>"
   ],
   "PassthroughSubject.collect()": [
    "func collect() -> Publishers.Collect<PassthroughSubject>",
@@ -3239,8 +3239,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Published.Output, Published.Failure>"
   ],
   "Published.Publisher.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Published, P>",
-   "func `catch`(_) -> AnyPublisher<Published.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Published, P>",
+   "func `catch`() -> AnyPublisher<Published.Output, P.Failure>"
   ],
   "Published.Publisher.collect()": [
    "func collect() -> Publishers.Collect<Published>",
@@ -3463,8 +3463,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publisher.Output, Publisher.Failure>"
   ],
   "Publisher.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publisher, P>",
-   "func `catch`(_) -> AnyPublisher<Publisher.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publisher, P>",
+   "func `catch`() -> AnyPublisher<Publisher.Output, P.Failure>"
   ],
   "Publisher.collect()": [
    "func collect() -> Publishers.Collect<Publisher>",
@@ -3679,8 +3679,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Debounce.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Debounce.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -3899,8 +3899,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Delay.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Delay.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -4119,8 +4119,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Filter.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Filter.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -4343,8 +4343,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Map.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Map.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -4563,8 +4563,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.MeasureInterval.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.MeasureInterval.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -4783,8 +4783,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.ReceiveOn.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.ReceiveOn.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -5003,8 +5003,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Sequence.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Sequence.collect()": [
    "func collect() -> Result<[Publishers.Sequence<Elements, Failure>.Output], Failure>.Publisher",
@@ -5227,8 +5227,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Share.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Share.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -5455,8 +5455,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.SubscribeOn.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.SubscribeOn.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -5675,8 +5675,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Throttle.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Throttle.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -5895,8 +5895,8 @@
    "func buffer(size, prefetch, whenFull) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
   ],
   "Publishers.Timeout.catch(_:)": [
-   "func `catch`(_) -> Publishers.Catch<Publishers, P>",
-   "func `catch`(_) -> AnyPublisher<Publishers.Output, P.Failure>"
+   "func `catch`() -> Publishers.Catch<Publishers, P>",
+   "func `catch`() -> AnyPublisher<Publishers.Output, P.Failure>"
   ],
   "Publishers.Timeout.collect()": [
    "func collect() -> Publishers.Collect<Publishers>",
@@ -6268,10 +6268,6 @@
    "func dateInterval(of, for) -> DateInterval?",
    "func dateInterval(of, for) -> (start: Date, duration: Double)?"
   ],
-  "Data.==(_:_:)": [
-   "static func, d2) -> Bool",
-   "static func, b) -> Bool"
-  ],
   "Data.endIndex": [
    "var endIndex: Data.Index",
    "var endIndex: Int"
@@ -6296,13 +6292,9 @@
    "func withUnsafeBytes(_) -> ResultType",
    "func withUnsafeBytes(_) -> Result"
   ],
-  "Date.+(_:_:)": [
-   "static func + (lhs, rhs) -> Date",
-   "static func + (a, b) -> Date"
-  ],
   "Date.-(_:_:)": [
-   "static func - (lhs, rhs) -> Date",
-   "static func - (a, b) -> Double"
+   "static func - () -> Date",
+   "static func - () -> Double"
   ],
   "Date.<(_:_:)": [
    "static func < (lhs, rhs) -> Bool",
@@ -6334,22 +6326,18 @@
   ],
   "DateComponents": [
    "struct DateComponents",
-   "typealias DateComponents"
+   "typealias DateComponents = Calendar.DateComponents"
   ],
   "DateInterval.<(_:_:)": [
    "static func < (lhs, rhs) -> Bool",
    "static func < (a, b) -> Bool"
-  ],
-  "DateInterval.==(_:_:)": [
-   "static func, rhs) -> Bool",
-   "static func, b) -> Bool"
   ],
   "FloatingPointFormatStyle": [
    "struct FloatingPointFormatStyle<Value>",
    "struct FloatingPointFormatStyle"
   ],
   "FloatingPointFormatStyle.Configuration": [
-   "typealias Configuration",
+   "typealias Configuration = NumberFormatStyleConfiguration",
    "struct Configuration"
   ],
   "FloatingPointFormatStyle.grouping(_:)": [
@@ -6367,6 +6355,10 @@
   "ISO8601DateFormatter.init()": [
    "init()",
    "override init()"
+  ],
+  "IndexSet.RangeView.Element": [
+   "typealias Element = Range<IndexSet.Element>",
+   "typealias Element = Range<Int>"
   ],
   "IndexSet.init(integersIn:)": [
    "init?(integersIn)",
@@ -6769,7 +6761,7 @@
    "func object(at) -> NSObject!"
   ],
   "NSRange": [
-   "typealias NSRange",
+   "typealias NSRange = _NSRange",
    "struct NSRange"
   ],
   "NSRegularExpression.escapedPattern(for:)": [
@@ -6902,11 +6894,23 @@
   ],
   "Process": [
    "class Process",
-   "typealias Process"
+   "typealias Process = NSTask"
   ],
   "PropertyListEncoder.outputFormat": [
    "var outputFormat: PropertyListDecoder.PropertyListFormat",
    "var outputFormat: PropertyListEncoder.OutputFormat"
+  ],
+  "RunLoop.SchedulerTimeType.Stride.FloatLiteralType": [
+   "typealias FloatLiteralType = TimeInterval",
+   "typealias FloatLiteralType = Double"
+  ],
+  "RunLoop.SchedulerTimeType.Stride.IntegerLiteralType": [
+   "typealias IntegerLiteralType = TimeInterval",
+   "typealias IntegerLiteralType = Double"
+  ],
+  "RunLoop.SchedulerTimeType.Stride.Magnitude": [
+   "typealias Magnitude = TimeInterval",
+   "typealias Magnitude = Int"
   ],
   "RunLoop.SchedulerTimeType.Stride.magnitude": [
    "var magnitude: Double",
@@ -6926,19 +6930,11 @@
   ],
   "Timer.TimerPublisher": [
    "class TimerPublisher",
-   "typealias TimerPublisher"
-  ],
-  "URL.==(_:_:)": [
-   "static func, rhs) -> Bool",
-   "static func, b) -> Bool"
+   "typealias TimerPublisher = _TimerPublisher"
   ],
   "URL.init(_:)": [
    "init?(_)",
    "init(_)"
-  ],
-  "UUID.==(_:_:)": [
-   "static func, rhs) -> Bool",
-   "static func, b) -> Bool"
   ]
  },
  "Metal": {
@@ -7140,7 +7136,7 @@
   ],
   "MTLResourceOptions": [
    "struct MTLResourceOptions",
-   "typealias MTLResourceOptions"
+   "typealias MTLResourceOptions = UInt"
   ],
   "MTLSamplerState": [
    "protocol MTLSamplerState : NSObjectProtocol",
@@ -7388,6 +7384,10 @@
    "func body(content) -> AccessibilityAttachmentModifier.Body",
    "func body(content) -> Never"
   ],
+  "AccessibilityDirectTouchOptions.RawValue": [
+   "typealias RawValue = UInt",
+   "typealias RawValue = Int"
+  ],
   "AccessibilityDirectTouchOptions.rawValue": [
    "var rawValue: AccessibilityDirectTouchOptions.RawValue",
    "var rawValue: Int"
@@ -7397,11 +7397,11 @@
    "var body: AccessibilityRotorContent.Body"
   ],
   "AccessibilityRotorContentBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some AccessibilityRotorContent",
+   "static func buildBlock(_) -> some",
    "static func buildBlock(_) -> Content"
   ],
   "AccessibilityRotorContentBuilder.buildIf(_:)": [
-   "static func buildIf(_) -> some AccessibilityRotorContent",
+   "static func buildIf(_) -> some",
    "static func buildIf(_) -> Content?"
   ],
   "AccessibilityZoomGestureAction.location": [
@@ -7409,40 +7409,32 @@
    "var location: CGPoint"
   ],
   "AccessoryBarActionButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> AccessoryBarActionButtonStyle.Body"
   ],
   "AccessoryBarButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> AccessoryBarButtonStyle.Body"
   ],
   "AnimationTimelineSchedule.entries(from:mode:)": [
    "func entries(from, mode) -> AnimationTimelineSchedule.Entries",
    "func entries(from, mode) -> [Date]"
   ],
-  "AsyncImage.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "AutomaticTextEditorStyle.makeBody(configuration:)": [
    "func makeBody(configuration) -> AutomaticTextEditorStyle.Body",
-   "func makeBody(configuration) -> some View"
+   "func makeBody(configuration) -> some"
   ],
   "BorderedButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> BorderedButtonStyle.Body"
   ],
   "BorderedProminentButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> BorderedProminentButtonStyle.Body"
   ],
   "BorderlessButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> BorderlessButtonStyle.Body"
-  ],
-  "Button.body": [
-   "var body: some View",
-   "var body: Never"
   ],
   "Button.init(_:action:)": [
    "init(_, action)",
@@ -7455,10 +7447,6 @@
   "ColorPicker": [
    "struct ColorPicker<Label>",
    "struct ColorPicker"
-  ],
-  "ColorPicker.body": [
-   "var body: some View",
-   "var body: Never"
   ],
   "CommandGroup": [
    "struct CommandGroup<Content>",
@@ -7481,32 +7469,24 @@
    "static func buildBlock(_) -> Content"
   ],
   "CommandsBuilder.buildBlock(_:_:)": [
-   "static func buildBlock(_, _) -> some Commands",
+   "static func buildBlock(_, _) -> some",
    "static func buildBlock(_, _) -> _TupleScene<(C0, C1)>"
   ],
   "ContainerValues.subscript(_:)": [
    "subscript<Key>(key: Key.Type) -> Key.Value",
    "subscript<Key>(key: Key.Type) -> Key.Value?"
   ],
+  "DatePickerComponents.RawValue": [
+   "typealias RawValue = UInt",
+   "typealias RawValue = Int"
+  ],
   "DatePickerComponents.rawValue": [
    "var rawValue: UInt",
    "var rawValue: Int"
   ],
-  "DatePickerStyleConfiguration.selection": [
-   "@Binding var selection: Date { get nonmutating set }",
-   "var selection: Date { get nonmutating set }"
-  ],
   "DefaultButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> DefaultButtonStyle.Body"
-  ],
-  "DisclosureGroup.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
-  "DisclosureGroupStyleConfiguration.isExpanded": [
-   "@Binding var isExpanded: Bool { get nonmutating set }",
-   "var isExpanded: Bool { get nonmutating set }"
   ],
   "DocumentBaseBox": [
    "protocol DocumentBaseBox<Document> : AnyObject",
@@ -7540,6 +7520,14 @@
    "struct EditActions<Data>",
    "struct EditActions"
   ],
+  "EditActions.ArrayLiteralElement": [
+   "typealias ArrayLiteralElement = EditActions<Data>",
+   "typealias ArrayLiteralElement = EditActions"
+  ],
+  "EditActions.Element": [
+   "typealias Element = EditActions<Data>",
+   "typealias Element = EditActions"
+  ],
   "EditActions.all": [
    "static var all: EditActions<Data>",
    "static var all: EditActions"
@@ -7569,7 +7557,7 @@
    "static var writableContentTypes: [Any]"
   ],
   "FileDocumentConfiguration.document": [
-   "@Binding var document: Document { get nonmutating set }",
+   "var document: Document { get nonmutating set }",
    "var document: Document"
   ],
   "FileDocumentReadConfiguration.contentType": [
@@ -7616,6 +7604,14 @@
    "struct ForEachSectionCollection<Content>",
    "struct ForEachSectionCollection"
   ],
+  "ForEachSectionCollection.Iterator": [
+   "typealias Iterator = IndexingIterator<ForEachSectionCollection<Content>>",
+   "typealias Iterator = IndexingIterator<ForEachSectionCollection>"
+  ],
+  "ForEachSectionCollection.SubSequence": [
+   "typealias SubSequence = Slice<ForEachSectionCollection<Content>>",
+   "typealias SubSequence = ForEachSectionCollection"
+  ],
   "ForEachSectionCollection.subscript(_:)": [
    "subscript(index) -> SectionConfiguration",
    "subscript(bounds) -> ForEachSectionCollection"
@@ -7624,21 +7620,25 @@
    "struct ForEachSubviewCollection<Content>",
    "struct ForEachSubviewCollection"
   ],
+  "ForEachSubviewCollection.Element": [
+   "typealias Element = Subview",
+   "typealias Element = LayoutSubview"
+  ],
+  "ForEachSubviewCollection.Iterator": [
+   "typealias Iterator = IndexingIterator<ForEachSubviewCollection<Content>>",
+   "typealias Iterator = IndexingIterator<ForEachSubviewCollection>"
+  ],
+  "ForEachSubviewCollection.SubSequence": [
+   "typealias SubSequence = Slice<ForEachSubviewCollection<Content>>",
+   "typealias SubSequence = ForEachSubviewCollection"
+  ],
   "ForEachSubviewCollection.subscript(_:)": [
    "subscript(index) -> Subview",
    "subscript(bounds) -> ForEachSubviewCollection"
   ],
-  "Form.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "GridItem.alignment": [
    "var alignment: Alignment?",
    "var alignment: GridItem.Alignment"
-  ],
-  "GroupBox.body": [
-   "var body: some View",
-   "var body: Never"
   ],
   "IndexedIdentifierCollection.distance(from:to:)": [
    "func distance(from, to) -> Int",
@@ -7696,36 +7696,20 @@
    "static var portraitUpsideDown: InterfaceOrientation",
    "case portraitUpsideDown"
   ],
-  "Label.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
-  "LabeledContent.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "LabeledContent.init(_:value:)": [
    "init<S>(titleKey: LocalizedStringKey, value: S)",
    "init(_, value)"
   ],
-  "Link.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "LinkButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> LinkButtonStyle.Body"
   ],
   "List": [
    "struct List<SelectionValue, Content>",
    "struct List<Content, SelectionValue>"
   ],
-  "List.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "List.listStyle(_:)": [
-   "func listStyle(_) -> some View",
+   "func listStyle(_) -> some",
    "func listStyle(_) -> List<Content, SelectionValue>"
   ],
   "LongPressGesture.onEnded(_:)": [
@@ -7744,17 +7728,9 @@
    "protocol MatchedTransitionSourceConfiguration : Sendable",
    "protocol MatchedTransitionSourceConfiguration"
   ],
-  "Menu.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "MenuBarExtra": [
    "struct MenuBarExtra<Label, Content>",
    "struct MenuBarExtra<Content>"
-  ],
-  "MenuButton.body": [
-   "var body: some View",
-   "var body: Never"
   ],
   "MenuOrder": [
    "struct MenuOrder",
@@ -7820,10 +7796,6 @@
    "let coordinator: View.Coordinator",
    "var coordinator: AnyObject"
   ],
-  "NavigationLink.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "NavigationLink.init(_:value:)": [
    "init<P>(titleKey: LocalizedStringKey, value: P?)",
    "init(_, value)"
@@ -7831,10 +7803,6 @@
   "NavigationLink.init(value:label:)": [
    "init<P>(value: P?, @ViewBuilder label: () -> Label)",
    "init(value, label)"
-  ],
-  "NavigationPath.==(_:_:)": [
-   "static func, rhs) -> Bool",
-   "static func, b) -> Bool"
   ],
   "NavigationPath.codable": [
    "var codable: NavigationPath.CodableRepresentation?",
@@ -7844,25 +7812,13 @@
    "struct NavigationSplitView<Sidebar, Content, Detail>",
    "struct NavigationSplitView<Sidebar, Detail>"
   ],
-  "NavigationSplitView.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "NavigationStack": [
    "struct NavigationStack<Data, Root>",
    "struct NavigationStack<Content>"
   ],
-  "NavigationStack.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "OutlineGroup": [
    "struct OutlineGroup<Data, ID, Parent, Leaf, Subgroup>",
    "struct OutlineGroup<Data, ID, Content>"
-  ],
-  "OutlineGroup.body": [
-   "var body: some View",
-   "var body: Never"
   ],
   "OutlineGroup.init(_:children:content:)": [
    "init<DataElement>(root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: (DataElement) -> Leaf)",
@@ -7900,12 +7856,8 @@
    "static var switchPrevious: PencilPreferredAction",
    "case switchPrevious"
   ],
-  "Picker.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "PlainButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some View",
+   "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> PlainButtonStyle.Body"
   ],
   "PreviewContextKey": [
@@ -7918,11 +7870,7 @@
   ],
   "PrimitiveButtonStyleConfiguration.Label": [
    "struct Label",
-   "typealias Label"
-  ],
-  "ProgressView.body": [
-   "var body: some View",
-   "var body: Never"
+   "typealias Label = ButtonStyleConfiguration.Label"
   ],
   "ProgressView.init(_:value:total:)": [
    "init<V>(titleKey: LocalizedStringKey, value: V?, total: V)",
@@ -7949,7 +7897,7 @@
    "func onEnded(_) -> _GestureValueModifier"
   ],
   "SceneBuilder.buildOptional(_:)": [
-   "static func buildOptional(_) -> some Scene",
+   "static func buildOptional(_) -> some",
    "static func buildOptional(_) -> _OptionalScene<S>"
   ],
   "SceneStorage.init(wrappedValue:_:)": [
@@ -8052,17 +8000,13 @@
    "var axes: Axis.Set",
    "var axes: Int"
   ],
-  "ScrollView.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "Section": [
    "struct Section<Parent, Content, Footer>",
    "struct Section<Content, Header>"
   ],
   "Section.contextMenu(menuItems:)": [
    "func contextMenu(menuItems) -> ModifiedContent<Section, _ContextMenuTableRowModifier<M>>",
-   "func contextMenu(menuItems) -> some View"
+   "func contextMenu(menuItems) -> some"
   ],
   "Section.init(_:content:)": [
    "init<V>(titleKey: LocalizedStringKey, @TableRowBuilder<V> content: () -> Content)",
@@ -8078,7 +8022,11 @@
   ],
   "Section.itemProvider(_:)": [
    "func itemProvider(_) -> ModifiedContent<Section, ItemProviderTableRowModifier>",
-   "func itemProvider(_) -> some View"
+   "func itemProvider(_) -> some"
+  ],
+  "SectionCollection.SubSequence": [
+   "typealias SubSequence = Slice<SectionCollection>",
+   "typealias SubSequence = SectionCollection"
   ],
   "SectionCollection.subscript(_:)": [
    "subscript(index) -> SectionConfiguration",
@@ -8104,10 +8052,6 @@
    "struct SecureField<Label>",
    "struct SecureField"
   ],
-  "SecureField.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "SensoryFeedback.Weight": [
    "struct Weight",
    "enum Weight"
@@ -8128,10 +8072,6 @@
    "struct ShareLink<Data, PreviewImage, PreviewIcon, Label>",
    "struct ShareLink<Data, Label>"
   ],
-  "ShareLink.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "SharePreview": [
    "struct SharePreview<Image, Icon>",
    "struct SharePreview<Image>"
@@ -8140,17 +8080,21 @@
    "struct Slider<Label, ValueLabel>",
    "struct Slider"
   ],
-  "Slider.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "SpatialEventCollection.Index": [
    "struct Index",
-   "typealias Index"
+   "typealias Index = Int"
+  ],
+  "SpatialEventCollection.Indices": [
+   "typealias Indices = DefaultIndices<SpatialEventCollection>",
+   "typealias Indices = Range<Int>"
   ],
   "SpatialEventCollection.Iterator": [
    "struct Iterator",
-   "typealias Iterator"
+   "typealias Iterator = IndexingIterator<SpatialEventCollection>"
+  ],
+  "SpatialEventCollection.SubSequence": [
+   "typealias SubSequence = Slice<SpatialEventCollection>",
+   "typealias SubSequence = SpatialEventCollection"
   ],
   "SpatialEventCollection.distance(from:to:)": [
    "func distance(from, to) -> Int",
@@ -8188,13 +8132,13 @@
    "func onEnded(_) -> _EndedGesture<SpatialTapGesture>",
    "func onEnded(_) -> _TapGestureModifier"
   ],
-  "Stepper.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
   "SubmitTriggers.rawValue": [
    "var rawValue: SubmitTriggers.RawValue",
    "var rawValue: Int"
+  ],
+  "SubviewsCollection.Element": [
+   "typealias Element = Subview",
+   "typealias Element = LayoutSubview"
   ],
   "SubviewsCollection.index(after:)": [
    "func index(after) -> Int",
@@ -8208,6 +8152,10 @@
    "subscript(subranges) -> DiscontiguousSlice<SubviewsCollection>",
    "subscript(bounds) -> SubviewsCollectionSlice"
   ],
+  "SubviewsCollectionSlice.Element": [
+   "typealias Element = Subview",
+   "typealias Element = LayoutSubview"
+  ],
   "SubviewsCollectionSlice.subscript(_:)": [
    "subscript(subranges) -> DiscontiguousSlice<SubviewsCollectionSlice>",
    "subscript(bounds) -> SubviewsCollectionSlice"
@@ -8217,24 +8165,16 @@
    "struct Tab<Label, Content>"
   ],
   "Tab.accessibilityInputLabels(_:isEnabled:)": [
-   "func accessibilityInputLabels(_, isEnabled) -> some TabContent<Tab.TabValue>",
+   "func accessibilityInputLabels(_, isEnabled) -> some",
    "func accessibilityInputLabels(_, isEnabled) -> ModifiedContent<Tab, AccessibilityAttachmentModifier>"
   ],
   "Tab.accessibilityLabel(_:isEnabled:)": [
-   "func accessibilityLabel(_, isEnabled) -> some TabContent<Tab.TabValue>",
+   "func accessibilityLabel(_, isEnabled) -> some",
    "func accessibilityLabel(_, isEnabled) -> ModifiedContent<Tab, AccessibilityAttachmentModifier>"
-  ],
-  "Tab.badge(_:)": [
-   "func badge(_) -> some TabContent<Tab.TabValue>",
-   "func badge(_) -> some View"
   ],
   "Tab.body": [
    "var body: Tab<Value, Content, Label>",
-   "var body: Never"
-  ],
-  "Tab.contextMenu(menuItems:)": [
-   "func contextMenu(menuItems) -> some TabContent<Tab.TabValue>",
-   "func contextMenu(menuItems) -> some View"
+   "var body: some View"
   ],
   "Tab.init(_:systemImage:content:)": [
    "init<S>(title: S, systemImage: String, @ViewBuilder content: () -> Content)",
@@ -8243,22 +8183,6 @@
   "Tab.init(_:systemImage:value:content:)": [
    "init<S>(title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content)",
    "init(_, systemImage, value, content)"
-  ],
-  "Tab.popover(isPresented:attachmentAnchor:arrowEdge:content:)": [
-   "func popover(isPresented, attachmentAnchor, arrowEdge, content) -> some TabContent<Tab.TabValue>",
-   "func popover(isPresented, attachmentAnchor, arrowEdge, content) -> some View"
-  ],
-  "Tab.sectionActions(content:)": [
-   "func sectionActions(content) -> some TabContent<Tab.TabValue>",
-   "func sectionActions(content) -> some View"
-  ],
-  "Tab.springLoadingBehavior(_:)": [
-   "func springLoadingBehavior(_) -> some TabContent<Tab.TabValue>",
-   "func springLoadingBehavior(_) -> some View"
-  ],
-  "Tab.swipeActions(edge:allowsFullSwipe:content:)": [
-   "func swipeActions(edge, allowsFullSwipe, content) -> some TabContent<Tab.TabValue>",
-   "func swipeActions(edge, allowsFullSwipe, content) -> some View"
   ],
   "TabBarPlacement": [
    "struct TabBarPlacement",
@@ -8273,11 +8197,11 @@
    "struct TabContentBuilder"
   ],
   "TabContentBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some TabContent<TabValue>",
+   "static func buildBlock(_) -> some",
    "static func buildBlock(_) -> Content"
   ],
   "TabContentBuilder.buildExpression(_:)": [
-   "static func buildExpression(_) -> some TabContent<TabValue>",
+   "static func buildExpression(_) -> some",
    "static func buildExpression(_) -> Content"
   ],
   "TabContentBuilder.buildIf(_:)": [
@@ -8303,10 +8227,6 @@
   "TabView": [
    "struct TabView<SelectionValue, Content>",
    "struct TabView<Content>"
-  ],
-  "TabView.body": [
-   "var body: some View",
-   "var body: Never"
   ],
   "TabViewCustomization.resetSectionOrder()": [
    "mutating func resetSectionOrder()",
@@ -8348,6 +8268,10 @@
    "mutating func resetOrder()",
    "func resetOrder()"
   ],
+  "TableColumnCustomizationBehavior.ArrayLiteralElement": [
+   "typealias ArrayLiteralElement = TableColumnCustomizationBehavior.Element",
+   "typealias ArrayLiteralElement = TableColumnCustomizationBehavior"
+  ],
   "TableRowBuilder": [
    "struct TableRowBuilder<Value>",
    "struct TableRowBuilder"
@@ -8355,10 +8279,6 @@
   "TableRowBuilder.buildBlock(_:)": [
    "static func buildBlock(_) -> C",
    "static func buildBlock(_) -> Content"
-  ],
-  "TextField.body": [
-   "var body: some View",
-   "var body: Never"
   ],
   "TextField.init(_:text:onEditingChanged:onCommit:)": [
    "init(_, text, onEditingChanged, onCommit)",
@@ -8380,20 +8300,12 @@
    "case automatic",
    "static var automatic: TextSelectionAffinity"
   ],
-  "Toggle.body": [
-   "var body: some View",
-   "var body: Never"
-  ],
-  "ToggleStyleConfiguration.isOn": [
-   "@Binding var isOn: Bool { get nonmutating set }",
-   "var isOn: Bool { get nonmutating set }"
-  ],
   "ToolbarContent.body": [
    "@ToolbarContentBuilder var body: ToolbarContent.Body",
    "var body: ToolbarContent.Body"
   ],
   "ToolbarContentBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some ToolbarContent",
+   "static func buildBlock(_) -> some",
    "static func buildBlock(_) -> Content"
   ],
   "ToolbarContentBuilder.buildEither(first:)": [
@@ -8404,20 +8316,16 @@
    "struct ToolbarItem<ID, Content>",
    "struct ToolbarItem<Content>"
   ],
-  "ToolbarItemPlacement.accessoryBar(id:)": [
-   "@backDeployed(before: macOS 14.0) static func accessoryBar(id) -> ToolbarItemPlacement",
-   "static func accessoryBar(id) -> ToolbarItemPlacement"
-  ],
   "TouchBarItemPresence": [
    "enum TouchBarItemPresence",
    "struct TouchBarItemPresence"
   ],
   "WidgetBundleBuilder.buildBlock()": [
-   "static func buildBlock() -> some Widget",
+   "static func buildBlock() -> some",
    "static func buildBlock() -> Never"
   ],
   "WidgetBundleBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some Widget",
+   "static func buildBlock(_) -> some",
    "static func buildBlock(_) -> Content"
   ],
   "WindowLevel": [
@@ -8463,20 +8371,16 @@
    "init(_)"
   ],
   "AngularGradient.angularGradient(_:center:startAngle:endAngle:)": [
-   "static func angularGradient(_, center, startAngle, endAngle) -> some ShapeStyle",
+   "static func angularGradient(_, center, startAngle, endAngle) -> some",
    "static func angularGradient(_, center, startAngle, endAngle) -> AngularGradient"
   ],
   "AngularGradient.body": [
    "var body: _ShapeView<Rectangle, AngularGradient>",
-   "var body: Never"
+   "var body: some View"
   ],
   "AngularGradient.conicGradient(_:center:angle:)": [
-   "static func conicGradient(_, center, angle) -> some ShapeStyle",
+   "static func conicGradient(_, center, angle) -> some",
    "static func conicGradient(_, center, angle) -> AngularGradient"
-  ],
-  "AngularGradient.materialActiveAppearance(_:)": [
-   "func materialActiveAppearance(_) -> some ShapeStyle",
-   "func materialActiveAppearance(_) -> some View"
   ],
   "Animatable.animatableData": [
    "var animatableData: Animatable.AnimatableData",
@@ -8486,9 +8390,13 @@
    "var base: any CustomAnimation",
    "var base: Any"
   ],
+  "AnyLayout.AnimatableData": [
+   "typealias AnimatableData",
+   "typealias AnimatableData = _AnyAnimatableData"
+  ],
   "AnyLayout.Cache": [
    "struct Cache",
-   "typealias Cache"
+   "typealias Cache = Void"
   ],
   "AnyLayout.animatableData": [
    "var animatableData: AnyLayout.AnimatableData",
@@ -8498,16 +8406,16 @@
    "func makeCache(subviews) -> AnyLayout.Cache",
    "func makeCache(subviews)"
   ],
-  "AnyShape.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
+  "AnyShape.AnimatableData": [
+   "typealias AnimatableData",
+   "typealias AnimatableData = EmptyAnimatableData"
   ],
   "AnyShape.animatableData": [
    "var animatableData: AnyShape.AnimatableData",
    "var animatableData: EmptyAnimatableData"
   ],
   "AnyShape.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<AnyShape>"
   ],
   "Bindable.subscript(dynamicMember:)": [
@@ -8542,33 +8450,17 @@
    "var symbols: Symbols",
    "var symbols: Symbols?"
   ],
-  "Capsule.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
-  ],
-  "Capsule.inset(by:)": [
-   "func inset(by) -> some InsettableShape",
-   "func inset(by) -> some View"
-  ],
   "Capsule.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<Capsule>"
   ],
-  "Circle.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
-  ],
-  "Circle.inset(by:)": [
-   "func inset(by) -> some InsettableShape",
-   "func inset(by) -> some View"
-  ],
   "Circle.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<Circle>"
   ],
   "Color.Resolved": [
    "struct Resolved",
-   "typealias Resolved"
+   "typealias Resolved = Color"
   ],
   "Color.cgColor": [
    "var cgColor: CGColor?",
@@ -8578,28 +8470,12 @@
    "var gradient: AnyGradient",
    "var gradient: LinearGradient"
   ],
-  "Color.materialActiveAppearance(_:)": [
-   "func materialActiveAppearance(_) -> some ShapeStyle",
-   "func materialActiveAppearance(_) -> some View"
-  ],
   "Color.resolve(in:)": [
    "func resolve(in) -> Color.Resolved",
    "func resolve(in) -> Color"
   ],
-  "ColorScheme.==(_:_:)": [
-   "static func, b) -> Bool",
-   "static func, rhs) -> Bool"
-  ],
-  "ContainerRelativeShape.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
-  ],
-  "ContainerRelativeShape.inset(by:)": [
-   "func inset(by) -> some InsettableShape",
-   "func inset(by) -> some View"
-  ],
   "ContainerRelativeShape.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<ContainerRelativeShape>"
   ],
   "CubicKeyframe": [
@@ -8610,29 +8486,17 @@
    "init<S>(sequence: S)",
    "init(_)"
   ],
-  "Ellipse.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
-  ],
-  "Ellipse.inset(by:)": [
-   "func inset(by) -> some InsettableShape",
-   "func inset(by) -> some View"
-  ],
   "Ellipse.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<Ellipse>"
   ],
   "EllipticalGradient.body": [
    "var body: _ShapeView<Rectangle, EllipticalGradient>",
-   "var body: Never"
+   "var body: some View"
   ],
   "EllipticalGradient.ellipticalGradient(_:center:startRadiusFraction:endRadiusFraction:)": [
-   "static func ellipticalGradient(_, center, startRadiusFraction, endRadiusFraction) -> some ShapeStyle",
+   "static func ellipticalGradient(_, center, startRadiusFraction, endRadiusFraction) -> some",
    "static func ellipticalGradient(_, center, startRadiusFraction, endRadiusFraction) -> EllipticalGradient"
-  ],
-  "EllipticalGradient.materialActiveAppearance(_:)": [
-   "func materialActiveAppearance(_) -> some ShapeStyle",
-   "func materialActiveAppearance(_) -> some View"
   ],
   "Environment.init(_:)": [
    "init(_)",
@@ -8642,25 +8506,13 @@
    "var projectedValue: EnvironmentObject<ObjectType>.Wrapper",
    "var projectedValue: ObservedObject<ObjectType>.Wrapper"
   ],
-  "EnvironmentValues.appearsActive": [
-   "@backDeployed(before: macOS 15.0) var appearsActive: Bool",
-   "var appearsActive: Bool"
-  ],
   "EnvironmentValues.controlSize": [
    "var controlSize: ControlSize",
    "var controlSize: Int"
   ],
-  "EnvironmentValues.horizontalSizeClass": [
-   "@backDeployed(before: macOS 14.0, tvOS 17.0, watchOS 10.0) var horizontalSizeClass: UserInterfaceSizeClass?",
-   "var horizontalSizeClass: UserInterfaceSizeClass?"
-  ],
   "EnvironmentValues.subscript(_:)": [
    "subscript<K>(key: K.Type) -> K.Value",
    "subscript<T>(objectType: T.Type) -> T?"
-  ],
-  "EnvironmentValues.verticalSizeClass": [
-   "@backDeployed(before: macOS 14.0, tvOS 17.0, watchOS 10.0) var verticalSizeClass: UserInterfaceSizeClass?",
-   "var verticalSizeClass: UserInterfaceSizeClass?"
   ],
   "EnvironmentalModifier.ResolvedModifier": [
    "associatedtype ResolvedModifier : ViewModifier",
@@ -8684,11 +8536,7 @@
   ],
   "Font.TextStyle": [
    "enum TextStyle",
-   "typealias TextStyle"
-  ],
-  "GeometryEffect": [
-   "protocol GeometryEffect : Animatable, ViewModifier, _RemoveGlobalActorIsolation",
-   "protocol GeometryEffect : Animatable, ViewModifier"
+   "typealias TextStyle = TextStyle"
   ],
   "GestureMask.rawValue": [
    "var rawValue: UInt32",
@@ -8697,6 +8545,10 @@
   "GraphicsContext.resolve(_:)": [
    "func resolve(_) -> GraphicsContext.Shading",
    "func resolve(_) -> GraphicsContext.ResolvedText"
+  ],
+  "HStackLayout.Cache": [
+   "typealias Cache",
+   "typealias Cache = Void"
   ],
   "HierarchicalShapeStyle.quaternary": [
    "var quaternary: some ShapeStyle",
@@ -8722,20 +8574,16 @@
    "init<S>(sequence: S)",
    "init(_)"
   ],
-  "Image.==(_:_:)": [
-   "static func, rhs) -> Bool",
-   "static func, b) -> Bool"
-  ],
   "Image.font(_:)": [
-   "func font(_) -> some View",
+   "func font(_) -> some",
    "func font(_) -> Image"
   ],
   "Image.foregroundColor(_:)": [
-   "func foregroundColor(_) -> some View",
+   "func foregroundColor(_) -> some",
    "func foregroundColor(_) -> Image"
   ],
   "Image.imageScale(_:)": [
-   "func imageScale(_) -> some View",
+   "func imageScale(_) -> some",
    "func imageScale(_) -> Image"
   ],
   "InsettableShape.InsetShape": [
@@ -8750,16 +8598,12 @@
    "struct KeyframeTrack<Root, Value, Content>",
    "struct KeyframeTrack<Root, Value>"
   ],
-  "KeyframeTrackContentBuilder.Conditional.Body": [
-   "typealias Body, First, Second>.Value>.Conditional<ConditionalValue, First, Second>",
-   "typealias Body, First, Second>"
-  ],
   "KeyframeTrackContentBuilder.buildArray(_:)": [
-   "static func buildArray(_) -> some KeyframeTrackContent<Value>",
+   "static func buildArray(_) -> some",
    "static func buildArray(_) -> _ArrayKeyframeTrackContent<Value>"
   ],
   "KeyframeTrackContentBuilder.buildBlock()": [
-   "static func buildBlock() -> some KeyframeTrackContent<Value>",
+   "static func buildBlock() -> some",
    "static func buildBlock() -> EmptyKeyframeTrackContent<Value>"
   ],
   "KeyframeTrackContentBuilder.buildEither(first:)": [
@@ -8767,7 +8611,7 @@
    "static func buildEither(first) -> _EitherKeyframeContent<Value, First, Second>"
   ],
   "KeyframeTrackContentBuilder.buildPartialBlock(accumulated:next:)": [
-   "static func buildPartialBlock(accumulated, next) -> some KeyframeTrackContent<Value>",
+   "static func buildPartialBlock(accumulated, next) -> some",
    "static func buildPartialBlock(accumulated, next) -> A"
   ],
   "Keyframes.Value": [
@@ -8775,11 +8619,11 @@
    "associatedtype Value : Animatable"
   ],
   "KeyframesBuilder.buildArray(_:)": [
-   "static func buildArray(_) -> some KeyframeTrackContent<Value>",
+   "static func buildArray(_) -> some",
    "static func buildArray(_) -> _ArrayKeyframeTrackContent<Value>"
   ],
   "KeyframesBuilder.buildBlock()": [
-   "static func buildBlock() -> some KeyframeTrackContent<Value>",
+   "static func buildBlock() -> some",
    "static func buildBlock() -> EmptyKeyframeTrackContent<Value>"
   ],
   "KeyframesBuilder.buildEither(first:)": [
@@ -8795,12 +8639,16 @@
    "static func buildFinalResult(_) -> _SingleKeyframe<Value>"
   ],
   "KeyframesBuilder.buildPartialBlock(accumulated:next:)": [
-   "static func buildPartialBlock(accumulated, next) -> some KeyframeTrackContent<Value>",
+   "static func buildPartialBlock(accumulated, next) -> some",
    "static func buildPartialBlock(accumulated, next) -> A"
   ],
   "Layout.makeCache(subviews:)": [
    "func makeCache(subviews) -> Layout.Cache",
    "func makeCache(subviews)"
+  ],
+  "LayoutSubviews.Indices": [
+   "typealias Indices = Range<LayoutSubviews.Index>",
+   "typealias Indices = Range<Int>"
   ],
   "LayoutSubviews.index(after:)": [
    "func index(after) -> LayoutSubviews.Index",
@@ -8812,39 +8660,31 @@
   ],
   "LinearGradient.body": [
    "var body: _ShapeView<Rectangle, LinearGradient>",
-   "var body: Never"
+   "var body: some View"
   ],
   "LinearGradient.linearGradient(_:startPoint:endPoint:)": [
-   "static func linearGradient(_, startPoint, endPoint) -> some ShapeStyle",
+   "static func linearGradient(_, startPoint, endPoint) -> some",
    "static func linearGradient(_, startPoint, endPoint) -> LinearGradient"
-  ],
-  "LinearGradient.materialActiveAppearance(_:)": [
-   "func materialActiveAppearance(_) -> some ShapeStyle",
-   "func materialActiveAppearance(_) -> some View"
   ],
   "LinearKeyframe": [
    "struct LinearKeyframe<Value>",
    "struct LinearKeyframe"
+  ],
+  "MatchedGeometryProperties.RawValue": [
+   "typealias RawValue = UInt32",
+   "typealias RawValue = Int"
   ],
   "MatchedGeometryProperties.rawValue": [
    "var rawValue: UInt32",
    "var rawValue: Int"
   ],
   "Material.materialActiveAppearance(_:)": [
-   "func materialActiveAppearance(_) -> some ShapeStyle",
+   "func materialActiveAppearance(_) -> some",
    "func materialActiveAppearance(_) -> Material"
-  ],
-  "ModifiedContent.animation(_:)": [
-   "func animation(_) -> some ViewModifier",
-   "func animation(_) -> some View"
   ],
   "ModifiedContent.body": [
    "var body: ModifiedContent<Content, Modifier>.Body",
-   "var body: Never"
-  ],
-  "ModifiedContent.transaction(_:)": [
-   "func transaction(_) -> some ViewModifier",
-   "func transaction(_) -> some View"
+   "var body: some View"
   ],
   "MoveKeyframe": [
    "struct MoveKeyframe<Value>",
@@ -8859,48 +8699,44 @@
    "subscript<Value>(keyPath: ReferenceWritableKeyPath<ObjectType, Value?>) -> Binding<Value?>"
   ],
   "OffsetShape.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<OffsetShape>"
   ],
-  "Path.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
-  ],
   "Path.intersection(_:eoFill:)": [
-   "func intersection(_, eoFill) -> some Shape",
+   "func intersection(_, eoFill) -> some",
    "func intersection(_, eoFill) -> Path"
   ],
   "Path.lineIntersection(_:eoFill:)": [
-   "func lineIntersection(_, eoFill) -> some Shape",
+   "func lineIntersection(_, eoFill) -> some",
    "func lineIntersection(_, eoFill) -> Path"
   ],
   "Path.lineSubtraction(_:eoFill:)": [
-   "func lineSubtraction(_, eoFill) -> some Shape",
+   "func lineSubtraction(_, eoFill) -> some",
    "func lineSubtraction(_, eoFill) -> Path"
   ],
   "Path.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<Path>"
   ],
   "Path.subtracting(_:eoFill:)": [
-   "func subtracting(_, eoFill) -> some Shape",
+   "func subtracting(_, eoFill) -> some",
    "func subtracting(_, eoFill) -> Path"
   ],
   "Path.symmetricDifference(_:eoFill:)": [
-   "func symmetricDifference(_, eoFill) -> some Shape",
+   "func symmetricDifference(_, eoFill) -> some",
    "func symmetricDifference(_, eoFill) -> Path"
   ],
   "Path.union(_:eoFill:)": [
-   "func union(_, eoFill) -> some Shape",
+   "func union(_, eoFill) -> some",
    "func union(_, eoFill) -> Path"
   ],
   "PeriodicTimelineSchedule.entries(from:mode:)": [
    "func entries(from, mode) -> PeriodicTimelineSchedule.Entries",
    "func entries(from, mode) -> [Date]"
   ],
-  "PhaseAnimator.body": [
-   "var body: some View",
-   "var body: Never"
+  "PinnedScrollableViews.RawValue": [
+   "typealias RawValue = UInt32",
+   "typealias RawValue = Int"
   ],
   "PinnedScrollableViews.rawValue": [
    "var rawValue: UInt32",
@@ -8916,62 +8752,46 @@
   ],
   "RadialGradient.body": [
    "var body: _ShapeView<Rectangle, RadialGradient>",
-   "var body: Never"
-  ],
-  "RadialGradient.materialActiveAppearance(_:)": [
-   "func materialActiveAppearance(_) -> some ShapeStyle",
-   "func materialActiveAppearance(_) -> some View"
+   "var body: some View"
   ],
   "RadialGradient.radialGradient(_:center:startRadius:endRadius:)": [
-   "static func radialGradient(_, center, startRadius, endRadius) -> some ShapeStyle",
+   "static func radialGradient(_, center, startRadius, endRadius) -> some",
    "static func radialGradient(_, center, startRadius, endRadius) -> RadialGradient"
   ],
-  "Rectangle.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
-  ],
-  "Rectangle.inset(by:)": [
-   "func inset(by) -> some InsettableShape",
-   "func inset(by) -> some View"
-  ],
   "Rectangle.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<Rectangle>"
   ],
   "RectangleCornerRadii.AnimatableData": [
-   "typealias AnimatableData, CGFloat>, AnimatablePair<CGFloat, CGFloat>>",
-   "typealias AnimatableData, AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>>>"
+   "typealias AnimatableData = AnimatablePair<AnimatablePair<CGFloat, CGFloat>, AnimatablePair<CGFloat, CGFloat>>",
+   "typealias AnimatableData = AnimatablePair<CGFloat, AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>>>"
   ],
   "RotatedShape.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<RotatedShape>"
   ],
   "RoundedRectangle.AnimatableData": [
-   "typealias AnimatableData",
-   "typealias AnimatableData, CGFloat>"
-  ],
-  "RoundedRectangle.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
+   "typealias AnimatableData = CGSize.AnimatableData",
+   "typealias AnimatableData = AnimatablePair<CGFloat, CGFloat>"
   ],
   "RoundedRectangle.animatableData": [
    "var animatableData: CGSize.AnimatableData",
    "var animatableData: RoundedRectangle.AnimatableData"
   ],
-  "RoundedRectangle.inset(by:)": [
-   "func inset(by) -> some InsettableShape",
-   "func inset(by) -> some View"
-  ],
   "RoundedRectangle.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<RoundedRectangle>"
+  ],
+  "SafeAreaRegions.RawValue": [
+   "typealias RawValue = UInt",
+   "typealias RawValue = Int"
   ],
   "SafeAreaRegions.rawValue": [
    "var rawValue: UInt",
    "var rawValue: Int"
   ],
   "ScaledShape.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<ScaledShape>"
   ],
   "Shader.Argument": [
@@ -9015,7 +8835,7 @@
    "subscript(dynamicMember) -> ShaderFunction"
   ],
   "Shape": [
-   "protocol Shape : Sendable, Animatable, View, _RemoveGlobalActorIsolation",
+   "protocol Shape : Sendable, Animatable, View",
    "protocol Shape : Animatable, View"
   ],
   "Shape.capsule(style:)": [
@@ -9023,7 +8843,7 @@
    "static func capsule(style) -> Capsule"
   ],
   "Shape.fill(_:style:)": [
-   "func fill(_, style) -> some View",
+   "func fill(_, style) -> some",
    "func fill(_, style) -> _ShapeView<Shape, S>"
   ],
   "Shape.rect(cornerRadii:style:)": [
@@ -9078,14 +8898,6 @@
    "func onEnded(_) -> _EndedGesture<TapGesture>",
    "func onEnded(_) -> _TapGestureModifier"
   ],
-  "Text.+(_:_:)": [
-   "static func + (lhs, rhs) -> Text",
-   "static func + (a, b) -> Text"
-  ],
-  "Text.==(_:_:)": [
-   "static func, b) -> Bool",
-   "static func, rhs) -> Bool"
-  ],
   "Text.DateStyle": [
    "struct DateStyle",
    "enum DateStyle"
@@ -9124,43 +8936,43 @@
   ],
   "Text.baselineOffset(_:)": [
    "func baselineOffset(_) -> Text",
-   "func baselineOffset(_) -> some View"
+   "func baselineOffset(_) -> some"
   ],
   "Text.bold(_:)": [
    "func bold(_) -> Text",
-   "func bold(_) -> some View"
+   "func bold(_) -> some"
   ],
   "Text.fontDesign(_:)": [
    "func fontDesign(_) -> Text",
-   "func fontDesign(_) -> some View"
+   "func fontDesign(_) -> some"
   ],
   "Text.fontWidth(_:)": [
    "func fontWidth(_) -> Text",
-   "func fontWidth(_) -> some View"
+   "func fontWidth(_) -> some"
   ],
   "Text.kerning(_:)": [
    "func kerning(_) -> Text",
-   "func kerning(_) -> some View"
+   "func kerning(_) -> some"
   ],
   "Text.monospaced(_:)": [
    "func monospaced(_) -> Text",
-   "func monospaced(_) -> some View"
+   "func monospaced(_) -> some"
   ],
   "Text.monospacedDigit()": [
    "func monospacedDigit() -> Text",
-   "func monospacedDigit() -> some View"
+   "func monospacedDigit() -> some"
   ],
   "Text.strikethrough(_:color:)": [
    "func strikethrough(_, color) -> Text",
-   "func strikethrough(_, color) -> some View"
+   "func strikethrough(_, color) -> some"
   ],
   "Text.tracking(_:)": [
    "func tracking(_) -> Text",
-   "func tracking(_) -> some View"
+   "func tracking(_) -> some"
   ],
   "Text.underline(_:color:)": [
    "func underline(_, color) -> Text",
-   "func underline(_, color) -> some View"
+   "func underline(_, color) -> some"
   ],
   "TextAttribute": [
    "protocol TextAttribute : Hashable",
@@ -9191,24 +9003,16 @@
    "struct TimelineSchedule"
   ],
   "TransformedShape.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<TransformedShape>"
   ],
-  "UnevenRoundedRectangle.Body": [
-   "typealias Body",
-   "typealias Body, ForegroundStyle>"
-  ],
-  "UnevenRoundedRectangle.inset(by:)": [
-   "func inset(by) -> some InsettableShape",
-   "func inset(by) -> some View"
-  ],
   "UnevenRoundedRectangle.offset(x:y:)": [
-   "func offset(x, y) -> some View",
+   "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<UnevenRoundedRectangle>"
   ],
-  "UserInterfaceSizeClass.==(_:_:)": [
-   "static func, b) -> Bool",
-   "static func, rhs) -> Bool"
+  "VStackLayout.Cache": [
+   "typealias Cache",
+   "typealias Cache = Void"
   ],
   "VerticalDirection.rawValue": [
    "var rawValue: Int8",
@@ -9225,6 +9029,10 @@
   "ViewDimensions.subscript(_:)": [
    "subscript(guide) -> CGFloat",
    "subscript(g) -> CGFloat"
+  ],
+  "ViewModifier.Content": [
+   "typealias Content",
+   "typealias Content = _ViewModifierContent"
   ],
   "ViewModifier.body(content:)": [
    "@ViewBuilder func body(content) -> ViewModifier.Body",

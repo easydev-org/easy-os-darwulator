@@ -12,7 +12,7 @@ want="$(cat <<'EXP'
 effects=texts=Base,Blur,Gray,Rot,Scale,Z,Track,Hit,Fix,Overlay
 effects=blur=[6.0] gray=["grayscale"] hidden=1 hit=1
 effects=z=[3.0] prio=[2.0] kern=[1.5] track=[2.0] line=[3.0] base=[1.0]
-effects=shapes=1 ops=68
+effects=shapes=1 ops=71
 effects=rects=Base:49,-38|Blur:52,-8|Gray:49,17|Rot:55,43|Scale:47,69|Hidden:-1,-1|Z:64,122|Track:47,148|Hit:57,174|Fix:58,200|Overlay:36,226
 angle=3.141592653589793 spring=0.19999999999999996
 curve=0.24999999999999822
@@ -38,6 +38,9 @@ focus=["focusEffectDisabled", "focusable"] scroll=["scrollClipDisabled", "scroll
 styles=["badge", "controlSize", "buttonStyle:BorderedProminentButtonStyle", "toolbarBackground", "searchable"]
 styles2=["controlSize", "buttonStyle:BorderedProminentButtonStyle", "labelStyle:TitleAndIconLabelStyle", "toggleStyle:SwitchToggleStyle", "progressViewStyle:LinearProgressViewStyle", "textFieldStyle:RoundedBorderTextFieldStyle", "pickerStyle:SegmentedPickerStyle"] texts=Go,L,T
 custom=tagged,Go,L:,[img:star],Item styles=["buttonStyle:TagButtonStyle", "labelStyle:TagLabelStyle"]
+side=dis=1 focus=["focused=true"] scroll=["3.0,7.0"]
+side=pres=["presentationCornerRadius", "presentationBackground"] presBg=1 radii=[16.0] toolbarBg=1
+side=ringPixels=true disabledAlpha=true
 P273_TEST_DONE
 EXP
 )"

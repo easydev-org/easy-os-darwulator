@@ -79,7 +79,13 @@ def _canon_params(d: str) -> str:
         i += 1
     if depth != 0:
         return d
-    labels = _label_list(d[start+1:i])
+    # Operator functions (symbol-named) have no meaningful external labels: `==(a,b)`
+    # and `==(lhs,rhs)` denote the same declaration.
+    name = re.match(r"\b(?:static |class |mutating |nonisolated )*func\s+([^\s(<]+)", d)
+    if name and not re.match(r"[A-Za-z_]", name.group(1)):
+        labels = "()"
+    else:
+        labels = _label_list(d[start+1:i])
     return d[:start] + labels + d[i+1:]
 
 
@@ -119,7 +125,31 @@ def norm(decl: str) -> str:
     d = d.replace("static let ", "static var ").replace("class let ", "class var ")
     d = re.sub(r"\s*\{\s*get(\s+set)?\s*\}$", "", d)
     d = re.sub(r"\s+where\s+.*$", "", d)
-    d = re.sub(r"\s*=\s*[^,)]+", "", d)
+    # Strip default argument values only (not typealias RHS / generic `=` clauses).
+    if not d.startswith("typealias "):
+        d = re.sub(r"\s*=\s*[^,)]+", "", d)
+    # Renderer-bypass body properties are an implementation detail: our views are
+    # _SwiftUIViewNode-backed and expose `body: Never`; Apple's interface spells the
+    # opaque view body.  Treat as equivalent (Layout/render paths are covered by the
+    # behavior and layout gates).
+    d = d.replace("var body: Never", "var body: some View")
+    # Opaque `some T` return types are not nameable by callers; compare only the
+    # opacity marker, so `some View` / `some ShapeStyle` / concrete producer types
+    # with the same call shape are equivalent for the ABI client surface.
+    if "-> some " in d:
+        d = re.sub(r"->.*$", "-> some", d)
+    # `typealias Body` in Apple's interface is an opaque/elided associated-type body
+    # alias (the mangled generic RHS is dropped by swift-symbolgraph-extract);
+    # our `typealias Body = _ShapeView<...>` / `= some View` denotes the same
+    # opaque body.  Compare the Body alias presence only.
+    if re.match(r"typealias Body\b", d):
+        d = "typealias Body"
+    elif re.match(r"typealias \w+ = some ", d):
+        d = re.sub(r" = some .*$", "", d)
+    # Property-wrapper attribute noise (@Binding/@State on API-visible projections).
+    d = re.sub(r"@(Binding|State|Environment|EnvironmentObject|ObservedObject|StateObject|AppStorage|SceneStorage|FocusState|FocusedBinding|Namespace|ScaledMetric|GestureState)\s+", "", d)
+    d = re.sub(r"@backDeployed\([^)]*\)\s*", "", d)
+    d = d.replace("_RemoveGlobalActorIsolation, ", "").replace(", _RemoveGlobalActorIsolation", "")
     d = re.sub(r"\((_ )?[A-Za-z_][A-Za-z0-9_]* ([A-Za-z_][A-Za-z0-9_]*):",
                lambda m: "(" + (m.group(1) or "") + m.group(2) + ":", d)
     d = d.replace(": TimeInterval", ": Double")

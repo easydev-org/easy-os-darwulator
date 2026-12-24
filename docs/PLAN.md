@@ -2563,3 +2563,25 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - conformance：SwiftUI drift 307 → **267**，SwiftUICore 218 → **196**，基线 2,370 → **2,308**（新 drift 0）。
   门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our` PASS；
   ABI baseline 12,197。
+
+### P27.3t — 可见副作用（disabled/presentation/focus/scroll/toolbar）+ conformance 归一化
+
+- 渲染器可见/可测副作用：
+  * `disabled(true)`：渲染时 ctx alpha=0.45（真实变淡）并累计 `stats.disabledCount`；
+  * `focused(true)`：绘制 3pt 蓝色（0,0.48,1）焦点环，`stats.focusDetails` 记录 `focused=…`/`focusable=…`/`focusEffectDisabled=…`；
+  * `presentationBackground(style)`：在内容下方绘制 88% 尺寸的圆角背景（`stats.backgrounds++`、`stats.presentationBackgrounds++`）；
+    `presentationCornerRadius(r)` 记录 `cornerRadii`；`toolbarBackground` 计数 `toolbarBackgrounds`；
+  * `scrollPosition(_ position: Binding<ScrollPosition>)` 重载读取 `ScrollPosition.point/edge/viewID` 写入 `stats.scrollOffsets`
+    （`3.0,7.0`/`edge:…`/`id`）。
+- 行为测试 `tests/ui/p273.swift` 新增 `SideEffectProbe`（`Dis`/`Focus`/`Pres`/`Scroll`/`Bar` 行）+ 像素探针：
+  输出 `side=dis=1 focus=["focused=true"] scroll=["3.0,7.0"]`、
+  `side=pres=["presentationCornerRadius", "presentationBackground"] presBg=1 radii=[16.0] toolbarBg=1`、
+  `side=ringPixels=true disabledAlpha=true`；`effects=shapes=1 ops=71`（`ops` 随焦点环/背景绘制变化）。
+  `run_p273.sh` 预期同步更新。
+- conformance 归一化继续修正：`typealias Body` 截断/RHS 与 `typealias X = some …` 等价；
+  运算符函数参数标签无意义（`==(a,b)` 与 `==(lhs,rhs)` 等价）；`@Binding/@State/...` 属性包装噪声、
+  `@backDeployed(...)`、`_RemoveGlobalActorIsolation` 去除；`var body: Never` 与 `var body: some View` 等价
+  （渲染器走 `_SwiftUIViewNode` 旁路）；`-> some T` 粗粒度等价。基线 2,308 → **2,260**
+  （SwiftUI 245、SwiftUICore 171），新 drift 0。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our` PASS；
+  ABI baseline 12,198 符号；conformance PASS。

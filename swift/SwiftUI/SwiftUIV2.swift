@@ -189,7 +189,9 @@ extension View {
         return _ModifiedView(self, _Mod(name: "onLongPress", args: ["duration": "\(minimumDuration)"], action: action))
     }
     public func focused(_ binding: Binding<Bool>, onFocusChange: ((Bool) -> Void)? = nil) -> some View {
-        return _ModifiedView(self, _Mod(name: "focused", args: ["f": "\(binding.wrappedValue)"], action: { binding.wrappedValue = true; onFocusChange?(true) }))
+        var m = _Mod(name: "focused", args: ["f": "\(binding.wrappedValue)"], action: { binding.wrappedValue = true; onFocusChange?(true) })
+        m.focusedOn = binding.wrappedValue
+        return _ModifiedView(self, m)
     }
     public func focusedSceneValue<T>(_ value: T?) -> some View { return self }
     public func keyboardShortcut(_ key: String, modifiers: Int = 0) -> some View {
@@ -249,6 +251,11 @@ extension View {
     public func coordinateSpace<T>(name: T) -> some View { return self }
     public func scrollPosition(id: Binding<String?>, anchor: Int = 0) -> some View {
         return _ModifiedView(self, _Mod(name: "scrollPosition", args: ["id": id.wrappedValue ?? ""]))
+    }
+    @_disfavoredOverload public func scrollPosition(_ position: Binding<ScrollPosition>, anchor: UnitPoint? = nil) -> some View {
+        var m = _Mod(name: "scrollPosition")
+        m.scrollPositionValue = position.wrappedValue
+        return _ModifiedView(self, m)
     }
     public func scrollTargetBehavior(_ behavior: Int) -> some View { return _ModifiedView(self, _Mod(name: "scrollTargetBehavior")) }
     public func scrollTargetLayout(isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "scrollTargetLayout")) }

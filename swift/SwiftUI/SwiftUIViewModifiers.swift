@@ -149,11 +149,11 @@ extension View {
     public func pointerStyle(_ style: PointerStyle?) -> some View {return _ModifiedView(self, _Mod(name: "pointerStyle"))}
     public func pointerVisibility(_ visibility: Visibility) -> some View {return _ModifiedView(self, _Mod(name: "pointerVisibility"))}
     public func prefersDefaultFocus(_ prefersDefaultFocus: Bool = true, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "prefersDefaultFocus"))}
-    public func presentationBackground<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "presentationBackground"))}
+    public func presentationBackground<S>(_ style: S) -> some View { var m = _Mod(name: "presentationBackground"); m.shapeStyleValue = style; return _ModifiedView(self, m) }
     public func presentationBackgroundInteraction(_ interaction: PresentationBackgroundInteraction) -> some View {return _ModifiedView(self, _Mod(name: "presentationBackgroundInteraction"))}
     public func presentationCompactAdaptation(_ adaptation: PresentationAdaptation) -> some View {return _ModifiedView(self, _Mod(name: "presentationCompactAdaptation"))}
     public func presentationContentInteraction(_ behavior: PresentationContentInteraction) -> some View {return _ModifiedView(self, _Mod(name: "presentationContentInteraction"))}
-    public func presentationCornerRadius(_ cornerRadius: CGFloat?) -> some View {return _ModifiedView(self, _Mod(name: "presentationCornerRadius"))}
+    public func presentationCornerRadius(_ cornerRadius: CGFloat?) -> some View { var m = _Mod(name: "presentationCornerRadius"); m.cornerRadiusValue = cornerRadius; return _ModifiedView(self, m) }
     public func presentationDetents(_ detents: Set<PresentationDetent>) -> some View {return _ModifiedView(self, _Mod(name: "presentationDetents"))}
     public func presentationDragIndicator(_ visibility: Visibility) -> some View {return _ModifiedView(self, _Mod(name: "presentationDragIndicator"))}
     public func presentationSizing(_ sizing: some PresentationSizing) -> some View {return _ModifiedView(self, _Mod(name: "presentationSizing"))}

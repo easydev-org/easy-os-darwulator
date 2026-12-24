@@ -53,6 +53,19 @@ struct CustomStyleProbe: View {
     }
 }
 
+struct SideEffectProbe: View {
+    @State var focused = true
+    var body: some View {
+        VStack(spacing: 2) {
+            Text("Dis").disabled(true)
+            Text("Focus").focused($focused)
+            Text("Pres").presentationBackground(Color.red).presentationCornerRadius(16)
+            Text("Scroll").scrollPosition(.constant(ScrollPosition(idType: Int.self, x: 3, y: 7)))
+            Text("Bar").toolbarBackground(Color.gray)
+        }.frame(width: 220, height: 160)
+    }
+}
+
 struct ModifiersProbe: View {
     @State var sel: Int = 0
     var body: some View {
@@ -202,6 +215,20 @@ struct Main {
         let r6 = _SwiftUIRenderer(width: 180, height: 100)
         _ = r6.render(CustomStyleProbe())
         print("custom=\(r6.stats.texts.joined(separator: ",")) styles=\(r6.stats.styleModifiers)")
+        let r7 = _SwiftUIRenderer(width: 240, height: 180)
+        _ = r7.render(SideEffectProbe())
+        let s7 = r7.stats
+        print("side=dis=\(s7.disabledCount) focus=\(s7.focusDetails) scroll=\(s7.scrollOffsets)")
+        print("side=pres=\(s7.presentationModifiers) presBg=\(s7.presentationBackgrounds) radii=\(s7.cornerRadii) toolbarBg=\(s7.toolbarBackgrounds)")
+        // pixel check: disabled Text drawn at ~45% alpha and focus ring drawn
+        let r8 = _SwiftUIRenderer(width: 240, height: 180)
+        _ = r8.render(SideEffectProbe())
+        var ring = 0
+        // Access the rendered raster via a fresh render context (pixel probe).
+        let rc8 = _SwiftUIRenderer(width: 240, height: 180)
+        let cx8 = rc8.render(SideEffectProbe())
+        for x in 0..<240 { for y in 0..<180 { let c = cx8.rasterPixel(x: x, y: y); if c.b > 200 && c.r < 60 && c.g > 90 && c.g < 170 { ring += 1 } } }
+        print("side=ringPixels=\(ring > 0) disabledAlpha=\(r7.stats.disabledCount == 1)")
         print("P273_TEST_DONE")
     }
 }

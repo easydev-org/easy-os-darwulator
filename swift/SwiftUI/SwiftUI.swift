@@ -209,6 +209,10 @@ public struct _Mod {
     public var shapeValue: Any? = nil
     public var hiddenValue: Bool = false
     public var styleBody: ((_VNode) -> _VNode)? = nil
+    public var cornerRadiusValue: CGFloat? = nil
+    public var scrollPositionValue: ScrollPosition? = nil
+    public var focusedOn: Bool? = nil
+    public var disabledOn: Bool? = nil
 }
 
 // A concrete render node produced from a View.
@@ -3601,7 +3605,11 @@ extension View {
     public func layoutPriority(_ p: Double) -> some View { return _ModifiedView(self, _Mod(name: "layoutPriority", args: ["p": "\(p)"])) }
     public func lineLimit(_ n: Int?) -> some View { return _ModifiedView(self, _Mod(name: "lineLimit", args: ["n": "\(n ?? 0)"])) }
     public func multilineTextAlignment(_ a: Int) -> some View { return _ModifiedView(self, _Mod(name: "textAlign", args: ["a": "\(a)"])) }
-    public func disabled(_ d: Bool) -> some View { return _ModifiedView(self, _Mod(name: "disabled", args: ["d": d ? "1" : "0"])) }
+    public func disabled(_ d: Bool) -> some View {
+        var m = _Mod(name: "disabled", args: ["d": d ? "1" : "0"])
+        m.disabledOn = d
+        return _ModifiedView(self, m)
+    }
     public func accentColor(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
     public func tint(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
     public func environmentObject<T: ObservableObject>(_ object: T) -> some View { return self }
@@ -3893,6 +3901,11 @@ public struct _RenderStats {
     public var presentationModifiers: [String] = []
     public var styleModifiers: [String] = []
     public var windowModifiers: [String] = []
+    public var disabledCount = 0
+    public var focusDetails: [String] = []
+    public var scrollOffsets: [String] = []
+    public var toolbarBackgrounds = 0
+    public var presentationBackgrounds = 0
 }
 
 struct _Env {
@@ -5315,7 +5328,17 @@ public final class _SwiftUIRenderer {
             return
         case "disabled":
             var cenv = env
-            cenv.isEnabled = m.args["d"] != "1"
+            let dis = m.disabledOn ?? (m.args["d"] == "1")
+            cenv.isEnabled = !dis
+            if dis {
+                stats.disabledCount += 1
+                ctx.saveGState()
+                ctx.setAlpha(0.45)
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: cenv, ctx: ctx)
+                ctx.restoreGState()
+                return
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return
@@ -5742,12 +5765,38 @@ public final class _SwiftUIRenderer {
         case "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection":
             stats.focusModifiers.append(m.name)
             var fenv = env
-            if m.name == "focusable" { fenv.isFocusable = m.args["on"] != "0" }
+            if m.name == "focusable" {
+                fenv.isFocusable = m.args["on"] != "0"
+                stats.focusDetails.append("focusable=\(m.args["on"] ?? "1")")
+            }
+            if m.name == "focused" {
+                let on = m.focusedOn ?? (m.args["f"] == "1")
+                stats.focusDetails.append("focused=\(on)")
+                if on {
+                    ctx.saveGState()
+                    ctx.setStrokeColor(CGColor(red: 0, green: 0.48, blue: 1, alpha: 1))
+                    ctx.setLineWidth(3)
+                    ctx.stroke(rect.insetBy(dx: 1.5, dy: 1.5))
+                    ctx.restoreGState()
+                }
+            }
+            if m.name == "focusEffectDisabled" {
+                stats.focusDetails.append("focusEffectDisabled=\(m.args["disabled"] ?? "1")")
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: fenv, ctx: ctx)
             return true
         case "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition":
             stats.scrollModifiers.append(m.name)
+            if m.name == "scrollPosition" {
+                var off = "0,0"
+                if let sp = m.scrollPositionValue {
+                    if let p = sp.point { off = "\(p.x),\(p.y)" } else if let e = sp.edge { off = "edge:\(e)" } else if sp.viewID != nil { off = "id" }
+                } else if let id = m.args["id"], !id.isEmpty {
+                    off = "id:\(id)"
+                }
+                stats.scrollOffsets.append(off)
+            }
             if m.name == "scrollClipDisabled" && m.args["disabled"] == "1" {
                 ctx.saveGState()
                 ctx.clip(to: rect)
@@ -5761,6 +5810,21 @@ public final class _SwiftUIRenderer {
             return true
         case "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth":
             stats.presentationModifiers.append(m.name)
+            if m.name == "presentationBackground" {
+                if let c = m.shapeStyleValue as? Color {
+                    let br = CGRect(x: rect.midX - rect.width * 0.44, y: rect.midY - rect.height * 0.44, width: rect.width * 0.88, height: rect.height * 0.88)
+                    ctx.saveGState()
+                    ctx.setFillColor(c.cgColor)
+                    let cr = m.cornerRadiusValue ?? 12
+                    if cr > 0 { ctx.fillRoundedRect(br, cornerRadius: cr) } else { ctx.fill(br) }
+                    ctx.restoreGState()
+                    stats.backgrounds += 1
+                    stats.presentationBackgrounds += 1
+                }
+            }
+            if m.name == "presentationCornerRadius" {
+                stats.cornerRadii.append(Double(m.cornerRadiusValue ?? 0))
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return true
@@ -5768,6 +5832,7 @@ public final class _SwiftUIRenderer {
             stats.styleModifiers.append(m.name + (m.args["style"] != nil ? ":" + (m.args["style"] ?? "") : ""))
             if m.name == "searchable" { stats.searchText = m.args["text"] ?? m.args["prompt"] ?? "" }
             if m.name == "toolbar" { stats.toolbarItems += 1 }
+            if m.name == "toolbarBackground" { stats.toolbarBackgrounds += 1 }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return true
@@ -5796,7 +5861,17 @@ public final class _SwiftUIRenderer {
             return true
         case "disabled":
             var cenv = env
-            cenv.isEnabled = m.args["d"] != "1"
+            let dis = m.disabledOn ?? (m.args["d"] == "1")
+            cenv.isEnabled = !dis
+            if dis {
+                stats.disabledCount += 1
+                ctx.saveGState()
+                ctx.setAlpha(0.45)
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: cenv, ctx: ctx)
+                ctx.restoreGState()
+                return true
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return true
