@@ -65340,6 +65340,166 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "FormatStyle",
+        "printedName": "FormatStyle",
+        "children": [
+          {
+            "kind": "AssociatedType",
+            "name": "FormatInput",
+            "printedName": "FormatInput",
+            "declKind": "AssociatedType",
+            "usr": "s:10Foundation11FormatStyleP0B5InputQa",
+            "mangledName": "$s10Foundation11FormatStyleP0B5InputQa",
+            "moduleName": "Foundation",
+            "protocolReq": true
+          },
+          {
+            "kind": "AssociatedType",
+            "name": "FormatOutput",
+            "printedName": "FormatOutput",
+            "declKind": "AssociatedType",
+            "usr": "s:10Foundation11FormatStyleP0B6OutputQa",
+            "mangledName": "$s10Foundation11FormatStyleP0B6OutputQa",
+            "moduleName": "Foundation",
+            "protocolReq": true
+          },
+          {
+            "kind": "Function",
+            "name": "format",
+            "printedName": "format(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.FormatOutput"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.FormatInput"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FormatStyleP6formaty0B6OutputQz0B5InputQzF",
+            "mangledName": "$s10Foundation11FormatStyleP6formaty0B6OutputQz0B5InputQzF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle>",
+            "sugared_genericSig": "<Self where Self : Foundation.FormatStyle>",
+            "protocolReq": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "locale",
+            "printedName": "locale(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "usr": "s:10Foundation6LocaleV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FormatStyleP6localeyxAA6LocaleVF",
+            "mangledName": "$s10Foundation11FormatStyleP6localeyxAA6LocaleVF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle>",
+            "sugared_genericSig": "<Self where Self : Foundation.FormatStyle>",
+            "protocolReq": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "locale",
+            "printedName": "locale(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "usr": "s:10Foundation6LocaleV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FormatStylePAAE6localeyxAA6LocaleVF",
+            "mangledName": "$s10Foundation11FormatStylePAAE6localeyxAA6LocaleVF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle>",
+            "sugared_genericSig": "<Self where Self : Foundation.FormatStyle>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:10Foundation11FormatStyleP",
+        "mangledName": "$s10Foundation11FormatStyleP",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0 : Swift.Decodable, τ_0_0 : Swift.Encodable, τ_0_0 : Swift.Hashable>",
+        "sugared_genericSig": "<Self : Swift.Decodable, Self : Swift.Encodable, Self : Swift.Hashable>",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "NSDistributedNotificationCenter",
         "printedName": "NSDistributedNotificationCenter",
         "children": [
@@ -116959,6 +117119,170 @@
             "printedName": "SendableMetatype",
             "usr": "s:s16SendableMetatypeP",
             "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Sequence",
+        "printedName": "Sequence",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "sorted",
+            "printedName": "sorted(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[τ_0_0.Element]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Element"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:ST10FoundationE6sorted5usingSay7ElementQzGqd___tAA14SortComparatorRd__8ComparedQyd__AERSlF",
+            "mangledName": "$sST10FoundationE6sorted5usingSay7ElementQzGqd___tAA14SortComparatorRd__8ComparedQyd__AERSlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Swift.Sequence, τ_1_0 : Foundation.SortComparator, τ_0_0.Element == τ_1_0.Compared>",
+            "sugared_genericSig": "<Self, Comparator where Self : Swift.Sequence, Comparator : Foundation.SortComparator, Self.Element == Comparator.Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sorted",
+            "printedName": "sorted(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[τ_0_0.Element]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Element"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:ST10FoundationE6sorted5usingSay7ElementQzGqd___tSTRd__AA14SortComparatorRd_0_ADQyd__Rsd_0_8ComparedQyd_0_AERSr0_lF",
+            "mangledName": "$sST10FoundationE6sorted5usingSay7ElementQzGqd___tSTRd__AA14SortComparatorRd_0_ADQyd__Rsd_0_8ComparedQyd_0_AERSr0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_0_0 : Swift.Sequence, τ_1_0 : Swift.Sequence, τ_1_1 : Foundation.SortComparator, τ_1_1 == τ_1_0.Element, τ_0_0.Element == τ_1_1.Compared>",
+            "sugared_genericSig": "<Self, S, Comparator where Self : Swift.Sequence, S : Swift.Sequence, Comparator : Foundation.SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "compare",
+            "printedName": "compare(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ComparisonResult",
+                "printedName": "Foundation.ComparisonResult",
+                "usr": "s:10Foundation16ComparisonResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_1_0.Compared"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_1_0.Compared"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:ST10FoundationE7compareyAA16ComparisonResultO8ComparedQyd___AFtAA14SortComparatorRd__7ElementQzRsd__lF",
+            "mangledName": "$sST10FoundationE7compareyAA16ComparisonResultO8ComparedQyd___AFtAA14SortComparatorRd__7ElementQzRsd__lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Swift.Sequence, τ_1_0 : Foundation.SortComparator, τ_1_0 == τ_0_0.Element>",
+            "sugared_genericSig": "<Self, Comparator where Self : Swift.Sequence, Comparator : Foundation.SortComparator, Comparator == Self.Element>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "formatted",
+            "printedName": "formatted(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_1_0.FormatOutput"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:ST10FoundationE9formattedy12FormatOutputQyd__qd__0C5InputQyd__RszAA0C5StyleRd__lF",
+            "mangledName": "$sST10FoundationE9formattedy12FormatOutputQyd__qd__0C5InputQyd__RszAA0C5StyleRd__lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Swift.Sequence, τ_0_0 == τ_1_0.FormatInput, τ_1_0 : Foundation.FormatStyle>",
+            "sugared_genericSig": "<Self, S where Self : Swift.Sequence, Self == S.FormatInput, S : Foundation.FormatStyle>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:ST",
+        "mangledName": "$sST",
+        "moduleName": "Swift",
+        "genericSig": "<τ_0_0.Element == τ_0_0.Iterator.Element, τ_0_0.Iterator : Swift.IteratorProtocol>",
+        "sugared_genericSig": "<Self.Element == Self.Iterator.Element, Self.Iterator : Swift.IteratorProtocol>",
+        "isExternal": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
           }
         ]
       }

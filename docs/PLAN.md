@@ -3222,3 +3222,22 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：**SwiftUI 覆盖率 96.7% → 99.3%**（common 57,733 → 59,258，apple-only 1,958 → **433**），SwiftUICore 96.8%（common 9,587）；
   过滤合成成员后的实际缺口仍为 **10**（5 `$` 投影 + 5 `TableRowBody`）；conformance 0/0（基线 1,833）；12 个客户端 100%；
   host 74/74、oracle 12/12、ABI 基线 14,836 符号。
+
+## P27.3z+17 — MeshGradient View、InsettableShape 一致性、Body 别名、hash 成员、Foundation FormatStyle/Sequence 扩展（SwiftUI 99.4%，SwiftUICore 99.0%）
+
+- 新增 `swift/SwiftUI/SwiftUISurface3P27.swift`：`MeshGradient: View`；`Capsule`/`Circle`/`Ellipse`/`RoundedRectangle`/
+  `ContainerRelativeShape`/`UnevenRoundedRectangle`/`ButtonBorderShape` 补 `InsettableShape` 一致性（`inset(by:)`），
+  一次性补齐各形状的 `strokeBorder` 合成成员；70 个 View/Scene/Shape 类型显式 `typealias Body = Never`（`AsyncImage`/`Button`/
+  `ColorPicker`/`ControlGroup`/`DatePicker`/`DisclosureGroup`/`Divider`/`DocumentGroup`/`EditableCollectionContent`/`Form`/`Gauge`/
+  `Grid`/`GridRow`/`GroupBox`/`LazyHGrid`/`LazyHStack`/`LazyVGrid`/`LazyVStack`/`Link`/`List`/`Menu`/`MenuBarExtra`/`MenuButton`/
+  `NavigationLink`/`NavigationSplitView`/`NavigationStack`/`NavigationView`/`OutlineGroup`/`OutlineSubgroupChildren`/`Picker`/
+  `ProgressView`/`ScrollView`/`SecureField`/`Settings`/`ShareLink`/`Slider`/`Stepper`/`TabView`/`Table`/`TextEditor`/`TextField`/
+  `Toggle`/`ToolbarItem`/`ToolbarItemGroup`/`ViewThatFits`/`Window`/`WindowGroup`/`AnyView`/`Canvas`/`Color`/`EmptyView`/`ForEach`/
+  `GeometryReader`/`Group`/`HStack`/`Image`/`KeyframeAnimator`/`PhaseAnimator`/`PlaceholderContentView`/`Spacer`/`StrokeShapeView`/
+  `Text`/`TupleView`/`VStack`/`ZStack`/`DefaultTabLabel` 等）与 `AngularGradient`/`EllipticalGradient`/`LinearGradient`/`RadialGradient`
+  的 `Body = _ShapeView<Rectangle, ...>`；补齐 24 个值类型的显式 `hash(into:)`/`hashValue`。
+- Foundation：新增 `FormatStyle` 协议（`FormatInput`/`FormatOutput`/`format(_:)`/`locale(_:)`）与 `Sequence` 扩展
+  `sorted(using:)`（单/多 comparator）、`compare(_:_:)`、`formatted(_:)`，一次性补齐 SwiftUI/SwiftUICore 各 Collection 类型的
+  合成符号（`SubviewsCollection`、`Binding`、`Text.Layout`、`SpatialEventCollection`、`IndexedIdentifierCollection` 等）。
+- 结果：**SwiftUI 覆盖率 99.3% → 99.4%**（common 59,258 → 59,356），**SwiftUICore 96.8% → 99.0%**（common 9,587 → 9,806，
+  apple-only 321 → 102）；conformance 0/0（基线 1,729）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 14,963 符号。

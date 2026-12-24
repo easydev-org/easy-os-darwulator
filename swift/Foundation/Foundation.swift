@@ -9999,3 +9999,37 @@ extension LocalizedError {
     public var helpAnchor: String? { return nil }
     public var recoverySuggestion: String? { return nil }
 }
+
+// ---- FormatStyle protocol + Sequence extensions (Foundation ABI) ----
+
+public protocol FormatStyle: Decodable, Encodable, Hashable {
+    associatedtype FormatInput
+    associatedtype FormatOutput
+    func format(_ value: Self.FormatInput) -> Self.FormatOutput
+    func locale(_ locale: Locale) -> Self
+}
+public extension FormatStyle {
+    func locale(_ locale: Locale) -> Self { return self }
+}
+
+extension Sequence {
+    public func sorted<Comparator: SortComparator>(using comparator: Comparator) -> [Self.Element] where Self.Element == Comparator.Compared {
+        return Array(self).sorted { comparator.compare($0, $1) == .orderedAscending }
+    }
+    public func sorted<S: Sequence, Comparator: SortComparator>(using comparators: S) -> [Self.Element] where S.Element == Comparator, Self.Element == Comparator.Compared {
+        return Array(self).sorted { a, b in
+            for c in comparators {
+                let r = c.compare(a, b)
+                if r != .orderedSame { return r == .orderedAscending }
+            }
+            return false
+        }
+    }
+    public func compare<Comparator: SortComparator>(_ lhs: Comparator.Compared, _ rhs: Comparator.Compared) -> ComparisonResult where Comparator == Self.Element {
+        guard let c = self.first(where: { _ in true }) else { return .orderedSame }
+        return c.compare(lhs, rhs)
+    }
+    public func formatted<S: FormatStyle>(_ style: S) -> S.FormatOutput where Self == S.FormatInput {
+        return style.format(self)
+    }
+}
