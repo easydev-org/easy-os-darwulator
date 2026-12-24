@@ -3183,3 +3183,42 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：**SwiftUI 覆盖率 96.6% → 96.7%**（common 57,651 → 57,733），SwiftUICore 96.8%（common 9,587）；
   SwiftUI 过滤合成成员后的实际缺口 **82 → 10**（仅剩 5 项 `$` 投影属性 + 5 项 `TableRowBody` opaque 别名）；
   conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 14,622 符号。
+
+## P27.3z+16 — SubviewsCollection View 一致性、Scene/TabContent 扩展、Builder 多参 buildBlock（SwiftUI 96.7% → 99.3%）
+
+- 新增 `swift/SwiftUI/SwiftUISurface2P27.swift`：
+  - `SubviewsCollection: View, _SwiftUIViewNode`、`SubviewsCollectionSlice: View, _SwiftUIViewNode`（`body: Never`、`_makeNode` 渲染为
+    Group 节点），一次性补齐两者全部合成 View 扩展成员（约 1,094 个符号）。
+  - `Scene` 扩展 33 个修饰符：`restorationBehavior`、`windowResizability`、`windowLevel`、`dialogIcon`、
+    `windowBackgroundDragBehavior`、`volumeWorldAlignment`、`windowStyle`、`windowManagerRole`、`defaultPosition`、
+    `defaultSize(_:)`/`defaultSize(width:height:)`、`dialogSuppressionToggle` 四版、`environment(_:_:)`、`transformEnvironment`、
+    `defaultAppStorage`、`defaultLaunchBehavior`、`defaultWindowPlacement`、`windowIdealPlacement`、`windowIdealSize`、
+    `handlesExternalEvents`、`persistentSystemOverlays`、`environment(_ object:)`、`environmentObject`、`menuBarExtraStyle`、
+    `dialogSeverity`、`backgroundTask`、`windowToolbarStyle`、`onChange` 三版、`keyboardShortcut` 两版、`windowToolbarLabelStyle` 两版。
+  - `TabContent` 扩展 26 个修饰符（`customizationBehavior/customizationID/defaultVisibility/hidden/tabPlacement/sectionActions/
+    springLoadingBehavior/badge` 四版/`accessibilityLabel/Hint/Value/Identifier/InputLabels` 各三版/`dropDestination/contextMenu/
+    swipeActions/popover` 两版），配 `_ModifiedTabContent<Content: TabContent>` 包装。
+  - Builder 多参 `buildBlock`：`AccessibilityRotorContentBuilder`（2–10 参）、`ToolbarContentBuilder`（2–10 参 + `buildLimitedAvailability`）、
+    `CommandsBuilder`（5–10 参 + `buildLimitedAvailability`）、`TabContentBuilder`（5–10 参）、`TableColumnBuilder`（2–5 参 +
+    `buildEither` 两版 + `buildLimitedAvailability`）、`TableRowBuilder`（`buildEither` 两版 + `buildIf`）、
+    `WidgetBundleBuilder.buildLimitedAvailability`、`SceneBuilder.buildLimitedAvailability`。
+  - 表格/工具栏：`TableColumnContent` 的 `alignment/customizationID/disabledCustomizationBehavior`；`TableColumn` 的
+    `alignment/customizationID/disabledCustomizationBehavior` + `width()`/`width(_:)`/`width(min:ideal:max:)`；
+    `TableColumnForEach`/`TupleTableColumnContent` 同上；`DynamicTableRowContent.dropDestination(for:action:)`；
+    `ToolbarContent.hidden(_:)`；`AnyTabContent` 5 个 TabContent 修饰符。
+  - `MatchedTransitionSourceConfiguration`/`EmptyMatchedTransitionSourceConfiguration` 的 `background(_:)`/`clipShape(_:)`/`shadow`。
+  - `ShapeStyle` opacity：`FillShapeStyle`/`LinkShapeStyle`/`PlaceholderTextShapeStyle`/`SelectionShapeStyle`/`WindowBackgroundShapeStyle`。
+  - 杂项：`AccessibilityTechnologies`/`FocusInteractions`/`KeyPress.Phases`/`SubmitTriggers`/`FrameResizeDirection.Set`/
+    `SearchSuggestionsPlacement.Set` 的 `Element`/`ArrayLiteralElement` 别名、`KeyPress.Phases.debugDescription`、`KeyPress.debugDescription`、
+    `BackgroundTask.urlSession` 三版、`ScrollTransitionConfiguration.Threshold` 的 `hidden`/`inset(by:)`/`interpolated(towards:amount:)`、
+    `FocusedBinding`/`FocusedValue`/`NSApplicationDelegateAdaptor` 的 `update()`、`AccessibilityActionKind.init(named:)`、
+    `Alert.init(title:message:dismissButton:)`、`DragGesture.Value.velocity`、`IndexedIdentifierCollection` 的
+    `last/last(where:)/lastIndex(where:)/formIndex(before:)`、`TabViewCustomization`/`TableColumnCustomization` 下标、
+    `DismissWindowAction`/`NewDocumentAction`/`OpenDocumentAction`/`OpenWindowAction`/`ResetFocusAction` 的 `callAsFunction`、
+    `NSViewControllerRepresentable`/`NSViewRepresentable` 的 `Body`/`dismantle*`/`sizeThatFits`、`NSViewControllerRepresentableContext`/
+    `NSViewRepresentableContext.transaction`、`GridLayout.callAsFunction(_:)`、`AccessibilityRotorEntry` 6 个 init + `Body`、
+    `Alert`/`DisplayProxy`/`FocusedValues`/`NavigationPath.CodableRepresentation`/`SpatialEventCollection.Event` 的 `!=`、
+    `BorderedListStyle`/`BorderedTableStyle`/`BorderlessButtonMenuStyle`/`CircularProgressViewStyle` init。
+- 结果：**SwiftUI 覆盖率 96.7% → 99.3%**（common 57,733 → 59,258，apple-only 1,958 → **433**），SwiftUICore 96.8%（common 9,587）；
+  过滤合成成员后的实际缺口仍为 **10**（5 `$` 投影 + 5 `TableRowBody`）；conformance 0/0（基线 1,833）；12 个客户端 100%；
+  host 74/74、oracle 12/12、ABI 基线 14,836 符号。
