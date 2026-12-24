@@ -43,6 +43,50 @@ struct TypesProbe: View {
     }
 }
 
+
+struct ModifiersProbe: View {
+    @State var sel: Int = 0
+    var body: some View {
+        VStack(spacing: 2) {
+            Text("A11y")
+                .accessibilityLabel("lbl")
+                .accessibilityHint("hnt")
+                .accessibilityValue("val")
+                .accessibilityIdentifier("aid")
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
+                .accessibilitySortPriority(4)
+                .accessibilityInputLabels([Text("one")])
+                .accessibilityAction(named: "Act") {}
+                .accessibilityCustomContent(AccessibilityCustomContentKey("key"), Text("v"))
+            Text("Focus").focusable().focusEffectDisabled()
+            Text("Scroll").scrollTargetBehavior(PagingScrollTargetBehavior()).scrollIndicators(.hidden).scrollClipDisabled()
+            Text("Pres").presentationDetents([.medium])
+            Text("Style").buttonStyle(.borderedProminent).controlSize(.large).badge(2)
+            Text("Nav").navigationTitle("Title").toolbarBackground(Color.gray)
+            Text("Search").searchable(text: $text)
+        }
+        .frame(width: 220, height: 200)
+    }
+    @State var text = "q"
+}
+
+struct StylesProbe: View {
+    var body: some View {
+        VStack {
+            Button("Go") {}
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+            Text("L").labelStyle(.titleAndIcon)
+            Toggle("T", isOn: .constant(true)).toggleStyle(.switch)
+            ProgressView(value: 0.5).progressViewStyle(.linear)
+            TextField("F", text: .constant("x")).textFieldStyle(.roundedBorder)
+            Picker("P", selection: .constant(0)) { Text("a").tag(0) }.pickerStyle(.segmented)
+        }
+        .frame(width: 160, height: 120)
+    }
+}
+
 @main
 struct Main {
     static func main() {
@@ -118,6 +162,18 @@ struct Main {
 
         // 6) Transition/phase helpers
         print("transition=\(OpacityTransition() is Transition) anim=\(Animation.smooth == Animation.smooth)")
+
+        // 7) Accessibility / focus / scroll / presentation / style modifiers.
+        let r4 = _SwiftUIRenderer(width: 240, height: 220)
+        _ = r4.render(ModifiersProbe())
+        let s4 = r4.stats
+        print("a11y=labels=\(s4.accessibilityLabels) hints=\(s4.accessibilityHints) values=\(s4.accessibilityValues) ids=\(s4.accessibilityIdentifiers)")
+        print("a11y=traits=\(s4.accessibilityTraits) headings=\(s4.accessibilityHeadings) prio=\(s4.accessibilitySortPriorities) inputs=\(s4.accessibilityInputLabels) actions=\(s4.accessibilityActions)")
+        print("focus=\(s4.focusModifiers) scroll=\(s4.scrollModifiers) pres=\(s4.presentationModifiers) search=\(s4.searchText) toolbar=\(s4.toolbarItems)")
+        print("styles=\(s4.styleModifiers)")
+        let r5 = _SwiftUIRenderer(width: 180, height: 140)
+        _ = r5.render(StylesProbe())
+        print("styles2=\(r5.stats.styleModifiers) texts=\(r5.stats.texts.joined(separator: ","))")
         print("P273_TEST_DONE")
     }
 }

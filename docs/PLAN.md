@@ -2509,3 +2509,29 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   （SwiftUI 26,514 → 9,239；SwiftUICore 4,679 → 1,755；AppKit 469 → 444）；新 drift 0。
 - 门禁：host `tests/run_all.sh` **74/74**（新增 run_p273）；oracle 12/12；`apple_symbol_gate` PASS；
   ABI baseline 12,170；conformance PASS。
+
+### P27.3r — a11y/焦点/滚动/呈现/样式修饰符接入渲染 + drift 继续压降
+
+- 新增 `_RenderStats` 可观测字段：`accessibilityHints/Values/Identifiers/Traits/Headings/SortPriorities/InputLabels/Actions/HiddenCount`、
+  `focusModifiers`、`scrollModifiers`、`presentationModifiers`、`styleModifiers`、`windowModifiers`。
+- `_drawP19Modifier` 新增真实分支：
+  * accessibility：`accessibilityLabel/Hint/Value/Identifier/Traits/Heading/SortPriority/InputLabels/Action/ScrollAction/ZoomAction/CustomContent/TextContentType/DirectTouch/ActivationPoint/Hidden`；
+  * focus：`focusable`（设置 `_Env.isFocusable`）/`focused`/`defaultFocus`/`focusEffectDisabled`/`focusScope`/`focusSection`；
+  * scroll：`scrollTargetBehavior`/`scrollTargetLayout`/`scrollPosition`/`scrollClipDisabled`（clip 到 bounds）/`scrollIndicators`/`defaultScrollAnchor`/`scrollBounceBehavior`/`scrollDismissesKeyboard`/`scrollDisabled`/`scrollInputBehavior`/`scrollTransition`；
+  * presentation：`presentationDetents/DragIndicator/Background/CornerRadius/...`/`interactiveDismissDisabled`/`inspector`；
+  * styles/toolbar/search：`buttonStyle/toggleStyle/labelStyle/pickerStyle/textFieldStyle/menuStyle/formStyle/groupBoxStyle/tabViewStyle/listStyle/controlSize/buttonBorderShape/badge/searchable(searchText)/toolbar/searchScopes/...`；
+  * `_measureModified` 中对应修饰符直通测量（不影响布局尺寸）。
+- `AccessibilityAttachmentModifier` 扩展为携带 `addTraits/removeTraits/sortPriority/heading/textContentType/activationPoint/dragPoint/dropPoint/inputLabels/customContent/actionKind/scrollAction/zoomAction/directTouch/responds`，
+  `_SwiftUIModifierNode` 逐层构造 `Modified` 节点送往渲染器；`View.accessibilityLabel/Hint/Value/Identifier/Hidden/AddTraits/InputLabels/Action/CustomContent/Heading/SortPriority/...` 全部返回 Apple 的
+  `ModifiedContent<Self, AccessibilityAttachmentModifier>`，且 `ModifiedContent` 上的链式调用（`_copy`）保留先前附件字段（修复 label/hint/value/identifier 串接丢失）。
+- 新增 Apple 重载：`accessibilityAddTraits(AccessibilityTraits)`、`accessibilityInputLabels([Text])`、
+  `accessibilityAction(named: Text/LocalizedStringKey, handler)`、`accessibilityAction(AccessibilityActionKind, handler)`、
+  `scrollTargetBehavior<S: ScrollTargetBehavior>(_)`（与旧 `Int` 重载 `@_disfavoredOverload` 共存）；
+  `Text` 新增 `_textString`（取 storage 文本），a11y label/hint/value 参数传递真实文本。
+- `tests/ui/p273.swift` 扩展 `ModifiersProbe`/`StylesProbe`（+8 行输出）：验证 labels/hints/values/ids、
+  traits/headings/priority/inputLabels/actions、focus/scroll/presentation/search/toolbar、style 修饰符记录与
+  `StylesProbe` 文本渲染；`run_p273.sh` 预期输出更新，`tests/run_all.sh` 74/74 与 `oracle/run.sh` 12/12 全绿。
+- conformance：SwiftUI drift 2,870 → **307**（本轮 -89%），SwiftUICore 440 → **218**；总基线 5,155 → **2,370**；
+  `SwiftUI common 28,400`，`SwiftUICore common 6,915 (69.8%)`；新 drift 0。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`apple_layout_gate`/`dual_run_gate`/`run_dual_our` PASS；
+  ABI baseline 12,198；conformance PASS。

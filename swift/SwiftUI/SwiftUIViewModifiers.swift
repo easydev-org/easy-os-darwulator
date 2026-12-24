@@ -1,32 +1,32 @@
 // P27.3d: Apple-precise View modifier signatures (generated from SwiftUICore/SwiftUI
 // swiftinterface). Behaviour for the ones not already rendered is a no-op modifier node.
 extension View {
-    public func accessibility(value: Text) -> some View {return _ModifiedView(self, _Mod(name: "accessibility"))}
+    public func accessibility(value: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(value: _textString(value)))}
     public func accessibilityActions<Content>(category: AccessibilityActionCategory, @ViewBuilder _ content: () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityActions"))}
-    public func accessibilityActivationPoint(_ activationPoint: CGPoint, isEnabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityActivationPoint"))}
-    public func accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityAdjustableAction"))}
+    public func accessibilityActivationPoint(_ activationPoint: CGPoint, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(activationPoint: activationPoint))}
+    public func accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(actionKind: "adjustable"))}
     public func accessibilityChartDescriptor<R>(_ representable: R) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityChartDescriptor"))}
     public func accessibilityChildren<V>(@ViewBuilder children: () -> V) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityChildren"))}
-    public func accessibilityCustomContent(_ key: AccessibilityCustomContentKey, _ value: Text?, importance: AXCustomContentImportance = .default) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityCustomContent"))}
-    public func accessibilityDirectTouch(_ isDirectTouchArea: Bool = true, options: AccessibilityDirectTouchOptions = []) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityDirectTouch"))}
-    public func accessibilityDragPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityDragPoint"))}
-    public func accessibilityDropPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityDropPoint"))}
+    public func accessibilityCustomContent(_ key: AccessibilityCustomContentKey, _ value: Text?, importance: AXCustomContentImportance = .default) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(customContent: key.key))}
+    public func accessibilityDirectTouch(_ isDirectTouchArea: Bool = true, options: AccessibilityDirectTouchOptions = []) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(directTouch: isDirectTouchArea))}
+    public func accessibilityDragPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(dragPoint: point))}
+    public func accessibilityDropPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(dropPoint: point))}
     public func accessibilityFocused<Value>(_ binding: AccessibilityFocusState<Value>.Binding, equals value: Value) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityFocused"))}
-    public func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityHeading"))}
+    public func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(heading: level))}
     public func accessibilityIgnoresInvertColors(_ active: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityIgnoresInvertColors"))}
-    public func accessibilityInputLabels(_ inputLabels: [Text], isEnabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityInputLabels"))}
+    public func accessibilityInputLabels(_ inputLabels: [Text], isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(inputLabels: inputLabels.map { String(describing: $0) }))}
     public func accessibilityLabeledPair<ID>(role: AccessibilityLabeledPairRole, id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityLabeledPair"))}
     public func accessibilityLinkedGroup<ID>(id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityLinkedGroup"))}
     public func accessibilityQuickAction<Style, Content>(style: Style, @ViewBuilder content: () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityQuickAction"))}
-    public func accessibilityRemoveTraits(_ traits: AccessibilityTraits) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityRemoveTraits"))}
+    public func accessibilityRemoveTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(removeTraits: traits))}
     public func accessibilityRepresentation<V>(@ViewBuilder representation: () -> V) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityRepresentation"))}
-    public func accessibilityRespondsToUserInteraction(_ respondsToUserInteraction: Bool, isEnabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityRespondsToUserInteraction"))}
+    public func accessibilityRespondsToUserInteraction(_ respondsToUserInteraction: Bool, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(responds: respondsToUserInteraction))}
     public func accessibilityRotorEntry<ID>(id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityRotorEntry"))}
-    public func accessibilityScrollAction(_ handler: @escaping (Edge) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityScrollAction"))}
+    public func accessibilityScrollAction(_ handler: @escaping (Edge) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(scrollAction: true))}
     public func accessibilityShowsLargeContentViewer<V>(@ViewBuilder _ largeContentView: () -> V) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityShowsLargeContentViewer"))}
-    public func accessibilitySortPriority(_ sortPriority: Double) -> some View {return _ModifiedView(self, _Mod(name: "accessibilitySortPriority"))}
-    public func accessibilityTextContentType(_ value: AccessibilityTextContentType) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityTextContentType"))}
-    public func accessibilityZoomAction(_ handler: @escaping (AccessibilityZoomGestureAction) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityZoomAction"))}
+    public func accessibilitySortPriority(_ sortPriority: Double) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(sortPriority: sortPriority))}
+    public func accessibilityTextContentType(_ value: AccessibilityTextContentType) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(textContentType: value))}
+    public func accessibilityZoomAction(_ handler: @escaping (AccessibilityZoomGestureAction) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(zoomAction: true))}
     public func actionSheet<T>(item: Binding<T?>, content: (T) -> ActionSheet) -> some View {return _ModifiedView(self, _Mod(name: "actionSheet"))}
     public func allowedDynamicRange(_ range: Image.DynamicRange?) -> some View {return _ModifiedView(self, _Mod(name: "allowedDynamicRange"))}
     public func allowsTightening(_ flag: Bool) -> some View {return _ModifiedView(self, _Mod(name: "allowsTightening"))}

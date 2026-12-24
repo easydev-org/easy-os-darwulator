@@ -3877,6 +3877,21 @@ public struct _RenderStats {
     public var shadowCount = 0
     public var cornerRadii: [Double] = []
     public var opacityValues: [Double] = []
+    // P27.3r: accessibility / focus / scroll / presentation / style observability
+    public var accessibilityHints: [String] = []
+    public var accessibilityValues: [String] = []
+    public var accessibilityIdentifiers: [String] = []
+    public var accessibilityTraits: [String] = []
+    public var accessibilityHeadings: [String] = []
+    public var accessibilitySortPriorities: [Double] = []
+    public var accessibilityActions: [String] = []
+    public var accessibilityInputLabels: [String] = []
+    public var accessibilityHiddenCount = 0
+    public var focusModifiers: [String] = []
+    public var scrollModifiers: [String] = []
+    public var presentationModifiers: [String] = []
+    public var styleModifiers: [String] = []
+    public var windowModifiers: [String] = []
 }
 
 struct _Env {
@@ -3900,6 +3915,7 @@ struct _Env {
     var kerning: CGFloat = 0
     var tracking: CGFloat = 0
     var lineSpacing: CGFloat = 0
+    var isFocusable: Bool = false
 }
 
 func _swDouble(_ s: String, _ def: Double = 0) -> Double {
@@ -4407,7 +4423,7 @@ public final class _SwiftUIRenderer {
         case "environment":
             if let set = m.keyPathSet { set(&cenv.envValues) }
             return _measure(child, proposed: proposed, env: cenv)
-        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "italic", "underline", "aspectRatio", "fixedSize", "layoutPriority", "rowInsets", "rowSeparator", "scaledToFit", "scaledToFill", "textAlign", "keyboard", "mask":
+        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "italic", "underline", "aspectRatio", "fixedSize", "layoutPriority", "rowInsets", "rowSeparator", "scaledToFit", "scaledToFill", "textAlign", "keyboard", "mask", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
             return _measure(child, proposed: proposed, env: cenv)
         case "background.view", "overlay.view":
             let cs = _measure(child, proposed: proposed, env: env)
@@ -5659,6 +5675,91 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return true
+        case "accessibilityLabel":
+            stats.accessibilityLabels.append(m.args["label"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityHint":
+            stats.accessibilityHints.append(m.args["hint"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityValue":
+            stats.accessibilityValues.append(m.args["value"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityIdentifier":
+            stats.accessibilityIdentifiers.append(m.args["id"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityTraits":
+            stats.accessibilityTraits.append(m.args["traits"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityHeading":
+            stats.accessibilityHeadings.append(m.args["level"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilitySortPriority":
+            stats.accessibilitySortPriorities.append(_swDouble(m.args["priority"] ?? "0", 0))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityInputLabels":
+            stats.accessibilityInputLabels.append(m.args["labels"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint":
+            stats.accessibilityActions.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "accessibilityHidden":
+            if m.args["hidden"] == "1" {
+                stats.accessibilityHiddenCount += 1
+                return true
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection":
+            stats.focusModifiers.append(m.name)
+            var fenv = env
+            if m.name == "focusable" { fenv.isFocusable = m.args["on"] != "0" }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: fenv, ctx: ctx)
+            return true
+        case "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition":
+            stats.scrollModifiers.append(m.name)
+            if m.name == "scrollClipDisabled" && m.args["disabled"] == "1" {
+                ctx.saveGState()
+                ctx.clip(to: rect)
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.restoreGState()
+                return true
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth":
+            stats.presentationModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "buttonStyle", "toggleStyle", "labelStyle", "pickerStyle", "textFieldStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
+            stats.styleModifiers.append(m.name + (m.args["style"] != nil ? ":" + (m.args["style"] ?? "") : ""))
+            if m.name == "searchable" { stats.searchText = m.args["text"] ?? m.args["prompt"] ?? "" }
+            if m.name == "toolbar" { stats.toolbarItems += 1 }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
         case "hidden":
             stats.hiddenCount += 1
             return true
@@ -5750,7 +5851,7 @@ public final class _SwiftUIRenderer {
             if let b = m.builder { _ = b() }
             return true
         case "searchable":
-            stats.searchText = m.args["text"] ?? ""
+            stats.searchText = m.args["text"] ?? m.args["prompt"] ?? ""
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return true
@@ -6134,5 +6235,10 @@ extension LocalizedStringKey: CustomStringConvertible {
 }
 
 extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
-    @inlinable public func accessibilityIdentifier(_ identifier: String) -> ModifiedContent<Content, Modifier> { return self }
+    public func accessibilityIdentifier(_ identifier: String) -> ModifiedContent<Content, Modifier> { return _copy(identifier: identifier) }
+    public func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Content, Modifier> { return _copy(isHidden: hidden) }
+}
+
+func _textString(_ t: Text) -> String {
+    return t.content
 }

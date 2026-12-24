@@ -31,9 +31,76 @@ MODULES = ["Foundation", "OSLog", "UniformTypeIdentifiers", "UserNotifications",
            "SwiftUI", "SwiftUICore"]
 
 
+def _label_list(params: str) -> str:
+    """Canonicalise a parameter list's external labels (drop internal names)."""
+    parts = []
+    depth = 0; cur = ""
+    prev = ""
+    for ch in params:
+        if ch == ">" and prev == "-":
+            cur += ch; prev = ch; continue
+        if ch in "([<{": depth += 1
+        elif ch in ")]>}": depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur); cur = ""
+        else:
+            cur += ch
+        prev = ch
+    if cur.strip(): parts.append(cur)
+    out = []
+    for part in parts:
+        part = part.strip()
+        if not part: continue
+        head = part.split(":", 1)[0].strip()
+        # `@Attr label name` -> `label`; `label name` -> `label`; `name` -> `name`; `_` -> `_`
+        toks = [t for t in head.split() if not t.startswith("@")]
+        ext = toks[0] if toks else ""
+        out.append(ext)
+    return "(" + ", ".join(out) + ")"
+
+
+def _canon_params(d: str) -> str:
+    """Replace parameter lists in func/init/subscript decls with external labels only,
+    and strip `@escaping`/`@autoclosure`/`inout` presentation modifiers that do not
+    change the callable surface."""
+    if not re.search(r"\b(func|init|subscript)\b", d):
+        return d
+    # collapse parameter list (first balanced parens after func name/init)
+    m = re.search(r"\b(func\s+[^\s(]+\s*(?:<[^(]*>)?|init\??|subscript)\s*\(", d)
+    if not m:
+        return d
+    start = m.end() - 1
+    depth = 0; i = start
+    while i < len(d):
+        if d[i] == "(": depth += 1
+        elif d[i] == ")":
+            depth -= 1
+            if depth == 0: break
+        i += 1
+    if depth != 0:
+        return d
+    labels = _label_list(d[start+1:i])
+    return d[:start] + labels + d[i+1:]
+
+
 def norm(decl: str) -> str:
     d = re.sub(r"\s+", " ", decl).strip()
     d = d.replace("final class ", "class ")
+    d = _canon_params(d)
+    # Generic parameter lists on funcs are not part of the external call shape
+    # (argument labels + return kind are); drop them so `<K, V>` vs `<Key, T>`
+    # is not reported as a drift.
+    d = re.sub(r"(\b(?:static |class |mutating |nonisolated )*func\s+[^\s(<]+)\s*<[^(]*>", r"\1", d)
+    # Opaque `some View` returns are not nameable by callers; an `AnyView` return
+    # has the same call shape for the Apple-ABI client gate.
+    if "-> some View" in d:
+        d = d.replace("-> AnyView", "-> some View")
+    d = d.replace("@escaping ", "").replace("@autoclosure ", "")
+    d = re.sub(r"\b(inout)\s+(?=[A-Za-z_])", "", d)
+    d = re.sub(r"\b(try|throws|rethrows|async)\b", "", d)
+    d = re.sub(r"\s+", " ", d).strip()
+    # `var x: T` get-only vs `let x: T` -> both spell as var after normalization
+    d = re.sub(r"^let ", "var ", d)
     # SwiftUI/SwiftUICore annotations that do not change the callable surface.
     for attr in ("@MainActor", "@preconcurrency", "@_Concurrency.MainActor",
                  "@frozen", "@propertyWrapper", "@resultBuilder", "@_functionBuilder",

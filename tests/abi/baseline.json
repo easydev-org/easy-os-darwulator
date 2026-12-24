@@ -72819,6 +72819,24 @@
     "accessibilityHint(_:)"
    ]
   },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityLabelyACyxAEGAA18LocalizedStringKeyVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityLabel(_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityLabelyACyxAEGAA4TextVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityLabel(_ label: Text) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityLabel(_:)"
+   ]
+  },
   "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE18accessibilityValueyACyxAEGAA18LocalizedStringKeyVF": {
    "access": "public",
    "kind": "swift.method",
@@ -72835,6 +72853,15 @@
    "title": [
     "ModifiedContent",
     "accessibilityValue(_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityHiddenyACyxAEGSbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityHidden(_:)"
    ]
   },
   "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE23accessibilityIdentifieryACyxAEGSSF": {
@@ -92680,6 +92707,15 @@
     "AccessibilityAttachmentModifier"
    ]
   },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV10actionKindSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var actionKind: String?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "actionKind"
+   ]
+  },
   "s:7SwiftUI31AccessibilityAttachmentModifierV10identifierSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -92687,6 +92723,87 @@
    "title": [
     "AccessibilityAttachmentModifier",
     "identifier"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV10zoomActionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var zoomAction: Bool",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "zoomAction"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV11directTouchSbSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var directTouch: Bool?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "directTouch"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV11inputLabelsSaySSGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var inputLabels: [String]?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "inputLabels"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV12removeTraitsAA0cG0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var removeTraits: AccessibilityTraits?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "removeTraits"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV12scrollActionSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var scrollAction: Bool",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "scrollAction"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV12sortPrioritySdSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sortPriority: Double?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "sortPriority"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV13customContentSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customContent: String?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "customContent"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV15activationPointSo7CGPointVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var activationPoint: CGPoint?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "activationPoint"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV15textContentTypeAA0c4TextgH0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var textContentType: AccessibilityTextContentType?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "textContentType"
    ]
   },
   "s:7SwiftUI31AccessibilityAttachmentModifierV4Bodya": {
@@ -92716,13 +92833,13 @@
     "hint"
    ]
   },
-  "s:7SwiftUI31AccessibilityAttachmentModifierV5label4hint5value10identifier8isHiddenACSSSg_A3ISbSgtcfc": {
+  "s:7SwiftUI31AccessibilityAttachmentModifierV5label4hint5value10identifier8isHidden9addTraits06removeM012sortPriority7heading15textContentType15activationPoint04dragV004dropV011inputLabels06customS010actionKind12scrollAction10zoomAction11directTouch8respondsACSSSg_A3XSbSgAA0cM0VSgA0_SdSgAA0C12HeadingLevelVSgAA0c4TextsT0VSgSo7CGPointVSgAA04UnitV0VSgA13_SaySSGSgA2XS2bA2Ytcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil)",
+   "sig": "init(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil, addTraits: AccessibilityTraits? = nil, removeTraits: AccessibilityTraits? = nil, sortPriority: Double? = nil, heading: AccessibilityHeadingLevel? = nil, textContentType: AccessibilityTextContentType? = nil, activationPoint: CGPoint? = nil, dragPoint: UnitPoint? = nil, dropPoint: UnitPoint? = nil, inputLabels: [String]? = nil, customContent: String? = nil, actionKind: String? = nil, scrollAction: Bool = false, zoomAction: Bool = false, directTouch: Bool? = nil, responds: Bool? = nil)",
    "title": [
     "AccessibilityAttachmentModifier",
-    "init(label:hint:value:identifier:isHidden:)"
+    "init(label:hint:value:identifier:isHidden:addTraits:removeTraits:sortPriority:heading:textContentType:activationPoint:dragPoint:dropPoint:inputLabels:customContent:actionKind:scrollAction:zoomAction:directTouch:responds:)"
    ]
   },
   "s:7SwiftUI31AccessibilityAttachmentModifierV5labelSSSgvp": {
@@ -92743,6 +92860,15 @@
     "value"
    ]
   },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV7headingAA0C12HeadingLevelVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var heading: AccessibilityHeadingLevel?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "heading"
+   ]
+  },
   "s:7SwiftUI31AccessibilityAttachmentModifierV8isHiddenSbSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -92750,6 +92876,42 @@
    "title": [
     "AccessibilityAttachmentModifier",
     "isHidden"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV8respondsSbSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var responds: Bool?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "responds"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV9addTraitsAA0cG0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var addTraits: AccessibilityTraits?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "addTraits"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV9dragPointAA04UnitG0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var dragPoint: UnitPoint?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "dragPoint"
+   ]
+  },
+  "s:7SwiftUI31AccessibilityAttachmentModifierV9dropPointAA04UnitG0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var dropPoint: UnitPoint?",
+   "title": [
+    "AccessibilityAttachmentModifier",
+    "dropPoint"
    ]
   },
   "s:7SwiftUI31AccessibilityAttachmentModifierVACycfc": {
@@ -97448,37 +97610,37 @@
     "monospaced(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress10characters6phases6actionAA03AnyC0VSS_AA0eF0V6PhasesVAK6ResultVAKctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress10characters6phases6actionQrSS_AA0eF0V6PhasesVAI6ResultVAIctF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onKeyPress(characters: String, phases: KeyPress.Phases = [.down, .repeat], action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView",
+   "sig": "func onKeyPress(characters: String, phases: KeyPress.Phases = [.down, .repeat], action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
    "title": [
     "View",
     "onKeyPress(characters:phases:action:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress6phases6actionAA03AnyC0VAA0eF0V6PhasesV_AJ6ResultVAJctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress6phases6actionQrAA0eF0V6PhasesV_AH6ResultVAHctF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onKeyPress(phases: KeyPress.Phases, action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView",
+   "sig": "func onKeyPress(phases: KeyPress.Phases, action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
    "title": [
     "View",
     "onKeyPress(phases:action:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress6phases_AA03AnyC0VAA0eF0V6PhasesV_AI6ResultVAIctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress6phases_QrAA0eF0V6PhasesV_AG6ResultVAGctF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onKeyPress(phases: KeyPress.Phases, _ action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView",
+   "sig": "func onKeyPress(phases: KeyPress.Phases, _ action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
    "title": [
     "View",
     "onKeyPress(phases:_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress_6actionAA03AnyC0VAA0E10EquivalentV_AA0eF0V6ResultVAKctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress_6actionQrAA0E10EquivalentV_AA0eF0V6ResultVAIctF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onKeyPress(_ key: KeyEquivalent, action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView",
+   "sig": "func onKeyPress(_ key: KeyEquivalent, action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
    "title": [
     "View",
     "onKeyPress(_:action:)"
@@ -97709,10 +97871,10 @@
     "layerEffect(_:maxSampleOffset:isEnabled:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE11layoutValue3key5valueAA03AnyC0Vqd__m_0E0Qyd__tAA06LayoutE3KeyRd__lF": {
+  "s:7SwiftUI4ViewPAAE11layoutValue3key5valueQrqd__m_0E0Qyd__tAA06LayoutE3KeyRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func layoutValue<K>(key: K.Type, value: K.Value) -> AnyView where K : LayoutValueKey",
+   "sig": "func layoutValue<K>(key: K.Type, value: K.Value) -> some View where K : LayoutValueKey\n",
    "title": [
     "View",
     "layoutValue(key:value:)"
@@ -97898,10 +98060,10 @@
     "cornerRadius(_:antialiased:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE12defaultFocus__8priorityAA03AnyC0VAA0E5StateV7BindingVyqd___G_qd__AA07DefaultE18EvaluationPriorityVtSHRd__lF": {
+  "s:7SwiftUI4ViewPAAE12defaultFocus__8priorityQrAA0E5StateV7BindingVyqd___G_qd__AA07DefaultE18EvaluationPriorityVtSHRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func defaultFocus<V>(_ binding: FocusState<V>.Binding, _ value: V, priority: DefaultFocusEvaluationPriority = .automatic) -> AnyView where V : Hashable",
+   "sig": "func defaultFocus<V>(_ binding: FocusState<V>.Binding, _ value: V, priority: DefaultFocusEvaluationPriority = .automatic) -> some View where V : Hashable\n",
    "title": [
     "View",
     "defaultFocus(_:_:priority:)"
@@ -97952,10 +98114,10 @@
     "focusSection()"
    ]
   },
-  "s:7SwiftUI4ViewPAAE12focusedValueyAA03AnyC0Vqd__SglF": {
+  "s:7SwiftUI4ViewPAAE12focusedValueyQrqd__SglF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func focusedValue<T>(_ value: T?) -> AnyView",
+   "sig": "func focusedValue<T>(_ value: T?) -> some View\n",
    "title": [
     "View",
     "focusedValue(_:)"
@@ -98141,10 +98303,10 @@
     "visualEffect(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE13accessibility5valueQrAA4TextV_tF": {
+  "s:7SwiftUI4ViewPAAE13accessibility5valueAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA4TextV_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibility(value: Text) -> some View\n",
+   "sig": "func accessibility(value: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibility(value:)"
@@ -98168,10 +98330,10 @@
     "findNavigator(isPresented:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE13focusedObjectyAA03AnyC0Vqd__7Combine010ObservableE0Rd__lF": {
+  "s:7SwiftUI4ViewPAAE13focusedObjectyQrqd__7Combine010ObservableE0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func focusedObject<T>(_ object: T) -> AnyView where T : ObservableObject",
+   "sig": "func focusedObject<T>(_ object: T) -> some View where T : ObservableObject\n",
    "title": [
     "View",
     "focusedObject(_:)"
@@ -98771,10 +98933,10 @@
     "allowsTightening(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE16anchorPreference3key5value9transformAA03AnyC0Vqd_0_m_AA6AnchorV6SourceVyqd___G5ValueQyd_0_AKyqd__GctAA0E3KeyRd_0_r0_lF": {
+  "s:7SwiftUI4ViewPAAE16anchorPreference3key5value9transformQrqd_0_m_AA6AnchorV6SourceVyqd___G5ValueQyd_0_AIyqd__GctAA0E3KeyRd_0_r0_lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func anchorPreference<A, K>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (Anchor<A>) -> K.Value) -> AnyView where K : PreferenceKey",
+   "sig": "func anchorPreference<A, K>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (Anchor<A>) -> K.Value) -> some View where K : PreferenceKey\n",
    "title": [
     "View",
     "anchorPreference(key:value:transform:)"
@@ -98879,19 +99041,19 @@
     "luminanceToAlpha()"
    ]
   },
-  "s:7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0E5ProxyVcyqd___qd__tctSQRd__lF": {
+  "s:7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionQrqd__m_qd__AA0E5ProxyVcyqd___qd__tctSQRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onGeometryChange<T>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (T, T) -> Void) -> AnyView where T : Equatable",
+   "sig": "func onGeometryChange<T>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (T, T) -> Void) -> some View where T : Equatable\n",
    "title": [
     "View",
     "onGeometryChange(for:of:action:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0E5ProxyVcyqd__ctSQRd__lF": {
+  "s:7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionQrqd__m_qd__AA0E5ProxyVcyqd__ctSQRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onGeometryChange<T>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (T) -> Void) -> AnyView where T : Equatable",
+   "sig": "func onGeometryChange<T>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (T) -> Void) -> some View where T : Equatable\n",
    "title": [
     "View",
     "onGeometryChange(for:of:action:)"
@@ -99257,10 +99419,10 @@
     "defaultHoverEffect(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE18focusedSceneObjectyAA03AnyC0Vqd__7Combine010ObservableF0Rd__lF": {
+  "s:7SwiftUI4ViewPAAE18focusedSceneObjectyQrqd__7Combine010ObservableF0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func focusedSceneObject<T>(_ object: T) -> AnyView where T : ObservableObject",
+   "sig": "func focusedSceneObject<T>(_ object: T) -> some View where T : ObservableObject\n",
    "title": [
     "View",
     "focusedSceneObject(_:)"
@@ -99428,6 +99590,24 @@
     "windowToolbarStyle(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE19accessibilityAction5named_AA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA18LocalizedStringKeyV_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAction(named nameKey: LocalizedStringKey, _ handler: @escaping () -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+   "title": [
+    "View",
+    "accessibilityAction(named:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE19accessibilityAction5named_AA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA4TextV_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAction(named name: Text, _ handler: @escaping () -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+   "title": [
+    "View",
+    "accessibilityAction(named:_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE19accessibilityAction5named_QrSS_yyctF": {
    "access": "public",
    "kind": "swift.method",
@@ -99435,6 +99615,15 @@
    "title": [
     "View",
     "accessibilityAction(named:_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE19accessibilityActionyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA0hE4KindV_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAction(_ kind: AccessibilityActionKind, _ handler: @escaping () -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+   "title": [
+    "View",
+    "accessibilityAction(_:_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE19accessibilityHiddenyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSbF": {
@@ -99500,10 +99689,10 @@
     "gridColumnAlignment(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE19handGestureShortcut_9isEnabledAA03AnyC0VAA04HandeF0V_SbtF": {
+  "s:7SwiftUI4ViewPAAE19handGestureShortcut_9isEnabledQrAA04HandeF0V_SbtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func handGestureShortcut(_ shortcut: HandGestureShortcut, isEnabled: Bool = true) -> AnyView",
+   "sig": "func handGestureShortcut(_ shortcut: HandGestureShortcut, isEnabled: Bool = true) -> some View\n",
    "title": [
     "View",
     "handGestureShortcut(_:isEnabled:)"
@@ -99554,19 +99743,19 @@
     "navigationBarHidden(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE19onScrollPhaseChangeyAA03AnyC0VyAA0eF0O_AHtcF": {
+  "s:7SwiftUI4ViewPAAE19onScrollPhaseChangeyQryAA0eF0O_AFtcF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onScrollPhaseChange(_ action: @escaping (ScrollPhase, ScrollPhase) -> Void) -> AnyView",
+   "sig": "func onScrollPhaseChange(_ action: @escaping (ScrollPhase, ScrollPhase) -> Void) -> some View\n",
    "title": [
     "View",
     "onScrollPhaseChange(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE19onScrollPhaseChangeyAA03AnyC0VyAA0eF0O_AhA0efG7ContextVtcF": {
+  "s:7SwiftUI4ViewPAAE19onScrollPhaseChangeyQryAA0eF0O_AfA0efG7ContextVtcF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onScrollPhaseChange(_ action: @escaping (ScrollPhase, ScrollPhase, ScrollPhaseChangeContext) -> Void) -> AnyView",
+   "sig": "func onScrollPhaseChange(_ action: @escaping (ScrollPhase, ScrollPhase, ScrollPhaseChangeContext) -> Void) -> some View\n",
    "title": [
     "View",
     "onScrollPhaseChange(_:)"
@@ -99635,10 +99824,10 @@
     "textInputCompletion(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE19transformPreferenceyAA03AnyC0Vqd__m_y5ValueQyd__zctAA0E3KeyRd__lF": {
+  "s:7SwiftUI4ViewPAAE19transformPreferenceyQrqd__m_y5ValueQyd__zctAA0E3KeyRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func transformPreference<K>(_ key: K.Type = K.self, _ callback: @escaping (inout K.Value) -> Void) -> AnyView where K : PreferenceKey",
+   "sig": "func transformPreference<K>(_ key: K.Type = K.self, _ callback: @escaping (inout K.Value) -> Void) -> some View where K : PreferenceKey\n",
    "title": [
     "View",
     "transformPreference(_:_:)"
@@ -99680,10 +99869,10 @@
     "accessibilityFocused(_:equals:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20accessibilityHeadingyQrAA013AccessibilityE5LevelVF": {
+  "s:7SwiftUI4ViewPAAE20accessibilityHeadingyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA0hE5LevelVF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> some View\n",
+   "sig": "func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityHeading(_:)"
@@ -99860,6 +100049,15 @@
     "scrollTargetBehavior(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE20scrollTargetBehavioryQrqd__AA06ScrolleF0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scrollTargetBehavior<S>(_ behavior: S) -> some View where S : ScrollTargetBehavior\n",
+   "title": [
+    "View",
+    "scrollTargetBehavior(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE20symbolEffectsRemovedyQrSbF": {
    "access": "public",
    "kind": "swift.method",
@@ -99986,10 +100184,10 @@
     "navigationDestination(for:destination:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE21onModifierKeysChanged4mask7initial_AA03AnyC0VAA14EventModifiersV_SbyAJ_AJtctF": {
+  "s:7SwiftUI4ViewPAAE21onModifierKeysChanged4mask7initial_QrAA14EventModifiersV_SbyAH_AHtctF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onModifierKeysChanged(mask: EventModifiers = .all, initial: Bool = true, _ action: @escaping (EventModifiers, EventModifiers) -> Void) -> AnyView",
+   "sig": "func onModifierKeysChanged(mask: EventModifiers = .all, initial: Bool = true, _ action: @escaping (EventModifiers, EventModifiers) -> Void) -> some View\n",
    "title": [
     "View",
     "onModifierKeysChanged(mask:initial:_:)"
@@ -100040,6 +100238,15 @@
     "windowDismissBehavior(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE22accessibilityAddTraitsyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA0iF0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAddTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+   "title": [
+    "View",
+    "accessibilityAddTraits(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE22accessibilityAddTraitsyQrSiF": {
    "access": "public",
    "kind": "swift.method",
@@ -100049,19 +100256,19 @@
     "accessibilityAddTraits(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE22accessibilityDragPoint_11description9isEnabledQrAA04UnitF0V_AA4TextVSbtF": {
+  "s:7SwiftUI4ViewPAAE22accessibilityDragPoint_11description9isEnabledAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA04UnitF0V_AA4TextVSbtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityDragPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> some View\n",
+   "sig": "func accessibilityDragPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityDragPoint(_:description:isEnabled:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE22accessibilityDropPoint_11description9isEnabledQrAA04UnitF0V_AA4TextVSbtF": {
+  "s:7SwiftUI4ViewPAAE22accessibilityDropPoint_11description9isEnabledAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA04UnitF0V_AA4TextVSbtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityDropPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> some View\n",
+   "sig": "func accessibilityDropPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityDropPoint(_:description:isEnabled:)"
@@ -100121,10 +100328,10 @@
     "onContinueUserActivity(_:perform:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE22onScrollGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0eF0Vcyqd___qd__tctSQRd__lF": {
+  "s:7SwiftUI4ViewPAAE22onScrollGeometryChange3for2of6actionQrqd__m_qd__AA0eF0Vcyqd___qd__tctSQRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onScrollGeometryChange<T>(for type: T.Type, of transform: @escaping (ScrollGeometry) -> T, action: @escaping (T, T) -> Void) -> AnyView where T : Equatable",
+   "sig": "func onScrollGeometryChange<T>(for type: T.Type, of transform: @escaping (ScrollGeometry) -> T, action: @escaping (T, T) -> Void) -> some View where T : Equatable\n",
    "title": [
     "View",
     "onScrollGeometryChange(for:of:action:)"
@@ -100184,10 +100391,10 @@
     "accessibilityRotorEntry(id:in:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE23accessibilityZoomActionyQryAA013Accessibilitye7GestureF0VcF": {
+  "s:7SwiftUI4ViewPAAE23accessibilityZoomActionyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGyAA0ie7GestureF0VcF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityZoomAction(_ handler: @escaping (AccessibilityZoomGestureAction) -> Void) -> some View\n",
+   "sig": "func accessibilityZoomAction(_ handler: @escaping (AccessibilityZoomGestureAction) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityZoomAction(_:)"
@@ -100265,22 +100472,31 @@
     "toolbarTitleDisplayMode(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE24accessibilityDirectTouch_7optionsQrSb_AA013AccessibilityeF7OptionsVtF": {
+  "s:7SwiftUI4ViewPAAE24accessibilityDirectTouch_7optionsAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSb_AA0jeF7OptionsVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityDirectTouch(_ isDirectTouchArea: Bool = true, options: AccessibilityDirectTouchOptions = []) -> some View\n",
+   "sig": "func accessibilityDirectTouch(_ isDirectTouchArea: Bool = true, options: AccessibilityDirectTouchOptions = []) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityDirectTouch(_:options:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE24accessibilityInputLabels_9isEnabledQrSayAA4TextVG_SbtF": {
+  "s:7SwiftUI4ViewPAAE24accessibilityInputLabels_9isEnabledAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSayAA4TextVG_SbtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityInputLabels(_ inputLabels: [Text], isEnabled: Bool) -> some View\n",
+   "sig": "func accessibilityInputLabels(_ inputLabels: [Text], isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityInputLabels(_:isEnabled:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE24accessibilityInputLabelsyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSayAA4TextVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityInputLabels(_ inputLabels: [Text]) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+   "title": [
+    "View",
+    "accessibilityInputLabels(_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE24accessibilityLabeledPair4role2id2inQrAA013AccessibilityeF4RoleV_qd__AA9NamespaceV2IDVtlF": {
@@ -100337,10 +100553,10 @@
     "materialActiveAppearance(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE24onScrollVisibilityChange9threshold_AA03AnyC0VSd_ySbctF": {
+  "s:7SwiftUI4ViewPAAE24onScrollVisibilityChange9threshold_QrSd_ySbctF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onScrollVisibilityChange(threshold: Double = 0.5, _ action: @escaping (Bool) -> Void) -> AnyView",
+   "sig": "func onScrollVisibilityChange(threshold: Double = 0.5, _ action: @escaping (Bool) -> Void) -> some View\n",
    "title": [
     "View",
     "onScrollVisibilityChange(threshold:_:)"
@@ -100373,28 +100589,28 @@
     "windowFullScreenBehavior(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE25accessibilityRemoveTraitsyQrAA013AccessibilityF0VF": {
+  "s:7SwiftUI4ViewPAAE25accessibilityRemoveTraitsyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA0iF0VF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityRemoveTraits(_ traits: AccessibilityTraits) -> some View\n",
+   "sig": "func accessibilityRemoveTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityRemoveTraits(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE25accessibilityScrollActionyQryAA4EdgeOcF": {
+  "s:7SwiftUI4ViewPAAE25accessibilityScrollActionyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGyAA4EdgeOcF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityScrollAction(_ handler: @escaping (Edge) -> Void) -> some View\n",
+   "sig": "func accessibilityScrollAction(_ handler: @escaping (Edge) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityScrollAction(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE25accessibilitySortPriorityyQrSdF": {
+  "s:7SwiftUI4ViewPAAE25accessibilitySortPriorityyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSdF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilitySortPriority(_ sortPriority: Double) -> some View\n",
+   "sig": "func accessibilitySortPriority(_ sortPriority: Double) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilitySortPriority(_:)"
@@ -100481,19 +100697,19 @@
     "supportedVolumeViewpoints(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE25transformAnchorPreference3key5value0D0AA03AnyC0Vqd_0_m_AA0E0V6SourceVyqd___Gy5ValueQyd_0_z_AKyqd__GtctAA0F3KeyRd_0_r0_lF": {
+  "s:7SwiftUI4ViewPAAE25transformAnchorPreference3key5value0D0Qrqd_0_m_AA0E0V6SourceVyqd___Gy5ValueQyd_0_z_AIyqd__GtctAA0F3KeyRd_0_r0_lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func transformAnchorPreference<A, K>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (inout K.Value, Anchor<A>) -> Void) -> AnyView where K : PreferenceKey",
+   "sig": "func transformAnchorPreference<A, K>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (inout K.Value, Anchor<A>) -> Void) -> some View where K : PreferenceKey\n",
    "title": [
     "View",
     "transformAnchorPreference(key:value:transform:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE26accessibilityCustomContent__10importanceQrAA013AccessibilityeF3KeyV_AA4TextVSgAG10ImportanceVtF": {
+  "s:7SwiftUI4ViewPAAE26accessibilityCustomContent__10importanceAA08ModifiedF0VyxAA31AccessibilityAttachmentModifierVGAA0ieF3KeyV_AA4TextVSgAL10ImportanceVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityCustomContent(_ key: AccessibilityCustomContentKey, _ value: Text?, importance: AXCustomContentImportance = .default) -> some View\n",
+   "sig": "func accessibilityCustomContent(_ key: AccessibilityCustomContentKey, _ value: Text?, importance: AXCustomContentImportance = .default) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityCustomContent(_:_:importance:)"
@@ -100616,10 +100832,10 @@
     "toolbarBackgroundVisibility(_:for:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE28accessibilityActivationPoint_9isEnabledQrSo7CGPointV_SbtF": {
+  "s:7SwiftUI4ViewPAAE28accessibilityActivationPoint_9isEnabledAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSo7CGPointV_SbtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityActivationPoint(_ activationPoint: CGPoint, isEnabled: Bool) -> some View\n",
+   "sig": "func accessibilityActivationPoint(_ activationPoint: CGPoint, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityActivationPoint(_:isEnabled:)"
@@ -100634,10 +100850,10 @@
     "accessibilityChartDescriptor(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE28accessibilityTextContentTypeyQrAA013AccessibilityefG0VF": {
+  "s:7SwiftUI4ViewPAAE28accessibilityTextContentTypeyAA08ModifiedF0VyxAA31AccessibilityAttachmentModifierVGAA0iefG0VF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityTextContentType(_ value: AccessibilityTextContentType) -> some View\n",
+   "sig": "func accessibilityTextContentType(_ value: AccessibilityTextContentType) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityTextContentType(_:)"
@@ -100661,10 +100877,10 @@
     "defaultWheelPickerItemHeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE29accessibilityAdjustableActionyQryAA32AccessibilityAdjustmentDirectionVcF": {
+  "s:7SwiftUI4ViewPAAE29accessibilityAdjustableActionyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGyAA0I19AdjustmentDirectionVcF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void) -> some View\n",
+   "sig": "func accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityAdjustableAction(_:)"
@@ -100814,10 +101030,10 @@
     "accessibilityShowsLargeContentViewer(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE38accessibilityRespondsToUserInteraction_9isEnabledQrSb_SbtF": {
+  "s:7SwiftUI4ViewPAAE38accessibilityRespondsToUserInteraction_9isEnabledAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGSb_SbtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityRespondsToUserInteraction(_ respondsToUserInteraction: Bool, isEnabled: Bool) -> some View\n",
+   "sig": "func accessibilityRespondsToUserInteraction(_ respondsToUserInteraction: Bool, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
    "title": [
     "View",
     "accessibilityRespondsToUserInteraction(_:isEnabled:)"
@@ -101534,10 +101750,10 @@
     "fixedSize()"
    ]
   },
-  "s:7SwiftUI4ViewPAAE9focusableyAA03AnyC0VSbF": {
+  "s:7SwiftUI4ViewPAAE9focusableyQrSbF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func focusable(_ isFocusable: Bool = true) -> AnyView",
+   "sig": "func focusable(_ isFocusable: Bool = true) -> some View\n",
    "title": [
     "View",
     "focusable(_:)"

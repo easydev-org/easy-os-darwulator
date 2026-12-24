@@ -3156,9 +3156,34 @@ public struct AccessibilityAttachmentModifier: ViewModifier {
     public var value: String? = nil
     public var identifier: String? = nil
     public var isHidden: Bool? = nil
+    public var addTraits: AccessibilityTraits? = nil
+    public var removeTraits: AccessibilityTraits? = nil
+    public var sortPriority: Double? = nil
+    public var heading: AccessibilityHeadingLevel? = nil
+    public var textContentType: AccessibilityTextContentType? = nil
+    public var activationPoint: CGPoint? = nil
+    public var dragPoint: UnitPoint? = nil
+    public var dropPoint: UnitPoint? = nil
+    public var inputLabels: [String]? = nil
+    public var customContent: String? = nil
+    public var actionKind: String? = nil
+    public var scrollAction: Bool = false
+    public var zoomAction: Bool = false
+    public var directTouch: Bool? = nil
+    public var responds: Bool? = nil
     public init() {}
-    public init(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil) {
+    public init(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil,
+                addTraits: AccessibilityTraits? = nil, removeTraits: AccessibilityTraits? = nil, sortPriority: Double? = nil,
+                heading: AccessibilityHeadingLevel? = nil, textContentType: AccessibilityTextContentType? = nil,
+                activationPoint: CGPoint? = nil, dragPoint: UnitPoint? = nil, dropPoint: UnitPoint? = nil,
+                inputLabels: [String]? = nil, customContent: String? = nil, actionKind: String? = nil,
+                scrollAction: Bool = false, zoomAction: Bool = false, directTouch: Bool? = nil, responds: Bool? = nil) {
         self.label = label; self.hint = hint; self.value = value; self.identifier = identifier; self.isHidden = isHidden
+        self.addTraits = addTraits; self.removeTraits = removeTraits; self.sortPriority = sortPriority
+        self.heading = heading; self.textContentType = textContentType
+        self.activationPoint = activationPoint; self.dragPoint = dragPoint; self.dropPoint = dropPoint
+        self.inputLabels = inputLabels; self.customContent = customContent; self.actionKind = actionKind
+        self.scrollAction = scrollAction; self.zoomAction = zoomAction; self.directTouch = directTouch; self.responds = responds
     }
     public typealias Body = Never
     public func body(content: _ViewModifierContent) -> Never { fatalError() }
@@ -3166,13 +3191,80 @@ public struct AccessibilityAttachmentModifier: ViewModifier {
 extension AccessibilityAttachmentModifier: _SwiftUIModifierNode {
     func _makeModNode(_ content: () -> _VNode) -> _VNode {
         let child = content()
-        if let l = label { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityLabel"]); n.mod = _Mod(name: "accessibilityLabel", args: ["label": l]); n.add(child); return n }
-        if let h = hint { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityHint"]); n.mod = _Mod(name: "accessibilityHint", args: ["hint": h]); n.add(child); return n }
-        if let v = value { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityValue"]); n.mod = _Mod(name: "accessibilityValue", args: ["value": v]); n.add(child); return n }
-        if let id = identifier { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityIdentifier"]); n.mod = _Mod(name: "accessibilityIdentifier", args: ["id": id]); n.add(child); return n }
-        if let hd = isHidden { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityHidden"]); n.mod = _Mod(name: "accessibilityHidden", args: ["hidden": hd ? "1" : "0"]); n.add(child); return n }
-        return child
+        func wrap(_ name: String, _ args: [String: String] = [:], color: Color? = nil) -> _VNode {
+            let node = _VNode(kind: "Modified", props: ["mod": name])
+            node.mod = _Mod(name: name, args: args, color: color)
+            node.add(child)
+            return node
+        }
+        var result: _VNode = child
+        if let hd = isHidden {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityHidden"])
+            node.mod = _Mod(name: "accessibilityHidden", args: ["hidden": hd ? "1" : "0"]); node.add(result); result = node
+        }
+        if let l = label {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityLabel"])
+            node.mod = _Mod(name: "accessibilityLabel", args: ["label": l]); node.add(result); result = node
+        }
+        if let h = hint {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityHint"])
+            node.mod = _Mod(name: "accessibilityHint", args: ["hint": h]); node.add(result); result = node
+        }
+        if let v = value {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityValue"])
+            node.mod = _Mod(name: "accessibilityValue", args: ["value": v]); node.add(result); result = node
+        }
+        if let id = identifier {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityIdentifier"])
+            node.mod = _Mod(name: "accessibilityIdentifier", args: ["id": id]); node.add(result); result = node
+        }
+        if let tr = addTraits {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityTraits"])
+            node.mod = _Mod(name: "accessibilityTraits", args: ["traits": "\(tr.rawValue)"]); node.add(result); result = node
+        }
+        if let sp = sortPriority {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilitySortPriority"])
+            node.mod = _Mod(name: "accessibilitySortPriority", args: ["priority": "\(sp)"]); node.add(result); result = node
+        }
+        if let hd = heading {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityHeading"])
+            node.mod = _Mod(name: "accessibilityHeading", args: ["level": "\(hd.rawValue)"]); node.add(result); result = node
+        }
+        if let tc = textContentType {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityTextContentType"])
+            node.mod = _Mod(name: "accessibilityTextContentType", args: ["kind": tc.value]); node.add(result); result = node
+        }
+        if let il = inputLabels {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityInputLabels"])
+            node.mod = _Mod(name: "accessibilityInputLabels", args: ["labels": il.joined(separator: ",")]); node.add(result); result = node
+        }
+        if let cc = customContent {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityCustomContent"])
+            node.mod = _Mod(name: "accessibilityCustomContent", args: ["key": cc]); node.add(result); result = node
+        }
+        if let ak = actionKind {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityAction"])
+            node.mod = _Mod(name: "accessibilityAction", args: ["kind": ak]); node.add(result); result = node
+        }
+        if scrollAction {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityScrollAction"])
+            node.mod = _Mod(name: "accessibilityScrollAction"); node.add(result); result = node
+        }
+        if zoomAction {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityZoomAction"])
+            node.mod = _Mod(name: "accessibilityZoomAction"); node.add(result); result = node
+        }
+        if let dt = directTouch {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityDirectTouch"])
+            node.mod = _Mod(name: "accessibilityDirectTouch", args: ["on": dt ? "1" : "0"]); node.add(result); result = node
+        }
+        if let ap = activationPoint {
+            let node = _VNode(kind: "Modified", props: ["mod": "accessibilityActivationPoint"])
+            node.mod = _Mod(name: "accessibilityActivationPoint", args: ["x": "\(ap.x)", "y": "\(ap.y)"]); node.add(result); result = node
+        }
+        return result
     }
+    private func mk(_ n: _VNode) -> _VNode { return n }
 }
 extension Environment {
     public enum Content<Value> {

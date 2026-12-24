@@ -221,7 +221,7 @@ extension View {
         return _ModifiedView(self, _Mod(name: "toolbar", builder: { n }))
     }
     public func toolbar(removing defaultItemKind: Int) -> some View { return self }
-    public func toolbarBackground<S: ShapeStyle>(_ style: S, for bars: Int = 0) -> some View { return self }
+    public func toolbarBackground<S: ShapeStyle>(_ style: S, for bars: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "toolbarBackground")) }
     public func searchable(text: Binding<String>, placement: Int = 0, prompt: String? = nil) -> some View {
         return _ModifiedView(self, _Mod(name: "searchable", args: ["text": text.wrappedValue, "prompt": prompt ?? "Search"]))
     }
@@ -252,7 +252,7 @@ extension View {
     }
     public func scrollTargetBehavior(_ behavior: Int) -> some View { return _ModifiedView(self, _Mod(name: "scrollTargetBehavior")) }
     public func scrollTargetLayout(isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "scrollTargetLayout")) }
-    public func scrollClipDisabled(_ disabled: Bool = true) -> some View { return self }
+    public func scrollClipDisabled(_ disabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "scrollClipDisabled", args: ["disabled": disabled ? "1" : "0"])) }
     public func containerRelativeFrame(_ axes: Int, alignment: Alignment = .center, _ length: @escaping (CGFloat, Int) -> CGFloat) -> some View {
         return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes)"]))
     }
@@ -286,8 +286,8 @@ extension View {
     @_disfavoredOverload public func accessibilityValue(_ value: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(value: value)) }
     @_disfavoredOverload public func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(isHidden: hidden)) }
     public func accessibilityElement(children: Int = 0) -> some View { return self }
-    public func accessibilityAddTraits(_ traits: Int) -> some View { return self }
-    public func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View { return self }
+    @_disfavoredOverload public func accessibilityAddTraits(_ traits: Int) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityAddTraits", args: ["traits": "\(traits)"])) }
+    @_disfavoredOverload public func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityAction", args: ["named": name])) }
     public func preferredColorScheme(_ scheme: ColorScheme?) -> some View {
         return _ModifiedView(self, _Mod(name: "preferredColorScheme", args: ["scheme": scheme?.rawValue ?? "nil"]))
     }
@@ -333,9 +333,9 @@ extension View {
     public func selectionDisabled(_ disabled: Bool = true) -> some View { return self }
     public func symbolRenderingMode(_ mode: Int) -> some View { return self }
     public func imageScale(_ scale: Int) -> some View { return self }
-    public func labelStyle(_ style: Int) -> some View { return self }
+    public func labelStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "labelStyle", args: ["style": "\(style)"])) }
     public func controlSize(_ size: Int) -> some View { return _ModifiedView(self, _Mod(name: "controlSize", args: ["size": "\(size)"])) }
-    public func formStyle(_ style: Int) -> some View { return self }
+    public func formStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "formStyle", args: ["style": "\(style)"])) }
     public func groupBoxStyle(_ style: Int) -> some View { return self }
     public func navigationSplitViewStyle(_ style: Int) -> some View { return self }
     public func tabViewStyle(_ style: Int) -> some View { return self }
