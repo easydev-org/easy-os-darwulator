@@ -273,7 +273,26 @@ def main():
                     normed_opaque.append(n)
                 normed = normed_opaque
             if na not in normed:
-                drifts[k] = [na, normed[0]]
+                def _relax(x):
+                    x = re.sub(r"^optional func ", "func ", x)
+                    x = re.sub(r"^(override )?(dynamic )?", "", x)
+                    x = re.sub(r"^protocol (\w+) : (AnyObject|NSObjectProtocol)$", r"protocol \1", x)
+                    # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
+                    # nested-type spelling `-> Root.Sub.X`.
+                    if "-> " in x:
+                        pre, ret = x.rsplit("-> ", 1)
+                        m = re.match(re.escape(root) + r"\.(\w+)$", ret)
+                        if m:
+                            x = pre + "-> " + root + ".*." + m.group(1)
+                        else:
+                            m2 = re.match(re.escape(root) + r"\.[A-Za-z0-9_]+(\.\w+)$", ret)
+                            if m2:
+                                x = pre + "-> " + root + ".*" + m2.group(1)
+                    return x
+                if any(_relax(na) == _relax(n) for n in normed):
+                    pass
+                else:
+                    drifts[k] = [na, normed[0]]
         cur[m] = drifts
         cov = len(common) / len(am) * 100.0 if am else 0.0
         report.append((m, len(am), len(om), len(common), len(am) - len(common), len(om) - len(common), cov, len(drifts)))

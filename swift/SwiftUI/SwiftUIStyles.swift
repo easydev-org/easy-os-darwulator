@@ -3389,10 +3389,6 @@ extension Axis {
 // P27.3f: support types for Transferable/drag-drop/paste/command modifiers.
 public typealias UserDefaults = NSUserDefaults
 public typealias UTType = UniformTypeIdentifiers.UTType
-public struct Selector: Hashable, Sendable {
-    public var name: String
-    public init(_ name: String = "") { self.name = name }
-}
 @_exported import UniformTypeIdentifiers
 public struct Predicate<Input> {
     public var format: String

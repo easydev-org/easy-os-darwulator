@@ -1778,3 +1778,16 @@ extension CocoaError.Code {
     public static let xpcConnectionInvalid = CocoaError.Code(rawValue: 4099)
     public static let ubiquityUnavailable = CocoaError.Code(rawValue: 4352)
 }
+
+// ---- NSCoder / Selector (Foundation ABI) ----
+public typealias Selector = OpaquePointer
+
+open class NSCoder: NSObject {
+    public override init() { super.init() }
+    open var allowsKeyedCoding: Bool { return true }
+    open var requiresSecureCoding: Bool { return false }
+    open func encode(_ object: Any?) {}
+    open func encode(_ value: Int, forKey key: String) {}
+    open func decodeObject() -> Any? { return nil }
+    open func decodeObject(forKey key: String) -> Any? { return nil }
+}

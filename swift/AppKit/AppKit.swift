@@ -499,7 +499,7 @@ public typealias NSEventModifierFlags = NSEvent.ModifierFlags
 @objc(NSResponder)
 open class NSResponder: NSObject {
     public var nextResponder: NSResponder? = nil
-    public var acceptsFirstResponder: Bool { return false }
+    open var acceptsFirstResponder: Bool { return false }
     public var isFirstResponder: Bool { return false }
     public override init() { super.init() }
 
@@ -518,9 +518,23 @@ open class NSResponder: NSObject {
         if nextResponder != nil { nextResponder?.keyDown(with: event) } else { NSApplication.sharedApplication().beep() }
     }
     open func keyUp(with event: NSEvent) { nextResponder?.keyUp(with: event) }
+    open func rightMouseDragged(with event: NSEvent) { nextResponder?.rightMouseDragged(with: event) }
+    open func otherMouseDown(with event: NSEvent) { nextResponder?.otherMouseDown(with: event) }
+    open func otherMouseDragged(with event: NSEvent) { nextResponder?.otherMouseDragged(with: event) }
+    open func otherMouseUp(with event: NSEvent) { nextResponder?.otherMouseUp(with: event) }
+    open func cursorUpdate(with event: NSEvent) {}
+    open func magnify(with event: NSEvent) {}
+    open func rotate(with event: NSEvent) {}
+    open func touchesBegan(with event: NSEvent) {}
+    open func touchesMoved(with event: NSEvent) {}
+    open func touchesEnded(with event: NSEvent) {}
+    open func touchesCancelled(with event: NSEvent) {}
+    open func makeTouchBar() -> NSTouchBar? { return nil }
+    open func validRequestor(forSendType sendType: NSPasteboard.PasteboardType?, returnType: NSPasteboard.PasteboardType?) -> Any? { return nil }
+    open func didChangeValue(forKey key: String) {}
     open func flagsChanged(with event: NSEvent) { nextResponder?.flagsChanged(with: event) }
     open func insertText(_ string: Any) {}
-    open func doCommand(by selector: String) {}
+    open func doCommand(by selector: Selector) {}
     open func interpretKeyEvents(_ eventArray: [NSEvent]) {
         for e in eventArray {
             if e.type == .keyDown && !e.characters.isEmpty {
@@ -987,9 +1001,16 @@ open class NSView: NSResponder {
     public var tag: Int = 0
     public var alphaValue: CGFloat = 1
     public var backgroundColor: NSColor? = nil
-    public var isFlipped: Bool = false
+    open var isFlipped: Bool { get { return false } set {} }
     public var toolTip: String? = nil
-    public var identifier: String? = nil
+    open var identifier: NSUserInterfaceItemIdentifier? = nil
+    open var clipsToBounds: Bool = false
+    open var needsPanelToBecomeKey: Bool { return false }
+    open var userInterfaceLayoutDirection: NSUserInterfaceLayoutDirection = .leftToRight
+    open var layerContentsRedrawPolicy: NSView.LayerContentsRedrawPolicy = .duringViewResize
+    open var firstBaselineOffsetFromTop: CGFloat { return 0 }
+    open var lastBaselineOffsetFromBottom: CGFloat { return 0 }
+    open class var requiresConstraintBasedLayout: Bool { return false }
     public var needsDisplay: Bool = false
     public var needsLayout: Bool = false
     public var translatesAutoresizingMaskIntoConstraints: Bool = true
@@ -1008,6 +1029,13 @@ open class NSView: NSResponder {
         set { }
     }
     open override var acceptsFirstResponder: Bool { return false }
+    open func accessibilityRole() -> NSAccessibility.Role? { return _p18RoleRaw().map { NSAccessibility.Role(rawValue: $0) } }
+    open func accessibilitySubrole() -> NSAccessibility.Subrole? { return nil }
+    open func accessibilityHitTest(_ point: NSPoint) -> Any? { return nil }
+    open func isAccessibilityElement() -> Bool { return true }
+    open func accessibilityChildren() -> [Any]? { return nil }
+    open func accessibilityChildrenInNavigationOrder() -> [any NSAccessibilityElementProtocol]? { return nil }
+    open var accessibilityFocusedUIElement: Any? { return nil }
     open override func performKeyEquivalent(with event: NSEvent) -> Bool {
         if let s = superview, s.performKeyEquivalent(with: event) { return true }
         return false
@@ -1036,7 +1064,7 @@ open class NSView: NSResponder {
     public func setFrame(_ r: CGRect) { frame = r; needsLayout = true }
     public func frameValue() -> CGRect { return frame }
     public func setFrameOrigin(_ p: CGPoint) { frame.origin = p }
-    public func setFrameSize(_ s: CGSize) { frame.size = s }
+    open func setFrameSize(_ s: NSSize) { frame.size = s }
     public func setHidden(_ h: Int32) { isHidden = h != 0 }
     public func isHiddenValue() -> Int32 { return isHidden ? 1 : 0 }
     public func setWantsLayer(_ w: Int32) {
@@ -1063,7 +1091,7 @@ open class NSView: NSResponder {
         return CGPoint(x: p.x + frame.origin.x - to.frame.origin.x, y: p.y + frame.origin.y - to.frame.origin.y)
     }
     /// AppKit semantics: `p` is in the receiver's superview coordinates.
-    public func hitTest(_ p: CGPoint) -> NSView? {
+    open func hitTest(_ p: NSPoint) -> NSView? {
         if isHidden { return nil }
         let local = CGPoint(x: p.x - frame.origin.x, y: p.y - frame.origin.y)
         let b = CGRect(origin: .zero, size: frame.size)
@@ -1089,6 +1117,16 @@ open class NSView: NSResponder {
     open func display() {}
     open func viewDidMoveToWindow() {}
     open func viewWillDraw() {}
+    open func viewWillMove(toWindow newWindow: NSWindow?) {}
+    open func viewDidChangeBackingProperties() {}
+    open func viewDidChangeEffectiveAppearance() {}
+    open func didAddSubview(_ subview: NSView) {}
+    open func willRemoveSubview(_ subview: NSView) {}
+    open func prepareForReuse() {}
+    open func updateConstraints() {}
+    open func acceptsFirstMouse(for event: NSEvent?) -> Bool { return false }
+    open func shouldDelayWindowOrdering(for event: NSEvent) -> Bool { return false }
+    open func menu(for event: NSEvent) -> NSMenu? { return nil }
 
     /// Headless render of this view hierarchy into a CGContext.
     open func renderInto(_ ctx: CGContext, origin: CGPoint = .zero) {
@@ -1108,7 +1146,7 @@ open class NSView: NSResponder {
     }
 
     // ---- layout ----
-    open var intrinsicContentSize: CGSize { return CGSize(width: -1, height: -1) }
+    open var intrinsicContentSize: NSSize { return NSSize(width: -1, height: -1) }
     open func invalidateIntrinsicContentSize() { needsLayout = true }
     open func setContentHuggingPriority(_ p: Float, for axis: Int) { contentHuggingPriority = p }
     open func setContentCompressionResistancePriority(_ p: Float, for axis: Int) { contentCompressionResistancePriority = p }

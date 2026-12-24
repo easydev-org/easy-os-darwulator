@@ -1510,14 +1510,93 @@ public struct NSViewControllerRepresentableContext<ViewController: NSViewControl
 }
 
 /// Hosts a SwiftUI view inside AppKit (`NSView` subclass).
-open class NSHostingView<Content: View>: NSView {
+open class NSHostingView<Content: View>: NSView, NSUserInterfaceValidations, NSDraggingSource {
     public var rootView: Content
     private var _renderer: _SwiftUIRenderer?
     private var _node: _VNode?
+    public var sizingOptions: NSHostingSizingOptions = .standardBounds
+    public var safeAreaRegions: SafeAreaRegions = .all
+    public var sceneBridgingOptions: NSHostingSceneBridgingOptions = [.title, .toolbars]
+    public var firstTextLineCenter: CGFloat? = nil
     public required init(rootView: Content) {
         self.rootView = rootView
         super.init(frame: CGRect(x: 0, y: 0, width: 400, height: 300))
     }
+    public required dynamic init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    public override final var isFlipped: Bool { get { return true } set {} }
+    open override dynamic class var requiresConstraintBasedLayout: Bool { return true }
+    open override dynamic var intrinsicContentSize: NSSize {
+        let r = _SwiftUIRenderer(width: frame.size.width > 0 ? frame.size.width : 400, height: frame.size.height > 0 ? frame.size.height : 300)
+        _ = r.render(rootView)
+        return r.rootNode?.frames.last?.size ?? NSSize(width: 10, height: 10)
+    }
+    open override dynamic var firstBaselineOffsetFromTop: CGFloat { return 0 }
+    open override dynamic var lastBaselineOffsetFromBottom: CGFloat { return 0 }
+    open override dynamic var clipsToBounds: Bool { get { return true } set {} }
+    open override dynamic var needsPanelToBecomeKey: Bool { return false }
+    open override dynamic var userInterfaceLayoutDirection: NSUserInterfaceLayoutDirection { get { return .leftToRight } set {} }
+    open override dynamic var layerContentsRedrawPolicy: NSView.LayerContentsRedrawPolicy { get { return .duringViewResize } set {} }
+    open override dynamic var acceptsFirstResponder: Bool { return true }
+    open override dynamic var accessibilityFocusedUIElement: Any? { return nil }
+    open override dynamic func acceptsFirstMouse(for event: NSEvent?) -> Bool { return false }
+    open override dynamic func shouldDelayWindowOrdering(for event: NSEvent) -> Bool { return false }
+    open override dynamic func hitTest(_ point: NSPoint) -> NSView? { return super.hitTest(point) }
+    open override dynamic func setFrameSize(_ newSize: NSSize) { super.setFrameSize(newSize) }
+    open override dynamic func updateConstraints() { super.updateConstraints() }
+    open override dynamic func prepareForReuse() {}
+    open override dynamic func viewWillMove(toWindow newWindow: NSWindow?) { super.viewWillMove(toWindow: newWindow) }
+    open override dynamic func viewDidMoveToWindow() { super.viewDidMoveToWindow() }
+    open override dynamic func viewDidChangeBackingProperties() {}
+    open override dynamic func viewDidChangeEffectiveAppearance() {}
+    open override dynamic func didChangeValue(forKey key: String) { super.didChangeValue(forKey: key) }
+    open override dynamic func didAddSubview(_ subview: NSView) { super.didAddSubview(subview) }
+    open override dynamic func willRemoveSubview(_ subview: NSView) { super.willRemoveSubview(subview) }
+    open override dynamic func mouseDown(with nsEvent: NSEvent) { super.mouseDown(with: nsEvent) }
+    open override dynamic func mouseDragged(with nsEvent: NSEvent) { super.mouseDragged(with: nsEvent) }
+    open override dynamic func mouseUp(with nsEvent: NSEvent) { super.mouseUp(with: nsEvent) }
+    open override dynamic func rightMouseDown(with nsEvent: NSEvent) { super.rightMouseDown(with: nsEvent) }
+    open override dynamic func rightMouseDragged(with nsEvent: NSEvent) { super.rightMouseDragged(with: nsEvent) }
+    open override dynamic func rightMouseUp(with nsEvent: NSEvent) { super.rightMouseUp(with: nsEvent) }
+    open override dynamic func otherMouseDown(with nsEvent: NSEvent) { super.otherMouseDown(with: nsEvent) }
+    open override dynamic func otherMouseDragged(with nsEvent: NSEvent) { super.otherMouseDragged(with: nsEvent) }
+    open override dynamic func otherMouseUp(with nsEvent: NSEvent) { super.otherMouseUp(with: nsEvent) }
+    open override dynamic func mouseEntered(with nsEvent: NSEvent) { super.mouseEntered(with: nsEvent) }
+    open override dynamic func mouseMoved(with nsEvent: NSEvent) { super.mouseMoved(with: nsEvent) }
+    open override dynamic func mouseExited(with nsEvent: NSEvent) { super.mouseExited(with: nsEvent) }
+    open override dynamic func cursorUpdate(with event: NSEvent) { super.cursorUpdate(with: event) }
+    open override dynamic func scrollWheel(with nsEvent: NSEvent) { super.scrollWheel(with: nsEvent) }
+    open override dynamic func magnify(with nsEvent: NSEvent) { super.magnify(with: nsEvent) }
+    open override dynamic func rotate(with nsEvent: NSEvent) { super.rotate(with: nsEvent) }
+    open override dynamic func touchesBegan(with nsEvent: NSEvent) { super.touchesBegan(with: nsEvent) }
+    open override dynamic func touchesMoved(with nsEvent: NSEvent) { super.touchesMoved(with: nsEvent) }
+    open override dynamic func touchesEnded(with nsEvent: NSEvent) { super.touchesEnded(with: nsEvent) }
+    open override dynamic func touchesCancelled(with nsEvent: NSEvent) { super.touchesCancelled(with: nsEvent) }
+    open override dynamic func menu(for event: NSEvent) -> NSMenu? { return super.menu(for: event) }
+    open override dynamic func performKeyEquivalent(with nsEvent: NSEvent) -> Bool { return super.performKeyEquivalent(with: nsEvent) }
+    open override dynamic func keyDown(with event: NSEvent) { super.keyDown(with: event) }
+    open override dynamic func keyUp(with event: NSEvent) { super.keyUp(with: event) }
+    open override dynamic func insertText(_ insertString: Any) { super.insertText(insertString) }
+    open override dynamic func doCommand(by selector: Selector) {}
+    open override dynamic func responds(to selector: Selector!) -> Bool { return super.responds(to: selector) }
+    open override dynamic func forwardingTarget(for selector: Selector!) -> Any? { return nil }
+    open override dynamic func validRequestor(forSendType sendType: NSPasteboard.PasteboardType?, returnType: NSPasteboard.PasteboardType?) -> Any? { return super.validRequestor(forSendType: sendType, returnType: returnType) }
+    open override dynamic func makeTouchBar() -> NSTouchBar? { return nil }
+    open override dynamic func accessibilityChildren() -> [Any]? { return nil }
+    open override dynamic func accessibilityChildrenInNavigationOrder() -> [any NSAccessibilityElementProtocol]? { return nil }
+    open override dynamic func isAccessibilityElement() -> Bool { return true }
+    open override dynamic func accessibilityRole() -> NSAccessibility.Role? { return .group }
+    open override dynamic func accessibilitySubrole() -> NSAccessibility.Subrole? { return nil }
+    open override dynamic func accessibilityHitTest(_ point: NSPoint) -> Any? { return self }
+    public func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool { return true }
+    public func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation { return .every }
+    public func draggingSession(_ session: NSDraggingSession, willBeginAt screenPoint: NSPoint) {}
+    public func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation) {}
+    public func measureAction(action: () -> Void) -> Double { let t = Date(); action(); return Date().timeIntervalSince(t) }
+    public func measureRender(interval: Double = 1.0 / 60.0) -> Double { return interval }
+    public func measureRenders(duration: Double) -> [Double] { return [] }
+    public func measureRenders(seconds: Double) -> [Double] { return [] }
+    public func viewForIdentifier<V: View, I: Hashable>(_ identifier: I, _ type: V.Type = V.self) -> V? { return nil }
+    public func stateForIdentifier<I: Hashable, S, V: View>(_ id: I, type stateType: S.Type = S.self, in viewType: V.Type = V.self) -> Binding<S>? { return nil }
     public func _renderHosted(width: CGFloat, height: CGFloat) -> CGContext {
         let r = _SwiftUIRenderer(width: width, height: height)
         _renderer = r
@@ -1545,11 +1624,22 @@ open class NSHostingView<Content: View>: NSView {
 /// Hosts a SwiftUI view inside AppKit view-controller hierarchies.
 open class NSHostingController<Content: View>: NSViewController {
     public var rootView: Content
+    public var sizingOptions: NSHostingSizingOptions = .standardBounds
+    public var safeAreaRegions: SafeAreaRegions = .all
+    public var sceneBridgingOptions: NSHostingSceneBridgingOptions = [.title, .toolbars]
     public init(rootView: Content) {
         self.rootView = rootView
         super.init()
         self.view = NSHostingView(rootView: rootView)
     }
+    public init?(coder: NSCoder, rootView: Content) {
+        self.rootView = rootView
+        super.init()
+        self.view = NSHostingView(rootView: rootView)
+    }
+    public required dynamic init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    open override dynamic var identifier: NSUserInterfaceItemIdentifier? { get { return super.identifier } set { super.identifier = newValue } }
+    open override dynamic var preferredContentSize: NSSize { get { return super.preferredContentSize } set { super.preferredContentSize = newValue } }
     public func sizeThatFits(in size: CGSize) -> CGSize {
         let r = _SwiftUIRenderer(width: size.width, height: size.height)
         _ = r.render(rootView)

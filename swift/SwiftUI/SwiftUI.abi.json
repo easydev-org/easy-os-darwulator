@@ -26023,9 +26023,9 @@
               },
               {
                 "kind": "TypeNominal",
-                "name": "Selector",
-                "printedName": "SwiftUI.Selector",
-                "usr": "s:7SwiftUI8SelectorV"
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
               },
               {
                 "kind": "TypeNominal",
@@ -26055,8 +26055,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:7SwiftUI4ViewPAAE9onCommand_7performQrAA8SelectorV_yycSgtF",
-            "mangledName": "$s7SwiftUI4ViewPAAE9onCommand_7performQrAA8SelectorV_yycSgtF",
+            "usr": "s:7SwiftUI4ViewPAAE9onCommand_7performQrs13OpaquePointerV_yycSgtF",
+            "mangledName": "$s7SwiftUI4ViewPAAE9onCommand_7performQrs13OpaquePointerV_yycSgtF",
             "moduleName": "SwiftUI",
             "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
             "sugared_genericSig": "<Self where Self : SwiftUI.View>",
@@ -305569,273 +305569,6 @@
         ]
       },
       {
-        "kind": "TypeDecl",
-        "name": "Selector",
-        "printedName": "Selector",
-        "children": [
-          {
-            "kind": "Var",
-            "name": "name",
-            "printedName": "name",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:7SwiftUI8SelectorV4nameSSvp",
-            "mangledName": "$s7SwiftUI8SelectorV4nameSSvp",
-            "moduleName": "SwiftUI",
-            "declAttributes": [
-              "HasStorage",
-              "AccessControl"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:7SwiftUI8SelectorV4nameSSvg",
-                "mangledName": "$s7SwiftUI8SelectorV4nameSSvg",
-                "moduleName": "SwiftUI",
-                "implicit": true,
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:7SwiftUI8SelectorV4nameSSvs",
-                "mangledName": "$s7SwiftUI8SelectorV4nameSSvs",
-                "moduleName": "SwiftUI",
-                "implicit": true,
-                "accessorKind": "set"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Modify",
-                "printedName": "Modify()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:7SwiftUI8SelectorV4nameSSvM",
-                "mangledName": "$s7SwiftUI8SelectorV4nameSSvM",
-                "moduleName": "SwiftUI",
-                "implicit": true,
-                "accessorKind": "_modify"
-              }
-            ]
-          },
-          {
-            "kind": "Constructor",
-            "name": "init",
-            "printedName": "init(_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Selector",
-                "printedName": "SwiftUI.Selector",
-                "usr": "s:7SwiftUI8SelectorV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "hasDefaultArg": true,
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Constructor",
-            "usr": "s:7SwiftUI8SelectorVyACSScfc",
-            "mangledName": "$s7SwiftUI8SelectorVyACSScfc",
-            "moduleName": "SwiftUI",
-            "declAttributes": [
-              "AccessControl"
-            ],
-            "init_kind": "Designated"
-          },
-          {
-            "kind": "Var",
-            "name": "hashValue",
-            "printedName": "hashValue",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:7SwiftUI8SelectorV9hashValueSivp",
-            "mangledName": "$s7SwiftUI8SelectorV9hashValueSivp",
-            "moduleName": "SwiftUI",
-            "implicit": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:7SwiftUI8SelectorV9hashValueSivg",
-                "mangledName": "$s7SwiftUI8SelectorV9hashValueSivg",
-                "moduleName": "SwiftUI",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Function",
-            "name": "hash",
-            "printedName": "hash(into:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Hasher",
-                "printedName": "Swift.Hasher",
-                "paramValueOwnership": "InOut",
-                "usr": "s:s6HasherV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI8SelectorV4hash4intoys6HasherVz_tF",
-            "mangledName": "$s7SwiftUI8SelectorV4hash4intoys6HasherVz_tF",
-            "moduleName": "SwiftUI",
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Selector",
-                "printedName": "SwiftUI.Selector",
-                "usr": "s:7SwiftUI8SelectorV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Selector",
-                "printedName": "SwiftUI.Selector",
-                "usr": "s:7SwiftUI8SelectorV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI8SelectorV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI8SelectorV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          }
-        ],
-        "declKind": "Struct",
-        "usr": "s:7SwiftUI8SelectorV",
-        "mangledName": "$s7SwiftUI8SelectorV",
-        "moduleName": "SwiftUI",
-        "declAttributes": [
-          "AccessControl"
-        ],
-        "conformances": [
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Hashable",
-            "printedName": "Hashable",
-            "usr": "s:SH",
-            "mangledName": "$sSH"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Sendable",
-            "printedName": "Sendable",
-            "usr": "s:s8SendableP",
-            "mangledName": "$ss8SendableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Equatable",
-            "printedName": "Equatable",
-            "usr": "s:SQ",
-            "mangledName": "$sSQ"
-          },
-          {
-            "kind": "Conformance",
-            "name": "SendableMetatype",
-            "printedName": "SendableMetatype",
-            "usr": "s:s16SendableMetatypeP",
-            "mangledName": "$ss16SendableMetatypeP"
-          }
-        ]
-      },
-      {
         "kind": "Import",
         "name": "UniformTypeIdentifiers",
         "printedName": "UniformTypeIdentifiers",
@@ -383479,6 +383212,398 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "sizingOptions",
+            "printedName": "sizingOptions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSHostingSizingOptions",
+                "printedName": "SwiftUI.NSHostingSizingOptions",
+                "usr": "s:7SwiftUI22NSHostingSizingOptionsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0Vvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0Vvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSizingOptions",
+                    "printedName": "SwiftUI.NSHostingSizingOptions",
+                    "usr": "s:7SwiftUI22NSHostingSizingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0Vvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0Vvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSizingOptions",
+                    "printedName": "SwiftUI.NSHostingSizingOptions",
+                    "usr": "s:7SwiftUI22NSHostingSizingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0Vvs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0Vvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0VvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0VvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "safeAreaRegions",
+            "printedName": "safeAreaRegions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SafeAreaRegions",
+                "printedName": "SwiftUI.SafeAreaRegions",
+                "usr": "s:7SwiftUI15SafeAreaRegionsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0Vvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0Vvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SafeAreaRegions",
+                    "printedName": "SwiftUI.SafeAreaRegions",
+                    "usr": "s:7SwiftUI15SafeAreaRegionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0Vvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0Vvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SafeAreaRegions",
+                    "printedName": "SwiftUI.SafeAreaRegions",
+                    "usr": "s:7SwiftUI15SafeAreaRegionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0Vvs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0Vvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0VvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0VvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sceneBridgingOptions",
+            "printedName": "sceneBridgingOptions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSHostingSceneBridgingOptions",
+                "printedName": "SwiftUI.NSHostingSceneBridgingOptions",
+                "usr": "s:7SwiftUI29NSHostingSceneBridgingOptionsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0Vvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0Vvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSceneBridgingOptions",
+                    "printedName": "SwiftUI.NSHostingSceneBridgingOptions",
+                    "usr": "s:7SwiftUI29NSHostingSceneBridgingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0Vvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0Vvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSceneBridgingOptions",
+                    "printedName": "SwiftUI.NSHostingSceneBridgingOptions",
+                    "usr": "s:7SwiftUI29NSHostingSceneBridgingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0Vvs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0Vvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0VvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0VvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "firstTextLineCenter",
+            "printedName": "firstTextLineCenter",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:12CoreGraphics7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:12CoreGraphics7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:12CoreGraphics7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init(rootView:)",
@@ -383513,6 +383638,2904 @@
               "AccessControl"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SwiftUI.NSHostingView<τ_0_0>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingView",
+                    "printedName": "SwiftUI.NSHostingView<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:7SwiftUI13NSHostingViewC"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI13NSHostingViewC5coderACyxGSg10Foundation7NSCoderC_tcfc",
+            "mangledName": "$s7SwiftUI13NSHostingViewC5coderACyxGSg10Foundation7NSCoderC_tcfc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "Dynamic",
+              "Required",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "isFlipped",
+            "printedName": "isFlipped",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC9isFlippedSbvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC9isFlippedSbvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "declAttributes": [
+              "Final",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC9isFlippedSbvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC9isFlippedSbvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC9isFlippedSbvs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC9isFlippedSbvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC9isFlippedSbvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC9isFlippedSbvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "requiresConstraintBasedLayout",
+            "printedName": "requiresConstraintBasedLayout",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC29requiresConstraintBasedLayoutSbvpZ",
+            "mangledName": "$s7SwiftUI13NSHostingViewC29requiresConstraintBasedLayoutSbvpZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC29requiresConstraintBasedLayoutSbvgZ",
+                "mangledName": "$s7SwiftUI13NSHostingViewC29requiresConstraintBasedLayoutSbvgZ",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "static": true,
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "intrinsicContentSize",
+            "printedName": "intrinsicContentSize",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreGraphics.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC20intrinsicContentSizeSo6CGSizeVvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC20intrinsicContentSizeSo6CGSizeVvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGSize",
+                    "printedName": "CoreGraphics.CGSize",
+                    "usr": "c:@S@CGSize"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC20intrinsicContentSizeSo6CGSizeVvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC20intrinsicContentSizeSo6CGSizeVvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "firstBaselineOffsetFromTop",
+            "printedName": "firstBaselineOffsetFromTop",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:12CoreGraphics7CGFloatV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC26firstBaselineOffsetFromTop12CoreGraphics7CGFloatVvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC26firstBaselineOffsetFromTop12CoreGraphics7CGFloatVvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:12CoreGraphics7CGFloatV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC26firstBaselineOffsetFromTop12CoreGraphics7CGFloatVvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC26firstBaselineOffsetFromTop12CoreGraphics7CGFloatVvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lastBaselineOffsetFromBottom",
+            "printedName": "lastBaselineOffsetFromBottom",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:12CoreGraphics7CGFloatV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC28lastBaselineOffsetFromBottom12CoreGraphics7CGFloatVvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC28lastBaselineOffsetFromBottom12CoreGraphics7CGFloatVvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:12CoreGraphics7CGFloatV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC28lastBaselineOffsetFromBottom12CoreGraphics7CGFloatVvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC28lastBaselineOffsetFromBottom12CoreGraphics7CGFloatVvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "clipsToBounds",
+            "printedName": "clipsToBounds",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC13clipsToBoundsSbvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC13clipsToBoundsSbvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC13clipsToBoundsSbvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC13clipsToBoundsSbvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC13clipsToBoundsSbvs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC13clipsToBoundsSbvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC13clipsToBoundsSbvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC13clipsToBoundsSbvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "implicit": true,
+                "isOpen": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "needsPanelToBecomeKey",
+            "printedName": "needsPanelToBecomeKey",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC21needsPanelToBecomeKeySbvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC21needsPanelToBecomeKeySbvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC21needsPanelToBecomeKeySbvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC21needsPanelToBecomeKeySbvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "userInterfaceLayoutDirection",
+            "printedName": "userInterfaceLayoutDirection",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSUserInterfaceLayoutDirection",
+                "printedName": "AppKit.NSUserInterfaceLayoutDirection",
+                "usr": "s:6AppKit30NSUserInterfaceLayoutDirectionO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0Ovp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0Ovp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSUserInterfaceLayoutDirection",
+                    "printedName": "AppKit.NSUserInterfaceLayoutDirection",
+                    "usr": "s:6AppKit30NSUserInterfaceLayoutDirectionO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0Ovg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0Ovg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSUserInterfaceLayoutDirection",
+                    "printedName": "AppKit.NSUserInterfaceLayoutDirection",
+                    "usr": "s:6AppKit30NSUserInterfaceLayoutDirectionO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0Ovs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0Ovs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0OvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0OvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "implicit": true,
+                "isOpen": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "layerContentsRedrawPolicy",
+            "printedName": "layerContentsRedrawPolicy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LayerContentsRedrawPolicy",
+                "printedName": "AppKit.NSView.LayerContentsRedrawPolicy",
+                "usr": "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0Ovp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0Ovp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LayerContentsRedrawPolicy",
+                    "printedName": "AppKit.NSView.LayerContentsRedrawPolicy",
+                    "usr": "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0Ovg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0Ovg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LayerContentsRedrawPolicy",
+                    "printedName": "AppKit.NSView.LayerContentsRedrawPolicy",
+                    "usr": "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0Ovs",
+                "mangledName": "$s7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0Ovs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0OvM",
+                "mangledName": "$s7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0OvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "implicit": true,
+                "isOpen": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "acceptsFirstResponder",
+            "printedName": "acceptsFirstResponder",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC21acceptsFirstResponderSbvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC21acceptsFirstResponderSbvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC21acceptsFirstResponderSbvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC21acceptsFirstResponderSbvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "accessibilityFocusedUIElement",
+            "printedName": "accessibilityFocusedUIElement",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Any?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI13NSHostingViewC29accessibilityFocusedUIElementypSgvp",
+            "mangledName": "$s7SwiftUI13NSHostingViewC29accessibilityFocusedUIElementypSgvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Any?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI13NSHostingViewC29accessibilityFocusedUIElementypSgvg",
+                "mangledName": "$s7SwiftUI13NSHostingViewC29accessibilityFocusedUIElementypSgvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "acceptsFirstMouse",
+            "printedName": "acceptsFirstMouse(for:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSEvent?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSEvent",
+                    "printedName": "AppKit.NSEvent",
+                    "usr": "c:@M@AppKit@objc(cs)NSEvent"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC17acceptsFirstMouse3forSb6AppKit7NSEventCSg_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC17acceptsFirstMouse3forSb6AppKit7NSEventCSg_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "shouldDelayWindowOrdering",
+            "printedName": "shouldDelayWindowOrdering(for:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC25shouldDelayWindowOrdering3forSb6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC25shouldDelayWindowOrdering3forSb6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hitTest",
+            "printedName": "hitTest(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSView?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSView",
+                    "printedName": "AppKit.NSView",
+                    "usr": "c:@M@AppKit@objc(cs)NSView"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGPoint",
+                "printedName": "CoreGraphics.CGPoint",
+                "usr": "c:@S@CGPoint"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC7hitTesty6AppKit6NSViewCSgSo7CGPointVF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC7hitTesty6AppKit6NSViewCSgSo7CGPointVF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setFrameSize",
+            "printedName": "setFrameSize(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreGraphics.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12setFrameSizeyySo6CGSizeVF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12setFrameSizeyySo6CGSizeVF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "updateConstraints",
+            "printedName": "updateConstraints()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC17updateConstraintsyyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC17updateConstraintsyyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "prepareForReuse",
+            "printedName": "prepareForReuse()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC15prepareForReuseyyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC15prepareForReuseyyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "viewWillMove",
+            "printedName": "viewWillMove(toWindow:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSWindow?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSWindow",
+                    "printedName": "AppKit.NSWindow",
+                    "usr": "c:@M@AppKit@objc(cs)NSWindow"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12viewWillMove8toWindowy6AppKit8NSWindowCSg_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12viewWillMove8toWindowy6AppKit8NSWindowCSg_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "viewDidMoveToWindow",
+            "printedName": "viewDidMoveToWindow()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC19viewDidMoveToWindowyyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC19viewDidMoveToWindowyyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "viewDidChangeBackingProperties",
+            "printedName": "viewDidChangeBackingProperties()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC30viewDidChangeBackingPropertiesyyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC30viewDidChangeBackingPropertiesyyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "viewDidChangeEffectiveAppearance",
+            "printedName": "viewDidChangeEffectiveAppearance()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC32viewDidChangeEffectiveAppearanceyyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC32viewDidChangeEffectiveAppearanceyyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didChangeValue",
+            "printedName": "didChangeValue(forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC14didChangeValue6forKeyySS_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC14didChangeValue6forKeyySS_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didAddSubview",
+            "printedName": "didAddSubview(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSView",
+                "printedName": "AppKit.NSView",
+                "usr": "c:@M@AppKit@objc(cs)NSView"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC13didAddSubviewyy6AppKit6NSViewCF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC13didAddSubviewyy6AppKit6NSViewCF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "willRemoveSubview",
+            "printedName": "willRemoveSubview(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSView",
+                "printedName": "AppKit.NSView",
+                "usr": "c:@M@AppKit@objc(cs)NSView"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC17willRemoveSubviewyy6AppKit6NSViewCF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC17willRemoveSubviewyy6AppKit6NSViewCF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "mouseDown",
+            "printedName": "mouseDown(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC9mouseDown4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC9mouseDown4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "mouseDragged",
+            "printedName": "mouseDragged(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12mouseDragged4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12mouseDragged4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "mouseUp",
+            "printedName": "mouseUp(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC7mouseUp4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC7mouseUp4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "rightMouseDown",
+            "printedName": "rightMouseDown(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC14rightMouseDown4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC14rightMouseDown4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "rightMouseDragged",
+            "printedName": "rightMouseDragged(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC17rightMouseDragged4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC17rightMouseDragged4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "rightMouseUp",
+            "printedName": "rightMouseUp(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12rightMouseUp4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12rightMouseUp4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "otherMouseDown",
+            "printedName": "otherMouseDown(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC14otherMouseDown4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC14otherMouseDown4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "otherMouseDragged",
+            "printedName": "otherMouseDragged(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC17otherMouseDragged4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC17otherMouseDragged4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "otherMouseUp",
+            "printedName": "otherMouseUp(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12otherMouseUp4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12otherMouseUp4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "mouseEntered",
+            "printedName": "mouseEntered(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12mouseEntered4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12mouseEntered4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "mouseMoved",
+            "printedName": "mouseMoved(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC10mouseMoved4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC10mouseMoved4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "mouseExited",
+            "printedName": "mouseExited(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC11mouseExited4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC11mouseExited4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "cursorUpdate",
+            "printedName": "cursorUpdate(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12cursorUpdate4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12cursorUpdate4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "scrollWheel",
+            "printedName": "scrollWheel(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC11scrollWheel4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC11scrollWheel4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "magnify",
+            "printedName": "magnify(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC7magnify4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC7magnify4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "rotate",
+            "printedName": "rotate(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC6rotate4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC6rotate4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "touchesBegan",
+            "printedName": "touchesBegan(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12touchesBegan4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12touchesBegan4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "touchesMoved",
+            "printedName": "touchesMoved(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12touchesMoved4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12touchesMoved4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "touchesEnded",
+            "printedName": "touchesEnded(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12touchesEnded4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12touchesEnded4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "touchesCancelled",
+            "printedName": "touchesCancelled(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC16touchesCancelled4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC16touchesCancelled4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "menu",
+            "printedName": "menu(for:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSMenu?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSMenu",
+                    "printedName": "AppKit.NSMenu",
+                    "usr": "c:@M@AppKit@objc(cs)NSMenu"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC4menu3for6AppKit6NSMenuCSgAF7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC4menu3for6AppKit6NSMenuCSgAF7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "performKeyEquivalent",
+            "printedName": "performKeyEquivalent(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC20performKeyEquivalent4withSb6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC20performKeyEquivalent4withSb6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "keyDown",
+            "printedName": "keyDown(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC7keyDown4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC7keyDown4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "keyUp",
+            "printedName": "keyUp(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSEvent",
+                "printedName": "AppKit.NSEvent",
+                "usr": "c:@M@AppKit@objc(cs)NSEvent"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC5keyUp4withy6AppKit7NSEventC_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC5keyUp4withy6AppKit7NSEventC_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "insertText",
+            "printedName": "insertText(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC10insertTextyyypF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC10insertTextyyypF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "doCommand",
+            "printedName": "doCommand(by:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC9doCommand2byys13OpaquePointerV_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC9doCommand2byys13OpaquePointerV_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "responds",
+            "printedName": "responds(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ImplicitlyUnwrappedOptional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC8responds2toSbs13OpaquePointerVSg_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC8responds2toSbs13OpaquePointerVSg_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "objc_name": "respondsToSelector:",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "forwardingTarget",
+            "printedName": "forwardingTarget(for:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Any?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ImplicitlyUnwrappedOptional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC16forwardingTarget3forypSgs13OpaquePointerVSg_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC16forwardingTarget3forypSgs13OpaquePointerVSg_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "objc_name": "forwardingTargetForSelector:",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "validRequestor",
+            "printedName": "validRequestor(forSendType:returnType:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Any?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSPasteboard.PasteboardType?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PasteboardType",
+                    "printedName": "AppKit.NSPasteboard.PasteboardType",
+                    "usr": "s:6AppKit12NSPasteboardC14PasteboardTypeV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSPasteboard.PasteboardType?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PasteboardType",
+                    "printedName": "AppKit.NSPasteboard.PasteboardType",
+                    "usr": "s:6AppKit12NSPasteboardC14PasteboardTypeV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC14validRequestor11forSendType06returnI0ypSg6AppKit12NSPasteboardC010PasteboardI0VSg_AMtF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC14validRequestor11forSendType06returnI0ypSg6AppKit12NSPasteboardC010PasteboardI0VSg_AMtF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "makeTouchBar",
+            "printedName": "makeTouchBar()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSTouchBar?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSTouchBar",
+                    "printedName": "AppKit.NSTouchBar",
+                    "usr": "c:@M@AppKit@objc(cs)NSTouchBar"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC12makeTouchBar6AppKit07NSTouchG0CSgyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC12makeTouchBar6AppKit07NSTouchG0CSgyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "accessibilityChildren",
+            "printedName": "accessibilityChildren()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC21accessibilityChildrenSayypGSgyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC21accessibilityChildrenSayypGSgyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "accessibilityChildrenInNavigationOrder",
+            "printedName": "accessibilityChildrenInNavigationOrder()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[any AppKit.NSAccessibilityElementProtocol]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[any AppKit.NSAccessibilityElementProtocol]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSAccessibilityElementProtocol",
+                        "printedName": "any AppKit.NSAccessibilityElementProtocol",
+                        "usr": "s:6AppKit30NSAccessibilityElementProtocolP"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC38accessibilityChildrenInNavigationOrderSay6AppKit30NSAccessibilityElementProtocol_pGSgyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC38accessibilityChildrenInNavigationOrderSay6AppKit30NSAccessibilityElementProtocol_pGSgyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "isAccessibilityElement",
+            "printedName": "isAccessibilityElement()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC22isAccessibilityElementSbyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC22isAccessibilityElementSbyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "accessibilityRole",
+            "printedName": "accessibilityRole()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSAccessibility.Role?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Role",
+                    "printedName": "AppKit.NSAccessibility.Role",
+                    "usr": "s:6AppKit15NSAccessibilityV4RoleV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC17accessibilityRole6AppKit15NSAccessibilityV0F0VSgyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC17accessibilityRole6AppKit15NSAccessibilityV0F0VSgyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "accessibilitySubrole",
+            "printedName": "accessibilitySubrole()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSAccessibility.Subrole?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Subrole",
+                    "printedName": "AppKit.NSAccessibility.Subrole",
+                    "usr": "s:6AppKit15NSAccessibilityV7SubroleV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC20accessibilitySubrole6AppKit15NSAccessibilityV0F0VSgyF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC20accessibilitySubrole6AppKit15NSAccessibilityV0F0VSgyF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "accessibilityHitTest",
+            "printedName": "accessibilityHitTest(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Any?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGPoint",
+                "printedName": "CoreGraphics.CGPoint",
+                "usr": "c:@S@CGPoint"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC20accessibilityHitTestyypSgSo7CGPointVF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC20accessibilityHitTestyypSgSo7CGPointVF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "validateUserInterfaceItem",
+            "printedName": "validateUserInterfaceItem(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSValidatedUserInterfaceItem",
+                "printedName": "any AppKit.NSValidatedUserInterfaceItem",
+                "usr": "s:6AppKit28NSValidatedUserInterfaceItemP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC25validateUserInterfaceItemySb6AppKit011NSValidatedfgH0_pF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC25validateUserInterfaceItemySb6AppKit011NSValidatedfgH0_pF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "draggingSession",
+            "printedName": "draggingSession(_:sourceOperationMaskFor:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDragOperation",
+                "printedName": "AppKit.NSDragOperation",
+                "usr": "s:6AppKit15NSDragOperationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDraggingSession",
+                "printedName": "AppKit.NSDraggingSession",
+                "usr": "c:@M@AppKit@objc(cs)NSDraggingSession"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDraggingContext",
+                "printedName": "AppKit.NSDraggingContext",
+                "usr": "s:6AppKit17NSDraggingContextO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC15draggingSession_22sourceOperationMaskFor6AppKit06NSDragH0VAF010NSDraggingF0C_AF0N7ContextOtF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC15draggingSession_22sourceOperationMaskFor6AppKit06NSDragH0VAF010NSDraggingF0C_AF0N7ContextOtF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "draggingSession",
+            "printedName": "draggingSession(_:willBeginAt:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDraggingSession",
+                "printedName": "AppKit.NSDraggingSession",
+                "usr": "c:@M@AppKit@objc(cs)NSDraggingSession"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGPoint",
+                "printedName": "CoreGraphics.CGPoint",
+                "usr": "c:@S@CGPoint"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC15draggingSession_11willBeginAty6AppKit010NSDraggingF0C_So7CGPointVtF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC15draggingSession_11willBeginAty6AppKit010NSDraggingF0C_So7CGPointVtF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "draggingSession",
+            "printedName": "draggingSession(_:endedAt:operation:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDraggingSession",
+                "printedName": "AppKit.NSDraggingSession",
+                "usr": "c:@M@AppKit@objc(cs)NSDraggingSession"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGPoint",
+                "printedName": "CoreGraphics.CGPoint",
+                "usr": "c:@S@CGPoint"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDragOperation",
+                "printedName": "AppKit.NSDragOperation",
+                "usr": "s:6AppKit15NSDragOperationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC15draggingSession_7endedAt9operationy6AppKit010NSDraggingF0C_So7CGPointVAG15NSDragOperationVtF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC15draggingSession_7endedAt9operationy6AppKit010NSDraggingF0C_So7CGPointVAG15NSDragOperationVtF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "measureAction",
+            "printedName": "measureAction(action:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC13measureAction6actionSdyyXE_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC13measureAction6actionSdyyXE_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "measureRender",
+            "printedName": "measureRender(interval:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "hasDefaultArg": true,
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC13measureRender8intervalS2d_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC13measureRender8intervalS2d_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "measureRenders",
+            "printedName": "measureRenders(duration:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.Double]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC14measureRenders8durationSaySdGSd_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC14measureRenders8durationSaySdGSd_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "measureRenders",
+            "printedName": "measureRenders(seconds:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.Double]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC14measureRenders7secondsSaySdGSd_tF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC14measureRenders7secondsSaySdGSd_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "viewForIdentifier",
+            "printedName": "viewForIdentifier(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_1_0?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "hasDefaultArg": true
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC17viewForIdentifieryqd__Sgqd_0__qd__mtAA0D0Rd__SHRd_0_r0_lF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC17viewForIdentifieryqd__Sgqd_0__qd__mtAA0D0Rd__SHRd_0_r0_lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_0_0 : SwiftUI.View, τ_1_0 : SwiftUI.View, τ_1_1 : Swift.Hashable>",
+            "sugared_genericSig": "<Content, V, I where Content : SwiftUI.View, V : SwiftUI.View, I : Swift.Hashable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "stateForIdentifier",
+            "printedName": "stateForIdentifier(_:type:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SwiftUI.Binding<τ_1_1>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Binding",
+                    "printedName": "SwiftUI.Binding<τ_1_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_1"
+                      }
+                    ],
+                    "usr": "s:7SwiftUI7BindingV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_1.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_1"
+                  }
+                ],
+                "hasDefaultArg": true
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_2.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_2"
+                  }
+                ],
+                "hasDefaultArg": true
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13NSHostingViewC18stateForIdentifier_4type2inAA7BindingVyqd_0_GSgqd___qd_0_mqd_1_mtSHRd__AA0D0Rd_1_r1_lF",
+            "mangledName": "$s7SwiftUI13NSHostingViewC18stateForIdentifier_4type2inAA7BindingVyqd_0_GSgqd___qd_0_mqd_1_mtSHRd__AA0D0Rd_1_r1_lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1, τ_1_2 where τ_0_0 : SwiftUI.View, τ_1_0 : Swift.Hashable, τ_1_2 : SwiftUI.View>",
+            "sugared_genericSig": "<Content, I, S, V where Content : SwiftUI.View, I : Swift.Hashable, V : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -383700,6 +386723,27 @@
         "conformances": [
           {
             "kind": "Conformance",
+            "name": "NSUserInterfaceValidations",
+            "printedName": "NSUserInterfaceValidations",
+            "usr": "s:6AppKit26NSUserInterfaceValidationsP",
+            "mangledName": "$s6AppKit26NSUserInterfaceValidationsP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "NSDraggingSource",
+            "printedName": "NSDraggingSource",
+            "usr": "s:6AppKit16NSDraggingSourceP",
+            "mangledName": "$s6AppKit16NSDraggingSourceP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "s:10Foundation16NSObjectProtocolP",
+            "mangledName": "$s10Foundation16NSObjectProtocolP"
+          },
+          {
+            "kind": "Conformance",
             "name": "Copyable",
             "printedName": "Copyable",
             "usr": "s:s8CopyableP",
@@ -383808,6 +386852,282 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "sizingOptions",
+            "printedName": "sizingOptions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSHostingSizingOptions",
+                "printedName": "SwiftUI.NSHostingSizingOptions",
+                "usr": "s:7SwiftUI22NSHostingSizingOptionsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0Vvp",
+            "mangledName": "$s7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0Vvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSizingOptions",
+                    "printedName": "SwiftUI.NSHostingSizingOptions",
+                    "usr": "s:7SwiftUI22NSHostingSizingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0Vvg",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0Vvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSizingOptions",
+                    "printedName": "SwiftUI.NSHostingSizingOptions",
+                    "usr": "s:7SwiftUI22NSHostingSizingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0Vvs",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0Vvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0VvM",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0VvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "safeAreaRegions",
+            "printedName": "safeAreaRegions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SafeAreaRegions",
+                "printedName": "SwiftUI.SafeAreaRegions",
+                "usr": "s:7SwiftUI15SafeAreaRegionsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0Vvp",
+            "mangledName": "$s7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0Vvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SafeAreaRegions",
+                    "printedName": "SwiftUI.SafeAreaRegions",
+                    "usr": "s:7SwiftUI15SafeAreaRegionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0Vvg",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0Vvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SafeAreaRegions",
+                    "printedName": "SwiftUI.SafeAreaRegions",
+                    "usr": "s:7SwiftUI15SafeAreaRegionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0Vvs",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0Vvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0VvM",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0VvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sceneBridgingOptions",
+            "printedName": "sceneBridgingOptions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSHostingSceneBridgingOptions",
+                "printedName": "SwiftUI.NSHostingSceneBridgingOptions",
+                "usr": "s:7SwiftUI29NSHostingSceneBridgingOptionsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0Vvp",
+            "mangledName": "$s7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0Vvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSceneBridgingOptions",
+                    "printedName": "SwiftUI.NSHostingSceneBridgingOptions",
+                    "usr": "s:7SwiftUI29NSHostingSceneBridgingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0Vvg",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0Vvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingSceneBridgingOptions",
+                    "printedName": "SwiftUI.NSHostingSceneBridgingOptions",
+                    "usr": "s:7SwiftUI29NSHostingSceneBridgingOptionsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0Vvs",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0Vvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0VvM",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0VvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init(rootView:)",
@@ -383841,6 +387161,331 @@
               "AccessControl"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:rootView:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SwiftUI.NSHostingController<τ_0_0>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingController",
+                    "printedName": "SwiftUI.NSHostingController<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:7SwiftUI19NSHostingControllerC"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI19NSHostingControllerC5coder8rootViewACyxGSg10Foundation7NSCoderC_xtcfc",
+            "mangledName": "$s7SwiftUI19NSHostingControllerC5coder8rootViewACyxGSg10Foundation7NSCoderC_xtcfc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SwiftUI.NSHostingController<τ_0_0>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSHostingController",
+                    "printedName": "SwiftUI.NSHostingController<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:7SwiftUI19NSHostingControllerC"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI19NSHostingControllerC5coderACyxGSg10Foundation7NSCoderC_tcfc",
+            "mangledName": "$s7SwiftUI19NSHostingControllerC5coderACyxGSg10Foundation7NSCoderC_tcfc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+            "declAttributes": [
+              "Dynamic",
+              "Required",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "identifier",
+            "printedName": "identifier",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AppKit.NSUserInterfaceItemIdentifier?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSUserInterfaceItemIdentifier",
+                    "printedName": "AppKit.NSUserInterfaceItemIdentifier",
+                    "usr": "s:6AppKit29NSUserInterfaceItemIdentifierV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvp",
+            "mangledName": "$s7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "AppKit.NSUserInterfaceItemIdentifier?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSUserInterfaceItemIdentifier",
+                        "printedName": "AppKit.NSUserInterfaceItemIdentifier",
+                        "usr": "s:6AppKit29NSUserInterfaceItemIdentifierV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvg",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "AppKit.NSUserInterfaceItemIdentifier?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSUserInterfaceItemIdentifier",
+                        "printedName": "AppKit.NSUserInterfaceItemIdentifier",
+                        "usr": "s:6AppKit29NSUserInterfaceItemIdentifierV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvs",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvM",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "implicit": true,
+                "isOpen": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "preferredContentSize",
+            "printedName": "preferredContentSize",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreGraphics.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvp",
+            "mangledName": "$s7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvp",
+            "moduleName": "SwiftUI",
+            "overriding": true,
+            "isOpen": true,
+            "declAttributes": [
+              "Dynamic",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGSize",
+                    "printedName": "CoreGraphics.CGSize",
+                    "usr": "c:@S@CGSize"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvg",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGSize",
+                    "printedName": "CoreGraphics.CGSize",
+                    "usr": "c:@S@CGSize"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvs",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "isOpen": true,
+                "declAttributes": [
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvM",
+                "mangledName": "$s7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+                "sugared_genericSig": "<Content where Content : SwiftUI.View>",
+                "overriding": true,
+                "implicit": true,
+                "isOpen": true,
+                "accessorKind": "_modify"
+              }
+            ]
           },
           {
             "kind": "Function",
@@ -458987,392 +462632,385 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 172921,
-      "length": 2,
-      "value": "\"\""
-    },
-    {
-      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "StringLiteral",
-      "offset": 173087,
+      "offset": 172954,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 175544,
+      "offset": 175411,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 175584,
+      "offset": 175451,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 176305,
+      "offset": 176172,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 176331,
+      "offset": 176198,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 182211,
+      "offset": 182078,
       "length": 4,
       "value": "0.55"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 182243,
+      "offset": 182110,
       "length": 5,
       "value": "0.825"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 182274,
+      "offset": 182141,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 183362,
+      "offset": 183229,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 183432,
+      "offset": 183299,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 183795,
+      "offset": 183662,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 183875,
+      "offset": 183742,
       "length": 2,
       "value": "21"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 183956,
+      "offset": 183823,
       "length": 2,
       "value": "22"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184029,
+      "offset": 183896,
       "length": 2,
       "value": "23"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184103,
+      "offset": 183970,
       "length": 2,
       "value": "24"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184332,
+      "offset": 184199,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184401,
+      "offset": 184268,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184463,
+      "offset": 184330,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184532,
+      "offset": 184399,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184629,
+      "offset": 184496,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184735,
+      "offset": 184602,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 184915,
+      "offset": 184782,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 185087,
+      "offset": 184954,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 185178,
+      "offset": 185045,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 185578,
+      "offset": 185445,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 185583,
+      "offset": 185450,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 185664,
+      "offset": 185531,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 185669,
+      "offset": 185536,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 185753,
+      "offset": 185620,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 185919,
+      "offset": 185786,
       "length": 10,
       "value": "\"explicit\""
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 187319,
+      "offset": 187186,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 187618,
+      "offset": 187485,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 187791,
+      "offset": 187658,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 188169,
+      "offset": 188036,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 188174,
+      "offset": 188041,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189203,
+      "offset": 189070,
       "length": 2,
       "value": "15"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189427,
+      "offset": 189294,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189546,
+      "offset": 189413,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189640,
+      "offset": 189507,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190850,
+      "offset": 190717,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190854,
+      "offset": 190721,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 191459,
+      "offset": 191326,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 191463,
+      "offset": 191330,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 192027,
+      "offset": 191894,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 192031,
+      "offset": 191898,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 192569,
+      "offset": 192436,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 192573,
+      "offset": 192440,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 193070,
+      "offset": 192937,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 193074,
+      "offset": 192941,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 193571,
+      "offset": 193438,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 193575,
+      "offset": 193442,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194371,
+      "offset": 194238,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194375,
+      "offset": 194242,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194745,
+      "offset": 194612,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194749,
+      "offset": 194616,
       "length": 1,
       "value": "1"
     },
@@ -460320,6 +463958,20 @@
       "offset": 77482,
       "length": 11,
       "value": "\"automatic\""
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIV2.swift",
+      "kind": "FloatLiteral",
+      "offset": 89207,
+      "length": 3,
+      "value": "1.0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIV2.swift",
+      "kind": "FloatLiteral",
+      "offset": 89213,
+      "length": 4,
+      "value": "60.0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIValue.swift",

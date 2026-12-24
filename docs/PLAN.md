@@ -3147,3 +3147,39 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   SwiftUICore 过滤合成成员后的实际缺口 **0**；SwiftUI 剩余实际缺口 82 项（72 项 `NSHostingView`/`NSHostingController` AppKit override、
   5 项 `$` 投影、5 项 `TableRowBody` opaque 别名）；conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、
   ABI 基线 14,203 符号。
+
+## P27.3z+15 — NSHostingView/NSHostingController AppKit override 全量 + AppKit 支持类型（实际缺口 82 → 10）
+
+- 新增 `swift/AppKit/AppKitP27.swift`：`NSUserInterfaceItemIdentifier`（RawRepresentable/Hashable/ExpressibleByStringLiteral）、
+  `NSUserInterfaceLayoutDirection`、`NSDragOperation`（OptionSet）、`NSDraggingContext`、`NSAccessibility`（`Role`/`Subrole`，
+  含 AX 常量）、`NSAccessibilityElementProtocol`、`NSValidatedUserInterfaceItem`、`NSUserInterfaceValidations`、
+  `NSTouchBar`/`NSTouchBarItem`（`Identifier`/`Priority`）/`NSTouchBarDelegate`/`NSTouchBarProvider`、`NSView.LayerContentsRedrawPolicy`。
+- Foundation：新增 `NSCoder`、`Selector = OpaquePointer`、`NSObject.forwardingTarget(for:)`/`didChangeValue(forKey:)`（NSObject.h 同步）；
+  `NSPasteboard.PasteboardType` 嵌套结构（`NSPasteboardType` 为 typealias）；`NSDraggingSource` 改为 Apple 形状
+  （`NSObjectProtocol`、`NSDraggingContext`/`NSDragOperation`、`willBeginAt`/`movedTo`/`endedAt`/`ignoreModifierKeys`）。
+- AppKit 基类开放：`NSResponder.acceptsFirstResponder` + `rightMouseDragged/otherMouse*/cursorUpdate/magnify/rotate/touches*/makeTouchBar/
+  validRequestor/didChangeValue`；`NSView` 的 `isFlipped`/`identifier: NSUserInterfaceItemIdentifier?`/`clipsToBounds`/
+  `needsPanelToBecomeKey`/`userInterfaceLayoutDirection`/`layerContentsRedrawPolicy`/`firstBaselineOffsetFromTop`/
+  `lastBaselineOffsetFromBottom`/`requiresConstraintBasedLayout`/`setFrameSize(_:)`/`hitTest(_:)`/`viewWillMove(toWindow:)`/
+  `viewDidChangeBackingProperties`/`viewDidChangeEffectiveAppearance`/`didAddSubview`/`willRemoveSubview`/`prepareForReuse`/
+  `updateConstraints`/`acceptsFirstMouse`/`shouldDelayWindowOrdering`/`menu(for:)`/`accessibilityRole`/`accessibilitySubrole`/
+  `accessibilityHitTest`/`isAccessibilityElement`/`accessibilityChildren`/`accessibilityChildrenInNavigationOrder`/
+  `accessibilityFocusedUIElement`；`NSViewController` 的 `identifier`/`preferredContentSize`。
+- `NSHostingView` 实现 72 项 override：`isFlipped`（`override final`）、`requiresConstraintBasedLayout`（`class var`）、
+  `intrinsicContentSize`/`firstBaselineOffsetFromTop`/`lastBaselineOffsetFromBottom`/`clipsToBounds`/`needsPanelToBecomeKey`/
+  `userInterfaceLayoutDirection`/`layerContentsRedrawPolicy`/`acceptsFirstResponder`/`accessibilityFocusedUIElement`、
+  全部鼠标/键盘/触摸/手势事件 override（`mouseDown/mouseDragged/mouseUp/rightMouse*/otherMouse*/mouseMoved/mouseEntered/mouseExited/
+  cursorUpdate/scrollWheel/magnify/rotate/touches*/menu(for:)/performKeyEquivalent/keyDown/keyUp/insertText/doCommand/responds(to:)/forwardingTarget/
+  validRequestor/makeTouchBar/acceptsFirstMouse/shouldDelayWindowOrdering/hitTest/setFrameSize/updateConstraints/prepareForReuse/
+  viewWillMove/viewDidMoveToWindow/viewDidChangeBackingProperties/viewDidChangeEffectiveAppearance/didChangeValue/didAddSubview/willRemoveSubview`）、
+  `accessibilityChildren/accessibilityChildrenInNavigationOrder/isAccessibilityElement/accessibilityRole/accessibilitySubrole/accessibilityHitTest`、
+  `NSUserInterfaceValidations.validateUserInterfaceItem`、`NSDraggingSource.draggingSession` 三版、`sizingOptions`/`safeAreaRegions`/
+  `sceneBridgingOptions`/`firstTextLineCenter`、`measureAction/measureRender/measureRenders`、`viewForIdentifier/stateForIdentifier`、
+  `required dynamic init?(coder:)`。
+- `NSHostingController`：`identifier`/`preferredContentSize` override、`sizingOptions`/`safeAreaRegions`/`sceneBridgingOptions`、
+  `init?(coder:rootView:)`、`required dynamic init?(coder:)`。
+- conformance 归一化：比较侧等价（`optional func`、`override`/`dynamic` 前缀、`protocol X : AnyObject`、`-> Root.X` vs `-> Root.Sub.X`），
+  不污染全局基线（修复后 Combine/Foundation/AppKit 既有基线保持 0 new drift）。
+- 结果：**SwiftUI 覆盖率 96.6% → 96.7%**（common 57,651 → 57,733），SwiftUICore 96.8%（common 9,587）；
+  SwiftUI 过滤合成成员后的实际缺口 **82 → 10**（仅剩 5 项 `$` 投影属性 + 5 项 `TableRowBody` opaque 别名）；
+  conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 14,622 符号。

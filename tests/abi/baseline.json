@@ -813,6 +813,40 @@
     "init()"
    ]
   },
+  "c:@M@AppKit@objc(cs)NSTouchBar": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class NSTouchBar",
+   "title": [
+    "NSTouchBar"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTouchBar(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTouchBar",
+    "init()"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTouchBarItem": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class NSTouchBarItem",
+   "title": [
+    "NSTouchBarItem"
+   ]
+  },
+  "c:@M@AppKit@objc(cs)NSTouchBarItem(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSTouchBarItem",
+    "init()"
+   ]
+  },
   "c:@M@AppKit@objc(cs)NSTrackingArea": {
    "access": "open",
    "kind": "swift.class",
@@ -1577,6 +1611,132 @@
     "textColor"
    ]
   },
+  "s:6AppKit10NSTouchBarC025isAutomaticCustomizeTouchD15MenuItemEnabledSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var isAutomaticCustomizeTouchBarMenuItemEnabled: Bool { get set }",
+   "title": [
+    "NSTouchBar",
+    "isAutomaticCustomizeTouchBarMenuItemEnabled"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC13templateItemsShyAA0cD4ItemCGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var templateItems: Set<NSTouchBarItem>",
+   "title": [
+    "NSTouchBar",
+    "templateItems"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC15itemIdentifiersSayAA0cD4ItemC10IdentifierVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var itemIdentifiers: [NSTouchBarItem.Identifier]",
+   "title": [
+    "NSTouchBar",
+    "itemIdentifiers"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC22defaultItemIdentifiersSayAA0cdF0C10IdentifierVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var defaultItemIdentifiers: [NSTouchBarItem.Identifier]",
+   "title": [
+    "NSTouchBar",
+    "defaultItemIdentifiers"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC23CustomizationIdentifiera": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CustomizationIdentifier = String",
+   "title": [
+    "NSTouchBar",
+    "CustomizationIdentifier"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC23customizationIdentifierSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customizationIdentifier: NSTouchBar.CustomizationIdentifier?",
+   "title": [
+    "NSTouchBar",
+    "customizationIdentifier"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC23principalItemIdentifierAA0cdF0C0G0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var principalItemIdentifier: NSTouchBarItem.Identifier?",
+   "title": [
+    "NSTouchBar",
+    "principalItemIdentifier"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC34escapeKeyReplacementItemIdentifierAA0cdH0C0I0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var escapeKeyReplacementItemIdentifier: NSTouchBarItem.Identifier?",
+   "title": [
+    "NSTouchBar",
+    "escapeKeyReplacementItemIdentifier"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC35customizationAllowedItemIdentifiersSayAA0cdG0C10IdentifierVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customizationAllowedItemIdentifiers: [NSTouchBarItem.Identifier]",
+   "title": [
+    "NSTouchBar",
+    "customizationAllowedItemIdentifiers"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC36customizationRequiredItemIdentifiersSayAA0cdG0C10IdentifierVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customizationRequiredItemIdentifiers: [NSTouchBarItem.Identifier]",
+   "title": [
+    "NSTouchBar",
+    "customizationRequiredItemIdentifiers"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC4item13forIdentifierAA0cD4ItemCSgAG0G0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func item(forIdentifier identifier: NSTouchBarItem.Identifier) -> NSTouchBarItem?",
+   "title": [
+    "NSTouchBar",
+    "item(forIdentifier:)"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(coder: NSCoder)",
+   "title": [
+    "NSTouchBar",
+    "init(coder:)"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC8delegateAA0cD8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "weak var delegate: (any NSTouchBarDelegate)?",
+   "title": [
+    "NSTouchBar",
+    "delegate"
+   ]
+  },
+  "s:6AppKit10NSTouchBarC9isVisibleSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isVisible: Bool",
+   "title": [
+    "NSTouchBar",
+    "isVisible"
+   ]
+  },
   "s:6AppKit11NSEventTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -1746,6 +1906,15 @@
     "scrollWheel(with:)"
    ]
   },
+  "s:6AppKit11NSResponderC12cursorUpdate4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func cursorUpdate(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "cursorUpdate(with:)"
+   ]
+  },
   "s:6AppKit11NSResponderC12flagsChanged4withyAA7NSEventC_tF": {
    "access": "open",
    "kind": "swift.method",
@@ -1753,6 +1922,15 @@
    "title": [
     "NSResponder",
     "flagsChanged(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC12makeTouchBarAA07NSTouchF0CSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func makeTouchBar() -> NSTouchBar?",
+   "title": [
+    "NSResponder",
+    "makeTouchBar()"
    ]
   },
   "s:6AppKit11NSResponderC12mouseDragged4withyAA7NSEventC_tF": {
@@ -1773,6 +1951,15 @@
     "mouseEntered(with:)"
    ]
   },
+  "s:6AppKit11NSResponderC12otherMouseUp4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func otherMouseUp(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "otherMouseUp(with:)"
+   ]
+  },
   "s:6AppKit11NSResponderC12rightMouseUp4withyAA7NSEventC_tF": {
    "access": "open",
    "kind": "swift.method",
@@ -1780,6 +1967,33 @@
    "title": [
     "NSResponder",
     "rightMouseUp(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC12touchesBegan4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func touchesBegan(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "touchesBegan(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC12touchesEnded4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func touchesEnded(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "touchesEnded(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC12touchesMoved4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func touchesMoved(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "touchesMoved(with:)"
    ]
   },
   "s:6AppKit11NSResponderC12tryToPerform_4withSbSS_ypSgtF": {
@@ -1800,6 +2014,24 @@
     "nextResponder"
    ]
   },
+  "s:6AppKit11NSResponderC14didChangeValue6forKeyySS_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func didChangeValue(forKey key: String)",
+   "title": [
+    "NSResponder",
+    "didChangeValue(forKey:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC14otherMouseDown4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func otherMouseDown(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "otherMouseDown(with:)"
+   ]
+  },
   "s:6AppKit11NSResponderC14rightMouseDown4withyAA7NSEventC_tF": {
    "access": "open",
    "kind": "swift.method",
@@ -1807,6 +2039,15 @@
    "title": [
     "NSResponder",
     "rightMouseDown(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC14validRequestor11forSendType06returnH0ypSgAA12NSPasteboardC010PasteboardH0VSg_ALtF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func validRequestor(forSendType sendType: NSPasteboard.PasteboardType?, returnType: NSPasteboard.PasteboardType?) -> Any?",
+   "title": [
+    "NSResponder",
+    "validRequestor(forSendType:returnType:)"
    ]
   },
   "s:6AppKit11NSResponderC15cancelOperationyyypSgF": {
@@ -1825,6 +2066,33 @@
    "title": [
     "NSResponder",
     "isFirstResponder"
+   ]
+  },
+  "s:6AppKit11NSResponderC16touchesCancelled4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func touchesCancelled(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "touchesCancelled(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC17otherMouseDragged4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func otherMouseDragged(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "otherMouseDragged(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC17rightMouseDragged4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func rightMouseDragged(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "rightMouseDragged(with:)"
    ]
   },
   "s:6AppKit11NSResponderC18interpretKeyEventsyySayAA7NSEventCGF": {
@@ -1864,7 +2132,7 @@
    ]
   },
   "s:6AppKit11NSResponderC21acceptsFirstResponderSbvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
    "sig": "var acceptsFirstResponder: Bool { get }",
    "title": [
@@ -1881,6 +2149,15 @@
     "keyUp(with:)"
    ]
   },
+  "s:6AppKit11NSResponderC6rotate4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func rotate(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "rotate(with:)"
+   ]
+  },
   "s:6AppKit11NSResponderC7keyDown4withyAA7NSEventC_tF": {
    "access": "open",
    "kind": "swift.method",
@@ -1888,6 +2165,15 @@
    "title": [
     "NSResponder",
     "keyDown(with:)"
+   ]
+  },
+  "s:6AppKit11NSResponderC7magnify4withyAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func magnify(with event: NSEvent)",
+   "title": [
+    "NSResponder",
+    "magnify(with:)"
    ]
   },
   "s:6AppKit11NSResponderC7mouseUp4withyAA7NSEventC_tF": {
@@ -1899,10 +2185,10 @@
     "mouseUp(with:)"
    ]
   },
-  "s:6AppKit11NSResponderC9doCommand2byySS_tF": {
+  "s:6AppKit11NSResponderC9doCommand2byys13OpaquePointerV_tF": {
    "access": "open",
    "kind": "swift.method",
-   "sig": "func doCommand(by selector: String)",
+   "sig": "func doCommand(by selector: Selector)",
    "title": [
     "NSResponder",
     "doCommand(by:)"
@@ -3621,7 +3907,7 @@
     "readObjects(forClasses:options:)"
    ]
   },
-  "s:6AppKit12NSPasteboardC12declareTypes_5ownerSiSayAA0C4TypeVG_yXlSgtF": {
+  "s:6AppKit12NSPasteboardC12declareTypes_5ownerSiSayAC14PasteboardTypeVG_yXlSgtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult func declareTypes(_ newTypes: [NSPasteboardType], owner: AnyObject?) -> Int",
@@ -3630,7 +3916,7 @@
     "declareTypes(_:owner:)"
    ]
   },
-  "s:6AppKit12NSPasteboardC12propertyList7forTypeypSgAA0cG0V_tF": {
+  "s:6AppKit12NSPasteboardC12propertyList7forTypeypSgAC010PasteboardG0V_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func propertyList(forType dataType: NSPasteboardType) -> Any?",
@@ -3675,6 +3961,145 @@
     "numberOfItems()"
    ]
   },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV21multipleTextSelectionAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let multipleTextSelection: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "multipleTextSelection"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV22findPanelSearchOptionsAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let findPanelSearchOptions: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "findPanelSearchOptions"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV3URLAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let URL: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "URL"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV3pngAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let png: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "png"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV3rtfAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let rtf: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "rtf"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV4htmlAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let html: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "html"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV4tiffAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let tiff: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "tiff"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV5colorAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let color: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "color"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV6stringAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let string: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "string"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV7fileURLAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileURL: NSPasteboard.PasteboardType",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "fileURL"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV8rawValueAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC14PasteboardTypeVyAESScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ raw: String)",
+   "title": [
+    "NSPasteboard",
+    "PasteboardType",
+    "init(_:)"
+   ]
+  },
   "s:6AppKit12NSPasteboardC15pasteboardItemsSayAA0C4ItemCGSgyF": {
    "access": "public",
    "kind": "swift.method",
@@ -3693,7 +4118,7 @@
     "releaseGlobally()"
    ]
   },
-  "s:6AppKit12NSPasteboardC15setPropertyList_7forTypeSbyp_AA0cH0VtF": {
+  "s:6AppKit12NSPasteboardC15setPropertyList_7forTypeSbyp_AC010PasteboardH0VtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult func setPropertyList(_ plist: Any, forType dataType: NSPasteboardType) -> Bool",
@@ -3720,7 +4145,7 @@
     "pasteboardWithUniqueName()"
    ]
   },
-  "s:6AppKit12NSPasteboardC4data7forType10Foundation4DataVSgAA0cF0V_tF": {
+  "s:6AppKit12NSPasteboardC4data7forType10Foundation4DataVSgAC010PasteboardF0V_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func data(forType dataType: NSPasteboardType) -> Data?",
@@ -3783,7 +4208,7 @@
     "ruler"
    ]
   },
-  "s:6AppKit12NSPasteboardC5typesSayAA0C4TypeVGvp": {
+  "s:6AppKit12NSPasteboardC5typesSayAC14PasteboardTypeVGvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var types: [NSPasteboardType]",
@@ -3792,7 +4217,7 @@
     "types"
    ]
   },
-  "s:6AppKit12NSPasteboardC6string7forTypeSSSgAA0cF0V_tF": {
+  "s:6AppKit12NSPasteboardC6string7forTypeSSSgAC010PasteboardF0V_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func string(forType dataType: NSPasteboardType) -> String?",
@@ -3810,7 +4235,7 @@
     "general"
    ]
   },
-  "s:6AppKit12NSPasteboardC7setData_7forTypeSb10Foundation0E0V_AA0cG0VtF": {
+  "s:6AppKit12NSPasteboardC7setData_7forTypeSb10Foundation0E0V_AC010PasteboardG0VtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult func setData(_ data: Data, forType dataType: NSPasteboardType) -> Bool",
@@ -3819,7 +4244,7 @@
     "setData(_:forType:)"
    ]
   },
-  "s:6AppKit12NSPasteboardC8addTypes_5ownerSiSayAA0C4TypeVG_yXlSgtF": {
+  "s:6AppKit12NSPasteboardC8addTypes_5ownerSiSayAC14PasteboardTypeVG_yXlSgtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func addTypes(_ newTypes: [NSPasteboardType], owner: AnyObject?) -> Int",
@@ -3828,7 +4253,7 @@
     "addTypes(_:owner:)"
    ]
   },
-  "s:6AppKit12NSPasteboardC9setString_7forTypeSbSS_AA0cG0VtF": {
+  "s:6AppKit12NSPasteboardC9setString_7forTypeSbSS_AC010PasteboardG0VtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult func setString(_ string: String, forType dataType: NSPasteboardType) -> Bool",
@@ -5648,6 +6073,464 @@
     "isSelected"
    ]
   },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV10textFormatAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textFormat: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "textFormat"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV13candidateListAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let candidateList: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "candidateList"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV13flexibleSpaceAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let flexibleSpace: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "flexibleSpace"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV13textAlignmentAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textAlignment: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "textAlignment"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV15characterPickerAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let characterPicker: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "characterPicker"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV15fixedSpaceLargeAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fixedSpaceLarge: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "fixedSpaceLarge"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV15fixedSpaceSmallAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fixedSpaceSmall: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "fixedSpaceSmall"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV15otherItemsProxyAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let otherItemsProxy: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "otherItemsProxy"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV15textColorPickerAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textColorPicker: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "textColorPicker"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NSTouchBarItem.Identifier, b: NSTouchBarItem.Identifier) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV8rawValueAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV8textListAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textList: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "textList"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "hashValue"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierV9textStyleAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textStyle: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "textStyle"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10IdentifierVyAESScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ rawValue: String)",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "init(_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10identifierA2C10IdentifierV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(identifier: NSTouchBarItem.Identifier)",
+   "title": [
+    "NSTouchBarItem",
+    "init(identifier:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC10identifierAC10IdentifierVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identifier: NSTouchBarItem.Identifier",
+   "title": [
+    "NSTouchBarItem",
+    "identifier"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC14viewControllerAA06NSViewG0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var viewController: NSViewController?",
+   "title": [
+    "NSTouchBarItem",
+    "viewController"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC18customizationLabelSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customizationLabel: String",
+   "title": [
+    "NSTouchBarItem",
+    "customizationLabel"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC18visibilityPriorityAC0G0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var visibilityPriority: NSTouchBarItem.Priority",
+   "title": [
+    "NSTouchBarItem",
+    "visibilityPriority"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NSTouchBarItem, b: NSTouchBarItem) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSTouchBarItem",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC4viewAA6NSViewCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var view: NSView?",
+   "title": [
+    "NSTouchBarItem",
+    "view"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(coder: NSCoder)",
+   "title": [
+    "NSTouchBarItem",
+    "init(coder:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Priority",
+   "title": [
+    "NSTouchBarItem",
+    "Priority"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV1loiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (lhs: NSTouchBarItem.Priority, rhs: NSTouchBarItem.Priority) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "<(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV1poiyAESf_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + (lhs: NSTouchBarItem.Priority.RawValue, rhs: NSTouchBarItem.Priority) -> NSTouchBarItem.Priority",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "+(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV1soiySfAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func - (lhs: NSTouchBarItem.Priority, rhs: NSTouchBarItem.Priority) -> NSTouchBarItem.Priority.RawValue",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "-(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NSTouchBarItem.Priority, b: NSTouchBarItem.Priority) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV2peoiyyAEz_SftFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += (lhs: inout NSTouchBarItem.Priority, rhs: NSTouchBarItem.Priority.RawValue)",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "+=(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV2seoiyyAEz_SftFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func -= (lhs: inout NSTouchBarItem.Priority, rhs: NSTouchBarItem.Priority.RawValue)",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "-=(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV3lowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let low: NSTouchBarItem.Priority",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "low"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV3zzloiySnyAEGAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: NSTouchBarItem.Priority, maximum: NSTouchBarItem.Priority) -> Range<NSTouchBarItem.Priority>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "..<(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV3zzlopys16PartialRangeUpToVyAEGAEFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: NSTouchBarItem.Priority) -> PartialRangeUpTo<NSTouchBarItem.Priority>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "..<(_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV3zzzoiySNyAEGAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: NSTouchBarItem.Priority, maximum: NSTouchBarItem.Priority) -> ClosedRange<NSTouchBarItem.Priority>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "...(_:_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV3zzzopys16PartialRangeFromVyAEGAEFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: NSTouchBarItem.Priority) -> PartialRangeFrom<NSTouchBarItem.Priority>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "...(_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV4highAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let high: NSTouchBarItem.Priority",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "high"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV6normalAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let normal: NSTouchBarItem.Priority",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "normal"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV8rawValueAESf_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Float)",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV8rawValueSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Float",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "hashValue"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC8PriorityVyAESfcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ rawValue: Float)",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "init(_:)"
+   ]
+  },
+  "s:6AppKit14NSTouchBarItemC9isVisibleSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isVisible: Bool",
+   "title": [
+    "NSTouchBarItem",
+    "isVisible"
+   ]
+  },
   "s:6AppKit14NSTrackingAreaC4rect7options5owner8userInfoACSo6CGRectV_AA0cD7OptionsVyXlSgSDySSypGSgtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -5699,6 +6582,1206 @@
    "sig": "typealias NSWindowButton = NSWindow.ButtonKind",
    "title": [
     "NSWindowButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NSAccessibility",
+   "title": [
+    "NSAccessibility"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Role",
+   "title": [
+    "NSAccessibility",
+    "Role"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV04pageD0AEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let pageRole: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "pageRole"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10layoutAreaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let layoutArea: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "layoutArea"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10layoutItemAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let layoutItem: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "layoutItem"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10menuButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let menuButton: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "menuButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10radioGroupAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let radioGroup: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "radioGroup"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10scrollAreaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let scrollArea: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "scrollArea"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10splitGroupAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let splitGroup: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "splitGroup"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10staticTextAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let staticText: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "staticText"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV10systemWideAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let systemWide: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "systemWide"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV11applicationAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let application: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "application"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "description"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV11incrementorAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let incrementor: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "incrementor"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV11popUpButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let popUpButton: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "popUpButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV11radioButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let radioButton: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "radioButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV11rulerMarkerAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let rulerMarker: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "rulerMarker"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV13stringLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringLiteral value: String)",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "init(stringLiteral:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV14valueIndicatorAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let valueIndicator: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "valueIndicator"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV17progressIndicatorAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let progressIndicator: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "progressIndicator"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV18relevanceIndicatorAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let relevanceIndicator: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "relevanceIndicator"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NSAccessibility.Role, b: NSAccessibility.Role) -> Bool",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV3rowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let row: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "row"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV4gridAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let grid: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "grid"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV4linkAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let link: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "link"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV4listAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let list: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "list"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV4menuAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let menu: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "menu"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV5groupAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let group: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "group"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV5imageAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let image: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "image"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV5matteAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let matte: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "matte"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV5rulerAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let ruler: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "ruler"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV5sheetAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let sheet: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "sheet"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV5tableAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let table: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "table"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV6buttonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let button: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "button"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV6columnAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let column: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "column"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV6drawerAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let drawer: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "drawer"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV6handleAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let handle: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "handle"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV6sliderAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let slider: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "slider"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV6windowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let window: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "window"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7browserAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let browser: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "browser"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7dividerAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let divider: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "divider"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7headingAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let heading: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "heading"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7helpTagAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let helpTag: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "helpTag"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7menuBarAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let menuBar: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "menuBar"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7outlineAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let outline: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "outline"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7popoverAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let popover: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "popover"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7toolbarAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let toolbar: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "toolbar"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV7unknownAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let unknown: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "unknown"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8checkBoxAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let checkBox: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "checkBox"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8comboBoxAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let comboBox: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "comboBox"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8dockItemAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dockItem: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "dockItem"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8growAreaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let growArea: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "growArea"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8menuItemAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let menuItem: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "menuItem"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8rawValueAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8splitterAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let splitter: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "splitter"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8tabGroupAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let tabGroup: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "tabGroup"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV8textAreaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textArea: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "textArea"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV9colorWellAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let colorWell: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "colorWell"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV9dateFieldAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dateField: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "dateField"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "hashValue"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV9scrollBarAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let scrollBar: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "scrollBar"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV9textFieldAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textField: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "textField"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV9timeFieldAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let timeField: NSAccessibility.Role",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "timeField"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleVyAESScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ rawValue: String)",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "init(_:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV011sectionListD0AEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let sectionListSubrole: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "sectionListSubrole"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV014collectionListD0AEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let collectionListSubrole: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "collectionListSubrole"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV09tabButtonD0AEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let tabButtonSubrole: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "tabButtonSubrole"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV10outlineRowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let outlineRow: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "outlineRow"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV10sortButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let sortButton: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "sortButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV10zoomButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let zoomButton: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "zoomButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV11closeButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let closeButton: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "closeButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV11contentListAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let contentList: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "contentList"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "description"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV11searchFieldAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let searchField: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "searchField"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV12systemDialogAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let systemDialog: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "systemDialog"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV13decrementPageAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let decrementPage: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "decrementPage"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV13incrementPageAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let incrementPage: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "incrementPage"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV13stringLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringLiteral value: String)",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "init(stringLiteral:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV13toolbarButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let toolbarButton: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "toolbarButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV14decrementArrowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let decrementArrow: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "decrementArrow"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV14definitionListAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let definitionList: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "definitionList"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV14floatingWindowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let floatingWindow: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "floatingWindow"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV14incrementArrowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let incrementArrow: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "incrementArrow"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV14minimizeButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let minimizeButton: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "minimizeButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV14standardWindowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let standardWindow: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "standardWindow"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV14textAttachmentAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textAttachment: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "textAttachment"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV15descriptionListAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let descriptionList: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "descriptionList"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV15ratingIndicatorAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let ratingIndicator: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "ratingIndicator"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV15secureTextFieldAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let secureTextField: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "secureTextField"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV16fullScreenButtonAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fullScreenButton: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "fullScreenButton"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV20systemFloatingWindowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let systemFloatingWindow: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "systemFloatingWindow"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NSAccessibility.Subrole, b: NSAccessibility.Subrole) -> Bool",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV6dialogAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dialog: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "dialog"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV6switchAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let `switch`: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "switch"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV6toggleAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let toggle: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "toggle"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV7unknownAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let unknown: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "unknown"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV8rawValueAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV8tableRowAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let tableRow: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "tableRow"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV8textLinkAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let textLink: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "textLink"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV8timelineAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let timeline: NSAccessibility.Subrole",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "timeline"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "hashValue"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV7SubroleVyAESScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ rawValue: String)",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "init(_:)"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NSDragOperation",
+   "title": [
+    "NSDragOperation"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV12all_ObsoleteACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let all_Obsolete: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "all_Obsolete"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV3allACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let all: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "all"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV4copyACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let copy: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "copy"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSDragOperation",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV4linkACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let link: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "link"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV4moveACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let move: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "move"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV5everyACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let every: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "every"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV6deleteACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let delete: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "delete"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV7genericACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let generic: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "generic"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV7privateACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let `private`: NSDragOperation",
+   "title": [
+    "NSDragOperation",
+    "private"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "NSDragOperation",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "NSDragOperation",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit15NSDragOperationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSDragOperation",
+    "hashValue"
+   ]
+  },
+  "s:6AppKit15NSDragOperationVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSDragOperation",
+    "init()"
    ]
   },
   "s:6AppKit15NSSplitViewItemC011sidebarWithD10ControlleryAcA06NSViewH0CFZ": {
@@ -6126,45 +8209,99 @@
   "s:6AppKit16NSDraggingSourceP": {
    "access": "public",
    "kind": "swift.protocol",
-   "sig": "protocol NSDraggingSource : AnyObject",
+   "sig": "protocol NSDraggingSource : NSObjectProtocol",
    "title": [
     "NSDraggingSource"
    ]
   },
-  "s:6AppKit16NSDraggingSourceP15draggingSession_22sourceOperationMaskForSiAA0cF0C_SitF": {
+  "s:6AppKit16NSDraggingSourceP15draggingSession_11willBeginAtyAA0cF0C_So7CGPointVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: Int) -> Int",
+   "sig": "func draggingSession(_ session: NSDraggingSession, willBeginAt screenPoint: NSPoint)",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:willBeginAt:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourceP15draggingSession_22sourceOperationMaskForAA06NSDragH0VAA0cF0C_AA0C7ContextOtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation",
    "title": [
     "NSDraggingSource",
     "draggingSession(_:sourceOperationMaskFor:)"
    ]
   },
-  "s:6AppKit16NSDraggingSourceP15draggingSession_7endedAt9operationyAA0cF0C_So7CGPointVSitF": {
+  "s:6AppKit16NSDraggingSourceP15draggingSession_7endedAt9operationyAA0cF0C_So7CGPointVAA15NSDragOperationVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: CGPoint, operation: Int)",
+   "sig": "func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation)",
    "title": [
     "NSDraggingSource",
     "draggingSession(_:endedAt:operation:)"
    ]
   },
-  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_22sourceOperationMaskForSiAA0cF0C_SitF": {
+  "s:6AppKit16NSDraggingSourceP15draggingSession_7movedToyAA0cF0C_So7CGPointVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: Int) -> Int",
+   "sig": "func draggingSession(_ session: NSDraggingSession, movedTo screenPoint: NSPoint)",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:movedTo:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourceP18ignoreModifierKeys3forSbAA0C7SessionC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ignoreModifierKeys(for session: NSDraggingSession) -> Bool",
+   "title": [
+    "NSDraggingSource",
+    "ignoreModifierKeys(for:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_11willBeginAtyAA0cF0C_So7CGPointVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, willBeginAt screenPoint: NSPoint)",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:willBeginAt:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_22sourceOperationMaskForAA06NSDragH0VAA0cF0C_AA0C7ContextOtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation",
    "title": [
     "NSDraggingSource",
     "draggingSession(_:sourceOperationMaskFor:)"
    ]
   },
-  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_7endedAt9operationyAA0cF0C_So7CGPointVSitF": {
+  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_7endedAt9operationyAA0cF0C_So7CGPointVAA15NSDragOperationVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: CGPoint, operation: Int)",
+   "sig": "func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation)",
    "title": [
     "NSDraggingSource",
     "draggingSession(_:endedAt:operation:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourcePAAE15draggingSession_7movedToyAA0cF0C_So7CGPointVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, movedTo screenPoint: NSPoint)",
+   "title": [
+    "NSDraggingSource",
+    "draggingSession(_:movedTo:)"
+   ]
+  },
+  "s:6AppKit16NSDraggingSourcePAAE18ignoreModifierKeys3forSbAA0C7SessionC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ignoreModifierKeys(for session: NSDraggingSession) -> Bool",
+   "title": [
+    "NSDraggingSource",
+    "ignoreModifierKeys(for:)"
    ]
   },
   "s:6AppKit16NSLayoutPriorityO": {
@@ -6229,7 +8366,7 @@
     "required"
    ]
   },
-  "s:6AppKit16NSPasteboardItemC4data7forType10Foundation4DataVSgAA0cG0V_tF": {
+  "s:6AppKit16NSPasteboardItemC4data7forType10Foundation4DataVSgAA0C0C010PasteboardG0V_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func data(forType type: NSPasteboardType) -> Data?",
@@ -6238,7 +8375,7 @@
     "data(forType:)"
    ]
   },
-  "s:6AppKit16NSPasteboardItemC5typesSayAA0C4TypeVGyF": {
+  "s:6AppKit16NSPasteboardItemC5typesSayAA0C0C14PasteboardTypeVGyF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func types() -> [NSPasteboardType]",
@@ -6247,7 +8384,7 @@
     "types()"
    ]
   },
-  "s:6AppKit16NSPasteboardItemC6string7forTypeSSSgAA0cG0V_tF": {
+  "s:6AppKit16NSPasteboardItemC6string7forTypeSSSgAA0C0C010PasteboardG0V_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func string(forType type: NSPasteboardType) -> String?",
@@ -6256,7 +8393,7 @@
     "string(forType:)"
    ]
   },
-  "s:6AppKit16NSPasteboardItemC7setData_7forTypeSb10Foundation0F0V_AA0cH0VtF": {
+  "s:6AppKit16NSPasteboardItemC7setData_7forTypeSb10Foundation0F0V_AA0C0C010PasteboardH0VtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func setData(_ data: Data, forType type: NSPasteboardType) -> Bool",
@@ -6265,7 +8402,7 @@
     "setData(_:forType:)"
    ]
   },
-  "s:6AppKit16NSPasteboardItemC9setString_7forTypeSbSS_AA0cH0VtF": {
+  "s:6AppKit16NSPasteboardItemC9setString_7forTypeSbSS_AA0C0C010PasteboardH0VtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func setString(_ string: String, forType type: NSPasteboardType) -> Bool",
@@ -6274,135 +8411,18 @@
     "setString(_:forType:)"
    ]
   },
-  "s:6AppKit16NSPasteboardTypeV": {
+  "s:6AppKit16NSPasteboardTypea": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct NSPasteboardType",
+   "kind": "swift.typealias",
+   "sig": "typealias NSPasteboardType = NSPasteboard.PasteboardType",
    "title": [
     "NSPasteboardType"
    ]
   },
-  "s:6AppKit16NSPasteboardTypeV21multipleTextSelectionACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let multipleTextSelection: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "multipleTextSelection"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV22findPanelSearchOptionsACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let findPanelSearchOptions: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "findPanelSearchOptions"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV3URLACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let URL: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "URL"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV3pngACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let png: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "png"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV3rtfACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let rtf: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "rtf"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV4htmlACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let html: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "html"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV4tiffACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let tiff: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "tiff"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV5colorACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let color: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "color"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV6stringACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let string: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "string"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV7fileURLACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let fileURL: NSPasteboardType",
-   "title": [
-    "NSPasteboardType",
-    "fileURL"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV8rawValueACSS_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: String)",
-   "title": [
-    "NSPasteboardType",
-    "init(rawValue:)"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeV8rawValueSSvp": {
-   "access": "public",
+  "s:6AppKit16NSViewControllerC10identifierAA29NSUserInterfaceItemIdentifierVSgvp": {
+   "access": "open",
    "kind": "swift.property",
-   "sig": "var rawValue: String",
-   "title": [
-    "NSPasteboardType",
-    "rawValue"
-   ]
-  },
-  "s:6AppKit16NSPasteboardTypeVyACSScfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ raw: String)",
-   "title": [
-    "NSPasteboardType",
-    "init(_:)"
-   ]
-  },
-  "s:6AppKit16NSViewControllerC10identifierSSvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var identifier: String",
+   "sig": "var identifier: NSUserInterfaceItemIdentifier?",
    "title": [
     "NSViewController",
     "identifier"
@@ -6544,9 +8564,9 @@
    ]
   },
   "s:6AppKit16NSViewControllerC20preferredContentSizeSo6CGSizeVvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
-   "sig": "var preferredContentSize: CGSize",
+   "sig": "var preferredContentSize: NSSize",
    "title": [
     "NSViewController",
     "preferredContentSize"
@@ -6891,6 +8911,59 @@
    "title": [
     "NSWindowDelegate",
     "windowDidDeminiaturize(_:)"
+   ]
+  },
+  "s:6AppKit17NSDraggingContextO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum NSDraggingContext",
+   "title": [
+    "NSDraggingContext"
+   ]
+  },
+  "s:6AppKit17NSDraggingContextO17withinApplicationyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case withinApplication",
+   "title": [
+    "NSDraggingContext",
+    "withinApplication"
+   ]
+  },
+  "s:6AppKit17NSDraggingContextO18outsideApplicationyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case outsideApplication",
+   "title": [
+    "NSDraggingContext",
+    "outsideApplication"
+   ]
+  },
+  "s:6AppKit17NSDraggingContextO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSDraggingContext",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit17NSDraggingContextO8rawValueACSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "NSDraggingContext",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit17NSDraggingContextO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSDraggingContext",
+    "hashValue"
    ]
   },
   "s:6AppKit17NSDraggingSessionC10sourceViewAA6NSViewCSgvp": {
@@ -7576,6 +9649,49 @@
    "title": [
     "NSToolbarItemGroup",
     "subitems"
+   ]
+  },
+  "s:6AppKit18NSTouchBarDelegateP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSTouchBarDelegate : NSObjectProtocol",
+   "title": [
+    "NSTouchBarDelegate"
+   ]
+  },
+  "s:6AppKit18NSTouchBarDelegateP05touchD0_21makeItemForIdentifierAA0cdH0CSgAA0cD0C_AG0J0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func touchBar(_ touchBar: NSTouchBar, makeItemForIdentifier identifier: NSTouchBarItem.Identifier) -> NSTouchBarItem?",
+   "title": [
+    "NSTouchBarDelegate",
+    "touchBar(_:makeItemForIdentifier:)"
+   ]
+  },
+  "s:6AppKit18NSTouchBarDelegatePAAE05touchD0_21makeItemForIdentifierAA0cdH0CSgAA0cD0C_AG0J0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func touchBar(_ touchBar: NSTouchBar, makeItemForIdentifier identifier: NSTouchBarItem.Identifier) -> NSTouchBarItem?",
+   "title": [
+    "NSTouchBarDelegate",
+    "touchBar(_:makeItemForIdentifier:)"
+   ]
+  },
+  "s:6AppKit18NSTouchBarProviderP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSTouchBarProvider : NSObjectProtocol",
+   "title": [
+    "NSTouchBarProvider"
+   ]
+  },
+  "s:6AppKit18NSTouchBarProviderP05touchD0AA0cD0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var touchBar: NSTouchBar? { get }",
+   "title": [
+    "NSTouchBarProvider",
+    "touchBar"
    ]
   },
   "s:6AppKit18NSWindowControllerC10showWindowyyyXlSgF": {
@@ -9283,6 +11399,49 @@
     "numberOfSections(in:)"
    ]
   },
+  "s:6AppKit26NSUserInterfaceValidationsP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSUserInterfaceValidations",
+   "title": [
+    "NSUserInterfaceValidations"
+   ]
+  },
+  "s:6AppKit26NSUserInterfaceValidationsP012validateUserD4ItemySbAA011NSValidatedgdH0_pF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool",
+   "title": [
+    "NSUserInterfaceValidations",
+    "validateUserInterfaceItem(_:)"
+   ]
+  },
+  "s:6AppKit28NSValidatedUserInterfaceItemP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSValidatedUserInterfaceItem",
+   "title": [
+    "NSValidatedUserInterfaceItem"
+   ]
+  },
+  "s:6AppKit28NSValidatedUserInterfaceItemP3tagSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tag: Int { get }",
+   "title": [
+    "NSValidatedUserInterfaceItem",
+    "tag"
+   ]
+  },
+  "s:6AppKit28NSValidatedUserInterfaceItemP6actions13OpaquePointerVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var action: Selector? { get }",
+   "title": [
+    "NSValidatedUserInterfaceItem",
+    "action"
+   ]
+  },
   "s:6AppKit28NSWorkspaceOpenConfigurationC10appleEvent10Foundation07NSAppleG10DescriptorCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -9344,6 +11503,210 @@
    "title": [
     "NSWorkspaceOpenConfiguration",
     "arguments"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NSUserInterfaceItemIdentifier",
+   "title": [
+    "NSUserInterfaceItemIdentifier"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV13stringLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringLiteral value: String)",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "init(stringLiteral:)"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NSUserInterfaceItemIdentifier, b: NSUserInterfaceItemIdentifier) -> Bool",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV2eeoiySbAC_SStFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NSUserInterfaceItemIdentifier, b: String) -> Bool",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV2eeoiySbSS_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: String, b: NSUserInterfaceItemIdentifier) -> Bool",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "==(_:_:)"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "rawValue"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "hashValue"
+   ]
+  },
+  "s:6AppKit29NSUserInterfaceItemIdentifierVyACSScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ rawValue: String)",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "init(_:)"
+   ]
+  },
+  "s:6AppKit30NSAccessibilityElementProtocolP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol NSAccessibilityElementProtocol : NSObjectProtocol",
+   "title": [
+    "NSAccessibilityElementProtocol"
+   ]
+  },
+  "s:6AppKit30NSAccessibilityElementProtocolP18accessibilityFrameSo6CGRectVyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityFrame() -> NSRect",
+   "title": [
+    "NSAccessibilityElementProtocol",
+    "accessibilityFrame()"
+   ]
+  },
+  "s:6AppKit30NSAccessibilityElementProtocolP19accessibilityParentypSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityParent() -> Any?",
+   "title": [
+    "NSAccessibilityElementProtocol",
+    "accessibilityParent()"
+   ]
+  },
+  "s:6AppKit30NSAccessibilityElementProtocolP22isAccessibilityFocusedSbyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isAccessibilityFocused() -> Bool",
+   "title": [
+    "NSAccessibilityElementProtocol",
+    "isAccessibilityFocused()"
+   ]
+  },
+  "s:6AppKit30NSAccessibilityElementProtocolP23accessibilityIdentifierSSyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityIdentifier() -> String",
+   "title": [
+    "NSAccessibilityElementProtocol",
+    "accessibilityIdentifier()"
+   ]
+  },
+  "s:6AppKit30NSAccessibilityElementProtocolPAAE22isAccessibilityFocusedSbyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isAccessibilityFocused() -> Bool",
+   "title": [
+    "NSAccessibilityElementProtocol",
+    "isAccessibilityFocused()"
+   ]
+  },
+  "s:6AppKit30NSAccessibilityElementProtocolPAAE23accessibilityIdentifierSSyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityIdentifier() -> String",
+   "title": [
+    "NSAccessibilityElementProtocol",
+    "accessibilityIdentifier()"
+   ]
+  },
+  "s:6AppKit30NSUserInterfaceLayoutDirectionO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum NSUserInterfaceLayoutDirection",
+   "title": [
+    "NSUserInterfaceLayoutDirection"
+   ]
+  },
+  "s:6AppKit30NSUserInterfaceLayoutDirectionO11leftToRightyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case leftToRight",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "leftToRight"
+   ]
+  },
+  "s:6AppKit30NSUserInterfaceLayoutDirectionO11rightToLeftyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rightToLeft",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "rightToLeft"
+   ]
+  },
+  "s:6AppKit30NSUserInterfaceLayoutDirectionO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit30NSUserInterfaceLayoutDirectionO8rawValueACSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit30NSUserInterfaceLayoutDirectionO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "hashValue"
    ]
   },
   "s:6AppKit39NSWorkspaceScreensDidChangeNotificationSSvp": {
@@ -9832,10 +12195,10 @@
     "frameValue()"
    ]
   },
-  "s:6AppKit6NSViewC10identifierSSSgvp": {
-   "access": "public",
+  "s:6AppKit6NSViewC10identifierAA29NSUserInterfaceItemIdentifierVSgvp": {
+   "access": "open",
    "kind": "swift.property",
-   "sig": "var identifier: String?",
+   "sig": "var identifier: NSUserInterfaceItemIdentifier?",
    "title": [
     "NSView",
     "identifier"
@@ -10004,9 +12367,9 @@
    ]
   },
   "s:6AppKit6NSViewC12setFrameSizeyySo6CGSizeVF": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.method",
-   "sig": "func setFrameSize(_ s: CGSize)",
+   "sig": "func setFrameSize(_ s: NSSize)",
    "title": [
     "NSView",
     "setFrameSize(_:)"
@@ -10019,6 +12382,15 @@
    "title": [
     "NSView",
     "viewWillDraw()"
+   ]
+  },
+  "s:6AppKit6NSViewC12viewWillMove8toWindowyAA8NSWindowCSg_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewWillMove(toWindow newWindow: NSWindow?)",
+   "title": [
+    "NSView",
+    "viewWillMove(toWindow:)"
    ]
   },
   "s:6AppKit6NSViewC13addConstraintyyAA08NSLayoutE0CF": {
@@ -10046,6 +12418,24 @@
    "title": [
     "NSView",
     "centerYAnchor"
+   ]
+  },
+  "s:6AppKit6NSViewC13clipsToBoundsSbvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var clipsToBounds: Bool",
+   "title": [
+    "NSView",
+    "clipsToBounds"
+   ]
+  },
+  "s:6AppKit6NSViewC13didAddSubviewyyACF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func didAddSubview(_ subview: NSView)",
+   "title": [
+    "NSView",
+    "didAddSubview(_:)"
    ]
   },
   "s:6AppKit6NSViewC13isHiddenValues5Int32VyF": {
@@ -10192,6 +12582,15 @@
     "leftAnchorGuide"
    ]
   },
+  "s:6AppKit6NSViewC15prepareForReuseyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func prepareForReuse()",
+   "title": [
+    "NSView",
+    "prepareForReuse()"
+   ]
+  },
   "s:6AppKit6NSViewC15previousKeyViewACSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -10237,10 +12636,19 @@
     "rightAnchorGuide"
    ]
   },
-  "s:6AppKit6NSViewC17accessibilityRoleSSSgyF": {
-   "access": "public",
+  "s:6AppKit6NSViewC17acceptsFirstMouse3forSbAA7NSEventCSg_tF": {
+   "access": "open",
    "kind": "swift.method",
-   "sig": "func accessibilityRole() -> String?",
+   "sig": "func acceptsFirstMouse(for event: NSEvent?) -> Bool",
+   "title": [
+    "NSView",
+    "acceptsFirstMouse(for:)"
+   ]
+  },
+  "s:6AppKit6NSViewC17accessibilityRoleAA15NSAccessibilityV0E0VSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func accessibilityRole() -> NSAccessibility.Role?",
    "title": [
     "NSView",
     "accessibilityRole()"
@@ -10271,6 +12679,24 @@
    "title": [
     "NSView",
     "removeLayoutGuide(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC17updateConstraintsyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func updateConstraints()",
+   "title": [
+    "NSView",
+    "updateConstraints()"
+   ]
+  },
+  "s:6AppKit6NSViewC17willRemoveSubviewyyACF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func willRemoveSubview(_ subview: NSView)",
+   "title": [
+    "NSView",
+    "willRemoveSubview(_:)"
    ]
   },
   "s:6AppKit6NSViewC18accessibilityLabelSSSgyF": {
@@ -10390,6 +12816,24 @@
     "accessibilityEnabled"
    ]
   },
+  "s:6AppKit6NSViewC20accessibilityHitTestyypSgSo7CGPointVF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func accessibilityHitTest(_ point: NSPoint) -> Any?",
+   "title": [
+    "NSView",
+    "accessibilityHitTest(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC20accessibilitySubroleAA15NSAccessibilityV0E0VSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func accessibilitySubrole() -> NSAccessibility.Subrole?",
+   "title": [
+    "NSView",
+    "accessibilitySubrole()"
+   ]
+  },
   "s:6AppKit6NSViewC20beginDraggingSession4with5event6sourceAA010NSDraggingF0CSayAA0J4ItemCG_AA7NSEventCyXlSgtF": {
    "access": "public",
    "kind": "swift.method",
@@ -10402,7 +12846,7 @@
   "s:6AppKit6NSViewC20intrinsicContentSizeSo6CGSizeVvp": {
    "access": "open",
    "kind": "swift.property",
-   "sig": "var intrinsicContentSize: CGSize { get }",
+   "sig": "var intrinsicContentSize: NSSize { get }",
    "title": [
     "NSView",
     "intrinsicContentSize"
@@ -10435,6 +12879,15 @@
     "acceptsFirstResponder"
    ]
   },
+  "s:6AppKit6NSViewC21accessibilityChildrenSayypGSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func accessibilityChildren() -> [Any]?",
+   "title": [
+    "NSView",
+    "accessibilityChildren()"
+   ]
+  },
   "s:6AppKit6NSViewC21layoutSubtreeIfNeededyyF": {
    "access": "open",
    "kind": "swift.method",
@@ -10442,6 +12895,15 @@
    "title": [
     "NSView",
     "layoutSubtreeIfNeeded()"
+   ]
+  },
+  "s:6AppKit6NSViewC21needsPanelToBecomeKeySbvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var needsPanelToBecomeKey: Bool { get }",
+   "title": [
+    "NSView",
+    "needsPanelToBecomeKey"
    ]
   },
   "s:6AppKit6NSViewC21setAccessibilityLabelyySSSgF": {
@@ -10462,16 +12924,16 @@
     "contentHuggingPriority"
    ]
   },
-  "s:6AppKit6NSViewC22isAccessibilityElementSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var isAccessibilityElement: Bool { get set }",
+  "s:6AppKit6NSViewC22isAccessibilityElementSbyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func isAccessibilityElement() -> Bool",
    "title": [
     "NSView",
-    "isAccessibilityElement"
+    "isAccessibilityElement()"
    ]
   },
-  "s:6AppKit6NSViewC22registeredDraggedTypesSayAA16NSPasteboardTypeVGvp": {
+  "s:6AppKit6NSViewC22registeredDraggedTypesSayAA12NSPasteboardC14PasteboardTypeVGvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var registeredDraggedTypes: [NSPasteboardType] { get }",
@@ -10489,22 +12951,111 @@
     "unregisterDraggedTypes()"
    ]
   },
-  "s:6AppKit6NSViewC23accessibilityIdentifierSSSgyF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func accessibilityIdentifier() -> String?",
-   "title": [
-    "NSView",
-    "accessibilityIdentifier()"
-   ]
-  },
-  "s:6AppKit6NSViewC23registerForDraggedTypesyySayAA16NSPasteboardTypeVGF": {
+  "s:6AppKit6NSViewC23registerForDraggedTypesyySayAA12NSPasteboardC14PasteboardTypeVGF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func registerForDraggedTypes(_ newTypes: [NSPasteboardType])",
    "title": [
     "NSView",
     "registerForDraggedTypes(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum LayerContentsRedrawPolicy",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO16beforeViewResizeyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case beforeViewResize",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "beforeViewResize"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO16duringViewResizeyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case duringViewResize",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "duringViewResize"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO17onSetNeedsDisplayyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case onSetNeedsDisplay",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "onSetNeedsDisplay"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "hash(into:)"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO5neveryA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case never",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "never"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO8rawValueAESgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO9crossfadeyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case crossfade",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "crossfade"
+   ]
+  },
+  "s:6AppKit6NSViewC25LayerContentsRedrawPolicyO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "hashValue"
+   ]
+  },
+  "s:6AppKit6NSViewC25layerContentsRedrawPolicyAC05LayerefG0Ovp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var layerContentsRedrawPolicy: NSView.LayerContentsRedrawPolicy",
+   "title": [
+    "NSView",
+    "layerContentsRedrawPolicy"
    ]
   },
   "s:6AppKit6NSViewC25setContentHuggingPriority_3forySf_SitF": {
@@ -10516,6 +13067,24 @@
     "setContentHuggingPriority(_:for:)"
    ]
   },
+  "s:6AppKit6NSViewC25shouldDelayWindowOrdering3forSbAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func shouldDelayWindowOrdering(for event: NSEvent) -> Bool",
+   "title": [
+    "NSView",
+    "shouldDelayWindowOrdering(for:)"
+   ]
+  },
+  "s:6AppKit6NSViewC26firstBaselineOffsetFromTop12CoreGraphics7CGFloatVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var firstBaselineOffsetFromTop: CGFloat { get }",
+   "title": [
+    "NSView",
+    "firstBaselineOffsetFromTop"
+   ]
+  },
   "s:6AppKit6NSViewC26setAccessibilityIdentifieryySSSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -10523,6 +13092,42 @@
    "title": [
     "NSView",
     "setAccessibilityIdentifier(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC28lastBaselineOffsetFromBottom12CoreGraphics7CGFloatVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var lastBaselineOffsetFromBottom: CGFloat { get }",
+   "title": [
+    "NSView",
+    "lastBaselineOffsetFromBottom"
+   ]
+  },
+  "s:6AppKit6NSViewC28userInterfaceLayoutDirectionAA06NSUserefG0Ovp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var userInterfaceLayoutDirection: NSUserInterfaceLayoutDirection",
+   "title": [
+    "NSView",
+    "userInterfaceLayoutDirection"
+   ]
+  },
+  "s:6AppKit6NSViewC29accessibilityFocusedUIElementypSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var accessibilityFocusedUIElement: Any? { get }",
+   "title": [
+    "NSView",
+    "accessibilityFocusedUIElement"
+   ]
+  },
+  "s:6AppKit6NSViewC29requiresConstraintBasedLayoutSbvpZ": {
+   "access": "open",
+   "kind": "swift.type.property",
+   "sig": "class var requiresConstraintBasedLayout: Bool { get }",
+   "title": [
+    "NSView",
+    "requiresConstraintBasedLayout"
    ]
   },
   "s:6AppKit6NSViewC30invalidateIntrinsicContentSizeyyF": {
@@ -10534,6 +13139,15 @@
     "invalidateIntrinsicContentSize()"
    ]
   },
+  "s:6AppKit6NSViewC30viewDidChangeBackingPropertiesyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewDidChangeBackingProperties()",
+   "title": [
+    "NSView",
+    "viewDidChangeBackingProperties()"
+   ]
+  },
   "s:6AppKit6NSViewC32setKeyboardFocusRingNeedsDisplayyySo6CGRectVF": {
    "access": "public",
    "kind": "swift.method",
@@ -10543,6 +13157,15 @@
     "setKeyboardFocusRingNeedsDisplay(_:)"
    ]
   },
+  "s:6AppKit6NSViewC32viewDidChangeEffectiveAppearanceyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func viewDidChangeEffectiveAppearance()",
+   "title": [
+    "NSView",
+    "viewDidChangeEffectiveAppearance()"
+   ]
+  },
   "s:6AppKit6NSViewC36contentCompressionResistancePrioritySfvp": {
    "access": "public",
    "kind": "swift.property",
@@ -10550,6 +13173,15 @@
    "title": [
     "NSView",
     "contentCompressionResistancePriority"
+   ]
+  },
+  "s:6AppKit6NSViewC38accessibilityChildrenInNavigationOrderSayAA30NSAccessibilityElementProtocol_pGSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func accessibilityChildrenInNavigationOrder() -> [any NSAccessibilityElementProtocol]?",
+   "title": [
+    "NSView",
+    "accessibilityChildrenInNavigationOrder()"
    ]
   },
   "s:6AppKit6NSViewC39setContentCompressionResistancePriority_3forySf_SitF": {
@@ -10586,6 +13218,15 @@
    "title": [
     "NSView",
     "draw(_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC4menu3forAA6NSMenuCSgAA7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func menu(for event: NSEvent) -> NSMenu?",
+   "title": [
+    "NSView",
+    "menu(for:)"
    ]
   },
   "s:6AppKit6NSViewC4menuAA6NSMenuCSgvp": {
@@ -10670,9 +13311,9 @@
    ]
   },
   "s:6AppKit6NSViewC7hitTestyACSgSo7CGPointVF": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.method",
-   "sig": "func hitTest(_ p: CGPoint) -> NSView?",
+   "sig": "func hitTest(_ p: NSPoint) -> NSView?",
    "title": [
     "NSView",
     "hitTest(_:)"
@@ -10724,9 +13365,9 @@
    ]
   },
   "s:6AppKit6NSViewC9isFlippedSbvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
-   "sig": "var isFlipped: Bool",
+   "sig": "var isFlipped: Bool { get set }",
    "title": [
     "NSView",
     "isFlipped"
@@ -14562,6 +17203,95 @@
     "delegate"
    ]
   },
+  "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    ">(_:_:)"
+   ]
+  },
+  "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    ">=(_:_:)"
+   ]
+  },
+  "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "<=(_:_:)"
+   ]
+  },
+  "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "..<(_:_:)"
+   ]
+  },
+  "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Self) -> PartialRangeUpTo<Self>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "..<(_:)"
+   ]
+  },
+  "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self, maximum: Self) -> ClosedRange<Self>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "...(_:_:)"
+   ]
+  },
+  "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "...(_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::c:@M@AppKit@objc(cs)NSTouchBarItem": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit10EdgeInsetsV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -14580,12 +17310,71 @@
     "!=(_:_:)"
    ]
   },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit16NSPasteboardTypeV": {
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit12NSPasteboardC14PasteboardTypeV": {
    "access": "public",
    "kind": "swift.func.op",
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
-    "NSPasteboardType",
+    "NSPasteboard",
+    "PasteboardType",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC10IdentifierV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Identifier",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit14NSTouchBarItemC8PriorityV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTouchBarItem",
+    "Priority",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit15NSAccessibilityV4RoleV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit15NSAccessibilityV7SubroleV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSDragOperation",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit17NSDraggingContextO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSDraggingContext",
     "!=(_:_:)"
    ]
   },
@@ -14615,6 +17404,34 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "NSTrackingAreaOptions",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit29NSUserInterfaceItemIdentifierV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit30NSUserInterfaceLayoutDirectionO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:6AppKit6NSViewC25LayerContentsRedrawPolicyO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
     "!=(_:_:)"
    ]
   },
@@ -15027,12 +17844,41 @@
     "starts(with:)"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:6AppKit16NSPasteboardTypeV": {
+  "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:6AppKit17NSDraggingContextO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "NSDraggingContext",
+    "encode(to:)"
+   ]
+  },
+  "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:6AppKit30NSUserInterfaceLayoutDirectionO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "encode(to:)"
+   ]
+  },
+  "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:6AppKit6NSViewC25LayerContentsRedrawPolicyO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "encode(to:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:6AppKit12NSPasteboardC14PasteboardTypeV": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var hashValue: Int { get }",
    "title": [
-    "NSPasteboardType",
+    "NSPasteboard",
+    "PasteboardType",
     "hashValue"
    ]
   },
@@ -15086,12 +17932,13 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:6AppKit16NSPasteboardTypeV": {
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:6AppKit12NSPasteboardC14PasteboardTypeV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func hash(into hasher: inout Hasher)",
    "title": [
-    "NSPasteboardType",
+    "NSPasteboard",
+    "PasteboardType",
     "hash(into:)"
    ]
   },
@@ -15145,6 +17992,43 @@
     "hash(into:)"
    ]
   },
+  "s:SYsSeRzSi8RawValueSYRtzrlE4fromxs7Decoder_p_tKcfc::SYNTHESIZED::s:6AppKit17NSDraggingContextO": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "NSDraggingContext",
+    "init(from:)"
+   ]
+  },
+  "s:SYsSeRzSi8RawValueSYRtzrlE4fromxs7Decoder_p_tKcfc::SYNTHESIZED::s:6AppKit30NSUserInterfaceLayoutDirectionO": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "NSUserInterfaceLayoutDirection",
+    "init(from:)"
+   ]
+  },
+  "s:SYsSeRzSi8RawValueSYRtzrlE4fromxs7Decoder_p_tKcfc::SYNTHESIZED::s:6AppKit6NSViewC25LayerContentsRedrawPolicyO": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "NSView",
+    "LayerContentsRedrawPolicy",
+    "init(from:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "NSDragOperation",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.init",
@@ -15162,6 +18046,15 @@
     "NSEvent",
     "ModifierFlags",
     "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isDisjoint(with other: Self) -> Bool",
+   "title": [
+    "NSDragOperation",
+    "isDisjoint(with:)"
    ]
   },
   "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15183,6 +18076,15 @@
     "isDisjoint(with:)"
    ]
   },
+  "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSuperset(of other: Self) -> Bool",
+   "title": [
+    "NSDragOperation",
+    "isSuperset(of:)"
+   ]
+  },
   "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15200,6 +18102,15 @@
     "NSEvent",
     "ModifierFlags",
     "isSuperset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func subtracting(_ other: Self) -> Self",
+   "title": [
+    "NSDragOperation",
+    "subtracting(_:)"
    ]
   },
   "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15221,6 +18132,15 @@
     "subtracting(_:)"
    ]
   },
+  "s:s10SetAlgebraPsE14isStrictSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSubset(of other: Self) -> Bool",
+   "title": [
+    "NSDragOperation",
+    "isStrictSubset(of:)"
+   ]
+  },
   "s:s10SetAlgebraPsE14isStrictSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15238,6 +18158,15 @@
     "NSEvent",
     "ModifierFlags",
     "isStrictSubset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE16isStrictSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSuperset(of other: Self) -> Bool",
+   "title": [
+    "NSDragOperation",
+    "isStrictSuperset(of:)"
    ]
   },
   "s:s10SetAlgebraPsE16isStrictSuperset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15259,6 +18188,15 @@
     "isStrictSuperset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE7isEmptySbvp::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "NSDragOperation",
+    "isEmpty"
+   ]
+  },
   "s:s10SetAlgebraPsE7isEmptySbvp::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.property",
@@ -15276,6 +18214,15 @@
     "NSEvent",
     "ModifierFlags",
     "isEmpty"
+   ]
+  },
+  "s:s10SetAlgebraPsE8isSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSubset(of other: Self) -> Bool",
+   "title": [
+    "NSDragOperation",
+    "isSubset(of:)"
    ]
   },
   "s:s10SetAlgebraPsE8isSubset2ofSbx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15297,6 +18244,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "NSDragOperation",
+    "subtract(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15314,6 +18270,15 @@
     "NSEvent",
     "ModifierFlags",
     "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "NSDragOperation",
+    "init(_:)"
    ]
   },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15335,6 +18300,73 @@
     "init(_:)"
    ]
   },
+  "s:s26ExpressibleByStringLiteralPs0cD4TypeQz023ExtendedGraphemeClusterdE0RtzrlE08extendedghD0xAF_tcfc::SYNTHESIZED::s:6AppKit15NSAccessibilityV4RoleV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Self.StringLiteralType)",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "init(extendedGraphemeClusterLiteral:)"
+   ]
+  },
+  "s:s26ExpressibleByStringLiteralPs0cD4TypeQz023ExtendedGraphemeClusterdE0RtzrlE08extendedghD0xAF_tcfc::SYNTHESIZED::s:6AppKit15NSAccessibilityV7SubroleV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Self.StringLiteralType)",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "init(extendedGraphemeClusterLiteral:)"
+   ]
+  },
+  "s:s26ExpressibleByStringLiteralPs0cD4TypeQz023ExtendedGraphemeClusterdE0RtzrlE08extendedghD0xAF_tcfc::SYNTHESIZED::s:6AppKit29NSUserInterfaceItemIdentifierV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Self.StringLiteralType)",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "init(extendedGraphemeClusterLiteral:)"
+   ]
+  },
+  "s:s43ExpressibleByExtendedGraphemeClusterLiteralPs013UnicodeScalarF4TypeQz0cdefI0RtzrlE07unicodehF0xAF_tcfc::SYNTHESIZED::s:6AppKit15NSAccessibilityV4RoleV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
+  "s:s43ExpressibleByExtendedGraphemeClusterLiteralPs013UnicodeScalarF4TypeQz0cdefI0RtzrlE07unicodehF0xAF_tcfc::SYNTHESIZED::s:6AppKit15NSAccessibilityV7SubroleV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "NSAccessibility",
+    "Subrole",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
+  "s:s43ExpressibleByExtendedGraphemeClusterLiteralPs013UnicodeScalarF4TypeQz0cdefI0RtzrlE07unicodehF0xAF_tcfc::SYNTHESIZED::s:6AppKit29NSUserInterfaceItemIdentifierV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "NSUserInterfaceItemIdentifier",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "NSDragOperation",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15352,6 +18384,15 @@
     "NSEvent",
     "ModifierFlags",
     "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "NSDragOperation",
+    "remove(_:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15373,6 +18414,15 @@
     "remove(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "NSDragOperation",
+    "update(with:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15390,6 +18440,15 @@
     "NSEvent",
     "ModifierFlags",
     "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE8containsySbxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ member: Self) -> Bool",
+   "title": [
+    "NSDragOperation",
+    "contains(_:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE8containsySbxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15411,6 +18470,15 @@
     "contains(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "NSDragOperation",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15428,6 +18496,15 @@
     "NSEvent",
     "ModifierFlags",
     "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPsE12intersectionyxxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersection(_ other: Self) -> Self",
+   "title": [
+    "NSDragOperation",
+    "intersection(_:)"
    ]
   },
   "s:s9OptionSetPsE12intersectionyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15449,6 +18526,15 @@
     "intersection(_:)"
    ]
   },
+  "s:s9OptionSetPsE19symmetricDifferenceyxxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func symmetricDifference(_ other: Self) -> Self",
+   "title": [
+    "NSDragOperation",
+    "symmetricDifference(_:)"
+   ]
+  },
   "s:s9OptionSetPsE19symmetricDifferenceyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15466,6 +18552,15 @@
     "NSEvent",
     "ModifierFlags",
     "symmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPsE5unionyxxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func union(_ other: Self) -> Self",
+   "title": [
+    "NSDragOperation",
+    "union(_:)"
    ]
   },
   "s:s9OptionSetPsE5unionyxxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15487,6 +18582,15 @@
     "union(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "NSDragOperation",
+    "formIntersection(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15504,6 +18608,15 @@
     "NSEvent",
     "ModifierFlags",
     "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "NSDragOperation",
+    "formSymmetricDifference(_:)"
    ]
   },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -15525,6 +18638,15 @@
     "formSymmetricDifference(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "NSDragOperation",
+    "formUnion(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -15542,6 +18664,15 @@
     "NSEvent",
     "ModifierFlags",
     "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:6AppKit15NSDragOperationV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSDragOperation",
+    "init()"
    ]
   },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:6AppKit21NSTrackingAreaOptionsV": {
@@ -23323,6 +26454,23 @@
    "title": [
     "NSCharacterSet",
     "contains(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSCoder": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class NSCoder",
+   "title": [
+    "NSCoder"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSCoder(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSCoder",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSComparisonPredicate": {
@@ -32419,6 +35567,24 @@
    "title": [
     "NSObject",
     "dealloc()"
+   ]
+  },
+  "c:objc(cs)NSObject(im)didChangeValueForKey:": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func didChangeValue(forKey key: NSString!)",
+   "title": [
+    "NSObject",
+    "didChangeValue(forKey:)"
+   ]
+  },
+  "c:objc(cs)NSObject(im)forwardingTargetForSelector:": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func forwardingTarget(for aSelector: OpaquePointer!) -> Any!",
+   "title": [
+    "NSObject",
+    "forwardingTarget(for:)"
    ]
   },
   "c:objc(cs)NSObject(im)init": {
@@ -42908,6 +46074,60 @@
     "subarrayWithRange(_:)"
    ]
   },
+  "s:10Foundation7NSCoderC12decodeObject6forKeyypSgSS_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func decodeObject(forKey key: String) -> Any?",
+   "title": [
+    "NSCoder",
+    "decodeObject(forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC12decodeObjectypSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func decodeObject() -> Any?",
+   "title": [
+    "NSCoder",
+    "decodeObject()"
+   ]
+  },
+  "s:10Foundation7NSCoderC17allowsKeyedCodingSbvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var allowsKeyedCoding: Bool { get }",
+   "title": [
+    "NSCoder",
+    "allowsKeyedCoding"
+   ]
+  },
+  "s:10Foundation7NSCoderC20requiresSecureCodingSbvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var requiresSecureCoding: Bool { get }",
+   "title": [
+    "NSCoder",
+    "requiresSecureCoding"
+   ]
+  },
+  "s:10Foundation7NSCoderC6encode_6forKeyySi_SStF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func encode(_ value: Int, forKey key: String)",
+   "title": [
+    "NSCoder",
+    "encode(_:forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC6encodeyyypSgF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func encode(_ object: Any?)",
+   "title": [
+    "NSCoder",
+    "encode(_:)"
+   ]
+  },
   "s:10Foundation7NSRangeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -45094,6 +48314,14 @@
    "title": [
     "NSString",
     "init(format:_:)"
+   ]
+  },
+  "s:10Foundation8Selectora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Selector = OpaquePointer",
+   "title": [
+    "Selector"
    ]
   },
   "s:10Foundation8TimeZoneV": {
@@ -71190,6 +74418,573 @@
     "rootView"
    ]
   },
+  "s:7SwiftUI13NSHostingViewC10insertTextyyypF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func insertText(_ insertString: Any)",
+   "title": [
+    "NSHostingView",
+    "insertText(_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC10mouseMoved4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func mouseMoved(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "mouseMoved(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC11mouseExited4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func mouseExited(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "mouseExited(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC11scrollWheel4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func scrollWheel(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "scrollWheel(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12cursorUpdate4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func cursorUpdate(with event: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "cursorUpdate(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12makeTouchBar6AppKit07NSTouchG0CSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func makeTouchBar() -> NSTouchBar?",
+   "title": [
+    "NSHostingView",
+    "makeTouchBar()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12mouseDragged4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func mouseDragged(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "mouseDragged(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12mouseEntered4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func mouseEntered(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "mouseEntered(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12otherMouseUp4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func otherMouseUp(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "otherMouseUp(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12rightMouseUp4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func rightMouseUp(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "rightMouseUp(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12setFrameSizeyySo6CGSizeVF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func setFrameSize(_ newSize: NSSize)",
+   "title": [
+    "NSHostingView",
+    "setFrameSize(_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12touchesBegan4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func touchesBegan(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "touchesBegan(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12touchesEnded4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func touchesEnded(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "touchesEnded(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12touchesMoved4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func touchesMoved(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "touchesMoved(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC12viewWillMove8toWindowy6AppKit8NSWindowCSg_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func viewWillMove(toWindow newWindow: NSWindow?)",
+   "title": [
+    "NSHostingView",
+    "viewWillMove(toWindow:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC13clipsToBoundsSbvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var clipsToBounds: Bool { get set }",
+   "title": [
+    "NSHostingView",
+    "clipsToBounds"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC13didAddSubviewyy6AppKit6NSViewCF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func didAddSubview(_ subview: NSView)",
+   "title": [
+    "NSHostingView",
+    "didAddSubview(_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC13measureAction6actionSdyyXE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func measureAction(action: () -> Void) -> Double",
+   "title": [
+    "NSHostingView",
+    "measureAction(action:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC13measureRender8intervalS2d_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func measureRender(interval: Double = 1.0 / 60.0) -> Double",
+   "title": [
+    "NSHostingView",
+    "measureRender(interval:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC13sizingOptionsAA0c6SizingF0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sizingOptions: NSHostingSizingOptions",
+   "title": [
+    "NSHostingView",
+    "sizingOptions"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC14didChangeValue6forKeyySS_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func didChangeValue(forKey key: String)",
+   "title": [
+    "NSHostingView",
+    "didChangeValue(forKey:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC14measureRenders7secondsSaySdGSd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func measureRenders(seconds: Double) -> [Double]",
+   "title": [
+    "NSHostingView",
+    "measureRenders(seconds:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC14measureRenders8durationSaySdGSd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func measureRenders(duration: Double) -> [Double]",
+   "title": [
+    "NSHostingView",
+    "measureRenders(duration:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC14otherMouseDown4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func otherMouseDown(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "otherMouseDown(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC14rightMouseDown4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func rightMouseDown(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "rightMouseDown(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC14validRequestor11forSendType06returnI0ypSg6AppKit12NSPasteboardC010PasteboardI0VSg_AMtF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func validRequestor(forSendType sendType: NSPasteboard.PasteboardType?, returnType: NSPasteboard.PasteboardType?) -> Any?",
+   "title": [
+    "NSHostingView",
+    "validRequestor(forSendType:returnType:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC15draggingSession_11willBeginAty6AppKit010NSDraggingF0C_So7CGPointVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, willBeginAt screenPoint: NSPoint)",
+   "title": [
+    "NSHostingView",
+    "draggingSession(_:willBeginAt:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC15draggingSession_22sourceOperationMaskFor6AppKit06NSDragH0VAF010NSDraggingF0C_AF0N7ContextOtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation",
+   "title": [
+    "NSHostingView",
+    "draggingSession(_:sourceOperationMaskFor:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC15draggingSession_7endedAt9operationy6AppKit010NSDraggingF0C_So7CGPointVAG15NSDragOperationVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation)",
+   "title": [
+    "NSHostingView",
+    "draggingSession(_:endedAt:operation:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC15prepareForReuseyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func prepareForReuse()",
+   "title": [
+    "NSHostingView",
+    "prepareForReuse()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC15safeAreaRegionsAA04SafefG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var safeAreaRegions: SafeAreaRegions",
+   "title": [
+    "NSHostingView",
+    "safeAreaRegions"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC16forwardingTarget3forypSgs13OpaquePointerVSg_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func forwardingTarget(for selector: Selector!) -> Any?",
+   "title": [
+    "NSHostingView",
+    "forwardingTarget(for:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC16touchesCancelled4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func touchesCancelled(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "touchesCancelled(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC17acceptsFirstMouse3forSb6AppKit7NSEventCSg_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func acceptsFirstMouse(for event: NSEvent?) -> Bool",
+   "title": [
+    "NSHostingView",
+    "acceptsFirstMouse(for:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC17accessibilityRole6AppKit15NSAccessibilityV0F0VSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func accessibilityRole() -> NSAccessibility.Role?",
+   "title": [
+    "NSHostingView",
+    "accessibilityRole()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC17otherMouseDragged4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func otherMouseDragged(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "otherMouseDragged(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC17rightMouseDragged4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func rightMouseDragged(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "rightMouseDragged(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC17updateConstraintsyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func updateConstraints()",
+   "title": [
+    "NSHostingView",
+    "updateConstraints()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC17viewForIdentifieryqd__Sgqd_0__qd__mtAA0D0Rd__SHRd_0_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func viewForIdentifier<V, I>(_ identifier: I, _ type: V.Type = V.self) -> V? where V : View, I : Hashable",
+   "title": [
+    "NSHostingView",
+    "viewForIdentifier(_:_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC17willRemoveSubviewyy6AppKit6NSViewCF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func willRemoveSubview(_ subview: NSView)",
+   "title": [
+    "NSHostingView",
+    "willRemoveSubview(_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC18stateForIdentifier_4type2inAA7BindingVyqd_0_GSgqd___qd_0_mqd_1_mtSHRd__AA0D0Rd_1_r1_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stateForIdentifier<I, S, V>(_ id: I, type stateType: S.Type = S.self, in viewType: V.Type = V.self) -> Binding<S>? where I : Hashable, V : View",
+   "title": [
+    "NSHostingView",
+    "stateForIdentifier(_:type:in:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC19firstTextLineCenter12CoreGraphics7CGFloatVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var firstTextLineCenter: CGFloat?",
+   "title": [
+    "NSHostingView",
+    "firstTextLineCenter"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC19viewDidMoveToWindowyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func viewDidMoveToWindow()",
+   "title": [
+    "NSHostingView",
+    "viewDidMoveToWindow()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC20accessibilityHitTestyypSgSo7CGPointVF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func accessibilityHitTest(_ point: NSPoint) -> Any?",
+   "title": [
+    "NSHostingView",
+    "accessibilityHitTest(_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC20accessibilitySubrole6AppKit15NSAccessibilityV0F0VSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func accessibilitySubrole() -> NSAccessibility.Subrole?",
+   "title": [
+    "NSHostingView",
+    "accessibilitySubrole()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC20intrinsicContentSizeSo6CGSizeVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var intrinsicContentSize: NSSize { get }",
+   "title": [
+    "NSHostingView",
+    "intrinsicContentSize"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC20performKeyEquivalent4withSb6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func performKeyEquivalent(with nsEvent: NSEvent) -> Bool",
+   "title": [
+    "NSHostingView",
+    "performKeyEquivalent(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC20sceneBridgingOptionsAA0c5ScenefG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sceneBridgingOptions: NSHostingSceneBridgingOptions",
+   "title": [
+    "NSHostingView",
+    "sceneBridgingOptions"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC21acceptsFirstResponderSbvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var acceptsFirstResponder: Bool { get }",
+   "title": [
+    "NSHostingView",
+    "acceptsFirstResponder"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC21accessibilityChildrenSayypGSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func accessibilityChildren() -> [Any]?",
+   "title": [
+    "NSHostingView",
+    "accessibilityChildren()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC21needsPanelToBecomeKeySbvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var needsPanelToBecomeKey: Bool { get }",
+   "title": [
+    "NSHostingView",
+    "needsPanelToBecomeKey"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC22isAccessibilityElementSbyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func isAccessibilityElement() -> Bool",
+   "title": [
+    "NSHostingView",
+    "isAccessibilityElement()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC25layerContentsRedrawPolicy6AppKit6NSViewC05LayerfgH0Ovp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var layerContentsRedrawPolicy: NSView.LayerContentsRedrawPolicy { get set }",
+   "title": [
+    "NSHostingView",
+    "layerContentsRedrawPolicy"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC25shouldDelayWindowOrdering3forSb6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func shouldDelayWindowOrdering(for event: NSEvent) -> Bool",
+   "title": [
+    "NSHostingView",
+    "shouldDelayWindowOrdering(for:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC25validateUserInterfaceItemySb6AppKit011NSValidatedfgH0_pF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool",
+   "title": [
+    "NSHostingView",
+    "validateUserInterfaceItem(_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC26firstBaselineOffsetFromTop12CoreGraphics7CGFloatVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var firstBaselineOffsetFromTop: CGFloat { get }",
+   "title": [
+    "NSHostingView",
+    "firstBaselineOffsetFromTop"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC28lastBaselineOffsetFromBottom12CoreGraphics7CGFloatVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var lastBaselineOffsetFromBottom: CGFloat { get }",
+   "title": [
+    "NSHostingView",
+    "lastBaselineOffsetFromBottom"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC28userInterfaceLayoutDirection6AppKit06NSUserfgH0Ovp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var userInterfaceLayoutDirection: NSUserInterfaceLayoutDirection { get set }",
+   "title": [
+    "NSHostingView",
+    "userInterfaceLayoutDirection"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC29accessibilityFocusedUIElementypSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var accessibilityFocusedUIElement: Any? { get }",
+   "title": [
+    "NSHostingView",
+    "accessibilityFocusedUIElement"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC29requiresConstraintBasedLayoutSbvpZ": {
+   "access": "open",
+   "kind": "swift.type.property",
+   "sig": "override dynamic class var requiresConstraintBasedLayout: Bool { get }",
+   "title": [
+    "NSHostingView",
+    "requiresConstraintBasedLayout"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC30viewDidChangeBackingPropertiesyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func viewDidChangeBackingProperties()",
+   "title": [
+    "NSHostingView",
+    "viewDidChangeBackingProperties()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC32viewDidChangeEffectiveAppearanceyyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func viewDidChangeEffectiveAppearance()",
+   "title": [
+    "NSHostingView",
+    "viewDidChangeEffectiveAppearance()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC38accessibilityChildrenInNavigationOrderSay6AppKit30NSAccessibilityElementProtocol_pGSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func accessibilityChildrenInNavigationOrder() -> [any NSAccessibilityElementProtocol]?",
+   "title": [
+    "NSHostingView",
+    "accessibilityChildrenInNavigationOrder()"
+   ]
+  },
   "s:7SwiftUI13NSHostingViewC4drawyySo6CGRectVF": {
    "access": "open",
    "kind": "swift.method",
@@ -71199,6 +74994,33 @@
     "draw(_:)"
    ]
   },
+  "s:7SwiftUI13NSHostingViewC4menu3for6AppKit6NSMenuCSgAF7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func menu(for event: NSEvent) -> NSMenu?",
+   "title": [
+    "NSHostingView",
+    "menu(for:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC5coderACyxGSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "required dynamic init?(coder: NSCoder)",
+   "title": [
+    "NSHostingView",
+    "init(coder:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC5keyUp4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func keyUp(with event: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "keyUp(with:)"
+   ]
+  },
   "s:7SwiftUI13NSHostingViewC6layoutyyF": {
    "access": "open",
    "kind": "swift.method",
@@ -71206,6 +75028,87 @@
    "title": [
     "NSHostingView",
     "layout()"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC6rotate4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func rotate(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "rotate(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC7hitTesty6AppKit6NSViewCSgSo7CGPointVF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func hitTest(_ point: NSPoint) -> NSView?",
+   "title": [
+    "NSHostingView",
+    "hitTest(_:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC7keyDown4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func keyDown(with event: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "keyDown(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC7magnify4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func magnify(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "magnify(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC7mouseUp4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func mouseUp(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "mouseUp(with:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC8responds2toSbs13OpaquePointerVSg_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func responds(to selector: Selector!) -> Bool",
+   "title": [
+    "NSHostingView",
+    "responds(to:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC9doCommand2byys13OpaquePointerV_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func doCommand(by selector: Selector)",
+   "title": [
+    "NSHostingView",
+    "doCommand(by:)"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC9isFlippedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override final var isFlipped: Bool { get set }",
+   "title": [
+    "NSHostingView",
+    "isFlipped"
+   ]
+  },
+  "s:7SwiftUI13NSHostingViewC9mouseDown4withy6AppKit7NSEventC_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "override dynamic func mouseDown(with nsEvent: NSEvent)",
+   "title": [
+    "NSHostingView",
+    "mouseDown(with:)"
    ]
   },
   "s:7SwiftUI13OpenURLActionV": {
@@ -89823,6 +93726,15 @@
     "NSHostingController"
    ]
   },
+  "s:7SwiftUI19NSHostingControllerC10identifier6AppKit29NSUserInterfaceItemIdentifierVSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var identifier: NSUserInterfaceItemIdentifier? { get set }",
+   "title": [
+    "NSHostingController",
+    "identifier"
+   ]
+  },
   "s:7SwiftUI19NSHostingControllerC12sizeThatFits2inSo6CGSizeVAG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -89830,6 +93742,60 @@
    "title": [
     "NSHostingController",
     "sizeThatFits(in:)"
+   ]
+  },
+  "s:7SwiftUI19NSHostingControllerC13sizingOptionsAA0c6SizingF0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sizingOptions: NSHostingSizingOptions",
+   "title": [
+    "NSHostingController",
+    "sizingOptions"
+   ]
+  },
+  "s:7SwiftUI19NSHostingControllerC15safeAreaRegionsAA04SafefG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var safeAreaRegions: SafeAreaRegions",
+   "title": [
+    "NSHostingController",
+    "safeAreaRegions"
+   ]
+  },
+  "s:7SwiftUI19NSHostingControllerC20preferredContentSizeSo6CGSizeVvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override dynamic var preferredContentSize: NSSize { get set }",
+   "title": [
+    "NSHostingController",
+    "preferredContentSize"
+   ]
+  },
+  "s:7SwiftUI19NSHostingControllerC20sceneBridgingOptionsAA0c5ScenefG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sceneBridgingOptions: NSHostingSceneBridgingOptions",
+   "title": [
+    "NSHostingController",
+    "sceneBridgingOptions"
+   ]
+  },
+  "s:7SwiftUI19NSHostingControllerC5coder8rootViewACyxGSg10Foundation7NSCoderC_xtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(coder: NSCoder, rootView: Content)",
+   "title": [
+    "NSHostingController",
+    "init(coder:rootView:)"
+   ]
+  },
+  "s:7SwiftUI19NSHostingControllerC5coderACyxGSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "required dynamic init?(coder: NSCoder)",
+   "title": [
+    "NSHostingController",
+    "init(coder:)"
    ]
   },
   "s:7SwiftUI19NSHostingControllerC8rootViewACyxGx_tcfc": {
@@ -118049,7 +122015,7 @@
     "menuStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE9onCommand_7performQrAA8SelectorV_yycSgtF": {
+  "s:7SwiftUI4ViewPAAE9onCommand_7performQrs13OpaquePointerV_yycSgtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onCommand(_ selector: Selector, perform action: (() -> Void)? = nil) -> some View\n",
@@ -125209,32 +129175,6 @@
    "title": [
     "Material",
     "ultraThin"
-   ]
-  },
-  "s:7SwiftUI8SelectorV": {
-   "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct Selector",
-   "title": [
-    "Selector"
-   ]
-  },
-  "s:7SwiftUI8SelectorV4nameSSvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var name: String",
-   "title": [
-    "Selector",
-    "name"
-   ]
-  },
-  "s:7SwiftUI8SelectorVyACSScfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ name: String = \"\")",
-   "title": [
-    "Selector",
-    "init(_:)"
    ]
   },
   "s:7SwiftUI8SettingsV": {

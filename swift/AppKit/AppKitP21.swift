@@ -464,13 +464,19 @@ open class NSDraggingSession: NSObject {
     public override init() { super.init() }
 }
 
-public protocol NSDraggingSource: AnyObject {
-    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: Int) -> Int
-    func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: CGPoint, operation: Int)
+public protocol NSDraggingSource: NSObjectProtocol {
+    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation
+    func draggingSession(_ session: NSDraggingSession, willBeginAt screenPoint: NSPoint)
+    func draggingSession(_ session: NSDraggingSession, movedTo screenPoint: NSPoint)
+    func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation)
+    func ignoreModifierKeys(for session: NSDraggingSession) -> Bool
 }
 public extension NSDraggingSource {
-    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: Int) -> Int { return 1 }
-    func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: CGPoint, operation: Int) {}
+    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation { return .every }
+    func draggingSession(_ session: NSDraggingSession, willBeginAt screenPoint: NSPoint) {}
+    func draggingSession(_ session: NSDraggingSession, movedTo screenPoint: NSPoint) {}
+    func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation) {}
+    func ignoreModifierKeys(for session: NSDraggingSession) -> Bool { return false }
 }
 
 public protocol NSDraggingDestination: AnyObject {

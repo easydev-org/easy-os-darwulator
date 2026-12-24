@@ -29,6 +29,8 @@ __attribute__((objc_root_class))
 - (void)release;
 - (id)autorelease;
 - (NSString *)className;
+- (id)forwardingTargetForSelector:(SEL)aSelector;
+- (void)didChangeValueForKey:(NSString *)key;
 @end
 
 #endif

@@ -23,24 +23,25 @@ public struct NSEdgeInsets: Equatable {
 // NSPasteboard
 // =====================================================================
 
-public struct NSPasteboardType: RawRepresentable, Hashable {
-    public var rawValue: String
-    public init(rawValue: String) { self.rawValue = rawValue }
-    public init(_ raw: String) { self.rawValue = raw }
-    public static let string = NSPasteboardType("public.utf8-plain-text")
-    public static let rtf = NSPasteboardType("public.rtf")
-    public static let html = NSPasteboardType("public.html")
-    public static let png = NSPasteboardType("public.png")
-    public static let tiff = NSPasteboardType("public.tiff")
-    public static let fileURL = NSPasteboardType("public.file-url")
-    public static let URL = NSPasteboardType("public.url")
-    public static let color = NSPasteboardType("com.apple.cocoa.pasteboard.color")
-    public static let multipleTextSelection = NSPasteboardType("com.apple.cocoa.pasteboard.multiple-text-selection")
-    public static let findPanelSearchOptions = NSPasteboardType("com.apple.cocoa.pasteboard.find-panel-search-options")
-}
+public typealias NSPasteboardType = NSPasteboard.PasteboardType
 
 @objc(NSPasteboard)
 open class NSPasteboard: NSObject {
+    public struct PasteboardType: RawRepresentable, Hashable {
+        public var rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public init(_ raw: String) { self.rawValue = raw }
+        public static let string = PasteboardType("public.utf8-plain-text")
+        public static let rtf = PasteboardType("public.rtf")
+        public static let html = PasteboardType("public.html")
+        public static let png = PasteboardType("public.png")
+        public static let tiff = PasteboardType("public.tiff")
+        public static let fileURL = PasteboardType("public.file-url")
+        public static let URL = PasteboardType("public.url")
+        public static let color = PasteboardType("com.apple.cocoa.pasteboard.color")
+        public static let multipleTextSelection = PasteboardType("com.apple.cocoa.pasteboard.multiple-text-selection")
+        public static let findPanelSearchOptions = PasteboardType("com.apple.cocoa.pasteboard.find-panel-search-options")
+    }
     public static let general = NSPasteboard(name: "Apple CFPasteboard general")
     public static let drag = NSPasteboard(name: "Apple CFPasteboard drag")
     public static let find = NSPasteboard(name: "Apple CFPasteboard find")
@@ -758,11 +759,11 @@ open class NSViewController: NSResponder {
     public var view: NSView
     public var title: String = ""
     public var representedObject: AnyObject? = nil
-    public var identifier: String = ""
+    open var identifier: NSUserInterfaceItemIdentifier? = nil
     public var parent: NSViewController? = nil
     public var childViewControllers: [NSViewController] = []
     public var presentedViewControllers: [NSViewController] = []
-    public var preferredContentSize: CGSize = CGSize(width: 0, height: 0)
+    open var preferredContentSize: NSSize = NSSize(width: 0, height: 0)
     public var isViewLoaded: Bool = true
     private var _viewLoadedOnce = false
 
@@ -2078,6 +2079,9 @@ extension NSWindow {
 // =====================================================================
 
 extension NSView {
+    public func _p18RoleRaw() -> String? {
+        return _p18AssocStore["axRole-\(ObjectIdentifier(self).hashValue)"] as? String
+    }
     public func addTrackingArea(_ area: NSTrackingArea) {
         var list = _p18AssocStore["tracking-\(ObjectIdentifier(self).hashValue)"] as? [NSTrackingArea] ?? []
         list.append(area)
@@ -2130,16 +2134,9 @@ extension NSView {
     public func setAccessibilityRole(_ role: String?) {
         _p18AssocStore["axRole-\(ObjectIdentifier(self).hashValue)"] = role
     }
-    public func accessibilityRole() -> String? {
-        return _p18AssocStore["axRole-\(ObjectIdentifier(self).hashValue)"] as? String
-    }
     public func setAccessibilityIdentifier(_ id: String?) {
         _p18AssocStore["axID-\(ObjectIdentifier(self).hashValue)"] = id
     }
-    public func accessibilityIdentifier() -> String? {
-        return _p18AssocStore["axID-\(ObjectIdentifier(self).hashValue)"] as? String
-    }
-    public var isAccessibilityElement: Bool { get { return true } set { } }
     public var accessibilityEnabled: Bool { get { return true } set { } }
 }
 

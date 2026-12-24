@@ -28,45 +28,9 @@
    "func setActivationPolicy(_) -> Bool",
    "func setActivationPolicy(_) -> Int32"
   ],
-  "NSApplicationDelegate": [
-   "protocol NSApplicationDelegate : NSObjectProtocol",
-   "protocol NSApplicationDelegate : AnyObject"
-  ],
-  "NSApplicationDelegate.applicationDidBecomeActive(_:)": [
-   "optional func applicationDidBecomeActive(_)",
-   "func applicationDidBecomeActive(_)"
-  ],
-  "NSApplicationDelegate.applicationDidFinishLaunching(_:)": [
-   "optional func applicationDidFinishLaunching(_)",
-   "func applicationDidFinishLaunching(_)"
-  ],
-  "NSApplicationDelegate.applicationDidHide(_:)": [
-   "optional func applicationDidHide(_)",
-   "func applicationDidHide(_)"
-  ],
-  "NSApplicationDelegate.applicationDidResignActive(_:)": [
-   "optional func applicationDidResignActive(_)",
-   "func applicationDidResignActive(_)"
-  ],
   "NSApplicationDelegate.applicationShouldTerminate(_:)": [
    "optional func applicationShouldTerminate(_) -> NSApplication.TerminateReply",
    "func applicationShouldTerminate(_) -> Int"
-  ],
-  "NSApplicationDelegate.applicationShouldTerminateAfterLastWindowClosed(_:)": [
-   "optional func applicationShouldTerminateAfterLastWindowClosed(_) -> Bool",
-   "func applicationShouldTerminateAfterLastWindowClosed(_) -> Bool"
-  ],
-  "NSApplicationDelegate.applicationWillFinishLaunching(_:)": [
-   "optional func applicationWillFinishLaunching(_)",
-   "func applicationWillFinishLaunching(_)"
-  ],
-  "NSApplicationDelegate.applicationWillHide(_:)": [
-   "optional func applicationWillHide(_)",
-   "func applicationWillHide(_)"
-  ],
-  "NSApplicationDelegate.applicationWillTerminate(_:)": [
-   "optional func applicationWillTerminate(_)",
-   "func applicationWillTerminate(_)"
   ],
   "NSBezierPath.currentPoint": [
    "var currentPoint: NSPoint",
@@ -111,30 +75,6 @@
   "NSCollectionView.delegate": [
    "weak var delegate: (any NSCollectionViewDelegate)?",
    "weak var delegate: AnyObject?"
-  ],
-  "NSCollectionViewDataSource": [
-   "protocol NSCollectionViewDataSource : NSObjectProtocol",
-   "protocol NSCollectionViewDataSource : AnyObject"
-  ],
-  "NSCollectionViewDataSource.collectionView(_:viewForSupplementaryElementOfKind:at:)": [
-   "optional func collectionView(_, viewForSupplementaryElementOfKind, at) -> NSView",
-   "func collectionView(_, viewForSupplementaryElementOfKind, at) -> NSView"
-  ],
-  "NSCollectionViewDataSource.numberOfSections(in:)": [
-   "optional func numberOfSections(in) -> Int",
-   "func numberOfSections(in) -> Int"
-  ],
-  "NSCollectionViewDelegate": [
-   "protocol NSCollectionViewDelegate : NSObjectProtocol",
-   "protocol NSCollectionViewDelegate : AnyObject"
-  ],
-  "NSCollectionViewDelegate.collectionView(_:didDeselectItemsAt:)": [
-   "optional func collectionView(_, didDeselectItemsAt)",
-   "func collectionView(_, didDeselectItemsAt)"
-  ],
-  "NSCollectionViewDelegate.collectionView(_:didSelectItemsAt:)": [
-   "optional func collectionView(_, didSelectItemsAt)",
-   "func collectionView(_, didSelectItemsAt)"
   ],
   "NSCollectionViewItem.imageView": [
    "@IBOutlet weak var imageView: NSImageView?",
@@ -195,10 +135,6 @@
   "NSColor.highlight(withLevel:)": [
    "func highlight(withLevel) -> NSColor?",
    "func highlight(withLevel) -> NSColor"
-  ],
-  "NSColor.init()": [
-   "init()",
-   "override init()"
   ],
   "NSColor.labelColor": [
    "class var labelColor: NSColor",
@@ -324,10 +260,6 @@
    "var alignment: NSTextAlignment",
    "var alignment: Int"
   ],
-  "NSControl.mouseDown(with:)": [
-   "func mouseDown(with)",
-   "override func mouseDown(with)"
-  ],
   "NSControl.target": [
    "weak var target: AnyObject?",
    "var target: AnyObject?"
@@ -388,10 +320,6 @@
    "var displayName: String!",
    "var displayName: String"
   ],
-  "NSDocument.init()": [
-   "init()",
-   "override init()"
-  ],
   "NSDocument.undoManager": [
    "var undoManager: UndoManager?",
    "var undoManager: NSUndoManager"
@@ -408,37 +336,13 @@
    "@IBAction func openDocument(_)",
    "func openDocument(_)"
   ],
-  "NSDraggingDestination": [
-   "protocol NSDraggingDestination : NSObjectProtocol",
-   "protocol NSDraggingDestination : AnyObject"
-  ],
-  "NSDraggingDestination.concludeDragOperation(_:)": [
-   "optional func concludeDragOperation(_)",
-   "func concludeDragOperation(_)"
-  ],
-  "NSDraggingDestination.draggingEnded(_:)": [
-   "optional func draggingEnded(_)",
-   "func draggingEnded(_)"
-  ],
   "NSDraggingDestination.draggingEntered(_:)": [
    "optional func draggingEntered(_) -> NSDragOperation",
    "func draggingEntered(_) -> Int"
   ],
-  "NSDraggingDestination.draggingExited(_:)": [
-   "optional func draggingExited(_)",
-   "func draggingExited(_)"
-  ],
   "NSDraggingDestination.draggingUpdated(_:)": [
    "optional func draggingUpdated(_) -> NSDragOperation",
    "func draggingUpdated(_) -> Int"
-  ],
-  "NSDraggingDestination.performDragOperation(_:)": [
-   "optional func performDragOperation(_) -> Bool",
-   "func performDragOperation(_) -> Bool"
-  ],
-  "NSDraggingDestination.prepareForDragOperation(_:)": [
-   "optional func prepareForDragOperation(_) -> Bool",
-   "func prepareForDragOperation(_) -> Bool"
   ],
   "NSDraggingInfo": [
    "protocol NSDraggingInfo : NSObjectProtocol",
@@ -479,18 +383,6 @@
   "NSDraggingSession.draggingLocation": [
    "var draggingLocation: NSPoint",
    "var draggingLocation: CGPoint"
-  ],
-  "NSDraggingSource": [
-   "protocol NSDraggingSource : NSObjectProtocol",
-   "protocol NSDraggingSource : AnyObject"
-  ],
-  "NSDraggingSource.draggingSession(_:endedAt:operation:)": [
-   "optional func draggingSession(_, endedAt, operation)",
-   "func draggingSession(_, endedAt, operation)"
-  ],
-  "NSDraggingSource.draggingSession(_:sourceOperationMaskFor:)": [
-   "func draggingSession(_, sourceOperationMaskFor) -> NSDragOperation",
-   "func draggingSession(_, sourceOperationMaskFor) -> Int"
   ],
   "NSEvent.characters": [
    "var characters: String?",
@@ -543,10 +435,6 @@
   "NSImageRep.draw(in:)": [
    "func draw(in) -> Bool",
    "func draw(in)"
-  ],
-  "NSImageRep.init()": [
-   "init()",
-   "override init()"
   ],
   "NSImageRep.size": [
    "var size: NSSize",
@@ -608,53 +496,9 @@
    "weak var target: AnyObject?",
    "var target: AnyObject?"
   ],
-  "NSOutlineViewDataSource": [
-   "protocol NSOutlineViewDataSource : NSObjectProtocol",
-   "protocol NSOutlineViewDataSource : AnyObject"
-  ],
-  "NSOutlineViewDataSource.outlineView(_:child:ofItem:)": [
-   "optional func outlineView(_, child, ofItem) -> Any",
-   "func outlineView(_, child, ofItem) -> Any"
-  ],
-  "NSOutlineViewDataSource.outlineView(_:isItemExpandable:)": [
-   "optional func outlineView(_, isItemExpandable) -> Bool",
-   "func outlineView(_, isItemExpandable) -> Bool"
-  ],
-  "NSOutlineViewDataSource.outlineView(_:numberOfChildrenOfItem:)": [
-   "optional func outlineView(_, numberOfChildrenOfItem) -> Int",
-   "func outlineView(_, numberOfChildrenOfItem) -> Int"
-  ],
-  "NSOutlineViewDataSource.outlineView(_:objectValueFor:byItem:)": [
-   "optional func outlineView(_, objectValueFor, byItem) -> Any?",
-   "func outlineView(_, objectValueFor, byItem) -> Any?"
-  ],
-  "NSOutlineViewDataSource.outlineView(_:setObjectValue:for:byItem:)": [
-   "optional func outlineView(_, setObjectValue, for, byItem)",
-   "func outlineView(_, setObjectValue, for, byItem)"
-  ],
   "NSOutlineViewDelegate": [
    "protocol NSOutlineViewDelegate : NSControlTextEditingDelegate",
    "protocol NSOutlineViewDelegate : AnyObject"
-  ],
-  "NSOutlineViewDelegate.outlineView(_:heightOfRowByItem:)": [
-   "optional func outlineView(_, heightOfRowByItem) -> CGFloat",
-   "func outlineView(_, heightOfRowByItem) -> CGFloat"
-  ],
-  "NSOutlineViewDelegate.outlineView(_:isGroupItem:)": [
-   "optional func outlineView(_, isGroupItem) -> Bool",
-   "func outlineView(_, isGroupItem) -> Bool"
-  ],
-  "NSOutlineViewDelegate.outlineView(_:shouldSelectItem:)": [
-   "optional func outlineView(_, shouldSelectItem) -> Bool",
-   "func outlineView(_, shouldSelectItem) -> Bool"
-  ],
-  "NSOutlineViewDelegate.outlineView(_:viewFor:item:)": [
-   "optional func outlineView(_, viewFor, item) -> NSView?",
-   "func outlineView(_, viewFor, item) -> NSView?"
-  ],
-  "NSOutlineViewDelegate.outlineViewSelectionDidChange(_:)": [
-   "optional func outlineViewSelectionDidChange(_)",
-   "func outlineViewSelectionDidChange(_)"
   ],
   "NSPasteboard.general": [
    "class var general: NSPasteboard",
@@ -672,14 +516,6 @@
    "var types: [NSPasteboard.PasteboardType]?",
    "var types: [NSPasteboardType]"
   ],
-  "NSPasteboardReading": [
-   "protocol NSPasteboardReading : NSObjectProtocol",
-   "protocol NSPasteboardReading"
-  ],
-  "NSPasteboardWriting": [
-   "protocol NSPasteboardWriting : NSObjectProtocol",
-   "protocol NSPasteboardWriting"
-  ],
   "NSPopUpButton.itemTitle(at:)": [
    "func itemTitle(at) -> String",
    "func itemTitle(at) -> String?"
@@ -687,10 +523,6 @@
   "NSProgressIndicator.controlSize": [
    "var controlSize: NSControl.ControlSize",
    "var controlSize: Int"
-  ],
-  "NSResponder.init()": [
-   "init()",
-   "override init()"
   ],
   "NSResponder.nextResponder": [
    "unowned(unsafe) var nextResponder: NSResponder?",
@@ -796,10 +628,6 @@
    "var tabStyle: NSTabViewController.TabStyle",
    "var tabStyle: Int"
   ],
-  "NSTabViewController.viewDidLoad()": [
-   "func viewDidLoad()",
-   "override func viewDidLoad()"
-  ],
   "NSTabViewItem.color": [
    "var color: NSColor",
    "var color: NSColor?"
@@ -848,10 +676,6 @@
    "var gridStyleMask: NSTableView.GridLineStyle",
    "var gridStyleMask: Int"
   ],
-  "NSTableView.init(frame:)": [
-   "init(frame)",
-   "override init(frame)"
-  ],
   "NSTableView.intercellSpacing": [
    "var intercellSpacing: NSSize",
    "var intercellSpacing: CGSize"
@@ -868,57 +692,9 @@
    "var style: NSTableView.Style",
    "var style: Int"
   ],
-  "NSTableViewDataSource": [
-   "protocol NSTableViewDataSource : NSObjectProtocol",
-   "protocol NSTableViewDataSource : AnyObject"
-  ],
-  "NSTableViewDataSource.numberOfRows(in:)": [
-   "optional func numberOfRows(in) -> Int",
-   "func numberOfRows(in) -> Int"
-  ],
-  "NSTableViewDataSource.tableView(_:objectValueFor:row:)": [
-   "optional func tableView(_, objectValueFor, row) -> Any?",
-   "func tableView(_, objectValueFor, row) -> Any?"
-  ],
-  "NSTableViewDataSource.tableView(_:setObjectValue:for:row:)": [
-   "optional func tableView(_, setObjectValue, for, row)",
-   "func tableView(_, setObjectValue, for, row)"
-  ],
-  "NSTableViewDataSource.tableView(_:sortDescriptorsDidChange:)": [
-   "optional func tableView(_, sortDescriptorsDidChange)",
-   "func tableView(_, sortDescriptorsDidChange)"
-  ],
   "NSTableViewDelegate": [
    "protocol NSTableViewDelegate : NSControlTextEditingDelegate",
    "protocol NSTableViewDelegate : AnyObject"
-  ],
-  "NSTableViewDelegate.tableView(_:didAdd:forRow:)": [
-   "optional func tableView(_, didAdd, forRow)",
-   "func tableView(_, didAdd, forRow)"
-  ],
-  "NSTableViewDelegate.tableView(_:heightOfRow:)": [
-   "optional func tableView(_, heightOfRow) -> CGFloat",
-   "func tableView(_, heightOfRow) -> CGFloat"
-  ],
-  "NSTableViewDelegate.tableView(_:shouldSelectRow:)": [
-   "optional func tableView(_, shouldSelectRow) -> Bool",
-   "func tableView(_, shouldSelectRow) -> Bool"
-  ],
-  "NSTableViewDelegate.tableView(_:viewFor:row:)": [
-   "optional func tableView(_, viewFor, row) -> NSView?",
-   "func tableView(_, viewFor, row) -> NSView?"
-  ],
-  "NSTableViewDelegate.tableView(_:willDisplayCell:for:row:)": [
-   "optional func tableView(_, willDisplayCell, for, row)",
-   "func tableView(_, willDisplayCell, for, row)"
-  ],
-  "NSTableViewDelegate.tableViewSelectionDidChange(_:)": [
-   "optional func tableViewSelectionDidChange(_)",
-   "func tableViewSelectionDidChange(_)"
-  ],
-  "NSTextView.insertText(_:)": [
-   "func insertText(_)",
-   "override func insertText(_)"
   ],
   "NSToolbar.delegate": [
    "weak var delegate: (any NSToolbarDelegate)?",
@@ -931,10 +707,6 @@
   "NSToolbar.identifier": [
    "var identifier: NSToolbar.Identifier",
    "var identifier: String"
-  ],
-  "NSToolbar.init()": [
-   "init()",
-   "override init()"
   ],
   "NSToolbarItem.action": [
    "var action: Selector?",
@@ -996,10 +768,6 @@
    "var frame: NSRect",
    "var frame: CGRect"
   ],
-  "NSView.intrinsicContentSize": [
-   "var intrinsicContentSize: NSSize",
-   "var intrinsicContentSize: CGSize"
-  ],
   "NSView.leadingAnchor": [
    "var leadingAnchor: NSLayoutXAxisAnchor",
    "var leadingAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
@@ -1011,10 +779,6 @@
   "NSView.nextKeyView": [
    "unowned(unsafe) var nextKeyView: NSView?",
    "var nextKeyView: NSView?"
-  ],
-  "NSView.performKeyEquivalent(with:)": [
-   "func performKeyEquivalent(with) -> Bool",
-   "override func performKeyEquivalent(with) -> Bool"
   ],
   "NSView.previousKeyView": [
    "unowned(unsafe) var previousKeyView: NSView?",
@@ -1047,10 +811,6 @@
   "NSViewController.dismiss(_:)": [
    "@IBAction func dismiss(_)",
    "func dismiss(_)"
-  ],
-  "NSViewController.preferredContentSize": [
-   "var preferredContentSize: NSSize",
-   "var preferredContentSize: CGSize"
   ],
   "NSViewController.presentedViewControllers": [
    "var presentedViewControllers: [NSViewController]?",
@@ -1135,58 +895,6 @@
   "NSWindowController.showWindow(_:)": [
    "@IBAction func showWindow(_)",
    "func showWindow(_)"
-  ],
-  "NSWindowDelegate": [
-   "protocol NSWindowDelegate : NSObjectProtocol",
-   "protocol NSWindowDelegate : AnyObject"
-  ],
-  "NSWindowDelegate.windowDidBecomeKey(_:)": [
-   "optional func windowDidBecomeKey(_)",
-   "func windowDidBecomeKey(_)"
-  ],
-  "NSWindowDelegate.windowDidBecomeMain(_:)": [
-   "optional func windowDidBecomeMain(_)",
-   "func windowDidBecomeMain(_)"
-  ],
-  "NSWindowDelegate.windowDidDeminiaturize(_:)": [
-   "optional func windowDidDeminiaturize(_)",
-   "func windowDidDeminiaturize(_)"
-  ],
-  "NSWindowDelegate.windowDidMiniaturize(_:)": [
-   "optional func windowDidMiniaturize(_)",
-   "func windowDidMiniaturize(_)"
-  ],
-  "NSWindowDelegate.windowDidMove(_:)": [
-   "optional func windowDidMove(_)",
-   "func windowDidMove(_)"
-  ],
-  "NSWindowDelegate.windowDidResignKey(_:)": [
-   "optional func windowDidResignKey(_)",
-   "func windowDidResignKey(_)"
-  ],
-  "NSWindowDelegate.windowDidResignMain(_:)": [
-   "optional func windowDidResignMain(_)",
-   "func windowDidResignMain(_)"
-  ],
-  "NSWindowDelegate.windowDidResize(_:)": [
-   "optional func windowDidResize(_)",
-   "func windowDidResize(_)"
-  ],
-  "NSWindowDelegate.windowDidUpdate(_:)": [
-   "optional func windowDidUpdate(_)",
-   "func windowDidUpdate(_)"
-  ],
-  "NSWindowDelegate.windowShouldClose(_:)": [
-   "optional func windowShouldClose(_) -> Bool",
-   "func windowShouldClose(_) -> Bool"
-  ],
-  "NSWindowDelegate.windowWillClose(_:)": [
-   "optional func windowWillClose(_)",
-   "func windowWillClose(_)"
-  ],
-  "NSWindowDelegate.windowWillMiniaturize(_:)": [
-   "optional func windowWillMiniaturize(_)",
-   "func windowWillMiniaturize(_)"
   ],
   "NSWorkspace.activateFileViewerSelecting(_:)": [
    "func activateFileViewerSelecting(_)",
@@ -6144,10 +5852,6 @@
    "func CGMainDisplayID() -> CGDirectDisplayID",
    "func CGMainDisplayID() -> UInt32"
   ],
-  "CGMutablePath.init()": [
-   "init()",
-   "override init()"
-  ],
   "CGPath.copy()": [
    "func copy() -> CGPath?",
    "func copy() -> CGPath"
@@ -6336,10 +6040,6 @@
    "func precision(_) -> FloatingPointFormatStyle<Value>",
    "func precision(_) -> FloatingPointFormatStyle"
   ],
-  "ISO8601DateFormatter.init()": [
-   "init()",
-   "override init()"
-  ],
   "IndexSet.RangeView.Element": [
    "typealias Element = Range<IndexSet.Element>",
    "typealias Element = Range<Int>"
@@ -6375,10 +6075,6 @@
   "NSAppleScript.source": [
    "var source: String?",
    "var source: String"
-  ],
-  "NSArray.init()": [
-   "init()",
-   "override init()"
   ],
   "NSArray.object(at:)": [
    "func object(at) -> Any",
@@ -6432,10 +6128,6 @@
    "func earlierDate(_) -> Date",
    "@objc func earlierDate(_) -> NSDate"
   ],
-  "NSDate.init()": [
-   "init()",
-   "init!()"
-  ],
   "NSDate.init(timeIntervalSince1970:)": [
    "init(timeIntervalSince1970)",
    "init!(v: Double)"
@@ -6475,10 +6167,6 @@
   "NSDateComponents.year": [
    "var year: Int",
    "var year: Int?"
-  ],
-  "NSDictionary.init()": [
-   "init()",
-   "override init()"
   ],
   "NSDictionary.keyEnumerator()": [
    "func keyEnumerator() -> NSEnumerator",
@@ -6532,10 +6220,6 @@
    "func hasItemConformingToTypeIdentifier(_) -> Bool",
    "@objc func hasItemConformingToTypeIdentifier(_) -> Int32"
   ],
-  "NSItemProvider.init()": [
-   "init()",
-   "override init()"
-  ],
   "NSItemProvider.loadDataRepresentation(forTypeIdentifier:completionHandler:)": [
    "func loadDataRepresentation(forTypeIdentifier, completionHandler) -> Progress",
    "@objc func loadDataRepresentation(forTypeIdentifier, completionHandler)"
@@ -6552,33 +6236,13 @@
    "class func archivedData(withRootObject, requiringSecureCoding) -> Data",
    "class func archivedData(withRootObject, requiringSecureCoding) -> NSData!"
   ],
-  "NSKeyedArchiver.init()": [
-   "init()",
-   "init!()"
-  ],
   "NSKeyedArchiver.requiresSecureCoding": [
    "var requiresSecureCoding: Bool",
    "var requiresSecureCoding: Int32"
   ],
-  "NSKeyedArchiverDelegate": [
-   "protocol NSKeyedArchiverDelegate : NSObjectProtocol",
-   "protocol NSKeyedArchiverDelegate : AnyObject"
-  ],
-  "NSKeyedArchiverDelegate.archiver(_:didEncode:)": [
-   "optional func archiver(_, didEncode)",
-   "func archiver(_, didEncode)"
-  ],
   "NSKeyedArchiverDelegate.archiver(_:willEncode:)": [
    "optional func archiver(_, willEncode) -> Any?",
    "func archiver(_, willEncode)"
-  ],
-  "NSKeyedArchiverDelegate.archiverDidFinish(_:)": [
-   "optional func archiverDidFinish(_)",
-   "func archiverDidFinish(_)"
-  ],
-  "NSKeyedArchiverDelegate.archiverWillFinish(_:)": [
-   "optional func archiverWillFinish(_)",
-   "func archiverWillFinish(_)"
   ],
   "NSKeyedUnarchiver.decodeObject(forKey:)": [
    "func decodeObject(forKey) -> Any?",
@@ -6599,22 +6263,6 @@
   "NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(_:)": [
    "@nonobjc class func unarchiveTopLevelObjectWithData(_) -> Any?",
    "class func unarchiveTopLevelObjectWithData(_) -> NSObject?"
-  ],
-  "NSKeyedUnarchiverDelegate": [
-   "protocol NSKeyedUnarchiverDelegate : NSObjectProtocol",
-   "protocol NSKeyedUnarchiverDelegate : AnyObject"
-  ],
-  "NSKeyedUnarchiverDelegate.unarchiver(_:cannotDecodeObjectOfClassName:originalClasses:)": [
-   "optional func unarchiver(_, cannotDecodeObjectOfClassName, originalClasses) -> AnyClass?",
-   "func unarchiver(_, cannotDecodeObjectOfClassName, originalClasses) -> AnyClass?"
-  ],
-  "NSKeyedUnarchiverDelegate.unarchiver(_:didDecode:)": [
-   "optional func unarchiver(_, didDecode) -> Any?",
-   "func unarchiver(_, didDecode) -> Any?"
-  ],
-  "NSKeyedUnarchiverDelegate.unarchiverDidFinish(_:)": [
-   "optional func unarchiverDidFinish(_)",
-   "func unarchiverDidFinish(_)"
   ],
   "NSLocale.displayName(forKey:value:)": [
    "func displayName(forKey, value) -> String?",
@@ -6640,10 +6288,6 @@
    "var unit: Unit",
    "var unit: NSUnit"
   ],
-  "NSMutableArray.init()": [
-   "init()",
-   "override init()"
-  ],
   "NSMutableArray.removeAllObjects()": [
    "func removeAllObjects()",
    "@objc func removeAllObjects()"
@@ -6660,10 +6304,6 @@
    "func setData(_)",
    "@objc func setData(_)"
   ],
-  "NSMutableDictionary.init()": [
-   "init()",
-   "override init()"
-  ],
   "NSMutableDictionary.removeAllObjects()": [
    "func removeAllObjects()",
    "@objc func removeAllObjects()"
@@ -6675,14 +6315,6 @@
   "NSMutableIndexSet.removeAllIndexes()": [
    "func removeAllIndexes()",
    "@objc func removeAllIndexes()"
-  ],
-  "NSMutableOrderedSet.init()": [
-   "init()",
-   "override init()"
-  ],
-  "NSMutableSet.init()": [
-   "init()",
-   "override init()"
   ],
   "NSMutableSet.removeAllObjects()": [
    "func removeAllObjects()",
@@ -6711,10 +6343,6 @@
   "NSNumber.init(double:)": [
    "init(double)",
    "init!(value: Double)"
-  ],
-  "NSOrderedSet.init()": [
-   "init()",
-   "override init()"
   ],
   "NSOrderedSet.object(at:)": [
    "func object(at) -> Any",
@@ -6748,10 +6376,6 @@
    "func anyObject() -> Any?",
    "@objc func anyObject() -> NSObject?"
   ],
-  "NSSet.init()": [
-   "init()",
-   "override init()"
-  ],
   "NSSet.init(array:)": [
    "init(array)",
    "init!(a: NSArray!)"
@@ -6779,10 +6403,6 @@
   "NSString.hasSuffix(_:)": [
    "func hasSuffix(_) -> Bool",
    "@objc func hasSuffix(_) -> Int32"
-  ],
-  "NSString.init()": [
-   "init()",
-   "override init()"
   ],
   "NSString.init(UTF8String:)": [
    "init?(UTF8String)",
@@ -6831,10 +6451,6 @@
   "NSUUID.getBytes(_:)": [
    "func getBytes(_)",
    "func getBytes(_) -> Int"
-  ],
-  "NSUUID.init()": [
-   "init()",
-   "override init()"
   ],
   "NSUserActivity.delegate": [
    "weak var delegate: (any NSUserActivityDelegate)?",
@@ -6990,10 +6606,6 @@
    "protocol MTLDepthStencilState : NSObjectProtocol",
    "class MTLDepthStencilState"
   ],
-  "MTLDevice": [
-   "protocol MTLDevice : NSObjectProtocol",
-   "protocol MTLDevice : AnyObject"
-  ],
   "MTLDevice.makeBuffer(length:options:)": [
    "func makeBuffer(length, options) -> (any MTLBuffer)?",
    "func makeBuffer(length, options) -> MTLBuffer?"
@@ -7146,18 +6758,6 @@
    "var delegate: (any CAAnimationDelegate)?",
    "weak var delegate: (any CAAnimationDelegate)?"
   ],
-  "CAAnimationDelegate": [
-   "protocol CAAnimationDelegate : NSObjectProtocol",
-   "protocol CAAnimationDelegate : AnyObject"
-  ],
-  "CAAnimationDelegate.animationDidStart(_:)": [
-   "optional func animationDidStart(_)",
-   "func animationDidStart(_)"
-  ],
-  "CAAnimationDelegate.animationDidStop(_:finished:)": [
-   "optional func animationDidStop(_, finished)",
-   "func animationDidStop(_, finished)"
-  ],
   "CAAnimationGroup.animations": [
    "var animations: [CAAnimation]?",
    "var animations: [CAAnimation]"
@@ -7229,10 +6829,6 @@
   "CALayer.delegate": [
    "weak var delegate: (any CALayerDelegate)?",
    "var delegate: AnyObject?"
-  ],
-  "CALayer.init()": [
-   "init()",
-   "override init()"
   ],
   "CALayer.name": [
    "var name: String?",
@@ -7338,18 +6934,5 @@
  "SwiftUI": {},
  "SwiftUICore": {},
  "UniformTypeIdentifiers": {},
- "UserNotifications": {
-  "UNUserNotificationCenterDelegate.userNotificationCenter(_:didReceive:withCompletionHandler:)": [
-   "optional func userNotificationCenter(_, didReceive, withCompletionHandler)",
-   "func userNotificationCenter(_, didReceive, withCompletionHandler)"
-  ],
-  "UNUserNotificationCenterDelegate.userNotificationCenter(_:openSettingsFor:)": [
-   "optional func userNotificationCenter(_, openSettingsFor)",
-   "func userNotificationCenter(_, openSettingsFor)"
-  ],
-  "UNUserNotificationCenterDelegate.userNotificationCenter(_:willPresent:withCompletionHandler:)": [
-   "optional func userNotificationCenter(_, willPresent, withCompletionHandler)",
-   "func userNotificationCenter(_, willPresent, withCompletionHandler)"
-  ]
- }
+ "UserNotifications": {}
 }
