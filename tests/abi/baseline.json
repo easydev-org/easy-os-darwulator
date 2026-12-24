@@ -22644,6 +22644,23 @@
     "Dimension"
    ]
   },
+  "c:@M@Foundation@objc(cs)FileWrapper": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "@objc(FileWrapper) class FileWrapper",
+   "title": [
+    "FileWrapper"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)FileWrapper(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "FileWrapper",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)ISO8601DateFormatter": {
    "access": "public",
    "kind": "swift.class",
@@ -35116,6 +35133,186 @@
    "title": [
     "UnitVolume",
     "gallons"
+   ]
+  },
+  "s:10Foundation11FileWrapperC010addRegularB012withContents17preferredFilenameSSAA4DataV_SStF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func addRegularFile(withContents data: Data, preferredFilename: String) -> String",
+   "title": [
+    "FileWrapper",
+    "addRegularFile(withContents:preferredFilename:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC013directoryWithB8WrappersACSDySSACG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(directoryWithFileWrappers children: [String : FileWrapper])",
+   "title": [
+    "FileWrapper",
+    "init(directoryWithFileWrappers:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC03addbC0ySSACF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func addFileWrapper(_ child: FileWrapper) -> String",
+   "title": [
+    "FileWrapper",
+    "addFileWrapper(_:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC05childB8WrappersSDySSACGSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func childFileWrappers() -> [String : FileWrapper]?",
+   "title": [
+    "FileWrapper",
+    "childFileWrappers()"
+   ]
+  },
+  "s:10Foundation11FileWrapperC06keyForbC0ySSSgACF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func keyForFileWrapper(_ child: FileWrapper) -> String?",
+   "title": [
+    "FileWrapper",
+    "keyForFileWrapper(_:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC06removebC0yyACF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func removeFileWrapper(_ child: FileWrapper)",
+   "title": [
+    "FileWrapper",
+    "removeFileWrapper(_:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC07regularB12WithContentsAcA4DataV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(regularFileWithContents contents: Data)",
+   "title": [
+    "FileWrapper",
+    "init(regularFileWithContents:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regularFileContents: Data?",
+   "title": [
+    "FileWrapper",
+    "regularFileContents"
+   ]
+  },
+  "s:10Foundation11FileWrapperC09isRegularB0Sbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isRegularFile: Bool",
+   "title": [
+    "FileWrapper",
+    "isRegularFile"
+   ]
+  },
+  "s:10Foundation11FileWrapperC11isDirectorySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isDirectory: Bool",
+   "title": [
+    "FileWrapper",
+    "isDirectory"
+   ]
+  },
+  "s:10Foundation11FileWrapperC12fileWrappersSDySSACGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fileWrappers: [String : FileWrapper]?",
+   "title": [
+    "FileWrapper",
+    "fileWrappers"
+   ]
+  },
+  "s:10Foundation11FileWrapperC14isSymbolicLinkSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSymbolicLink: Bool",
+   "title": [
+    "FileWrapper",
+    "isSymbolicLink"
+   ]
+  },
+  "s:10Foundation11FileWrapperC15matchesContents2ofSbAA3URLV_tF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func matchesContents(of url: URL) -> Bool",
+   "title": [
+    "FileWrapper",
+    "matchesContents(of:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC17preferredFilenameSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var preferredFilename: String?",
+   "title": [
+    "FileWrapper",
+    "preferredFilename"
+   ]
+  },
+  "s:10Foundation11FileWrapperC24serializedRepresentationAA4DataVSgyF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func serializedRepresentation() -> Data?",
+   "title": [
+    "FileWrapper",
+    "serializedRepresentation()"
+   ]
+  },
+  "s:10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var symbolicLinkDestinationURL: URL?",
+   "title": [
+    "FileWrapper",
+    "symbolicLinkDestinationURL"
+   ]
+  },
+  "s:10Foundation11FileWrapperC3url7optionsAcA3URLV_SitKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(url: URL, options: Int = 0) throws",
+   "title": [
+    "FileWrapper",
+    "init(url:options:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC4read4from7optionsyAA3URLV_SitKF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func read(from url: URL, options: Int = 0) throws",
+   "title": [
+    "FileWrapper",
+    "read(from:options:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC5write2to7options19originalContentsURLyAA0I0V_SiAISgtKF": {
+   "access": "open",
+   "kind": "swift.method",
+   "sig": "func write(to url: URL, options: Int = 0, originalContentsURL: URL? = nil) throws",
+   "title": [
+    "FileWrapper",
+    "write(to:options:originalContentsURL:)"
+   ]
+  },
+  "s:10Foundation11FileWrapperC8filenameSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var filename: String?",
+   "title": [
+    "FileWrapper",
+    "filename"
    ]
   },
   "s:10Foundation11JSONDecoderC": {
@@ -60516,10 +60713,10 @@
     "showsIndicators"
    ]
   },
-  "s:7SwiftUI10ScrollViewV4axesSivp": {
+  "s:7SwiftUI10ScrollViewV4axesAA4AxisO3SetVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var axes: Int",
+   "sig": "var axes: Axis.Set",
    "title": [
     "ScrollView",
     "axes"
@@ -64590,10 +64787,10 @@
     "FileDocument"
    ]
   },
-  "s:7SwiftUI12FileDocumentP11fileWrapper13configurationyp20WritingConfigurationQz_tKF": {
+  "s:7SwiftUI12FileDocumentP11fileWrapper13configuration10Foundation0cF0C20WritingConfigurationQz_tKF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fileWrapper(configuration: Self.WritingConfiguration) throws -> Any",
+   "sig": "func fileWrapper(configuration: Self.WritingConfiguration) throws -> FileWrapper",
    "title": [
     "FileDocument",
     "fileWrapper(configuration:)"
@@ -64626,19 +64823,28 @@
     "WritingConfiguration"
    ]
   },
-  "s:7SwiftUI12FileDocumentP20readableContentTypesSayypGvpZ": {
+  "s:7SwiftUI12FileDocumentP20readableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
-   "sig": "static var readableContentTypes: [Any] { get }",
+   "sig": "static var readableContentTypes: [UTType] { get }",
    "title": [
     "FileDocument",
     "readableContentTypes"
    ]
   },
-  "s:7SwiftUI12FileDocumentP20writableContentTypesSayypGvpZ": {
+  "s:7SwiftUI12FileDocumentP20writableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
-   "sig": "static var writableContentTypes: [Any] { get }",
+   "sig": "static var writableContentTypes: [UTType] { get }",
+   "title": [
+    "FileDocument",
+    "writableContentTypes"
+   ]
+  },
+  "s:7SwiftUI12FileDocumentPAAE20writableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var writableContentTypes: [UTType] { get }",
    "title": [
     "FileDocument",
     "writableContentTypes"
@@ -66098,7 +66304,7 @@
   "s:7SwiftUI12TextRendererP": {
    "access": "public",
    "kind": "swift.protocol",
-   "sig": "protocol TextRenderer",
+   "sig": "protocol TextRenderer : Animatable",
    "title": [
     "TextRenderer"
    ]
@@ -66119,6 +66325,15 @@
    "title": [
     "TextRenderer",
     "draw(layout:in:)"
+   ]
+  },
+  "s:7SwiftUI12TextRendererPA2A19EmptyAnimatableDataV0fG0RtzrlE010animatableG0AEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var animatableData: EmptyAnimatableData { get set }",
+   "title": [
+    "TextRenderer",
+    "animatableData"
    ]
   },
   "s:7SwiftUI12TimelineViewV": {
@@ -67495,7 +67710,7 @@
   "s:7SwiftUI13NSHostingViewC6layoutyyF": {
    "access": "open",
    "kind": "swift.method",
-   "sig": "override func layout()",
+   "sig": "override dynamic func layout()",
    "title": [
     "NSHostingView",
     "layout()"
@@ -71771,6 +71986,15 @@
    "sig": "@frozen struct GraphicsContext",
    "title": [
     "GraphicsContext"
+   ]
+  },
+  "s:7SwiftUI15GraphicsContextV02cgD004CoreC09CGContextCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var cgContext: CGContext { get }",
+   "title": [
+    "GraphicsContext",
+    "cgContext"
    ]
   },
   "s:7SwiftUI15GraphicsContextV11BlurOptionsV": {
@@ -77449,10 +77673,10 @@
     "colorScheme"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV11controlSizeSivp": {
+  "s:7SwiftUI17EnvironmentValuesV11controlSizeAA07ControlF0Ovp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var controlSize: Int",
+   "sig": "var controlSize: ControlSize",
    "title": [
     "EnvironmentValues",
     "controlSize"
@@ -81998,7 +82222,7 @@
   "s:7SwiftUI19NSViewRepresentableP": {
    "access": "public",
    "kind": "swift.protocol",
-   "sig": "protocol NSViewRepresentable",
+   "sig": "protocol NSViewRepresentable : View",
    "title": [
     "NSViewRepresentable"
    ]
@@ -82021,24 +82245,6 @@
     "updateNSView(_:context:)"
    ]
   },
-  "s:7SwiftUI19NSViewRepresentableP09dismantleC0_11coordinatory0C4TypeQz_yXltF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func dismantleNSView(_ nsView: Self.NSViewType, coordinator: AnyObject)",
-   "title": [
-    "NSViewRepresentable",
-    "dismantleNSView(_:coordinator:)"
-   ]
-  },
-  "s:7SwiftUI19NSViewRepresentableP09dismantleC0_11coordinatory0C4TypeQz_yXltFZ": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "static func dismantleNSView(_ nsView: Self.NSViewType, coordinator: AnyObject)",
-   "title": [
-    "NSViewRepresentable",
-    "dismantleNSView(_:coordinator:)"
-   ]
-  },
   "s:7SwiftUI19NSViewRepresentableP0C4TypeQa": {
    "access": "public",
    "kind": "swift.associatedtype",
@@ -82048,22 +82254,13 @@
     "NSViewType"
    ]
   },
-  "s:7SwiftUI19NSViewRepresentableP12sizeThatFits_6nsView7contextSo6CGSizeVSgAA08ProposedI4SizeV_0C4TypeQzAA0cD7ContextVyxGtF": {
+  "s:7SwiftUI19NSViewRepresentableP11CoordinatorQa": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func sizeThatFits(_ proposal: ProposedViewSize, nsView: Self.NSViewType, context: Self.Context) -> CGSize?",
+   "kind": "swift.associatedtype",
+   "sig": "associatedtype Coordinator = Void",
    "title": [
     "NSViewRepresentable",
-    "sizeThatFits(_:nsView:context:)"
-   ]
-  },
-  "s:7SwiftUI19NSViewRepresentableP15makeCoordinatoryXlyF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeCoordinator() -> AnyObject",
-   "title": [
-    "NSViewRepresentable",
-    "makeCoordinator()"
+    "Coordinator"
    ]
   },
   "s:7SwiftUI19NSViewRepresentableP7Contexta": {
@@ -82084,40 +82281,22 @@
     "updateNSView(_:context:)"
    ]
   },
-  "s:7SwiftUI19NSViewRepresentablePAAE09dismantleC0_11coordinatory0C4TypeQz_yXltF": {
+  "s:7SwiftUI19NSViewRepresentablePAAE15makeCoordinatoryyyt0F0RtzrlF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func dismantleNSView(_ nsView: Self.NSViewType, coordinator: AnyObject)",
-   "title": [
-    "NSViewRepresentable",
-    "dismantleNSView(_:coordinator:)"
-   ]
-  },
-  "s:7SwiftUI19NSViewRepresentablePAAE09dismantleC0_11coordinatory0C4TypeQz_yXltFZ": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "static func dismantleNSView(_ nsView: Self.NSViewType, coordinator: AnyObject)",
-   "title": [
-    "NSViewRepresentable",
-    "dismantleNSView(_:coordinator:)"
-   ]
-  },
-  "s:7SwiftUI19NSViewRepresentablePAAE12sizeThatFits_6nsView7contextSo6CGSizeVSgAA08ProposedI4SizeV_0C4TypeQzAA0cD7ContextVyxGtF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func sizeThatFits(_ proposal: ProposedViewSize, nsView: Self.NSViewType, context: Self.Context) -> CGSize?",
-   "title": [
-    "NSViewRepresentable",
-    "sizeThatFits(_:nsView:context:)"
-   ]
-  },
-  "s:7SwiftUI19NSViewRepresentablePAAE15makeCoordinatoryXlyF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeCoordinator() -> AnyObject",
+   "sig": "func makeCoordinator() -> Self.Coordinator where Self.Coordinator == ()",
    "title": [
     "NSViewRepresentable",
     "makeCoordinator()"
+   ]
+  },
+  "s:7SwiftUI19NSViewRepresentablePAAE4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "NSViewRepresentable",
+    "body"
    ]
   },
   "s:7SwiftUI19NavigationSplitViewV": {
@@ -85262,10 +85441,10 @@
     "ReferenceFileDocument"
    ]
   },
-  "s:7SwiftUI21ReferenceFileDocumentP11fileWrapper8snapshot13configurationyp8SnapshotQz_AA0dE18WriteConfigurationVtKF": {
+  "s:7SwiftUI21ReferenceFileDocumentP11fileWrapper8snapshot13configuration10Foundation0dG0C8SnapshotQz_AA0dE18WriteConfigurationVtKF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func fileWrapper(snapshot: Self.Snapshot, configuration: FileDocumentWriteConfiguration) throws -> Any",
+   "sig": "func fileWrapper(snapshot: Self.Snapshot, configuration: FileDocumentWriteConfiguration) throws -> FileWrapper",
    "title": [
     "ReferenceFileDocument",
     "fileWrapper(snapshot:configuration:)"
@@ -85280,19 +85459,19 @@
     "init(configuration:)"
    ]
   },
-  "s:7SwiftUI21ReferenceFileDocumentP20readableContentTypesSayypGvpZ": {
+  "s:7SwiftUI21ReferenceFileDocumentP20readableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
-   "sig": "static var readableContentTypes: [Any] { get }",
+   "sig": "static var readableContentTypes: [UTType] { get }",
    "title": [
     "ReferenceFileDocument",
     "readableContentTypes"
    ]
   },
-  "s:7SwiftUI21ReferenceFileDocumentP20writableContentTypesSayypGvpZ": {
+  "s:7SwiftUI21ReferenceFileDocumentP20writableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
-   "sig": "static var writableContentTypes: [Any] { get }",
+   "sig": "static var writableContentTypes: [UTType] { get }",
    "title": [
     "ReferenceFileDocument",
     "writableContentTypes"
@@ -85307,13 +85486,22 @@
     "Snapshot"
    ]
   },
-  "s:7SwiftUI21ReferenceFileDocumentP8snapshot11contentType8SnapshotQzyp_tKF": {
+  "s:7SwiftUI21ReferenceFileDocumentP8snapshot11contentType8SnapshotQz07UniformH11Identifiers6UTTypeV_tKF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func snapshot(contentType: Any) throws -> Self.Snapshot",
+   "sig": "func snapshot(contentType: UTType) throws -> Self.Snapshot",
    "title": [
     "ReferenceFileDocument",
     "snapshot(contentType:)"
+   ]
+  },
+  "s:7SwiftUI21ReferenceFileDocumentPAAE20writableContentTypesSay22UniformTypeIdentifiers6UTTypeVGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var writableContentTypes: [UTType] { get }",
+   "title": [
+    "ReferenceFileDocument",
+    "writableContentTypes"
    ]
   },
   "s:7SwiftUI21ScrollTransitionPhaseO": {
@@ -91111,27 +91299,27 @@
   "s:7SwiftUI26NSViewRepresentableContextV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct NSViewRepresentableContext<Representable>",
+   "sig": "struct NSViewRepresentableContext<View> where View : NSViewRepresentable",
    "title": [
     "NSViewRepresentableContext"
    ]
   },
-  "s:7SwiftUI26NSViewRepresentableContextV11coordinator11environmentACyxGyXl_AA17EnvironmentValuesVtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(coordinator: AnyObject, environment: EnvironmentValues = EnvironmentValues())",
-   "title": [
-    "NSViewRepresentableContext",
-    "init(coordinator:environment:)"
-   ]
-  },
-  "s:7SwiftUI26NSViewRepresentableContextV11coordinatoryXlvp": {
+  "s:7SwiftUI26NSViewRepresentableContextV11coordinator11CoordinatorQzvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var coordinator: AnyObject",
+   "sig": "let coordinator: View.Coordinator",
    "title": [
     "NSViewRepresentableContext",
     "coordinator"
+   ]
+  },
+  "s:7SwiftUI26NSViewRepresentableContextV11coordinator11environmentACyxG11CoordinatorQz_AA17EnvironmentValuesVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(coordinator: View.Coordinator, environment: EnvironmentValues = EnvironmentValues())",
+   "title": [
+    "NSViewRepresentableContext",
+    "init(coordinator:environment:)"
    ]
   },
   "s:7SwiftUI26NSViewRepresentableContextV11environmentAA17EnvironmentValuesVvp": {
@@ -93043,28 +93231,28 @@
     "FileDocumentReadConfiguration"
    ]
   },
-  "s:7SwiftUI29FileDocumentReadConfigurationV11contentType4fileACyp_yptcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(contentType: Any = 0, file: Any = 0)",
-   "title": [
-    "FileDocumentReadConfiguration",
-    "init(contentType:file:)"
-   ]
-  },
-  "s:7SwiftUI29FileDocumentReadConfigurationV11contentTypeypvp": {
+  "s:7SwiftUI29FileDocumentReadConfigurationV11contentType07UniformH11Identifiers6UTTypeVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var contentType: Any",
+   "sig": "var contentType: UTType",
    "title": [
     "FileDocumentReadConfiguration",
     "contentType"
    ]
   },
-  "s:7SwiftUI29FileDocumentReadConfigurationV4fileypvp": {
+  "s:7SwiftUI29FileDocumentReadConfigurationV11contentType4fileAC07UniformH11Identifiers6UTTypeV_10Foundation0C7WrapperCtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(contentType: UTType = .data, file: FileWrapper = FileWrapper())",
+   "title": [
+    "FileDocumentReadConfiguration",
+    "init(contentType:file:)"
+   ]
+  },
+  "s:7SwiftUI29FileDocumentReadConfigurationV4file10Foundation0C7WrapperCvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var file: Any",
+   "sig": "var file: FileWrapper",
    "title": [
     "FileDocumentReadConfiguration",
     "file"
@@ -93153,7 +93341,7 @@
   "s:7SwiftUI29NSViewControllerRepresentableP": {
    "access": "public",
    "kind": "swift.protocol",
-   "sig": "protocol NSViewControllerRepresentable",
+   "sig": "protocol NSViewControllerRepresentable : View",
    "title": [
     "NSViewControllerRepresentable"
    ]
@@ -93185,10 +93373,19 @@
     "NSViewControllerType"
    ]
   },
-  "s:7SwiftUI29NSViewControllerRepresentableP15makeCoordinatoryXlyF": {
+  "s:7SwiftUI29NSViewControllerRepresentableP11CoordinatorQa": {
+   "access": "public",
+   "kind": "swift.associatedtype",
+   "sig": "associatedtype Coordinator = Void",
+   "title": [
+    "NSViewControllerRepresentable",
+    "Coordinator"
+   ]
+  },
+  "s:7SwiftUI29NSViewControllerRepresentableP15makeCoordinator0G0QzyF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func makeCoordinator() -> AnyObject",
+   "sig": "func makeCoordinator() -> Self.Coordinator",
    "title": [
     "NSViewControllerRepresentable",
     "makeCoordinator()"
@@ -93212,10 +93409,10 @@
     "updateNSViewController(_:context:)"
    ]
   },
-  "s:7SwiftUI29NSViewControllerRepresentablePAAE15makeCoordinatoryXlyF": {
+  "s:7SwiftUI29NSViewControllerRepresentablePAAE15makeCoordinatoryyyt0G0RtzrlF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func makeCoordinator() -> AnyObject",
+   "sig": "func makeCoordinator() -> Self.Coordinator where Self.Coordinator == ()",
    "title": [
     "NSViewControllerRepresentable",
     "makeCoordinator()"
@@ -93653,10 +93850,10 @@
     "FileDocumentWriteConfiguration"
    ]
   },
-  "s:7SwiftUI30FileDocumentWriteConfigurationV08existingC010Foundation3URLVSgvp": {
+  "s:7SwiftUI30FileDocumentWriteConfigurationV08existingC010Foundation0C7WrapperCSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var existingFile: URL?",
+   "sig": "var existingFile: FileWrapper?",
    "title": [
     "FileDocumentWriteConfiguration",
     "existingFile"
@@ -93671,22 +93868,22 @@
     "existingDocument"
    ]
   },
-  "s:7SwiftUI30FileDocumentWriteConfigurationV11contentType08existingD00iC0ACyp_ypSg10Foundation3URLVSgtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(contentType: Any = 0, existingDocument: Any? = nil, existingFile: URL? = nil)",
-   "title": [
-    "FileDocumentWriteConfiguration",
-    "init(contentType:existingDocument:existingFile:)"
-   ]
-  },
-  "s:7SwiftUI30FileDocumentWriteConfigurationV11contentTypeypvp": {
+  "s:7SwiftUI30FileDocumentWriteConfigurationV11contentType07UniformH11Identifiers6UTTypeVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var contentType: Any",
+   "sig": "var contentType: UTType",
    "title": [
     "FileDocumentWriteConfiguration",
     "contentType"
+   ]
+  },
+  "s:7SwiftUI30FileDocumentWriteConfigurationV11contentType08existingD00iC0AC07UniformH11Identifiers6UTTypeV_ypSg10Foundation0C7WrapperCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(contentType: UTType = .data, existingDocument: Any? = nil, existingFile: FileWrapper? = nil)",
+   "title": [
+    "FileDocumentWriteConfiguration",
+    "init(contentType:existingDocument:existingFile:)"
    ]
   },
   "s:7SwiftUI30HierarchicalShapeStyleModifierV": {
@@ -95350,27 +95547,27 @@
   "s:7SwiftUI36NSViewControllerRepresentableContextV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct NSViewControllerRepresentableContext<Representable>",
+   "sig": "struct NSViewControllerRepresentableContext<ViewController> where ViewController : NSViewControllerRepresentable",
    "title": [
     "NSViewControllerRepresentableContext"
    ]
   },
-  "s:7SwiftUI36NSViewControllerRepresentableContextV11coordinator11environmentACyxGyXl_AA17EnvironmentValuesVtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(coordinator: AnyObject, environment: EnvironmentValues = EnvironmentValues())",
-   "title": [
-    "NSViewControllerRepresentableContext",
-    "init(coordinator:environment:)"
-   ]
-  },
-  "s:7SwiftUI36NSViewControllerRepresentableContextV11coordinatoryXlvp": {
+  "s:7SwiftUI36NSViewControllerRepresentableContextV11coordinator11CoordinatorQzvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var coordinator: AnyObject",
+   "sig": "let coordinator: ViewController.Coordinator",
    "title": [
     "NSViewControllerRepresentableContext",
     "coordinator"
+   ]
+  },
+  "s:7SwiftUI36NSViewControllerRepresentableContextV11coordinator11environmentACyxG11CoordinatorQz_AA17EnvironmentValuesVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(coordinator: ViewController.Coordinator, environment: EnvironmentValues = EnvironmentValues())",
+   "title": [
+    "NSViewControllerRepresentableContext",
+    "init(coordinator:environment:)"
    ]
   },
   "s:7SwiftUI36NSViewControllerRepresentableContextV11environmentAA17EnvironmentValuesVvp": {
@@ -104515,21 +104712,81 @@
     "primary"
    ]
   },
-  "s:7SwiftUI5ColorV7resolve2inAcA17EnvironmentValuesV_tF": {
+  "s:7SwiftUI5ColorV7resolve2inAC8ResolvedVAA17EnvironmentValuesV_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func resolve(in environment: EnvironmentValues) -> Color",
+   "sig": "func resolve(in environment: EnvironmentValues) -> Color.Resolved",
    "title": [
     "Color",
     "resolve(in:)"
    ]
   },
-  "s:7SwiftUI5ColorV8Resolveda": {
+  "s:7SwiftUI5ColorV8ResolvedV": {
    "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias Resolved = Color",
+   "kind": "swift.struct",
+   "sig": "struct Resolved",
    "title": [
     "Color",
+    "Resolved"
+   ]
+  },
+  "s:7SwiftUI5ColorV8ResolvedV10linearBlueSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var linearBlue: Float",
+   "title": [
+    "Color",
+    "Resolved",
+    "linearBlue"
+   ]
+  },
+  "s:7SwiftUI5ColorV8ResolvedV11linearGreenSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var linearGreen: Float",
+   "title": [
+    "Color",
+    "Resolved",
+    "linearGreen"
+   ]
+  },
+  "s:7SwiftUI5ColorV8ResolvedV7opacitySfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var opacity: Float",
+   "title": [
+    "Color",
+    "Resolved",
+    "opacity"
+   ]
+  },
+  "s:7SwiftUI5ColorV8ResolvedV9linearRed0E5Green0E4Blue7opacityAESf_S3ftcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(linearRed: Float = 0, linearGreen: Float = 0, linearBlue: Float = 0, opacity: Float = 1)",
+   "title": [
+    "Color",
+    "Resolved",
+    "init(linearRed:linearGreen:linearBlue:opacity:)"
+   ]
+  },
+  "s:7SwiftUI5ColorV8ResolvedV9linearRedSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var linearRed: Float",
+   "title": [
+    "Color",
+    "Resolved",
+    "linearRed"
+   ]
+  },
+  "s:7SwiftUI5ColorV8ResolvedVADa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Resolved = Never",
+   "title": [
+    "Color",
+    "Resolved",
     "Resolved"
    ]
   },
@@ -106032,6 +106289,15 @@
     "init(opaque:colorMode:rendersAsynchronously:renderer:symbols:)"
    ]
   },
+  "s:7SwiftUI6CanvasV6opaque9colorMode21rendersAsynchronously8renderer7symbolsACyxGSb_SiSbyAA15GraphicsContextV_So6CGSizeVtcxyXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false, renderer: @escaping (GraphicsContext, CGSize) -> Void, @ViewBuilder symbols: () -> Symbols)",
+   "title": [
+    "Canvas",
+    "init(opaque:colorMode:rendersAsynchronously:renderer:symbols:)"
+   ]
+  },
   "s:7SwiftUI6CanvasV6opaque9colorMode21rendersAsynchronously8rendererACyAA9EmptyViewVGSb_SiSby12CoreGraphics9CGContextC_So6CGSizeVtctcAIRszrlufc": {
    "access": "public",
    "kind": "swift.init",
@@ -106041,19 +106307,28 @@
     "init(opaque:colorMode:rendersAsynchronously:renderer:)"
    ]
   },
-  "s:7SwiftUI6CanvasV7symbolsxSgvp": {
+  "s:7SwiftUI6CanvasV6opaque9colorMode21rendersAsynchronously8rendererACyAA9EmptyViewVGSb_SiSbyAA15GraphicsContextV_So6CGSizeVtctcAIRszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false, renderer: @escaping (GraphicsContext, CGSize) -> Void) where Symbols == EmptyView",
+   "title": [
+    "Canvas",
+    "init(opaque:colorMode:rendersAsynchronously:renderer:)"
+   ]
+  },
+  "s:7SwiftUI6CanvasV7symbolsxvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var symbols: Symbols?",
+   "sig": "var symbols: Symbols",
    "title": [
     "Canvas",
     "symbols"
    ]
   },
-  "s:7SwiftUI6CanvasV8rendereryy12CoreGraphics9CGContextC_So6CGSizeVtcvp": {
+  "s:7SwiftUI6CanvasV8rendereryyAA15GraphicsContextV_So6CGSizeVtcvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var renderer: (CGContext, CGSize) -> Void",
+   "sig": "var renderer: (GraphicsContext, CGSize) -> Void",
    "title": [
     "Canvas",
     "renderer"
@@ -107857,7 +108132,7 @@
   "s:7SwiftUI7SectionV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Section<Content, Header> where Content : View, Header : View",
+   "sig": "struct Section<Parent, Content, Footer> where Parent : View, Content : View, Footer : View",
    "title": [
     "Section"
    ]
@@ -107871,34 +108146,70 @@
     "body"
    ]
   },
-  "s:7SwiftUI7SectionV6footerAA9EmptyViewVSgvp": {
+  "s:7SwiftUI7SectionV6footer7contentACyAA9EmptyViewVq_q0_Gq0__q_yXEtcAGRszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(footer: Footer, @ViewBuilder content: () -> Content) where Parent == EmptyView",
+   "title": [
+    "Section",
+    "init(footer:content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionV6footerq0_vp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var footer: EmptyView?",
+   "sig": "var footer: Footer",
    "title": [
     "Section",
     "footer"
    ]
   },
-  "s:7SwiftUI7SectionV6headerq_vp": {
+  "s:7SwiftUI7SectionV6header6footer7contentACyxq_q0_Gx_q0_q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: Parent, footer: Footer, @ViewBuilder content: () -> Content)",
+   "title": [
+    "Section",
+    "init(header:footer:content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionV6header7contentACyxq_AA9EmptyViewVGx_q_yXEtcAGRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: Parent, @ViewBuilder content: () -> Content) where Footer == EmptyView",
+   "title": [
+    "Section",
+    "init(header:content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionV6headerxvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var header: Header",
+   "sig": "var header: Parent",
    "title": [
     "Section",
     "header"
    ]
   },
-  "s:7SwiftUI7SectionV7content6headerACyxq_GxyXE_q_yXEtcfc": {
+  "s:7SwiftUI7SectionV7content6header6footerACyxq_q0_Gq_yXE_xyXEq0_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header)",
+   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer)",
+   "title": [
+    "Section",
+    "init(content:header:footer:)"
+   ]
+  },
+  "s:7SwiftUI7SectionV7content6headerACyxq_AA9EmptyViewVGq_yXE_xyXEtcAGRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Footer == EmptyView",
    "title": [
     "Section",
     "init(content:header:)"
    ]
   },
-  "s:7SwiftUI7SectionV7contentxvp": {
+  "s:7SwiftUI7SectionV7contentq_vp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var content: Content",
@@ -107907,7 +108218,7 @@
     "content"
    ]
   },
-  "s:7SwiftUI7SectionVA2A4TextVRs_rlE_7contentACyxAEGAA18LocalizedStringKeyV_xyXEtcfc": {
+  "s:7SwiftUI7SectionVA2A4TextVRszAA9EmptyViewVRs0_rlE_7contentACyAEq_AGGAA18LocalizedStringKeyV_q_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
@@ -107916,16 +108227,34 @@
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI7SectionVA2A4TextVRs_rlE_7contentACyxAEGSS_xyXEtcfc": {
+  "s:7SwiftUI7SectionVA2A4TextVRszAA9EmptyViewVRs0_rlE_7contentACyAEq_AGGqd___q_yXEtcSyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ title: String, @ViewBuilder content: () -> Content)",
+   "sig": "init<S>(_ title: S, @ViewBuilder content: () -> Content) where S : StringProtocol",
    "title": [
     "Section",
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI7SectionVA2A9EmptyViewVRs_rlE7contentACyxAEGxyXE_tcfc": {
+  "s:7SwiftUI7SectionVA2A4TextVRszrlE_7content6footerACyAEq_q0_GAA18LocalizedStringKeyV_q_yXEq0_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer)",
+   "title": [
+    "Section",
+    "init(_:content:footer:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A4TextVRszrlE_7content6footerACyAEq_q0_Gqd___q_yXEq0_yXEtcSyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) where S : StringProtocol",
+   "title": [
+    "Section",
+    "init(_:content:footer:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A9EmptyViewVRszAERs0_rlE7contentACyAEq_AEGq_yXE_tcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(@ViewBuilder content: () -> Content)",

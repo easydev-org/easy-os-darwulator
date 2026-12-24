@@ -61601,6 +61601,1335 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "FileWrapper",
+        "printedName": "FileWrapper",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "preferredFilename",
+            "printedName": "preferredFilename",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC17preferredFilenameSSSgvp",
+            "mangledName": "$s10Foundation11FileWrapperC17preferredFilenameSSSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC17preferredFilenameSSSgvg",
+                "mangledName": "$s10Foundation11FileWrapperC17preferredFilenameSSSgvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC17preferredFilenameSSSgvs",
+                "mangledName": "$s10Foundation11FileWrapperC17preferredFilenameSSSgvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC17preferredFilenameSSSgvM",
+                "mangledName": "$s10Foundation11FileWrapperC17preferredFilenameSSSgvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "filename",
+            "printedName": "filename",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC8filenameSSSgvp",
+            "mangledName": "$s10Foundation11FileWrapperC8filenameSSSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC8filenameSSSgvg",
+                "mangledName": "$s10Foundation11FileWrapperC8filenameSSSgvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC8filenameSSSgvs",
+                "mangledName": "$s10Foundation11FileWrapperC8filenameSSSgvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC8filenameSSSgvM",
+                "mangledName": "$s10Foundation11FileWrapperC8filenameSSSgvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isDirectory",
+            "printedName": "isDirectory",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC11isDirectorySbvp",
+            "mangledName": "$s10Foundation11FileWrapperC11isDirectorySbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC11isDirectorySbvg",
+                "mangledName": "$s10Foundation11FileWrapperC11isDirectorySbvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC11isDirectorySbvs",
+                "mangledName": "$s10Foundation11FileWrapperC11isDirectorySbvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC11isDirectorySbvM",
+                "mangledName": "$s10Foundation11FileWrapperC11isDirectorySbvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isRegularFile",
+            "printedName": "isRegularFile",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC09isRegularB0Sbvp",
+            "mangledName": "$s10Foundation11FileWrapperC09isRegularB0Sbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC09isRegularB0Sbvg",
+                "mangledName": "$s10Foundation11FileWrapperC09isRegularB0Sbvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC09isRegularB0Sbvs",
+                "mangledName": "$s10Foundation11FileWrapperC09isRegularB0Sbvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC09isRegularB0SbvM",
+                "mangledName": "$s10Foundation11FileWrapperC09isRegularB0SbvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isSymbolicLink",
+            "printedName": "isSymbolicLink",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC14isSymbolicLinkSbvp",
+            "mangledName": "$s10Foundation11FileWrapperC14isSymbolicLinkSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC14isSymbolicLinkSbvg",
+                "mangledName": "$s10Foundation11FileWrapperC14isSymbolicLinkSbvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC14isSymbolicLinkSbvs",
+                "mangledName": "$s10Foundation11FileWrapperC14isSymbolicLinkSbvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC14isSymbolicLinkSbvM",
+                "mangledName": "$s10Foundation11FileWrapperC14isSymbolicLinkSbvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "fileWrappers",
+            "printedName": "fileWrappers",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.String : Foundation.FileWrapper]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Foundation.FileWrapper]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FileWrapper",
+                        "printedName": "Foundation.FileWrapper",
+                        "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC12fileWrappersSDySSACGSgvp",
+            "mangledName": "$s10Foundation11FileWrapperC12fileWrappersSDySSACGSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "[Swift.String : Foundation.FileWrapper]?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Dictionary",
+                        "printedName": "[Swift.String : Foundation.FileWrapper]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "FileWrapper",
+                            "printedName": "Foundation.FileWrapper",
+                            "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+                          }
+                        ],
+                        "usr": "s:SD"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC12fileWrappersSDySSACGSgvg",
+                "mangledName": "$s10Foundation11FileWrapperC12fileWrappersSDySSACGSgvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "[Swift.String : Foundation.FileWrapper]?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Dictionary",
+                        "printedName": "[Swift.String : Foundation.FileWrapper]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "FileWrapper",
+                            "printedName": "Foundation.FileWrapper",
+                            "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+                          }
+                        ],
+                        "usr": "s:SD"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC12fileWrappersSDySSACGSgvs",
+                "mangledName": "$s10Foundation11FileWrapperC12fileWrappersSDySSACGSgvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC12fileWrappersSDySSACGSgvM",
+                "mangledName": "$s10Foundation11FileWrapperC12fileWrappersSDySSACGSgvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "regularFileContents",
+            "printedName": "regularFileContents",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Data?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvp",
+            "mangledName": "$s10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Data?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Data",
+                        "printedName": "Foundation.Data",
+                        "usr": "s:10Foundation4DataV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvg",
+                "mangledName": "$s10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Data?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Data",
+                        "printedName": "Foundation.Data",
+                        "usr": "s:10Foundation4DataV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvs",
+                "mangledName": "$s10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvM",
+                "mangledName": "$s10Foundation11FileWrapperC07regularB8ContentsAA4DataVSgvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "symbolicLinkDestinationURL",
+            "printedName": "symbolicLinkDestinationURL",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvp",
+            "mangledName": "$s10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.URL?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvg",
+                "mangledName": "$s10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.URL?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvs",
+                "mangledName": "$s10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvM",
+                "mangledName": "$s10Foundation11FileWrapperC26symbolicLinkDestinationURLAA0G0VSgvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileWrapper",
+                "printedName": "Foundation.FileWrapper",
+                "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@Foundation@objc(cs)FileWrapper(im)init",
+            "mangledName": "$s10Foundation11FileWrapperCACycfc",
+            "moduleName": "Foundation",
+            "overriding": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(regularFileWithContents:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileWrapper",
+                "printedName": "Foundation.FileWrapper",
+                "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation11FileWrapperC07regularB12WithContentsAcA4DataV_tcfc",
+            "mangledName": "$s10Foundation11FileWrapperC07regularB12WithContentsAcA4DataV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(directoryWithFileWrappers:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileWrapper",
+                "printedName": "Foundation.FileWrapper",
+                "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Foundation.FileWrapper]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FileWrapper",
+                    "printedName": "Foundation.FileWrapper",
+                    "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation11FileWrapperC013directoryWithB8WrappersACSDySSACG_tcfc",
+            "mangledName": "$s10Foundation11FileWrapperC013directoryWithB8WrappersACSDySSACG_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(url:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileWrapper",
+                "printedName": "Foundation.FileWrapper",
+                "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "hasDefaultArg": true,
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation11FileWrapperC3url7optionsAcA3URLV_SitKcfc",
+            "mangledName": "$s10Foundation11FileWrapperC3url7optionsAcA3URLV_SitKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "read",
+            "printedName": "read(from:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "hasDefaultArg": true,
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC4read4from7optionsyAA3URLV_SitKF",
+            "mangledName": "$s10Foundation11FileWrapperC4read4from7optionsyAA3URLV_SitKF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "write",
+            "printedName": "write(to:options:originalContentsURL:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "hasDefaultArg": true,
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC5write2to7options19originalContentsURLyAA0I0V_SiAISgtKF",
+            "mangledName": "$s10Foundation11FileWrapperC5write2to7options19originalContentsURLyAA0I0V_SiAISgtKF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "matchesContents",
+            "printedName": "matchesContents(of:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC15matchesContents2ofSbAA3URLV_tF",
+            "mangledName": "$s10Foundation11FileWrapperC15matchesContents2ofSbAA3URLV_tF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addFileWrapper",
+            "printedName": "addFileWrapper(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FileWrapper",
+                "printedName": "Foundation.FileWrapper",
+                "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC03addbC0ySSACF",
+            "mangledName": "$s10Foundation11FileWrapperC03addbC0ySSACF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addRegularFile",
+            "printedName": "addRegularFile(withContents:preferredFilename:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC010addRegularB012withContents17preferredFilenameSSAA4DataV_SStF",
+            "mangledName": "$s10Foundation11FileWrapperC010addRegularB012withContents17preferredFilenameSSAA4DataV_SStF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeFileWrapper",
+            "printedName": "removeFileWrapper(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FileWrapper",
+                "printedName": "Foundation.FileWrapper",
+                "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC06removebC0yyACF",
+            "mangledName": "$s10Foundation11FileWrapperC06removebC0yyACF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "keyForFileWrapper",
+            "printedName": "keyForFileWrapper(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FileWrapper",
+                "printedName": "Foundation.FileWrapper",
+                "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC06keyForbC0ySSSgACF",
+            "mangledName": "$s10Foundation11FileWrapperC06keyForbC0ySSSgACF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "childFileWrappers",
+            "printedName": "childFileWrappers()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.String : Foundation.FileWrapper]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Foundation.FileWrapper]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FileWrapper",
+                        "printedName": "Foundation.FileWrapper",
+                        "usr": "c:@M@Foundation@objc(cs)FileWrapper"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC05childB8WrappersSDySSACGSgyF",
+            "mangledName": "$s10Foundation11FileWrapperC05childB8WrappersSDySSACGSgyF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "serializedRepresentation",
+            "printedName": "serializedRepresentation()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Data?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FileWrapperC24serializedRepresentationAA4DataVSgyF",
+            "mangledName": "$s10Foundation11FileWrapperC24serializedRepresentationAA4DataVSgyF",
+            "moduleName": "Foundation",
+            "isOpen": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@Foundation@objc(cs)FileWrapper",
+        "mangledName": "$s10Foundation11FileWrapperC",
+        "moduleName": "Foundation",
+        "isOpen": true,
+        "objc_name": "FileWrapper",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "Foundation.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "NSDistributedNotificationCenter",
         "printedName": "NSDistributedNotificationCenter",
         "children": [
@@ -114434,6 +115763,48 @@
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
       "offset": 426749,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "BooleanLiteral",
+      "offset": 427823,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "BooleanLiteral",
+      "offset": 427866,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "BooleanLiteral",
+      "offset": 427910,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "IntegerLiteral",
+      "offset": 428570,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "IntegerLiteral",
+      "offset": 428829,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "IntegerLiteral",
+      "offset": 428981,
       "length": 1,
       "value": "0"
     },

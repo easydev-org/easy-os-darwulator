@@ -2724,3 +2724,36 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   Apple-SDK 宽客户端 `swiftui_types` 未解析 89 → **71**（846 中 775 resolved = 91.6%）。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/`apple_layout_gate` PASS；
   ABI baseline 12,441 符号；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。
+
+### P27.3y — Section 3 参数泛型 + FileDocument/UTType/FileWrapper + Representable Coordinator + Canvas(GraphicsContext)
+
+- `Section<Parent, Content, Footer>`（Apple 顺序）取代旧的 2 参数版本，补 `init(content:header:footer:)`、`init(content:header:)`、
+  `init(header:content:)`、`init(footer:content:)`、`init(header:footer:content:)`、`init(_ titleKey/content/footer:)` 与
+  `Parent == EmptyView/Text` 便捷 init；`_makeNode` 在 footer 非 EmptyView 时加入 footer 节点。
+- `FileDocument` / `ReferenceFileDocument` 真实类型：`readableContentTypes/writableContentTypes: [UTType]`、
+  `fileWrapper(configuration:) -> FileWrapper`、`snapshot(contentType: UTType)`；`FileDocumentReadConfiguration.contentType: UTType`、
+  `.file: FileWrapper`；`FileDocumentWriteConfiguration.contentType: UTType`、`.existingFile: FileWrapper?`；
+  `FileDocument/ReferenceFileDocument` extension 默认 `writableContentTypes = readableContentTypes`。
+  在 Foundation 模块新增 `FileWrapper` 真实类（`regularFileWithContents:`/`directoryWithFileWrappers:`/`url:options:`/`read/write`/
+  `addFileWrapper`/`addRegularFile`/`removeFileWrapper`/`keyForFileWrapper`/`childFileWrappers`/`serializedRepresentation`），
+  移除旧 `typealias FileWrapper = NSFileWrapper`；`swift/build_ui.sh` 为 libSwiftUI 增加 `-needed_library libUniformTypeIdentifiers.dylib`
+  （dual-run gate 需要加载 UTType 元数据）。
+- `NSViewRepresentable` / `NSViewControllerRepresentable` 改为 `: View` 并带 `associatedtype Coordinator = Void`，
+  `makeCoordinator() -> Coordinator`（默认 `Void`），`NSViewRepresentableContext<View>`/`NSViewControllerRepresentableContext<ViewController>`
+  泛型约束到对应 Representable 且 `let coordinator: View.Coordinator`；`NSViewRepresentable` 默认 `var body: Never`；
+  `NSHostingView.layout()` 标记 `dynamic`。
+- `Canvas<Symbols>`：`renderer: (GraphicsContext, CGSize) -> Void`、`symbols: Symbols`（非可选），新增 `GraphicsContext(ctx:)`
+  并暴露 `cgContext`，`_makeNode` 用 `GraphicsContext(ctx: cg)` 调用 renderer（保留 `CGContext` 便捷重载）。
+- `Color.Resolved` 改为 `struct Resolved: ShapeStyle`（`linearRed/linearGreen/linearBlue/opacity`），`Color.resolve(in:) -> Color.Resolved`；
+  `TextRenderer: Animatable`（默认 `animatableData`）；`EnvironmentValues.controlSize: ControlSize`；`ScrollView.axes: Axis.Set`；
+  `ScrollPhaseChangeContext.velocity: CGVector?`；`AccessibilityZoomGestureAction` 补回 `point` 并保留 `location`；
+  `DropInfo.itemProviders -> [NSItemProvider]`；`Text.Layout.subscript -> Line`；`TimelineSchedule`/`TextAttribute`/`TextVariantPreference` 改 protocol；
+  `ExplicitTimelineSchedule<Entries>` 泛型化；`NSHostingMenu` 改 `final class`。
+- conformance 归一化：`init<...>()` 的泛型参数列表同样剥离（`init<V>(titleKey:…)` == `init(_:…)`）；`let`→`var` 归一化移至属性包装标签剥离之后，
+  使 `@MainActor @preconcurrency let coordinator` 与 `var coordinator` 等价。
+- 行为测试 `tests/ui/p273.swift` 新增 `SectionCanvasProbe`：`Section { … } header: { … } footer: { … }` + `Canvas`（GraphicsContext）+
+  `Color.red.resolve(in:)`，输出 `sectionCanvas=texts=head,body,foot canvasOps=true colResolved=1.0`，`run_p273.sh` 预期同步。
+- conformance：SwiftUI 112 → **91**，SwiftUICore 58 → **52**，基线 2,015 → **1,976**（新 drift 0）；common 44,544（coverage 37.1%）；
+  Apple-SDK 宽客户端 `swiftui_types` 未解析 71 → **68**（846 中 778 resolved = 92.0%）；`swiftui_surface` 295/300。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/`apple_layout_gate` PASS；
+  ABI baseline 12,477 符号；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。

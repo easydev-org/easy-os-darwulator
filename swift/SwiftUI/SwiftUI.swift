@@ -534,8 +534,21 @@ public struct _VariadicView_Children: View {
     }
     public var hashValue: Int { return hexWithAlpha.hashValue }
     public var description: String { return "Color(r: \(r), g: \(g), b: \(b), a: \(a))" }
-    public func resolve(in environment: EnvironmentValues) -> Color { return self }
-    public typealias Resolved = Color
+    public struct Resolved: Hashable, Sendable, ShapeStyle {
+        public typealias Resolved = Never
+        public func _apply(to shape: inout _ShapeStyle_Shape) {}
+        public static func _apply(to type: inout _ShapeStyle_ShapeType) {}
+        public var linearRed: Float
+        public var linearGreen: Float
+        public var linearBlue: Float
+        public var opacity: Float
+        public init(linearRed: Float = 0, linearGreen: Float = 0, linearBlue: Float = 0, opacity: Float = 1) {
+            self.linearRed = linearRed; self.linearGreen = linearGreen; self.linearBlue = linearBlue; self.opacity = opacity
+        }
+    }
+    public func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+        return Color.Resolved(linearRed: 0, linearGreen: 0, linearBlue: 0, opacity: 1)
+    }
     public var animatableData: AnimatablePair<Float, AnimatablePair<Float, AnimatablePair<Float, Float>>> {
         get { AnimatablePair(Float(r), AnimatablePair(Float(g), AnimatablePair(Float(b), Float(a)))) }
         set { self = Color(red: Double(newValue.first), green: Double(newValue.second.first), blue: Double(newValue.second.second.first), opacity: Double(newValue.second.second.second)) }
@@ -1050,7 +1063,7 @@ public struct EnvironmentValues {
     public var isEnabled: Bool = true
     public var lineSpacing: CGFloat = 0
     public var accessibilityReduceMotion: Bool = false
-    public var controlSize: Int = 0
+    public var controlSize: ControlSize = .regular
     @usableFromInline var font: Font? = nil
     @usableFromInline var foregroundColor: Color? = nil
     public var openWindowHandler: ((String, Any?) -> Void)? = nil
@@ -2399,15 +2412,15 @@ public struct LazyHStack<Content: View>: View, _SwiftUIViewNode {
 }
 
 public struct ScrollView<Content: View>: View, _SwiftUIViewNode {
-    public var axes: Int
+    public var axes: Axis.Set
     public var showsIndicators: Bool
     public var content: Content
     public init(_ axes: Int, showsIndicators: Bool = true, @ViewBuilder content: () -> Content) {
-        self.axes = axes; self.showsIndicators = showsIndicators; self.content = content()
+        self.axes = axes == 0 ? .horizontal : (axes == 2 ? .vertical : [.vertical, .horizontal])
+        self.showsIndicators = showsIndicators; self.content = content()
     }
     public init(_ axes: Axis.Set = .vertical, showsIndicators: Bool = true, @ViewBuilder content: () -> Content) {
-        self.axes = axes.contains(.horizontal) ? 0 : 1
-        self.showsIndicators = showsIndicators; self.content = content()
+        self.axes = axes; self.showsIndicators = showsIndicators; self.content = content()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -3126,20 +3139,30 @@ extension Label where Title == Text, Icon == Image {
 }
 
 public struct Canvas<Symbols: View>: View, _SwiftUIViewNode {
-    public var renderer: (CGContext, CGSize) -> Void
-    public var symbols: Symbols?
+    public var renderer: (GraphicsContext, CGSize) -> Void
+    public var symbols: Symbols
+    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
+                renderer: @escaping (GraphicsContext, CGSize) -> Void) where Symbols == EmptyView {
+        self.renderer = renderer; self.symbols = EmptyView() as! Symbols
+    }
+    public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
+                renderer: @escaping (GraphicsContext, CGSize) -> Void, @ViewBuilder symbols: () -> Symbols) {
+        self.renderer = renderer; self.symbols = symbols()
+    }
     public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
                 renderer: @escaping (CGContext, CGSize) -> Void) where Symbols == EmptyView {
-        self.renderer = renderer; self.symbols = nil
+        self.renderer = { ctx, size in renderer(ctx.cgContext, size) }; self.symbols = EmptyView() as! Symbols
     }
     public init(opaque: Bool = false, colorMode: Int = 0, rendersAsynchronously: Bool = false,
                 renderer: @escaping (CGContext, CGSize) -> Void, @ViewBuilder symbols: () -> Symbols) {
-        self.renderer = renderer; self.symbols = symbols()
+        self.renderer = { ctx, size in renderer(ctx.cgContext, size) }; self.symbols = symbols()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Canvas")
-        n.canvasRenderer = renderer
+        n.canvasRenderer = { cg, size in
+            renderer(GraphicsContext(ctx: cg), size)
+        }
         return n
     }
 }
@@ -3346,28 +3369,50 @@ extension TabView {
     }
 }
 
-public struct Section<Content: View, Header: View>: View, _SwiftUIViewNode {
+public struct Section<Parent: View, Content: View, Footer: View>: View, _SwiftUIViewNode {
     public var content: Content
-    public var header: Header
-    public var footer: EmptyView?
-    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header) {
-        self.content = content(); self.header = header()
+    public var header: Parent
+    public var footer: Footer
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer) {
+        self.content = content(); self.header = header(); self.footer = footer()
+    }
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Footer == EmptyView {
+        self.content = content(); self.header = header(); self.footer = EmptyView() as! Footer
+    }
+    public init(header: Parent, @ViewBuilder content: () -> Content) where Footer == EmptyView {
+        self.content = content(); self.header = header; self.footer = EmptyView() as! Footer
+    }
+    public init(footer: Footer, @ViewBuilder content: () -> Content) where Parent == EmptyView {
+        self.content = content(); self.header = EmptyView() as! Parent; self.footer = footer
+    }
+    public init(header: Parent, footer: Footer, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.header = header; self.footer = footer
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Section")
-        n.add(_renderAny(header)); n.add(_renderAny(content)); return n
+        n.add(_renderAny(header)); n.add(_renderAny(content))
+        if !(footer is EmptyView) { n.add(_renderAny(footer)) }
+        return n
     }
 }
-extension Section where Header == EmptyView {
-    public init(@ViewBuilder content: () -> Content) { self.content = content(); self.header = EmptyView() as! Header }
+extension Section where Parent == EmptyView, Footer == EmptyView {
+    public init(@ViewBuilder content: () -> Content) { self.content = content(); self.header = EmptyView() as! Parent; self.footer = EmptyView() as! Footer }
 }
-extension Section where Header == Text {
+extension Section where Parent == Text, Footer == EmptyView {
     public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
-        self.content = content(); self.header = Text(titleKey) as! Header
+        self.content = content(); self.header = Text(titleKey) as! Parent; self.footer = EmptyView() as! Footer
     }
-    public init(_ title: String, @ViewBuilder content: () -> Content) {
-        self.content = content(); self.header = Text(title) as! Header
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.header = Text(title) as! Parent; self.footer = EmptyView() as! Footer
+    }
+}
+extension Section where Parent == Text {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
+        self.content = content(); self.header = Text(titleKey) as! Parent; self.footer = footer()
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
+        self.content = content(); self.header = Text(title) as! Parent; self.footer = footer()
     }
 }
 

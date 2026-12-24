@@ -1756,6 +1756,7 @@ extension BlendMode: Hashable {
         set { storage.ctx.concatenate(newValue) }
     }
     public init(ctx: CGContext) { storage = Storage(ctx) }
+    public var cgContext: CGContext { return storage.ctx }
     public mutating func scaleBy(x: CGFloat, y: CGFloat) { storage.ctx.scaleBy(x: x, y: y) }
     public mutating func translateBy(x: CGFloat, y: CGFloat) { storage.ctx.translateBy(x: x, y: y) }
     public mutating func rotate(by angle: Angle) { storage.ctx.rotate(by: CGFloat(angle.radians)) }

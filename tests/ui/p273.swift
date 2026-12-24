@@ -197,6 +197,24 @@ struct RenderSideProbe: View {
     }
 }
 
+
+struct SectionCanvasProbe: View {
+    var body: some View {
+        VStack(spacing: 2) {
+            Section {
+                Text("body")
+            } header: {
+                Text("head")
+            } footer: {
+                Text("foot")
+            }
+            Canvas { ctx, size in
+                ctx.fill(Path(CGRect(x: 0, y: 0, width: size.width, height: size.height)), with: .color(.red))
+            }.frame(width: 20, height: 10)
+        }.frame(width: 120, height: 80)
+    }
+}
+
 @main
 struct Main {
     static func main() {
@@ -318,6 +336,10 @@ struct Main {
         let r11 = _SwiftUIRenderer(width: 120, height: 80)
         let c11 = r11.render(RenderSideProbe())
         print("renderSide=texts=\(r11.stats.texts.joined(separator: ",")) eoFill=\(r11.stats.eoFillShapes) blend=\(c11.ops.contains { $0.name == "setBlendMode" })")
+        // 12) Section header/content/footer + Canvas(GraphicsContext) (P27.3y).
+        let r12 = _SwiftUIRenderer(width: 140, height: 100)
+        let c12 = r12.render(SectionCanvasProbe())
+        print("sectionCanvas=texts=\(r12.stats.texts.joined(separator: ",")) canvasOps=\(c12.ops.count > 0) colResolved=\(Color.red.resolve(in: EnvironmentValues()).opacity)")
         print("P273_TEST_DONE")
     }
 }

@@ -73,7 +73,7 @@ LINK_EXTRA=""
 build_mod CoreText "$ROOT/swift/CoreText"
 LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib -needed_library $ROOT/swift/Combine/libCombine.dylib -needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/AppKit/libAppKit.dylib"
 build_mod SwiftUI "$ROOT/swift/SwiftUI"
-/usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name "$(install_name_for SwiftUI)" -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -needed_library "$ROOT/swift/Combine/libCombine.dylib" -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
+/usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name "$(install_name_for SwiftUI)" -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -needed_library "$ROOT/swift/Combine/libCombine.dylib" -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib" -needed_library "$ROOT/swift/UniformTypeIdentifiers/libUniformTypeIdentifiers.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
 LINK_EXTRA=""
 build_mod Metal "$ROOT/swift/Metal"
 echo "[ui] built"

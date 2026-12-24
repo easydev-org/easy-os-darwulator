@@ -1430,10 +1430,6 @@
    "struct AnySubscriber<Input, Failure>",
    "class AnySubscriber<Input, Failure>"
   ],
-  "AnySubscriber.init(_:)": [
-   "init<S>(s: S)",
-   "init<S>(subscriber: S)"
-  ],
   "CurrentValueSubject.allSatisfy(_:)": [
    "func allSatisfy(_) -> Publishers.AllSatisfy<CurrentValueSubject>",
    "func allSatisfy(_) -> AnyPublisher<Bool, CurrentValueSubject.Failure>"
@@ -5430,10 +5426,6 @@
    "func tryScan(_, _) -> Publishers.TryScan<Publishers, T>",
    "func tryScan(_, _) -> AnyPublisher<T, any Error>"
   ],
-  "Publishers.Share.upstream": [
-   "final let upstream: Upstream",
-   "var upstream: Upstream"
-  ],
   "Publishers.Share.zip(_:)": [
    "func zip(_) -> Publishers.Zip<Publishers, P>",
    "func zip(_) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
@@ -7408,34 +7400,6 @@
    "struct EditableCollectionContent<Content, Data>",
    "protocol EditableCollectionContent"
   ],
-  "FileDocument.fileWrapper(configuration:)": [
-   "func fileWrapper(configuration) -> FileWrapper",
-   "func fileWrapper(configuration) -> Any"
-  ],
-  "FileDocument.readableContentTypes": [
-   "static var readableContentTypes: [UTType]",
-   "static var readableContentTypes: [Any]"
-  ],
-  "FileDocument.writableContentTypes": [
-   "static var writableContentTypes: [UTType]",
-   "static var writableContentTypes: [Any]"
-  ],
-  "FileDocumentReadConfiguration.contentType": [
-   "var contentType: UTType",
-   "var contentType: Any"
-  ],
-  "FileDocumentReadConfiguration.file": [
-   "var file: FileWrapper",
-   "var file: Any"
-  ],
-  "FileDocumentWriteConfiguration.contentType": [
-   "var contentType: UTType",
-   "var contentType: Any"
-  ],
-  "FileDocumentWriteConfiguration.existingFile": [
-   "var existingFile: FileWrapper?",
-   "var existingFile: URL?"
-  ],
   "FocusState.projectedValue": [
    "var projectedValue: FocusState<Value>.Binding",
    "var projectedValue: Binding<Value>"
@@ -7516,10 +7480,6 @@
    "subscript(position) -> IndexedIdentifierCollection<Base, ID>.Element",
    "subscript(i) -> (Base.Element, ID)"
   ],
-  "LabeledContent.init(_:value:)": [
-   "init<S>(titleKey: LocalizedStringKey, value: S)",
-   "init(_, value)"
-  ],
   "LongPressGesture.onEnded(_:)": [
    "func onEnded(_) -> _EndedGesture<LongPressGesture>",
    "func onEnded(_) -> _LongPressModifier"
@@ -7540,50 +7500,6 @@
    "var projectedValue: ObservedObject<DelegateType>.Wrapper",
    "var projectedValue: Binding<DelegateType>"
   ],
-  "NSHostingView.layout()": [
-   "override dynamic func layout()",
-   "override func layout()"
-  ],
-  "NSViewControllerRepresentable": [
-   "protocol NSViewControllerRepresentable : View",
-   "protocol NSViewControllerRepresentable"
-  ],
-  "NSViewControllerRepresentable.makeCoordinator()": [
-   "func makeCoordinator() -> NSViewControllerRepresentable.Coordinator",
-   "func makeCoordinator() -> AnyObject"
-  ],
-  "NSViewControllerRepresentableContext": [
-   "struct NSViewControllerRepresentableContext<ViewController>",
-   "struct NSViewControllerRepresentableContext<Representable>"
-  ],
-  "NSViewControllerRepresentableContext.coordinator": [
-   "let coordinator: ViewController.Coordinator",
-   "var coordinator: AnyObject"
-  ],
-  "NSViewRepresentable": [
-   "protocol NSViewRepresentable : View",
-   "protocol NSViewRepresentable"
-  ],
-  "NSViewRepresentable.makeCoordinator()": [
-   "func makeCoordinator() -> NSViewRepresentable.Coordinator",
-   "func makeCoordinator() -> AnyObject"
-  ],
-  "NSViewRepresentableContext": [
-   "struct NSViewRepresentableContext<View>",
-   "struct NSViewRepresentableContext<Representable>"
-  ],
-  "NSViewRepresentableContext.coordinator": [
-   "let coordinator: View.Coordinator",
-   "var coordinator: AnyObject"
-  ],
-  "NavigationLink.init(_:value:)": [
-   "init<P>(titleKey: LocalizedStringKey, value: P?)",
-   "init(_, value)"
-  ],
-  "NavigationLink.init(value:label:)": [
-   "init<P>(value: P?, @ViewBuilder label: () -> Label)",
-   "init(value, label)"
-  ],
   "NavigationPath.codable": [
    "var codable: NavigationPath.CodableRepresentation?",
    "var codable: Any?"
@@ -7600,22 +7516,6 @@
    "struct Label",
    "typealias Label = ButtonStyleConfiguration.Label"
   ],
-  "ProgressView.init(_:value:total:)": [
-   "init<V>(titleKey: LocalizedStringKey, value: V?, total: V)",
-   "init(_, value, total)"
-  ],
-  "ReferenceFileDocument.fileWrapper(snapshot:configuration:)": [
-   "func fileWrapper(snapshot, configuration) -> FileWrapper",
-   "func fileWrapper(snapshot, configuration) -> Any"
-  ],
-  "ReferenceFileDocument.readableContentTypes": [
-   "static var readableContentTypes: [UTType]",
-   "static var readableContentTypes: [Any]"
-  ],
-  "ReferenceFileDocument.writableContentTypes": [
-   "static var writableContentTypes: [UTType]",
-   "static var writableContentTypes: [Any]"
-  ],
   "RotationGesture.onChanged(_:)": [
    "func onChanged(_) -> _ChangedGesture<RotationGesture>",
    "func onChanged(_) -> _GestureValueModifier"
@@ -7623,10 +7523,6 @@
   "RotationGesture.onEnded(_:)": [
    "func onEnded(_) -> _EndedGesture<RotationGesture>",
    "func onEnded(_) -> _GestureValueModifier"
-  ],
-  "SceneStorage.init(wrappedValue:_:)": [
-   "init<RowValue>(wrappedValue: Value), _ key: String)",
-   "init(wrappedValue, _)"
   ],
   "ScrollAnchorRole.initialOffset": [
    "static var initialOffset: ScrollAnchorRole",
@@ -7644,29 +7540,9 @@
    "var velocity: CGVector",
    "var velocity: CGPoint"
   ],
-  "ScrollView.axes": [
-   "var axes: Axis.Set",
-   "var axes: Int"
-  ],
-  "Section": [
-   "struct Section<Parent, Content, Footer>",
-   "struct Section<Content, Header>"
-  ],
   "Section.contextMenu(menuItems:)": [
    "func contextMenu(menuItems) -> ModifiedContent<Section, _ContextMenuTableRowModifier<M>>",
    "func contextMenu(menuItems) -> some"
-  ],
-  "Section.init(_:content:)": [
-   "init<V>(titleKey: LocalizedStringKey, @TableRowBuilder<V> content: () -> Content)",
-   "init(_, content)"
-  ],
-  "Section.init(content:)": [
-   "init<V>(@TableRowBuilder<V> content: () -> Content)",
-   "init(content)"
-  ],
-  "Section.init(content:header:)": [
-   "init<V, H>(@TableRowBuilder<V> content: () -> Content, @ViewBuilder header: () -> H)",
-   "init(content, header)"
   ],
   "Section.itemProvider(_:)": [
    "func itemProvider(_) -> ModifiedContent<Section, ItemProviderTableRowModifier>",
@@ -7772,10 +7648,6 @@
    "var body: Tab<Value, Content, Label>",
    "var body: some View"
   ],
-  "Tab.init(_:systemImage:content:)": [
-   "init<S>(title: S, systemImage: String, @ViewBuilder content: () -> Content)",
-   "init(_, systemImage, content)"
-  ],
   "TabContentBuilder": [
    "struct TabContentBuilder<TabValue>",
    "struct TabContentBuilder"
@@ -7834,10 +7706,6 @@
    "func makeChartDescriptor() -> AXChartDescriptor",
    "func makeChartDescriptor() -> AXChartDescriptorRepresentable.ChartDescriptor"
   ],
-  "Anchor.Source.init(_:)": [
-   "init<T>(array: [Anchor<T>.Source])",
-   "init(_)"
-  ],
   "AngularGradient.body": [
    "var body: _ShapeView<Rectangle, AngularGradient>",
    "var body: some View"
@@ -7882,18 +7750,6 @@
    "var indices: Value.Indices",
    "var indices: Binding<Value>.Indices"
   ],
-  "Canvas.renderer": [
-   "var renderer: (GraphicsContext, CGSize) -> Void",
-   "var renderer: (CGContext, CGSize) -> Void"
-  ],
-  "Canvas.symbols": [
-   "var symbols: Symbols",
-   "var symbols: Symbols?"
-  ],
-  "Color.Resolved": [
-   "struct Resolved",
-   "typealias Resolved = Color"
-  ],
   "Color.cgColor": [
    "var cgColor: CGColor?",
    "var cgColor: CGColor"
@@ -7902,10 +7758,6 @@
    "var gradient: AnyGradient",
    "var gradient: LinearGradient"
   ],
-  "Color.resolve(in:)": [
-   "func resolve(in) -> Color.Resolved",
-   "func resolve(in) -> Color"
-  ],
   "EllipticalGradient.body": [
    "var body: _ShapeView<Rectangle, EllipticalGradient>",
    "var body: some View"
@@ -7913,10 +7765,6 @@
   "EnvironmentObject.projectedValue": [
    "var projectedValue: EnvironmentObject<ObjectType>.Wrapper",
    "var projectedValue: ObservedObject<ObjectType>.Wrapper"
-  ],
-  "EnvironmentValues.controlSize": [
-   "var controlSize: ControlSize",
-   "var controlSize: Int"
   ],
   "EnvironmentValues.subscript(_:)": [
    "subscript<K>(key: K.Type) -> K.Value",
@@ -8041,10 +7889,6 @@
   "TapGesture.onEnded(_:)": [
    "func onEnded(_) -> _EndedGesture<TapGesture>",
    "func onEnded(_) -> _TapGestureModifier"
-  ],
-  "TextRenderer": [
-   "protocol TextRenderer : Animatable",
-   "protocol TextRenderer"
   ],
   "TextRenderer.draw(layout:in:)": [
    "func draw(layout, in)",

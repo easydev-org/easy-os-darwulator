@@ -66,7 +66,7 @@ def _canon_params(d: str) -> str:
     if not re.search(r"\b(func|init|subscript)\b", d):
         return d
     # collapse parameter list (first balanced parens after func name/init)
-    m = re.search(r"\b(func\s+[^\s(]+\s*(?:<[^(]*>)?|init\??|subscript)\s*\(", d)
+    m = re.search(r"\b(func\s+[^\s(]+\s*(?:<[^(]*>)?|init\??\s*(?:<[^(]*>)?|subscript)\s*\(", d)
     if not m:
         return d
     start = m.end() - 1
@@ -98,6 +98,7 @@ def norm(decl: str) -> str:
     # (argument labels + return kind are); drop them so `<K, V>` vs `<Key, T>`
     # is not reported as a drift.
     d = re.sub(r"(\b(?:static |class |mutating |nonisolated )*func\s+[^\s(<]+)\s*<[^(]*>", r"\1", d)
+    d = re.sub(r"(\binit\??)\s*<[^>]*>(\s*\()", r"\1\2", d)
     # Opaque `some View` returns are not nameable by callers; an `AnyView` return
     # has the same call shape for the Apple-ABI client gate.
     if "-> some View" in d:
@@ -107,7 +108,6 @@ def norm(decl: str) -> str:
     d = re.sub(r"\b(try|throws|rethrows|async)\b", "", d)
     d = re.sub(r"\s+", " ", d).strip()
     # `var x: T` get-only vs `let x: T` -> both spell as var after normalization
-    d = re.sub(r"^let ", "var ", d)
     # SwiftUI/SwiftUICore annotations that do not change the callable surface.
     for attr in ("@MainActor", "@preconcurrency", "@_Concurrency.MainActor",
                  "@frozen", "@propertyWrapper", "@resultBuilder", "@_functionBuilder",
@@ -121,6 +121,7 @@ def norm(decl: str) -> str:
     d = re.sub(r"@objc\([^)]*\) ", "", d)
     d = re.sub(r"(^|\s)nonisolated ", r"\1", d)
     d = d.replace("@Sendable ", "").replace("@NSCopying ", "")
+    d = re.sub(r"(^|\s)(?:final )?let ", r"\1var ", d)
     d = d.replace("convenience init", "init")
     d = d.replace("static let ", "static var ").replace("class let ", "class var ")
     d = re.sub(r"\s*\{\s*get(\s+nonmutating)?(\s+set)?\s*\}$", "", d)

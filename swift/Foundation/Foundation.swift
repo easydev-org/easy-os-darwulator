@@ -9851,3 +9851,42 @@ extension Double {
     public func formatted(_ style: FloatingPointFormatStyle) -> String { return style.format(self) }
     public func formatted() -> String { return FloatingPointFormatStyle().format(self) }
 }
+
+@objc(FileWrapper)
+open class FileWrapper: NSObject {
+    public var preferredFilename: String?
+    public var filename: String?
+    public var isDirectory: Bool = false
+    public var isRegularFile: Bool = false
+    public var isSymbolicLink: Bool = false
+    public var fileWrappers: [String: FileWrapper]? = nil
+    public var regularFileContents: Data? = nil
+    public var symbolicLinkDestinationURL: URL? = nil
+    private var contents: Data = Data()
+    public override init() { super.init() }
+    public init(regularFileWithContents contents: Data) {
+        super.init()
+        self.contents = contents
+        self.regularFileContents = contents
+        self.isRegularFile = true
+    }
+    public init(directoryWithFileWrappers children: [String: FileWrapper]) {
+        super.init()
+        self.fileWrappers = children
+        self.isDirectory = true
+    }
+    public init(url: URL, options: Int = 0) throws {
+        super.init()
+        if let d = try? Data(contentsOf: url) { self.contents = d; self.regularFileContents = d; self.isRegularFile = true }
+        self.filename = url.lastPathComponent
+    }
+    open func read(from url: URL, options: Int = 0) throws { if let d = try? Data(contentsOf: url) { self.contents = d; self.regularFileContents = d } }
+    open func write(to url: URL, options: Int = 0, originalContentsURL: URL? = nil) throws { try? contents.write(to: url) }
+    open func matchesContents(of url: URL) -> Bool { return false }
+    open func addFileWrapper(_ child: FileWrapper) -> String { self.fileWrappers = self.fileWrappers ?? [:]; self.fileWrappers?[child.filename ?? "child"] = child; return child.filename ?? "child" }
+    open func addRegularFile(withContents data: Data, preferredFilename: String) -> String { let f = FileWrapper(regularFileWithContents: data); f.preferredFilename = preferredFilename; f.filename = preferredFilename; self.fileWrappers = self.fileWrappers ?? [:]; self.fileWrappers?[preferredFilename] = f; return preferredFilename }
+    open func removeFileWrapper(_ child: FileWrapper) { if let n = child.filename { self.fileWrappers?.removeValue(forKey: n) } }
+    open func keyForFileWrapper(_ child: FileWrapper) -> String? { return child.filename }
+    open func childFileWrappers() -> [String: FileWrapper]? { return fileWrappers }
+    open func serializedRepresentation() -> Data? { return contents }
+}

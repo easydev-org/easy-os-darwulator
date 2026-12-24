@@ -1113,29 +1113,26 @@ public struct ToolbarItemPlacement {
 
 // ---- NSViewRepresentable / NSViewControllerRepresentable + NSHostingView -
 
-public protocol NSViewRepresentable {
+public protocol NSViewRepresentable: View {
     associatedtype NSViewType: NSView
+    associatedtype Coordinator = Void
     typealias Context = NSViewRepresentableContext<Self>
     func makeNSView(context: Context) -> NSViewType
     func updateNSView(_ nsView: NSViewType, context: Context)
-    func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject)
-    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSViewType, context: Context) -> CGSize?
-    static func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject)
-    func makeCoordinator() -> AnyObject
 }
 public extension NSViewRepresentable {
     func updateNSView(_ nsView: NSViewType, context: Context) {}
-    func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject) {}
-    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSViewType, context: Context) -> CGSize? { return nil }
-    static func dismantleNSView(_ nsView: NSViewType, coordinator: AnyObject) {}
-    func makeCoordinator() -> AnyObject { return NSObject() }
+    func makeCoordinator() -> Coordinator where Coordinator == Void { return () }
 }
-public struct NSViewRepresentableContext<Representable> {
-    public var coordinator: AnyObject
+public struct NSViewRepresentableContext<View: NSViewRepresentable> {
+    public let coordinator: View.Coordinator
     public var environment: EnvironmentValues
-    public init(coordinator: AnyObject, environment: EnvironmentValues = EnvironmentValues()) {
+    public init(coordinator: View.Coordinator, environment: EnvironmentValues = EnvironmentValues()) {
         self.coordinator = coordinator; self.environment = environment
     }
+}
+public extension NSViewRepresentable {
+    var body: Never { fatalError() }
 }
 public struct _ViewRepresentableWrapper<R: NSViewRepresentable>: View, _SwiftUIViewNode {
     public var representable: R
@@ -1156,21 +1153,22 @@ extension View {
     }
 }
 
-public protocol NSViewControllerRepresentable {
+public protocol NSViewControllerRepresentable: View {
     associatedtype NSViewControllerType: NSViewController
+    associatedtype Coordinator = Void
     typealias Context = NSViewControllerRepresentableContext<Self>
     func makeNSViewController(context: Context) -> NSViewControllerType
     func updateNSViewController(_ nsViewController: NSViewControllerType, context: Context)
-    func makeCoordinator() -> AnyObject
+    func makeCoordinator() -> Coordinator
 }
 public extension NSViewControllerRepresentable {
     func updateNSViewController(_ nsViewController: NSViewControllerType, context: Context) {}
-    func makeCoordinator() -> AnyObject { return NSObject() }
+    func makeCoordinator() -> Coordinator where Coordinator == Void { return () }
 }
-public struct NSViewControllerRepresentableContext<Representable> {
-    public var coordinator: AnyObject
+public struct NSViewControllerRepresentableContext<ViewController: NSViewControllerRepresentable> {
+    public let coordinator: ViewController.Coordinator
     public var environment: EnvironmentValues
-    public init(coordinator: AnyObject, environment: EnvironmentValues = EnvironmentValues()) {
+    public init(coordinator: ViewController.Coordinator, environment: EnvironmentValues = EnvironmentValues()) {
         self.coordinator = coordinator; self.environment = environment
     }
 }
@@ -1200,7 +1198,7 @@ open class NSHostingView<Content: View>: NSView {
         _node = r.rootNode
         for op in rendered.ops { ctx.ops.append(op) }
     }
-    open override func layout() {
+    open override dynamic func layout() {
         super.layout()
         if let n = _node, let r = _renderer, n.kind != "" {
             _ = r.width; _ = r.height

@@ -196,6 +196,8 @@ struct AsyncProbe: View {
 }
 
 final class CustomRep: NSViewRepresentable {
+    typealias NSViewType = NSTextField
+    typealias Coordinator = Void
     var label: String
     init(label: String) { self.label = label }
     func makeNSView(context: Context) -> NSTextField {

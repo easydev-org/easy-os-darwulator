@@ -1750,31 +1750,37 @@ public struct FileDocumentConfiguration<Document: FileDocument> {
     public init(document: Document, fileURL: URL? = nil) { self.document = document; self.fileURL = fileURL }
 }
 public struct FileDocumentReadConfiguration {
-    public var contentType: Any
-    public var file: Any
-    public init(contentType: Any = 0, file: Any = 0) { self.contentType = contentType; self.file = file }
+    public var contentType: UTType
+    public var file: FileWrapper
+    public init(contentType: UTType = .data, file: FileWrapper = FileWrapper()) { self.contentType = contentType; self.file = file }
 }
 public struct FileDocumentWriteConfiguration {
-    public var contentType: Any
+    public var contentType: UTType
     public var existingDocument: Any?
-    public var existingFile: URL?
-    public init(contentType: Any = 0, existingDocument: Any? = nil, existingFile: URL? = nil) { self.contentType = contentType; self.existingDocument = existingDocument; self.existingFile = existingFile }
+    public var existingFile: FileWrapper?
+    public init(contentType: UTType = .data, existingDocument: Any? = nil, existingFile: FileWrapper? = nil) { self.contentType = contentType; self.existingDocument = existingDocument; self.existingFile = existingFile }
 }
 public protocol FileDocument: Sendable {
     associatedtype ReadingConfiguration = FileDocumentReadConfiguration
     associatedtype WritingConfiguration = FileDocumentWriteConfiguration
-    static var readableContentTypes: [Any] { get }
-    static var writableContentTypes: [Any] { get }
+    static var readableContentTypes: [UTType] { get }
+    static var writableContentTypes: [UTType] { get }
     init(configuration: Self.ReadingConfiguration) throws
-    func fileWrapper(configuration: Self.WritingConfiguration) throws -> Any
+    func fileWrapper(configuration: Self.WritingConfiguration) throws -> FileWrapper
+}
+public extension FileDocument {
+    static var writableContentTypes: [UTType] { return readableContentTypes }
 }
 public protocol ReferenceFileDocument: AnyObject, ObservableObject, Sendable {
     associatedtype Snapshot = Any
-    static var readableContentTypes: [Any] { get }
-    static var writableContentTypes: [Any] { get }
+    static var readableContentTypes: [UTType] { get }
+    static var writableContentTypes: [UTType] { get }
     init(configuration: FileDocumentReadConfiguration) throws
-    func snapshot(contentType: Any) throws -> Self.Snapshot
-    func fileWrapper(snapshot: Self.Snapshot, configuration: FileDocumentWriteConfiguration) throws -> Any
+    func snapshot(contentType: UTType) throws -> Self.Snapshot
+    func fileWrapper(snapshot: Self.Snapshot, configuration: FileDocumentWriteConfiguration) throws -> FileWrapper
+}
+public extension ReferenceFileDocument {
+    static var writableContentTypes: [UTType] { return readableContentTypes }
 }
 
 public struct SharePreview<Image, Icon> {
@@ -2612,9 +2618,15 @@ extension TextVariantPreference where Self == SizeDependentTextVariant {
 public enum SystemFormatStyle {}
 public protocol TextAttribute: Hashable {}
 public struct TextProxy: Sendable { public var text: Text; public init(_ text: Text = Text("")) { self.text = text } }
-public protocol TextRenderer {
+public protocol TextRenderer: Animatable {
     associatedtype Body: View
     @ViewBuilder func draw(layout: Text.Layout, in context: inout GraphicsContext) -> Self.Body
+}
+public extension TextRenderer where Self.AnimatableData == EmptyAnimatableData {
+    static var animatableData: EmptyAnimatableData {
+        get { return EmptyAnimatableData() }
+        set {}
+    }
 }
 public struct TextInputDictationActivation: Hashable, Sendable {
     var rawValue: Int
