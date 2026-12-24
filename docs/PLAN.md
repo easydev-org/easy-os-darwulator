@@ -2402,3 +2402,19 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   `conformance` 0 new drift；ABI baseline 11,978；度量：Apple 公开类型成员覆盖
   **1153/1619 = 71.2%**（非下划线 func/var/subscript），SwiftUI 顶层类型 479/479 全 present，
   View 修饰符 425/449。
+
+### P27.3j — 一致性/哈希/CaseIterable 客户端 + ContentTransition/ColorScheme 值语义
+
+- `ContentTransition` 改为 Apple `struct`（`Kind` 存储 + `identity`/`opacity`/`interpolate`/`symbol`/
+  `numericText(countsDown:)`/`numericText(value:)` + `==`/Hashable），修正 `ColorScheme`/
+  `UserInterfaceSizeClass` 的 `==` 导出（`ColorScheme.light == .dark` 正确为 false）。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_conformances.swift`（142 个符号全部解析）：
+  覆盖 `ColorScheme`/`ContentMode`/`TextAlignment`/`RoundedCornerStyle`/`Axis`/`UserInterfaceSizeClass`/
+  `Visibility`/`Prominence`/`LayoutDirection`/`ControlSize`/`DynamicTypeSize`/`ContentSizeCategory`/
+  `ColorSchemeContrast`/`Edge`/`Angle`/`Spring`/`UnitCurve`/`EventModifiers`/`Transaction`/`Gradient`/
+  `FillStyle`/`StrokeStyle`/`Color`/`Font`/`Animation`/`AnyTransition`/`Text.TruncationMode`/`Image.Scale`/
+  `ContentTransition`/`Alignment`/`HorizontalAlignment`/`UnitPoint`/`FillStyle`/`UnevenRoundedRectangle`/
+  `RectangleCornerRadii`/`ShadowStyle` 的 `allCases`/`==`/`hashValue`/`<` 等，并在 darwulator 上运行
+  验证 36 行输出一致（`Context`/`AL false`/`RAD true`/`SHADOW true`/`DONE`）。
+- 门禁：host `tests/run_all.sh` **73/73**；`apple_symbol_gate` 10 个客户端全 100%；ABI baseline
+  11,980；`conformance` 0 new drift。

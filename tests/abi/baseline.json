@@ -61735,6 +61735,15 @@
     "ColorScheme"
    ]
   },
+  "s:7SwiftUI11ColorSchemeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: ColorScheme, rhs: ColorScheme) -> Bool",
+   "title": [
+    "ColorScheme",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI11ColorSchemeO4darkyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -75822,42 +75831,42 @@
     "rawValue"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO": {
+  "s:7SwiftUI17ContentTransitionV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum ContentTransition",
+   "kind": "swift.struct",
+   "sig": "struct ContentTransition",
    "title": [
     "ContentTransition"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO11interpolateyA2CmF": {
+  "s:7SwiftUI17ContentTransitionV11interpolateACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case interpolate",
+   "kind": "swift.type.property",
+   "sig": "static let interpolate: ContentTransition",
    "title": [
     "ContentTransition",
     "interpolate"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO11numericTextyACSb_tcACmF": {
+  "s:7SwiftUI17ContentTransitionV11numericText10countsDownACSb_tFZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case numericText(countsDown: Bool)",
+   "kind": "swift.type.method",
+   "sig": "static func numericText(countsDown: Bool = false) -> ContentTransition",
    "title": [
     "ContentTransition",
     "numericText(countsDown:)"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO11numericTextyACSd_tcACmF": {
+  "s:7SwiftUI17ContentTransitionV11numericText5valueACSd_tFZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case numericText(value: Double)",
+   "kind": "swift.type.method",
+   "sig": "static func numericText(value: Double) -> ContentTransition",
    "title": [
     "ContentTransition",
     "numericText(value:)"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO2eeoiySbAC_ACtFZ": {
+  "s:7SwiftUI17ContentTransitionV2eeoiySbAC_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
    "sig": "static func == (a: ContentTransition, b: ContentTransition) -> Bool",
@@ -75866,7 +75875,7 @@
     "==(_:_:)"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO4hash4intoys6HasherVz_tF": {
+  "s:7SwiftUI17ContentTransitionV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func hash(into hasher: inout Hasher)",
@@ -75875,34 +75884,34 @@
     "hash(into:)"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO6symbolyA2CmF": {
+  "s:7SwiftUI17ContentTransitionV6symbolACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case symbol",
+   "kind": "swift.type.property",
+   "sig": "static let symbol: ContentTransition",
    "title": [
     "ContentTransition",
     "symbol"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO7opacityyA2CmF": {
+  "s:7SwiftUI17ContentTransitionV7opacityACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case opacity",
+   "kind": "swift.type.property",
+   "sig": "static let opacity: ContentTransition",
    "title": [
     "ContentTransition",
     "opacity"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO8identityyA2CmF": {
+  "s:7SwiftUI17ContentTransitionV8identityACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case identity",
+   "kind": "swift.type.property",
+   "sig": "static let identity: ContentTransition",
    "title": [
     "ContentTransition",
     "identity"
    ]
   },
-  "s:7SwiftUI17ContentTransitionO9hashValueSivp": {
+  "s:7SwiftUI17ContentTransitionV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var hashValue: Int { get }",
@@ -76542,7 +76551,7 @@
     "redactionReasons"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV17contentTransitionAA07ContentF0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var contentTransition: ContentTransition",
@@ -84738,6 +84747,15 @@
    "sig": "enum UserInterfaceSizeClass",
    "title": [
     "UserInterfaceSizeClass"
+   ]
+  },
+  "s:7SwiftUI22UserInterfaceSizeClassO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: UserInterfaceSizeClass, rhs: UserInterfaceSizeClass) -> Bool",
+   "title": [
+    "UserInterfaceSizeClass",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI22UserInterfaceSizeClassO4hash4intoys6HasherVz_tF": {
@@ -97354,7 +97372,7 @@
     "buttonBorderShape(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE17contentTransitionyQrAA07ContentE0OF": {
+  "s:7SwiftUI4ViewPAAE17contentTransitionyQrAA07ContentE0VF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func contentTransition(_ transition: ContentTransition) -> some View\n",

@@ -655,21 +655,20 @@ public struct RedactionReasons: OptionSet, Sendable {
     public typealias RawValue = Int
 }
 
-public enum ContentTransition: Equatable, Sendable {
-    case identity, opacity, interpolate, numericText(countsDown: Bool), numericText(value: Double), symbol
-    public static func == (a: ContentTransition, b: ContentTransition) -> Bool {
-        switch (a, b) {
-        case (.identity, .identity), (.opacity, .opacity), (.interpolate, .interpolate), (.symbol, .symbol): return true
-        case (.numericText(let x), .numericText(let y)): return x == y
-        case (.numericText(let x), .numericText(value: let y)): return x == y
-        case (.numericText(value: let x), .numericText(let y)): return x == y
-        case (.numericText(value: let x), .numericText(value: let y)): return x == y
-        default: return false
-        }
-    }
+public struct ContentTransition: Equatable, Sendable {
+    enum Kind: Equatable { case identity, opacity, interpolate, numericText(Bool), numericTextValue(Double), symbol }
+    var kind: Kind
+    init(_ kind: Kind) { self.kind = kind }
+    public static let identity = ContentTransition(.identity)
+    public static let opacity = ContentTransition(.opacity)
+    public static let interpolate = ContentTransition(.interpolate)
+    public static let symbol = ContentTransition(.symbol)
+    public static func numericText(countsDown: Bool = false) -> ContentTransition { return ContentTransition(.numericText(countsDown)) }
+    public static func numericText(value: Double) -> ContentTransition { return ContentTransition(.numericTextValue(value)) }
+    public static func == (a: ContentTransition, b: ContentTransition) -> Bool { return a.kind == b.kind }
 }
 extension ContentTransition: Hashable {
-    public func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    public func hash(into hasher: inout Hasher) { hasher.combine(String(describing: kind)) }
     public var hashValue: Int { return 0 }
 }
 

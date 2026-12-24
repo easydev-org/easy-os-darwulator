@@ -1130,14 +1130,18 @@ extension EnvironmentValues: CustomStringConvertible {
 }
 public enum ColorScheme: String, CaseIterable { case light, dark
     public static var allCases: [ColorScheme] { return [.light, .dark] } }
-extension ColorScheme: Equatable {}
+extension ColorScheme: Equatable {
+    public static func == (lhs: ColorScheme, rhs: ColorScheme) -> Bool { return lhs.rawValue == rhs.rawValue }
+}
 extension ColorScheme: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
     public var hashValue: Int { return rawValue.hashValue }
 }
 public enum UserInterfaceSizeClass: String, CaseIterable { case compact, regular
     public static var allCases: [UserInterfaceSizeClass] { return [.compact, .regular] } }
-extension UserInterfaceSizeClass: Equatable {}
+extension UserInterfaceSizeClass: Equatable {
+    public static func == (lhs: UserInterfaceSizeClass, rhs: UserInterfaceSizeClass) -> Bool { return lhs.rawValue == rhs.rawValue }
+}
 extension UserInterfaceSizeClass: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
     public var hashValue: Int { return rawValue.hashValue }
