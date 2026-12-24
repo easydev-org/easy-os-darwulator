@@ -488,7 +488,6 @@ extension View {
     @_disfavoredOverload public func contentShape<S: Shape>(_ shape: S, eoFill: Bool = false) -> some View {
         return _ModifiedView(self, _Mod(name: "contentShape", args: ["eoFill": eoFill ? "1" : "0"]))
     }
-    public func hoverEffect(_ effect: Int = 0) -> some View { return self }
     public func selectionDisabled(_ disabled: Bool = true) -> some View { return self }
     public func symbolRenderingMode(_ mode: Int) -> some View { return self }
     public func imageScale(_ scale: Int) -> some View { return self }

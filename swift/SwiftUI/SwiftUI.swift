@@ -3904,9 +3904,6 @@ extension View {
         return _ModifiedView(self, _Mod(name: "font.weight", args: ["weight": (w ?? .regular).rawValue]))
     }
     public func bold(_ on: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "font.weight", args: ["weight": on ? "bold" : "regular"])) }
-    public func italic() -> some View { return _ModifiedView(self, _Mod(name: "italic", args: [:])) }
-    public func underline(_ on: Bool = true, color: Color? = nil) -> some View { return _ModifiedView(self, _Mod(name: "underline", args: ["on": on ? "1" : "0"])) }
-    public func strikethrough(_ on: Bool = true, color: Color? = nil) -> some View { return _ModifiedView(self, _Mod(name: "strikethrough", args: ["on": on ? "1" : "0"])) }
     @inlinable public func cornerRadius(_ radius: CGFloat, antialiased: Bool = true) -> some View {
         return clipShape(RoundedRectangle(cornerRadius: radius), style: FillStyle(antialiased: antialiased))
     }
@@ -4006,7 +4003,6 @@ extension View {
     public func clippedShape<T: Shape>(_ shape: T) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
     public func zIndex(_ v: Double) -> some View { var m = _Mod(name: "zIndex", args: ["z": "\(v)"]); m.zIndexValue = v; return _ModifiedView(self, m) }
     public func id<ID: Hashable>(_ id: ID) -> some View { return _ModifiedView(self, _Mod(name: "id", args: ["id": "\(id)"])) }
-    public func tag<V: Hashable>(_ tag: V) -> some View { return _ModifiedView(self, _Mod(name: "tag", args: ["tag": "\(tag)"])) }
     public func tabItem<L: View>(@ViewBuilder _ label: () -> L) -> some View { return self }
     public func sheet<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View {
         return _SheetView(content: self, isPresented: isPresented, sheetContent: content)
@@ -4022,9 +4018,6 @@ extension View {
     }
     public func sheet<Item, Content: View>(item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
         return self
-    }
-    public func fullScreenCover<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
-        return _SheetView(content: self, isPresented: isPresented, sheetContent: content)
     }
 }
 

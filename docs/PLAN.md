@@ -3069,3 +3069,43 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：SwiftUI 过滤合成成员后的实际缺口 86 → **82**（剩余主要为 `NSHostingView`/`NSHostingController` 的 AppKit override、
   `$` 投影属性与 `TableRowBody` opaque 别名）；SwiftUI 覆盖率 75.0%、SwiftUICore 85.0%；conformance 0/0（基线 1,833）；
   12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 13,850 符号。
+
+## P27.3z+13 — 133 个 View 扩展修饰符重载（SwiftUI 覆盖率 75.0% → 93.8%，SwiftUICore 85.0% → 92.5%）
+
+- 新增 `swift/SwiftUI/SwiftUIViewOverloadsP27.swift`：补齐 Apple `SwiftUICore.View` 扩展中缺失的 133 个修饰符重载：
+  - accessibility 带标签版 10 个（`activationPoint/addTraits/hidden/hint/identifier/inputLabels/label/removeTraits/selectionIdentifier/sortPriority`）、
+    `accessibilityAction(action:label:)`、`accessibilityActions(_:)`、`accessibilityActivationPoint(_:)`、`accessibilityDragPoint(_:description:)`、
+    `accessibilityDropPoint(_:description:)`、`accessibilityFocused(_:)`、`accessibilityHidden/Hint/Identifier/Value(_, isEnabled:)`、
+    `accessibilityLabel(content:)`、`accessibilityQuickAction(style:isActive:content:)`、`accessibilityRespondsToUserInteraction(_:)`、
+    `accessibilityRotor(_, entries, entryID/entryLabel)`、`accessibilityRotor(_, textRanges)`、`accessibilityShowsLargeContentViewer()`。
+  - 弹窗：`actionSheet(isPresented:content:)`、`alert(_, isPresented, presenting, actions)`、`alert(isPresented:content:)`、
+    `alert(isPresented:error:actions:)`、`alert(item:content:)`、`confirmationDialog(_, isPresented, titleVisibility, presenting, actions)`、
+    `dialogSuppressionToggle(isSuppressed:)`、`fullScreenCover(isPresented/item, onDismiss)`、`popover(item:attachmentAnchor:)`。
+  - Preference：`backgroundPreferenceValue/overlayPreferenceValue(_, alignment, _)` 与 `_v0` 重载。
+  - 容器/布局：`containerBackground(for:alignment:content:)`、`containerRelativeFrame` 两版（`Axis.Set`）、`contentMargins(_, for:)`、
+    `contentShape(_, _, eoFill:)`、`contextMenu(_:)`、`defaultScrollAnchor(_, for:)`、`scenePadding(_, edges:)`、`safeAreaPadding(_, _)`、
+    `inspectorColumnWidth(_:)`、`presentationBackground(alignment:content:)`、`presentationCompactAdaptation(horizontal:vertical:)`、
+    `presentationDetents(_, selection:)`、`hoverEffect(_, isEnabled)`/`hoverEffect(_, in, isEnabled)`/`hoverEffect(in, isEnabled, body:)`、
+    `hoverEffectGroup()`/`hoverEffectGroup(_:)`。
+  - Digital Crown 4 版（`digitalCrownRotation(_:)`、`(_, from, through, sensitivity, ..., onChange)`、`(_, onChange)`、
+    `(detent, from, through, by, ..., onChange)`）+ `digitalCrownAccessory(_:)`。
+  - 环境/文件：`environment(_ object:)`（`Observation.Observable`）；`fileExporter` 5 版（document/documents/contentType/items）、
+    `fileImporter(isPresented:allowedContentTypes:allowsMultipleSelection:onCompletion:)`、`fileMover(isPresented:files:onCompletion:)`。
+  - 焦点：`focusable(_, interactions)`、`focusable(_, onFocusChange)`、`focused(_, equals:)`、`focusedSceneValue(_, _)`、`focusedValue(_, _)`、
+    `searchFocused(_, equals:)`。
+  - 样式/手势：`foregroundStyle(_, _)`/`foregroundStyle(_, _, _)`、`gesture/highPriorityGesture/simultaneousGesture` 的 `isEnabled` 与
+    `name:isEnabled:` 版、`matchedTransitionSource(id:in:configuration:)`。
+  - 文本/键盘：`italic(_:)`、`keyboardShortcut(_:)`、`keyboardShortcut(_, modifiers, localization)`、`lineLimit(_, reservesSpace:)`、
+    `listRowSeparator(_, edges:)`、`onKeyPress(_, phases, action)`、`onKeyPress(keys, phases, action)`、`onTapGesture(count:coordinateSpace:perform:)`、
+    `onLongPressGesture(minimumDuration:perform:onPressingChanged:)` 及 `pressing:perform:` 版、`onPasteCommand(of:validator:perform:)`、
+    `strikethrough/underline(_, pattern, color)`、`tag(_, includeOptional:)`、`textInputSuggestions(_, content/id:content:)`。
+  - 导航/场景：`navigationBarItems(leading:)`/`(trailing:)`、`navigationBarTitle(_ title: Text)`、`navigationDestination(isPresented/item:destination:)`、
+    `navigationDocument(_, preview:)`、`navigationSplitViewColumnWidth(min:ideal:max:)`、`onChange(of:initial:_:)`、`onDrop(of:delegate:)`、
+    `scrollIndicatorsFlash(onAppear:)`、`scrollPosition(id:anchor:)`、`scrollTransition(topLeading:bottomTrailing:axis:transition:)`、
+    `searchScopes(_, activation, _)`、`searchSuggestions(_, for:)`、`sensoryFeedback` 两版、`toolbar(_, for:)`、`toolbar(id:content:)`、
+    `touchBar(content:)`、`transaction(value:_:)`、`userActivity(_, element, _)`、`animation(_, body:)`、`searchable` 7 版。
+  - 支持：`CustomHoverEffect.automatic`、`EmptyHoverEffectContent: Sendable`；移除冲突的旧 `View.italic()/underline()/strikethrough()/tag(_:)/fullScreenCover` 与 `hoverEffect(Int)`；
+    `Text.italic(_:)`、`Text.underline/strikethrough(_, pattern, color)`；Foundation 新增 `LocalizedError` 协议（含默认实现）。
+- 结果：**SwiftUI 覆盖率 75.0% → 93.8%**（common 44,774 → 55,965），**SwiftUICore 85.0% → 92.5%**（common 8,425 → 9,166）；
+  Apple `View` 扩展函数 616 个中仅剩 43 个（32 个 `_` 内部修饰符 + 6 个 internal + 5 个多行解析误报）；
+  conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 13,987 符号。

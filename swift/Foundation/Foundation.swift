@@ -9985,3 +9985,17 @@ extension NSSortDescriptor {
         self.init(key: NSString(utf8String: ""), ascending: sortDescriptor.order == .forward)
     }
 }
+
+// ---- LocalizedError (Foundation ABI) ----
+public protocol LocalizedError: Error {
+    var errorDescription: String? { get }
+    var failureReason: String? { get }
+    var helpAnchor: String? { get }
+    var recoverySuggestion: String? { get }
+}
+extension LocalizedError {
+    public var errorDescription: String? { return nil }
+    public var failureReason: String? { return nil }
+    public var helpAnchor: String? { return nil }
+    public var recoverySuggestion: String? { return nil }
+}
