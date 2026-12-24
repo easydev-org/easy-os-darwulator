@@ -21,3 +21,15 @@ for m in ObjectiveC Observation Combine OSLog UniformTypeIdentifiers UserNotific
     -output-dir "$OUT" >/dev/null 2>&1 || echo "warn: $m symbolgraph failed"
 done
 ls "$OUT"
+
+# Minify symbol graph JSON to keep repository size manageable (SwiftUI has >50k symbols).
+python3 - "$OUT" <<"PY2"
+import json, glob, os, sys
+out = sys.argv[1]
+for p in glob.glob(os.path.join(out, "*.json")):
+    d = json.load(open(p))
+    # Drop protocol-extension synthesized duplicates (keeps graphs small).
+    d["symbols"] = [s for s in d.get("symbols", []) if "::SYNTHESIZED::" not in s.get("identifier", {}).get("precise", "")]
+    d["relationships"] = [r for r in d.get("relationships", []) if "::SYNTHESIZED::" not in str(r)]
+    json.dump(d, open(p, "w"), separators=(",", ":"))
+PY2

@@ -1,0 +1,2935 @@
+// P27.3b: SwiftUI style protocols / configurations / placements / presentations.
+
+public protocol PrimitiveButtonStyle {
+    associatedtype Body: View
+    typealias Configuration = PrimitiveButtonStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension PrimitiveButtonStyle where Self == DefaultButtonStyle {
+    public static var automatic: DefaultButtonStyle { return DefaultButtonStyle() }
+}
+extension PrimitiveButtonStyle where Self == BorderlessButtonStyle {
+    public static var borderless: BorderlessButtonStyle { return BorderlessButtonStyle() }
+}
+extension PrimitiveButtonStyle where Self == BorderedButtonStyle {
+    public static var bordered: BorderedButtonStyle { return BorderedButtonStyle() }
+}
+extension PrimitiveButtonStyle where Self == PlainButtonStyle {
+    public static var plain: PlainButtonStyle { return PlainButtonStyle() }
+}
+extension PrimitiveButtonStyle where Self == LinkButtonStyle {
+    public static var link: LinkButtonStyle { return LinkButtonStyle() }
+}
+extension PrimitiveButtonStyle where Self == AccessoryBarButtonStyle {
+    public static var accessoryBar: AccessoryBarButtonStyle { return AccessoryBarButtonStyle() }
+}
+extension PrimitiveButtonStyle where Self == AccessoryBarActionButtonStyle {
+    public static var accessoryBarAction: AccessoryBarActionButtonStyle { return AccessoryBarActionButtonStyle() }
+}
+public protocol ButtonStyle {
+    associatedtype Body: View
+    typealias Configuration = ButtonStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension ButtonStyle where Self == DefaultButtonStyle { public static var automatic: DefaultButtonStyle { return DefaultButtonStyle() } }
+extension ButtonStyle where Self == BorderlessButtonStyle { public static var borderless: BorderlessButtonStyle { return BorderlessButtonStyle() } }
+extension ButtonStyle where Self == BorderedButtonStyle { public static var bordered: BorderedButtonStyle { return BorderedButtonStyle() } }
+extension ButtonStyle where Self == BorderedProminentButtonStyle { public static var borderedProminent: BorderedProminentButtonStyle { return BorderedProminentButtonStyle() } }
+extension ButtonStyle where Self == PlainButtonStyle { public static var plain: PlainButtonStyle { return PlainButtonStyle() } }
+extension ButtonStyle where Self == LinkButtonStyle { public static var link: LinkButtonStyle { return LinkButtonStyle() } }
+extension ButtonStyle where Self == AccessoryBarButtonStyle { public static var accessoryBar: AccessoryBarButtonStyle { return AccessoryBarButtonStyle() } }
+extension ButtonStyle where Self == AccessoryBarActionButtonStyle { public static var accessoryBarAction: AccessoryBarActionButtonStyle { return AccessoryBarActionButtonStyle() } }
+public struct DefaultButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct BorderlessButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct BorderedButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct BorderedProminentButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct PlainButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct LinkButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct AccessoryBarButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct AccessoryBarActionButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    public typealias Body = ButtonStyleConfiguration.Label
+    public init() {}
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return configuration.label }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
+}
+public struct AnyButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+    private let _make: (PrimitiveButtonStyleConfiguration) -> AnyView
+    public init<S: PrimitiveButtonStyle>(_ style: S) {
+        _make = { AnyView(style.makeBody(configuration: $0)) }
+    }
+    public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> AnyView { return _make(configuration) }
+    public func makeBody(configuration: ButtonStyleConfiguration) -> AnyView { return _make(configuration.primitive) }
+}
+
+
+public struct ButtonStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let role: ButtonRole?
+    public let label: Label
+    public let isPressed: Bool
+    public init(role: ButtonRole? = nil, label: Label, isPressed: Bool = false) {
+        self.role = role; self.label = label; self.isPressed = isPressed
+    }
+    public var primitive: PrimitiveButtonStyleConfiguration { return PrimitiveButtonStyleConfiguration(role: role, label: label, action: {}) }
+}
+public struct PrimitiveButtonStyleConfiguration {
+    public typealias Label = ButtonStyleConfiguration.Label
+    public let role: ButtonRole?
+    public let label: Label
+    public let action: () -> Void
+    public init(role: ButtonRole? = nil, label: Label, action: @escaping () -> Void = {}) {
+        self.role = role; self.label = label; self.action = action
+    }
+    public init(role: ButtonRole? = nil, label: _VNode, action: @escaping () -> Void = {}) {
+        self.role = role; self.label = ButtonStyleConfiguration.Label(label); self.action = action
+    }
+    public func trigger() { action() }
+}
+
+public protocol ToggleStyle {
+    associatedtype Body: View
+    typealias Configuration = ToggleStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension ToggleStyle where Self == DefaultToggleStyle {
+    public static var automatic: DefaultToggleStyle { return DefaultToggleStyle() }
+}
+extension ToggleStyle where Self == SwitchToggleStyle {
+    public static var `switch`: SwitchToggleStyle { return SwitchToggleStyle() }
+}
+extension ToggleStyle where Self == ButtonToggleStyle {
+    public static var button: ButtonToggleStyle { return ButtonToggleStyle() }
+}
+extension ToggleStyle where Self == CheckboxToggleStyle {
+    public static var checkbox: CheckboxToggleStyle { return CheckboxToggleStyle() }
+}
+public struct DefaultToggleStyle: ToggleStyle {
+    public init() {}
+    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+}
+public struct SwitchToggleStyle: ToggleStyle {
+    public init() {}
+    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+}
+public struct ButtonToggleStyle: ToggleStyle {
+    public init() {}
+    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+}
+public struct CheckboxToggleStyle: ToggleStyle {
+    public init() {}
+    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+}
+public struct AnyToggleStyle: ToggleStyle {
+    private let _make: (ToggleStyleConfiguration) -> AnyView
+    public init<S: ToggleStyle>(_ style: S) { _make = { AnyView(style.makeBody(configuration: $0)) } }
+    public func makeBody(configuration: ToggleStyleConfiguration) -> AnyView { return _make(configuration) }
+}
+public struct ToggleStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let label: Label
+    private let binding: Binding<Bool>
+    public var isOn: Bool {
+        get { return binding.wrappedValue }
+        nonmutating set { binding.wrappedValue = newValue }
+    }
+    public var isMixed: Bool = false
+    public init(label: Label, isOn: Binding<Bool>, isMixed: Bool = false) {
+        self.label = label; self.binding = isOn; self.isMixed = isMixed
+    }
+}
+
+public protocol LabelStyle {
+    associatedtype Body: View
+    typealias Configuration = LabelStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension LabelStyle where Self == DefaultLabelStyle {
+    public static var automatic: DefaultLabelStyle { return DefaultLabelStyle() }
+}
+extension LabelStyle where Self == IconOnlyLabelStyle {
+    public static var iconOnly: IconOnlyLabelStyle { return IconOnlyLabelStyle() }
+}
+extension LabelStyle where Self == TitleOnlyLabelStyle {
+    public static var titleOnly: TitleOnlyLabelStyle { return TitleOnlyLabelStyle() }
+}
+extension LabelStyle where Self == TitleAndIconLabelStyle {
+    public static var titleAndIcon: TitleAndIconLabelStyle { return TitleAndIconLabelStyle() }
+}
+public struct DefaultLabelStyle: LabelStyle {
+    public init() {}
+    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return HStack(spacing: 4) { configuration.icon; configuration.title } }
+}
+public struct IconOnlyLabelStyle: LabelStyle {
+    public init() {}
+    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return configuration.icon }
+}
+public struct TitleOnlyLabelStyle: LabelStyle {
+    public init() {}
+    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return configuration.title }
+}
+public struct TitleAndIconLabelStyle: LabelStyle {
+    public init() {}
+    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return HStack(spacing: 4) { configuration.icon; configuration.title } }
+}
+public struct AnyLabelStyle: LabelStyle {
+    private let _make: (LabelStyleConfiguration) -> AnyView
+    public init<S: LabelStyle>(_ style: S) { _make = { AnyView(style.makeBody(configuration: $0)) } }
+    public func makeBody(configuration: LabelStyleConfiguration) -> AnyView { return _make(configuration) }
+}
+public struct LabelStyleConfiguration {
+    public struct Title: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct Icon: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let title: Title
+    public let icon: Icon
+    public init(title: Title, icon: Icon) { self.title = title; self.icon = icon }
+}
+
+public protocol ProgressViewStyle {
+    associatedtype Body: View
+    typealias Configuration = ProgressViewStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension ProgressViewStyle where Self == DefaultProgressViewStyle {
+    public static var automatic: DefaultProgressViewStyle { return DefaultProgressViewStyle() }
+}
+extension ProgressViewStyle where Self == LinearProgressViewStyle {
+    public static var linear: LinearProgressViewStyle { return LinearProgressViewStyle() }
+}
+extension ProgressViewStyle where Self == CircularProgressViewStyle {
+    public static var circular: CircularProgressViewStyle { return CircularProgressViewStyle() }
+}
+public struct DefaultProgressViewStyle: ProgressViewStyle {
+    public init() {}
+    public func makeBody(configuration: ProgressViewStyleConfiguration) -> some View { return configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView()) }
+}
+public struct LinearProgressViewStyle: ProgressViewStyle {
+    public init() {}
+    public func makeBody(configuration: ProgressViewStyleConfiguration) -> some View { return configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView()) }
+}
+public struct CircularProgressViewStyle: ProgressViewStyle {
+    public init() {}
+    public func makeBody(configuration: ProgressViewStyleConfiguration) -> some View { return configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView()) }
+}
+public struct AnyProgressViewStyle: ProgressViewStyle {
+    private let _make: (ProgressViewStyleConfiguration) -> AnyView
+    public init<S: ProgressViewStyle>(_ style: S) { _make = { AnyView(style.makeBody(configuration: $0)) } }
+    public func makeBody(configuration: ProgressViewStyleConfiguration) -> AnyView { return _make(configuration) }
+}
+public struct ProgressViewStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct CurrentValueLabel: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let fractionCompleted: Double?
+    public var label: Label? = nil
+    public var currentValueLabel: CurrentValueLabel? = nil
+    public init(fractionCompleted: Double? = nil, label: Label? = nil, currentValueLabel: CurrentValueLabel? = nil) {
+        self.fractionCompleted = fractionCompleted; self.label = label; self.currentValueLabel = currentValueLabel
+    }
+}
+
+public protocol TextFieldStyle {
+    associatedtype Body: View
+    typealias Configuration = TextFieldStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension TextFieldStyle where Self == DefaultTextFieldStyle {
+    public static var automatic: DefaultTextFieldStyle { return DefaultTextFieldStyle() }
+}
+extension TextFieldStyle where Self == PlainTextFieldStyle {
+    public static var plain: PlainTextFieldStyle { return PlainTextFieldStyle() }
+}
+extension TextFieldStyle where Self == RoundedBorderTextFieldStyle {
+    public static var roundedBorder: RoundedBorderTextFieldStyle { return RoundedBorderTextFieldStyle() }
+}
+extension TextFieldStyle where Self == SquareBorderTextFieldStyle {
+    public static var squareBorder: SquareBorderTextFieldStyle { return SquareBorderTextFieldStyle() }
+}
+public struct DefaultTextFieldStyle: TextFieldStyle {
+    public init() {}
+    public func makeBody(configuration: TextFieldStyleConfiguration) -> some View { return configuration._body }
+}
+public struct PlainTextFieldStyle: TextFieldStyle {
+    public init() {}
+    public func makeBody(configuration: TextFieldStyleConfiguration) -> some View { return configuration._body }
+}
+public struct RoundedBorderTextFieldStyle: TextFieldStyle {
+    public init() {}
+    public func makeBody(configuration: TextFieldStyleConfiguration) -> some View { return configuration._body }
+}
+public struct SquareBorderTextFieldStyle: TextFieldStyle {
+    public init() {}
+    public func makeBody(configuration: TextFieldStyleConfiguration) -> some View { return configuration._body }
+}
+public struct AnyTextFieldStyle: TextFieldStyle {
+    private let _make: (TextFieldStyleConfiguration) -> AnyView
+    public init<S: TextFieldStyle>(_ style: S) { _make = { AnyView(style.makeBody(configuration: $0)) } }
+    public func makeBody(configuration: TextFieldStyleConfiguration) -> AnyView { return _make(configuration) }
+}
+public struct TextFieldStyleConfiguration {
+    public let _body: AnyView
+    public init<V: View>(_ v: V) { _body = AnyView(v) }
+}
+
+public struct MenuStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct Content: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let label: Label
+    public let content: Content
+    public init(label: Label, content: Content) { self.label = label; self.content = content }
+}
+public protocol MenuStyle {
+    associatedtype Body: View
+    typealias Configuration = MenuStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension MenuStyle where Self == DefaultMenuStyle {
+    public static var automatic: DefaultMenuStyle { return DefaultMenuStyle() }
+}
+extension MenuStyle where Self == ButtonMenuStyle {
+    public static var button: ButtonMenuStyle { return ButtonMenuStyle() }
+}
+extension MenuStyle where Self == BorderedButtonMenuStyle {
+    public static var borderedButton: BorderedButtonMenuStyle { return BorderedButtonMenuStyle() }
+}
+extension MenuStyle where Self == BorderlessButtonMenuStyle {
+    public static var borderlessButton: BorderlessButtonMenuStyle { return BorderlessButtonMenuStyle() }
+}
+extension MenuStyle where Self == BorderlessPullDownMenuButtonStyle {
+    public static var borderlessPullDownButton: BorderlessPullDownMenuButtonStyle { return BorderlessPullDownMenuButtonStyle() }
+}
+extension MenuStyle where Self == PullDownMenuButtonStyle {
+    public static var pullDownButton: PullDownMenuButtonStyle { return PullDownMenuButtonStyle() }
+}
+public struct DefaultMenuStyle: MenuStyle {
+    public init() {}
+    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+}
+public struct ButtonMenuStyle: MenuStyle {
+    public init() {}
+    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+}
+public struct BorderedButtonMenuStyle: MenuStyle {
+    public init() {}
+    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+}
+public struct BorderlessButtonMenuStyle: MenuStyle {
+    public init() {}
+    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+}
+public struct BorderlessPullDownMenuButtonStyle: MenuStyle {
+    public init() {}
+    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+}
+public struct PullDownMenuButtonStyle: MenuStyle {
+    public init() {}
+    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+}
+public struct AnyMenuStyle: MenuStyle {
+    private let _make: (MenuStyleConfiguration) -> AnyView
+    public init<S: MenuStyle>(_ style: S) { _make = { AnyView(style.makeBody(configuration: $0)) } }
+    public func makeBody(configuration: MenuStyleConfiguration) -> AnyView { return _make(configuration) }
+}
+
+public protocol ListStyle {
+    associatedtype Body: View
+    typealias Configuration = ListStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+    associatedtype _Body = Never
+}
+extension ListStyle where Self == DefaultListStyle {
+    public static var automatic: DefaultListStyle { return DefaultListStyle() }
+}
+extension ListStyle where Self == PlainListStyle {
+    public static var plain: PlainListStyle { return PlainListStyle() }
+}
+extension ListStyle where Self == BorderedListStyle {
+    public static var bordered: BorderedListStyle { return BorderedListStyle() }
+    public static var borderedAlternatesRowBackgrounds: BorderedListStyle { return BorderedListStyle() }
+}
+extension ListStyle where Self == InsetListStyle {
+    public static var inset: InsetListStyle { return InsetListStyle() }
+    public static func inset(alternatesRowBackgrounds: Bool) -> InsetListStyle { return InsetListStyle() }
+}
+extension ListStyle where Self == GroupedListStyle {
+    public static var grouped: GroupedListStyle { return GroupedListStyle() }
+}
+extension ListStyle where Self == InsetGroupedListStyle {
+    public static var insetGrouped: InsetGroupedListStyle { return InsetGroupedListStyle() }
+}
+extension ListStyle where Self == SidebarListStyle {
+    public static var sidebar: SidebarListStyle { return SidebarListStyle() }
+}
+extension ListStyle where Self == EllipticalListStyle {
+    public static var elliptical: EllipticalListStyle { return EllipticalListStyle() }
+}
+extension ListStyle where Self == CarouselListStyle {
+    public static var carousel: CarouselListStyle { return CarouselListStyle() }
+}
+public struct ListStyleConfiguration {
+    public init() {}
+}
+public struct DefaultListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct PlainListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct BorderedListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct InsetListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct GroupedListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct InsetGroupedListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct SidebarListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct EllipticalListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct CarouselListStyle: ListStyle {
+    public init() {}
+    public func makeBody(configuration: ListStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct AnyListStyle: ListStyle {
+    private let _make: (ListStyleConfiguration) -> AnyView
+    public init<S: ListStyle>(_ style: S) { _make = { AnyView(style.makeBody(configuration: $0)) } }
+    public func makeBody(configuration: ListStyleConfiguration) -> AnyView { return _make(configuration) }
+}
+
+public protocol PickerStyle {
+    associatedtype Body: View
+    typealias Configuration = PickerStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+    associatedtype _Body = Never
+}
+public struct PickerStyleConfiguration { public init() {} }
+extension PickerStyle where Self == DefaultPickerStyle {
+    public static var automatic: DefaultPickerStyle { return DefaultPickerStyle() }
+}
+extension PickerStyle where Self == MenuPickerStyle {
+    public static var menu: MenuPickerStyle { return MenuPickerStyle() }
+}
+extension PickerStyle where Self == InlinePickerStyle {
+    public static var inline: InlinePickerStyle { return InlinePickerStyle() }
+}
+extension PickerStyle where Self == SegmentedPickerStyle {
+    public static var segmented: SegmentedPickerStyle { return SegmentedPickerStyle() }
+}
+extension PickerStyle where Self == PalettePickerStyle {
+    public static var palette: PalettePickerStyle { return PalettePickerStyle() }
+}
+extension PickerStyle where Self == RadioGroupPickerStyle {
+    public static var radioGroup: RadioGroupPickerStyle { return RadioGroupPickerStyle() }
+}
+extension PickerStyle where Self == WheelPickerStyle {
+    public static var wheel: WheelPickerStyle { return WheelPickerStyle() }
+}
+extension PickerStyle where Self == PopUpButtonPickerStyle {
+    public static var popUpButton: PopUpButtonPickerStyle { return PopUpButtonPickerStyle() }
+}
+extension PickerStyle where Self == NavigationLinkPickerStyle {
+    public static var navigationLink: NavigationLinkPickerStyle { return NavigationLinkPickerStyle() }
+}
+public struct DefaultPickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct MenuPickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct InlinePickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct SegmentedPickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct PalettePickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct RadioGroupPickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct WheelPickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct PopUpButtonPickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct NavigationLinkPickerStyle: PickerStyle {
+    public init() {}
+    public func makeBody(configuration: PickerStyleConfiguration) -> some View { return EmptyView() }
+}
+
+public protocol FormStyle {
+    associatedtype Body: View
+    typealias Configuration = FormStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension FormStyle where Self == AutomaticFormStyle {
+    public static var automatic: AutomaticFormStyle { return AutomaticFormStyle() }
+}
+extension FormStyle where Self == ColumnsFormStyle {
+    public static var columns: ColumnsFormStyle { return ColumnsFormStyle() }
+}
+extension FormStyle where Self == GroupedFormStyle {
+    public static var grouped: GroupedFormStyle { return GroupedFormStyle() }
+}
+public struct FormStyleConfiguration {
+    public struct Content: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let content: Content
+    public init(content: Content) { self.content = content }
+}
+public struct AutomaticFormStyle: FormStyle {
+    public init() {}
+    public func makeBody(configuration: FormStyleConfiguration) -> some View { return configuration.content }
+}
+public struct ColumnsFormStyle: FormStyle {
+    public init() {}
+    public func makeBody(configuration: FormStyleConfiguration) -> some View { return configuration.content }
+}
+public struct GroupedFormStyle: FormStyle {
+    public init() {}
+    public func makeBody(configuration: FormStyleConfiguration) -> some View { return configuration.content }
+}
+
+public protocol GroupBoxStyle {
+    associatedtype Body: View
+    typealias Configuration = GroupBoxStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension GroupBoxStyle where Self == DefaultGroupBoxStyle {
+    public static var automatic: DefaultGroupBoxStyle { return DefaultGroupBoxStyle() }
+}
+public struct GroupBoxStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct Content: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let label: Label
+    public let content: Content
+    public init(label: Label, content: Content) { self.label = label; self.content = content }
+}
+public struct DefaultGroupBoxStyle: GroupBoxStyle {
+    public init() {}
+    public func makeBody(configuration: GroupBoxStyleConfiguration) -> some View {
+        return VStack(alignment: .leading) { configuration.label; configuration.content }
+    }
+}
+
+public protocol DisclosureGroupStyle {
+    associatedtype Body: View
+    typealias Configuration = DisclosureGroupStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension DisclosureGroupStyle where Self == AutomaticDisclosureGroupStyle {
+    public static var automatic: AutomaticDisclosureGroupStyle { return AutomaticDisclosureGroupStyle() }
+}
+public struct DisclosureGroupStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct Content: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let label: Label
+    public let content: Content
+    private let expanded: Binding<Bool>
+    public var isExpanded: Bool {
+        get { return expanded.wrappedValue }
+        nonmutating set { expanded.wrappedValue = newValue }
+    }
+    public init(label: Label, content: Content, isExpanded: Binding<Bool>) {
+        self.label = label; self.content = content; self.expanded = isExpanded
+    }
+}
+public struct AutomaticDisclosureGroupStyle: DisclosureGroupStyle {
+    public init() {}
+    public func makeBody(configuration: DisclosureGroupStyleConfiguration) -> some View {
+        return VStack(alignment: .leading) { configuration.label; configuration.content }
+    }
+}
+
+public protocol ControlGroupStyle {
+    associatedtype Body: View
+    typealias Configuration = ControlGroupStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension ControlGroupStyle where Self == AutomaticControlGroupStyle {
+    public static var automatic: AutomaticControlGroupStyle { return AutomaticControlGroupStyle() }
+}
+extension ControlGroupStyle where Self == NavigationControlGroupStyle {
+    public static var navigation: NavigationControlGroupStyle { return NavigationControlGroupStyle() }
+}
+extension ControlGroupStyle where Self == MenuControlGroupStyle {
+    public static var menu: MenuControlGroupStyle { return MenuControlGroupStyle() }
+}
+extension ControlGroupStyle where Self == CompactMenuControlGroupStyle {
+    public static var compactMenu: CompactMenuControlGroupStyle { return CompactMenuControlGroupStyle() }
+}
+extension ControlGroupStyle where Self == PaletteControlGroupStyle {
+    public static var palette: PaletteControlGroupStyle { return PaletteControlGroupStyle() }
+}
+public struct ControlGroupStyleConfiguration {
+    public struct Content: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let content: Content
+    public let label: Label
+    public init(content: Content, label: Label) { self.content = content; self.label = label }
+}
+public struct AutomaticControlGroupStyle: ControlGroupStyle {
+    public init() {}
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+}
+public struct NavigationControlGroupStyle: ControlGroupStyle {
+    public init() {}
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+}
+public struct MenuControlGroupStyle: ControlGroupStyle {
+    public init() {}
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+}
+public struct CompactMenuControlGroupStyle: ControlGroupStyle {
+    public init() {}
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+}
+public struct PaletteControlGroupStyle: ControlGroupStyle {
+    public init() {}
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+}
+
+public protocol GaugeStyle {
+    associatedtype Body: View
+    typealias Configuration = GaugeStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension GaugeStyle where Self == DefaultGaugeStyle {
+    public static var automatic: DefaultGaugeStyle { return DefaultGaugeStyle() }
+}
+extension GaugeStyle where Self == AccessoryCircularGaugeStyle {
+    public static var accessoryCircular: AccessoryCircularGaugeStyle { return AccessoryCircularGaugeStyle() }
+}
+extension GaugeStyle where Self == AccessoryCircularCapacityGaugeStyle {
+    public static var accessoryCircularCapacity: AccessoryCircularCapacityGaugeStyle { return AccessoryCircularCapacityGaugeStyle() }
+}
+extension GaugeStyle where Self == AccessoryLinearGaugeStyle {
+    public static var accessoryLinear: AccessoryLinearGaugeStyle { return AccessoryLinearGaugeStyle() }
+}
+extension GaugeStyle where Self == AccessoryLinearCapacityGaugeStyle {
+    public static var accessoryLinearCapacity: AccessoryLinearCapacityGaugeStyle { return AccessoryLinearCapacityGaugeStyle() }
+}
+extension GaugeStyle where Self == LinearCapacityGaugeStyle {
+    public static var linearCapacity: LinearCapacityGaugeStyle { return LinearCapacityGaugeStyle() }
+}
+extension GaugeStyle where Self == CircularGaugeStyle {
+    public static var circular: CircularGaugeStyle { return CircularGaugeStyle() }
+}
+public struct GaugeStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct CurrentValueLabel: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct MinimumValueLabel: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct MaximumValueLabel: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct MarkedValueLabel: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public var value: Double = 0
+    public var label: Label
+    public var currentValueLabel: CurrentValueLabel? = nil
+    public var minimumValueLabel: MinimumValueLabel? = nil
+    public var maximumValueLabel: MaximumValueLabel? = nil
+    public init(value: Double = 0, label: Label) { self.value = value; self.label = label }
+}
+public struct DefaultGaugeStyle: GaugeStyle {
+    public init() {}
+    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+}
+public struct AccessoryCircularGaugeStyle: GaugeStyle {
+    public init() {}
+    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+}
+public struct AccessoryCircularCapacityGaugeStyle: GaugeStyle {
+    public init() {}
+    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+}
+public struct AccessoryLinearGaugeStyle: GaugeStyle {
+    public init() {}
+    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+}
+public struct AccessoryLinearCapacityGaugeStyle: GaugeStyle {
+    public init() {}
+    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+}
+public struct LinearCapacityGaugeStyle: GaugeStyle {
+    public init() {}
+    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+}
+public struct CircularGaugeStyle: GaugeStyle {
+    public init() {}
+    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+}
+
+public struct DatePickerStyleConfiguration {
+    public init() {}
+}
+public protocol DatePickerStyle {
+    associatedtype Body: View
+    typealias Configuration = DatePickerStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension DatePickerStyle where Self == DefaultDatePickerStyle {
+    public static var automatic: DefaultDatePickerStyle { return DefaultDatePickerStyle() }
+}
+extension DatePickerStyle where Self == CompactDatePickerStyle {
+    public static var compact: CompactDatePickerStyle { return CompactDatePickerStyle() }
+}
+extension DatePickerStyle where Self == FieldDatePickerStyle {
+    public static var field: FieldDatePickerStyle { return FieldDatePickerStyle() }
+}
+extension DatePickerStyle where Self == GraphicalDatePickerStyle {
+    public static var graphical: GraphicalDatePickerStyle { return GraphicalDatePickerStyle() }
+}
+extension DatePickerStyle where Self == StepperFieldDatePickerStyle {
+    public static var stepperField: StepperFieldDatePickerStyle { return StepperFieldDatePickerStyle() }
+}
+public struct DefaultDatePickerStyle: DatePickerStyle {
+    public init() {}
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct CompactDatePickerStyle: DatePickerStyle {
+    public init() {}
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct FieldDatePickerStyle: DatePickerStyle {
+    public init() {}
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct GraphicalDatePickerStyle: DatePickerStyle {
+    public init() {}
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct StepperFieldDatePickerStyle: DatePickerStyle {
+    public init() {}
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+}
+
+public protocol TableStyle {
+    associatedtype Body: View
+    typealias Configuration = TableStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension TableStyle where Self == AutomaticTableStyle {
+    public static var automatic: AutomaticTableStyle { return AutomaticTableStyle() }
+}
+extension TableStyle where Self == InsetTableStyle {
+    public static var inset: InsetTableStyle { return InsetTableStyle() }
+    public static func inset(alternatesRowBackgrounds: Bool) -> InsetTableStyle { return InsetTableStyle() }
+}
+extension TableStyle where Self == BorderedTableStyle {
+    public static var bordered: BorderedTableStyle { return BorderedTableStyle() }
+}
+public struct TableStyleConfiguration { public init() {} }
+public struct AutomaticTableStyle: TableStyle {
+    public init() {}
+    public func makeBody(configuration: TableStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct InsetTableStyle: TableStyle {
+    public init() {}
+    public func makeBody(configuration: TableStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct BorderedTableStyle: TableStyle {
+    public init() {}
+    public func makeBody(configuration: TableStyleConfiguration) -> some View { return EmptyView() }
+}
+
+public struct TextEditorStyleConfiguration { public init() {} }
+public protocol TextEditorStyle {
+    associatedtype Body: View
+    typealias Configuration = TextEditorStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension TextEditorStyle where Self == AutomaticTextEditorStyle {
+    public static var automatic: AutomaticTextEditorStyle { return AutomaticTextEditorStyle() }
+}
+extension TextEditorStyle where Self == PlainTextEditorStyle {
+    public static var plain: PlainTextEditorStyle { return PlainTextEditorStyle() }
+}
+extension TextEditorStyle where Self == RoundedBorderTextEditorStyle {
+    public static var roundedBorder: RoundedBorderTextEditorStyle { return RoundedBorderTextEditorStyle() }
+}
+public struct AutomaticTextEditorStyle: TextEditorStyle {
+    public init() {}
+    public func makeBody(configuration: TextEditorStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct PlainTextEditorStyle: TextEditorStyle {
+    public init() {}
+    public func makeBody(configuration: TextEditorStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct RoundedBorderTextEditorStyle: TextEditorStyle {
+    public init() {}
+    public func makeBody(configuration: TextEditorStyleConfiguration) -> some View { return EmptyView() }
+}
+
+public struct LabeledContentStyleConfiguration {
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public struct Content: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        public let node: _VNode
+        init(_ node: _VNode) { self.node = node }
+        func _makeNode() -> _VNode { return node }
+    }
+    public let label: Label
+    public let content: Content
+    public init(label: Label, content: Content) { self.label = label; self.content = content }
+}
+public protocol LabeledContentStyle {
+    associatedtype Body: View
+    typealias Configuration = LabeledContentStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension LabeledContentStyle where Self == AutomaticLabeledContentStyle {
+    public static var automatic: AutomaticLabeledContentStyle { return AutomaticLabeledContentStyle() }
+}
+public struct AutomaticLabeledContentStyle: LabeledContentStyle {
+    public init() {}
+    public func makeBody(configuration: LabeledContentStyleConfiguration) -> some View {
+        return HStack { configuration.label; Spacer(); configuration.content }
+    }
+}
+
+public protocol MenuBarExtraStyle {
+    associatedtype _Body = Never
+}
+public struct AutomaticMenuBarExtraStyle: MenuBarExtraStyle {
+    public init() {}
+}
+public struct PullDownMenuBarExtraStyle: MenuBarExtraStyle {
+    public init() {}
+}
+public struct WindowMenuBarExtraStyle: MenuBarExtraStyle {
+    public init() {}
+}
+extension MenuBarExtraStyle where Self == AutomaticMenuBarExtraStyle {
+    public static var automatic: AutomaticMenuBarExtraStyle { return AutomaticMenuBarExtraStyle() }
+}
+extension MenuBarExtraStyle where Self == PullDownMenuBarExtraStyle {
+    public static var menu: PullDownMenuBarExtraStyle { return PullDownMenuBarExtraStyle() }
+}
+extension MenuBarExtraStyle where Self == WindowMenuBarExtraStyle {
+    public static var window: WindowMenuBarExtraStyle { return WindowMenuBarExtraStyle() }
+}
+
+public protocol WindowStyle {
+    associatedtype _Body = Never
+}
+public struct DefaultWindowStyle: WindowStyle {
+    public init() {}
+}
+public struct PlainWindowStyle: WindowStyle {
+    public init() {}
+}
+public struct HiddenTitleBarWindowStyle: WindowStyle {
+    public init() {}
+}
+public struct TitleBarWindowStyle: WindowStyle {
+    public init() {}
+}
+extension WindowStyle where Self == DefaultWindowStyle {
+    public static var automatic: DefaultWindowStyle { return DefaultWindowStyle() }
+}
+extension WindowStyle where Self == PlainWindowStyle {
+    public static var plain: PlainWindowStyle { return PlainWindowStyle() }
+}
+extension WindowStyle where Self == HiddenTitleBarWindowStyle {
+    public static var hiddenTitleBar: HiddenTitleBarWindowStyle { return HiddenTitleBarWindowStyle() }
+}
+extension WindowStyle where Self == TitleBarWindowStyle {
+    public static var titleBar: TitleBarWindowStyle { return TitleBarWindowStyle() }
+}
+
+public protocol WindowToolbarStyle {
+    associatedtype _Body = Never
+}
+extension WindowToolbarStyle where Self == DefaultWindowToolbarStyle {
+    public static var automatic: DefaultWindowToolbarStyle { return DefaultWindowToolbarStyle() }
+}
+extension WindowToolbarStyle where Self == ExpandedWindowToolbarStyle {
+    public static var expanded: ExpandedWindowToolbarStyle { return ExpandedWindowToolbarStyle() }
+}
+extension WindowToolbarStyle where Self == UnifiedWindowToolbarStyle {
+    public static var unified: UnifiedWindowToolbarStyle { return UnifiedWindowToolbarStyle() }
+}
+extension WindowToolbarStyle where Self == UnifiedCompactWindowToolbarStyle {
+    public static var unifiedCompact: UnifiedCompactWindowToolbarStyle { return UnifiedCompactWindowToolbarStyle() }
+}
+public struct DefaultWindowToolbarStyle: WindowToolbarStyle { public init() {} }
+public struct ExpandedWindowToolbarStyle: WindowToolbarStyle { public init() {} }
+public struct UnifiedWindowToolbarStyle: WindowToolbarStyle { public init() {} }
+public struct UnifiedCompactWindowToolbarStyle: WindowToolbarStyle { public init() {} }
+
+public protocol NavigationViewStyle {
+    associatedtype _Body = Never
+    associatedtype _Body2 = Never
+}
+extension NavigationViewStyle where Self == DefaultNavigationViewStyle {
+    public static var automatic: DefaultNavigationViewStyle { return DefaultNavigationViewStyle() }
+}
+extension NavigationViewStyle where Self == DoubleColumnNavigationViewStyle {
+    public static var doubleColumn: DoubleColumnNavigationViewStyle { return DoubleColumnNavigationViewStyle() }
+}
+extension NavigationViewStyle where Self == ColumnNavigationViewStyle {
+    public static var columns: ColumnNavigationViewStyle { return ColumnNavigationViewStyle() }
+}
+extension NavigationViewStyle where Self == StackNavigationViewStyle {
+    public static var stacked: StackNavigationViewStyle { return StackNavigationViewStyle() }
+}
+public struct DefaultNavigationViewStyle: NavigationViewStyle { public init() {} }
+public struct DoubleColumnNavigationViewStyle: NavigationViewStyle { public init() {} }
+public struct ColumnNavigationViewStyle: NavigationViewStyle { public init() {} }
+public struct StackNavigationViewStyle: NavigationViewStyle { public init() {} }
+
+public protocol TabViewStyle {
+    typealias Configuration = TabViewStyleConfiguration
+    associatedtype _Body = Never
+    associatedtype Body: View
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+extension TabViewStyle where Self == DefaultTabViewStyle {
+    public static var automatic: DefaultTabViewStyle { return DefaultTabViewStyle() }
+}
+extension TabViewStyle where Self == PageTabViewStyle {
+    public static var page: PageTabViewStyle { return PageTabViewStyle() }
+    public static func page(indexDisplayMode: PageTabViewStyle.IndexDisplayMode) -> PageTabViewStyle { return PageTabViewStyle() }
+}
+extension TabViewStyle where Self == CarouselTabViewStyle {
+    public static var carousel: CarouselTabViewStyle { return CarouselTabViewStyle() }
+}
+extension TabViewStyle where Self == SidebarAdaptableTabViewStyle {
+    public static var sidebarAdaptable: SidebarAdaptableTabViewStyle { return SidebarAdaptableTabViewStyle() }
+}
+extension TabViewStyle where Self == VerticalPageTabViewStyle {
+    public static var verticalPage: VerticalPageTabViewStyle { return VerticalPageTabViewStyle() }
+    public static func verticalPage(transitionStyle: VerticalPageTabViewStyle.TransitionStyle) -> VerticalPageTabViewStyle { return VerticalPageTabViewStyle() }
+}
+extension TabViewStyle where Self == TabBarOnlyTabViewStyle {
+    public static var tabBarOnly: TabBarOnlyTabViewStyle { return TabBarOnlyTabViewStyle() }
+}
+public struct DefaultTabViewStyle: TabViewStyle {
+    public init() {}
+    public func makeBody(configuration: TabViewStyleConfiguration) -> some View { return configuration._body }
+}
+public struct PageTabViewStyle: TabViewStyle {
+    public struct IndexDisplayMode: Hashable, Sendable {
+        var rawValue: Int
+        public static let automatic = IndexDisplayMode(rawValue: 0)
+        public static let always = IndexDisplayMode(rawValue: 1)
+        public static let never = IndexDisplayMode(rawValue: 2)
+    }
+    public init() {}
+    public func makeBody(configuration: TabViewStyleConfiguration) -> some View { return configuration._body }
+}
+public struct CarouselTabViewStyle: TabViewStyle {
+    public init() {}
+    public func makeBody(configuration: TabViewStyleConfiguration) -> some View { return configuration._body }
+}
+public struct SidebarAdaptableTabViewStyle: TabViewStyle {
+    public init() {}
+    public func makeBody(configuration: TabViewStyleConfiguration) -> some View { return configuration._body }
+}
+public struct VerticalPageTabViewStyle: TabViewStyle {
+    public struct TransitionStyle: Hashable, Sendable {
+        var rawValue: Int
+        public static let automatic = TransitionStyle(rawValue: 0)
+        public static let blur = TransitionStyle(rawValue: 1)
+        public static let zoom = TransitionStyle(rawValue: 2)
+    }
+    public init() {}
+    public func makeBody(configuration: TabViewStyleConfiguration) -> some View { return configuration._body }
+}
+public struct TabBarOnlyTabViewStyle: TabViewStyle {
+    public init() {}
+    public func makeBody(configuration: TabViewStyleConfiguration) -> some View { return configuration._body }
+}
+public struct TabViewStyleConfiguration {
+    public let _body: AnyView
+    public init<V: View>(_ v: V) { _body = AnyView(v) }
+}
+
+public struct NavigationSplitViewStyleConfiguration { public init() {} }
+public protocol NavigationSplitViewStyle {
+    associatedtype Body: View
+    typealias Configuration = NavigationSplitViewStyleConfiguration
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+}
+public struct AutomaticNavigationSplitViewStyle: NavigationSplitViewStyle {
+    public init() {}
+    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct BalancedNavigationSplitViewStyle: NavigationSplitViewStyle {
+    public init() {}
+    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> some View { return EmptyView() }
+}
+public struct ProminentDetailNavigationSplitViewStyle: NavigationSplitViewStyle {
+    public init() {}
+    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> some View { return EmptyView() }
+}
+extension NavigationSplitViewStyle where Self == AutomaticNavigationSplitViewStyle {
+    public static var automatic: AutomaticNavigationSplitViewStyle { return AutomaticNavigationSplitViewStyle() }
+}
+extension NavigationSplitViewStyle where Self == BalancedNavigationSplitViewStyle {
+    public static var balanced: BalancedNavigationSplitViewStyle { return BalancedNavigationSplitViewStyle() }
+}
+extension NavigationSplitViewStyle where Self == ProminentDetailNavigationSplitViewStyle {
+    public static var prominentDetail: ProminentDetailNavigationSplitViewStyle { return ProminentDetailNavigationSplitViewStyle() }
+}
+
+public struct SearchFieldPlacement: Sendable {
+    public var rawValue: Int
+    init(_ r: Int) { rawValue = r }
+    public static let automatic = SearchFieldPlacement(0)
+    public static let toolbar = SearchFieldPlacement(1)
+    public static let sidebar = SearchFieldPlacement(2)
+    public static let navigationBarDrawer = SearchFieldPlacement(3)
+    public static func navigationBarDrawer(displayMode: NavigationBarDrawerDisplayMode) -> SearchFieldPlacement { return SearchFieldPlacement(3) }
+    public struct NavigationBarDrawerDisplayMode: Sendable {
+        var rawValue: Int
+        init(_ r: Int) { rawValue = r }
+        public static let automatic = NavigationBarDrawerDisplayMode(0)
+        public static let always = NavigationBarDrawerDisplayMode(1)
+    }
+}
+
+public struct PresentationDetent: Hashable, Sendable {
+    public var kind: String
+    public var value: CGFloat
+    init(_ kind: String, _ value: CGFloat = 0) { self.kind = kind; self.value = value }
+    public static let medium = PresentationDetent("medium", 0.5)
+    public static let large = PresentationDetent("large", 1.0)
+    public static func fraction(_ fraction: CGFloat) -> PresentationDetent { return PresentationDetent("fraction", fraction) }
+    public static func height(_ height: CGFloat) -> PresentationDetent { return PresentationDetent("height", height) }
+    public static func custom<D: CustomPresentationDetent>(_ type: D.Type) -> PresentationDetent { return PresentationDetent("custom", 0) }
+    public func hash(into hasher: inout Hasher) { hasher.combine(kind); hasher.combine(value) }
+    public static func == (a: PresentationDetent, b: PresentationDetent) -> Bool { return a.kind == b.kind && a.value == b.value }
+    public var hashValue: Int { return kind.hashValue }
+    @dynamicMemberLookup public struct Context: Sendable {
+        public var maxDetentValue: CGFloat { return 600 }
+        public subscript<T>(dynamicMember keyPath: KeyPath<EnvironmentValues, T>) -> T {
+            return EnvironmentValues.current[keyPath: keyPath]
+        }
+        public init() {}
+    }
+}
+public protocol CustomPresentationDetent {
+    static func height(in context: Self.Context) -> CGFloat?
+}
+extension CustomPresentationDetent {
+    public typealias Context = PresentationDetent.Context
+}
+
+public struct PresentationSizingContext { public init() {} }
+public struct PresentationSizingRoot {
+    public init() {}
+    public func sizeThatFits(_ proposal: ProposedViewSize) -> CGSize { return CGSize(width: 400, height: 300) }
+    public func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize { return .unspecified }
+}
+public protocol PresentationSizing {
+    func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize
+}
+extension PresentationSizing {
+    @_alwaysEmitIntoClient public func sticky(horizontal: Bool = false, vertical: Bool = false) -> some PresentationSizing { return self }
+    @_alwaysEmitIntoClient public func fitted(horizontal: Bool, vertical: Bool) -> some PresentationSizing { return self }
+    public static var automatic: AutomaticPresentationSizing { return AutomaticPresentationSizing() }
+    public static var fitted: FittedPresentationSizing { return FittedPresentationSizing() }
+    public static var form: FormPresentationSizing { return FormPresentationSizing() }
+    public static var page: PagePresentationSizing { return PagePresentationSizing() }
+}
+public struct AutomaticPresentationSizing: PresentationSizing, Sendable {
+    public init() {}
+    public func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize { return .unspecified }
+}
+public struct FittedPresentationSizing: PresentationSizing, Sendable {
+    public init() {}
+    public func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize { return .unspecified }
+}
+public struct FormPresentationSizing: PresentationSizing, Sendable {
+    public init() {}
+    public func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize { return .unspecified }
+}
+public struct PagePresentationSizing: PresentationSizing, Sendable {
+    public init() {}
+    public func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize { return .unspecified }
+}
+
+public struct PreviewContextKey {
+    public static var defaultValue: Any { return 0 }
+}
+public protocol PreviewContextKeyProtocol {
+    associatedtype Value
+    static var defaultValue: Self.Value { get }
+}
+public protocol PreviewContext {
+    subscript<Key: PreviewContextKeyProtocol>(key: Key.Type) -> Key.Value { get }
+}
+public struct PreviewDevice: RawRepresentable, ExpressibleByStringLiteral, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public init(stringLiteral value: String) { self.rawValue = value }
+    public typealias ExtendedGraphemeClusterLiteralType = String
+    public typealias RawValue = String
+    public typealias StringLiteralType = String
+    public typealias UnicodeScalarLiteralType = String
+}
+public enum PreviewPlatform: Sendable {
+    case iOS, macOS, tvOS, watchOS
+}
+extension PreviewPlatform: Equatable {}
+extension PreviewPlatform: Hashable {
+    public func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    public var hashValue: Int { return 0 }
+}
+// P27.3c: Remaining Apple SwiftUI top-level types not covered by P27.3a/b:
+// animation/keyframes/scroll/presentation/windows/documents/toolbars/accessibility.
+
+public struct AnimationCompletionCriteria: Hashable, Sendable {
+    var rawValue: Int
+    init(_ r: Int) { rawValue = r }
+    public static let logicallyComplete = AnimationCompletionCriteria(0)
+    public static let removed = AnimationCompletionCriteria(1)
+}
+
+public struct BackgroundTask<Request, Response>: Sendable {
+    public var name: String
+    public init(_ name: String = "", priority: TaskPriority = .userInitiated, @_inheritActorContext _ body: @escaping @Sendable (Request) async -> Response) {
+        self.name = name
+    }
+}
+
+// Keyframe animation surface
+public struct _ResolvedKeyframeTrackContent<Value: Animatable> {
+    public var value: Value
+    public init(value: Value) { self.value = value }
+    public var initialValue: Value { return value }
+    public var track: [Double] = []
+    public var keyframes: [(Double, Value)] { return [] }
+}
+public struct _ResolvedKeyframes<Value> {
+    public init() {}
+}
+
+public protocol KeyframeTrackContent<Value> {
+    associatedtype Value: Animatable = Self.Body.Value
+    associatedtype Body: KeyframeTrackContent
+    @KeyframeTrackContentBuilder<Self.Value> var body: Self.Body { get }
+    func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Self.Value>)
+}
+extension KeyframeTrackContent where Self.Value == Self.Body.Value {
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Self.Value>) {}
+}
+@resultBuilder public struct KeyframeTrackContentBuilder<Value: Animatable> {
+    public struct Conditional<ConditionalValue: Animatable, First: KeyframeTrackContent, Second: KeyframeTrackContent>: KeyframeTrackContent where ConditionalValue == First.Value, First.Value == Second.Value {
+        public typealias Value = ConditionalValue
+        public typealias Body = _EitherKeyframeContent<ConditionalValue, First, Second>
+        public var body: Body { return _EitherKeyframeContent(first: First.self as! First) }
+        public init(first: First) {}
+        public init(second: Second) {}
+        public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<ConditionalValue>) {}
+    }
+    public static func buildExpression<K: KeyframeTrackContent>(_ expression: K) -> K where Value == K.Value { return expression }
+    public static func buildBlock() -> EmptyKeyframeTrackContent<Value> { return EmptyKeyframeTrackContent<Value>() }
+    public static func buildBlock<K: KeyframeTrackContent>(_ content: K) -> K where Value == K.Value { return content }
+    public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(first component: First) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(first: component) }
+    public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(second component: Second) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(second: component) }
+    public static func buildPartialBlock<K: KeyframeTrackContent>(first: K) -> K where Value == K.Value { return first }
+    public static func buildPartialBlock<A: KeyframeTrackContent, B: KeyframeTrackContent>(accumulated: A, next: B) -> A where Value == A.Value, A.Value == B.Value, Value == B.Value { return accumulated }
+}
+public struct EmptyKeyframeTrackContent<Value: Animatable>: KeyframeTrackContent {
+    public typealias Body = EmptyKeyframeTrackContent<Value>
+    public var body: EmptyKeyframeTrackContent<Value> { return self }
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
+}
+public protocol Keyframes<Value> {
+    associatedtype Value: Animatable = Self.Body.Value
+    associatedtype Body: Keyframes
+    @KeyframesBuilder<Self.Value> var body: Self.Body { get }
+    func _resolve(into resolved: inout _ResolvedKeyframes<Self.Value>, initialValue: Self.Value, initialVelocity: Self.Value?)
+}
+extension Keyframes where Self.Value == Self.Body.Value {
+    public func _resolve(into resolved: inout _ResolvedKeyframes<Self.Value>, initialValue: Self.Value, initialVelocity: Self.Value?) {}
+}
+@resultBuilder public struct KeyframesBuilder<Value: Animatable> {
+    public static func buildExpression<K: KeyframeTrackContent>(_ expression: K) -> K where Value == K.Value { return expression }
+    public static func buildExpression<Content: Keyframes>(_ expression: Content) -> Content where Value == Content.Value { return expression }
+    public static func buildBlock<K: KeyframeTrackContent>(_ content: K) -> K where Value == K.Value { return content }
+    public static func buildFinalResult<Content: KeyframeTrackContent>(_ component: Content) -> _SingleKeyframe<Value> { return _SingleKeyframe<Value>(component) }
+    public static func buildFinalResult<Content: Keyframes>(_ component: Content) -> Content where Value == Content.Value { return component }
+    public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(first component: First) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(first: component) }
+    public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(second component: Second) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(second: component) }
+    public static func buildBlock() -> EmptyKeyframeTrackContent<Value> { return EmptyKeyframeTrackContent<Value>() }
+    public static func buildPartialBlock<K: KeyframeTrackContent>(first: K) -> K where Value == K.Value { return first }
+    public static func buildPartialBlock<A: KeyframeTrackContent, B: KeyframeTrackContent>(accumulated: A, next: B) -> A where Value == A.Value, Value == B.Value { return accumulated }
+}
+public struct KeyframeTimeline<Value: Animatable> {
+    private let initial: Value
+    public init(initialValue: Value, @KeyframesBuilder<Value> content: () -> some Keyframes<Value>) { self.initial = initialValue }
+    public var duration: TimeInterval { return 1.0 }
+    public func value(time: Double) -> Value { return initial }
+    public func value(progress: Double) -> Value { return initial }
+}
+extension KeyframeTimeline: Sendable {}
+
+// Scroll target behaviors / geometry / position
+public struct ScrollGeometry: Equatable, Sendable {
+    public var contentOffset: CGPoint
+    public var contentSize: CGSize
+    public var contentInsets: EdgeInsets
+    public var containerSize: CGSize
+    public var visibleRect: CGRect {
+        return CGRect(x: contentOffset.x, y: contentOffset.y, width: containerSize.width, height: containerSize.height)
+    }
+    public var bounds: CGRect {
+        return CGRect(x: 0, y: 0, width: contentSize.width, height: contentSize.height)
+    }
+    public init(contentOffset: CGPoint, contentSize: CGSize, contentInsets: EdgeInsets, containerSize: CGSize) {
+        self.contentOffset = contentOffset; self.contentSize = contentSize
+        self.contentInsets = contentInsets; self.containerSize = containerSize
+    }
+    public static func == (a: ScrollGeometry, b: ScrollGeometry) -> Bool {
+        return a.contentOffset == b.contentOffset && a.contentSize == b.contentSize && a.contentInsets == b.contentInsets && a.containerSize == b.containerSize
+    }
+}
+extension ScrollGeometry: CustomDebugStringConvertible {
+    public var debugDescription: String { return "ScrollGeometry(\(contentOffset), \(contentSize))" }
+}
+@frozen public enum ScrollPhase: Equatable {
+    case idle, tracking, interacting, decelerating, animating
+    public var isScrolling: Bool { return self != .idle }
+}
+extension ScrollPhase: Hashable {
+    public func hash(into hasher: inout Hasher) {
+        switch self {
+        case .idle: hasher.combine(0)
+        case .tracking: hasher.combine(1)
+        case .interacting: hasher.combine(2)
+        case .decelerating: hasher.combine(3)
+        case .animating: hasher.combine(4)
+        }
+    }
+    public var hashValue: Int { return 0 }
+}
+extension ScrollPhase: Sendable {}
+extension ScrollPhase: CustomDebugStringConvertible {
+    public var debugDescription: String { return String(describing: self) }
+}
+public struct ScrollTarget {
+    public var rect: CGRect
+    public var anchor: UnitPoint?
+    public init(rect: CGRect, anchor: UnitPoint? = nil) { self.rect = rect; self.anchor = anchor }
+}
+extension ScrollTarget: Hashable {
+    public func hash(into hasher: inout Hasher) { hasher.combine(rect.origin.x); hasher.combine(rect.origin.y); hasher.combine(rect.size.width); hasher.combine(rect.size.height) }
+    public static func == (a: ScrollTarget, b: ScrollTarget) -> Bool { return a.rect == b.rect && a.anchor == b.anchor }
+    public var hashValue: Int { return 0 }
+}
+extension ScrollTarget: Sendable {}
+
+public struct ScrollPosition: Sendable {
+    public var isPositionedByUser: Bool = false
+    public var edge: Edge? = nil
+    public var point: CGPoint? = nil
+    public var viewID: (any Hashable & Sendable)? = nil
+    public init() {}
+    public init(id: some Hashable & Sendable, anchor: UnitPoint? = nil) { self.viewID = id }
+    public init(idType: (some Hashable & Sendable).Type = Never.self) {}
+    public init(idType: (some Hashable & Sendable).Type = Never.self, edge: Edge) { self.edge = edge }
+    public init(idType: (some Hashable & Sendable).Type = Never.self, point: CGPoint) { self.point = point }
+    public init(idType: (some Hashable & Sendable).Type = Never.self, x: CGFloat, y: CGFloat) { self.point = CGPoint(x: x, y: y) }
+    public init(idType: (some Hashable & Sendable).Type = Never.self, x: CGFloat) { self.point = CGPoint(x: x, y: 0) }
+    public init(idType: (some Hashable & Sendable).Type = Never.self, y: CGFloat) { self.point = CGPoint(x: 0, y: y) }
+    public mutating func scrollTo(id: some Hashable & Sendable, anchor: UnitPoint? = nil) { viewID = id }
+    public mutating func scrollTo(edge: Edge) { self.edge = edge }
+    public mutating func scrollTo(point: CGPoint) { self.point = point }
+    public mutating func scrollTo(x: CGFloat, y: CGFloat) { point = CGPoint(x: x, y: y) }
+    public mutating func scrollTo(x: CGFloat) { point = CGPoint(x: x, y: point?.y ?? 0) }
+    public mutating func scrollTo(y: CGFloat) { point = CGPoint(x: point?.x ?? 0, y: y) }
+    public func viewID<T: Hashable & Sendable>(type: T.Type) -> T? { return viewID as? T }
+}
+extension ScrollPosition: Equatable {
+    public static func == (lhs: ScrollPosition, rhs: ScrollPosition) -> Bool {
+        return lhs.point == rhs.point && lhs.edge == rhs.edge && String(describing: lhs.viewID) == String(describing: rhs.viewID)
+    }
+}
+
+public struct ScrollTargetBehaviorContext: Sendable {
+    public var containerSize: CGSize = .zero
+    public var contentSize: CGSize = .zero
+    public var contentOffset: CGPoint = .zero
+    public var contentInsets: EdgeInsets = EdgeInsets()
+    public var axes: Axis.Set = [.horizontal, .vertical]
+    public var velocity: CGPoint = .zero
+    public init() {}
+}
+public struct _ScrollTargetBehaviorEnvironmentContext {
+    public init() {}
+}
+public protocol ScrollTargetBehavior {
+    typealias TargetContext = ScrollTargetBehaviorContext
+    func updateTarget(_ target: inout ScrollTarget, context: Self.TargetContext)
+    static func _makeInputs(_ behavior: _GraphValue<Self>, inputs: inout _ViewInputs)
+    func _updateEnvironment(_ env: inout EnvironmentValues, context: _ScrollTargetBehaviorEnvironmentContext)
+}
+extension ScrollTargetBehavior {
+    public static func _makeInputs(_ behavior: _GraphValue<Self>, inputs: inout _ViewInputs) {}
+    public func _updateEnvironment(_ env: inout EnvironmentValues, context: _ScrollTargetBehaviorEnvironmentContext) {}
+}
+public struct PagingScrollTargetBehavior: ScrollTargetBehavior, Sendable {
+    public init() {}
+    public func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {}
+}
+extension ScrollTargetBehavior where Self == PagingScrollTargetBehavior {
+    @_alwaysEmitIntoClient public static var paging: PagingScrollTargetBehavior { return PagingScrollTargetBehavior() }
+}
+public struct ViewAlignedScrollTargetBehavior: ScrollTargetBehavior, Sendable {
+    public struct LimitBehavior: Sendable {
+        var rawValue: Int
+        init(_ r: Int) { rawValue = r }
+        public static let automatic = LimitBehavior(0)
+        public static let always = LimitBehavior(1)
+        public static let alwaysByFew = LimitBehavior(2)
+        public static let alwaysByOne = LimitBehavior(3)
+        public static let never = LimitBehavior(4)
+    }
+    public var limitBehavior: LimitBehavior
+    public init(limitBehavior: LimitBehavior = .automatic) { self.limitBehavior = limitBehavior }
+    public func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {}
+}
+extension ScrollTargetBehavior where Self == ViewAlignedScrollTargetBehavior {
+    @_alwaysEmitIntoClient public static var viewAligned: ViewAlignedScrollTargetBehavior { return ViewAlignedScrollTargetBehavior() }
+    @_alwaysEmitIntoClient public static func viewAligned(limitBehavior: ViewAlignedScrollTargetBehavior.LimitBehavior) -> ViewAlignedScrollTargetBehavior { return ViewAlignedScrollTargetBehavior(limitBehavior: limitBehavior) }
+}
+@frozen public struct AnyScrollTargetBehavior: ScrollTargetBehavior {
+    public var base: any ScrollTargetBehavior
+    @inlinable public init(_ base: some ScrollTargetBehavior) { self.base = base }
+    @inlinable public func updateTarget(_ target: inout ScrollTarget, context: TargetContext) { base.updateTarget(&target, context: context) }
+}
+public struct ScrollTransitionConfiguration: Equatable, Sendable {
+    public static let identity = ScrollTransitionConfiguration()
+    public static let animated = ScrollTransitionConfiguration()
+    public static func animated(_ animation: Animation) -> ScrollTransitionConfiguration { return animated }
+    public static func interactive(_ animation: Animation?) -> ScrollTransitionConfiguration { return identity }
+    public func animation(_ animation: Animation?) -> ScrollTransitionConfiguration { return self }
+}
+extension ScrollTransitionConfiguration: Hashable {
+    public func hash(into hasher: inout Hasher) {}
+    public var hashValue: Int { return 0 }
+}
+public struct ScrollTransitionPhase: Hashable, Sendable {
+    public static let identity = ScrollTransitionPhase()
+    public static let topLeading = ScrollTransitionPhase()
+    public static let bottomTrailing = ScrollTransitionPhase()
+    public var isIdentity: Bool { return true }
+}
+public struct ScrollTransitionConfigurationPhaseContext {
+    public init() {}
+}
+public struct ScrollTransitionPhaseContext {
+    public init() {}
+}
+public struct ScrollInputKind: Hashable, Sendable {
+    var rawValue: Int
+    public static let scrollWheel = ScrollInputKind(rawValue: 0)
+    public static let directTouch = ScrollInputKind(rawValue: 1)
+    public static let indirectTouch = ScrollInputKind(rawValue: 2)
+}
+public struct ScrollInputBehavior: Equatable, Sendable {
+    var rawValue: Int
+    public static let automatic = ScrollInputBehavior(rawValue: 0)
+    public static let enabled = ScrollInputBehavior(rawValue: 1)
+    public static let disabled = ScrollInputBehavior(rawValue: 2)
+    public static func automatic(_ kind: ScrollInputKind) -> ScrollInputBehavior { return automatic }
+    public static func enabled(_ kind: ScrollInputKind) -> ScrollInputBehavior { return enabled }
+    public static func disabled(_ kind: ScrollInputKind) -> ScrollInputBehavior { return disabled }
+}
+public struct ScrollAnchorRole: Hashable, Sendable {
+    var rawValue: Int
+    public static let initialization = ScrollAnchorRole(rawValue: 0)
+    public static let sizeChanges = ScrollAnchorRole(rawValue: 1)
+    public static let alignment = ScrollAnchorRole(rawValue: 2)
+    public static let offsetChanges = ScrollAnchorRole(rawValue: 3)
+    public static let userScroll = ScrollAnchorRole(rawValue: 4)
+}
+public struct ScrollContentOffsetAdjustmentBehavior: Equatable, Sendable {
+    var rawValue: Int
+    public static let automatic = ScrollContentOffsetAdjustmentBehavior(rawValue: 0)
+    public static let disabled = ScrollContentOffsetAdjustmentBehavior(rawValue: 1)
+}
+public struct ScrollPhaseChangeContext {
+    public init() {}
+}
+public struct ScrollViewProxy {
+    public func scrollTo<ID: Hashable>(_ id: ID, anchor: UnitPoint? = nil) {}
+    public init() {}
+}
+public struct ScrollBounceBehaviorExtras {
+    public init() {}
+}
+
+// Presentation / Window / Scene / Document types
+public enum WindowLevel: Hashable, Sendable {
+    case normal, floating, submenu, tornOffMenu, modalPanel, mainMenu, status, popUpMenu, screenSaver, dock, desktopIcon, desktop, cursor, assistiveTechHigh, overlay, helpTag, toolTip, critical, floatingExtras
+}
+public struct WindowPlacement: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = WindowPlacement(rawValue: 0)
+    public static let cascading = WindowPlacement(rawValue: 1)
+    public static let centered = WindowPlacement(rawValue: 2)
+    public static let tiled = WindowPlacement(rawValue: 3)
+    public static let offset = WindowPlacement(rawValue: 4)
+    public static func offset(x: CGFloat, y: CGFloat) -> WindowPlacement { return .offset }
+}
+public struct WindowPlacementContext {
+    public init() {}
+}
+public struct WindowIdealSize: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = WindowIdealSize(rawValue: 0)
+    public static let fitted = WindowIdealSize(rawValue: 1)
+    public static let maximum = WindowIdealSize(rawValue: 2)
+}
+public struct WindowInteractionBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = WindowInteractionBehavior(rawValue: 0)
+    public static let enabled = WindowInteractionBehavior(rawValue: 1)
+    public static let disabled = WindowInteractionBehavior(rawValue: 2)
+}
+public struct WindowManagerRole: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = WindowManagerRole(rawValue: 0)
+    public static let principal = WindowManagerRole(rawValue: 1)
+    public static let auxiliary = WindowManagerRole(rawValue: 2)
+}
+public struct WindowResizability: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = WindowResizability(rawValue: 0)
+    public static let contentSize = WindowResizability(rawValue: 1)
+    public static let contentMinSize = WindowResizability(rawValue: 2)
+}
+public struct WindowToolbarFullScreenVisibility: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = WindowToolbarFullScreenVisibility(rawValue: 0)
+    public static let visible = WindowToolbarFullScreenVisibility(rawValue: 1)
+    public static let hidden = WindowToolbarFullScreenVisibility(rawValue: 2)
+}
+public struct WindowProxy {
+    public init() {}
+}
+public struct WindowLayoutRoot {
+    public var proposedSize: ProposedViewSize = .unspecified
+    public init() {}
+}
+public struct WindowBackgroundShapeStyle: ShapeStyle {
+    public init() {}
+    public typealias Resolved = Never
+    public func _apply(to shape: inout _ShapeStyle_Shape) {}
+    public static func _apply(to type: inout _ShapeStyle_ShapeType) {}
+    public func resolve(in environment: EnvironmentValues) -> Never { fatalError() }
+}
+public struct WindowStyleRenamePlaceholder { public init() {} }
+
+public struct ScenePadding: Hashable, Sendable {
+    var rawValue: Int
+    public static let minimum = ScenePadding(rawValue: 0)
+    public static let standard = ScenePadding(rawValue: 1)
+}
+public struct SceneLaunchBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = SceneLaunchBehavior(rawValue: 0)
+    public static let suppressed = SceneLaunchBehavior(rawValue: 1)
+    public static let presented = SceneLaunchBehavior(rawValue: 2)
+}
+public struct SceneRestorationBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = SceneRestorationBehavior(rawValue: 0)
+    public static let enabled = SceneRestorationBehavior(rawValue: 1)
+    public static let disabled = SceneRestorationBehavior(rawValue: 2)
+}
+public struct NSHostingSizingOptions: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let intrinsicContentSize = NSHostingSizingOptions(rawValue: 1 << 0)
+    public static let minSize = NSHostingSizingOptions(rawValue: 1 << 1)
+    public static let maxSize = NSHostingSizingOptions(rawValue: 1 << 2)
+    public static let preferredContentSize = NSHostingSizingOptions(rawValue: 1 << 3)
+    public static let standardBounds = NSHostingSizingOptions(rawValue: 1 << 4)
+    public static let idealSize = NSHostingSizingOptions(rawValue: 1 << 5)
+    public typealias ArrayLiteralElement = NSHostingSizingOptions
+    public typealias Element = NSHostingSizingOptions
+    public typealias RawValue = Int
+}
+public struct NSHostingSceneBridgingOptions: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let title = NSHostingSceneBridgingOptions(rawValue: 1 << 0)
+    public static let toolbars = NSHostingSceneBridgingOptions(rawValue: 1 << 1)
+    public static let all: NSHostingSceneBridgingOptions = [.title, .toolbars]
+    public typealias ArrayLiteralElement = NSHostingSceneBridgingOptions
+    public typealias Element = NSHostingSceneBridgingOptions
+    public typealias RawValue = Int
+}
+
+public struct NavigationSplitViewColumn: Hashable, Sendable {
+    var rawValue: Int
+    public static let sidebar = NavigationSplitViewColumn(rawValue: 0)
+    public static let content = NavigationSplitViewColumn(rawValue: 1)
+    public static let detail = NavigationSplitViewColumn(rawValue: 2)
+}
+public struct NavigationBarItem: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = NavigationBarItem(rawValue: 0)
+    public static let title = NavigationBarItem(rawValue: 1)
+    public static let largeTitle = NavigationBarItem(rawValue: 2)
+    public static let backButton = NavigationBarItem(rawValue: 3)
+}
+public protocol NavigationTransition {
+    associatedtype Body: View
+    @ViewBuilder var body: Self.Body { get }
+}
+public struct AutomaticNavigationTransition: NavigationTransition {
+    public var body: some View { return EmptyView() }
+    public init() {}
+}
+public struct ZoomNavigationTransition: NavigationTransition {
+    public var id: AnyHashable
+    public var body: some View { return EmptyView() }
+    public init(id: AnyHashable) { self.id = id }
+}
+public protocol MatchedTransitionSourceConfiguration {}
+extension MatchedTransitionSourceConfiguration {
+    public func configuration(_ configuration: some MatchedTransitionSourceConfiguration) -> Self { return self }
+}
+public struct EmptyMatchedTransitionSourceConfiguration: MatchedTransitionSourceConfiguration {
+    public init() {}
+}
+public struct MatchedGeometryProperties: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let position = MatchedGeometryProperties(rawValue: 1 << 0)
+    public static let size = MatchedGeometryProperties(rawValue: 1 << 1)
+    public static let frame: MatchedGeometryProperties = [.position, .size]
+    public typealias ArrayLiteralElement = MatchedGeometryProperties
+    public typealias Element = MatchedGeometryProperties
+    public typealias RawValue = Int
+}
+public struct TransitionPhase: Hashable, Sendable {
+    var rawValue: Int
+    public static let willAppear = TransitionPhase(rawValue: 0)
+    public static let identity = TransitionPhase(rawValue: 1)
+    public static let didDisappear = TransitionPhase(rawValue: 2)
+}
+public struct TransitionProperties: Sendable {
+    public var hasMotion: Bool = true
+    public init(hasMotion: Bool = true) { self.hasMotion = hasMotion }
+}
+
+// Hashable / document / app extras
+public struct FileDocumentConfiguration<Document: FileDocument> {
+    public var document: Document
+    public var fileURL: URL?
+    public var isEditable: Bool = true
+    public init(document: Document, fileURL: URL? = nil) { self.document = document; self.fileURL = fileURL }
+}
+public struct FileDocumentReadConfiguration {
+    public var contentType: Any
+    public var file: Any
+    public init(contentType: Any = 0, file: Any = 0) { self.contentType = contentType; self.file = file }
+}
+public struct FileDocumentWriteConfiguration {
+    public var contentType: Any
+    public var existingDocument: Any?
+    public init(contentType: Any = 0, existingDocument: Any? = nil) { self.contentType = contentType; self.existingDocument = existingDocument }
+}
+public protocol FileDocument: Sendable {
+    associatedtype ReadingConfiguration = FileDocumentReadConfiguration
+    associatedtype WritingConfiguration = FileDocumentWriteConfiguration
+    static var readableContentTypes: [Any] { get }
+    static var writableContentTypes: [Any] { get }
+    init(configuration: Self.ReadingConfiguration) throws
+    func fileWrapper(configuration: Self.WritingConfiguration) throws -> Any
+}
+public protocol ReferenceFileDocument: AnyObject, ObservableObject, Sendable {
+    associatedtype Snapshot = Any
+    static var readableContentTypes: [Any] { get }
+    static var writableContentTypes: [Any] { get }
+    init(configuration: FileDocumentReadConfiguration) throws
+    func snapshot(contentType: Any) throws -> Self.Snapshot
+    func fileWrapper(snapshot: Self.Snapshot, configuration: FileDocumentWriteConfiguration) throws -> Any
+}
+
+public struct SharePreview<Image: View> {
+    public var title: String
+    public var image: Image
+    public init(_ title: String, image: Image) { self.title = title; self.image = image }
+}
+public struct SnapshotData {
+    public init() {}
+}
+public struct SnapshotResponse {
+    public init() {}
+}
+public struct DisplayProxy {
+    public var bounds: CGRect = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+    public init() {}
+}
+public struct DocumentBaseBox { public init() {} }
+public struct DocumentLaunchGeometryProxy {
+    public var frame: CGRect = .zero
+    public init() {}
+}
+public struct TypesettingLanguage: Hashable, Sendable {
+    var value: String
+    public init(_ value: String) { self.value = value }
+    public static let automatic = TypesettingLanguage("automatic")
+    public static func language(_ code: String) -> TypesettingLanguage { return TypesettingLanguage(code) }
+}
+public enum WritingToolsBehavior: Hashable, Sendable { case automatic, none, complete, limited }
+public enum InterfaceOrientation: Hashable, Sendable { case portrait, landscapeLeft, landscapeRight, portraitUpsideDown }
+public struct AccessibilityActionKind: Equatable, Sendable {
+    public var rawValue: Int
+    public static let `default` = AccessibilityActionKind(rawValue: 0)
+    public static let escape = AccessibilityActionKind(rawValue: 1)
+    public static let magicTap = AccessibilityActionKind(rawValue: 2)
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static func named(_ name: String) -> AccessibilityActionKind { return AccessibilityActionKind(rawValue: 100) }
+}
+public struct AccessibilityAdjustmentDirection: Sendable {
+    var rawValue: Int
+    public static let increment = AccessibilityAdjustmentDirection(rawValue: 0)
+    public static let decrement = AccessibilityAdjustmentDirection(rawValue: 1)
+}
+extension AccessibilityAdjustmentDirection: Equatable {}
+extension AccessibilityAdjustmentDirection: Hashable {
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+    public var hashValue: Int { return rawValue.hashValue }
+}
+public struct AccessibilityChildBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let ignore = AccessibilityChildBehavior(rawValue: 0)
+    public static let contain = AccessibilityChildBehavior(rawValue: 1)
+    public static let combine = AccessibilityChildBehavior(rawValue: 2)
+}
+public struct AccessibilityHeadingLevel: RawRepresentable, Hashable, Sendable {
+    public var rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public static let unspecified = AccessibilityHeadingLevel(rawValue: 0)
+    public static let h1 = AccessibilityHeadingLevel(rawValue: 1)
+    public static let h2 = AccessibilityHeadingLevel(rawValue: 2)
+    public static let h3 = AccessibilityHeadingLevel(rawValue: 3)
+    public static let h4 = AccessibilityHeadingLevel(rawValue: 4)
+    public static let h5 = AccessibilityHeadingLevel(rawValue: 5)
+    public static let h6 = AccessibilityHeadingLevel(rawValue: 6)
+}
+public struct AccessibilityLabeledPairRole: Sendable {
+    var rawValue: Int
+    public static let content = AccessibilityLabeledPairRole(rawValue: 0)
+    public static let label = AccessibilityLabeledPairRole(rawValue: 1)
+}
+public struct AccessibilityTechnologies: SetAlgebra, Sendable {
+    public var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public init() { rawValue = 0 }
+    public static let voiceOver = AccessibilityTechnologies(rawValue: 1 << 0)
+    public static let switchControl = AccessibilityTechnologies(rawValue: 1 << 1)
+    public static let speech = AccessibilityTechnologies(rawValue: 1 << 2)
+    public static let magnification = AccessibilityTechnologies(rawValue: 1 << 3)
+    public static let assistiveTouch = AccessibilityTechnologies(rawValue: 1 << 4)
+    public func contains(_ member: AccessibilityTechnologies) -> Bool { return rawValue & member.rawValue != 0 }
+    public func union(_ other: AccessibilityTechnologies) -> AccessibilityTechnologies { return AccessibilityTechnologies(rawValue: rawValue | other.rawValue) }
+    public func intersection(_ other: AccessibilityTechnologies) -> AccessibilityTechnologies { return AccessibilityTechnologies(rawValue: rawValue & other.rawValue) }
+    public func symmetricDifference(_ other: AccessibilityTechnologies) -> AccessibilityTechnologies { return AccessibilityTechnologies(rawValue: rawValue ^ other.rawValue) }
+    public mutating func formUnion(_ other: AccessibilityTechnologies) { rawValue |= other.rawValue }
+    public mutating func formIntersection(_ other: AccessibilityTechnologies) { rawValue &= other.rawValue }
+    public mutating func formSymmetricDifference(_ other: AccessibilityTechnologies) { rawValue ^= other.rawValue }
+    public mutating func insert(_ newMember: AccessibilityTechnologies) -> (inserted: Bool, memberAfterInsert: AccessibilityTechnologies) { rawValue |= newMember.rawValue; return (true, newMember) }
+    public mutating func remove(_ member: AccessibilityTechnologies) -> AccessibilityTechnologies? { rawValue &= ~member.rawValue; return member }
+    public mutating func update(with newMember: AccessibilityTechnologies) -> AccessibilityTechnologies? { return nil }
+    public static func == (a: AccessibilityTechnologies, b: AccessibilityTechnologies) -> Bool { return a.rawValue == b.rawValue }
+}
+public struct AccessibilityTraits: SetAlgebra, Sendable {
+    public var rawValue: UInt64
+    public init(rawValue: UInt64 = 0) { self.rawValue = rawValue }
+    public init() { rawValue = 0 }
+    public static let button = AccessibilityTraits(rawValue: 1 << 0)
+    public static let link = AccessibilityTraits(rawValue: 1 << 1)
+    public static let header = AccessibilityTraits(rawValue: 1 << 2)
+    public static let selected = AccessibilityTraits(rawValue: 1 << 3)
+    public static let image = AccessibilityTraits(rawValue: 1 << 4)
+    public static let playsSound = AccessibilityTraits(rawValue: 1 << 5)
+    public static let keyboardKey = AccessibilityTraits(rawValue: 1 << 6)
+    public static let staticText = AccessibilityTraits(rawValue: 1 << 7)
+    public static let summaryElement = AccessibilityTraits(rawValue: 1 << 8)
+    public static let notEnabled = AccessibilityTraits(rawValue: 1 << 9)
+    public static let updatesFrequently = AccessibilityTraits(rawValue: 1 << 10)
+    public static let searchField = AccessibilityTraits(rawValue: 1 << 11)
+    public static let startsMediaSession = AccessibilityTraits(rawValue: 1 << 12)
+    public static let adjustable = AccessibilityTraits(rawValue: 1 << 13)
+    public static let allowsDirectInteraction = AccessibilityTraits(rawValue: 1 << 14)
+    public static let causesPageTurn = AccessibilityTraits(rawValue: 1 << 15)
+    public static let isModal = AccessibilityTraits(rawValue: 1 << 16)
+    public static let isToggle = AccessibilityTraits(rawValue: 1 << 17)
+    public func contains(_ m: AccessibilityTraits) -> Bool { return rawValue & m.rawValue != 0 }
+    public func union(_ o: AccessibilityTraits) -> AccessibilityTraits { return AccessibilityTraits(rawValue: rawValue | o.rawValue) }
+    public func intersection(_ o: AccessibilityTraits) -> AccessibilityTraits { return AccessibilityTraits(rawValue: rawValue & o.rawValue) }
+    public func symmetricDifference(_ o: AccessibilityTraits) -> AccessibilityTraits { return AccessibilityTraits(rawValue: rawValue ^ o.rawValue) }
+    public mutating func formUnion(_ o: AccessibilityTraits) { rawValue |= o.rawValue }
+    public mutating func formIntersection(_ o: AccessibilityTraits) { rawValue &= o.rawValue }
+    public mutating func formSymmetricDifference(_ o: AccessibilityTraits) { rawValue ^= o.rawValue }
+    public mutating func insert(_ m: AccessibilityTraits) -> (inserted: Bool, memberAfterInsert: AccessibilityTraits) { rawValue |= m.rawValue; return (true, m) }
+    public mutating func remove(_ m: AccessibilityTraits) -> AccessibilityTraits? { rawValue &= ~m.rawValue; return m }
+    public mutating func update(with m: AccessibilityTraits) -> AccessibilityTraits? { return nil }
+    public static func == (a: AccessibilityTraits, b: AccessibilityTraits) -> Bool { return a.rawValue == b.rawValue }
+}
+public struct AccessibilityTextContentType: Hashable, Sendable {
+    var value: String
+    public init(_ v: String) { value = v }
+    public static let plainText = AccessibilityTextContentType("plain")
+    public static let console = AccessibilityTextContentType("console")
+    public static let fileSystem = AccessibilityTextContentType("fileSystem")
+    public static let messaging = AccessibilityTextContentType("messaging")
+    public static let narrative = AccessibilityTextContentType("narrative")
+    public static let numeric = AccessibilityTextContentType("numeric")
+    public static let URL = AccessibilityTextContentType("url")
+    public static let email = AccessibilityTextContentType("email")
+    public static let phoneNumber = AccessibilityTextContentType("phone")
+}
+public struct AccessibilityCustomContentKey: Hashable, Sendable {
+    public var key: String
+    public init(_ key: String) { self.key = key }
+    public init(_ key: String, id: String) { self.key = key }
+}
+public struct AccessibilityActionCategory: Equatable, Sendable {
+    var value: String
+    public init(_ value: String) { self.value = value }
+    public static let edit = AccessibilityActionCategory("edit")
+    public static let `default` = AccessibilityActionCategory("default")
+}
+public struct AccessibilityDirectTouchOptions: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let silentOnTouch = AccessibilityDirectTouchOptions(rawValue: 1)
+    public static let requiresActivation = AccessibilityDirectTouchOptions(rawValue: 2)
+    public typealias ArrayLiteralElement = AccessibilityDirectTouchOptions
+    public typealias Element = AccessibilityDirectTouchOptions
+    public typealias RawValue = Int
+}
+public struct AccessibilityZoomGestureAction {
+    public struct Direction: Hashable, Sendable { var rawValue: Int; public static let zoomIn = Direction(rawValue: 0); public static let zoomOut = Direction(rawValue: 1) }
+    public var id: AnyHashable?
+    public var point: CGPoint = .zero
+    public var direction: Direction = .zoomIn
+}
+public struct AccessibilitySystemRotor: Sendable {
+    public struct HeadingLevel: Sendable { var rawValue: UInt; public static let h1 = HeadingLevel(rawValue: 1); public static let h2 = HeadingLevel(rawValue: 2); public static let h3 = HeadingLevel(rawValue: 3); public static let h4 = HeadingLevel(rawValue: 4); public static let h5 = HeadingLevel(rawValue: 5); public static let h6 = HeadingLevel(rawValue: 6) }
+    public static let headings = AccessibilitySystemRotor()
+    public static func headings(level: HeadingLevel) -> AccessibilitySystemRotor { return AccessibilitySystemRotor() }
+    public static let links = AccessibilitySystemRotor()
+    public static let tables = AccessibilitySystemRotor()
+    public static let lists = AccessibilitySystemRotor()
+    public static let images = AccessibilitySystemRotor()
+    public static let boldText = AccessibilitySystemRotor()
+    public static let italicText = AccessibilitySystemRotor()
+    public static let underlineText = AccessibilitySystemRotor()
+    public static let landmarks = AccessibilitySystemRotor()
+    public static let formControls = AccessibilitySystemRotor()
+    public static let textFields = AccessibilitySystemRotor()
+    public init() {}
+}
+public struct AccessibilityRotorEntry<ID: Hashable> {
+    public var id: ID
+    public init(_ id: ID, in namespace: Namespace.ID, text: Text? = nil) { self.id = id }
+    public var handler: (() -> Void)?
+}
+public protocol AccessibilityRotorContent {
+    associatedtype Body: AccessibilityRotorContent
+    var body: Self.Body { get }
+    associatedtype _Body = Never
+}
+public struct _AccessibilityRotorContentEmpty: AccessibilityRotorContent {
+    public typealias Body = _AccessibilityRotorContentEmpty
+    public var body: _AccessibilityRotorContentEmpty { return self }
+}
+public struct AccessibilityRotorContentBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content: AccessibilityRotorContent>(_ content: Content) -> Content { return content }
+    public static func buildOptional(_ content: (any AccessibilityRotorContent)?) -> Never { fatalError() }
+    public static func buildExpression<Content: AccessibilityRotorContent>(_ content: Content) -> Content { return content }
+    public static func buildEither<T: AccessibilityRotorContent, F: AccessibilityRotorContent>(first: T) -> _ConditionalContent<T, F> { fatalError() }
+    public static func buildEither<T: AccessibilityRotorContent, F: AccessibilityRotorContent>(second: F) -> _ConditionalContent<T, F> { fatalError() }
+}
+public protocol AccessibilityQuickActionStyle {
+    associatedtype Body: View
+    @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+    typealias Configuration = AccessibilityQuickActionConfiguration
+}
+public struct AccessibilityQuickActionConfiguration {
+    public init() {}
+}
+public struct AccessibilityQuickActionOutlineStyle: AccessibilityQuickActionStyle {
+    public init() {}
+    public func makeBody(configuration: AccessibilityQuickActionConfiguration) -> some View { return EmptyView() }
+}
+public struct AccessibilityQuickActionPromptStyle: AccessibilityQuickActionStyle {
+    public init() {}
+    public func makeBody(configuration: AccessibilityQuickActionConfiguration) -> some View { return EmptyView() }
+}
+public struct AccessibilityFocusState<Value: Hashable>: DynamicProperty {
+    final class Box { var value: Value; init(_ v: Value) { value = v } }
+    var box: Box
+    public init() where Value: ExpressibleByNilLiteral { self.box = Box(nil) }
+    public init(_ value: Value) { self.box = Box(value) }
+    public var wrappedValue: Value { get { return box.value } nonmutating set { box.value = newValue } }
+    public var projectedValue: AccessibilityFocusState<Value>.Binding { return Binding() }
+    public struct Binding {
+        public var wrappedValue: Value { get { return Value.self as! Value } nonmutating set {} }
+        public init() {}
+    }
+}
+public protocol AXChartDescriptorRepresentable {
+    associatedtype ChartDescriptor
+    func makeChartDescriptor() -> Self.ChartDescriptor
+    func updateChartDescriptor(_ descriptor: inout Self.ChartDescriptor)
+}
+public struct DisabledTextSelectability: TextSelectability {
+    public static let allowsSelection = false
+    public init() {}
+}
+public struct EnabledTextSelectability: TextSelectability {
+    public static let allowsSelection = true
+    public init() {}
+}
+public protocol TextSelectability {
+    static var allowsSelection: Bool { get }
+}
+public struct TextSelection: Hashable, Sendable {
+    var rawValue: Int
+    public static let enabled = TextSelection(rawValue: 0)
+    public static let disabled = TextSelection(rawValue: 1)
+}
+
+// Toolbar / Commands / Window extras
+public struct ToolbarPlacement: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = ToolbarPlacement(rawValue: 0)
+    public static let bottomBar = ToolbarPlacement(rawValue: 1)
+    public static let statusBar = ToolbarPlacement(rawValue: 2)
+    public static let accessoryBar = ToolbarPlacement(rawValue: 3)
+    public static let principal = ToolbarPlacement(rawValue: 4)
+}
+public struct ToolbarRole: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = ToolbarRole(rawValue: 0)
+    public static let editor = ToolbarRole(rawValue: 1)
+    public static let navigationStack = ToolbarRole(rawValue: 2)
+    public static let browser = ToolbarRole(rawValue: 3)
+}
+public struct ToolbarTitleDisplayMode: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = ToolbarTitleDisplayMode(rawValue: 0)
+    public static let inline = ToolbarTitleDisplayMode(rawValue: 1)
+    public static let inlineLarge = ToolbarTitleDisplayMode(rawValue: 2)
+    public static let large = ToolbarTitleDisplayMode(rawValue: 3)
+}
+public struct ToolbarDefaultItemKind: Hashable, Sendable {
+    var rawValue: Int
+    public static let sidebarToggle = ToolbarDefaultItemKind(rawValue: 0)
+    public static let title = ToolbarDefaultItemKind(rawValue: 1)
+}
+public struct ToolbarCustomizationBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let `default` = ToolbarCustomizationBehavior(rawValue: 0)
+    public static let reorderable = ToolbarCustomizationBehavior(rawValue: 1)
+    public static let disabled = ToolbarCustomizationBehavior(rawValue: 2)
+}
+public struct ToolbarCustomizationOptions: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let alwaysBordered = ToolbarCustomizationOptions(rawValue: 1 << 0)
+    public typealias ArrayLiteralElement = ToolbarCustomizationOptions
+    public typealias Element = ToolbarCustomizationOptions
+    public typealias RawValue = Int
+}
+public protocol ToolbarContent {
+    associatedtype Body: ToolbarContent
+    var body: Self.Body { get }
+    associatedtype _Body = Never
+}
+public struct ToolbarContentBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content: ToolbarContent>(_ content: Content) -> Content { return content }
+    public static func buildExpression<Content: ToolbarContent>(_ content: Content) -> Content { return content }
+}
+public protocol CustomizableToolbarContent: ToolbarContent where Self.Body: CustomizableToolbarContent {}
+public struct CustomizableToolbarContentBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content: CustomizableToolbarContent>(_ content: Content) -> Content { return content }
+    public static func buildExpression<Content: CustomizableToolbarContent>(_ content: Content) -> Content { return content }
+}
+public struct CommandsBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content: Scene>(_ content: Content) -> Content { return content }
+    public static func buildExpression<Content: Scene>(_ content: Content) -> Content { return content }
+    public static func buildBlock<C0: Scene, C1: Scene>(_ c0: C0, _ c1: C1) -> _TupleScene<(C0, C1)> { return _TupleScene((c0, c1)) }
+}
+public struct TabContentBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+}
+public struct TableColumnBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+}
+public struct TableRowBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+}
+public struct WidgetBundleBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+}
+public struct ControlWidgetConfigurationBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+}
+public struct ControlWidgetTemplateBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+}
+public struct ImmersiveSpaceContentBuilder {
+    public static func buildBlock() -> Never { fatalError() }
+}
+
+// Display / Hover / Pointer / Menu / Table / Gesture extras
+public struct HoverPhase: Hashable, Sendable {
+    public static let active = HoverPhase()
+    public static let inactive = HoverPhase()
+}
+public protocol HoverEffectContent {
+    associatedtype Body: HoverEffectContent
+    @ViewBuilder var body: Self.Body { get }
+}
+extension HoverEffectContent {
+    public func phaseAnimator<T: Equatable>(_ phases: some Sequence<T>, trigger: T, @ViewBuilder content: @escaping (T) -> some HoverEffectContent) -> some HoverEffectContent { return EmptyHoverEffectContent() }
+}
+public struct EmptyHoverEffectContent: HoverEffectContent {
+    public var body: EmptyHoverEffectContent { return self }
+    public init() {}
+}
+public struct HoverEffectGroup: Hashable, Sendable {
+    public struct Behavior: Hashable, Sendable {
+        var rawValue: Int
+        public static let activatesGroup = Behavior(rawValue: 0)
+        public static let overridesGroup = Behavior(rawValue: 1)
+    }
+    public init() {}
+    public init(id: String? = nil, in namespace: Namespace.ID) {}
+}
+public protocol CustomHoverEffect {
+    associatedtype Body: HoverEffectContent
+    @ViewBuilder var body: Self.Body { get }
+}
+public struct HoverEffect: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = HoverEffect(rawValue: 0)
+    public static let highlight = HoverEffect(rawValue: 1)
+    public static let lift = HoverEffect(rawValue: 2)
+}
+public struct AutomaticHoverEffect: CustomHoverEffect {
+    public var body: EmptyHoverEffectContent { return EmptyHoverEffectContent() }
+    public init() {}
+}
+public struct HighlightHoverEffect: CustomHoverEffect {
+    public var body: EmptyHoverEffectContent { return EmptyHoverEffectContent() }
+    public init() {}
+}
+public struct LiftHoverEffect: CustomHoverEffect {
+    public var body: EmptyHoverEffectContent { return EmptyHoverEffectContent() }
+    public init() {}
+}
+public struct EmptyHoverEffect: CustomHoverEffect {
+    public var body: EmptyHoverEffectContent { return EmptyHoverEffectContent() }
+    public init() {}
+}
+public struct PointerStyle {
+    public enum Shape: Hashable, Sendable { case `default`, rectangle, roundedRect, circle, ellipse }
+    public init() {}
+    public static let `default` = PointerStyle()
+    public static func pointer(_ shape: Shape) -> PointerStyle { return PointerStyle() }
+}
+public struct ListItemTint: Hashable, Sendable {
+    public var rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let monochrome = ListItemTint(rawValue: 0)
+    public static let preferred = ListItemTint(rawValue: 1)
+    public static func fixed(_ color: Color) -> ListItemTint { return ListItemTint(rawValue: 2) }
+}
+public struct ListSectionSpacing: Hashable, Sendable {
+    public var rawValue: CGFloat
+    public init(rawValue: CGFloat) { self.rawValue = rawValue }
+    public static let `default` = ListSectionSpacing(rawValue: 12)
+    public static let compact = ListSectionSpacing(rawValue: 4)
+    public init(_ spacing: CGFloat) { rawValue = spacing }
+}
+public struct AlternatingRowBackgroundBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = AlternatingRowBackgroundBehavior(rawValue: 0)
+    public static let enabled = AlternatingRowBackgroundBehavior(rawValue: 1)
+    public static let disabled = AlternatingRowBackgroundBehavior(rawValue: 2)
+    public static let enabledAlways = AlternatingRowBackgroundBehavior(rawValue: 3)
+}
+public struct ContentMarginPlacement: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = ContentMarginPlacement(rawValue: 0)
+    public static let scrollContent = ContentMarginPlacement(rawValue: 1)
+    public static let scrollIndicators = ContentMarginPlacement(rawValue: 2)
+}
+public struct ContainerBackgroundPlacement: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = ContainerBackgroundPlacement(rawValue: 0)
+    public static let navigation = ContainerBackgroundPlacement(rawValue: 1)
+    public static let tabView = ContainerBackgroundPlacement(rawValue: 2)
+    public static let widget = ContainerBackgroundPlacement(rawValue: 3)
+}
+public struct ContainerValues {
+    public init() {}
+    public subscript<Key: ContainerValueKey>(key: Key.Type) -> Key.Value? { get { return nil } set {} }
+}
+public protocol ContainerValueKey {
+    associatedtype Value
+    static var defaultValue: Self.Value { get }
+}
+public struct SafeAreaRegions: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let container = SafeAreaRegions(rawValue: 1 << 0)
+    public static let keyboard = SafeAreaRegions(rawValue: 1 << 1)
+    public static let all: SafeAreaRegions = [.container, .keyboard]
+    public typealias ArrayLiteralElement = SafeAreaRegions
+    public typealias Element = SafeAreaRegions
+    public typealias RawValue = Int
+}
+public struct DialogSeverity: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = DialogSeverity(rawValue: 0)
+    public static let standard = DialogSeverity(rawValue: 1)
+    public static let critical = DialogSeverity(rawValue: 2)
+}
+public struct DismissBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = DismissBehavior(rawValue: 0)
+    public static let destructive = DismissBehavior(rawValue: 1)
+    public static let cancel = DismissBehavior(rawValue: 2)
+}
+public struct MenuActionDismissBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = MenuActionDismissBehavior(rawValue: 0)
+    public static let enabled = MenuActionDismissBehavior(rawValue: 1)
+    public static let disabled = MenuActionDismissBehavior(rawValue: 2)
+}
+public struct PresentationAdaptation: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = PresentationAdaptation(rawValue: 0)
+    public static let none = PresentationAdaptation(rawValue: 1)
+    public static let popover = PresentationAdaptation(rawValue: 2)
+    public static let sheet = PresentationAdaptation(rawValue: 3)
+    public static let fullScreenCover = PresentationAdaptation(rawValue: 4)
+}
+public struct PresentationBackgroundInteraction: Equatable, Sendable {
+    var rawValue: Int
+    public static let automatic = PresentationBackgroundInteraction(rawValue: 0)
+    public static let disabled = PresentationBackgroundInteraction(rawValue: 1)
+    public static let enabled = PresentationBackgroundInteraction(rawValue: 2)
+    public static func enabled(upThrough detent: PresentationDetent) -> PresentationBackgroundInteraction { return .enabled }
+}
+public struct PresentationContentInteraction: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = PresentationContentInteraction(rawValue: 0)
+    public static let resizes = PresentationContentInteraction(rawValue: 1)
+    public static let scrolls = PresentationContentInteraction(rawValue: 2)
+}
+public struct FrameResizePosition: Hashable, Sendable {
+    var rawValue: Int
+    public static let top = FrameResizePosition(rawValue: 1)
+    public static let topLeading = FrameResizePosition(rawValue: 2)
+    public static let topTrailing = FrameResizePosition(rawValue: 3)
+    public static let leading = FrameResizePosition(rawValue: 4)
+    public static let trailing = FrameResizePosition(rawValue: 5)
+    public static let bottom = FrameResizePosition(rawValue: 6)
+    public static let bottomLeading = FrameResizePosition(rawValue: 7)
+    public static let bottomTrailing = FrameResizePosition(rawValue: 8)
+}
+public struct FrameResizeDirection: Hashable, Sendable {
+    var rawValue: Int
+    public static let inward = FrameResizeDirection(rawValue: 0)
+    public static let outward = FrameResizeDirection(rawValue: 1)
+}
+public struct TouchBar {
+    public init() {}
+}
+public struct TouchBarItemPresence: Hashable, Sendable {
+    var rawValue: Int
+    public static let `default` = TouchBarItemPresence(rawValue: 0)
+    public static let optional = TouchBarItemPresence(rawValue: 1)
+    public static let required = TouchBarItemPresence(rawValue: 2)
+}
+public struct DropInfo {
+    public var location: CGPoint = .zero
+    public init() {}
+    public func hasItemsConforming(to contentTypes: [Any]) -> Bool { return false }
+    public func itemProviders(for contentTypes: [Any]) -> [Any] { return [] }
+}
+public struct DropOperation: Hashable, Sendable {
+    var rawValue: Int
+    public static let cancel = DropOperation(rawValue: 0)
+    public static let forbidden = DropOperation(rawValue: 1)
+    public static let copy = DropOperation(rawValue: 2)
+    public static let move = DropOperation(rawValue: 3)
+}
+public struct DropProposal: Sendable {
+    public var operation: DropOperation
+    public init(operation: DropOperation = .copy) { self.operation = operation }
+}
+public struct TableColumnAlignment: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = TableColumnAlignment(rawValue: 0)
+    public static let leading = TableColumnAlignment(rawValue: 1)
+    public static let center = TableColumnAlignment(rawValue: 2)
+    public static let trailing = TableColumnAlignment(rawValue: 3)
+}
+public struct TableColumnCustomizationBehavior: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let all: TableColumnCustomizationBehavior = [.visibility, .reorderability, .resizability]
+    public static let visibility = TableColumnCustomizationBehavior(rawValue: 1)
+    public static let reorderability = TableColumnCustomizationBehavior(rawValue: 2)
+    public static let resizability = TableColumnCustomizationBehavior(rawValue: 4)
+    public typealias ArrayLiteralElement = TableColumnCustomizationBehavior
+    public typealias Element = TableColumnCustomizationBehavior
+    public typealias RawValue = Int
+}
+public struct TableColumnCustomization<RowValue: Identifiable> where RowValue.ID: Hashable {
+    public init() {}
+    public init(_ customization: [String]) {}
+    public subscript(id: String) -> TableColumnCustomization<RowValue>.ColumnCustomization {
+        get { return ColumnCustomization() }
+        set {}
+    }
+    public struct ColumnCustomization: Hashable, Sendable {
+        public var isVisible: Bool = true
+        public var ordering: Int = 0
+        public var width: CGFloat? = nil
+        public init() {}
+    }
+}
+public struct TabViewCustomization: Hashable, Sendable {
+    public init() {}
+    public init(_ customization: [String]) {}
+    public subscript(id: String) -> TabCustomization {
+        get { return TabCustomization() }
+        set {}
+    }
+    public struct TabCustomization: Hashable, Sendable {
+        public var isVisible: Bool = true
+        public init() {}
+    }
+}
+public struct TabCustomizationBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = TabCustomizationBehavior(rawValue: 0)
+    public static let reorderable = TabCustomizationBehavior(rawValue: 1)
+    public static let disabled = TabCustomizationBehavior(rawValue: 2)
+    public static let `default` = TabCustomizationBehavior(rawValue: 3)
+    public static let overflowable = TabCustomizationBehavior(rawValue: 4)
+    public static let sidebarOnly = TabCustomizationBehavior(rawValue: 5)
+}
+public enum TabRole: Hashable, Sendable { case `default`, search, sidebarOnly }
+public struct TabPlacement: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = TabPlacement(rawValue: 0)
+    public static let sidebarOnly = TabPlacement(rawValue: 1)
+    public static let pinned = TabPlacement(rawValue: 2)
+}
+public struct TabSection: View, _SwiftUIViewNode {
+    public var content: AnyView
+    public init(sectionTitleKey: String, @ViewBuilder content: () -> some View) { self.content = AnyView(content()) }
+    public init(sectionTitleKey: String, @ViewBuilder content: () -> some View, @ViewBuilder sectionFooter: () -> some View) { self.content = AnyView(content()) }
+    public init(@ViewBuilder content: () -> some View) { self.content = AnyView(content()) }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return _VNode(kind: "TabSection") }
+}
+public struct SectionCollection { public init() {} }
+public struct SectionConfiguration { public init() {} }
+public struct SubviewsCollection { public init() {} }
+public struct SubviewsCollectionSlice { public init() {} }
+public struct ForEachSubviewCollection { public init() {} }
+public struct ForEachSectionCollection { public init() {} }
+public struct IndexedIdentifierCollection<Base: RandomAccessCollection, ID: Hashable>: RandomAccessCollection where Base.Index == Int {
+    public var elements: [Base.Element]
+    public var ids: [ID]
+    public init(elements: [Base.Element] = [], ids: [ID] = []) { self.elements = elements; self.ids = ids }
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return elements.count }
+    public subscript(i: Int) -> (Base.Element, ID) { return (elements[i], ids[i]) }
+}
+public protocol DynamicViewContent: View {
+    associatedtype Data: Collection
+    var data: Self.Data { get }
+}
+public protocol DynamicTableRowContent {}
+public protocol EditableCollectionContent {
+    associatedtype Data
+    var data: Self.Data { get }
+}
+public protocol PinnedScrollableViews {}
+public struct FocusedBinding<Value> {
+    public var wrappedValue: Value
+    public init(_ value: Value) { self.wrappedValue = value }
+}
+
+// Document / file dialog / task / misc
+public struct FileDialogBrowserOptions: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let displayFileExtensions = FileDialogBrowserOptions(rawValue: 1 << 0)
+    public static let treatPackagesAsDirectories = FileDialogBrowserOptions(rawValue: 1 << 1)
+    public static let showHiddenFiles = FileDialogBrowserOptions(rawValue: 1 << 2)
+    public typealias ArrayLiteralElement = FileDialogBrowserOptions
+    public typealias Element = FileDialogBrowserOptions
+    public typealias RawValue = Int
+}
+public struct DatePickerComponents: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let hourAndMinute = DatePickerComponents(rawValue: 1 << 0)
+    public static let date = DatePickerComponents(rawValue: 1 << 1)
+    public typealias ArrayLiteralElement = DatePickerComponents
+    public typealias Element = DatePickerComponents
+    public typealias RawValue = Int
+}
+public struct DefaultFocusEvaluationPriority: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = DefaultFocusEvaluationPriority(rawValue: 0)
+    public static let userInitiated = DefaultFocusEvaluationPriority(rawValue: 1)
+}
+public struct SceneStorage<Value>: DynamicProperty {
+    final class Box { var value: Value; init(_ v: Value) { value = v } }
+    var box: Box
+    public init(wrappedValue: Value, _ key: String) { self.box = Box(wrappedValue) }
+    public var wrappedValue: Value { get { return box.value } nonmutating set { box.value = newValue } }
+    public var projectedValue: Binding<Value> { return Binding(get: { self.box.value }, set: { self.box.value = $0 }) }
+}
+public struct SearchUnavailableContent {
+    public struct Label: View { public init() {}; public var body: some View { return EmptyView() } }
+    public struct Description: View { public init() {}; public var body: some View { return EmptyView() } }
+    public struct Actions: View { public init() {}; public var body: some View { return EmptyView() } }
+}
+public struct SearchPresentationToolbarBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = SearchPresentationToolbarBehavior(rawValue: 0)
+    public static let avoidHidingContent = SearchPresentationToolbarBehavior(rawValue: 1)
+}
+public struct SearchScopeActivation: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = SearchScopeActivation(rawValue: 0)
+    public static let onTextEntry = SearchScopeActivation(rawValue: 1)
+    public static let onSearchPresentation = SearchScopeActivation(rawValue: 2)
+}
+public struct SearchScope: Hashable, Sendable { public var value: String; public init(_ value: String) { self.value = value } }
+public enum SizeDependentTextVariant: Hashable, Sendable { case automatic, large, small }
+public struct FixedTextVariant: Hashable, Sendable { var rawValue: Int; public static let `default` = FixedTextVariant(rawValue: 0); public static let large = FixedTextVariant(rawValue: 1); public static let small = FixedTextVariant(rawValue: 2) }
+public struct TextVariantPreference: Hashable, Sendable { var rawValue: Int; public static let automatic = TextVariantPreference(rawValue: 0); public static let sizeDependent = TextVariantPreference(rawValue: 1); public static let fixed = TextVariantPreference(rawValue: 2) }
+public enum SystemFormatStyle {}
+public struct TextAttribute: Hashable, Sendable { var name: String; public init(_ name: String) { self.name = name } }
+public struct TextProxy: Sendable { public var text: Text; public init(_ text: Text = Text("")) { self.text = text } }
+public protocol TextRenderer {
+    associatedtype Body: View
+    @ViewBuilder func draw(layout: Text.Layout, in context: inout GraphicsContext) -> Self.Body
+}
+public struct TextInputDictationActivation: Hashable, Sendable {
+    var rawValue: Int
+    public static let onSelect = TextInputDictationActivation(rawValue: 0)
+    public static let onLook = TextInputDictationActivation(rawValue: 1)
+}
+public struct TextInputDictationBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = TextInputDictationBehavior(rawValue: 0)
+    public static let inline = TextInputDictationBehavior(rawValue: 1)
+    public static let prevent = TextInputDictationBehavior(rawValue: 2)
+}
+public protocol VisualEffect {
+    func effectValue(size: CGSize) -> VisualEffectValue
+}
+public struct VisualEffectValue { public var value: Any; public init(_ value: Any = 0) { self.value = value } }
+public struct EmptyVisualEffect: VisualEffect {
+    public init() {}
+    public func effectValue(size: CGSize) -> VisualEffectValue { return VisualEffectValue() }
+}
+public protocol EnvironmentalModifier: ViewModifier where Body == ModifiedContent<Content, Modifier> {
+    associatedtype Modifier: ViewModifier
+    associatedtype ResolvedModifier = Self.Modifier
+    func resolve(in environment: EnvironmentValues) -> Self.ResolvedModifier
+}
+extension EnvironmentalModifier {
+    public func resolve(in environment: EnvironmentValues) -> Self.Modifier { fatalError() }
+}
+public protocol GeometryEffect: Animatable, ViewModifier {
+    func effectValue(size: CGSize) -> ProjectionTransform
+}
+extension GeometryEffect {
+    public func effectValue(size: CGSize) -> ProjectionTransform { return ProjectionTransform() }
+    public var animatableData: EmptyAnimatableData { get { return EmptyAnimatableData() } set {} }
+}
+public struct GestureState<Value>: DynamicProperty {
+    var value: Value { get { fatalError() } nonmutating set {} }
+    public init(wrappedValue: Value) { self.value = wrappedValue }
+    public var wrappedValue: Value { fatalError() }
+    public var projectedValue: GestureState<Value> { return self }
+    public mutating func update(_ newValue: Value) { value = newValue }
+}
+public struct HandGestureShortcut: Hashable, Sendable {
+    var rawValue: Int
+    public static let primaryAction = HandGestureShortcut(rawValue: 0)
+}
+public struct PhaseAnimatorState { public init() {} }
+public struct PencilDoubleTapGestureValue {
+    public var hoverLocation: CGPoint = .zero
+}
+public struct PencilHoverPose {
+    public var location: CGPoint = .zero
+    public var zDistance: CGFloat = 0
+    public var altitude: Angle = Angle()
+    public var azimuth: Angle = Angle()
+    public var roll: Angle = Angle()
+}
+public struct PencilSqueezeGesturePhase: Hashable, Sendable {
+    var rawValue: Int
+    public static let active = PencilSqueezeGesturePhase(rawValue: 0)
+    public static let ended = PencilSqueezeGesturePhase(rawValue: 1)
+    public static let failed = PencilSqueezeGesturePhase(rawValue: 2)
+}
+public struct PencilSqueezeGestureValue {
+    public var phase: PencilSqueezeGesturePhase = .active
+    public var hoverPose: PencilHoverPose? = nil
+}
+public struct MoveCommandDirection: Hashable, Sendable {
+    var rawValue: Int
+    public static let up = MoveCommandDirection(rawValue: 0)
+    public static let down = MoveCommandDirection(rawValue: 1)
+    public static let left = MoveCommandDirection(rawValue: 2)
+    public static let right = MoveCommandDirection(rawValue: 3)
+}
+public struct MoveKeyframe: KeyframeTrackContent {
+    public typealias Value = UnitPoint
+    public typealias Body = MoveKeyframe
+    public var body: MoveKeyframe { return self }
+    public var toValue: UnitPoint
+    public var initialValue: UnitPoint
+    public init(to: UnitPoint, initialValue: UnitPoint) { self.toValue = to; self.initialValue = initialValue }
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<UnitPoint>) {}
+}
+public struct ScaleKeyframe: KeyframeTrackContent {
+    public typealias Value = UnitPoint
+    public typealias Body = ScaleKeyframe
+    public var body: ScaleKeyframe { return self }
+    public init(_ scale: CGFloat) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<UnitPoint>) {}
+}
+public struct RotationKeyframe: KeyframeTrackContent {
+    public typealias Value = Angle
+    public typealias Body = RotationKeyframe
+    public var body: RotationKeyframe { return self }
+    public init(_ angle: Angle) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Angle>) {}
+}
+public struct OpacityKeyframe: KeyframeTrackContent {
+    public typealias Value = Double
+    public typealias Body = OpacityKeyframe
+    public var body: OpacityKeyframe { return self }
+    public init(_ opacity: Double) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Double>) {}
+}
+public struct SpatialEventCollection {
+    public init() {}
+    public struct Event { public var location: CGPoint = .zero; public var kind: Kind = .touch; public enum Kind: Hashable, Sendable { case touch, pointer, stylus } }
+    public var endIndex: Int { return 0 }
+    public var startIndex: Int { return 0 }
+}
+public struct SquareAzimuth: Hashable, Sendable {
+    public var rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let front = SquareAzimuth(rawValue: 0)
+    public static let back = SquareAzimuth(rawValue: 1)
+    public static let left = SquareAzimuth(rawValue: 2)
+    public static let right = SquareAzimuth(rawValue: 3)
+    public static let top = SquareAzimuth(rawValue: 4)
+    public static let bottom = SquareAzimuth(rawValue: 5)
+}
+public struct WorldAlignmentBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = WorldAlignmentBehavior(rawValue: 0)
+    public static let gravityAligned = WorldAlignmentBehavior(rawValue: 1)
+}
+public struct Viewpoint3D {
+    public var x: Float = 0
+    public var y: Float = 0
+    public var z: Float = 0
+    public init(x: Float = 0, y: Float = 0, z: Float = 0) { self.x = x; self.y = y; self.z = z }
+}
+public struct VolumeViewpointUpdateStrategy: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = VolumeViewpointUpdateStrategy(rawValue: 0)
+    public static let all = VolumeViewpointUpdateStrategy(rawValue: 1)
+}
+public struct UIGestureRecognizerRepresentableContext {
+    public init() {}
+}
+public struct UIGestureRecognizerRepresentableCoordinateSpaceConverter {
+    public init() {}
+}
+public protocol UIGestureRecognizerRepresentable {
+    associatedtype RepresentedGestureRecognizerType
+    func makeUIGestureRecognizer(context: UIGestureRecognizerRepresentableContext) -> RepresentedGestureRecognizerType
+}
+public struct OrnamentAttachmentAnchor: Hashable, Sendable {
+    var rawValue: Int
+    public static let surface = OrnamentAttachmentAnchor(rawValue: 0)
+    public static let scene = OrnamentAttachmentAnchor(rawValue: 1)
+}
+// P27.3d: remaining Apple SwiftUI top-level types.
+
+public struct ActionSheet {
+    public var title: String
+    public init(title: String = "") { self.title = title }
+}
+extension ActionSheet: Hashable { public static func == (a: ActionSheet, b: ActionSheet) -> Bool { return a.title == b.title } }
+public struct Alert: View, _SwiftUIViewNode {
+    public struct Button: Equatable {
+        public var title: Text
+        public var role: ButtonRole?
+        public var action: () -> Void
+        public init(_ titleKey: Text, role: ButtonRole? = nil, action: @escaping () -> Void = {}) {
+            self.title = titleKey; self.role = role; self.action = action
+        }
+        public static func `default`(_ titleKey: Text, action: @escaping () -> Void = {}) -> Button { return Button(titleKey, action: action) }
+        public static func cancel(_ titleKey: Text, action: @escaping () -> Void = {}) -> Button { return Button(titleKey, role: .cancel, action: action) }
+        public static func destructive(_ titleKey: Text, action: @escaping () -> Void = {}) -> Button { return Button(titleKey, role: .destructive, action: action) }
+        public static func == (a: Button, b: Button) -> Bool { return a.title == b.title }
+    }
+    public var title: Text
+    public var message: Text?
+    public var primaryButton: Button
+    public var secondaryButton: Button?
+    public init(title: Text, message: Text? = nil, primaryButton: Button, secondaryButton: Button?) {
+        self.title = title; self.message = message; self.primaryButton = primaryButton; self.secondaryButton = secondaryButton
+    }
+    public init(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, actions: () -> AnyView = { AnyView(EmptyView()) }, message: () -> Text = { Text("") }) {
+        self.title = Text(titleKey.key)
+        self.primaryButton = Button(Text("OK"))
+        self.secondaryButton = nil
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return _VNode(kind: "Alert", props: ["title": String(describing: title)]) }
+}
+public struct AdaptableTabBarPlacement: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = AdaptableTabBarPlacement(rawValue: 0)
+    public static let sidebar = AdaptableTabBarPlacement(rawValue: 1)
+    public static let tabBar = AdaptableTabBarPlacement(rawValue: 2)
+}
+public protocol AnimatableModifier: Animatable, ViewModifier {}
+open class AnyLocationBase { public init() {} }
+open class AnyLocation<Value>: AnyLocationBase, @unchecked Sendable {
+    open var value: Value { fatalError() }
+    public override init() { super.init() }
+}
+public struct ColorRenderingMode: Hashable, Sendable {
+    var rawValue: Int
+    public static let nonLinear = ColorRenderingMode(rawValue: 0)
+    public static let linear = ColorRenderingMode(rawValue: 1)
+    public static let extendedLinear = ColorRenderingMode(rawValue: 2)
+}
+public struct ContextMenu<MenuItems: View>: View, _SwiftUIViewNode {
+    public var menuItems: MenuItems
+    public init(@ViewBuilder menuItems: () -> MenuItems) { self.menuItems = menuItems() }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { let n = _VNode(kind: "ContextMenu"); n.add(_renderAny(menuItems)); return n }
+}
+public protocol CustomAnimation: Hashable {
+    func animate<V: VectorArithmetic>(value: V, time: Double, context: inout AnimationContext<V>) -> V?
+    func velocity<V: VectorArithmetic>(value: V, time: Double, context: AnimationContext<V>) -> V?
+    func shouldMerge<V: VectorArithmetic>(previous: Animation, value: V, time: Double, context: inout AnimationContext<V>) -> Bool
+}
+extension CustomAnimation {
+    public func velocity<V: VectorArithmetic>(value: V, time: Double, context: AnimationContext<V>) -> V? { return nil }
+    public func shouldMerge<V: VectorArithmetic>(previous: Animation, value: V, time: Double, context: inout AnimationContext<V>) -> Bool { return false }
+}
+public struct DefaultMenuButtonStyle: MenuStyle {
+    public init() {}
+    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+}
+public struct DigitalCrownEvent {
+    public var rotationDelta: Double = 0
+    public var timestamp: Double = 0
+}
+public struct DigitalCrownRotationalSensitivity {
+    public var value: Double
+    public init(_ v: Double) { value = v }
+    public static let low = DigitalCrownRotationalSensitivity(0.5)
+    public static let medium = DigitalCrownRotationalSensitivity(1)
+    public static let high = DigitalCrownRotationalSensitivity(2)
+}
+public struct EditActions: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let delete = EditActions(rawValue: 1 << 0)
+    public static let move = EditActions(rawValue: 1 << 1)
+    public static let all: EditActions = [.delete, .move]
+    public typealias ArrayLiteralElement = EditActions
+    public typealias Element = EditActions
+    public typealias RawValue = Int
+}
+public struct ExplicitTimelineSchedule {
+    public var dates: [Date]
+    public init(_ dates: [Date]) { self.dates = dates }
+    public func entries(from startDate: Date, mode: TimelineScheduleMode) -> AnySequence<Date> {
+        return AnySequence(dates.filter { $0 >= startDate })
+    }
+}
+public struct FocusedValue<Value> {
+    public var value: Value
+    public init(_ value: Value) { self.value = value }
+}
+public struct HierarchicalShapeStyleModifier<Base: ShapeStyle>: ShapeStyle {
+    public var base: Base
+    public var level: HierarchicalShapeStyle
+    public typealias Resolved = Never
+    public func _apply(to shape: inout _ShapeStyle_Shape) {}
+    public static func _apply(to type: inout _ShapeStyle_ShapeType) {}
+    public func resolve(in environment: EnvironmentValues) -> Never { fatalError() }
+}
+public enum HorizontalDirection: Sendable { case leading, trailing }
+public enum HorizontalEdge: Int8, CaseIterable, Codable, Hashable, Sendable {
+    case leading, trailing
+    public static var allCases: [HorizontalEdge] { return [.leading, .trailing] }
+    public struct Set: OptionSet, Sendable {
+        public typealias Element = HorizontalEdge.Set
+        public let rawValue: Int8
+        public init(rawValue: Int8) { self.rawValue = rawValue }
+        public static let leading = Set(rawValue: 1 << 0)
+        public static let trailing = Set(rawValue: 1 << 1)
+        public static let all: Set = [.leading, .trailing]
+        public init(_ edge: HorizontalEdge) { self = edge == .leading ? .leading : .trailing }
+        public typealias ArrayLiteralElement = Set.Element
+        public typealias RawValue = Int8
+    }
+    public typealias RawValue = Int8
+}
+public enum VerticalEdge: Int8, CaseIterable, Codable, Hashable, Sendable {
+    case top, bottom
+    public static var allCases: [VerticalEdge] { return [.top, .bottom] }
+    public struct Set: OptionSet, Sendable {
+        public typealias Element = VerticalEdge.Set
+        public let rawValue: Int8
+        public init(rawValue: Int8) { self.rawValue = rawValue }
+        public static let top = Set(rawValue: 1 << 0)
+        public static let bottom = Set(rawValue: 1 << 1)
+        public static let all: Set = [.top, .bottom]
+        public init(_ e: VerticalEdge) { self = e == .top ? .top : .bottom }
+        public typealias ArrayLiteralElement = Set.Element
+        public typealias RawValue = Int8
+    }
+    public typealias RawValue = Int8
+}
+public enum VerticalDirection: Sendable { case up, down }
+public struct IndexViewStyle: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = IndexViewStyle(rawValue: 0)
+    public static let page = IndexViewStyle(rawValue: 1)
+    public static let pageAlways = IndexViewStyle(rawValue: 2)
+    public static let pageNever = IndexViewStyle(rawValue: 3)
+    public static let pageAutomatic = IndexViewStyle(rawValue: 4)
+}
+public struct PageIndexViewStyle: Hashable, Sendable {
+    public struct BackgroundDisplayMode: Hashable, Sendable {
+        var rawValue: Int
+        public static let automatic = BackgroundDisplayMode(rawValue: 0)
+        public static let always = BackgroundDisplayMode(rawValue: 1)
+        public static let never = BackgroundDisplayMode(rawValue: 2)
+    }
+    public init(backgroundDisplayMode: BackgroundDisplayMode = .automatic) {}
+}
+public protocol MenuButtonStyle {
+    associatedtype _Body = Never
+}
+public struct BorderlessButtonMenuButtonStyle: MenuButtonStyle { public init() {} }
+public struct NSHostingMenu<Content: View> {
+    public var content: Content
+    public init(rootView: Content) { self.content = rootView }
+}
+public struct PaletteSelectionEffect: Hashable, Sendable {
+    var rawValue: Int
+    public static let automatic = PaletteSelectionEffect(rawValue: 0)
+    public static let none = PaletteSelectionEffect(rawValue: 1)
+    public static let symbolOnly = PaletteSelectionEffect(rawValue: 2)
+    public static let custom = PaletteSelectionEffect(rawValue: 3)
+}
+public struct PopoverAttachmentAnchor: Hashable, Sendable {
+    var rawValue: Int
+    public static let rect = PopoverAttachmentAnchor(rawValue: 0)
+    public static let point = PopoverAttachmentAnchor(rawValue: 1)
+}
+public struct PreferredColorSchemeKey: EnvironmentKey {
+    public static var defaultValue: ColorScheme? { return nil }
+}
+public struct SensoryFeedback: Hashable, Sendable {
+    var rawValue: Int
+    public static let success = SensoryFeedback(rawValue: 0)
+    public static let warning = SensoryFeedback(rawValue: 1)
+    public static let error = SensoryFeedback(rawValue: 2)
+    public static let selection = SensoryFeedback(rawValue: 3)
+    public static let impact = SensoryFeedback(rawValue: 4)
+    public static let impactFlexible = SensoryFeedback(rawValue: 5)
+    public static let impactRigid = SensoryFeedback(rawValue: 6)
+    public static let impactSoft = SensoryFeedback(rawValue: 7)
+    public static let impactSolid = SensoryFeedback(rawValue: 8)
+    public static let start = SensoryFeedback(rawValue: 9)
+    public static let stop = SensoryFeedback(rawValue: 10)
+    public static let alignment = SensoryFeedback(rawValue: 11)
+    public static let levelChange = SensoryFeedback(rawValue: 12)
+    public static let decrease = SensoryFeedback(rawValue: 13)
+    public static let increase = SensoryFeedback(rawValue: 14)
+    public static func impact(weight: Double, intensity: Double = 1) -> SensoryFeedback { return .impact }
+    public static func impact(weight: Weight, intensity: Double = 1) -> SensoryFeedback { return .impact }
+    public static func impact(intensity: Double) -> SensoryFeedback { return .impact }
+    public enum Weight: Hashable, Sendable { case light, medium, heavy }
+}
+public protocol ShapeView<Content>: View {
+    associatedtype Content: Shape
+    var shape: Self.Content { get }
+}
+extension _ShapeView: ShapeView {}
+extension StrokeShapeView: ShapeView {}
+public struct TimeDataSource<Value> {
+    public var value: Value
+    public init(_ value: Value) { self.value = value }
+    public static var now: TimeDataSource<Date> { return TimeDataSource<Date>(Date()) }
+}
+public enum TimelineScheduleMode: Sendable {
+    case normal, lowFrequency
+}
+extension TimelineScheduleMode: Hashable {
+    public func hash(into hasher: inout Hasher) {}
+    public var hashValue: Int { return 0 }
+}
+public struct ZStackLayout: Layout {
+    public var alignment: Alignment
+    public typealias AnimatableData = EmptyAnimatableData
+    public typealias Cache = Void
+    public init(alignment: Alignment = .center) { self.alignment = alignment }
+    public static var layoutProperties: LayoutProperties { var p = LayoutProperties(); p.stackOrientation = nil; return p }
+    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        var w: CGFloat = 0, h: CGFloat = 0
+        for i in 0..<subviews.count {
+            let s = subviews[i].sizeThatFits(proposal)
+            w = max(w, s.width); h = max(h, s.height)
+        }
+        return CGSize(width: proposal.width ?? w, height: proposal.height ?? h)
+    }
+    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        for i in 0..<subviews.count {
+            subviews[i].place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: proposal)
+        }
+    }
+    public func makeCache(subviews: Subviews) -> Void { return () }
+    public func updateCache(_ cache: inout Void, subviews: Subviews) {}
+}
+
+public struct _SingleKeyframe<Value: Animatable>: Keyframes {
+    public typealias Body = _SingleKeyframe<Value>
+    public var body: _SingleKeyframe<Value> { return self }
+    public init(_ content: Any) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframes<Value>, initialValue: Value, initialVelocity: Value?) {}
+}
+
+extension Text {
+    public struct Layout: RandomAccessCollection {
+        public var startIndex: Int { return 0 }
+        public var endIndex: Int { return 0 }
+        public subscript(i: Int) -> Text.Layout.Run { return Text.Layout.Run() }
+        public struct Run: Sendable { public init() {} }
+        public struct Line: Sendable { public init() {} }
+        public init() {}
+    }
+}
+
+public struct _EitherKeyframeContent<Value: Animatable, First: KeyframeTrackContent, Second: KeyframeTrackContent>: KeyframeTrackContent where Value == First.Value, First.Value == Second.Value {
+    public typealias Body = _EitherKeyframeContent<Value, First, Second>
+    public var body: _EitherKeyframeContent<Value, First, Second> { return self }
+    public init(first: First) {}
+    public init(second: Second) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
+}
+// P27.3d: support types referenced by the generated Apple View modifier signatures.
+extension Font {
+    public struct Width: Hashable, Sendable {
+        public var value: CGFloat
+        public init(_ value: CGFloat) { self.value = value }
+        public static let compressed = Width(-0.5)
+        public static let condensed = Width(-0.25)
+        public static let standard = Width(0.0)
+        public static let expanded = Width(0.25)
+    }
+    public struct Leading: Hashable, Sendable {
+        public var value: CGFloat
+        public init(_ value: CGFloat) { self.value = value }
+        public static let standard = Leading(0)
+        public static let tight = Leading(1)
+        public static let loose = Leading(2)
+    }
+    public func width(_ width: Width) -> Font { return self }
+    public func leading(_ leading: Leading) -> Font { return self }
+    public func monospacedDigit() -> Font { return self }
+    public func smallCaps() -> Font { return self }
+    public func lowercaseSmallCaps() -> Font { return self }
+    public func uppercaseSmallCaps() -> Font { return self }
+    public static func system(_ style: TextStyle, design: Design? = nil, weight: Weight? = nil) -> Font { return style.font }
+    public static func custom(_ name: String, size: CGFloat, relativeTo textStyle: TextStyle) -> Font { return Font(name, size: size) }
+    public static func custom(_ name: String, fixedSize: CGFloat) -> Font { return Font(name, size: fixedSize) }
+    public static let extraLargeTitle = Font(size: 36, weight: .bold)
+    public static let extraLargeTitle2 = Font(size: 36, weight: .bold)
+}
+extension FocusState {
+    public struct Binding {
+        public var wrappedValue: Value { fatalError() }
+        public init() {}
+    }
+}
+extension AccessibilityCustomContentKey {
+    public struct Importance: Hashable, Sendable {
+        var rawValue: Int
+        public static let `default` = Importance(rawValue: 0)
+        public static let high = Importance(rawValue: 1)
+        public static let low = Importance(rawValue: 2)
+    }
+    public typealias AXCustomContentImportance = Importance
+}
+public typealias AXCustomContentImportance = AccessibilityCustomContentKey.Importance
+public typealias AXCustomContent = AccessibilityCustomContentKey
+extension NavigationBarItem {
+    public struct TitleDisplayMode: Hashable, Sendable {
+        var rawValue: Int
+        public static let automatic = TitleDisplayMode(rawValue: 0)
+        public static let inline = TitleDisplayMode(rawValue: 1)
+        public static let large = TitleDisplayMode(rawValue: 2)
+    }
+}
+extension SquareAzimuth {
+    public struct Set: OptionSet {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let front = Set(rawValue: 1 << 0)
+        public static let back = Set(rawValue: 1 << 1)
+        public static let left = Set(rawValue: 1 << 2)
+        public static let right = Set(rawValue: 1 << 3)
+        public static let top = Set(rawValue: 1 << 4)
+        public static let bottom = Set(rawValue: 1 << 5)
+        public static let all: Set = [.front, .back, .left, .right, .top, .bottom]
+    }
+}
+extension VolumeViewpointUpdateStrategy {
+    public static let supported = VolumeViewpointUpdateStrategy(rawValue: 2)
+}
+public struct PlaceholderContentView<Content: View>: View {
+    public let content: Content
+    public init(_ content: Content) { self.content = content }
+    public var body: some View { return content }
+}
+public enum DeveloperToolsSupport {}
+extension TextSelection {
+    public var affinity: TextSelectionAffinity { return .automatic }
+}
+extension IndexViewStyle {
+    public struct PageIndexViewStyle {}
+}
+extension Axis {
+    public struct SetExtras {}
+}

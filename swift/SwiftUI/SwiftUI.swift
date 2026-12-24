@@ -1189,7 +1189,7 @@ public struct FocusState<Value> {
     private let box: _BoxValue<Value>
     public init(wrappedValue: Value) { self.box = _BoxValue(wrappedValue) }
     public var wrappedValue: Value { get { box.value } nonmutating set { box.value = newValue } }
-    public var projectedValue: Binding<Value> { return Binding(get: { self.box.value }, set: { self.box.value = $0 }) }
+    public var projectedValue: SwiftUI.Binding<Value> { return SwiftUI.Binding(get: { self.box.value }, set: { self.box.value = $0 }) }
 }
 
 // MARK: - ViewModifier

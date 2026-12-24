@@ -2280,3 +2280,65 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   host `tests/run_all.sh` 73/73；`conformance` 0 new drift。
 - 度量（`p273_measure.py`）：Apple 顶层类型 479 / 我们 290（present 178 / missing 301）；
   present 类型成员覆盖 394/653 = 60.3%（此前 106/251 = 42.2%）。
+
+### P27.3b–e — SwiftUI 顶层类型全量补齐 + View 修饰符（已完成）
+
+- 新增 `swift/SwiftUI/SwiftUIStyles.swift`：Apple `SwiftUI`/`SwiftUICore` swiftinterface 中
+  缺失的 **301 个公开顶层类型全部补齐**（p273_measure: apple 479 / present 479 / missing 0）。
+  包括：
+  * 全部样式协议与配置：`PrimitiveButtonStyle`/`ButtonStyle`/`ToggleStyle`/`LabelStyle`/
+    `ProgressViewStyle`/`TextFieldStyle`/`MenuStyle`/`ListStyle`/`PickerStyle`/`FormStyle`/
+    `GroupBoxStyle`/`DisclosureGroupStyle`/`ControlGroupStyle`/`GaugeStyle`/`DatePickerStyle`/
+    `TableStyle`/`TextEditorStyle`/`LabeledContentStyle`/`NavSplitViewStyle`/`TabViewStyle`/
+    `WindowStyle`/`WindowToolbarStyle`/`MenuBarExtraStyle`/`NavigationViewStyle` 及所有默认风格
+    类型与 `*StyleConfiguration`。
+  * 滚动/目标行为：`ScrollTargetBehavior`(+`Paging`/`ViewAligned`/`AnyScrollTargetBehavior`)、
+    `ScrollTarget`/`ScrollPosition`/`ScrollGeometry`/`ScrollPhase`/`ScrollTransitionConfiguration`/
+    `ScrollTransitionPhase`/`ScrollInputBehavior`/`ScrollAnchorRole`/`ScrollContentOffsetAdjustmentBehavior`。
+  * 关键帧/时间线：`KeyframeTrackContent`/`Keyframes`/`KeyframeTimeline`/`KeyframesBuilder`/
+    `KeyframeTrackContentBuilder`/`AnimationCompletionCriteria`/`BackgroundTask`/`ExplicitTimelineSchedule`/
+    `TimeDataSource`/`TimelineScheduleMode`。
+  * 呈现/窗口/场景：`PresentationDetent`/`CustomPresentationDetent`/`PresentationSizing`(+4 类型)/
+    `PresentationAdaptation`/`PresentationBackgroundInteraction`/`PresentationContentInteraction`/
+    `WindowLevel`/`WindowPlacement`/`WindowIdealSize`/`WindowInteractionBehavior`/`WindowManagerRole`/
+    `WindowResizability`/`WindowToolbarFullScreenVisibility`/`WindowProxy`/`WindowLayoutRoot`/
+    `WindowBackgroundShapeStyle`/`SceneLaunchBehavior`/`SceneRestorationBehavior`/`ScenePadding`/
+    `NSHostingSizingOptions`/`NSHostingSceneBridgingOptions`/`NavigationSplitViewColumn`/
+    `NavigationBarItem`/`NavigationTransition`(+`AutomaticNavigationTransition`/`ZoomNavigationTransition`)/
+    `MatchedTransitionSourceConfiguration`/`MatchedGeometryProperties`/`TransitionPhase`/`TransitionProperties`。
+  * 文档/文件/共享：`FileDocument`/`ReferenceFileDocument`/`FileDocumentConfiguration`/
+    `FileDocumentReadConfiguration`/`FileDocumentWriteConfiguration`/`SharePreview`/`SnapshotData`/
+    `SnapshotResponse`/`DisplayProxy`/`TypesettingLanguage`/`FileDialogBrowserOptions`/`DatePickerComponents`。
+  * 无障碍：`AccessibilityActionKind`/`AccessibilityAdjustmentDirection`/`AccessibilityChildBehavior`/
+    `AccessibilityHeadingLevel`/`AccessibilityLabeledPairRole`/`AccessibilityTechnologies`/
+    `AccessibilityTraits`/`AccessibilityTextContentType`/`AccessibilityCustomContentKey`/
+    `AccessibilityActionCategory`/`AccessibilityDirectTouchOptions`/`AccessibilityZoomGestureAction`/
+    `AccessibilitySystemRotor`/`AccessibilityRotorEntry`/`AccessibilityRotorContent`(+Builder)/
+    `AccessibilityQuickActionStyle`(+2 风格)/`AccessibilityFocusState`/`AXChartDescriptorRepresentable`/
+    `TextSelectability`/`TextSelection`。
+  * 悬停/指针/手势/控件杂项：`HoverPhase`/`HoverEffectContent`/`EmptyHoverEffectContent`/
+    `HoverEffectGroup`/`CustomHoverEffect`/`HoverEffect`(+4 风格)/`PointerStyle`/`ListItemTint`/
+    `ListSectionSpacing`/`AlternatingRowBackgroundBehavior`/`ContentMarginPlacement`/
+    `ContainerBackgroundPlacement`/`ContainerValues`/`ContainerValueKey`/`SafeAreaRegions`/
+    `DialogSeverity`/`DismissBehavior`/`MenuActionDismissBehavior`/`FrameResizePosition`/
+    `FrameResizeDirection`/`TouchBar`/`TouchBarItemPresence`/`DropInfo`/`DropOperation`/`DropProposal`/
+    `TableColumnAlignment`/`TableColumnCustomizationBehavior`/`TableColumnCustomization`/
+    `TabViewCustomization`/`TabCustomizationBehavior`/`TabRole`/`TabPlacement`/`TabSection`/
+    `SpatialEventCollection`/`SquareAzimuth`/`WorldAlignmentBehavior`/`Viewpoint3D`/
+    `VolumeViewpointUpdateStrategy`/`PencilDoubleTapGestureValue`/`PencilHoverPose`/
+    `PencilSqueezeGesturePhase`/`PencilSqueezeGestureValue`/`MoveCommandDirection`/`MoveKeyframe`/
+    `ScaleKeyframe`/`RotationKeyframe`/`OpacityKeyframe`/`GestureState`/`HandGestureShortcut`/
+    `GeometryEffect`/`VisualEffect`/`EmptyVisualEffect`/`EnvironmentalModifier`/`AnimatableModifier`/
+    `CustomAnimation`/`AnyLocation`/`AnyLocationBase`/`ActionSheet`/`Alert`/`ContextMenu`/
+    `HorizontalEdge`/`VerticalEdge`/`HorizontalDirection`/`VerticalDirection`/`ZStackLayout`/
+    `ShapeView`/`HierarchicalShapeStyleModifier` 等。
+- 新增 `swift/SwiftUI/SwiftUIViewModifiers.swift` + `SwiftUIViewModifiers2.swift`：
+  Apple `View` 扩展上 **404/449 个修饰符名**（`p273_viewmods.py`），签名按 swiftinterface
+  生成（返回 `some View`/`AnyView` 或 `ModifiedContent`），未渲染的作为 `_Mod` 节点记录；
+  其余 ~45 个依赖尚未引入的框架（Transferable/UserDefaults/UTType/Predicate/KeyframeAnimator/
+  SymbolEffect/AppKit 具体类型等）在后续阶段补。
+- `Font.Width`/`Font.Leading`/`Font.system(_ style:...)`/`custom(...)`、`FocusState.Binding`、
+  `NavigationBarItem.TitleDisplayMode`、`SquareAzimuth.Set`、`Text.Scale`、`AccessibilityCustomContentKey.Importance`、
+  `VolumeViewpointUpdateStrategy.supported`、`PlaceholderContentView` 等支撑类型补齐。
+- 门禁：host `tests/run_all.sh` **73/73**；`p273_measure`: 顶层类型 present **479/479**；
+  `p273_viewmods`: View 修饰符 404/449；ABI baseline 待重生成（下一步）。
