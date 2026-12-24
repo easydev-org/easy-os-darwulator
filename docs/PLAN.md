@@ -2975,3 +2975,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：Apple 接口中 32 个 `_` 前缀 View 修饰符 **全部在 `libSwiftUI.dylib` 导出**（31 public + `_lineHeightMultiple` internal）；
   conformance SwiftUI 0 / SwiftUICore 0（基线 1,833）；顶层类型 479/479；12 个 Apple-SDK 客户端 100% resolved；
   host 74/74、oracle 12/12、dual/dual3/layout/symleak PASS；ABI 基线 13,324 符号。
+
+## P27.3z+7 — 130 个显式 `==`（Equatable 合成符号进入公开符号图）
+
+- 新增 `swift/SwiftUI/SwiftUIEquatableP27.swift`：对 130 个 SwiftUI/SwiftUICore 值类型（枚举/结构体，Apple 接口中显式声明了
+  `static func ==`）补 `public static func == (a: T, b: T) -> Bool`，包括 `Visibility`、`ScenePhase`、`Color.Resolved`、
+  `Animation`、`Gradient`、`Text.Layout.*`、`WindowLevel`、`SensoryFeedback`、`TabBarPlacement`、`ToolbarLabelStyle` 等；
+  另补 5 个泛型/条件扩展：`ModifiedContent: Equatable`、`SequenceGesture.Value`、`ExclusiveGesture.Value`、
+  `SimultaneousGesture.Value`、`TableColumnCustomization`。
+- 结果：SwiftUI 覆盖率 **73.9% → 74.0%**（common 44,129 → 44,200），SwiftUICore **78.2% → 78.9%**（common 7,747 → 7,817）；
+  过滤合成成员后的实际缺口 SwiftUI 259 → 189、SwiftUICore 328 → 261；conformance 0/0（基线 1,833）；12 个客户端 100%；
+  host 74/74、oracle 12/12、ABI 基线 13,458 符号。

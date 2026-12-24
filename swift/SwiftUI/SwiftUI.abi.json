@@ -30063,38 +30063,6 @@
             ]
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "LocalizedStringKey",
-                "printedName": "SwiftUI.LocalizedStringKey",
-                "usr": "s:7SwiftUI18LocalizedStringKeyV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "LocalizedStringKey",
-                "printedName": "SwiftUI.LocalizedStringKey",
-                "usr": "s:7SwiftUI18LocalizedStringKeyV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI18LocalizedStringKeyV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI18LocalizedStringKeyV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -30199,6 +30167,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizedStringKey",
+                "printedName": "SwiftUI.LocalizedStringKey",
+                "usr": "s:7SwiftUI18LocalizedStringKeyV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizedStringKey",
+                "printedName": "SwiftUI.LocalizedStringKey",
+                "usr": "s:7SwiftUI18LocalizedStringKeyV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI18LocalizedStringKeyV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI18LocalizedStringKeyV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -46937,38 +46940,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "RGBColorSpace",
-                    "printedName": "SwiftUI.Color.RGBColorSpace",
-                    "usr": "s:7SwiftUI5ColorV13RGBColorSpaceO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "RGBColorSpace",
-                    "printedName": "SwiftUI.Color.RGBColorSpace",
-                    "usr": "s:7SwiftUI5ColorV13RGBColorSpaceO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI5ColorV13RGBColorSpaceO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI5ColorV13RGBColorSpaceO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -47030,6 +47001,41 @@
                 "mangledName": "$s7SwiftUI5ColorV13RGBColorSpaceO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RGBColorSpace",
+                    "printedName": "SwiftUI.Color.RGBColorSpace",
+                    "usr": "s:7SwiftUI5ColorV13RGBColorSpaceO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RGBColorSpace",
+                    "printedName": "SwiftUI.Color.RGBColorSpace",
+                    "usr": "s:7SwiftUI5ColorV13RGBColorSpaceO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI5ColorV13RGBColorSpaceO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI5ColorV13RGBColorSpaceO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -49633,7 +49639,10 @@
                 "mangledName": "$s7SwiftUI5ColorV8ResolvedV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -51367,7 +51376,10 @@
                 "mangledName": "$s7SwiftUI4FontV6WeightV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -51655,6 +51667,41 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Design",
+                    "printedName": "SwiftUI.Font.Design",
+                    "usr": "s:7SwiftUI4FontV6DesignO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Design",
+                    "printedName": "SwiftUI.Font.Design",
+                    "usr": "s:7SwiftUI4FontV6DesignO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI4FontV6DesignO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI4FontV6DesignO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Enum",
@@ -54039,6 +54086,41 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TextStyle",
+                    "printedName": "SwiftUI.Font.TextStyle",
+                    "usr": "s:7SwiftUI4FontV9TextStyleO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TextStyle",
+                    "printedName": "SwiftUI.Font.TextStyle",
+                    "usr": "s:7SwiftUI4FontV9TextStyleO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI4FontV9TextStyleO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI4FontV9TextStyleO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Enum",
@@ -54545,7 +54627,10 @@
                 "mangledName": "$s7SwiftUI4FontV5WidthV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -54719,38 +54804,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Leading",
-                    "printedName": "SwiftUI.Font.Leading",
-                    "usr": "s:7SwiftUI4FontV7LeadingO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Leading",
-                    "printedName": "SwiftUI.Font.Leading",
-                    "usr": "s:7SwiftUI4FontV7LeadingO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI4FontV7LeadingO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI4FontV7LeadingO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -54812,6 +54865,41 @@
                 "mangledName": "$s7SwiftUI4FontV7LeadingO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Leading",
+                    "printedName": "SwiftUI.Font.Leading",
+                    "usr": "s:7SwiftUI4FontV7LeadingO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Leading",
+                    "printedName": "SwiftUI.Font.Leading",
+                    "usr": "s:7SwiftUI4FontV7LeadingO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI4FontV7LeadingO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI4FontV7LeadingO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -55749,7 +55837,10 @@
             "mangledName": "$s7SwiftUI19HorizontalAlignmentV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -56232,7 +56323,10 @@
             "mangledName": "$s7SwiftUI17VerticalAlignmentV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -57178,7 +57272,10 @@
             "mangledName": "$s7SwiftUI9AlignmentV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -58938,38 +59035,6 @@
           },
           {
             "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "EdgeInsets",
-                "printedName": "SwiftUI.EdgeInsets",
-                "usr": "s:7SwiftUI10EdgeInsetsV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "EdgeInsets",
-                "printedName": "SwiftUI.EdgeInsets",
-                "usr": "s:7SwiftUI10EdgeInsetsV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI10EdgeInsetsV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI10EdgeInsetsV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "rounded",
             "printedName": "rounded(_:toMultipleOf:)",
             "children": [
@@ -59078,6 +59143,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "EdgeInsets",
+                "printedName": "SwiftUI.EdgeInsets",
+                "usr": "s:7SwiftUI10EdgeInsetsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "EdgeInsets",
+                "printedName": "SwiftUI.EdgeInsets",
+                "usr": "s:7SwiftUI10EdgeInsetsV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI10EdgeInsetsV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI10EdgeInsetsV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -60096,7 +60196,10 @@
             "mangledName": "$s7SwiftUI9UnitPointV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -61903,38 +62006,6 @@
           },
           {
             "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Animation",
-                "printedName": "SwiftUI.Animation",
-                "usr": "s:7SwiftUI9AnimationV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Animation",
-                "printedName": "SwiftUI.Animation",
-                "usr": "s:7SwiftUI9AnimationV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI9AnimationV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI9AnimationV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "hash",
             "printedName": "hash(into:)",
             "children": [
@@ -62294,6 +62365,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Animation",
+                "printedName": "SwiftUI.Animation",
+                "usr": "s:7SwiftUI9AnimationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Animation",
+                "printedName": "SwiftUI.Animation",
+                "usr": "s:7SwiftUI9AnimationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI9AnimationV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI9AnimationV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -80071,6 +80177,67 @@
           },
           {
             "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ModifiedContent",
+                "printedName": "SwiftUI.ModifiedContent<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:7SwiftUI15ModifiedContentV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ModifiedContent",
+                "printedName": "SwiftUI.ModifiedContent<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:7SwiftUI15ModifiedContentV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15ModifiedContentVAASQRzSQR_rlE2eeoiySbACyxq_G_AEtFZ",
+            "mangledName": "$s7SwiftUI15ModifiedContentVAASQRzSQR_rlE2eeoiySbACyxq_G_AEtFZ",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Equatable, τ_0_1 : Swift.Equatable>",
+            "sugared_genericSig": "<Content, Modifier where Content : Swift.Equatable, Modifier : Swift.Equatable>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "accessibilityHint",
             "printedName": "accessibilityHint(_:)",
             "children": [
@@ -80368,6 +80535,13 @@
             ],
             "usr": "s:7SwiftUI4ViewP",
             "mangledName": "$s7SwiftUI4ViewP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
           }
         ]
       },
@@ -84120,6 +84294,34 @@
           },
           {
             "kind": "Function",
+            "name": "path",
+            "printedName": "path(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Path",
+                "printedName": "SwiftUI.Path",
+                "usr": "s:7SwiftUI4PathV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreGraphics.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4PathV4path2inACSo6CGRectV_tF",
+            "mangledName": "$s7SwiftUI4PathV4path2inACSo6CGRectV_tF",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "==",
             "printedName": "==(_:_:)",
             "children": [
@@ -84147,31 +84349,6 @@
             "mangledName": "$s7SwiftUI4PathV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "path",
-            "printedName": "path(in:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Path",
-                "printedName": "SwiftUI.Path",
-                "usr": "s:7SwiftUI4PathV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "CGRect",
-                "printedName": "CoreGraphics.CGRect",
-                "usr": "c:@S@CGRect"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI4PathV4path2inACSo6CGRectV_tF",
-            "mangledName": "$s7SwiftUI4PathV4path2inACSo6CGRectV_tF",
-            "moduleName": "SwiftUI",
             "declAttributes": [
               "AccessControl"
             ],
@@ -86323,7 +86500,10 @@
             "mangledName": "$s7SwiftUI9FillStyleV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -86439,38 +86619,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "RoundedCornerStyle",
-                "printedName": "SwiftUI.RoundedCornerStyle",
-                "usr": "s:7SwiftUI18RoundedCornerStyleO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "RoundedCornerStyle",
-                "printedName": "SwiftUI.RoundedCornerStyle",
-                "usr": "s:7SwiftUI18RoundedCornerStyleO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI18RoundedCornerStyleO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI18RoundedCornerStyleO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -86532,6 +86680,41 @@
             "mangledName": "$s7SwiftUI18RoundedCornerStyleO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "RoundedCornerStyle",
+                "printedName": "SwiftUI.RoundedCornerStyle",
+                "usr": "s:7SwiftUI18RoundedCornerStyleO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "RoundedCornerStyle",
+                "printedName": "SwiftUI.RoundedCornerStyle",
+                "usr": "s:7SwiftUI18RoundedCornerStyleO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI18RoundedCornerStyleO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI18RoundedCornerStyleO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -93669,6 +93852,41 @@
                       "AccessControl"
                     ],
                     "init_kind": "Designated"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Run",
+                        "printedName": "SwiftUI.Text.Layout.Run",
+                        "usr": "s:7SwiftUI4TextV6LayoutV3RunV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Run",
+                        "printedName": "SwiftUI.Text.Layout.Run",
+                        "usr": "s:7SwiftUI4TextV6LayoutV3RunV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:7SwiftUI4TextV6LayoutV3RunV2eeoiySbAG_AGtFZ",
+                    "mangledName": "$s7SwiftUI4TextV6LayoutV3RunV2eeoiySbAG_AGtFZ",
+                    "moduleName": "SwiftUI",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
                   }
                 ],
                 "declKind": "Struct",
@@ -93734,6 +93952,41 @@
                       "AccessControl"
                     ],
                     "init_kind": "Designated"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Line",
+                        "printedName": "SwiftUI.Text.Layout.Line",
+                        "usr": "s:7SwiftUI4TextV6LayoutV4LineV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Line",
+                        "printedName": "SwiftUI.Text.Layout.Line",
+                        "usr": "s:7SwiftUI4TextV6LayoutV4LineV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:7SwiftUI4TextV6LayoutV4LineV2eeoiySbAG_AGtFZ",
+                    "mangledName": "$s7SwiftUI4TextV6LayoutV4LineV2eeoiySbAG_AGtFZ",
+                    "moduleName": "SwiftUI",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
                   }
                 ],
                 "declKind": "Struct",
@@ -93794,6 +94047,41 @@
                   "AccessControl"
                 ],
                 "init_kind": "Designated"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Layout",
+                    "printedName": "SwiftUI.Text.Layout",
+                    "usr": "s:7SwiftUI4TextV6LayoutV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Layout",
+                    "printedName": "SwiftUI.Text.Layout",
+                    "usr": "s:7SwiftUI4TextV6LayoutV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI4TextV6LayoutV2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI4TextV6LayoutV2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -94233,38 +94521,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "TruncationMode",
-                    "printedName": "SwiftUI.Text.TruncationMode",
-                    "usr": "s:7SwiftUI4TextV14TruncationModeO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "TruncationMode",
-                    "printedName": "SwiftUI.Text.TruncationMode",
-                    "usr": "s:7SwiftUI4TextV14TruncationModeO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI4TextV14TruncationModeO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI4TextV14TruncationModeO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -94326,6 +94582,41 @@
                 "mangledName": "$s7SwiftUI4TextV14TruncationModeO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TruncationMode",
+                    "printedName": "SwiftUI.Text.TruncationMode",
+                    "usr": "s:7SwiftUI4TextV14TruncationModeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TruncationMode",
+                    "printedName": "SwiftUI.Text.TruncationMode",
+                    "usr": "s:7SwiftUI4TextV14TruncationModeO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI4TextV14TruncationModeO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI4TextV14TruncationModeO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -94462,38 +94753,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Case",
-                    "printedName": "SwiftUI.Text.Case",
-                    "usr": "s:7SwiftUI4TextV4CaseO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Case",
-                    "printedName": "SwiftUI.Text.Case",
-                    "usr": "s:7SwiftUI4TextV4CaseO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI4TextV4CaseO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI4TextV4CaseO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -94555,6 +94814,41 @@
                 "mangledName": "$s7SwiftUI4TextV4CaseO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Case",
+                    "printedName": "SwiftUI.Text.Case",
+                    "usr": "s:7SwiftUI4TextV4CaseO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Case",
+                    "printedName": "SwiftUI.Text.Case",
+                    "usr": "s:7SwiftUI4TextV4CaseO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI4TextV4CaseO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI4TextV4CaseO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -95023,7 +95317,10 @@
                 "mangledName": "$s7SwiftUI4TextV9DateStyleV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -95988,7 +96285,10 @@
                 "mangledName": "$s7SwiftUI4TextV9LineStyleV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -96264,7 +96564,10 @@
                 "mangledName": "$s7SwiftUI4TextV5ScaleV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -97414,38 +97717,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ResizingMode",
-                    "printedName": "SwiftUI.Image.ResizingMode",
-                    "usr": "s:7SwiftUI5ImageV12ResizingModeO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ResizingMode",
-                    "printedName": "SwiftUI.Image.ResizingMode",
-                    "usr": "s:7SwiftUI5ImageV12ResizingModeO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI5ImageV12ResizingModeO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI5ImageV12ResizingModeO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -97507,6 +97778,41 @@
                 "mangledName": "$s7SwiftUI5ImageV12ResizingModeO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ResizingMode",
+                    "printedName": "SwiftUI.Image.ResizingMode",
+                    "usr": "s:7SwiftUI5ImageV12ResizingModeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ResizingMode",
+                    "printedName": "SwiftUI.Image.ResizingMode",
+                    "usr": "s:7SwiftUI5ImageV12ResizingModeO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI5ImageV12ResizingModeO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI5ImageV12ResizingModeO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -97642,38 +97948,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "TemplateRenderingMode",
-                    "printedName": "SwiftUI.Image.TemplateRenderingMode",
-                    "usr": "s:7SwiftUI5ImageV21TemplateRenderingModeO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "TemplateRenderingMode",
-                    "printedName": "SwiftUI.Image.TemplateRenderingMode",
-                    "usr": "s:7SwiftUI5ImageV21TemplateRenderingModeO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI5ImageV21TemplateRenderingModeO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI5ImageV21TemplateRenderingModeO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -97735,6 +98009,41 @@
                 "mangledName": "$s7SwiftUI5ImageV21TemplateRenderingModeO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TemplateRenderingMode",
+                    "printedName": "SwiftUI.Image.TemplateRenderingMode",
+                    "usr": "s:7SwiftUI5ImageV21TemplateRenderingModeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TemplateRenderingMode",
+                    "printedName": "SwiftUI.Image.TemplateRenderingMode",
+                    "usr": "s:7SwiftUI5ImageV21TemplateRenderingModeO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI5ImageV21TemplateRenderingModeO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI5ImageV21TemplateRenderingModeO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -98075,38 +98384,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Scale",
-                    "printedName": "SwiftUI.Image.Scale",
-                    "usr": "s:7SwiftUI5ImageV5ScaleO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Scale",
-                    "printedName": "SwiftUI.Image.Scale",
-                    "usr": "s:7SwiftUI5ImageV5ScaleO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI5ImageV5ScaleO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI5ImageV5ScaleO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -98168,6 +98445,41 @@
                 "mangledName": "$s7SwiftUI5ImageV5ScaleO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Scale",
+                    "printedName": "SwiftUI.Image.Scale",
+                    "usr": "s:7SwiftUI5ImageV5ScaleO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Scale",
+                    "printedName": "SwiftUI.Image.Scale",
+                    "usr": "s:7SwiftUI5ImageV5ScaleO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI5ImageV5ScaleO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI5ImageV5ScaleO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -98378,38 +98690,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Interpolation",
-                    "printedName": "SwiftUI.Image.Interpolation",
-                    "usr": "s:7SwiftUI5ImageV13InterpolationO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Interpolation",
-                    "printedName": "SwiftUI.Image.Interpolation",
-                    "usr": "s:7SwiftUI5ImageV13InterpolationO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI5ImageV13InterpolationO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI5ImageV13InterpolationO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -98471,6 +98751,41 @@
                 "mangledName": "$s7SwiftUI5ImageV13InterpolationO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Interpolation",
+                    "printedName": "SwiftUI.Image.Interpolation",
+                    "usr": "s:7SwiftUI5ImageV13InterpolationO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Interpolation",
+                    "printedName": "SwiftUI.Image.Interpolation",
+                    "usr": "s:7SwiftUI5ImageV13InterpolationO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI5ImageV13InterpolationO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI5ImageV13InterpolationO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -98793,7 +99108,10 @@
                 "mangledName": "$s7SwiftUI5ImageV12DynamicRangeV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -99065,39 +99383,6 @@
           },
           {
             "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ContentMode",
-                "printedName": "SwiftUI.ContentMode",
-                "usr": "s:7SwiftUI11ContentModeO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ContentMode",
-                "printedName": "SwiftUI.ContentMode",
-                "usr": "s:7SwiftUI11ContentModeO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI11ContentModeO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI11ContentModeO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "isFromExtension": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "hash",
             "printedName": "hash(into:)",
             "children": [
@@ -99165,6 +99450,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ContentMode",
+                "printedName": "SwiftUI.ContentMode",
+                "usr": "s:7SwiftUI11ContentModeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ContentMode",
+                "printedName": "SwiftUI.ContentMode",
+                "usr": "s:7SwiftUI11ContentModeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI11ContentModeO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI11ContentModeO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Enum",
@@ -100387,7 +100707,10 @@
                 "mangledName": "$s7SwiftUI8GradientV4StopV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -100718,7 +101041,10 @@
                 "mangledName": "$s7SwiftUI8GradientV10ColorSpaceV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -100811,38 +101137,6 @@
           },
           {
             "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Gradient",
-                "printedName": "SwiftUI.Gradient",
-                "usr": "s:7SwiftUI8GradientV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Gradient",
-                "printedName": "SwiftUI.Gradient",
-                "usr": "s:7SwiftUI8GradientV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI8GradientV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI8GradientV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "hash",
             "printedName": "hash(into:)",
             "children": [
@@ -100910,6 +101204,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Gradient",
+                "printedName": "SwiftUI.Gradient",
+                "usr": "s:7SwiftUI8GradientV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Gradient",
+                "printedName": "SwiftUI.Gradient",
+                "usr": "s:7SwiftUI8GradientV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI8GradientV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI8GradientV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -111598,7 +111927,10 @@
             "mangledName": "$s7SwiftUI16ProposedViewSizeV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -116285,7 +116617,10 @@
             "mangledName": "$s7SwiftUI14ViewDimensionsV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -117444,7 +117779,10 @@
             "mangledName": "$s7SwiftUI10ButtonRoleV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -129793,7 +130131,10 @@
             "mangledName": "$s7SwiftUI29NavigationSplitViewVisibilityV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -190356,7 +190697,9 @@
             "mangledName": "$s7SwiftUI15PreviewPlatformO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
@@ -190675,7 +191018,10 @@
             "mangledName": "$s7SwiftUI27AnimationCompletionCriteriaV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -193852,7 +194198,10 @@
             "mangledName": "$s7SwiftUI11ScrollPhaseO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -197745,38 +198094,6 @@
             ]
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ScrollTransitionPhase",
-                "printedName": "SwiftUI.ScrollTransitionPhase",
-                "usr": "s:7SwiftUI21ScrollTransitionPhaseO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ScrollTransitionPhase",
-                "printedName": "SwiftUI.ScrollTransitionPhase",
-                "usr": "s:7SwiftUI21ScrollTransitionPhaseO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI21ScrollTransitionPhaseO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI21ScrollTransitionPhaseO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -197881,6 +198198,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ScrollTransitionPhase",
+                "printedName": "SwiftUI.ScrollTransitionPhase",
+                "usr": "s:7SwiftUI21ScrollTransitionPhaseO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ScrollTransitionPhase",
+                "printedName": "SwiftUI.ScrollTransitionPhase",
+                "usr": "s:7SwiftUI21ScrollTransitionPhaseO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI21ScrollTransitionPhaseO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI21ScrollTransitionPhaseO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Enum",
@@ -198251,7 +198603,10 @@
             "mangledName": "$s7SwiftUI15ScrollInputKindV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -198643,7 +198998,10 @@
             "mangledName": "$s7SwiftUI19ScrollInputBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -199099,7 +199457,10 @@
             "mangledName": "$s7SwiftUI16ScrollAnchorRoleV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -200789,7 +201150,10 @@
             "mangledName": "$s7SwiftUI11WindowLevelV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -201213,7 +201577,10 @@
             "mangledName": "$s7SwiftUI15WindowPlacementV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -203940,7 +204307,10 @@
             "mangledName": "$s7SwiftUI12ScenePaddingV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -205745,7 +206115,10 @@
             "mangledName": "$s7SwiftUI25NavigationSplitViewColumnV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -207497,38 +207870,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TransitionPhase",
-                "printedName": "SwiftUI.TransitionPhase",
-                "usr": "s:7SwiftUI15TransitionPhaseO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TransitionPhase",
-                "printedName": "SwiftUI.TransitionPhase",
-                "usr": "s:7SwiftUI15TransitionPhaseO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI15TransitionPhaseO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI15TransitionPhaseO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -207675,6 +208016,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TransitionPhase",
+                "printedName": "SwiftUI.TransitionPhase",
+                "usr": "s:7SwiftUI15TransitionPhaseO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TransitionPhase",
+                "printedName": "SwiftUI.TransitionPhase",
+                "usr": "s:7SwiftUI15TransitionPhaseO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15TransitionPhaseO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI15TransitionPhaseO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Enum",
@@ -211273,7 +211649,10 @@
             "mangledName": "$s7SwiftUI19TypesettingLanguageV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -211692,7 +212071,10 @@
             "mangledName": "$s7SwiftUI20WritingToolsBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -212250,7 +212632,10 @@
             "mangledName": "$s7SwiftUI20InterfaceOrientationV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -212673,7 +213058,10 @@
             "mangledName": "$s7SwiftUI23AccessibilityActionKindV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -212900,38 +213288,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "AccessibilityAdjustmentDirection",
-                "printedName": "SwiftUI.AccessibilityAdjustmentDirection",
-                "usr": "s:7SwiftUI32AccessibilityAdjustmentDirectionO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "AccessibilityAdjustmentDirection",
-                "printedName": "SwiftUI.AccessibilityAdjustmentDirection",
-                "usr": "s:7SwiftUI32AccessibilityAdjustmentDirectionO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI32AccessibilityAdjustmentDirectionO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI32AccessibilityAdjustmentDirectionO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -212993,6 +213349,41 @@
             "mangledName": "$s7SwiftUI32AccessibilityAdjustmentDirectionO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AccessibilityAdjustmentDirection",
+                "printedName": "SwiftUI.AccessibilityAdjustmentDirection",
+                "usr": "s:7SwiftUI32AccessibilityAdjustmentDirectionO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AccessibilityAdjustmentDirection",
+                "printedName": "SwiftUI.AccessibilityAdjustmentDirection",
+                "usr": "s:7SwiftUI32AccessibilityAdjustmentDirectionO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI32AccessibilityAdjustmentDirectionO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI32AccessibilityAdjustmentDirectionO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -213287,7 +213678,10 @@
             "mangledName": "$s7SwiftUI26AccessibilityChildBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -213835,38 +214229,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "AccessibilityLabeledPairRole",
-                "printedName": "SwiftUI.AccessibilityLabeledPairRole",
-                "usr": "s:7SwiftUI28AccessibilityLabeledPairRoleO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "AccessibilityLabeledPairRole",
-                "printedName": "SwiftUI.AccessibilityLabeledPairRole",
-                "usr": "s:7SwiftUI28AccessibilityLabeledPairRoleO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI28AccessibilityLabeledPairRoleO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI28AccessibilityLabeledPairRoleO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -213928,6 +214290,41 @@
             "mangledName": "$s7SwiftUI28AccessibilityLabeledPairRoleO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AccessibilityLabeledPairRole",
+                "printedName": "SwiftUI.AccessibilityLabeledPairRole",
+                "usr": "s:7SwiftUI28AccessibilityLabeledPairRoleO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AccessibilityLabeledPairRole",
+                "printedName": "SwiftUI.AccessibilityLabeledPairRole",
+                "usr": "s:7SwiftUI28AccessibilityLabeledPairRoleO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI28AccessibilityLabeledPairRoleO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI28AccessibilityLabeledPairRoleO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -217754,7 +218151,10 @@
             "mangledName": "$s7SwiftUI29AccessibilityCustomContentKeyV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -218234,38 +218634,6 @@
           },
           {
             "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "AccessibilityActionCategory",
-                "printedName": "SwiftUI.AccessibilityActionCategory",
-                "usr": "s:7SwiftUI27AccessibilityActionCategoryV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "AccessibilityActionCategory",
-                "printedName": "SwiftUI.AccessibilityActionCategory",
-                "usr": "s:7SwiftUI27AccessibilityActionCategoryV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI27AccessibilityActionCategoryV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI27AccessibilityActionCategoryV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "hash",
             "printedName": "hash(into:)",
             "children": [
@@ -218332,6 +218700,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AccessibilityActionCategory",
+                "printedName": "SwiftUI.AccessibilityActionCategory",
+                "usr": "s:7SwiftUI27AccessibilityActionCategoryV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AccessibilityActionCategory",
+                "printedName": "SwiftUI.AccessibilityActionCategory",
+                "usr": "s:7SwiftUI27AccessibilityActionCategoryV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI27AccessibilityActionCategoryV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI27AccessibilityActionCategoryV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -218775,38 +219178,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Direction",
-                    "printedName": "SwiftUI.AccessibilityZoomGestureAction.Direction",
-                    "usr": "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Direction",
-                    "printedName": "SwiftUI.AccessibilityZoomGestureAction.Direction",
-                    "usr": "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI30AccessibilityZoomGestureActionV9DirectionO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -218868,6 +219239,41 @@
                 "mangledName": "$s7SwiftUI30AccessibilityZoomGestureActionV9DirectionO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Direction",
+                    "printedName": "SwiftUI.AccessibilityZoomGestureAction.Direction",
+                    "usr": "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Direction",
+                    "printedName": "SwiftUI.AccessibilityZoomGestureAction.Direction",
+                    "usr": "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI30AccessibilityZoomGestureActionV9DirectionO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -222360,38 +222766,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Indices",
-                    "printedName": "SwiftUI.TextSelection.Indices",
-                    "usr": "s:7SwiftUI13TextSelectionV7IndicesO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Indices",
-                    "printedName": "SwiftUI.TextSelection.Indices",
-                    "usr": "s:7SwiftUI13TextSelectionV7IndicesO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI13TextSelectionV7IndicesO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI13TextSelectionV7IndicesO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -222453,6 +222827,41 @@
                 "mangledName": "$s7SwiftUI13TextSelectionV7IndicesO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Indices",
+                    "printedName": "SwiftUI.TextSelection.Indices",
+                    "usr": "s:7SwiftUI13TextSelectionV7IndicesO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Indices",
+                    "printedName": "SwiftUI.TextSelection.Indices",
+                    "usr": "s:7SwiftUI13TextSelectionV7IndicesO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI13TextSelectionV7IndicesO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI13TextSelectionV7IndicesO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -222784,38 +223193,6 @@
             "funcSelfKind": "NonMutating"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TextSelection",
-                "printedName": "SwiftUI.TextSelection",
-                "usr": "s:7SwiftUI13TextSelectionV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TextSelection",
-                "printedName": "SwiftUI.TextSelection",
-                "usr": "s:7SwiftUI13TextSelectionV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI13TextSelectionV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI13TextSelectionV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -222853,6 +223230,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TextSelection",
+                "printedName": "SwiftUI.TextSelection",
+                "usr": "s:7SwiftUI13TextSelectionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TextSelection",
+                "printedName": "SwiftUI.TextSelection",
+                "usr": "s:7SwiftUI13TextSelectionV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13TextSelectionV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI13TextSelectionV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -229419,7 +229831,10 @@
             "mangledName": "$s7SwiftUI10HoverPhaseO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -233368,7 +233783,10 @@
             "mangledName": "$s7SwiftUI32AlternatingRowBackgroundBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -234004,38 +234422,6 @@
             "funcSelfKind": "NonMutating"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ContainerBackgroundPlacement",
-                "printedName": "SwiftUI.ContainerBackgroundPlacement",
-                "usr": "s:7SwiftUI28ContainerBackgroundPlacementV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ContainerBackgroundPlacement",
-                "printedName": "SwiftUI.ContainerBackgroundPlacement",
-                "usr": "s:7SwiftUI28ContainerBackgroundPlacementV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI28ContainerBackgroundPlacementV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI28ContainerBackgroundPlacementV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "navigationSplitView",
             "printedName": "navigationSplitView",
@@ -234181,6 +234567,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ContainerBackgroundPlacement",
+                "printedName": "SwiftUI.ContainerBackgroundPlacement",
+                "usr": "s:7SwiftUI28ContainerBackgroundPlacementV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ContainerBackgroundPlacement",
+                "printedName": "SwiftUI.ContainerBackgroundPlacement",
+                "usr": "s:7SwiftUI28ContainerBackgroundPlacementV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI28ContainerBackgroundPlacementV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI28ContainerBackgroundPlacementV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -235162,7 +235583,10 @@
             "mangledName": "$s7SwiftUI14DialogSeverityV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -235801,7 +236225,10 @@
             "mangledName": "$s7SwiftUI25MenuActionDismissBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -236737,7 +237164,10 @@
             "mangledName": "$s7SwiftUI30PresentationContentInteractionV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -238140,38 +238570,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "DropOperation",
-                "printedName": "SwiftUI.DropOperation",
-                "usr": "s:7SwiftUI13DropOperationO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "DropOperation",
-                "printedName": "SwiftUI.DropOperation",
-                "usr": "s:7SwiftUI13DropOperationO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI13DropOperationO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI13DropOperationO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -238233,6 +238631,41 @@
             "mangledName": "$s7SwiftUI13DropOperationO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DropOperation",
+                "printedName": "SwiftUI.DropOperation",
+                "usr": "s:7SwiftUI13DropOperationO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DropOperation",
+                "printedName": "SwiftUI.DropOperation",
+                "usr": "s:7SwiftUI13DropOperationO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13DropOperationO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI13DropOperationO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -238703,38 +239136,6 @@
             "funcSelfKind": "NonMutating"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TableColumnAlignment",
-                "printedName": "SwiftUI.TableColumnAlignment",
-                "usr": "s:7SwiftUI20TableColumnAlignmentV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TableColumnAlignment",
-                "printedName": "SwiftUI.TableColumnAlignment",
-                "usr": "s:7SwiftUI20TableColumnAlignmentV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI20TableColumnAlignmentV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI20TableColumnAlignmentV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "numeric",
             "printedName": "numeric",
@@ -238782,6 +239183,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TableColumnAlignment",
+                "printedName": "SwiftUI.TableColumnAlignment",
+                "usr": "s:7SwiftUI20TableColumnAlignmentV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TableColumnAlignment",
+                "printedName": "SwiftUI.TableColumnAlignment",
+                "usr": "s:7SwiftUI20TableColumnAlignmentV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI20TableColumnAlignmentV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI20TableColumnAlignmentV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -240697,38 +241133,6 @@
           },
           {
             "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TabViewCustomization",
-                "printedName": "SwiftUI.TabViewCustomization",
-                "usr": "s:7SwiftUI20TabViewCustomizationV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TabViewCustomization",
-                "printedName": "SwiftUI.TabViewCustomization",
-                "usr": "s:7SwiftUI20TabViewCustomizationV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI20TabViewCustomizationV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI20TabViewCustomizationV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "resetVisibility",
             "printedName": "resetVisibility()",
             "children": [
@@ -240770,6 +241174,41 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TabViewCustomization",
+                "printedName": "SwiftUI.TabViewCustomization",
+                "usr": "s:7SwiftUI20TabViewCustomizationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TabViewCustomization",
+                "printedName": "SwiftUI.TabViewCustomization",
+                "usr": "s:7SwiftUI20TabViewCustomizationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI20TabViewCustomizationV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI20TabViewCustomizationV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -241232,7 +241671,10 @@
             "mangledName": "$s7SwiftUI24TabCustomizationBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -241555,7 +241997,10 @@
             "mangledName": "$s7SwiftUI7TabRoleV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -241850,7 +242295,10 @@
             "mangledName": "$s7SwiftUI12TabPlacementV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -242037,7 +242485,10 @@
                 "mangledName": "$s7SwiftUI20SectionConfigurationV2IDV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -242708,7 +243159,10 @@
                 "mangledName": "$s7SwiftUI7SubviewV2IDV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -254689,7 +255143,10 @@
             "mangledName": "$s7SwiftUI19HandGestureShortcutV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -254888,38 +255345,6 @@
             ]
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "PencilDoubleTapGestureValue",
-                "printedName": "SwiftUI.PencilDoubleTapGestureValue",
-                "usr": "s:7SwiftUI27PencilDoubleTapGestureValueV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "PencilDoubleTapGestureValue",
-                "printedName": "SwiftUI.PencilDoubleTapGestureValue",
-                "usr": "s:7SwiftUI27PencilDoubleTapGestureValueV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI27PencilDoubleTapGestureValueV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI27PencilDoubleTapGestureValueV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -254957,6 +255382,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PencilDoubleTapGestureValue",
+                "printedName": "SwiftUI.PencilDoubleTapGestureValue",
+                "usr": "s:7SwiftUI27PencilDoubleTapGestureValueV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PencilDoubleTapGestureValue",
+                "printedName": "SwiftUI.PencilDoubleTapGestureValue",
+                "usr": "s:7SwiftUI27PencilDoubleTapGestureValueV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI27PencilDoubleTapGestureValueV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI27PencilDoubleTapGestureValueV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Var",
@@ -255519,38 +255979,6 @@
             ]
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "PencilHoverPose",
-                "printedName": "SwiftUI.PencilHoverPose",
-                "usr": "s:7SwiftUI15PencilHoverPoseV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "PencilHoverPose",
-                "printedName": "SwiftUI.PencilHoverPose",
-                "usr": "s:7SwiftUI15PencilHoverPoseV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI15PencilHoverPoseV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI15PencilHoverPoseV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -255588,6 +256016,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PencilHoverPose",
+                "printedName": "SwiftUI.PencilHoverPose",
+                "usr": "s:7SwiftUI15PencilHoverPoseV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PencilHoverPose",
+                "printedName": "SwiftUI.PencilHoverPose",
+                "usr": "s:7SwiftUI15PencilHoverPoseV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15PencilHoverPoseV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI15PencilHoverPoseV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Var",
@@ -255933,7 +256396,10 @@
             "mangledName": "$s7SwiftUI25PencilSqueezeGesturePhaseO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -256510,38 +256976,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "MoveCommandDirection",
-                "printedName": "SwiftUI.MoveCommandDirection",
-                "usr": "s:7SwiftUI20MoveCommandDirectionO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "MoveCommandDirection",
-                "printedName": "SwiftUI.MoveCommandDirection",
-                "usr": "s:7SwiftUI20MoveCommandDirectionO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI20MoveCommandDirectionO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI20MoveCommandDirectionO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -256603,6 +257037,41 @@
             "mangledName": "$s7SwiftUI20MoveCommandDirectionO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MoveCommandDirection",
+                "printedName": "SwiftUI.MoveCommandDirection",
+                "usr": "s:7SwiftUI20MoveCommandDirectionO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MoveCommandDirection",
+                "printedName": "SwiftUI.MoveCommandDirection",
+                "usr": "s:7SwiftUI20MoveCommandDirectionO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI20MoveCommandDirectionO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI20MoveCommandDirectionO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -257705,7 +258174,10 @@
                 "mangledName": "$s7SwiftUI22SpatialEventCollectionV5IndexV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -258397,7 +258869,10 @@
                     "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V2IDV2eeoiySbAG_AGtFZ",
                     "moduleName": "SwiftUI",
                     "static": true,
-                    "implicit": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
                   }
                 ],
@@ -258556,38 +259031,6 @@
                     "moduleName": "SwiftUI"
                   },
                   {
-                    "kind": "Function",
-                    "name": "==",
-                    "printedName": "==(_:_:)",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Bool",
-                        "printedName": "Swift.Bool",
-                        "usr": "s:Sb"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Kind",
-                        "printedName": "SwiftUI.SpatialEventCollection.Event.Kind",
-                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Kind",
-                        "printedName": "SwiftUI.SpatialEventCollection.Event.Kind",
-                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO"
-                      }
-                    ],
-                    "declKind": "Func",
-                    "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO2eeoiySbAG_AGtFZ",
-                    "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V4KindO2eeoiySbAG_AGtFZ",
-                    "moduleName": "SwiftUI",
-                    "static": true,
-                    "implicit": true,
-                    "funcSelfKind": "NonMutating"
-                  },
-                  {
                     "kind": "Var",
                     "name": "hashValue",
                     "printedName": "hashValue",
@@ -258649,6 +259092,41 @@
                     "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V4KindO4hash4intoys6HasherVz_tF",
                     "moduleName": "SwiftUI",
                     "implicit": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Kind",
+                        "printedName": "SwiftUI.SpatialEventCollection.Event.Kind",
+                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Kind",
+                        "printedName": "SwiftUI.SpatialEventCollection.Event.Kind",
+                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO2eeoiySbAG_AGtFZ",
+                    "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V4KindO2eeoiySbAG_AGtFZ",
+                    "moduleName": "SwiftUI",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
                   }
                 ],
@@ -258821,38 +259299,6 @@
                     "moduleName": "SwiftUI"
                   },
                   {
-                    "kind": "Function",
-                    "name": "==",
-                    "printedName": "==(_:_:)",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Bool",
-                        "printedName": "Swift.Bool",
-                        "usr": "s:Sb"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Phase",
-                        "printedName": "SwiftUI.SpatialEventCollection.Event.Phase",
-                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Phase",
-                        "printedName": "SwiftUI.SpatialEventCollection.Event.Phase",
-                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO"
-                      }
-                    ],
-                    "declKind": "Func",
-                    "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO2eeoiySbAG_AGtFZ",
-                    "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V5PhaseO2eeoiySbAG_AGtFZ",
-                    "moduleName": "SwiftUI",
-                    "static": true,
-                    "implicit": true,
-                    "funcSelfKind": "NonMutating"
-                  },
-                  {
                     "kind": "Var",
                     "name": "hashValue",
                     "printedName": "hashValue",
@@ -258915,6 +259361,41 @@
                     "moduleName": "SwiftUI",
                     "implicit": true,
                     "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Phase",
+                        "printedName": "SwiftUI.SpatialEventCollection.Event.Phase",
+                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Phase",
+                        "printedName": "SwiftUI.SpatialEventCollection.Event.Phase",
+                        "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO2eeoiySbAG_AGtFZ",
+                    "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V5PhaseO2eeoiySbAG_AGtFZ",
+                    "moduleName": "SwiftUI",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
                   }
                 ],
                 "declKind": "Enum",
@@ -258968,6 +259449,41 @@
                     "mangledName": "$ss16SendableMetatypeP"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Event",
+                    "printedName": "SwiftUI.SpatialEventCollection.Event",
+                    "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Event",
+                    "printedName": "SwiftUI.SpatialEventCollection.Event",
+                    "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI22SpatialEventCollectionV0D0V2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -259509,6 +260025,41 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SpatialEventCollection",
+                "printedName": "SwiftUI.SpatialEventCollection",
+                "usr": "s:7SwiftUI22SpatialEventCollectionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SpatialEventCollection",
+                "printedName": "SwiftUI.SpatialEventCollection",
+                "usr": "s:7SwiftUI22SpatialEventCollectionV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI22SpatialEventCollectionV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI22SpatialEventCollectionV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -264539,7 +265090,10 @@
             "mangledName": "$s7SwiftUI24AdaptableTabBarPlacementV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -264934,38 +265488,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ColorRenderingMode",
-                "printedName": "SwiftUI.ColorRenderingMode",
-                "usr": "s:7SwiftUI18ColorRenderingModeO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ColorRenderingMode",
-                "printedName": "SwiftUI.ColorRenderingMode",
-                "usr": "s:7SwiftUI18ColorRenderingModeO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI18ColorRenderingModeO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI18ColorRenderingModeO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -265027,6 +265549,41 @@
             "mangledName": "$s7SwiftUI18ColorRenderingModeO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ColorRenderingMode",
+                "printedName": "SwiftUI.ColorRenderingMode",
+                "usr": "s:7SwiftUI18ColorRenderingModeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ColorRenderingMode",
+                "printedName": "SwiftUI.ColorRenderingMode",
+                "usr": "s:7SwiftUI18ColorRenderingModeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI18ColorRenderingModeO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI18ColorRenderingModeO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -271394,7 +271951,10 @@
             "mangledName": "$s7SwiftUI22PaletteSelectionEffectV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -272846,7 +273406,10 @@
                 "mangledName": "$s7SwiftUI15SensoryFeedbackV6WeightV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -272995,7 +273558,10 @@
             "mangledName": "$s7SwiftUI15SensoryFeedbackV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -273512,7 +274078,10 @@
             "mangledName": "$s7SwiftUI20TimelineScheduleModeO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -287964,7 +288533,10 @@
                 "mangledName": "$s7SwiftUI12MeshGradientV11BezierPointV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -321593,6 +322165,43 @@
                 "usr": "s:7SwiftUI16ExclusiveGestureV5ValueO6secondyAEyxq__GADQy_cAGmAA0D0RzAaIR_r0_lF",
                 "mangledName": "$s7SwiftUI16ExclusiveGestureV5ValueO6secondyAEyxq__GADQy_cAGmAA0D0RzAaIR_r0_lF",
                 "moduleName": "SwiftUI"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Value",
+                    "printedName": "SwiftUI.ExclusiveGesture<τ_0_0, τ_0_1>.Value",
+                    "usr": "s:7SwiftUI16ExclusiveGestureV5ValueO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Value",
+                    "printedName": "SwiftUI.ExclusiveGesture<τ_0_0, τ_0_1>.Value",
+                    "usr": "s:7SwiftUI16ExclusiveGestureV5ValueO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI16ExclusiveGestureV5ValueOAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ",
+                "mangledName": "$s7SwiftUI16ExclusiveGestureV5ValueOAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : SwiftUI.Gesture, τ_0_1 : SwiftUI.Gesture, τ_0_0.Value : Swift.Equatable, τ_0_1.Value : Swift.Equatable>",
+                "sugared_genericSig": "<First, Second where First : SwiftUI.Gesture, Second : SwiftUI.Gesture, First.Value : Swift.Equatable, Second.Value : Swift.Equatable>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Enum",
@@ -321611,6 +322220,13 @@
                 "printedName": "Copyable",
                 "usr": "s:s8CopyableP",
                 "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
               },
               {
                 "kind": "Conformance",
@@ -322204,6 +322820,43 @@
                     "accessorKind": "_modify"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Value",
+                    "printedName": "SwiftUI.SimultaneousGesture<τ_0_0, τ_0_1>.Value",
+                    "usr": "s:7SwiftUI19SimultaneousGestureV5ValueV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Value",
+                    "printedName": "SwiftUI.SimultaneousGesture<τ_0_0, τ_0_1>.Value",
+                    "usr": "s:7SwiftUI19SimultaneousGestureV5ValueV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI19SimultaneousGestureV5ValueVAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ",
+                "mangledName": "$s7SwiftUI19SimultaneousGestureV5ValueVAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : SwiftUI.Gesture, τ_0_1 : SwiftUI.Gesture, τ_0_0.Value : Swift.Equatable, τ_0_1.Value : Swift.Equatable>",
+                "sugared_genericSig": "<First, Second where First : SwiftUI.Gesture, Second : SwiftUI.Gesture, First.Value : Swift.Equatable, Second.Value : Swift.Equatable>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -322222,6 +322875,13 @@
                 "printedName": "Copyable",
                 "usr": "s:s8CopyableP",
                 "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
               },
               {
                 "kind": "Conformance",
@@ -322707,6 +323367,43 @@
                 "usr": "s:7SwiftUI15SequenceGestureV5ValueO6secondyAEyxq__GADQz_ADQy_SgtcAGmAA0D0RzAaKR_r0_lF",
                 "mangledName": "$s7SwiftUI15SequenceGestureV5ValueO6secondyAEyxq__GADQz_ADQy_SgtcAGmAA0D0RzAaKR_r0_lF",
                 "moduleName": "SwiftUI"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Value",
+                    "printedName": "SwiftUI.SequenceGesture<τ_0_0, τ_0_1>.Value",
+                    "usr": "s:7SwiftUI15SequenceGestureV5ValueO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Value",
+                    "printedName": "SwiftUI.SequenceGesture<τ_0_0, τ_0_1>.Value",
+                    "usr": "s:7SwiftUI15SequenceGestureV5ValueO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI15SequenceGestureV5ValueOAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ",
+                "mangledName": "$s7SwiftUI15SequenceGestureV5ValueOAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : SwiftUI.Gesture, τ_0_1 : SwiftUI.Gesture, τ_0_0.Value : Swift.Equatable, τ_0_1.Value : Swift.Equatable>",
+                "sugared_genericSig": "<First, Second where First : SwiftUI.Gesture, Second : SwiftUI.Gesture, First.Value : Swift.Equatable, Second.Value : Swift.Equatable>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Enum",
@@ -322725,6 +323422,13 @@
                 "printedName": "Copyable",
                 "usr": "s:s8CopyableP",
                 "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
               },
               {
                 "kind": "Conformance",
@@ -324199,7 +324903,9 @@
             "mangledName": "$s7SwiftUI13TextAlignmentO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
@@ -340349,6 +341055,41 @@
                   "AccessControl"
                 ],
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CodableRepresentation",
+                    "printedName": "SwiftUI.NavigationPath.CodableRepresentation",
+                    "usr": "s:7SwiftUI14NavigationPathV21CodableRepresentationV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CodableRepresentation",
+                    "printedName": "SwiftUI.NavigationPath.CodableRepresentation",
+                    "usr": "s:7SwiftUI14NavigationPathV21CodableRepresentationV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI14NavigationPathV21CodableRepresentationV2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI14NavigationPathV21CodableRepresentationV2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -363268,6 +364009,31 @@
           },
           {
             "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15DynamicTypeSizeO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s7SwiftUI15DynamicTypeSizeO4hash4intoys6HasherVz_tF",
+            "moduleName": "SwiftUI",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "==",
             "printedName": "==(_:_:)",
             "children": [
@@ -363295,32 +364061,10 @@
             "mangledName": "$s7SwiftUI15DynamicTypeSizeO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "hash",
-            "printedName": "hash(into:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Hasher",
-                "printedName": "Swift.Hasher",
-                "paramValueOwnership": "InOut",
-                "usr": "s:s6HasherV"
-              }
+            "declAttributes": [
+              "AccessControl"
             ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI15DynamicTypeSizeO4hash4intoys6HasherVz_tF",
-            "mangledName": "$s7SwiftUI15DynamicTypeSizeO4hash4intoys6HasherVz_tF",
-            "moduleName": "SwiftUI",
-            "implicit": true,
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -363691,7 +364435,9 @@
             "mangledName": "$s7SwiftUI11ControlSizeO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
@@ -364437,6 +365183,31 @@
           },
           {
             "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI19ContentSizeCategoryO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s7SwiftUI19ContentSizeCategoryO4hash4intoys6HasherVz_tF",
+            "moduleName": "SwiftUI",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "==",
             "printedName": "==(_:_:)",
             "children": [
@@ -364464,32 +365235,10 @@
             "mangledName": "$s7SwiftUI19ContentSizeCategoryO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "hash",
-            "printedName": "hash(into:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Hasher",
-                "printedName": "Swift.Hasher",
-                "paramValueOwnership": "InOut",
-                "usr": "s:s6HasherV"
-              }
+            "declAttributes": [
+              "AccessControl"
             ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI19ContentSizeCategoryO4hash4intoys6HasherVz_tF",
-            "mangledName": "$s7SwiftUI19ContentSizeCategoryO4hash4intoys6HasherVz_tF",
-            "moduleName": "SwiftUI",
-            "implicit": true,
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -364727,7 +365476,9 @@
             "mangledName": "$s7SwiftUI19ColorSchemeContrastO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
@@ -364992,7 +365743,9 @@
             "mangledName": "$s7SwiftUI10ProminenceO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
@@ -365298,6 +366051,31 @@
           },
           {
             "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15LayoutDirectionO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s7SwiftUI15LayoutDirectionO4hash4intoys6HasherVz_tF",
+            "moduleName": "SwiftUI",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "==",
             "printedName": "==(_:_:)",
             "children": [
@@ -365325,32 +366103,10 @@
             "mangledName": "$s7SwiftUI15LayoutDirectionO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "hash",
-            "printedName": "hash(into:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Hasher",
-                "printedName": "Swift.Hasher",
-                "paramValueOwnership": "InOut",
-                "usr": "s:s6HasherV"
-              }
+            "declAttributes": [
+              "AccessControl"
             ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI15LayoutDirectionO4hash4intoys6HasherVz_tF",
-            "mangledName": "$s7SwiftUI15LayoutDirectionO4hash4intoys6HasherVz_tF",
-            "moduleName": "SwiftUI",
-            "implicit": true,
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -365876,7 +366632,9 @@
             "mangledName": "$s7SwiftUI9ShapeRoleO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
@@ -366206,7 +366964,10 @@
             "mangledName": "$s7SwiftUI18ControlActiveStateO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -366578,6 +367339,31 @@
           },
           {
             "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI10VisibilityO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s7SwiftUI10VisibilityO4hash4intoys6HasherVz_tF",
+            "moduleName": "SwiftUI",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "==",
             "printedName": "==(_:_:)",
             "children": [
@@ -366605,32 +367391,10 @@
             "mangledName": "$s7SwiftUI10VisibilityO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "hash",
-            "printedName": "hash(into:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Hasher",
-                "printedName": "Swift.Hasher",
-                "paramValueOwnership": "InOut",
-                "usr": "s:s6HasherV"
-              }
+            "declAttributes": [
+              "AccessControl"
             ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI10VisibilityO4hash4intoys6HasherVz_tF",
-            "mangledName": "$s7SwiftUI10VisibilityO4hash4intoys6HasherVz_tF",
-            "moduleName": "SwiftUI",
-            "implicit": true,
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -367056,38 +367820,6 @@
             ]
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ButtonBorderShape",
-                "printedName": "SwiftUI.ButtonBorderShape",
-                "usr": "s:7SwiftUI17ButtonBorderShapeV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ButtonBorderShape",
-                "printedName": "SwiftUI.ButtonBorderShape",
-                "usr": "s:7SwiftUI17ButtonBorderShapeV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI17ButtonBorderShapeV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI17ButtonBorderShapeV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "default",
             "printedName": "default",
@@ -367135,6 +367867,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ButtonBorderShape",
+                "printedName": "SwiftUI.ButtonBorderShape",
+                "usr": "s:7SwiftUI17ButtonBorderShapeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ButtonBorderShape",
+                "printedName": "SwiftUI.ButtonBorderShape",
+                "usr": "s:7SwiftUI17ButtonBorderShapeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI17ButtonBorderShapeV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI17ButtonBorderShapeV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -367499,7 +368266,10 @@
             "mangledName": "$s7SwiftUI20ButtonRepeatBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -367734,6 +368504,31 @@
           },
           {
             "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI16LegibilityWeightO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s7SwiftUI16LegibilityWeightO4hash4intoys6HasherVz_tF",
+            "moduleName": "SwiftUI",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "==",
             "printedName": "==(_:_:)",
             "children": [
@@ -367761,32 +368556,10 @@
             "mangledName": "$s7SwiftUI16LegibilityWeightO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "hash",
-            "printedName": "hash(into:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Hasher",
-                "printedName": "Swift.Hasher",
-                "paramValueOwnership": "InOut",
-                "usr": "s:s6HasherV"
-              }
+            "declAttributes": [
+              "AccessControl"
             ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI16LegibilityWeightO4hash4intoys6HasherVz_tF",
-            "mangledName": "$s7SwiftUI16LegibilityWeightO4hash4intoys6HasherVz_tF",
-            "moduleName": "SwiftUI",
-            "implicit": true,
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -370016,7 +370789,10 @@
             "mangledName": "$s7SwiftUI24MaterialActiveAppearanceV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -384641,7 +385417,10 @@
             "mangledName": "$s7SwiftUI14SymbolVariantsV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -384916,7 +385695,10 @@
             "mangledName": "$s7SwiftUI20BackgroundProminenceV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -385239,7 +386021,10 @@
             "mangledName": "$s7SwiftUI9MenuOrderV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -385561,7 +386346,10 @@
             "mangledName": "$s7SwiftUI21SpringLoadingBehaviorV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -385931,7 +386719,10 @@
             "mangledName": "$s7SwiftUI15TabBarPlacementV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -386300,38 +387091,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ScenePhase",
-                "printedName": "SwiftUI.ScenePhase",
-                "usr": "s:7SwiftUI10ScenePhaseO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ScenePhase",
-                "printedName": "SwiftUI.ScenePhase",
-                "usr": "s:7SwiftUI10ScenePhaseO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI10ScenePhaseO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI10ScenePhaseO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -386393,6 +387152,41 @@
             "mangledName": "$s7SwiftUI10ScenePhaseO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ScenePhase",
+                "printedName": "SwiftUI.ScenePhase",
+                "usr": "s:7SwiftUI10ScenePhaseO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ScenePhase",
+                "printedName": "SwiftUI.ScenePhase",
+                "usr": "s:7SwiftUI10ScenePhaseO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI10ScenePhaseO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI10ScenePhaseO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -386909,38 +387703,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "SidebarRowSize",
-                "printedName": "SwiftUI.SidebarRowSize",
-                "usr": "s:7SwiftUI14SidebarRowSizeO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "SidebarRowSize",
-                "printedName": "SwiftUI.SidebarRowSize",
-                "usr": "s:7SwiftUI14SidebarRowSizeO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI14SidebarRowSizeO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI14SidebarRowSizeO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -387002,6 +387764,41 @@
             "mangledName": "$s7SwiftUI14SidebarRowSizeO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SidebarRowSize",
+                "printedName": "SwiftUI.SidebarRowSize",
+                "usr": "s:7SwiftUI14SidebarRowSizeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SidebarRowSize",
+                "printedName": "SwiftUI.SidebarRowSize",
+                "usr": "s:7SwiftUI14SidebarRowSizeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI14SidebarRowSizeO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI14SidebarRowSizeO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -387371,7 +388168,10 @@
             "mangledName": "$s7SwiftUI25ScrollIndicatorVisibilityV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -388457,7 +389257,10 @@
             "mangledName": "$s7SwiftUI26SearchSuggestionsPlacementV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -389372,7 +390175,10 @@
             "mangledName": "$s7SwiftUI21PencilPreferredActionV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -389545,38 +390351,6 @@
             "moduleName": "SwiftUI"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TextSelectionAffinity",
-                "printedName": "SwiftUI.TextSelectionAffinity",
-                "usr": "s:7SwiftUI21TextSelectionAffinityO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "TextSelectionAffinity",
-                "printedName": "SwiftUI.TextSelectionAffinity",
-                "usr": "s:7SwiftUI21TextSelectionAffinityO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI21TextSelectionAffinityO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI21TextSelectionAffinityO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "hashValue",
             "printedName": "hashValue",
@@ -389638,6 +390412,41 @@
             "mangledName": "$s7SwiftUI21TextSelectionAffinityO4hash4intoys6HasherVz_tF",
             "moduleName": "SwiftUI",
             "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TextSelectionAffinity",
+                "printedName": "SwiftUI.TextSelectionAffinity",
+                "usr": "s:7SwiftUI21TextSelectionAffinityO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TextSelectionAffinity",
+                "printedName": "SwiftUI.TextSelectionAffinity",
+                "usr": "s:7SwiftUI21TextSelectionAffinityO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI21TextSelectionAffinityO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI21TextSelectionAffinityO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -390006,7 +390815,10 @@
             "mangledName": "$s7SwiftUI17ToolbarLabelStyleV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -390429,38 +391241,6 @@
             "funcSelfKind": "NonMutating"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "BadgeProminence",
-                "printedName": "SwiftUI.BadgeProminence",
-                "usr": "s:7SwiftUI15BadgeProminenceV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "BadgeProminence",
-                "printedName": "SwiftUI.BadgeProminence",
-                "usr": "s:7SwiftUI15BadgeProminenceV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI15BadgeProminenceV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI15BadgeProminenceV2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "decreased",
             "printedName": "decreased",
@@ -390508,6 +391288,41 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "BadgeProminence",
+                "printedName": "SwiftUI.BadgeProminence",
+                "usr": "s:7SwiftUI15BadgeProminenceV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "BadgeProminence",
+                "printedName": "SwiftUI.BadgeProminence",
+                "usr": "s:7SwiftUI15BadgeProminenceV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15BadgeProminenceV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI15BadgeProminenceV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -392619,7 +393434,10 @@
             "mangledName": "$s7SwiftUI15CoordinateSpaceO2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -393612,7 +394430,10 @@
             "mangledName": "$s7SwiftUI20NamedCoordinateSpaceV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -394558,6 +395379,41 @@
                 "accessorKind": "_modify"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FocusedValues",
+                "printedName": "SwiftUI.FocusedValues",
+                "usr": "s:7SwiftUI13FocusedValuesV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FocusedValues",
+                "printedName": "SwiftUI.FocusedValues",
+                "usr": "s:7SwiftUI13FocusedValuesV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI13FocusedValuesV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI13FocusedValuesV2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -395495,38 +396351,6 @@
                 "moduleName": "SwiftUI"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Result",
-                    "printedName": "SwiftUI.KeyPress.Result",
-                    "usr": "s:7SwiftUI8KeyPressV6ResultO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Result",
-                    "printedName": "SwiftUI.KeyPress.Result",
-                    "usr": "s:7SwiftUI8KeyPressV6ResultO"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:7SwiftUI8KeyPressV6ResultO2eeoiySbAE_AEtFZ",
-                "mangledName": "$s7SwiftUI8KeyPressV6ResultO2eeoiySbAE_AEtFZ",
-                "moduleName": "SwiftUI",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "hashValue",
                 "printedName": "hashValue",
@@ -395588,6 +396412,41 @@
                 "mangledName": "$s7SwiftUI8KeyPressV6ResultO4hash4intoys6HasherVz_tF",
                 "moduleName": "SwiftUI",
                 "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "SwiftUI.KeyPress.Result",
+                    "usr": "s:7SwiftUI8KeyPressV6ResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "SwiftUI.KeyPress.Result",
+                    "usr": "s:7SwiftUI8KeyPressV6ResultO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI8KeyPressV6ResultO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7SwiftUI8KeyPressV6ResultO2eeoiySbAE_AEtFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -396918,6 +397777,41 @@
             "moduleName": "SwiftUI"
           },
           {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "BlendMode",
+                "printedName": "SwiftUI.BlendMode",
+                "usr": "s:7SwiftUI9BlendModeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "BlendMode",
+                "printedName": "SwiftUI.BlendMode",
+                "usr": "s:7SwiftUI9BlendModeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI9BlendModeO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7SwiftUI9BlendModeO2eeoiySbAC_ACtFZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Var",
             "name": "cgIndex",
             "printedName": "cgIndex",
@@ -396958,39 +397852,6 @@
                 "accessorKind": "get"
               }
             ]
-          },
-          {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "BlendMode",
-                "printedName": "SwiftUI.BlendMode",
-                "usr": "s:7SwiftUI9BlendModeO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "BlendMode",
-                "printedName": "SwiftUI.BlendMode",
-                "usr": "s:7SwiftUI9BlendModeO"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7SwiftUI9BlendModeO2eeoiySbAC_ACtFZ",
-            "mangledName": "$s7SwiftUI9BlendModeO2eeoiySbAC_ACtFZ",
-            "moduleName": "SwiftUI",
-            "static": true,
-            "implicit": true,
-            "isFromExtension": true,
-            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -404235,7 +405096,10 @@
                 "mangledName": "$s7SwiftUI6ShaderV9UsageTypeV2eeoiySbAE_AEtFZ",
                 "moduleName": "SwiftUI",
                 "static": true,
-                "implicit": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -405305,7 +406169,10 @@
             "mangledName": "$s7SwiftUI14ShaderFunctionV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -405680,7 +406547,10 @@
             "mangledName": "$s7SwiftUI13ShaderLibraryV2eeoiySbAC_ACtFZ",
             "moduleName": "SwiftUI",
             "static": true,
-            "implicit": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -419387,6 +420257,55 @@
       "offset": 11186,
       "length": 1,
       "value": "6"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIEquatableP27.swift",
+      "kind": "BooleanLiteral",
+      "offset": 405,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIEquatableP27.swift",
+      "kind": "IntegerLiteral",
+      "offset": 543,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIEquatableP27.swift",
+      "kind": "IntegerLiteral",
+      "offset": 569,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIEquatableP27.swift",
+      "kind": "BooleanLiteral",
+      "offset": 724,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIEquatableP27.swift",
+      "kind": "BooleanLiteral",
+      "offset": 817,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIEquatableP27.swift",
+      "kind": "BooleanLiteral",
+      "offset": 877,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIEquatableP27.swift",
+      "kind": "BooleanLiteral",
+      "offset": 939,
+      "length": 5,
+      "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIPrivModifiers.swift",

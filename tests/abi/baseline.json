@@ -60207,6 +60207,15 @@
     "destructive"
    ]
   },
+  "s:7SwiftUI10ButtonRoleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ButtonRole, b: ButtonRole) -> Bool",
+   "title": [
+    "ButtonRole",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI10ButtonRoleV4nameACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -60347,6 +60356,15 @@
    "title": [
     "EdgeInsets",
     "r"
+   ]
+  },
+  "s:7SwiftUI10EdgeInsetsV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: EdgeInsets, b: EdgeInsets) -> Bool",
+   "title": [
+    "EdgeInsets",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI10EdgeInsetsV3top12CoreGraphics7CGFloatVvp": {
@@ -60843,6 +60861,15 @@
     "HoverPhase"
    ]
   },
+  "s:7SwiftUI10HoverPhaseO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: HoverPhase, b: HoverPhase) -> Bool",
+   "title": [
+    "HoverPhase",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI10HoverPhaseO5endedyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -61179,6 +61206,15 @@
     "Prominence"
    ]
   },
+  "s:7SwiftUI10ProminenceO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Prominence, b: Prominence) -> Bool",
+   "title": [
+    "Prominence",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI10ProminenceO4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -61239,6 +61275,15 @@
    "title": [
     "ScenePhase",
     "<(_:_:)"
+   ]
+  },
+  "s:7SwiftUI10ScenePhaseO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScenePhase, b: ScenePhase) -> Bool",
+   "title": [
+    "ScenePhase",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI10ScenePhaseO6activeyA2CmF": {
@@ -62365,6 +62410,15 @@
     "Visibility"
    ]
   },
+  "s:7SwiftUI10VisibilityO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Visibility, b: Visibility) -> Bool",
+   "title": [
+    "Visibility",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI10VisibilityO6hiddenyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -63145,6 +63199,15 @@
     "ContentMode"
    ]
   },
+  "s:7SwiftUI11ContentModeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ContentMode, b: ContentMode) -> Bool",
+   "title": [
+    "ContentMode",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI11ContentModeO3fityA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -63240,6 +63303,15 @@
    "title": [
     "ControlSize",
     "extraLarge"
+   ]
+  },
+  "s:7SwiftUI11ControlSizeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ControlSize, b: ControlSize) -> Bool",
+   "title": [
+    "ControlSize",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI11ControlSizeO4hash4intoys6HasherVz_tF": {
@@ -64156,6 +64228,15 @@
    "title": [
     "ScrollPhase",
     "debugDescription"
+   ]
+  },
+  "s:7SwiftUI11ScrollPhaseO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScrollPhase, b: ScrollPhase) -> Bool",
+   "title": [
+    "ScrollPhase",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI11ScrollPhaseO4hash4intoys6HasherVz_tF": {
@@ -65456,6 +65537,15 @@
     "assistiveTechHigh"
    ]
   },
+  "s:7SwiftUI11WindowLevelV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: WindowLevel, b: WindowLevel) -> Bool",
+   "title": [
+    "WindowLevel",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI11WindowLevelV4dockACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -66677,6 +66767,16 @@
     "trailingControlPoint"
    ]
   },
+  "s:7SwiftUI12MeshGradientV11BezierPointV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: MeshGradient.BezierPoint, b: MeshGradient.BezierPoint) -> Bool",
+   "title": [
+    "MeshGradient",
+    "BezierPoint",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI12MeshGradientV11BezierPointV8position014leadingControlF003topiF008trailingiF006bottomiF0AEs5SIMD2VySfG_A4Mtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -67705,6 +67805,15 @@
     "navigationBar"
    ]
   },
+  "s:7SwiftUI12ScenePaddingV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScenePadding, b: ScenePadding) -> Bool",
+   "title": [
+    "ScenePadding",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI12ScenePaddingV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -68047,6 +68156,15 @@
    "title": [
     "TabPlacement",
     "sidebarOnly"
+   ]
+  },
+  "s:7SwiftUI12TabPlacementV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TabPlacement, b: TabPlacement) -> Bool",
+   "title": [
+    "TabPlacement",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI12TabPlacementV6pinnedACvpZ": {
@@ -69250,6 +69368,15 @@
     "DropOperation"
    ]
   },
+  "s:7SwiftUI13DropOperationO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: DropOperation, b: DropOperation) -> Bool",
+   "title": [
+    "DropOperation",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI13DropOperationO4copyyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -69558,6 +69685,15 @@
    "sig": "struct FocusedValues",
    "title": [
     "FocusedValues"
+   ]
+  },
+  "s:7SwiftUI13FocusedValuesV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: FocusedValues, b: FocusedValues) -> Bool",
+   "title": [
+    "FocusedValues",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI13FocusedValuesVACycfc": {
@@ -70691,6 +70827,15 @@
     "dynamicallyCall(withArguments:)"
    ]
   },
+  "s:7SwiftUI13ShaderLibraryV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ShaderLibrary, b: ShaderLibrary) -> Bool",
+   "title": [
+    "ShaderLibrary",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI13ShaderLibraryV4nameACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -70932,6 +71077,15 @@
     "TextAlignment"
    ]
   },
+  "s:7SwiftUI13TextAlignmentO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TextAlignment, b: TextAlignment) -> Bool",
+   "title": [
+    "TextAlignment",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI13TextAlignmentO4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -71020,6 +71174,15 @@
     "init(insertionPoint:)"
    ]
   },
+  "s:7SwiftUI13TextSelectionV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TextSelection, b: TextSelection) -> Bool",
+   "title": [
+    "TextSelection",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI13TextSelectionV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -71064,6 +71227,16 @@
     "TextSelection",
     "Indices",
     "multiSelection(_:)"
+   ]
+  },
+  "s:7SwiftUI13TextSelectionV7IndicesO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TextSelection.Indices, b: TextSelection.Indices) -> Bool",
+   "title": [
+    "TextSelection",
+    "Indices",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI13TextSelectionV7IndicesO9selectionyAESnySS5IndexVGcAEmF": {
@@ -71451,6 +71624,15 @@
    "sig": "struct DialogSeverity",
    "title": [
     "DialogSeverity"
+   ]
+  },
+  "s:7SwiftUI14DialogSeverityV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: DialogSeverity, b: DialogSeverity) -> Bool",
+   "title": [
+    "DialogSeverity",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI14DialogSeverityV8criticalACvpZ": {
@@ -72924,6 +73106,16 @@
     "CodableRepresentation"
    ]
   },
+  "s:7SwiftUI14NavigationPathV21CodableRepresentationV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NavigationPath.CodableRepresentation, b: NavigationPath.CodableRepresentation) -> Bool",
+   "title": [
+    "NavigationPath",
+    "CodableRepresentation",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI14NavigationPathV21CodableRepresentationV4fromAEs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -73584,6 +73776,15 @@
     "dynamicallyCall(withKeywordArguments:)"
    ]
   },
+  "s:7SwiftUI14ShaderFunctionV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ShaderFunction, b: ShaderFunction) -> Bool",
+   "title": [
+    "ShaderFunction",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI14ShaderFunctionV4nameACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -73617,6 +73818,15 @@
    "sig": "enum SidebarRowSize",
    "title": [
     "SidebarRowSize"
+   ]
+  },
+  "s:7SwiftUI14SidebarRowSizeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SidebarRowSize, b: SidebarRowSize) -> Bool",
+   "title": [
+    "SidebarRowSize",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI14SidebarRowSizeO5largeyA2CmF": {
@@ -73766,6 +73976,15 @@
    "sig": "struct SymbolVariants",
    "title": [
     "SymbolVariants"
+   ]
+  },
+  "s:7SwiftUI14SymbolVariantsV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SymbolVariants, b: SymbolVariants) -> Bool",
+   "title": [
+    "SymbolVariants",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI14SymbolVariantsV4fillACvpZ": {
@@ -74050,6 +74269,15 @@
     "ViewDimensions"
    ]
   },
+  "s:7SwiftUI14ViewDimensionsV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ViewDimensions, b: ViewDimensions) -> Bool",
+   "title": [
+    "ViewDimensions",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI14ViewDimensionsV5width12CoreGraphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -74323,6 +74551,15 @@
     "BadgeProminence"
    ]
   },
+  "s:7SwiftUI15BadgeProminenceV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: BadgeProminence, b: BadgeProminence) -> Bool",
+   "title": [
+    "BadgeProminence",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI15BadgeProminenceV8rawValueACSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -74533,6 +74770,15 @@
    "title": [
     "CoordinateSpace",
     "coordinateSpace"
+   ]
+  },
+  "s:7SwiftUI15CoordinateSpaceO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: CoordinateSpace, b: CoordinateSpace) -> Bool",
+   "title": [
+    "CoordinateSpace",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15CoordinateSpaceO5localyA2CmF": {
@@ -74975,6 +75221,15 @@
    "title": [
     "DynamicTypeSize",
     "<(_:_:)"
+   ]
+  },
+  "s:7SwiftUI15DynamicTypeSizeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: DynamicTypeSize, b: DynamicTypeSize) -> Bool",
+   "title": [
+    "DynamicTypeSize",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15DynamicTypeSizeO5largeyA2CmF": {
@@ -76632,6 +76887,15 @@
     "rightToLeft"
    ]
   },
+  "s:7SwiftUI15LayoutDirectionO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: LayoutDirection, b: LayoutDirection) -> Bool",
+   "title": [
+    "LayoutDirection",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI15LayoutDirectionO8allCasesSayACGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -76960,6 +77224,15 @@
     "body"
    ]
   },
+  "s:7SwiftUI15ModifiedContentVAASQRzSQR_rlE2eeoiySbACyxq_G_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ModifiedContent<Content, Modifier>, b: ModifiedContent<Content, Modifier>) -> Bool",
+   "title": [
+    "ModifiedContent",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI15NavigationStackV": {
    "access": "public",
    "kind": "swift.struct",
@@ -77072,6 +77345,15 @@
    "sig": "struct PencilHoverPose",
    "title": [
     "PencilHoverPose"
+   ]
+  },
+  "s:7SwiftUI15PencilHoverPoseV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PencilHoverPose, b: PencilHoverPose) -> Bool",
+   "title": [
+    "PencilHoverPose",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15PencilHoverPoseV4hash4intoys6HasherVz_tF": {
@@ -77205,6 +77487,15 @@
    "sig": "enum PreviewPlatform",
    "title": [
     "PreviewPlatform"
+   ]
+  },
+  "s:7SwiftUI15PreviewPlatformO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PreviewPlatform, b: PreviewPlatform) -> Bool",
+   "title": [
+    "PreviewPlatform",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15PreviewPlatformO3iOSyA2CmF": {
@@ -77526,6 +77817,15 @@
     "handGestureShortcut"
    ]
   },
+  "s:7SwiftUI15ScrollInputKindV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScrollInputKind, b: ScrollInputKind) -> Bool",
+   "title": [
+    "ScrollInputKind",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI15ScrollInputKindV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -77623,6 +77923,15 @@
     "impactFlexible"
    ]
   },
+  "s:7SwiftUI15SensoryFeedbackV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SensoryFeedback, b: SensoryFeedback) -> Bool",
+   "title": [
+    "SensoryFeedback",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI15SensoryFeedbackV4stopACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -77657,6 +77966,16 @@
    "title": [
     "SensoryFeedback",
     "Weight"
+   ]
+  },
+  "s:7SwiftUI15SensoryFeedbackV6WeightV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SensoryFeedback.Weight, b: SensoryFeedback.Weight) -> Bool",
+   "title": [
+    "SensoryFeedback",
+    "Weight",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15SensoryFeedbackV6WeightV5heavyAEvpZ": {
@@ -77824,6 +78143,16 @@
     "SequenceGesture",
     "Value",
     "second(_:_:)"
+   ]
+  },
+  "s:7SwiftUI15SequenceGestureV5ValueOAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SequenceGesture<First, Second>.Value, b: SequenceGesture<First, Second>.Value) -> Bool",
+   "title": [
+    "SequenceGesture",
+    "Value",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15SequenceGestureV5firstxvp": {
@@ -78027,6 +78356,15 @@
    "title": [
     "TabBarPlacement",
     "pageIndicator"
+   ]
+  },
+  "s:7SwiftUI15TabBarPlacementV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TabBarPlacement, b: TabBarPlacement) -> Bool",
+   "title": [
+    "TabBarPlacement",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15TabBarPlacementV3topACvpZ": {
@@ -78285,6 +78623,15 @@
     "didDisappear"
    ]
   },
+  "s:7SwiftUI15TransitionPhaseO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TransitionPhase, b: TransitionPhase) -> Bool",
+   "title": [
+    "TransitionPhase",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI15TransitionPhaseO5valueSdvp": {
    "access": "public",
    "kind": "swift.property",
@@ -78371,6 +78718,15 @@
    "title": [
     "WindowPlacement",
     "fitToContent"
+   ]
+  },
+  "s:7SwiftUI15WindowPlacementV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: WindowPlacement, b: WindowPlacement) -> Bool",
+   "title": [
+    "WindowPlacement",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI15WindowPlacementV5tiledACvpZ": {
@@ -78661,6 +79017,16 @@
     "ExclusiveGesture",
     "Value",
     "second(_:)"
+   ]
+  },
+  "s:7SwiftUI16ExclusiveGestureV5ValueOAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ExclusiveGesture<First, Second>.Value, b: ExclusiveGesture<First, Second>.Value) -> Bool",
+   "title": [
+    "ExclusiveGesture",
+    "Value",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI16ExclusiveGestureV5firstxvp": {
@@ -79225,6 +79591,15 @@
     "LegibilityWeight"
    ]
   },
+  "s:7SwiftUI16LegibilityWeightO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: LegibilityWeight, b: LegibilityWeight) -> Bool",
+   "title": [
+    "LegibilityWeight",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI16LegibilityWeightO4boldyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -79595,6 +79970,15 @@
    "title": [
     "ProposedViewSize",
     "unspecified"
+   ]
+  },
+  "s:7SwiftUI16ProposedViewSizeV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ProposedViewSize, b: ProposedViewSize) -> Bool",
+   "title": [
+    "ProposedViewSize",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI16ProposedViewSizeV30replacingUnspecifiedDimensions2bySo6CGSizeVAG_tF": {
@@ -79976,6 +80360,15 @@
    "title": [
     "ScrollAnchorRole",
     "initialization"
+   ]
+  },
+  "s:7SwiftUI16ScrollAnchorRoleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScrollAnchorRole, b: ScrollAnchorRole) -> Bool",
+   "title": [
+    "ScrollAnchorRole",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI16ScrollAnchorRoleV8rawValueACSi_tcfc": {
@@ -80761,6 +81154,15 @@
    "title": [
     "ButtonBorderShape",
     "roundedRectangle"
+   ]
+  },
+  "s:7SwiftUI17ButtonBorderShapeV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ButtonBorderShape, b: ButtonBorderShape) -> Bool",
+   "title": [
+    "ButtonBorderShape",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI17ButtonBorderShapeV4hash4intoys6HasherVz_tF": {
@@ -83429,6 +83831,15 @@
     "titleAndIcon"
    ]
   },
+  "s:7SwiftUI17ToolbarLabelStyleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ToolbarLabelStyle, b: ToolbarLabelStyle) -> Bool",
+   "title": [
+    "ToolbarLabelStyle",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI17ToolbarLabelStyleV8iconOnlyACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -83489,6 +83900,15 @@
    "title": [
     "VerticalAlignment",
     "firstTextBaseline"
+   ]
+  },
+  "s:7SwiftUI17VerticalAlignmentV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: VerticalAlignment, b: VerticalAlignment) -> Bool",
+   "title": [
+    "VerticalAlignment",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI17VerticalAlignmentV2idACSi_tcfc": {
@@ -83852,6 +84272,15 @@
     "extendedLinear"
    ]
   },
+  "s:7SwiftUI18ColorRenderingModeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ColorRenderingMode, b: ColorRenderingMode) -> Bool",
+   "title": [
+    "ColorRenderingMode",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI18ColorRenderingModeO6linearyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -83876,6 +84305,15 @@
    "sig": "enum ControlActiveState",
    "title": [
     "ControlActiveState"
+   ]
+  },
+  "s:7SwiftUI18ControlActiveStateO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ControlActiveState, b: ControlActiveState) -> Bool",
+   "title": [
+    "ControlActiveState",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI18ControlActiveStateO3keyyA2CmF": {
@@ -84550,6 +84988,15 @@
     "UnicodeScalarLiteralType"
    ]
   },
+  "s:7SwiftUI18LocalizedStringKeyV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: LocalizedStringKey, b: LocalizedStringKey) -> Bool",
+   "title": [
+    "LocalizedStringKey",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI18LocalizedStringKeyV30extendedGraphemeClusterLiteralACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -84960,6 +85407,15 @@
    "title": [
     "RoundedCornerStyle",
     "continuous"
+   ]
+  },
+  "s:7SwiftUI18RoundedCornerStyleO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: RoundedCornerStyle, b: RoundedCornerStyle) -> Bool",
+   "title": [
+    "RoundedCornerStyle",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI18RoundedCornerStyleO8circularyA2CmF": {
@@ -85859,6 +86315,15 @@
     "ColorSchemeContrast"
    ]
   },
+  "s:7SwiftUI19ColorSchemeContrastO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ColorSchemeContrast, b: ColorSchemeContrast) -> Bool",
+   "title": [
+    "ColorSchemeContrast",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI19ColorSchemeContrastO4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -86018,6 +86483,15 @@
    "title": [
     "ContentSizeCategory",
     "accessibilityExtraLarge"
+   ]
+  },
+  "s:7SwiftUI19ContentSizeCategoryO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ContentSizeCategory, b: ContentSizeCategory) -> Bool",
+   "title": [
+    "ContentSizeCategory",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI19ContentSizeCategoryO2geoiySbAC_ACtFZ": {
@@ -86435,6 +86909,15 @@
     "primaryAction"
    ]
   },
+  "s:7SwiftUI19HandGestureShortcutV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: HandGestureShortcut, b: HandGestureShortcut) -> Bool",
+   "title": [
+    "HandGestureShortcut",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI19HorizontalAlignmentV": {
    "access": "public",
    "kind": "swift.struct",
@@ -86468,6 +86951,15 @@
    "title": [
     "HorizontalAlignment",
     "listRowSeparatorTrailing"
+   ]
+  },
+  "s:7SwiftUI19HorizontalAlignmentV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: HorizontalAlignment, b: HorizontalAlignment) -> Bool",
+   "title": [
+    "HorizontalAlignment",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI19HorizontalAlignmentV2idACSi_tcfc": {
@@ -87098,6 +87590,15 @@
     "ScrollInputBehavior"
    ]
   },
+  "s:7SwiftUI19ScrollInputBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScrollInputBehavior, b: ScrollInputBehavior) -> Bool",
+   "title": [
+    "ScrollInputBehavior",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI19ScrollInputBehaviorV7enabledACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -87266,6 +87767,16 @@
     "SimultaneousGesture",
     "Value",
     "second"
+   ]
+  },
+  "s:7SwiftUI19SimultaneousGestureV5ValueVAASQADRpzSQADRp_rlE2eeoiySbAEyxq__G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SimultaneousGesture<First, Second>.Value, b: SimultaneousGesture<First, Second>.Value) -> Bool",
+   "title": [
+    "SimultaneousGesture",
+    "Value",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI19SimultaneousGestureV5firstxvp": {
@@ -87646,6 +88157,15 @@
     "TypesettingLanguage"
    ]
   },
+  "s:7SwiftUI19TypesettingLanguageV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TypesettingLanguage, b: TypesettingLanguage) -> Bool",
+   "title": [
+    "TypesettingLanguage",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI19TypesettingLanguageV8explicitACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -87865,6 +88385,15 @@
     "BackgroundProminence"
    ]
   },
+  "s:7SwiftUI20BackgroundProminenceV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: BackgroundProminence, b: BackgroundProminence) -> Bool",
+   "title": [
+    "BackgroundProminence",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI20BackgroundProminenceV8rawValueACSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -87898,6 +88427,15 @@
    "sig": "struct ButtonRepeatBehavior",
    "title": [
     "ButtonRepeatBehavior"
+   ]
+  },
+  "s:7SwiftUI20ButtonRepeatBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ButtonRepeatBehavior, b: ButtonRepeatBehavior) -> Bool",
+   "title": [
+    "ButtonRepeatBehavior",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI20ButtonRepeatBehaviorV7enabledACvpZ": {
@@ -88277,6 +88815,15 @@
     "portraitUpsideDown"
    ]
   },
+  "s:7SwiftUI20InterfaceOrientationV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: InterfaceOrientation, b: InterfaceOrientation) -> Bool",
+   "title": [
+    "InterfaceOrientation",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI20InterfaceOrientationV2idSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -88435,6 +88982,15 @@
     "MoveCommandDirection"
    ]
   },
+  "s:7SwiftUI20MoveCommandDirectionO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: MoveCommandDirection, b: MoveCommandDirection) -> Bool",
+   "title": [
+    "MoveCommandDirection",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI20MoveCommandDirectionO2upyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -88494,6 +89050,15 @@
    "title": [
     "NamedCoordinateSpace",
     "coordinateSpace"
+   ]
+  },
+  "s:7SwiftUI20NamedCoordinateSpaceV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NamedCoordinateSpace, b: NamedCoordinateSpace) -> Bool",
+   "title": [
+    "NamedCoordinateSpace",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI20NamedCoordinateSpaceV4nameACs11AnyHashableV_tcfc": {
@@ -88976,6 +89541,16 @@
     "ID"
    ]
   },
+  "s:7SwiftUI20SectionConfigurationV2IDV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SectionConfiguration.ID, b: SectionConfiguration.ID) -> Bool",
+   "title": [
+    "SectionConfiguration",
+    "ID",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI20SectionConfigurationV2IDV3rawAESi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -89112,6 +89687,15 @@
     "resetSectionOrder()"
    ]
   },
+  "s:7SwiftUI20TabViewCustomizationV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TabViewCustomization, b: TabViewCustomization) -> Bool",
+   "title": [
+    "TabViewCustomization",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI20TabViewCustomizationV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -89154,6 +89738,15 @@
    "sig": "struct TableColumnAlignment",
    "title": [
     "TableColumnAlignment"
+   ]
+  },
+  "s:7SwiftUI20TableColumnAlignmentV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TableColumnAlignment, b: TableColumnAlignment) -> Bool",
+   "title": [
+    "TableColumnAlignment",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI20TableColumnAlignmentV6centerACvpZ": {
@@ -89216,6 +89809,15 @@
    "title": [
     "TimelineScheduleMode",
     "lowFrequency"
+   ]
+  },
+  "s:7SwiftUI20TimelineScheduleModeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TimelineScheduleMode, b: TimelineScheduleMode) -> Bool",
+   "title": [
+    "TimelineScheduleMode",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI20TimelineScheduleModeO4hash4intoys6HasherVz_tF": {
@@ -89553,6 +90155,15 @@
    "sig": "struct WritingToolsBehavior",
    "title": [
     "WritingToolsBehavior"
+   ]
+  },
+  "s:7SwiftUI20WritingToolsBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: WritingToolsBehavior, b: WritingToolsBehavior) -> Bool",
+   "title": [
+    "WritingToolsBehavior",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI20WritingToolsBehaviorV7limitedACvpZ": {
@@ -90247,6 +90858,15 @@
     "showContextualPalette"
    ]
   },
+  "s:7SwiftUI21PencilPreferredActionV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PencilPreferredAction, b: PencilPreferredAction) -> Bool",
+   "title": [
+    "PencilPreferredAction",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI21PencilPreferredActionV6ignoreACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -90475,6 +91095,15 @@
    "title": [
     "ScrollTransitionPhase",
     "bottomTrailing"
+   ]
+  },
+  "s:7SwiftUI21ScrollTransitionPhaseO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScrollTransitionPhase, b: ScrollTransitionPhase) -> Bool",
+   "title": [
+    "ScrollTransitionPhase",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI21ScrollTransitionPhaseO5valueSdvp": {
@@ -90902,6 +91531,15 @@
     "SpringLoadingBehavior"
    ]
   },
+  "s:7SwiftUI21SpringLoadingBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpringLoadingBehavior, b: SpringLoadingBehavior) -> Bool",
+   "title": [
+    "SpringLoadingBehavior",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI21SpringLoadingBehaviorV7enabledACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -91086,6 +91724,15 @@
    "title": [
     "TextSelectionAffinity",
     "downstream"
+   ]
+  },
+  "s:7SwiftUI21TextSelectionAffinityO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TextSelectionAffinity, b: TextSelectionAffinity) -> Bool",
+   "title": [
+    "TextSelectionAffinity",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI21TextSelectionAffinityO8upstreamyA2CmF": {
@@ -92047,6 +92694,15 @@
     "symbolVariant(_:)"
    ]
   },
+  "s:7SwiftUI22PaletteSelectionEffectV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PaletteSelectionEffect, b: PaletteSelectionEffect) -> Bool",
+   "title": [
+    "PaletteSelectionEffect",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI22PaletteSelectionEffectV4noneACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -92348,6 +93004,17 @@
     "ID"
    ]
   },
+  "s:7SwiftUI22SpatialEventCollectionV0D0V2IDV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpatialEventCollection.Event.ID, b: SpatialEventCollection.Event.ID) -> Bool",
+   "title": [
+    "SpatialEventCollection",
+    "Event",
+    "ID",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI22SpatialEventCollectionV0D0V2IDV3rawAGSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -92357,6 +93024,16 @@
     "Event",
     "ID",
     "init(raw:)"
+   ]
+  },
+  "s:7SwiftUI22SpatialEventCollectionV0D0V2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpatialEventCollection.Event, b: SpatialEventCollection.Event) -> Bool",
+   "title": [
+    "SpatialEventCollection",
+    "Event",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI22SpatialEventCollectionV0D0V2idAE2IDVvp": {
@@ -92377,6 +93054,17 @@
     "SpatialEventCollection",
     "Event",
     "Kind"
+   ]
+  },
+  "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpatialEventCollection.Event.Kind, b: SpatialEventCollection.Event.Kind) -> Bool",
+   "title": [
+    "SpatialEventCollection",
+    "Event",
+    "Kind",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI22SpatialEventCollectionV0D0V4KindO5touchyA2GmF": {
@@ -92430,6 +93118,17 @@
     "SpatialEventCollection",
     "Event",
     "Phase"
+   ]
+  },
+  "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpatialEventCollection.Event.Phase, b: SpatialEventCollection.Event.Phase) -> Bool",
+   "title": [
+    "SpatialEventCollection",
+    "Event",
+    "Phase",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI22SpatialEventCollectionV0D0V5PhaseO5endedyA2GmF": {
@@ -92512,6 +93211,15 @@
     "makeIterator()"
    ]
   },
+  "s:7SwiftUI22SpatialEventCollectionV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpatialEventCollection, b: SpatialEventCollection) -> Bool",
+   "title": [
+    "SpatialEventCollection",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI22SpatialEventCollectionV5IndexV": {
    "access": "public",
    "kind": "swift.struct",
@@ -92529,6 +93237,16 @@
     "SpatialEventCollection",
     "Index",
     "<(_:_:)"
+   ]
+  },
+  "s:7SwiftUI22SpatialEventCollectionV5IndexV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpatialEventCollection.Index, b: SpatialEventCollection.Index) -> Bool",
+   "title": [
+    "SpatialEventCollection",
+    "Index",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI22SpatialEventCollectionV5IndexV3rawAESi_tcfc": {
@@ -93125,6 +93843,15 @@
    "sig": "struct AccessibilityActionKind",
    "title": [
     "AccessibilityActionKind"
+   ]
+  },
+  "s:7SwiftUI23AccessibilityActionKindV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AccessibilityActionKind, b: AccessibilityActionKind) -> Bool",
+   "title": [
+    "AccessibilityActionKind",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI23AccessibilityActionKindV5namedyACSSFZ": {
@@ -94564,6 +95291,15 @@
     "tabBar"
    ]
   },
+  "s:7SwiftUI24AdaptableTabBarPlacementV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AdaptableTabBarPlacement, b: AdaptableTabBarPlacement) -> Bool",
+   "title": [
+    "AdaptableTabBarPlacement",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI24AdaptableTabBarPlacementV7sidebarACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -95418,6 +96154,15 @@
     "matchWindow"
    ]
   },
+  "s:7SwiftUI24MaterialActiveAppearanceV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: MaterialActiveAppearance, b: MaterialActiveAppearance) -> Bool",
+   "title": [
+    "MaterialActiveAppearance",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI24MaterialActiveAppearanceV6activeACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -95969,6 +96714,15 @@
    "title": [
     "TabCustomizationBehavior",
     "overflowable"
+   ]
+  },
+  "s:7SwiftUI24TabCustomizationBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TabCustomizationBehavior, b: TabCustomizationBehavior) -> Bool",
+   "title": [
+    "TabCustomizationBehavior",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI24TabCustomizationBehaviorV7defaultACvpZ": {
@@ -97075,6 +97829,15 @@
     "MenuActionDismissBehavior"
    ]
   },
+  "s:7SwiftUI25MenuActionDismissBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: MenuActionDismissBehavior, b: MenuActionDismissBehavior) -> Bool",
+   "title": [
+    "MenuActionDismissBehavior",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI25MenuActionDismissBehaviorV7enabledACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -97136,6 +97899,15 @@
     "NavigationSplitViewColumn"
    ]
   },
+  "s:7SwiftUI25NavigationSplitViewColumnV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NavigationSplitViewColumn, b: NavigationSplitViewColumn) -> Bool",
+   "title": [
+    "NavigationSplitViewColumn",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI25NavigationSplitViewColumnV6detailACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -97169,6 +97941,15 @@
    "sig": "indirect enum PencilSqueezeGesturePhase",
    "title": [
     "PencilSqueezeGesturePhase"
+   ]
+  },
+  "s:7SwiftUI25PencilSqueezeGesturePhaseO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PencilSqueezeGesturePhase, b: PencilSqueezeGesturePhase) -> Bool",
+   "title": [
+    "PencilSqueezeGesturePhase",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI25PencilSqueezeGesturePhaseO5endedyAcA0cdE5ValueVcACmF": {
@@ -97337,6 +98118,15 @@
     "ScrollIndicatorVisibility"
    ]
   },
+  "s:7SwiftUI25ScrollIndicatorVisibilityV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ScrollIndicatorVisibility, b: ScrollIndicatorVisibility) -> Bool",
+   "title": [
+    "ScrollIndicatorVisibility",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI25ScrollIndicatorVisibilityV5neverACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -97474,6 +98264,15 @@
    "sig": "struct AccessibilityChildBehavior",
    "title": [
     "AccessibilityChildBehavior"
+   ]
+  },
+  "s:7SwiftUI26AccessibilityChildBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AccessibilityChildBehavior, b: AccessibilityChildBehavior) -> Bool",
+   "title": [
+    "AccessibilityChildBehavior",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI26AccessibilityChildBehaviorV6ignoreACvpZ": {
@@ -97840,6 +98639,15 @@
     "SearchSuggestionsPlacement"
    ]
   },
+  "s:7SwiftUI26SearchSuggestionsPlacementV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SearchSuggestionsPlacement, b: SearchSuggestionsPlacement) -> Bool",
+   "title": [
+    "SearchSuggestionsPlacement",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI26SearchSuggestionsPlacementV4menuACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -97997,6 +98805,15 @@
     "AccessibilityActionCategory"
    ]
   },
+  "s:7SwiftUI27AccessibilityActionCategoryV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AccessibilityActionCategory, b: AccessibilityActionCategory) -> Bool",
+   "title": [
+    "AccessibilityActionCategory",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI27AccessibilityActionCategoryV4editACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -98074,6 +98891,15 @@
    "title": [
     "AnimationCompletionCriteria",
     "logicallyComplete"
+   ]
+  },
+  "s:7SwiftUI27AnimationCompletionCriteriaV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AnimationCompletionCriteria, b: AnimationCompletionCriteria) -> Bool",
+   "title": [
+    "AnimationCompletionCriteria",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI27AnimationCompletionCriteriaV7removedACvpZ": {
@@ -98546,6 +99372,15 @@
     "hoverLocation"
    ]
   },
+  "s:7SwiftUI27PencilDoubleTapGestureValueV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PencilDoubleTapGestureValue, b: PencilDoubleTapGestureValue) -> Bool",
+   "title": [
+    "PencilDoubleTapGestureValue",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI27PencilDoubleTapGestureValueV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -98854,6 +99689,15 @@
     "AccessibilityLabeledPairRole"
    ]
   },
+  "s:7SwiftUI28AccessibilityLabeledPairRoleO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AccessibilityLabeledPairRole, b: AccessibilityLabeledPairRole) -> Bool",
+   "title": [
+    "AccessibilityLabeledPairRole",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI28AccessibilityLabeledPairRoleO5labelyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -99126,6 +99970,15 @@
    "title": [
     "ContainerBackgroundPlacement",
     "navigationSplitView"
+   ]
+  },
+  "s:7SwiftUI28ContainerBackgroundPlacementV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ContainerBackgroundPlacement, b: ContainerBackgroundPlacement) -> Bool",
+   "title": [
+    "ContainerBackgroundPlacement",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI28ContainerBackgroundPlacementV6tabBarACvpZ": {
@@ -99651,6 +100504,15 @@
     "default"
    ]
   },
+  "s:7SwiftUI29AccessibilityCustomContentKeyV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AccessibilityCustomContentKey, b: AccessibilityCustomContentKey) -> Bool",
+   "title": [
+    "AccessibilityCustomContentKey",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI29AccessibilityCustomContentKeyV3keySSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -100039,6 +100901,15 @@
     "doubleColumn"
    ]
   },
+  "s:7SwiftUI29NavigationSplitViewVisibilityV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NavigationSplitViewVisibility, b: NavigationSplitViewVisibility) -> Bool",
+   "title": [
+    "NavigationSplitViewVisibility",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI29NavigationSplitViewVisibilityV3allACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -100267,6 +101138,16 @@
    "title": [
     "AccessibilityZoomGestureAction",
     "Direction"
+   ]
+  },
+  "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AccessibilityZoomGestureAction.Direction, b: AccessibilityZoomGestureAction.Direction) -> Bool",
+   "title": [
+    "AccessibilityZoomGestureAction",
+    "Direction",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO6zoomInyA2EmF": {
@@ -100593,6 +101474,15 @@
    "sig": "struct PresentationContentInteraction",
    "title": [
     "PresentationContentInteraction"
+   ]
+  },
+  "s:7SwiftUI30PresentationContentInteractionV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PresentationContentInteraction, b: PresentationContentInteraction) -> Bool",
+   "title": [
+    "PresentationContentInteraction",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI30PresentationContentInteractionV7resizesACvpZ": {
@@ -101158,6 +102048,15 @@
     "AccessibilityAdjustmentDirection"
    ]
   },
+  "s:7SwiftUI32AccessibilityAdjustmentDirectionO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AccessibilityAdjustmentDirection, b: AccessibilityAdjustmentDirection) -> Bool",
+   "title": [
+    "AccessibilityAdjustmentDirection",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI32AccessibilityAdjustmentDirectionO9decrementyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -101253,6 +102152,15 @@
    "title": [
     "AlternatingRowBackgroundBehavior",
     "enabledAlways"
+   ]
+  },
+  "s:7SwiftUI32AlternatingRowBackgroundBehaviorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AlternatingRowBackgroundBehavior, b: AlternatingRowBackgroundBehavior) -> Bool",
+   "title": [
+    "AlternatingRowBackgroundBehavior",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI32AlternatingRowBackgroundBehaviorV7enabledACvpZ": {
@@ -103434,6 +104342,16 @@
     "compressed"
    ]
   },
+  "s:7SwiftUI4FontV5WidthV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Font.Width, b: Font.Width) -> Bool",
+   "title": [
+    "Font",
+    "Width",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4FontV5WidthV5value12CoreGraphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -103521,6 +104439,16 @@
     "monospaced"
    ]
   },
+  "s:7SwiftUI4FontV6DesignO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Font.Design, b: Font.Design) -> Bool",
+   "title": [
+    "Font",
+    "Design",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4FontV6DesignO5serifyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -103578,6 +104506,16 @@
     "Font",
     "Weight",
     "ultraLight"
+   ]
+  },
+  "s:7SwiftUI4FontV6WeightV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Font.Weight, b: Font.Weight) -> Bool",
+   "title": [
+    "Font",
+    "Weight",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI4FontV6WeightV4boldAEvpZ": {
@@ -103835,6 +104773,16 @@
     "Leading"
    ]
   },
+  "s:7SwiftUI4FontV7LeadingO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Font.Leading, b: Font.Leading) -> Bool",
+   "title": [
+    "Font",
+    "Leading",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4FontV7LeadingO5looseyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -103964,6 +104912,16 @@
     "Font",
     "TextStyle",
     "subheadline"
+   ]
+  },
+  "s:7SwiftUI4FontV9TextStyleO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Font.TextStyle, b: Font.TextStyle) -> Bool",
+   "title": [
+    "Font",
+    "TextStyle",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI4FontV9TextStyleO4bodyyA2EmF": {
@@ -104673,6 +105631,15 @@
     "symmetricDifference(_:eoFill:)"
    ]
   },
+  "s:7SwiftUI4PathV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Path, b: Path) -> Bool",
+   "title": [
+    "Path",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4PathV4Bodya": {
    "access": "public",
    "kind": "swift.typealias",
@@ -105105,6 +106072,16 @@
     "TruncationMode"
    ]
   },
+  "s:7SwiftUI4TextV14TruncationModeO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.TruncationMode, b: Text.TruncationMode) -> Bool",
+   "title": [
+    "Text",
+    "TruncationMode",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4TextV14TruncationModeO4headyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -105270,6 +106247,16 @@
     "Case"
    ]
   },
+  "s:7SwiftUI4TextV4CaseO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Case, b: Text.Case) -> Bool",
+   "title": [
+    "Text",
+    "Case",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4TextV4CaseO9lowercaseyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -105335,6 +106322,16 @@
     "Scale"
    ]
   },
+  "s:7SwiftUI4TextV5ScaleV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Scale, b: Text.Scale) -> Bool",
+   "title": [
+    "Text",
+    "Scale",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4TextV5ScaleV7defaultAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -105384,6 +106381,16 @@
     "startIndex"
    ]
   },
+  "s:7SwiftUI4TextV6LayoutV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Layout, b: Text.Layout) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4TextV6LayoutV3RunV": {
    "access": "public",
    "kind": "swift.struct",
@@ -105392,6 +106399,17 @@
     "Text",
     "Layout",
     "Run"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Layout.Run, b: Text.Layout.Run) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI4TextV6LayoutV3RunVAGycfc": {
@@ -105413,6 +106431,17 @@
     "Text",
     "Layout",
     "Line"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Layout.Line, b: Text.Layout.Line) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI4TextV6LayoutV4LineVAGycfc": {
@@ -105675,6 +106704,16 @@
     "DateStyle"
    ]
   },
+  "s:7SwiftUI4TextV9DateStyleV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.DateStyle, b: Text.DateStyle) -> Bool",
+   "title": [
+    "Text",
+    "DateStyle",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI4TextV9DateStyleV4dateAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -105752,6 +106791,16 @@
    "title": [
     "Text",
     "LineStyle"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.LineStyle, b: Text.LineStyle) -> Bool",
+   "title": [
+    "Text",
+    "LineStyle",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI4TextV9LineStyleV5colorAA5ColorVSgvp": {
@@ -111455,6 +112504,16 @@
     "sRGBLinear"
    ]
   },
+  "s:7SwiftUI5ColorV13RGBColorSpaceO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Color.RGBColorSpace, b: Color.RGBColorSpace) -> Bool",
+   "title": [
+    "Color",
+    "RGBColorSpace",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI5ColorV13RGBColorSpaceO4sRGByA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -111899,6 +112958,16 @@
     "Color",
     "Resolved",
     "animatableData"
+   ]
+  },
+  "s:7SwiftUI5ColorV8ResolvedV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Color.Resolved, b: Color.Resolved) -> Bool",
+   "title": [
+    "Color",
+    "Resolved",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI5ColorV8ResolvedV3redSfvp": {
@@ -112372,6 +113441,16 @@
     "DynamicRange"
    ]
   },
+  "s:7SwiftUI5ImageV12DynamicRangeV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Image.DynamicRange, b: Image.DynamicRange) -> Bool",
+   "title": [
+    "Image",
+    "DynamicRange",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI5ImageV12DynamicRangeV4highAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -112421,6 +113500,16 @@
     "ResizingMode"
    ]
   },
+  "s:7SwiftUI5ImageV12ResizingModeO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Image.ResizingMode, b: Image.ResizingMode) -> Bool",
+   "title": [
+    "Image",
+    "ResizingMode",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI5ImageV12ResizingModeO4tileyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -112457,6 +113546,16 @@
    "title": [
     "Image",
     "Interpolation"
+   ]
+  },
+  "s:7SwiftUI5ImageV13InterpolationO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Image.Interpolation, b: Image.Interpolation) -> Bool",
+   "title": [
+    "Image",
+    "Interpolation",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI5ImageV13InterpolationO3lowyA2EmF": {
@@ -112553,6 +113652,16 @@
     "TemplateRenderingMode"
    ]
   },
+  "s:7SwiftUI5ImageV21TemplateRenderingModeO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Image.TemplateRenderingMode, b: Image.TemplateRenderingMode) -> Bool",
+   "title": [
+    "Image",
+    "TemplateRenderingMode",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI5ImageV21TemplateRenderingModeO8originalyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -112625,6 +113734,16 @@
    "title": [
     "Image",
     "Scale"
+   ]
+  },
+  "s:7SwiftUI5ImageV5ScaleO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Image.Scale, b: Image.Scale) -> Bool",
+   "title": [
+    "Image",
+    "Scale",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI5ImageV5ScaleO5largeyA2EmF": {
@@ -114324,6 +115443,16 @@
     "distortionEffect"
    ]
   },
+  "s:7SwiftUI6ShaderV9UsageTypeV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Shader.UsageType, b: Shader.UsageType) -> Bool",
+   "title": [
+    "Shader",
+    "UsageType",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI6ShaderV9UsageTypeV4fillAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -115960,6 +117089,16 @@
     "ID"
    ]
   },
+  "s:7SwiftUI7SubviewV2IDV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Subview.ID, b: Subview.ID) -> Bool",
+   "title": [
+    "Subview",
+    "ID",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI7SubviewV2IDV3rawAESi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -116021,6 +117160,15 @@
    "title": [
     "TabRole",
     "sidebarOnly"
+   ]
+  },
+  "s:7SwiftUI7TabRoleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TabRole, b: TabRole) -> Bool",
+   "title": [
+    "TabRole",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI7TabRoleV6searchACvpZ": {
@@ -116395,6 +117543,16 @@
     "perceptual"
    ]
   },
+  "s:7SwiftUI8GradientV10ColorSpaceV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Gradient.ColorSpace, b: Gradient.ColorSpace) -> Bool",
+   "title": [
+    "Gradient",
+    "ColorSpace",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI8GradientV10ColorSpaceV6deviceAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -116434,6 +117592,15 @@
     "colorSpace(_:)"
    ]
   },
+  "s:7SwiftUI8GradientV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Gradient, b: Gradient) -> Bool",
+   "title": [
+    "Gradient",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI8GradientV4StopV": {
    "access": "public",
    "kind": "swift.struct",
@@ -116441,6 +117608,16 @@
    "title": [
     "Gradient",
     "Stop"
+   ]
+  },
+  "s:7SwiftUI8GradientV4StopV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Gradient.Stop, b: Gradient.Stop) -> Bool",
+   "title": [
+    "Gradient",
+    "Stop",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI8GradientV4StopV4hash4intoys6HasherVz_tF": {
@@ -116930,6 +118107,16 @@
     "Result"
    ]
   },
+  "s:7SwiftUI8KeyPressV6ResultO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: KeyPress.Result, b: KeyPress.Result) -> Bool",
+   "title": [
+    "KeyPress",
+    "Result",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI8KeyPressV6ResultO7handledyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -117340,6 +118527,15 @@
     "trailingFirstTextBaseline"
    ]
   },
+  "s:7SwiftUI9AlignmentV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Alignment, b: Alignment) -> Bool",
+   "title": [
+    "Alignment",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI9AlignmentV3topACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -117544,6 +118740,15 @@
    "title": [
     "Animation",
     "interpolatingSpring(_:initialVelocity:)"
+   ]
+  },
+  "s:7SwiftUI9AnimationV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Animation, b: Animation) -> Bool",
+   "title": [
+    "Animation",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI9AnimationV4KindO": {
@@ -118074,6 +119279,15 @@
     "destinationOver"
    ]
   },
+  "s:7SwiftUI9BlendModeO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: BlendMode, b: BlendMode) -> Bool",
+   "title": [
+    "BlendMode",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI9BlendModeO3hueyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -118303,6 +119517,15 @@
    "title": [
     "FillStyle",
     "isAntialiased"
+   ]
+  },
+  "s:7SwiftUI9FillStyleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: FillStyle, b: FillStyle) -> Bool",
+   "title": [
+    "FillStyle",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI9FormStyleP": {
@@ -118650,6 +119873,15 @@
     "MenuOrder"
    ]
   },
+  "s:7SwiftUI9MenuOrderV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: MenuOrder, b: MenuOrder) -> Bool",
+   "title": [
+    "MenuOrder",
+    "==(_:_:)"
+   ]
+  },
   "s:7SwiftUI9MenuOrderV5fixedACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -118934,6 +120166,15 @@
    "sig": "enum ShapeRole",
    "title": [
     "ShapeRole"
+   ]
+  },
+  "s:7SwiftUI9ShapeRoleO2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: ShapeRole, b: ShapeRole) -> Bool",
+   "title": [
+    "ShapeRole",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI9ShapeRoleO4fillyA2CmF": {
@@ -119655,6 +120896,15 @@
    "title": [
     "UnitPoint",
     "y"
+   ]
+  },
+  "s:7SwiftUI9UnitPointV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: UnitPoint, b: UnitPoint) -> Bool",
+   "title": [
+    "UnitPoint",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI9UnitPointV3topACvpZ": {
