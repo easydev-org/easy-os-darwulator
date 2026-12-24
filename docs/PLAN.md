@@ -2364,3 +2364,19 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 门禁：`apple_symbol_gate` 新客户端 `swiftui_surface` **300 个 SwiftUI/Foundation 符号全部解析**
   （基线已重生成）；`apple_layout_gate` 通过（补 UniformTypeIdentifiers/UserNotifications/OSLog
   的 `-I`）；ABI baseline 10,940 符号；host `tests/run_all.sh` **73/73**。
+
+### P27.3h — View 修饰符补全到 425/449 + 门禁固化
+
+- `View` 扩展修饰符覆盖 **425/449**（`p273_viewmods.py`）：补齐 `focusable`/`defaultFocus`/
+  `focusedValue`/`focusedObject`/`focusedSceneObject`/`layoutValue`/`anchorPreference`/
+  `transformAnchorPreference`/`transformPreference`/`onGeometryChange`/`onKeyPress`/
+  `onModifierKeysChanged`/`onScrollGeometryChange`/`onScrollPhaseChange`/`onScrollVisibilityChange`/
+  `handGestureShortcut`/`digitalCrownRotation` 等。剩余 24 个为下划线内部 API（`_makeView` 等 14 个）
+  或依赖后续系统框架的方法。
+- `tests/abi/gen_symbolgraphs.sh`：仅对 `SwiftUI.symbols.json` 去重协议扩展合成符号（8.6MB），
+  其他模块保留完整图。
+- 门禁：`apple_symbol_gate` 8 客户端 + `swiftui_surface`（300/300）全 100%；
+  `conformance` 0 new drift；ABI baseline 11,810；host 73/73。
+- 度量：SwiftUI 顶层类型 Apple 479 / 我们全部 present；View 修饰符 425/449；
+  Apple 公开类型成员（func/var/subscript，非下划线）覆盖 1043/1848（56.4%），
+  其余为 Apple 内部/协议派生的重载与下划线成员。

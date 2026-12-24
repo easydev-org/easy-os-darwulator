@@ -28,8 +28,10 @@ import json, glob, os, sys
 out = sys.argv[1]
 for p in glob.glob(os.path.join(out, "*.json")):
     d = json.load(open(p))
-    # Drop protocol-extension synthesized duplicates (keeps graphs small).
-    d["symbols"] = [s for s in d.get("symbols", []) if "::SYNTHESIZED::" not in s.get("identifier", {}).get("precise", "")]
-    d["relationships"] = [r for r in d.get("relationships", []) if "::SYNTHESIZED::" not in str(r)]
+    # For SwiftUI only, drop protocol-extension synthesized duplicates (keeps the
+    # large graph small); other modules keep the full graph for conformance.
+    if os.path.basename(p) == "SwiftUI.symbols.json":
+        d["symbols"] = [s for s in d.get("symbols", []) if "::SYNTHESIZED::" not in s.get("identifier", {}).get("precise", "")]
+        d["relationships"] = [r for r in d.get("relationships", []) if "::SYNTHESIZED::" not in str(r)]
     json.dump(d, open(p, "w"), separators=(",", ":"))
 PY2

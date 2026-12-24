@@ -22579,6 +22579,1149 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "anchorPreference",
+            "printedName": "anchorPreference(key:value:transform:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_1.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_1"
+                  }
+                ],
+                "hasDefaultArg": true
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Source",
+                "printedName": "SwiftUI.Anchor<τ_1_0>.Source",
+                "usr": "s:7SwiftUI6AnchorV6SourceV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.Anchor<τ_1_0>) -> τ_1_1.Value",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_1_1.Value"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Anchor",
+                    "printedName": "SwiftUI.Anchor<τ_1_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ],
+                    "usr": "s:7SwiftUI6AnchorV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE16anchorPreference3key5value9transformAA03AnyC0Vqd_0_m_AA6AnchorV6SourceVyqd___G5ValueQyd_0_AKyqd__GctAA0E3KeyRd_0_r0_lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE16anchorPreference3key5value9transformAA03AnyC0Vqd_0_m_AA6AnchorV6SourceVyqd___G5ValueQyd_0_AKyqd__GctAA0E3KeyRd_0_r0_lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_0_0 : SwiftUI.View, τ_1_1 : SwiftUI.PreferenceKey>",
+            "sugared_genericSig": "<Self, A, K where Self : SwiftUI.View, K : SwiftUI.PreferenceKey>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transformAnchorPreference",
+            "printedName": "transformAnchorPreference(key:value:transform:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_1.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_1"
+                  }
+                ],
+                "hasDefaultArg": true
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Source",
+                "printedName": "SwiftUI.Anchor<τ_1_0>.Source",
+                "usr": "s:7SwiftUI6AnchorV6SourceV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(inout τ_1_1.Value, SwiftUI.Anchor<τ_1_0>) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(τ_1_1.Value, SwiftUI.Anchor<τ_1_0>)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_1_1.Value"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Anchor",
+                        "printedName": "SwiftUI.Anchor<τ_1_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_1_0"
+                          }
+                        ],
+                        "usr": "s:7SwiftUI6AnchorV"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE25transformAnchorPreference3key5value0D0AA03AnyC0Vqd_0_m_AA0E0V6SourceVyqd___Gy5ValueQyd_0_z_AKyqd__GtctAA0F3KeyRd_0_r0_lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE25transformAnchorPreference3key5value0D0AA03AnyC0Vqd_0_m_AA0E0V6SourceVyqd___Gy5ValueQyd_0_z_AKyqd__GtctAA0F3KeyRd_0_r0_lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_0_0 : SwiftUI.View, τ_1_1 : SwiftUI.PreferenceKey>",
+            "sugared_genericSig": "<Self, A, K where Self : SwiftUI.View, K : SwiftUI.PreferenceKey>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transformPreference",
+            "printedName": "transformPreference(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "hasDefaultArg": true
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(inout τ_1_0.Value) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_1_0.Value"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE19transformPreferenceyAA03AnyC0Vqd__m_y5ValueQyd__zctAA0E3KeyRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE19transformPreferenceyAA03AnyC0Vqd__m_y5ValueQyd__zctAA0E3KeyRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : SwiftUI.PreferenceKey>",
+            "sugared_genericSig": "<Self, K where Self : SwiftUI.View, K : SwiftUI.PreferenceKey>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "layoutValue",
+            "printedName": "layoutValue(key:value:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_1_0.Value"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE11layoutValue3key5valueAA03AnyC0Vqd__m_0E0Qyd__tAA06LayoutE3KeyRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE11layoutValue3key5valueAA03AnyC0Vqd__m_0E0Qyd__tAA06LayoutE3KeyRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : SwiftUI.LayoutValueKey>",
+            "sugared_genericSig": "<Self, K where Self : SwiftUI.View, K : SwiftUI.LayoutValueKey>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "defaultFocus",
+            "printedName": "defaultFocus(_:_:priority:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Binding",
+                "printedName": "SwiftUI.FocusState<τ_1_0>.Binding",
+                "usr": "s:7SwiftUI10FocusStateV7BindingV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DefaultFocusEvaluationPriority",
+                "printedName": "SwiftUI.DefaultFocusEvaluationPriority",
+                "hasDefaultArg": true,
+                "usr": "s:7SwiftUI30DefaultFocusEvaluationPriorityV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE12defaultFocus__8priorityAA03AnyC0VAA0E5StateV7BindingVyqd___G_qd__AA07DefaultE18EvaluationPriorityVtSHRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE12defaultFocus__8priorityAA03AnyC0VAA0E5StateV7BindingVyqd___G_qd__AA07DefaultE18EvaluationPriorityVtSHRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Swift.Hashable>",
+            "sugared_genericSig": "<Self, V where Self : SwiftUI.View, V : Swift.Hashable>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "focusable",
+            "printedName": "focusable(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE9focusableyAA03AnyC0VSbF",
+            "mangledName": "$s7SwiftUI4ViewPAAE9focusableyAA03AnyC0VSbF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "focusedValue",
+            "printedName": "focusedValue(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_1_0?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE12focusedValueyAA03AnyC0Vqd__SglF",
+            "mangledName": "$s7SwiftUI4ViewPAAE12focusedValueyAA03AnyC0Vqd__SglF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self, T where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "focusedObject",
+            "printedName": "focusedObject(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE13focusedObjectyAA03AnyC0Vqd__7Combine010ObservableE0Rd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE13focusedObjectyAA03AnyC0Vqd__7Combine010ObservableE0Rd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Combine.ObservableObject>",
+            "sugared_genericSig": "<Self, T where Self : SwiftUI.View, T : Combine.ObservableObject>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "focusedSceneObject",
+            "printedName": "focusedSceneObject(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE18focusedSceneObjectyAA03AnyC0Vqd__7Combine010ObservableF0Rd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE18focusedSceneObjectyAA03AnyC0Vqd__7Combine010ObservableF0Rd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Combine.ObservableObject>",
+            "sugared_genericSig": "<Self, T where Self : SwiftUI.View, T : Combine.ObservableObject>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handGestureShortcut",
+            "printedName": "handGestureShortcut(_:isEnabled:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "HandGestureShortcut",
+                "printedName": "SwiftUI.HandGestureShortcut",
+                "usr": "s:7SwiftUI19HandGestureShortcutV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE19handGestureShortcut_9isEnabledAA03AnyC0VAA04HandeF0V_SbtF",
+            "mangledName": "$s7SwiftUI4ViewPAAE19handGestureShortcut_9isEnabledAA03AnyC0VAA04HandeF0V_SbtF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onGeometryChange",
+            "printedName": "onGeometryChange(for:of:action:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.GeometryProxy) -> τ_1_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GeometryProxy",
+                    "printedName": "SwiftUI.GeometryProxy",
+                    "usr": "s:7SwiftUI13GeometryProxyV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_1_0) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0E5ProxyVcyqd__ctSQRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0E5ProxyVcyqd__ctSQRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Swift.Equatable>",
+            "sugared_genericSig": "<Self, T where Self : SwiftUI.View, T : Swift.Equatable>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onGeometryChange",
+            "printedName": "onGeometryChange(for:of:action:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.GeometryProxy) -> τ_1_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GeometryProxy",
+                    "printedName": "SwiftUI.GeometryProxy",
+                    "usr": "s:7SwiftUI13GeometryProxyV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_1_0, τ_1_0) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(τ_1_0, τ_1_0)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0E5ProxyVcyqd___qd__tctSQRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE16onGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0E5ProxyVcyqd___qd__tctSQRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Swift.Equatable>",
+            "sugared_genericSig": "<Self, T where Self : SwiftUI.View, T : Swift.Equatable>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onKeyPress",
+            "printedName": "onKeyPress(_:action:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyEquivalent",
+                "printedName": "SwiftUI.KeyEquivalent",
+                "usr": "s:7SwiftUI13KeyEquivalentV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.KeyPress) -> SwiftUI.KeyPress.Result",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "SwiftUI.KeyPress.Result",
+                    "usr": "s:7SwiftUI8KeyPressV6ResultV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "KeyPress",
+                    "printedName": "SwiftUI.KeyPress",
+                    "usr": "s:7SwiftUI8KeyPressV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE10onKeyPress_6actionAA03AnyC0VAA0E10EquivalentV_AA0eF0V6ResultVAKctF",
+            "mangledName": "$s7SwiftUI4ViewPAAE10onKeyPress_6actionAA03AnyC0VAA0E10EquivalentV_AA0eF0V6ResultVAKctF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onKeyPress",
+            "printedName": "onKeyPress(phases:action:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Phases",
+                "printedName": "SwiftUI.KeyPress.Phases",
+                "usr": "s:7SwiftUI8KeyPressV6PhasesV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.KeyPress) -> SwiftUI.KeyPress.Result",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "SwiftUI.KeyPress.Result",
+                    "usr": "s:7SwiftUI8KeyPressV6ResultV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "KeyPress",
+                    "printedName": "SwiftUI.KeyPress",
+                    "usr": "s:7SwiftUI8KeyPressV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE10onKeyPress6phases6actionAA03AnyC0VAA0eF0V6PhasesV_AJ6ResultVAJctF",
+            "mangledName": "$s7SwiftUI4ViewPAAE10onKeyPress6phases6actionAA03AnyC0VAA0eF0V6PhasesV_AJ6ResultVAJctF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onKeyPress",
+            "printedName": "onKeyPress(phases:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Phases",
+                "printedName": "SwiftUI.KeyPress.Phases",
+                "usr": "s:7SwiftUI8KeyPressV6PhasesV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.KeyPress) -> SwiftUI.KeyPress.Result",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "SwiftUI.KeyPress.Result",
+                    "usr": "s:7SwiftUI8KeyPressV6ResultV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "KeyPress",
+                    "printedName": "SwiftUI.KeyPress",
+                    "usr": "s:7SwiftUI8KeyPressV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE10onKeyPress6phases_AA03AnyC0VAA0eF0V6PhasesV_AI6ResultVAIctF",
+            "mangledName": "$s7SwiftUI4ViewPAAE10onKeyPress6phases_AA03AnyC0VAA0eF0V6PhasesV_AI6ResultVAIctF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onKeyPress",
+            "printedName": "onKeyPress(characters:phases:action:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Phases",
+                "printedName": "SwiftUI.KeyPress.Phases",
+                "hasDefaultArg": true,
+                "usr": "s:7SwiftUI8KeyPressV6PhasesV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.KeyPress) -> SwiftUI.KeyPress.Result",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "SwiftUI.KeyPress.Result",
+                    "usr": "s:7SwiftUI8KeyPressV6ResultV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "KeyPress",
+                    "printedName": "SwiftUI.KeyPress",
+                    "usr": "s:7SwiftUI8KeyPressV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE10onKeyPress10characters6phases6actionAA03AnyC0VSS_AA0eF0V6PhasesVAK6ResultVAKctF",
+            "mangledName": "$s7SwiftUI4ViewPAAE10onKeyPress10characters6phases6actionAA03AnyC0VSS_AA0eF0V6PhasesVAK6ResultVAKctF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onModifierKeysChanged",
+            "printedName": "onModifierKeysChanged(mask:initial:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "EventModifiers",
+                "printedName": "SwiftUI.EventModifiers",
+                "hasDefaultArg": true,
+                "usr": "s:7SwiftUI14EventModifiersV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.EventModifiers, SwiftUI.EventModifiers) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(SwiftUI.EventModifiers, SwiftUI.EventModifiers)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "EventModifiers",
+                        "printedName": "SwiftUI.EventModifiers",
+                        "usr": "s:7SwiftUI14EventModifiersV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "EventModifiers",
+                        "printedName": "SwiftUI.EventModifiers",
+                        "usr": "s:7SwiftUI14EventModifiersV"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE21onModifierKeysChanged4mask7initial_AA03AnyC0VAA14EventModifiersV_SbyAJ_AJtctF",
+            "mangledName": "$s7SwiftUI4ViewPAAE21onModifierKeysChanged4mask7initial_AA03AnyC0VAA14EventModifiersV_SbyAJ_AJtctF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onScrollGeometryChange",
+            "printedName": "onScrollGeometryChange(for:of:action:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_1_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.ScrollGeometry) -> τ_1_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ScrollGeometry",
+                    "printedName": "SwiftUI.ScrollGeometry",
+                    "usr": "s:7SwiftUI14ScrollGeometryV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_1_0, τ_1_0) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(τ_1_0, τ_1_0)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE22onScrollGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0eF0Vcyqd___qd__tctSQRd__lF",
+            "mangledName": "$s7SwiftUI4ViewPAAE22onScrollGeometryChange3for2of6actionAA03AnyC0Vqd__m_qd__AA0eF0Vcyqd___qd__tctSQRd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : SwiftUI.View, τ_1_0 : Swift.Equatable>",
+            "sugared_genericSig": "<Self, T where Self : SwiftUI.View, T : Swift.Equatable>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onScrollPhaseChange",
+            "printedName": "onScrollPhaseChange(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.ScrollPhase, SwiftUI.ScrollPhase) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(SwiftUI.ScrollPhase, SwiftUI.ScrollPhase)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ScrollPhase",
+                        "printedName": "SwiftUI.ScrollPhase",
+                        "usr": "s:7SwiftUI11ScrollPhaseO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ScrollPhase",
+                        "printedName": "SwiftUI.ScrollPhase",
+                        "usr": "s:7SwiftUI11ScrollPhaseO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE19onScrollPhaseChangeyAA03AnyC0VyAA0eF0O_AHtcF",
+            "mangledName": "$s7SwiftUI4ViewPAAE19onScrollPhaseChangeyAA03AnyC0VyAA0eF0O_AHtcF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onScrollVisibilityChange",
+            "printedName": "onScrollVisibilityChange(threshold:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "hasDefaultArg": true,
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.Bool) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE24onScrollVisibilityChange9threshold_AA03AnyC0VSd_ySbctF",
+            "mangledName": "$s7SwiftUI4ViewPAAE24onScrollVisibilityChange9threshold_AA03AnyC0VSd_ySbctF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onScrollPhaseChange",
+            "printedName": "onScrollPhaseChange(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AnyView",
+                "printedName": "SwiftUI.AnyView",
+                "usr": "s:7SwiftUI7AnyViewV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(SwiftUI.ScrollPhase, SwiftUI.ScrollPhase, SwiftUI.ScrollPhaseChangeContext) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(SwiftUI.ScrollPhase, SwiftUI.ScrollPhase, SwiftUI.ScrollPhaseChangeContext)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ScrollPhase",
+                        "printedName": "SwiftUI.ScrollPhase",
+                        "usr": "s:7SwiftUI11ScrollPhaseO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ScrollPhase",
+                        "printedName": "SwiftUI.ScrollPhase",
+                        "usr": "s:7SwiftUI11ScrollPhaseO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ScrollPhaseChangeContext",
+                        "printedName": "SwiftUI.ScrollPhaseChangeContext",
+                        "usr": "s:7SwiftUI24ScrollPhaseChangeContextV"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI4ViewPAAE19onScrollPhaseChangeyAA03AnyC0VyAA0eF0O_AhA0efG7ContextVtcF",
+            "mangledName": "$s7SwiftUI4ViewPAAE19onScrollPhaseChangeyAA03AnyC0VyAA0eF0O_AhA0efG7ContextVtcF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.View>",
+            "sugared_genericSig": "<Self where Self : SwiftUI.View>",
+            "declAttributes": [
+              "AccessControl",
+              "DisfavoredOverload"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Protocol",
@@ -124680,6 +125823,52 @@
                 "moduleName": "SwiftUI",
                 "genericSig": "<τ_0_0 where τ_0_0 == SwiftUI.AccessoryBarActionButtonStyle>",
                 "sugared_genericSig": "<Self where Self == SwiftUI.AccessoryBarActionButtonStyle>",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "automatic",
+            "printedName": "automatic",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DefaultButtonStyle",
+                "printedName": "SwiftUI.DefaultButtonStyle",
+                "usr": "s:7SwiftUI18DefaultButtonStyleV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI11ButtonStylePA2A010BorderlesscD0VRszrlE9automaticAA07DefaultcD0VvpZ",
+            "mangledName": "$s7SwiftUI11ButtonStylePA2A010BorderlesscD0VRszrlE9automaticAA07DefaultcD0VvpZ",
+            "moduleName": "SwiftUI",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DefaultButtonStyle",
+                    "printedName": "SwiftUI.DefaultButtonStyle",
+                    "usr": "s:7SwiftUI18DefaultButtonStyleV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI11ButtonStylePA2A010BorderlesscD0VRszrlE9automaticAA07DefaultcD0VvgZ",
+                "mangledName": "$s7SwiftUI11ButtonStylePA2A010BorderlesscD0VRszrlE9automaticAA07DefaultcD0VvgZ",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 == SwiftUI.BorderlessButtonStyle>",
+                "sugared_genericSig": "<Self where Self == SwiftUI.BorderlessButtonStyle>",
                 "static": true,
                 "isFromExtension": true,
                 "accessorKind": "get"
@@ -311852,6 +313041,34 @@
       "offset": 16369,
       "length": 4,
       "value": "true"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "BooleanLiteral",
+      "offset": 19247,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "BooleanLiteral",
+      "offset": 19970,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "BooleanLiteral",
+      "offset": 21615,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
+      "kind": "FloatLiteral",
+      "offset": 22412,
+      "length": 3,
+      "value": "0.5"
     }
   ]
 }

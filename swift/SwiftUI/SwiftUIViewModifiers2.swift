@@ -139,3 +139,70 @@ extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
     @inlinable public func accessibilityLabel(_ label: Text) -> ModifiedContent<Content, Modifier> { return self }
     @inlinable public func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Content, Modifier> { return self }
 }
+// P27.3h: final View modifiers (focus/keyboard/scroll geometry/preferences).
+extension View {
+    @_disfavoredOverload public func anchorPreference<A, K: PreferenceKey>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (Anchor<A>) -> K.Value) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "anchorPreference")))
+    }
+    @_disfavoredOverload public func transformAnchorPreference<A, K: PreferenceKey>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (inout K.Value, Anchor<A>) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "transformAnchorPreference")))
+    }
+    @_disfavoredOverload public func transformPreference<K: PreferenceKey>(_ key: K.Type = K.self, _ callback: @escaping (inout K.Value) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "transformPreference")))
+    }
+    @_disfavoredOverload public func layoutValue<K: LayoutValueKey>(key: K.Type, value: K.Value) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "layoutValue")))
+    }
+    @_disfavoredOverload public func defaultFocus<V: Hashable>(_ binding: FocusState<V>.Binding, _ value: V, priority: DefaultFocusEvaluationPriority = .automatic) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "defaultFocus")))
+    }
+    @_disfavoredOverload public func focusable(_ isFocusable: Bool = true) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "focusable")))
+    }
+    @_disfavoredOverload public func focusedValue<T>(_ value: T?) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "focusedValue")))
+    }
+    @_disfavoredOverload public func focusedObject<T: ObservableObject>(_ object: T) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "focusedObject")))
+    }
+    @_disfavoredOverload public func focusedSceneObject<T: ObservableObject>(_ object: T) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "focusedSceneObject")))
+    }
+    @_disfavoredOverload public func handGestureShortcut(_ shortcut: HandGestureShortcut, isEnabled: Bool = true) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "handGestureShortcut")))
+    }
+    @_disfavoredOverload public func onGeometryChange<T: Equatable>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (_ newValue: T) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onGeometryChange")))
+    }
+    @_disfavoredOverload public func onGeometryChange<T: Equatable>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (_ oldValue: T, _ newValue: T) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onGeometryChange")))
+    }
+    @_disfavoredOverload public func onKeyPress(_ key: KeyEquivalent, action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onKeyPress")))
+    }
+    @_disfavoredOverload public func onKeyPress(phases: KeyPress.Phases, action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onKeyPress")))
+    }
+    @_disfavoredOverload public func onKeyPress(phases: KeyPress.Phases, _ action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onKeyPress")))
+    }
+    @_disfavoredOverload public func onKeyPress(characters: String, phases: KeyPress.Phases = [.down, .repeat], action: @escaping (KeyPress) -> KeyPress.Result) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onKeyPress")))
+    }
+    @_disfavoredOverload public func onModifierKeysChanged(mask: EventModifiers = .all, initial: Bool = true, _ action: @escaping (_ old: EventModifiers, _ new: EventModifiers) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onModifierKeysChanged")))
+    }
+    @_disfavoredOverload public func onScrollGeometryChange<T: Equatable>(for type: T.Type, of transform: @escaping (ScrollGeometry) -> T, action: @escaping (_ oldValue: T, _ newValue: T) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onScrollGeometryChange")))
+    }
+    @_disfavoredOverload public func onScrollPhaseChange(_ action: @escaping (_ oldPhase: ScrollPhase, _ newPhase: ScrollPhase) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onScrollPhaseChange")))
+    }
+    @_disfavoredOverload public func onScrollVisibilityChange(threshold: Double = 0.5, _ action: @escaping (Bool) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onScrollVisibilityChange")))
+    }
+    @_disfavoredOverload public func onScrollPhaseChange(_ action: @escaping (_ oldPhase: ScrollPhase, _ newPhase: ScrollPhase, _ context: ScrollPhaseChangeContext) -> Void) -> AnyView {
+        return AnyView(_ModifiedView(self, _Mod(name: "onScrollPhaseChange")))
+    }
+}
+extension ButtonStyle where Self == BorderlessButtonStyle { public static var automatic: DefaultButtonStyle { return DefaultButtonStyle() } }
