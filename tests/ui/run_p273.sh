@@ -41,6 +41,9 @@ custom=tagged,Go,L:,[img:star],Item styles=["buttonStyle:TagButtonStyle", "label
 side=dis=1 focus=["focused=true"] scroll=["3.0,7.0"]
 side=pres=["presentationCornerRadius", "presentationBackground"] presBg=1 radii=[16.0] toolbarBg=1
 side=ringPixels=true disabledAlpha=true
+anim=phase=1 phases=[0, 1] kf=2 vals=["0.0", "1.0"]
+anim=texts=phase,p1,kf,k,K1,k2
+cfg=texts=LC,Name,Ada,GAUGE,G,CG,c1,c2,c1,c2,DG,Det,Det styles=["labeledContentStyle:MyLC", "gaugeStyle:MyGauge", "controlGroupStyle:MyCG", "disclosureGroupStyle:MyDG"]
 P273_TEST_DONE
 EXP
 )"

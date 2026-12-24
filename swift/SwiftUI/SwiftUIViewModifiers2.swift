@@ -53,11 +53,56 @@ public enum PreviewLayout {
 }
 extension View {
     @_disfavoredOverload public func accessibilityRotor<Content: AccessibilityRotorContent>(_ label: Text, @ViewBuilder entries: @escaping () -> Content) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityRotor")) }
-    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, trigger: some Equatable, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View { return _ModifiedView(self, _Mod(name: "keyframeAnimator")) }
-    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, repeating: Bool = true, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View { return _ModifiedView(self, _Mod(name: "keyframeAnimator")) }
-    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(trigger: some Equatable, initialValue: Value, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View { return _ModifiedView(self, _Mod(name: "keyframeAnimator")) }
-    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, trigger: some Equatable, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> some View { return _ModifiedView(self, _Mod(name: "phaseAnimator")) }
-    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> some View { return _ModifiedView(self, _Mod(name: "phaseAnimator")) }
+    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, trigger: some Equatable, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View {
+        var m = _Mod(name: "keyframeAnimator")
+        m.keyframeValue = "\(initialValue)"
+        let kf = keyframes(initialValue)
+        m.keyframeContent = { child in { var ph = PlaceholderContentView(self); ph._override = child; return _renderAny(content(ph)) }() }
+        _ = kf
+        return _ModifiedView(self, m)
+    }
+    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, repeating: Bool = true, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View {
+        var m = _Mod(name: "keyframeAnimator")
+        m.keyframeValue = "\(initialValue)"
+        let kf = keyframes(initialValue)
+        m.keyframeContent = { child in { var ph = PlaceholderContentView(self); ph._override = child; return _renderAny(content(ph)) }() }
+        _ = kf
+        return _ModifiedView(self, m)
+    }
+    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(trigger: some Equatable, initialValue: Value, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View {
+        var m = _Mod(name: "keyframeAnimator")
+        m.keyframeValue = "\(initialValue)"
+        let kf = keyframes(initialValue)
+        m.keyframeContent = { child in { var ph = PlaceholderContentView(self); ph._override = child; return _renderAny(content(ph)) }() }
+        _ = kf
+        return _ModifiedView(self, m)
+    }
+    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, trigger: some Equatable, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> some View {
+        let arr = Array(phases)
+        var m = _Mod(name: "phaseAnimator")
+        m.phaseCount = arr.count
+        m.phaseContent = { child, i in
+            let phaseValue = arr[min(max(i, 0), arr.count - 1)]
+            _ = animation(phaseValue)
+            var wrapper = PlaceholderContentView(self)
+            wrapper._override = child
+            return _renderAny(content(wrapper, phaseValue))
+        }
+        return _ModifiedView(self, m)
+    }
+    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> some View {
+        let arr = Array(phases)
+        var m = _Mod(name: "phaseAnimator")
+        m.phaseCount = arr.count
+        m.phaseContent = { child, i in
+            let phaseValue = arr[min(max(i, 0), arr.count - 1)]
+            _ = animation(phaseValue)
+            var wrapper = PlaceholderContentView(self)
+            wrapper._override = child
+            return _renderAny(content(wrapper, phaseValue))
+        }
+        return _ModifiedView(self, m)
+    }
     @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, isActive: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
     @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
     @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Int) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
@@ -134,7 +179,11 @@ extension View {
         }
         return _ModifiedView(self, m)
     }
-    @_disfavoredOverload public func pickerStyle<S: PickerStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "pickerStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func pickerStyle<S: PickerStyle>(_ style: S) -> some View {
+        var m = _Mod(name: "pickerStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in _renderAny(style.makeBody(configuration: PickerStyleConfiguration())) }
+        return _ModifiedView(self, m)
+    }
     @_disfavoredOverload public func textFieldStyle<S: TextFieldStyle>(_ style: S) -> some View {
         var m = _Mod(name: "textFieldStyle", args: ["style": "\(S.self)"])
         m.styleBody = { child in
@@ -151,7 +200,11 @@ extension View {
         }
         return _ModifiedView(self, m)
     }
-    @_disfavoredOverload public func formStyle<S: FormStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "formStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func formStyle<S: FormStyle>(_ style: S) -> some View {
+        var m = _Mod(name: "formStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in _renderAny(style.makeBody(configuration: FormStyleConfiguration(content: FormStyleConfiguration.Content(child)))) }
+        return _ModifiedView(self, m)
+    }
     @_disfavoredOverload public func groupBoxStyle<S: GroupBoxStyle>(_ style: S) -> some View {
         var m = _Mod(name: "groupBoxStyle", args: ["style": "\(S.self)"])
         m.styleBody = { child in
@@ -161,9 +214,21 @@ extension View {
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func navigationSplitViewStyle<S: NavigationSplitViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "navigationSplitViewStyle", args: ["style": "\(S.self)"])) }
-    @_disfavoredOverload public func tabViewStyle<S: TabViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "tabViewStyle", args: ["style": "\(S.self)"])) }
-    @_disfavoredOverload public func tableStyle<S: TableStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "tableStyle", args: ["style": "\(S.self)"])) }
-    @_disfavoredOverload public func textEditorStyle<S: TextEditorStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "textEditorStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func tabViewStyle<S: TabViewStyle>(_ style: S) -> some View {
+        var m = _Mod(name: "tabViewStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in _renderAny(style.makeBody(configuration: TabViewStyleConfiguration(AnyView(EmptyView())))) }
+        return _ModifiedView(self, m)
+    }
+    @_disfavoredOverload public func tableStyle<S: TableStyle>(_ style: S) -> some View {
+        var m = _Mod(name: "tableStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in _renderAny(style.makeBody(configuration: TableStyleConfiguration())) }
+        return _ModifiedView(self, m)
+    }
+    @_disfavoredOverload public func textEditorStyle<S: TextEditorStyle>(_ style: S) -> some View {
+        var m = _Mod(name: "textEditorStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in _renderAny(style.makeBody(configuration: TextEditorStyleConfiguration())) }
+        return _ModifiedView(self, m)
+    }
     @_disfavoredOverload public func navigationViewStyle<S: NavigationViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "navigationViewStyle", args: ["style": "\(S.self)"])) }
     @_disfavoredOverload public func controlSize(_ size: ControlSize) -> some View { return _ModifiedView(self, _Mod(name: "controlSize", args: ["size": "\(size)"])) }
     @_disfavoredOverload public func buttonBorderShape(_ shape: ButtonBorderShape) -> some View { return _ModifiedView(self, _Mod(name: "buttonBorderShape", args: ["shape": shape.name])) }

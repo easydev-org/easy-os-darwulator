@@ -2585,3 +2585,25 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   （SwiftUI 245、SwiftUICore 171），新 drift 0。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our` PASS；
   ABI baseline 12,198 符号；conformance PASS。
+
+### P27.3u — PhaseAnimator/KeyframeAnimator 真实渲染 + 剩余样式配置 makeBody + Gauge/ControlGroup
+
+- `phaseAnimator`/`keyframeAnimator` 接入真实渲染：`_Mod` 新增 `phaseContent/phaseCount/keyframeContent/keyframeValue`；
+  `_drawP19Modifier` 依次求值所有 phase 并绘制最终 phase（记录 `stats.phaseAnimatorCalls`/`phaseAnimatorPhases`），
+  keyframeAnimator 用 `keyframes(initialValue)` 与 `content(PlaceholderContentView(self))` 渲染并记录
+  `keyframeAnimatorCalls`/`keyframeValues`；`_measureModified` 同样求值（尺寸来自最终 phase/keyframe 内容）。
+  新增 `_VNodeView` 与 `PlaceholderContentView._override` 让 animator 的内容闭包拿到真实子节点。
+- 修复 `KeyframeTrack`/`LinearKeyframe`/`CubicKeyframe`/`SpringKeyframe` 为 Apple 泛型签名并 conform `KeyframeTrackContent`。
+- 剩余样式配置接入 `styleBody`：`controlGroupStyle`（`ControlGroupStyleConfiguration(content:label:)`）、
+  `datePickerStyle`、`disclosureGroupStyle`（label/content/isExpanded）、`gaugeStyle`（value/label）、
+  `labeledContentStyle`（label/content 从子节点拆分）、`pickerStyle`、`formStyle`、`tabViewStyle`、
+  `tableStyle`、`textEditorStyle`；新增 `Gauge<Label, CurrentValueLabel>`、`ControlGroup<Content>` 视图及
+  `LabeledContent`/`DisclosureGroup` 的 `LocalizedStringKey` 初始化器。
+- 行为测试 `tests/ui/p273.swift` 新增 `AnimProbe` + `LabeledContentProbe`（自定义 `MyLC`/`MyGauge`/`MyCG`/`MyDG`
+  样式与 `MyKeyframes`）：
+  `anim=phase=1 phases=[0, 1] kf=2 vals=["0.0", "1.0"]`、`anim=texts=phase,p1,kf,k,K1,k2`、
+  `cfg=texts=LC,Name,Ada,GAUGE,G,CG,c1,c2,c1,c2,DG,Det,Det styles=["labeledContentStyle:MyLC", "gaugeStyle:MyGauge", "controlGroupStyle:MyCG", "disclosureGroupStyle:MyDG"]`。
+- conformance：SwiftUI drift 245 → **246**（Gauge 新类型加入 common），SwiftUICore 171 → **167**；
+  基线 2,260 → **2,257**，新 drift 0；common 从 40,825 → **41,708**（coverage 34.7%）。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/
+  `apple_layout_gate` PASS；ABI baseline 12,224；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。

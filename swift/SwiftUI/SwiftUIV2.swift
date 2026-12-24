@@ -729,17 +729,32 @@ public struct KeyframeAnimator<Value, Content: View>: View, _SwiftUIViewNode {
         return n
     }
 }
-public struct KeyframeTrack<Root, Value> {
-    public init(_ keyPath: AnyKeyPath, _ keyframes: [Any]) {}
+public struct KeyframeTrack<Root, Value, Content> where Content: KeyframeTrackContent, Content.Value == Value {
+    public init(_ keyPath: KeyPath<Root, Value>, _ content: Content) {}
 }
-public struct CubicKeyframe {
-    public init(_ value: Double, duration: Double) {}
+public struct CubicKeyframe<Value: Animatable>: KeyframeTrackContent {
+    public typealias Body = CubicKeyframe<Value>
+    public var body: CubicKeyframe<Value> { return self }
+    public var toValue: Value
+    public var duration: Double
+    public init(_ value: Value, duration: Double) { self.toValue = value; self.duration = duration }
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
 }
-public struct LinearKeyframe {
-    public init(_ value: Double, duration: Double) {}
+public struct LinearKeyframe<Value: Animatable>: KeyframeTrackContent {
+    public typealias Body = LinearKeyframe<Value>
+    public var body: LinearKeyframe<Value> { return self }
+    public var toValue: Value
+    public var duration: Double
+    public init(_ value: Value, duration: Double) { self.toValue = value; self.duration = duration }
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
 }
-public struct SpringKeyframe {
-    public init(_ value: Double, duration: Double) {}
+public struct SpringKeyframe<Value: Animatable>: KeyframeTrackContent {
+    public typealias Body = SpringKeyframe<Value>
+    public var body: SpringKeyframe<Value> { return self }
+    public var toValue: Value
+    public var duration: Double
+    public init(_ value: Value, duration: Double, spring: Spring = Spring()) { self.toValue = value; self.duration = duration }
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
 }
 
 // ---- ViewThatFits --------------------------------------------------------

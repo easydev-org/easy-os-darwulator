@@ -47,8 +47,26 @@ extension View {
     public func contentMargins(_ edges: Edge.Set = .all, _ insets: EdgeInsets, for placement: ContentMarginPlacement = .automatic) -> some View {return _ModifiedView(self, _Mod(name: "contentMargins"))}
     public func contentTransition(_ transition: ContentTransition) -> some View {return _ModifiedView(self, _Mod(name: "contentTransition"))}
     public func contrast(_ amount: Double) -> some View { var m = _Mod(name: "contrast", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
-    public func controlGroupStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "controlGroupStyle"))}
-    public func datePickerStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "datePickerStyle"))}
+    public func controlGroupStyle<S>(_ style: S) -> some View {
+        var m = _Mod(name: "controlGroupStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in
+            guard let st = style as? any ControlGroupStyle else { return child }
+            var content: [String] = []
+            let lbl = _styleLabel(child)
+            let cfg = ControlGroupStyleConfiguration(content: ControlGroupStyleConfiguration.Content(child), label: ControlGroupStyleConfiguration.Label(lbl))
+            _ = content
+            return _renderAny(st.makeBody(configuration: cfg))
+        }
+        return _ModifiedView(self, m)
+    }
+    public func datePickerStyle<S>(_ style: S) -> some View {
+        var m = _Mod(name: "datePickerStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in
+            guard let st = style as? any DatePickerStyle else { return child }
+            return _renderAny(st.makeBody(configuration: DatePickerStyleConfiguration()))
+        }
+        return _ModifiedView(self, m)
+    }
     public func defaultAdaptableTabBarPlacement(_ defaultPlacement: AdaptableTabBarPlacement = .automatic) -> some View {return _ModifiedView(self, _Mod(name: "defaultAdaptableTabBarPlacement"))}
     public func defaultHoverEffect(_ effect: HoverEffect?) -> some View {return _ModifiedView(self, _Mod(name: "defaultHoverEffect"))}
     public func defaultScrollAnchor(_ anchor: UnitPoint?) -> some View {return _ModifiedView(self, _Mod(name: "defaultScrollAnchor"))}
@@ -60,7 +78,16 @@ extension View {
     public func dialogSuppressionToggle(_ titleKey: LocalizedStringKey, isSuppressed: Binding<Bool>) -> some View {return _ModifiedView(self, _Mod(name: "dialogSuppressionToggle"))}
     public func digitalCrownAccessory<Content>(@ViewBuilder content: @escaping () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "digitalCrownAccessory"))}
     public func disableAutocorrection(_ disable: Bool?) -> some View {return _ModifiedView(self, _Mod(name: "disableAutocorrection"))}
-    public func disclosureGroupStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "disclosureGroupStyle"))}
+    public func disclosureGroupStyle<S>(_ style: S) -> some View {
+        var m = _Mod(name: "disclosureGroupStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in
+            guard let st = style as? any DisclosureGroupStyle else { return child }
+            let lbl = _styleLabel(child)
+            let cfg = DisclosureGroupStyleConfiguration(label: DisclosureGroupStyleConfiguration.Label(lbl), content: DisclosureGroupStyleConfiguration.Content(child), isExpanded: .constant(true))
+            return _renderAny(st.makeBody(configuration: cfg))
+        }
+        return _ModifiedView(self, m)
+    }
     public func dismissalConfirmationDialog<A>(_ titleKey: LocalizedStringKey, shouldPresent: Bool, @ViewBuilder actions: () -> A) -> some View {return _ModifiedView(self, _Mod(name: "dismissalConfirmationDialog"))}
     public func distortionEffect(_ shader: Shader, maxSampleOffset: CGSize, isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "distortionEffect"))}
     public func edgesIgnoringSafeArea(_ edges: Edge.Set) -> some View {return _ModifiedView(self, _Mod(name: "edgesIgnoringSafeArea"))}
@@ -81,7 +108,15 @@ extension View {
     public func focusSection() -> some View {return _ModifiedView(self, _Mod(name: "focusSection"))}
     public func fontDesign(_ design: Font.Design?) -> some View {return _ModifiedView(self, _Mod(name: "fontDesign"))}
     public func fontWidth(_ width: Font.Width?) -> some View {return _ModifiedView(self, _Mod(name: "fontWidth"))}
-    public func gaugeStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "gaugeStyle"))}
+    public func gaugeStyle<S>(_ style: S) -> some View {
+        var m = _Mod(name: "gaugeStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in
+            guard let st = style as? any GaugeStyle else { return child }
+            let cfg = GaugeStyleConfiguration(value: child.props["value"].flatMap { Double($0) } ?? 0, label: GaugeStyleConfiguration.Label(_styleLabel(child)))
+            return _renderAny(st.makeBody(configuration: cfg))
+        }
+        return _ModifiedView(self, m)
+    }
     public func geometryGroup() -> some View {return _ModifiedView(self, _Mod(name: "geometryGroup"))}
     public func grayscale(_ amount: Double) -> some View { var m = _Mod(name: "grayscale", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func gridCellAnchor(_ anchor: UnitPoint) -> some View {return _ModifiedView(self, _Mod(name: "gridCellAnchor"))}
@@ -99,7 +134,18 @@ extension View {
     public func interactionActivityTrackingTag(_ tag: String) -> some View {return _ModifiedView(self, _Mod(name: "interactionActivityTrackingTag"))}
     public func interactiveDismissDisabled(_ isDisabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "interactiveDismissDisabled"))}
     public func invalidatableContent(_ invalidatable: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "invalidatableContent"))}
-    public func labeledContentStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "labeledContentStyle"))}
+    public func labeledContentStyle<S>(_ style: S) -> some View {
+        var m = _Mod(name: "labeledContentStyle", args: ["style": "\(S.self)"])
+        m.styleBody = { child in
+            guard let st = style as? any LabeledContentStyle else { return child }
+            let kids = _flatten(child.children)
+            let lbl = kids.first ?? child
+            let cnt = kids.count > 1 ? kids[1] : child
+            let cfg = LabeledContentStyleConfiguration(label: LabeledContentStyleConfiguration.Label(lbl), content: LabeledContentStyleConfiguration.Content(cnt))
+            return _renderAny(st.makeBody(configuration: cfg))
+        }
+        return _ModifiedView(self, m)
+    }
     public func labelsHidden() -> some View {return _ModifiedView(self, _Mod(name: "labelsHidden"))}
     public func labelsVisibility(_ visibility: Visibility) -> some View {return _ModifiedView(self, _Mod(name: "labelsVisibility"))}
     public func layerEffect(_ shader: Shader, maxSampleOffset: CGSize, isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "layerEffect"))}

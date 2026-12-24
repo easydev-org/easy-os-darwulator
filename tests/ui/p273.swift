@@ -125,6 +125,65 @@ struct TagLabelStyle: LabelStyle {
     }
 }
 
+struct MyKeyframes: Keyframes {
+    typealias Value = Double
+    typealias Body = MyKeyframes
+    var body: MyKeyframes { return self }
+    func _resolve(into resolved: inout _ResolvedKeyframes<Double>, initialValue: Double, initialVelocity: Double?) {}
+}
+
+struct AnimProbe: View {
+    @State var trigger = 0
+    var body: some View {
+        VStack(spacing: 2) {
+            Text("phase").phaseAnimator([0, 1], trigger: trigger) { content, phase in
+                HStack { content; Text("p\(phase)") }
+            }
+            Text("kf").keyframeAnimator(initialValue: 0.0, repeating: true) { content in
+                HStack { content; Text("k") }
+            } keyframes: { v in
+                MyKeyframes()
+            }
+            Text("K1").keyframeAnimator(initialValue: 1.0, trigger: trigger) { content in
+                HStack { content; Text("k2") }
+            } keyframes: { v in
+                MyKeyframes()
+            }
+        }.frame(width: 180, height: 100)
+    }
+}
+
+struct LabeledContentProbe: View {
+    var body: some View {
+        VStack {
+            LabeledContent("Name", value: "Ada").labeledContentStyle(MyLC())
+            Gauge(value: 0.4, label: { Text("G") }).gaugeStyle(MyGauge())
+            ControlGroup { Text("c1"); Text("c2") }.controlGroupStyle(MyCG())
+            DisclosureGroup("Det") { Text("body") }.disclosureGroupStyle(MyDG())
+        }.frame(width: 180, height: 140)
+    }
+}
+struct MyLC: LabeledContentStyle {
+    func makeBody(configuration: LabeledContentStyleConfiguration) -> some View {
+        VStack { Text("LC"); configuration.label; configuration.content }
+    }
+}
+struct MyGauge: GaugeStyle {
+    func makeBody(configuration: GaugeStyleConfiguration) -> some View {
+        VStack { Text("GAUGE"); configuration.label }
+    }
+}
+struct MyCG: ControlGroupStyle {
+    func makeBody(configuration: ControlGroupStyleConfiguration) -> some View {
+        VStack { Text("CG"); configuration.content; configuration.label }
+    }
+}
+struct MyDG: DisclosureGroupStyle {
+    func makeBody(configuration: DisclosureGroupStyleConfiguration) -> some View {
+        VStack { Text("DG"); configuration.label; configuration.content }
+    }
+}
+
 @main
 struct Main {
     static func main() {
@@ -229,6 +288,14 @@ struct Main {
         let cx8 = rc8.render(SideEffectProbe())
         for x in 0..<240 { for y in 0..<180 { let c = cx8.rasterPixel(x: x, y: y); if c.b > 200 && c.r < 60 && c.g > 90 && c.g < 170 { ring += 1 } } }
         print("side=ringPixels=\(ring > 0) disabledAlpha=\(r7.stats.disabledCount == 1)")
+        let r9 = _SwiftUIRenderer(width: 200, height: 120)
+        _ = r9.render(AnimProbe())
+        let s9 = r9.stats
+        print("anim=phase=\(s9.phaseAnimatorCalls) phases=\(s9.phaseAnimatorPhases) kf=\(s9.keyframeAnimatorCalls) vals=\(s9.keyframeValues)")
+        print("anim=texts=\(s9.texts.joined(separator: ","))")
+        let r10 = _SwiftUIRenderer(width: 200, height: 160)
+        _ = r10.render(LabeledContentProbe())
+        print("cfg=texts=\(r10.stats.texts.joined(separator: ",")) styles=\(r10.stats.styleModifiers)")
         print("P273_TEST_DONE")
     }
 }

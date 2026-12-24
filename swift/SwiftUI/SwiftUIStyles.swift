@@ -3049,10 +3049,18 @@ extension SquareAzimuth {
 extension VolumeViewpointUpdateStrategy {
     public static let supported = VolumeViewpointUpdateStrategy(rawValue: 2)
 }
-public struct PlaceholderContentView<Content: View>: View {
+public struct _VNodeView: View, _SwiftUIViewNode {
+    public let node: _VNode
+    public init(node: _VNode) { self.node = node }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return node }
+}
+public struct PlaceholderContentView<Content: View>: View, _SwiftUIViewNode {
     public let content: Content
+    var _override: _VNode? = nil
     public init(_ content: Content) { self.content = content }
-    public var body: some View { return content }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return _override ?? _renderAny(content) }
 }
 public enum DeveloperToolsSupport {}
 extension TextSelection {
@@ -3431,3 +3439,44 @@ extension PencilSqueezeGestureValue { public var hashValue: Int { return phase.h
 extension TableColumnCustomizationBehavior { public static func == (a: TableColumnCustomizationBehavior, b: TableColumnCustomizationBehavior) -> Bool { return a.rawValue == b.rawValue } }
 extension ScenePhase { public static func < (a: ScenePhase, b: ScenePhase) -> Bool { return a.hashValue < b.hashValue } }
 extension Image { public static func == (a: Image, b: Image) -> Bool { return a.name == b.name } }
+
+public struct Gauge<Label: View, CurrentValueLabel: View>: View, _SwiftUIViewNode {
+    public var value: Double
+    public var label: Label
+    public var currentValueLabel: CurrentValueLabel
+    public init(value: Double, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel) {
+        self.value = value; self.label = label(); self.currentValueLabel = currentValueLabel()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Gauge", props: ["value": "\(value)"])
+        n.add(_renderAny(label)); n.add(_renderAny(currentValueLabel))
+        return n
+    }
+}
+extension Gauge where CurrentValueLabel == EmptyView {
+    public init(value: Double, @ViewBuilder label: () -> Label) {
+        self.value = value; self.label = label(); self.currentValueLabel = EmptyView() as! CurrentValueLabel
+    }
+}
+public struct ControlGroup<Content: View>: View, _SwiftUIViewNode {
+    public var content: Content
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { let n = _VNode(kind: "ControlGroup"); n.add(_renderAny(content)); return n }
+}
+extension LabeledContent where Label == Text, Content == Text {
+    public init(_ titleKey: LocalizedStringKey, value: String) {
+        self.label = Text(titleKey.key); self.content = Text(value)
+    }
+}
+extension LabeledContent where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey.key); self.content = content()
+    }
+}
+extension DisclosureGroup where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.isExpanded = nil; self.content = content(); self.label = Text(titleKey.key)
+    }
+}

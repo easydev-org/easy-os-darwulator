@@ -7636,6 +7636,10 @@
    "subscript(index) -> Subview",
    "subscript(bounds) -> ForEachSubviewCollection"
   ],
+  "Gauge": [
+   "struct Gauge<Label, CurrentValueLabel, BoundsLabel, MarkedValueLabels>",
+   "struct Gauge<Label, CurrentValueLabel>"
+  ],
   "GridItem.alignment": [
    "var alignment: Alignment?",
    "var alignment: GridItem.Alignment"
@@ -8478,10 +8482,6 @@
    "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<ContainerRelativeShape>"
   ],
-  "CubicKeyframe": [
-   "struct CubicKeyframe<Value>",
-   "struct CubicKeyframe"
-  ],
   "Edge.Set.init(_:)": [
    "init<S>(sequence: S)",
    "init(_)"
@@ -8594,10 +8594,6 @@
    "struct KeyframeAnimator<Value, KeyframePath, Content>",
    "struct KeyframeAnimator<Value, Content>"
   ],
-  "KeyframeTrack": [
-   "struct KeyframeTrack<Root, Value, Content>",
-   "struct KeyframeTrack<Root, Value>"
-  ],
   "KeyframeTrackContentBuilder.buildArray(_:)": [
    "static func buildArray(_) -> some",
    "static func buildArray(_) -> _ArrayKeyframeTrackContent<Value>"
@@ -8665,10 +8661,6 @@
   "LinearGradient.linearGradient(_:startPoint:endPoint:)": [
    "static func linearGradient(_, startPoint, endPoint) -> some",
    "static func linearGradient(_, startPoint, endPoint) -> LinearGradient"
-  ],
-  "LinearKeyframe": [
-   "struct LinearKeyframe<Value>",
-   "struct LinearKeyframe"
   ],
   "MatchedGeometryProperties.RawValue": [
    "typealias RawValue = UInt32",
@@ -8869,10 +8861,6 @@
   "ShapeStyle.resolve(in:)": [
    "func resolve(in) -> ShapeStyle.Resolved",
    "func resolve(in) -> Never"
-  ],
-  "SpringKeyframe": [
-   "struct SpringKeyframe<Value>",
-   "struct SpringKeyframe"
   ],
   "SymbolRenderingMode": [
    "struct SymbolRenderingMode",

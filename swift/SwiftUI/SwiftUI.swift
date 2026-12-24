@@ -213,6 +213,11 @@ public struct _Mod {
     public var scrollPositionValue: ScrollPosition? = nil
     public var focusedOn: Bool? = nil
     public var disabledOn: Bool? = nil
+    // P27.3u: phase/keyframe animator closures
+    public var phaseContent: ((_VNode, Int) -> _VNode)? = nil
+    public var phaseCount: Int = 0
+    public var keyframeContent: ((_VNode) -> _VNode)? = nil
+    public var keyframeValue: String = ""
 }
 
 // A concrete render node produced from a View.
@@ -3906,6 +3911,10 @@ public struct _RenderStats {
     public var scrollOffsets: [String] = []
     public var toolbarBackgrounds = 0
     public var presentationBackgrounds = 0
+    public var phaseAnimatorCalls = 0
+    public var phaseAnimatorPhases: [Int] = []
+    public var keyframeAnimatorCalls = 0
+    public var keyframeValues: [String] = []
 }
 
 struct _Env {
@@ -4440,6 +4449,14 @@ public final class _SwiftUIRenderer {
         case "environment":
             if let set = m.keyPathSet { set(&cenv.envValues) }
             return _measure(child, proposed: proposed, env: cenv)
+        case "phaseAnimator", "keyframeAnimator":
+            if m.name == "phaseAnimator", let pc = m.phaseContent {
+                return _measure(pc(child, max(0, m.phaseCount - 1)), proposed: proposed, env: env)
+            }
+            if m.name == "keyframeAnimator", let kc = m.keyframeContent {
+                return _measure(kc(child), proposed: proposed, env: env)
+            }
+            return _measure(child, proposed: proposed, env: env)
         case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "italic", "underline", "aspectRatio", "fixedSize", "layoutPriority", "rowInsets", "rowSeparator", "scaledToFit", "scaledToFill", "textAlign", "keyboard", "mask", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
             return _measure(child, proposed: proposed, env: cenv)
         case "background.view", "overlay.view":
@@ -5704,6 +5721,34 @@ public final class _SwiftUIRenderer {
                 return true
             }
             return false
+        case "phaseAnimator":
+            stats.phaseAnimatorCalls += 1
+            if let pc = m.phaseContent {
+                // Evaluate all phases in sequence; the last (final) phase is drawn.
+                var last: _VNode = child
+                for i in 0..<max(1, m.phaseCount) {
+                    last = pc(child, i)
+                    stats.phaseAnimatorPhases.append(i)
+                }
+                n.childRects = [rect]
+                _draw(last, rect: rect, env: env, ctx: ctx)
+                return true
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "keyframeAnimator":
+            stats.keyframeAnimatorCalls += 1
+            stats.keyframeValues.append(m.keyframeValue)
+            if let kc = m.keyframeContent {
+                let kf = kc(child)
+                n.childRects = [rect]
+                _draw(kf, rect: rect, env: env, ctx: ctx)
+                return true
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
         case "zIndex":
             stats.zIndices.append(m.zIndexValue)
             n.childRects = [rect]

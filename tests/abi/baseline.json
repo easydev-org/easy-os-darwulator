@@ -64183,6 +64183,41 @@
     "init(replacing:content:)"
    ]
   },
+  "s:7SwiftUI12ControlGroupV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ControlGroup<Content> where Content : View",
+   "title": [
+    "ControlGroup"
+   ]
+  },
+  "s:7SwiftUI12ControlGroupV4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "ControlGroup",
+    "body"
+   ]
+  },
+  "s:7SwiftUI12ControlGroupV7contentACyxGxyXE_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content)",
+   "title": [
+    "ControlGroup",
+    "init(content:)"
+   ]
+  },
+  "s:7SwiftUI12ControlGroupV7contentxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var content: Content",
+   "title": [
+    "ControlGroup",
+    "content"
+   ]
+  },
   "s:7SwiftUI12DisplayProxyV": {
    "access": "public",
    "kind": "swift.struct",
@@ -66438,15 +66473,51 @@
   "s:7SwiftUI13CubicKeyframeV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct CubicKeyframe",
+   "sig": "struct CubicKeyframe<Value> where Value : Animatable",
    "title": [
     "CubicKeyframe"
    ]
   },
-  "s:7SwiftUI13CubicKeyframeV_8durationACSd_Sdtcfc": {
+  "s:7SwiftUI13CubicKeyframeV4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = CubicKeyframe<Value>",
+   "title": [
+    "CubicKeyframe",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI13CubicKeyframeV4bodyACyxGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: CubicKeyframe<Value> { get }",
+   "title": [
+    "CubicKeyframe",
+    "body"
+   ]
+  },
+  "s:7SwiftUI13CubicKeyframeV7toValuexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toValue: Value",
+   "title": [
+    "CubicKeyframe",
+    "toValue"
+   ]
+  },
+  "s:7SwiftUI13CubicKeyframeV8durationSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var duration: Double",
+   "title": [
+    "CubicKeyframe",
+    "duration"
+   ]
+  },
+  "s:7SwiftUI13CubicKeyframeV_8durationACyxGx_Sdtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ value: Double, duration: Double)",
+   "sig": "init(_ value: Value, duration: Double)",
    "title": [
     "CubicKeyframe",
     "init(_:duration:)"
@@ -66898,15 +66969,15 @@
   "s:7SwiftUI13KeyframeTrackV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct KeyframeTrack<Root, Value>",
+   "sig": "struct KeyframeTrack<Root, Value, Content> where Value == Content.Value, Content : KeyframeTrackContent",
    "title": [
     "KeyframeTrack"
    ]
   },
-  "s:7SwiftUI13KeyframeTrackVyACyxq_Gs10AnyKeyPathC_SayypGtcfc": {
+  "s:7SwiftUI13KeyframeTrackVyACyxq_q0_Gs7KeyPathCyxq_G_q0_tcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ keyPath: AnyKeyPath, _ keyframes: [Any])",
+   "sig": "init(_ keyPath: KeyPath<Root, Value>, _ content: Content)",
    "title": [
     "KeyframeTrack",
     "init(_:_:)"
@@ -68696,6 +68767,15 @@
     "content"
    ]
   },
+  "s:7SwiftUI14LabeledContentVA2A4TextVRszAERs_rlE_5valueACyA2EGAA18LocalizedStringKeyV_SStcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, value: String)",
+   "title": [
+    "LabeledContent",
+    "init(_:value:)"
+   ]
+  },
   "s:7SwiftUI14LabeledContentVA2A4TextVRszAERs_rlE_5valueACyA2EGSS_SStcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -68703,6 +68783,15 @@
    "title": [
     "LabeledContent",
     "init(_:value:)"
+   ]
+  },
+  "s:7SwiftUI14LabeledContentVA2A4TextVRszrlE_7contentACyAEq_GAA18LocalizedStringKeyV_q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
+   "title": [
+    "LabeledContent",
+    "init(_:content:)"
    ]
   },
   "s:7SwiftUI14LabeledContentVA2A4TextVRszrlE_7contentACyAEq_GSS_q_yXEtcfc": {
@@ -68984,15 +69073,51 @@
   "s:7SwiftUI14LinearKeyframeV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct LinearKeyframe",
+   "sig": "struct LinearKeyframe<Value> where Value : Animatable",
    "title": [
     "LinearKeyframe"
    ]
   },
-  "s:7SwiftUI14LinearKeyframeV_8durationACSd_Sdtcfc": {
+  "s:7SwiftUI14LinearKeyframeV4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = LinearKeyframe<Value>",
+   "title": [
+    "LinearKeyframe",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI14LinearKeyframeV4bodyACyxGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: LinearKeyframe<Value> { get }",
+   "title": [
+    "LinearKeyframe",
+    "body"
+   ]
+  },
+  "s:7SwiftUI14LinearKeyframeV7toValuexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toValue: Value",
+   "title": [
+    "LinearKeyframe",
+    "toValue"
+   ]
+  },
+  "s:7SwiftUI14LinearKeyframeV8durationSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var duration: Double",
+   "title": [
+    "LinearKeyframe",
+    "duration"
+   ]
+  },
+  "s:7SwiftUI14LinearKeyframeV_8durationACyxGx_Sdtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ value: Double, duration: Double)",
+   "sig": "init(_ value: Value, duration: Double)",
    "title": [
     "LinearKeyframe",
     "init(_:duration:)"
@@ -69866,18 +69991,54 @@
   "s:7SwiftUI14SpringKeyframeV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct SpringKeyframe",
+   "sig": "struct SpringKeyframe<Value> where Value : Animatable",
    "title": [
     "SpringKeyframe"
    ]
   },
-  "s:7SwiftUI14SpringKeyframeV_8durationACSd_Sdtcfc": {
+  "s:7SwiftUI14SpringKeyframeV4Bodya": {
    "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ value: Double, duration: Double)",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = SpringKeyframe<Value>",
    "title": [
     "SpringKeyframe",
-    "init(_:duration:)"
+    "Body"
+   ]
+  },
+  "s:7SwiftUI14SpringKeyframeV4bodyACyxGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: SpringKeyframe<Value> { get }",
+   "title": [
+    "SpringKeyframe",
+    "body"
+   ]
+  },
+  "s:7SwiftUI14SpringKeyframeV7toValuexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var toValue: Value",
+   "title": [
+    "SpringKeyframe",
+    "toValue"
+   ]
+  },
+  "s:7SwiftUI14SpringKeyframeV8durationSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var duration: Double",
+   "title": [
+    "SpringKeyframe",
+    "duration"
+   ]
+  },
+  "s:7SwiftUI14SpringKeyframeV_8duration6springACyxGx_SdAA0C0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ value: Value, duration: Double, spring: Spring = Spring())",
+   "title": [
+    "SpringKeyframe",
+    "init(_:duration:spring:)"
    ]
   },
   "s:7SwiftUI14SubmitTriggersV": {
@@ -70856,6 +71017,15 @@
    "title": [
     "DisclosureGroup",
     "init(_:isExpanded:content:)"
+   ]
+  },
+  "s:7SwiftUI15DisclosureGroupVA2A4TextVRszrlE_7contentACyAEq_GAA18LocalizedStringKeyV_q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
+   "title": [
+    "DisclosureGroup",
+    "init(_:content:)"
    ]
   },
   "s:7SwiftUI15DismissBehaviorV": {
@@ -85273,10 +85443,10 @@
     "PlaceholderContentView"
    ]
   },
-  "s:7SwiftUI22PlaceholderContentViewV4bodyQrvp": {
+  "s:7SwiftUI22PlaceholderContentViewV4bodys5NeverOvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var body: some View { get }",
+   "sig": "var body: Never { get }",
    "title": [
     "PlaceholderContentView",
     "body"
@@ -102900,6 +103070,68 @@
    "title": [
     "Color",
     "init(_:)"
+   ]
+  },
+  "s:7SwiftUI5GaugeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Gauge<Label, CurrentValueLabel> where Label : View, CurrentValueLabel : View",
+   "title": [
+    "Gauge"
+   ]
+  },
+  "s:7SwiftUI5GaugeV17currentValueLabelq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var currentValueLabel: CurrentValueLabel",
+   "title": [
+    "Gauge",
+    "currentValueLabel"
+   ]
+  },
+  "s:7SwiftUI5GaugeV4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "Gauge",
+    "body"
+   ]
+  },
+  "s:7SwiftUI5GaugeV5labelxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var label: Label",
+   "title": [
+    "Gauge",
+    "label"
+   ]
+  },
+  "s:7SwiftUI5GaugeV5value5label17currentValueLabelACyxq_GSd_xyXEq_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(value: Double, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel)",
+   "title": [
+    "Gauge",
+    "init(value:label:currentValueLabel:)"
+   ]
+  },
+  "s:7SwiftUI5GaugeV5valueSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: Double",
+   "title": [
+    "Gauge",
+    "value"
+   ]
+  },
+  "s:7SwiftUI5GaugeVA2A9EmptyViewVRs_rlE5value5labelACyxAEGSd_xyXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(value: Double, @ViewBuilder label: () -> Label)",
+   "title": [
+    "Gauge",
+    "init(value:label:)"
    ]
   },
   "s:7SwiftUI5GroupV": {
