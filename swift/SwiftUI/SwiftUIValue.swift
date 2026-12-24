@@ -1598,6 +1598,7 @@ public struct SubmitTriggers: OptionSet, Sendable {
     public init(rawValue: Int) { self.rawValue = rawValue }
     public static let text = SubmitTriggers(rawValue: 1 << 0)
     public static let search = SubmitTriggers(rawValue: 1 << 1)
+    public typealias RawValue = Int
 }
 
 public enum EditMode: Hashable, Sendable {
@@ -1606,8 +1607,8 @@ public enum EditMode: Hashable, Sendable {
 
 
 public struct GestureMask: OptionSet, Sendable {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
     public static let none = GestureMask(rawValue: 0)
     public static let gesture = GestureMask(rawValue: 1 << 0)
     public static let subviews = GestureMask(rawValue: 1 << 1)

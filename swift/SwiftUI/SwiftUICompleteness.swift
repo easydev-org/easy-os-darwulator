@@ -37,6 +37,12 @@ extension PointerStyle {
 }
 
 extension Text {
+    public func bold(_ isActive: Bool = true) -> Text { return isActive ? self.bold() : self }
+    public func fontDesign(_ design: Font.Design?) -> Text { return self }
+    public func fontWidth(_ width: Font.Width?) -> Text { return self }
+    public func monospaced(_ isActive: Bool = true) -> Text { return self }
+    public func monospacedDigit() -> Text { return self }
+    public func baselineOffset(_ offset: CGFloat) -> Text { return self }
     public func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> Text { return self }
     public func accessibilityTextContentType(_ contentType: AccessibilityTextContentType) -> Text { return self }
     public func textScale(_ scale: Text.Scale, isEnabled: Bool = true) -> Text { return self }

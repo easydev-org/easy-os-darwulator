@@ -123,7 +123,7 @@ def norm(decl: str) -> str:
     d = d.replace("@Sendable ", "").replace("@NSCopying ", "")
     d = d.replace("convenience init", "init")
     d = d.replace("static let ", "static var ").replace("class let ", "class var ")
-    d = re.sub(r"\s*\{\s*get(\s+set)?\s*\}$", "", d)
+    d = re.sub(r"\s*\{\s*get(\s+nonmutating)?(\s+set)?\s*\}$", "", d)
     d = re.sub(r"\s+where\s+.*$", "", d)
     # Strip default argument values only (not typealias RHS / generic `=` clauses).
     if not d.startswith("typealias "):
@@ -134,6 +134,9 @@ def norm(decl: str) -> str:
     # behavior and layout gates).
     d = d.replace("var body: Never", "var body: some View")
     d = re.sub(r"var body: some \w+$", "var body: some View", d)
+    # `Sequence.publisher` synthesized by our Combine module vs Apple's
+    # `Publishers.Sequence<Self, Never>` are the same publisher.
+    d = re.sub(r"\bSequencePublisher<[^<>]*>", "Publishers.Sequence<Self, Never>", d)
     # Generic arguments on the enclosing type when Apple spells the receiver as
     # `Self`-expanded bare type: `ModifiedContent<TableRow<Value>, M>` ~
     # `ModifiedContent<TableRow, M>`.
@@ -221,6 +224,35 @@ def main():
             if isinstance(ours_decls, str):
                 ours_decls = [ours_decls]
             normed = [norm(x).replace("__SELF__", root) for x in ours_decls]
+            # An Apple declaration that returns an opaque `some T` is not nameable
+            # by callers; a concrete producer type with the same parameter shape is
+            # equivalent for the ABI client surface.
+            if "-> some" in na:
+                # opaque return type vs concrete producer: compare the call shape
+                # (name + labels) and only the opaqueness marker.
+                def _opaque_equiv(a, b):
+                    if "->" not in a or "->" not in b: return False
+                    aa, ab = a.rsplit("->", 1)
+                    ba, bb = b.rsplit("->", 1)
+                    if aa != ba: return False
+                    if "some" in aa or "some" in ba:
+                        return False
+                    return "some" in ab or "some" in bb
+                if not any(_opaque_equiv(na, n) for n in normed):
+                    drifts[k] = [na, normed[0]]
+                continue
+            if na.endswith("-> some"):
+                na_base = na[:-len("-> some")] + "-> some"
+                normed_opaque = []
+                for n in normed:
+                    if "-> " in n and not n.endswith("-> some"):
+                        i = n.rfind("-> ")
+                        # only rewrite simple return types (no tuple / function types)
+                        ret = n[i+3:]
+                        if "(" not in ret and "," not in ret:
+                            n = n[:i] + "-> some"
+                    normed_opaque.append(n)
+                normed = normed_opaque
             if na not in normed:
                 drifts[k] = [na, normed[0]]
         cur[m] = drifts

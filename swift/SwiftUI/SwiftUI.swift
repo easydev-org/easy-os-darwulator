@@ -1008,12 +1008,12 @@ public struct ObservedObject<ObjectType: ObservableObject> {
     public init(initialValue: ObjectType) { self.obj = initialValue }
     public var wrappedValue: ObjectType { return obj }
     public var projectedValue: Wrapper { return Wrapper(obj: obj) }
-    public struct Wrapper {
+    @dynamicMemberLookup public struct Wrapper {
         let obj: ObjectType
-        public subscript<Value>(dynamicMember keyPath: ReferenceWritableKeyPath<ObjectType, Value>) -> Binding<Value> {
+        public subscript<Subject>(dynamicMember keyPath: ReferenceWritableKeyPath<ObjectType, Subject>) -> Binding<Subject> {
             return Binding(get: { self.obj[keyPath: keyPath] }, set: { self.obj[keyPath: keyPath] = $0 })
         }
-        public subscript<Value>(dynamicMember keyPath: ReferenceWritableKeyPath<ObjectType, Value?>) -> Binding<Value?> {
+        public subscript<Subject>(dynamicMember keyPath: ReferenceWritableKeyPath<ObjectType, Subject?>) -> Binding<Subject?> {
             return Binding(get: { self.obj[keyPath: keyPath] }, set: { self.obj[keyPath: keyPath] = $0 })
         }
     }
@@ -1671,7 +1671,7 @@ func _swCos(_ x: CGFloat) -> CGFloat {
 }
 func _swSin(_ x: CGFloat) -> CGFloat { return _swCos(x - 1.5707963267948966) }
 
-public protocol ShapeStyle {
+public protocol ShapeStyle: Sendable {
     associatedtype Resolved: ShapeStyle = Never
     func _apply(to shape: inout _ShapeStyle_Shape)
     static func _apply(to type: inout _ShapeStyle_ShapeType)
@@ -1696,7 +1696,7 @@ extension RadialGradient: ShapeStyle {}
 extension AngularGradient: ShapeStyle {}
 extension Gradient: ShapeStyle {}
 
-public protocol Shape: View, Animatable {
+public protocol Shape: View, Animatable, Sendable {
     func path(in rect: CGRect) -> Path
     static var role: ShapeRole { get }
     var layoutDirectionBehavior: LayoutDirectionBehavior { get }
@@ -2416,7 +2416,7 @@ public struct ScrollView<Content: View>: View, _SwiftUIViewNode {
     }
 }
 
-public struct List<Content: View, SelectionValue: Hashable>: View, _SwiftUIViewNode {
+public struct List<SelectionValue: Hashable, Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var style: Int
     public var selection: Binding<SelectionValue?>?
@@ -2426,8 +2426,8 @@ public struct List<Content: View, SelectionValue: Hashable>: View, _SwiftUIViewN
         n.add(_renderAny(content))
         return n
     }
-    public func listStyle(_ s: Int) -> List<Content, SelectionValue> { var c = self; c.style = s; return c }
-    public func listRowSeparator(_ visible: Bool) -> List<Content, SelectionValue> { return self }
+    public func listStyle(_ s: Int) -> List<SelectionValue, Content> { var c = self; c.style = s; return c }
+    public func listRowSeparator(_ visible: Bool) -> List<SelectionValue, Content> { return self }
 }
 extension List where SelectionValue == Never {
     public init(@ViewBuilder content: () -> Content) {
@@ -2874,25 +2874,49 @@ extension Toggle where Label == Text {
     public init(_ title: String, isOn: Binding<Bool>) { self.binding = isOn; self.label = Text(title) }
 }
 
-public struct Slider: View, _SwiftUIViewNode {
-    private var value: Binding<Double>
+public struct Slider<Label: View, ValueLabel: View>: View, _SwiftUIViewNode {
+    fileprivate var value: Binding<Double>
     public var bounds: ClosedRange<Double>
     public var step: Double?
-    public var label: String
-    public init(value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1, step: Double? = nil) {
-        self.value = value; self.bounds = bounds; self.step = step; self.label = ""
+    public var label: Label
+    public var minimumValueLabel: ValueLabel?
+    public var maximumValueLabel: ValueLabel?
+    public init(value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1, step: Double? = nil, @ViewBuilder label: () -> Label, @ViewBuilder minimumValueLabel: () -> ValueLabel, @ViewBuilder maximumValueLabel: () -> ValueLabel) {
+        self.value = value; self.bounds = bounds; self.step = step; self.label = label()
+        self.minimumValueLabel = minimumValueLabel(); self.maximumValueLabel = maximumValueLabel()
     }
-    public init(value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1, step: Double? = nil, label: () -> Text) {
-        self.value = value; self.bounds = bounds; self.step = step; self.label = label().content
-    }
-    public init(_ title: String, value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1) {
-        self.value = value; self.bounds = bounds; self.step = nil; self.label = title
+    public init(value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1, step: Double? = nil, @ViewBuilder label: () -> Label) where ValueLabel == EmptyView {
+        self.value = value; self.bounds = bounds; self.step = step; self.label = label()
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "Slider", props: ["value": "\(value.wrappedValue)", "min": "\(bounds.lowerBound)", "max": "\(bounds.upperBound)", "label": label])
+        let n = _VNode(kind: "Slider", props: ["value": "\(value.wrappedValue)", "min": "\(bounds.lowerBound)", "max": "\(bounds.upperBound)", "label": _labelText(_renderAny(label))])
         n.setDouble = { v in self.value.wrappedValue = v }
+        n.add(_renderAny(label))
         return n
+    }
+}
+extension Slider where Label == EmptyView, ValueLabel == EmptyView {
+    public init(value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1, step: Double? = nil) {
+        self.value = value; self.bounds = bounds; self.step = step; self.label = EmptyView() as! Label
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil
+    }
+    public init<V: BinaryFloatingPoint>(value: Binding<V>, in bounds: ClosedRange<V> = 0...1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V.Stride: BinaryFloatingPoint {
+        self.value = Binding(get: { Double(value.wrappedValue) }, set: { value.wrappedValue = V($0) })
+        self.bounds = Double(bounds.lowerBound)...Double(bounds.upperBound); self.step = nil
+        self.label = EmptyView() as! Label; self.minimumValueLabel = nil; self.maximumValueLabel = nil
+        _ = onEditingChanged
+    }
+}
+extension Slider where Label == Text, ValueLabel == EmptyView {
+    public init(_ titleKey: LocalizedStringKey, value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1) {
+        self.value = value; self.bounds = bounds; self.step = nil; self.label = Text(titleKey)
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, value: Binding<Double>, in bounds: ClosedRange<Double> = 0...1) {
+        self.value = value; self.bounds = bounds; self.step = nil; self.label = Text(title)
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil
     }
 }
 
@@ -2985,15 +3009,26 @@ extension TextField where Label == Text {
     }
 }
 
-public struct SecureField: View, _SwiftUIViewNode {
-    private var text: Binding<String>
-    public var title: String
-    public init(_ titleKey: String, text: Binding<String>) { self.title = titleKey; self.text = text }
+public struct SecureField<Label: View>: View, _SwiftUIViewNode {
+    fileprivate var text: Binding<String>
+    public var label: Label
+    public var onCommit: (() -> Void)?
+    public init(text: Binding<String>, @ViewBuilder label: () -> Label) {
+        self.text = text; self.label = label(); self.onCommit = nil
+    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "SecureField", props: ["title": title, "text": text.wrappedValue])
+        let n = _VNode(kind: "SecureField", props: ["title": _labelText(_renderAny(label)), "text": text.wrappedValue])
         n.setString = { s in self.text.wrappedValue = s }
         return n
+    }
+}
+extension SecureField where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, onCommit: @escaping () -> Void = {}) {
+        self.text = text; self.label = Text(titleKey); self.onCommit = onCommit
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, text: Binding<String>, onCommit: @escaping () -> Void = {}) {
+        self.text = text; self.label = Text(title); self.onCommit = onCommit
     }
 }
 
@@ -3161,24 +3196,46 @@ public struct Form<Content: View>: View, _SwiftUIViewNode {
     }
 }
 
-public struct ColorPicker: View, _SwiftUIViewNode {
+public struct ColorPicker<Label: View>: View, _SwiftUIViewNode {
     private var selection: Binding<Color>
-    public var title: String
-    public init(_ titleKey: String, selection: Binding<Color>, supportsOpacity: Bool = true) {
-        self.title = titleKey; self.selection = selection
+    public var label: Label
+    public var supportsOpacity: Bool
+    public init(selection: Binding<Color>, supportsOpacity: Bool = true, @ViewBuilder label: () -> Label) {
+        self.selection = selection; self.supportsOpacity = supportsOpacity; self.label = label()
+    }
+    public init(selection: Binding<CGColor>, supportsOpacity: Bool = true, @ViewBuilder label: () -> Label) {
+        let cg = selection.wrappedValue
+        let comps = cg.components
+        let col = Color(red: Double(comps.count > 0 ? comps[0] : 0), green: Double(comps.count > 1 ? comps[1] : 0), blue: Double(comps.count > 2 ? comps[2] : 0), opacity: Double(comps.count > 3 ? comps[3] : 1))
+        self.selection = Binding.constant(col); self.supportsOpacity = supportsOpacity; self.label = label()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "ColorPicker", props: ["title": title, "hex": selection.wrappedValue.hexString])
+        let n = _VNode(kind: "ColorPicker", props: ["title": _labelText(_renderAny(label)), "hex": selection.wrappedValue.hexString])
+        n.add(_renderAny(label))
         return n
     }
 }
+extension ColorPicker where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, selection: Binding<Color>, supportsOpacity: Bool = true) {
+        self.selection = selection; self.supportsOpacity = supportsOpacity; self.label = Text(titleKey)
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, selection: Binding<Color>, supportsOpacity: Bool = true) {
+        self.selection = selection; self.supportsOpacity = supportsOpacity; self.label = Text(title)
+    }
+}
 
-public struct NavigationStack<Content: View>: View, _SwiftUIViewNode {
-    public var content: Content
+public struct NavigationStack<Data, Root: View>: View, _SwiftUIViewNode {
+    public var content: Root
     public var path: Binding<[String]>?
-    public init(@ViewBuilder content: () -> Content) { self.content = content(); self.path = nil }
-    public init(path: Binding<[String]>, @ViewBuilder content: () -> Content) { self.content = content(); self.path = path }
+    public init(@ViewBuilder root: () -> Root) where Data == NavigationPath { self.content = root(); self.path = nil }
+    public init(path: Binding<NavigationPath>, @ViewBuilder root: () -> Root) where Data == NavigationPath {
+        self.content = root()
+        self.path = Binding(get: { [] }, set: { _ in })
+    }
+    public init(path: Binding<[String]>, @ViewBuilder root: () -> Root) where Data == [String] {
+        self.content = root(); self.path = path
+    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "NavigationStack")
@@ -3222,17 +3279,21 @@ extension NavigationLink where Destination == EmptyView, Label == Text {
     }
 }
 
-public struct NavigationSplitView<Sidebar: View, Detail: View>: View, _SwiftUIViewNode {
+public struct NavigationSplitView<Sidebar: View, Content: View, Detail: View>: View, _SwiftUIViewNode {
     public var sidebar: Sidebar
+    public var content: Content
     public var detail: Detail
     public var columnVisibility: String
-    public init(columnVisibility: String = "all", @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder detail: () -> Detail) {
-        self.sidebar = sidebar(); self.detail = detail(); self.columnVisibility = columnVisibility
+    public init(columnVisibility: String = "all", @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content, @ViewBuilder detail: () -> Detail) {
+        self.sidebar = sidebar(); self.content = content(); self.detail = detail(); self.columnVisibility = columnVisibility
+    }
+    public init(@ViewBuilder sidebar: () -> Sidebar, @ViewBuilder detail: () -> Detail) where Content == EmptyView {
+        self.sidebar = sidebar(); self.content = EmptyView() as! Content; self.detail = detail(); self.columnVisibility = "all"
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "NavigationSplitView", props: ["visibility": columnVisibility])
-        n.add(_renderAny(sidebar)); n.add(_renderAny(detail))
+        n.add(_renderAny(sidebar)); n.add(_renderAny(content)); n.add(_renderAny(detail))
         return n
     }
 }
@@ -3252,20 +3313,36 @@ public struct NavigationView<Content: View>: View, _SwiftUIViewNode {
     func _makeNode() -> _VNode { let n = _VNode(kind: "NavigationView"); n.add(_renderAny(content)); return n }
 }
 
-public struct TabView<Content: View>: View, _SwiftUIViewNode {
+public struct TabView<SelectionValue: Hashable, Content: View>: View, _SwiftUIViewNode {
     public var content: Content
-    public var selection: Binding<Int>?
+    public var selection: Binding<SelectionValue?>?
+    public var intSelection: Binding<Int>?
     public var stringSelection: Binding<String>?
-    public init(@ViewBuilder content: () -> Content) { self.content = content(); self.selection = nil; self.stringSelection = nil }
-    public init(selection: Binding<Int>, @ViewBuilder content: () -> Content) { self.content = content(); self.selection = selection; self.stringSelection = nil }
-    public init(selection: Binding<String>, @ViewBuilder content: () -> Content) { self.content = content(); self.selection = nil; self.stringSelection = selection }
+    public init(selection: Binding<SelectionValue?>?, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.selection = selection
+        self.intSelection = selection as? Binding<Int>
+        self.stringSelection = selection as? Binding<String>
+    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "TabView")
-        n.tabSelection = selection
-        if let ss = stringSelection { n.props["selectedValue"] = ss.wrappedValue }
+        n.tabSelection = intSelection
+        if let s = selection { n.props["selectedValue"] = "\(s.wrappedValue)" }
         n.add(_renderAny(content))
         return n
+    }
+}
+extension TabView where SelectionValue == Never {
+    public init(@ViewBuilder content: () -> Content) {
+        self.content = content(); self.selection = nil; self.intSelection = nil; self.stringSelection = nil
+    }
+}
+extension TabView {
+    public init(selection: Binding<Int>, @ViewBuilder content: () -> Content) where SelectionValue == Int {
+        self.content = content(); self.selection = nil; self.intSelection = selection; self.stringSelection = nil
+    }
+    public init(selection: Binding<String>, @ViewBuilder content: () -> Content) where SelectionValue == String {
+        self.content = content(); self.selection = nil; self.intSelection = nil; self.stringSelection = selection
     }
 }
 
@@ -3811,14 +3888,34 @@ public struct Settings<Content: View>: Scene {
     }
 }
 
-public struct MenuBarExtra<Content: View>: Scene {
+public struct MenuBarExtra<Label: View, Content: View>: Scene {
     public var content: () -> Content
-    public var title: String
-    public init(_ title: String, @ViewBuilder content: @escaping () -> Content) { self.title = title; self.content = content }
+    public var label: Label
+    public var isInserted: Binding<Bool>?
+    public init(isInserted: Binding<Bool>, @ViewBuilder content: @escaping () -> Content, @ViewBuilder label: () -> Label) {
+        self.isInserted = isInserted; self.content = content; self.label = label()
+    }
+    public init(@ViewBuilder content: @escaping () -> Content, @ViewBuilder label: () -> Label) {
+        self.isInserted = nil; self.content = content; self.label = label()
+    }
+    public var title: String { return _labelText(_renderAny(label)) }
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "MenuBarExtra")
         n.title = title; n.rootBuilder = { _renderAny(self.content()) }
         return n
+    }
+}
+extension MenuBarExtra where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping () -> Content) {
+        self.isInserted = nil; self.content = content; self.label = Text(titleKey)
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: @escaping () -> Content) {
+        self.isInserted = nil; self.content = content; self.label = Text(title)
+    }
+}
+extension MenuBarExtra where Label == SwiftUI.Label<Text, Image> {
+    public init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: @escaping () -> Content) {
+        self.isInserted = nil; self.content = content; self.label = Label(title: { Text(titleKey) }, icon: { Image(systemName: systemImage) })
     }
 }
 

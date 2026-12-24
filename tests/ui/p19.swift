@@ -133,7 +133,7 @@ struct DisclosureProbe: View {
 struct OutlineProbe: View {
     struct Node: Identifiable { let id: String; let kids: [Node]? }
     var body: some View {
-        OutlineGroup<[Node], String, Text>([
+        OutlineGroup<[Node], String, Text, Text, OutlineSubgroupChildren>([
             Node(id: "A", kids: [Node(id: "A1", kids: nil), Node(id: "A2", kids: nil)]),
             Node(id: "B", kids: nil),
         ], children: \.kids) { n in
@@ -170,7 +170,7 @@ struct TableProbe: View {
     struct Row: Identifiable { let id: Int; let name: String }
     var body: some View {
         Table([Row(id: 1, name: "a"), Row(id: 2, name: "b")]) {
-            TableColumn<Row, Text>("Name", value: \.name)
+            TableColumn<Row, Never, Text, Text>("Name", value: \.name)
         }
     }
 }

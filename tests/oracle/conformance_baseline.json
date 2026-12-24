@@ -7348,61 +7348,13 @@
    "func body(content) -> AccessibilityAttachmentModifier.Body",
    "func body(content) -> Never"
   ],
-  "AccessibilityDirectTouchOptions.RawValue": [
-   "typealias RawValue = UInt",
-   "typealias RawValue = Int"
-  ],
-  "AccessibilityDirectTouchOptions.rawValue": [
-   "var rawValue: AccessibilityDirectTouchOptions.RawValue",
-   "var rawValue: Int"
-  ],
   "AccessibilityRotorContent.body": [
    "@AccessibilityRotorContentBuilder var body: AccessibilityRotorContent.Body",
    "var body: AccessibilityRotorContent.Body"
   ],
-  "AccessibilityRotorContentBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some",
-   "static func buildBlock(_) -> Content"
-  ],
-  "AccessibilityRotorContentBuilder.buildIf(_:)": [
-   "static func buildIf(_) -> some",
-   "static func buildIf(_) -> Content?"
-  ],
-  "AccessibilityZoomGestureAction.location": [
-   "var location: UnitPoint",
-   "var location: CGPoint"
-  ],
-  "AccessoryBarActionButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> AccessoryBarActionButtonStyle.Body"
-  ],
-  "AccessoryBarButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> AccessoryBarButtonStyle.Body"
-  ],
-  "AnimationTimelineSchedule.entries(from:mode:)": [
-   "func entries(from, mode) -> AnimationTimelineSchedule.Entries",
-   "func entries(from, mode) -> [Date]"
-  ],
   "AutomaticTextEditorStyle.makeBody(configuration:)": [
    "func makeBody(configuration) -> AutomaticTextEditorStyle.Body",
    "func makeBody(configuration) -> some"
-  ],
-  "BorderedButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> BorderedButtonStyle.Body"
-  ],
-  "BorderedProminentButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> BorderedProminentButtonStyle.Body"
-  ],
-  "BorderlessButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> BorderlessButtonStyle.Body"
-  ],
-  "ColorPicker": [
-   "struct ColorPicker<Label>",
-   "struct ColorPicker"
   ],
   "CommandGroup": [
    "struct CommandGroup<Content>",
@@ -7424,25 +7376,9 @@
    "static func buildBlock(_) -> C",
    "static func buildBlock(_) -> Content"
   ],
-  "CommandsBuilder.buildBlock(_:_:)": [
-   "static func buildBlock(_, _) -> some",
-   "static func buildBlock(_, _) -> _TupleScene<(C0, C1)>"
-  ],
   "ContainerValues.subscript(_:)": [
    "subscript<Key>(key: Key.Type) -> Key.Value",
    "subscript<Key>(key: Key.Type) -> Key.Value?"
-  ],
-  "DatePickerComponents.RawValue": [
-   "typealias RawValue = UInt",
-   "typealias RawValue = Int"
-  ],
-  "DatePickerComponents.rawValue": [
-   "var rawValue: UInt",
-   "var rawValue: Int"
-  ],
-  "DefaultButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> DefaultButtonStyle.Body"
   ],
   "DocumentBaseBox": [
    "protocol DocumentBaseBox<Document> : AnyObject",
@@ -7464,37 +7400,9 @@
    "func updating(_, body) -> GestureStateGesture<DragGesture, State>",
    "func updating(_, body) -> _DragGestureModifier"
   ],
-  "DropInfo.itemProviders(for:)": [
-   "func itemProviders(for) -> [NSItemProvider]",
-   "func itemProviders(for) -> [Any]"
-  ],
   "DynamicTableRowContent": [
    "protocol DynamicTableRowContent : TableRowContent",
    "protocol DynamicTableRowContent"
-  ],
-  "EditActions": [
-   "struct EditActions<Data>",
-   "struct EditActions"
-  ],
-  "EditActions.ArrayLiteralElement": [
-   "typealias ArrayLiteralElement = EditActions<Data>",
-   "typealias ArrayLiteralElement = EditActions"
-  ],
-  "EditActions.Element": [
-   "typealias Element = EditActions<Data>",
-   "typealias Element = EditActions"
-  ],
-  "EditActions.all": [
-   "static var all: EditActions<Data>",
-   "static var all: EditActions"
-  ],
-  "EditActions.delete": [
-   "static var delete: EditActions<Data>",
-   "static var delete: EditActions"
-  ],
-  "EditActions.move": [
-   "static var move: EditActions<Data>",
-   "static var move: EditActions"
   ],
   "EditableCollectionContent": [
    "struct EditableCollectionContent<Content, Data>",
@@ -7512,10 +7420,6 @@
    "static var writableContentTypes: [UTType]",
    "static var writableContentTypes: [Any]"
   ],
-  "FileDocumentConfiguration.document": [
-   "var document: Document { get nonmutating set }",
-   "var document: Document"
-  ],
   "FileDocumentReadConfiguration.contentType": [
    "var contentType: UTType",
    "var contentType: Any"
@@ -7532,25 +7436,9 @@
    "var existingFile: FileWrapper?",
    "var existingFile: URL?"
   ],
-  "FocusState.Binding.wrappedValue": [
-   "var wrappedValue: Value { get nonmutating set }",
-   "var wrappedValue: Value"
-  ],
   "FocusState.projectedValue": [
    "var projectedValue: FocusState<Value>.Binding",
    "var projectedValue: Binding<Value>"
-  ],
-  "FocusedBinding.projectedValue": [
-   "var projectedValue: Binding<Value?>",
-   "var projectedValue: Binding<Value>"
-  ],
-  "FocusedBinding.wrappedValue": [
-   "var wrappedValue: Value? { get nonmutating set }",
-   "var wrappedValue: Value"
-  ],
-  "FocusedValue.wrappedValue": [
-   "var wrappedValue: Value?",
-   "var wrappedValue: Value"
   ],
   "FocusedValues.subscript(_:)": [
    "subscript<Key>(key: Key.Type) -> Key.Value?",
@@ -7592,10 +7480,6 @@
    "subscript(index) -> Subview",
    "subscript(i) -> LayoutSubview"
   ],
-  "Gauge": [
-   "struct Gauge<Label, CurrentValueLabel, BoundsLabel, MarkedValueLabels>",
-   "struct Gauge<Label, CurrentValueLabel>"
-  ],
   "GridItem.alignment": [
    "var alignment: Alignment?",
    "var alignment: GridItem.Alignment"
@@ -7636,18 +7520,6 @@
    "init<S>(titleKey: LocalizedStringKey, value: S)",
    "init(_, value)"
   ],
-  "LinkButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> LinkButtonStyle.Body"
-  ],
-  "List": [
-   "struct List<SelectionValue, Content>",
-   "struct List<Content, SelectionValue>"
-  ],
-  "List.listStyle(_:)": [
-   "func listStyle(_) -> some",
-   "func listStyle(_) -> List<Content, SelectionValue>"
-  ],
   "LongPressGesture.onEnded(_:)": [
    "func onEnded(_) -> _EndedGesture<LongPressGesture>",
    "func onEnded(_) -> _LongPressModifier"
@@ -7664,25 +7536,9 @@
    "protocol MatchedTransitionSourceConfiguration : Sendable",
    "protocol MatchedTransitionSourceConfiguration"
   ],
-  "MenuBarExtra": [
-   "struct MenuBarExtra<Label, Content>",
-   "struct MenuBarExtra<Content>"
-  ],
   "NSApplicationDelegateAdaptor.projectedValue": [
    "var projectedValue: ObservedObject<DelegateType>.Wrapper",
    "var projectedValue: Binding<DelegateType>"
-  ],
-  "NSApplicationDelegateAdaptor.wrappedValue": [
-   "var wrappedValue: DelegateType",
-   "var wrappedValue: DelegateType { get nonmutating set }"
-  ],
-  "NSHostingMenu": [
-   "class NSHostingMenu<Content>",
-   "struct NSHostingMenu<Content>"
-  ],
-  "NSHostingView.init(rootView:)": [
-   "required init(rootView)",
-   "init(rootView)"
   ],
   "NSHostingView.layout()": [
    "override dynamic func layout()",
@@ -7732,26 +7588,6 @@
    "var codable: NavigationPath.CodableRepresentation?",
    "var codable: Any?"
   ],
-  "NavigationSplitView": [
-   "struct NavigationSplitView<Sidebar, Content, Detail>",
-   "struct NavigationSplitView<Sidebar, Detail>"
-  ],
-  "NavigationStack": [
-   "struct NavigationStack<Data, Root>",
-   "struct NavigationStack<Content>"
-  ],
-  "OutlineGroup": [
-   "struct OutlineGroup<Data, ID, Parent, Leaf, Subgroup>",
-   "struct OutlineGroup<Data, ID, Content>"
-  ],
-  "OutlineGroup.init(_:children:content:)": [
-   "init<DataElement>(root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: (DataElement) -> Leaf)",
-   "init(_, children, content)"
-  ],
-  "PlainButtonStyle.makeBody(configuration:)": [
-   "func makeBody(configuration) -> some",
-   "func makeBody(configuration) -> PlainButtonStyle.Body"
-  ],
   "PreviewContextKey": [
    "protocol PreviewContextKey",
    "struct PreviewContextKey"
@@ -7788,10 +7624,6 @@
    "func onEnded(_) -> _EndedGesture<RotationGesture>",
    "func onEnded(_) -> _GestureValueModifier"
   ],
-  "SceneBuilder.buildOptional(_:)": [
-   "static func buildOptional(_) -> some",
-   "static func buildOptional(_) -> _OptionalScene<S>"
-  ],
   "SceneStorage.init(wrappedValue:_:)": [
    "init<RowValue>(wrappedValue: Value), _ key: String)",
    "init(wrappedValue, _)"
@@ -7799,10 +7631,6 @@
   "ScrollAnchorRole.initialOffset": [
    "static var initialOffset: ScrollAnchorRole",
    "var initialOffset: CGFloat"
-  ],
-  "ScrollPhaseChangeContext.velocity": [
-   "var velocity: CGVector?",
-   "var velocity: CGPoint"
   ],
   "ScrollTargetBehavior.viewAligned(limitBehavior:)": [
    "static func viewAligned(limitBehavior) -> ScrollTargetBehavior",
@@ -7867,22 +7695,6 @@
   "SectionConfiguration.id": [
    "var id: SectionConfiguration.ID",
    "var id: AnyHashable"
-  ],
-  "SecureField": [
-   "struct SecureField<Label>",
-   "struct SecureField"
-  ],
-  "ShareLink": [
-   "struct ShareLink<Data, PreviewImage, PreviewIcon, Label>",
-   "struct ShareLink<Data, Label>"
-  ],
-  "SharePreview": [
-   "struct SharePreview<Image, Icon>",
-   "struct SharePreview<Image>"
-  ],
-  "Slider": [
-   "struct Slider<Label, ValueLabel>",
-   "struct Slider"
   ],
   "SpatialEventCollection.Index": [
    "struct Index",
@@ -7956,18 +7768,6 @@
    "typealias Element = Subview",
    "typealias Element = LayoutSubview"
   ],
-  "Tab": [
-   "struct Tab<Value, Content, Label>",
-   "struct Tab<Label, Content>"
-  ],
-  "Tab.accessibilityInputLabels(_:isEnabled:)": [
-   "func accessibilityInputLabels(_, isEnabled) -> some",
-   "func accessibilityInputLabels(_, isEnabled) -> ModifiedContent<Tab, AccessibilityAttachmentModifier>"
-  ],
-  "Tab.accessibilityLabel(_:isEnabled:)": [
-   "func accessibilityLabel(_, isEnabled) -> some",
-   "func accessibilityLabel(_, isEnabled) -> ModifiedContent<Tab, AccessibilityAttachmentModifier>"
-  ],
   "Tab.body": [
    "var body: Tab<Value, Content, Label>",
    "var body: some View"
@@ -7976,21 +7776,9 @@
    "init<S>(title: S, systemImage: String, @ViewBuilder content: () -> Content)",
    "init(_, systemImage, content)"
   ],
-  "Tab.init(_:systemImage:value:content:)": [
-   "init<S>(title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content)",
-   "init(_, systemImage, value, content)"
-  ],
   "TabContentBuilder": [
    "struct TabContentBuilder<TabValue>",
    "struct TabContentBuilder"
-  ],
-  "TabContentBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some",
-   "static func buildBlock(_) -> Content"
-  ],
-  "TabContentBuilder.buildExpression(_:)": [
-   "static func buildExpression(_) -> some",
-   "static func buildExpression(_) -> Content"
   ],
   "TabContentBuilder.buildIf(_:)": [
    "static func buildIf(_) -> (some TabContent<TabValue>)?",
@@ -8004,10 +7792,6 @@
    "struct TabSection<Header, Content, Footer, SelectionValue>",
    "struct TabSection"
   ],
-  "TabView": [
-   "struct TabView<SelectionValue, Content>",
-   "struct TabView<Content>"
-  ],
   "TabViewCustomization.resetSectionOrder()": [
    "mutating func resetSectionOrder()",
    "func resetSectionOrder()"
@@ -8015,26 +7799,6 @@
   "TabViewCustomization.resetVisibility()": [
    "mutating func resetVisibility()",
    "func resetVisibility()"
-  ],
-  "Table": [
-   "struct Table<Value, Rows, Columns>",
-   "struct Table<RowValue, Columns>"
-  ],
-  "Table.init(_:columns:)": [
-   "init<Data>(data: Data, @TableColumnBuilder<Value, Never> columns: () -> Columns)",
-   "init(_, columns)"
-  ],
-  "TableColumn": [
-   "struct TableColumn<RowValue, Sort, Content, Label>",
-   "struct TableColumn<RowValue, Content>"
-  ],
-  "TableColumnBuilder": [
-   "struct TableColumnBuilder<RowValue, Sort>",
-   "struct TableColumnBuilder"
-  ],
-  "TableColumnBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> Column",
-   "static func buildBlock(_) -> Content"
   ],
   "TableColumnBuilder.buildExpression(_:)": [
    "static func buildExpression(_) -> TableColumn<RowValue, Sort, Content, Label>",
@@ -8052,14 +7816,6 @@
    "typealias ArrayLiteralElement = TableColumnCustomizationBehavior.Element",
    "typealias ArrayLiteralElement = TableColumnCustomizationBehavior"
   ],
-  "TableRowBuilder": [
-   "struct TableRowBuilder<Value>",
-   "struct TableRowBuilder"
-  ],
-  "TableRowBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> C",
-   "static func buildBlock(_) -> Content"
-  ],
   "TextSelection.indices": [
    "var indices: TextSelection.Indices",
    "var indices: Range<Int>"
@@ -8068,25 +7824,9 @@
    "@ToolbarContentBuilder var body: ToolbarContent.Body",
    "var body: ToolbarContent.Body"
   ],
-  "ToolbarContentBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some",
-   "static func buildBlock(_) -> Content"
-  ],
   "ToolbarContentBuilder.buildEither(first:)": [
    "static func buildEither(first) -> _ConditionalContent<TrueContent, FalseContent>",
    "static func buildEither(first) -> _ConditionalContent<T, F>"
-  ],
-  "ToolbarItem": [
-   "struct ToolbarItem<ID, Content>",
-   "struct ToolbarItem<Content>"
-  ],
-  "WidgetBundleBuilder.buildBlock()": [
-   "static func buildBlock() -> some",
-   "static func buildBlock() -> Never"
-  ],
-  "WidgetBundleBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> some",
-   "static func buildBlock(_) -> Content"
   ]
  },
  "SwiftUICore": {
@@ -8098,17 +7838,9 @@
    "init<T>(array: [Anchor<T>.Source])",
    "init(_)"
   ],
-  "AngularGradient.angularGradient(_:center:startAngle:endAngle:)": [
-   "static func angularGradient(_, center, startAngle, endAngle) -> some",
-   "static func angularGradient(_, center, startAngle, endAngle) -> AngularGradient"
-  ],
   "AngularGradient.body": [
    "var body: _ShapeView<Rectangle, AngularGradient>",
    "var body: some View"
-  ],
-  "AngularGradient.conicGradient(_:center:angle:)": [
-   "static func conicGradient(_, center, angle) -> some",
-   "static func conicGradient(_, center, angle) -> AngularGradient"
   ],
   "Animation.base": [
    "var base: any CustomAnimation",
@@ -8138,10 +7870,6 @@
    "var animatableData: AnyShape.AnimatableData",
    "var animatableData: EmptyAnimatableData"
   ],
-  "AnyShape.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<AnyShape>"
-  ],
   "Bindable.subscript(dynamicMember:)": [
    "subscript<Subject>(keyPath: ReferenceWritableKeyPath<Value, Subject>) -> Binding<Subject>",
    "subscript<Subject>(keyPath: WritableKeyPath<Value, Subject>) -> Binding<Subject>"
@@ -8154,10 +7882,6 @@
    "var indices: Value.Indices",
    "var indices: Binding<Value>.Indices"
   ],
-  "Binding.transaction": [
-   "var transaction: Transaction",
-   "var transaction: Transaction { get nonmutating set }"
-  ],
   "Canvas.renderer": [
    "var renderer: (GraphicsContext, CGSize) -> Void",
    "var renderer: (CGContext, CGSize) -> Void"
@@ -8165,14 +7889,6 @@
   "Canvas.symbols": [
    "var symbols: Symbols",
    "var symbols: Symbols?"
-  ],
-  "Capsule.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<Capsule>"
-  ],
-  "Circle.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<Circle>"
   ],
   "Color.Resolved": [
    "struct Resolved",
@@ -8190,21 +7906,9 @@
    "func resolve(in) -> Color.Resolved",
    "func resolve(in) -> Color"
   ],
-  "ContainerRelativeShape.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<ContainerRelativeShape>"
-  ],
-  "Ellipse.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<Ellipse>"
-  ],
   "EllipticalGradient.body": [
    "var body: _ShapeView<Rectangle, EllipticalGradient>",
    "var body: some View"
-  ],
-  "EllipticalGradient.ellipticalGradient(_:center:startRadiusFraction:endRadiusFraction:)": [
-   "static func ellipticalGradient(_, center, startRadiusFraction, endRadiusFraction) -> some",
-   "static func ellipticalGradient(_, center, startRadiusFraction, endRadiusFraction) -> EllipticalGradient"
   ],
   "EnvironmentObject.projectedValue": [
    "var projectedValue: EnvironmentObject<ObjectType>.Wrapper",
@@ -8222,25 +7926,9 @@
    "associatedtype ResolvedModifier : ViewModifier",
    "associatedtype ResolvedModifier"
   ],
-  "EveryMinuteTimelineSchedule.entries(from:mode:)": [
-   "func entries(from, mode) -> EveryMinuteTimelineSchedule.Entries",
-   "func entries(from, mode) -> [Date]"
-  ],
-  "ExplicitTimelineSchedule": [
-   "struct ExplicitTimelineSchedule<Entries>",
-   "struct ExplicitTimelineSchedule"
-  ],
-  "ExplicitTimelineSchedule.entries(from:mode:)": [
-   "func entries(from, mode) -> Entries",
-   "func entries(from, mode) -> AnySequence<Date>"
-  ],
   "Font.TextStyle": [
    "enum TextStyle",
    "typealias TextStyle = TextStyle"
-  ],
-  "GestureMask.rawValue": [
-   "var rawValue: UInt32",
-   "var rawValue: Int"
   ],
   "HStackLayout.Cache": [
    "typealias Cache",
@@ -8262,22 +7950,6 @@
    "var tertiary: some ShapeStyle",
    "static var tertiary: HierarchicalShapeStyle"
   ],
-  "HorizontalDirection.rawValue": [
-   "var rawValue: Int8",
-   "var rawValue: Int"
-  ],
-  "Image.font(_:)": [
-   "func font(_) -> some",
-   "func font(_) -> Image"
-  ],
-  "Image.foregroundColor(_:)": [
-   "func foregroundColor(_) -> some",
-   "func foregroundColor(_) -> Image"
-  ],
-  "Image.imageScale(_:)": [
-   "func imageScale(_) -> some",
-   "func imageScale(_) -> Image"
-  ],
   "InsettableShape.InsetShape": [
    "associatedtype InsetShape : InsettableShape",
    "associatedtype InsetShape : Shape"
@@ -8286,33 +7958,13 @@
    "struct KeyframeAnimator<Value, KeyframePath, Content>",
    "struct KeyframeAnimator<Value, Content>"
   ],
-  "KeyframeTrackContentBuilder.buildArray(_:)": [
-   "static func buildArray(_) -> some",
-   "static func buildArray(_) -> _ArrayKeyframeTrackContent<Value>"
-  ],
-  "KeyframeTrackContentBuilder.buildBlock()": [
-   "static func buildBlock() -> some",
-   "static func buildBlock() -> EmptyKeyframeTrackContent<Value>"
-  ],
   "KeyframeTrackContentBuilder.buildEither(first:)": [
    "static func buildEither(first) -> KeyframeTrackContentBuilder<Value>.Conditional<Value, First, Second>",
    "static func buildEither(first) -> _EitherKeyframeContent<Value, First, Second>"
   ],
-  "KeyframeTrackContentBuilder.buildPartialBlock(accumulated:next:)": [
-   "static func buildPartialBlock(accumulated, next) -> some",
-   "static func buildPartialBlock(accumulated, next) -> A"
-  ],
   "Keyframes.Value": [
    "associatedtype Value",
    "associatedtype Value : Animatable"
-  ],
-  "KeyframesBuilder.buildArray(_:)": [
-   "static func buildArray(_) -> some",
-   "static func buildArray(_) -> _ArrayKeyframeTrackContent<Value>"
-  ],
-  "KeyframesBuilder.buildBlock()": [
-   "static func buildBlock() -> some",
-   "static func buildBlock() -> EmptyKeyframeTrackContent<Value>"
   ],
   "KeyframesBuilder.buildEither(first:)": [
    "static func buildEither(first) -> KeyframeTrackContentBuilder<Value>.Conditional<Value, First, Second>",
@@ -8321,10 +7973,6 @@
   "KeyframesBuilder.buildFinalResult(_:)": [
    "static func buildFinalResult(_) -> KeyframeTrack<Value, Value, Content>",
    "static func buildFinalResult(_) -> _SingleKeyframe<Value>"
-  ],
-  "KeyframesBuilder.buildPartialBlock(accumulated:next:)": [
-   "static func buildPartialBlock(accumulated, next) -> some",
-   "static func buildPartialBlock(accumulated, next) -> A"
   ],
   "LayoutSubviews.Indices": [
    "typealias Indices = Range<LayoutSubviews.Index>",
@@ -8338,81 +7986,9 @@
    "var body: _ShapeView<Rectangle, LinearGradient>",
    "var body: some View"
   ],
-  "LinearGradient.linearGradient(_:startPoint:endPoint:)": [
-   "static func linearGradient(_, startPoint, endPoint) -> some",
-   "static func linearGradient(_, startPoint, endPoint) -> LinearGradient"
-  ],
-  "MatchedGeometryProperties.RawValue": [
-   "typealias RawValue = UInt32",
-   "typealias RawValue = Int"
-  ],
-  "MatchedGeometryProperties.rawValue": [
-   "var rawValue: UInt32",
-   "var rawValue: Int"
-  ],
-  "Material.materialActiveAppearance(_:)": [
-   "func materialActiveAppearance(_) -> some",
-   "func materialActiveAppearance(_) -> Material"
-  ],
   "ModifiedContent.body": [
    "var body: ModifiedContent<Content, Modifier>.Body",
    "var body: some View"
-  ],
-  "MoveKeyframe": [
-   "struct MoveKeyframe<Value>",
-   "struct MoveKeyframe"
-  ],
-  "ObservedObject.Wrapper": [
-   "@dynamicMemberLookup struct Wrapper",
-   "struct Wrapper"
-  ],
-  "ObservedObject.Wrapper.subscript(dynamicMember:)": [
-   "subscript<Subject>(keyPath: ReferenceWritableKeyPath<ObjectType, Subject>) -> Binding<Subject>",
-   "subscript<Value>(keyPath: ReferenceWritableKeyPath<ObjectType, Value>) -> Binding<Value>"
-  ],
-  "OffsetShape.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<OffsetShape>"
-  ],
-  "Path.intersection(_:eoFill:)": [
-   "func intersection(_, eoFill) -> some",
-   "func intersection(_, eoFill) -> Path"
-  ],
-  "Path.lineIntersection(_:eoFill:)": [
-   "func lineIntersection(_, eoFill) -> some",
-   "func lineIntersection(_, eoFill) -> Path"
-  ],
-  "Path.lineSubtraction(_:eoFill:)": [
-   "func lineSubtraction(_, eoFill) -> some",
-   "func lineSubtraction(_, eoFill) -> Path"
-  ],
-  "Path.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<Path>"
-  ],
-  "Path.subtracting(_:eoFill:)": [
-   "func subtracting(_, eoFill) -> some",
-   "func subtracting(_, eoFill) -> Path"
-  ],
-  "Path.symmetricDifference(_:eoFill:)": [
-   "func symmetricDifference(_, eoFill) -> some",
-   "func symmetricDifference(_, eoFill) -> Path"
-  ],
-  "Path.union(_:eoFill:)": [
-   "func union(_, eoFill) -> some",
-   "func union(_, eoFill) -> Path"
-  ],
-  "PeriodicTimelineSchedule.entries(from:mode:)": [
-   "func entries(from, mode) -> PeriodicTimelineSchedule.Entries",
-   "func entries(from, mode) -> [Date]"
-  ],
-  "PinnedScrollableViews.RawValue": [
-   "typealias RawValue = UInt32",
-   "typealias RawValue = Int"
-  ],
-  "PinnedScrollableViews.rawValue": [
-   "var rawValue: UInt32",
-   "var rawValue: Int"
   ],
   "PlaceholderContentView": [
    "struct PlaceholderContentView<Value>",
@@ -8426,21 +8002,9 @@
    "var body: _ShapeView<Rectangle, RadialGradient>",
    "var body: some View"
   ],
-  "RadialGradient.radialGradient(_:center:startRadius:endRadius:)": [
-   "static func radialGradient(_, center, startRadius, endRadius) -> some",
-   "static func radialGradient(_, center, startRadius, endRadius) -> RadialGradient"
-  ],
-  "Rectangle.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<Rectangle>"
-  ],
   "RectangleCornerRadii.AnimatableData": [
    "typealias AnimatableData = AnimatablePair<AnimatablePair<CGFloat, CGFloat>, AnimatablePair<CGFloat, CGFloat>>",
    "typealias AnimatableData = AnimatablePair<CGFloat, AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>>>"
-  ],
-  "RotatedShape.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<RotatedShape>"
   ],
   "RoundedRectangle.AnimatableData": [
    "typealias AnimatableData = CGSize.AnimatableData",
@@ -8450,29 +8014,9 @@
    "var animatableData: CGSize.AnimatableData",
    "var animatableData: RoundedRectangle.AnimatableData"
   ],
-  "RoundedRectangle.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<RoundedRectangle>"
-  ],
-  "SafeAreaRegions.RawValue": [
-   "typealias RawValue = UInt",
-   "typealias RawValue = Int"
-  ],
-  "SafeAreaRegions.rawValue": [
-   "var rawValue: UInt",
-   "var rawValue: Int"
-  ],
-  "ScaledShape.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<ScaledShape>"
-  ],
   "ShaderLibrary.subscript(dynamicMember:)": [
    "static subscript(dynamicMember) -> ShaderFunction",
    "subscript(dynamicMember) -> ShaderFunction"
-  ],
-  "Shape": [
-   "protocol Shape : Sendable, Animatable, View",
-   "protocol Shape : Animatable, View"
   ],
   "Shape.capsule(style:)": [
    "static func capsule(style) -> Shape",
@@ -8494,45 +8038,9 @@
    "static func rect(topLeadingRadius, bottomLeadingRadius, bottomTrailingRadius, topTrailingRadius, style) -> Shape",
    "static func rect(topLeadingRadius, bottomLeadingRadius, bottomTrailingRadius, topTrailingRadius, style) -> UnevenRoundedRectangle"
   ],
-  "ShapeStyle": [
-   "protocol ShapeStyle : Sendable",
-   "protocol ShapeStyle"
-  ],
   "TapGesture.onEnded(_:)": [
    "func onEnded(_) -> _EndedGesture<TapGesture>",
    "func onEnded(_) -> _TapGestureModifier"
-  ],
-  "Text.Layout.subscript(_:)": [
-   "subscript(index) -> Text.Layout.Line",
-   "subscript(i) -> Text.Layout.Run"
-  ],
-  "Text.baselineOffset(_:)": [
-   "func baselineOffset(_) -> Text",
-   "func baselineOffset(_) -> some"
-  ],
-  "Text.bold(_:)": [
-   "func bold(_) -> Text",
-   "func bold(_) -> some"
-  ],
-  "Text.fontDesign(_:)": [
-   "func fontDesign(_) -> Text",
-   "func fontDesign(_) -> some"
-  ],
-  "Text.fontWidth(_:)": [
-   "func fontWidth(_) -> Text",
-   "func fontWidth(_) -> some"
-  ],
-  "Text.monospaced(_:)": [
-   "func monospaced(_) -> Text",
-   "func monospaced(_) -> some"
-  ],
-  "Text.monospacedDigit()": [
-   "func monospacedDigit() -> Text",
-   "func monospacedDigit() -> some"
-  ],
-  "TextAttribute": [
-   "protocol TextAttribute : Hashable",
-   "struct TextAttribute"
   ],
   "TextRenderer": [
    "protocol TextRenderer : Animatable",
@@ -8542,37 +8050,9 @@
    "func draw(layout, in)",
    "@ViewBuilder func draw(layout, in) -> TextRenderer.Body"
   ],
-  "TextVariantPreference": [
-   "protocol TextVariantPreference",
-   "struct TextVariantPreference"
-  ],
-  "TextVariantPreference.fixed": [
-   "static var fixed: FixedTextVariant",
-   "static var fixed: TextVariantPreference"
-  ],
-  "TextVariantPreference.sizeDependent": [
-   "static var sizeDependent: SizeDependentTextVariant",
-   "static var sizeDependent: TextVariantPreference"
-  ],
-  "TimelineSchedule": [
-   "protocol TimelineSchedule",
-   "struct TimelineSchedule"
-  ],
-  "TransformedShape.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<TransformedShape>"
-  ],
-  "UnevenRoundedRectangle.offset(x:y:)": [
-   "func offset(x, y) -> some",
-   "func offset(x, y) -> OffsetShape<UnevenRoundedRectangle>"
-  ],
   "VStackLayout.Cache": [
    "typealias Cache",
    "typealias Cache = Void"
-  ],
-  "VerticalDirection.rawValue": [
-   "var rawValue: Int8",
-   "var rawValue: Int"
   ],
   "ViewDimensions.subscript(_:)": [
    "subscript(guide) -> CGFloat",
@@ -8581,10 +8061,6 @@
   "ViewModifier.Content": [
    "typealias Content",
    "typealias Content = _ViewModifierContent"
-  ],
-  "VisualEffect": [
-   "protocol VisualEffect : Sendable, Animatable",
-   "protocol VisualEffect"
   ],
   "ZStackLayout.makeCache(subviews:)": [
    "func makeCache(subviews) -> ZStackLayout.Cache",

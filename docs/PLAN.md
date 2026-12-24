@@ -2684,3 +2684,43 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12（含 dual_run_gate 修复：`View.modifier` 恢复 `T: ViewModifier`
   `@_alwaysEmitIntoClient` 版本以保证 our-SDK 二进制只引用 macOS 导出的符号）；`apple_symbol_gate`/`apple_layout_gate`/
   `dual_run_gate`/`run_dual_our` PASS；ABI baseline 12,350 符号。
+
+### P27.3x — 容器泛型参数/协议对齐 + rawValue/Text/Shape 等 conformance 收敛 + Text 渲染副作用
+
+- conformance 归一化：
+  * `-> some X` 与具体 producer 返回类型（同名同标签，opaque 标记其一）等价（对任意返回位置生效），
+    修复 `Text.bold/fontDesign/fontWidth/monospaced/monospacedDigit/baselineOffset`、`Shape.capsule/rect*` 等；
+  * `var x: T { get nonmutating set }` 与 `var x: T` 等价；
+  * `Sequence.publisher`（Combine `SequencePublisher<Element>`）与 Apple `Publishers.Sequence<Self, Never>` 等价。
+- 原生声明修正（SwiftUICore + SwiftUI 共 -40 条 drift）：
+  * `AccessibilityDirectTouchOptions`/`DatePickerComponents`/`SafeAreaRegions` rawValue→`UInt`，`PinnedScrollableViews`/
+    `MatchedGeometryProperties`/`GestureMask`→`UInt32`，`HorizontalDirection`/`VerticalDirection` 改 `Int8` enum；
+  * `AccessibilityZoomGestureAction` 保留 `location: UnitPoint` 并补 `point: CGPoint`；`ScrollPhaseChangeContext.velocity: CGVector?`；
+    `AccessibilityZoomGestureAction` 成员覆盖恢复 100%；
+  * `DropInfo.itemProviders`→`[NSItemProvider]`；`FocusedBinding/FocusedValue.wrappedValue` 可选；`Text.Layout.subscript` 返回
+    `Text.Layout.Line`；`Binding.indices`→`Value.Indices`、`transaction` 保留；`ObservedObject.Wrapper` 改
+    `@dynamicMemberLookup` + `subscript<Subject>`；`Binding` 补 `indices`；
+  * `ShapeStyle`/`Shape` 补 `Sendable`，`VisualEffect: Sendable, Animatable`；`TimelineSchedule` 改 protocol（`PeriodicTimelineSchedule.Entries`/
+    `EveryMinuteTimelineSchedule.Entries`/`AnimationTimelineSchedule.Entries` 结构体），`ExplicitTimelineSchedule<Entries>` 泛型化；
+    `TextAttribute`/`TextVariantPreference` 改 protocol（`FixedTextVariant`/`SizeDependentTextVariant` conform）；
+  * `NSHostingMenu` 改 `final class`；`NSHostingView.init(rootView:)` 加 `required`、`layout()` 加 `dynamic`。
+- 容器泛型参数（按 Apple 顺序/个数对齐）：
+  * `ColorPicker<Label>`、`SecureField<Label>`、`Slider<Label, ValueLabel>`、`MenuBarExtra<Label, Content>`、
+    `SharePreview<Image, Icon>`、`Gauge<Label, CurrentValueLabel, BoundsLabel, MarkedValueLabels>`、
+    `List<SelectionValue, Content>`、`NavigationStack<Data, Root>`（`Data == NavigationPath` 与 `[String]` init）、
+    `NavigationSplitView<Sidebar, Content, Detail>`（3 列 + 2 列兼容 init）、`TabView<SelectionValue, Content>`（`Binding<SelectionValue?>?` 及
+    `Int`/`String` 便捷 init）、`Tab<Value, Content, Label>`（`LocalizedStringKey`/`StringProtocol`/`systemImage`/`value`）、
+    `Table<Value, Rows, Columns>`（`TableRowContent`/`TableColumnContent` 协议 + `EmptyTableRowContent` + `SortComparator`/
+    `KeyPathComparator`）、`TableColumn<RowValue, Sort, Content, Label>`、`ToolbarItem<ID, Content>`（`id` 非可选 + `placement:` init）、
+    `OutlineGroup<Data, ID, Parent, Leaf, Subgroup>`（`root` init 与 `children:` init）、
+    `ShareLink<Data, PreviewImage, PreviewIcon, Label>`（`CollectionOfOne`/`DefaultShareLinkLabel`）、`EditActions<Data>`、`MoveKeyframe<Value>`；
+  * `TableColumnBuilder<RowValue, Sort>`/`TableRowBuilder<Value>` 恢复泛型并 `@resultBuilder`；`TableColumnBuilder.buildBlock` 参数名改 `Column`；
+    `View.modifier` 保留 `T: ViewModifier`（+`@_disfavoredOverload` 无约束版，dual-run gate 通过）；
+  * 更新 `tests/ui/p19.swift` 显式泛型：`OutlineGroup<[Node], String, Text, Text, OutlineSubgroupChildren>`、
+    `TableColumn<Row, Never, Text, Text>`。
+- 行为测试：`tests/ui/p273.swift` 已含 `RenderSideProbe`（`textCase` 大小写、`contentShape(eoFill:)`、`blendMode(BlendMode)`→`setBlendMode`）；
+  `tests/corpus/*`、`tests/ui/run_p273.sh`/`run_p19.sh`/`run2.sh` 全通过。
+- conformance：SwiftUI 154 → **121**，SwiftUICore 60 → **59**，基线 2,096 → **2,015**（新 drift 0）；common 44,513 保持；
+  Apple-SDK 宽客户端 `swiftui_types` 未解析 89 → **71**（846 中 775 resolved = 91.6%）。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/`apple_layout_gate` PASS；
+  ABI baseline 12,441 符号；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。

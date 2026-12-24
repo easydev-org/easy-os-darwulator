@@ -529,12 +529,12 @@ extension LabeledContent where Label == Text {
     }
 }
 
-public struct ShareLink<Data: RandomAccessCollection, Label: View>: View, _SwiftUIViewNode where Data.Element: Hashable {
+public struct ShareLink<Data: RandomAccessCollection, PreviewImage, PreviewIcon, Label: View>: View, _SwiftUIViewNode where Data.Element: Hashable {
     public var items: Data
     public var label: Label
     public var subject: String? = nil
     public var message: String? = nil
-    public init(items: Data, subject: String? = nil, message: String? = nil, @ViewBuilder label: () -> Label) {
+    public init(items: Data, subject: String? = nil, message: String? = nil, @ViewBuilder label: () -> Label) where PreviewImage == Never, PreviewIcon == Never {
         self.items = items; self.subject = subject; self.message = message; self.label = label()
     }
     public var body: Never { fatalError() }
@@ -544,12 +544,20 @@ public struct ShareLink<Data: RandomAccessCollection, Label: View>: View, _Swift
         return n
     }
 }
-extension ShareLink where Label == Text {
+extension ShareLink where Label == Text, PreviewImage == Never, PreviewIcon == Never {
     public init(items: Data, subject: String? = nil, message: String? = nil) {
         self.items = items; self.subject = subject; self.message = message; self.label = Text("Share")
     }
 }
-extension ShareLink where Data == [String], Label == Text {
+extension ShareLink where Data == CollectionOfOne<String>, Label == DefaultShareLinkLabel, PreviewImage == Never, PreviewIcon == Never {
+    public init(_ titleKey: LocalizedStringKey, item: String, subject: String? = nil, message: Text? = nil) {
+        self.items = CollectionOfOne(item); self.subject = subject; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
+    }
+    public init(item: String, subject: String? = nil, message: Text? = nil) {
+        self.items = CollectionOfOne(item); self.subject = subject; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
+    }
+}
+extension ShareLink where Data == [String], Label == Text, PreviewImage == Never, PreviewIcon == Never {
     public init(item: String, subject: String? = nil, message: String? = nil) {
         self.items = [item]; self.subject = subject; self.message = message; self.label = Text("Share")
     }
@@ -584,12 +592,15 @@ extension DisclosureGroup where Label == Text {
     }
 }
 
-public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Content: View>: View, _SwiftUIViewNode where Data.Element: Identifiable {
+public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Parent: View, Leaf: View, Subgroup: View>: View, _SwiftUIViewNode where Data.Element: Identifiable {
     public var data: Data
     public var children: KeyPath<Data.Element, Data?>?
-    public var content: (Data.Element) -> Content
-    public init(_ data: Data, children: KeyPath<Data.Element, Data?>?, @ViewBuilder content: @escaping (Data.Element) -> Content) {
+    public var content: (Data.Element) -> Leaf
+    public init(_ data: Data, children: KeyPath<Data.Element, Data?>?, @ViewBuilder content: @escaping (Data.Element) -> Leaf) where ID == Data.Element.ID, Parent == Leaf, Subgroup == OutlineSubgroupChildren {
         self.data = data; self.children = children; self.content = content
+    }
+    public init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where ID == DataElement.ID, DataElement : Identifiable, DataElement == Data.Element, Parent == Leaf, Subgroup == OutlineSubgroupChildren, Data == [DataElement] {
+        self.data = [root]; self.children = children; self.content = content
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -616,35 +627,81 @@ public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Content: 
     }
 }
 
-public struct Table<RowValue: Identifiable, Columns: View>: View, _SwiftUIViewNode {
-    public var rows: [RowValue]
+public protocol TableRowContent<TableRowValue> {
+    associatedtype TableRowValue: Identifiable
+}
+extension Never: SortComparator {
+    public typealias Compared = Never
+    public func compare(_ lhs: Never, _ rhs: Never) -> ComparisonResult { return .orderedSame }
+}
+public protocol SortComparator: Hashable, Sendable {
+    associatedtype Compared
+    func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult
+}
+public struct KeyPathComparator<Compared>: SortComparator {
+    public var keyPath: AnyKeyPath
+    public init<Value>(_ keyPath: KeyPath<Compared, Value>, order: ComparisonResult = .orderedAscending) { self.keyPath = keyPath }
+    public func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult { return .orderedSame }
+}
+public protocol TableColumnContent<TableRowValue, TableColumnSortComparator> {
+    associatedtype TableRowValue: Identifiable
+    associatedtype TableColumnSortComparator: SortComparator
+}
+public struct EmptyTableRowContent<Value: Identifiable>: TableRowContent {
+    public typealias TableRowValue = Value
+    public init() {}
+}
+
+
+public struct Table<Value: Identifiable, Rows: TableRowContent, Columns: TableColumnContent>: View, _SwiftUIViewNode where Rows.TableRowValue == Value, Columns.TableRowValue == Value {
+    public var rows: [Value]
     public var columns: Columns
-    public init(_ rows: [RowValue], @ViewBuilder columns: () -> Columns) {
+    public init<Data: RandomAccessCollection>(_ data: Data, @TableColumnBuilder<Value, Never> columns: () -> Columns) where Data.Element == Value {
+        self.rows = Array(data); self.columns = columns()
+    }
+    public init(of valueType: Value.Type = Value.self, @TableColumnBuilder<Value, Never> columns: () -> Columns, @TableRowBuilder<Value> rows: () -> Rows) {
+        self.rows = []; self.columns = columns()
+        _ = rows()
+    }
+    public init(_ rows: [Value], @TableColumnBuilder<Value, Never> columns: () -> Columns, @TableRowBuilder<Value> rows2: () -> Rows) {
         self.rows = rows; self.columns = columns()
+        _ = rows2()
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Table", props: ["rows": "\(rows.count)"])
-        n.add(_renderAny(columns))
         return n
     }
 }
-extension Table where Columns == EmptyView {
-    public init(_ rows: [RowValue]) { self.rows = rows; self.columns = EmptyView() as! Columns }
-}
-public struct TableColumn<RowValue, Content: View>: View, _SwiftUIViewNode {
+public struct TableColumn<RowValue: Identifiable, Sort: SortComparator, Content: View, Label: View>: View, TableColumnContent {
+    public typealias TableRowValue = RowValue
+    public typealias TableColumnSortComparator = Sort
     public var title: String
     public var content: (RowValue) -> Content
-    public init(_ titleKey: String, @ViewBuilder content: @escaping (RowValue) -> Content) {
-        self.title = titleKey; self.content = content
+    public var label: Label?
+    public var sort: Sort?
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text {
+        self.title = titleKey.key; self.content = content; self.label = Text(titleKey); self.sort = nil
     }
-    public init(_ titleKey: String, value: @escaping (RowValue) -> String) where Content == Text {
-        self.title = titleKey; self.content = { Text(value($0)) }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text {
+        self.title = String(title); self.content = content; self.label = Text(title); self.sort = nil
+    }
+    public init(_ titleKey: LocalizedStringKey, value: @escaping (RowValue) -> String) where Content == Text, Sort == Never, Label == Text {
+        self.title = titleKey.key; self.content = { Text(value($0)) }; self.label = Text(titleKey); self.sort = nil
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, value: @escaping (RowValue) -> String) where Content == Text, Sort == Never, Label == Text {
+        self.title = String(title); self.content = { Text(value($0)) }; self.label = Text(title); self.sort = nil
+    }
+    public init(_ titleKey: LocalizedStringKey, content: @escaping (RowValue) -> Content, @ViewBuilder label: () -> Label) {
+        self.title = titleKey.key; self.content = content; self.label = label(); self.sort = nil
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         return _VNode(kind: "TableColumn", props: ["title": title])
     }
+}
+extension Table where Rows == EmptyTableRowContent<Value> {
+    public init<C: TableColumnContent>(_ rows: [Value], @TableColumnBuilder<Value, Never> columns: () -> C) where Columns == C { self.rows = rows; self.columns = columns() }
 }
 
 // ---- AsyncImage / TimelineView / PhaseAnimator / KeyframeAnimator --------
@@ -703,18 +760,40 @@ public struct Period: Equatable {
     public var date: Date
     public init(date: Date) { self.date = date }
 }
-public struct EveryMinuteTimelineSchedule: Equatable {
+public protocol TimelineSchedule {
+    associatedtype Entries: Sequence where Entries.Element == Date
+    func entries(from startDate: Date, mode: TimelineScheduleMode) -> Self.Entries
+}
+public struct EveryMinuteTimelineSchedule: TimelineSchedule, Equatable {
+    public struct Entries: Sequence, IteratorProtocol {
+        public mutating func next() -> Date? { return nil }
+    }
     public init() {}
+    public func entries(from startDate: Date, mode: TimelineScheduleMode) -> Entries { return Entries() }
 }
-public struct AnimationTimelineSchedule: Equatable {
+public struct AnimationTimelineSchedule: TimelineSchedule, Equatable {
+    public struct Entries: Sequence, IteratorProtocol {
+        public mutating func next() -> Date? { return nil }
+    }
     public init(minimumInterval: Double? = nil, paused: Bool = false) {}
+    public func entries(from startDate: Date, mode: TimelineScheduleMode) -> Entries { return Entries() }
 }
-public struct PeriodicTimelineSchedule: Equatable {
-    public init(from startDate: Date, by interval: Double) {}
+public struct PeriodicTimelineSchedule: TimelineSchedule, Equatable {
+    public struct Entries: Sequence, IteratorProtocol {
+        public mutating func next() -> Date? { return nil }
+    }
+    public var startDate: Date = Date(timeIntervalSince1970: 0)
+    public var interval: Double = 1
+    public init(from startDate: Date, by interval: Double) { self.startDate = startDate; self.interval = interval }
+    public func entries(from startDate: Date, mode: TimelineScheduleMode) -> Entries { return Entries() }
 }
-public struct TimelineSchedule {
+extension TimelineSchedule where Self == PeriodicTimelineSchedule {
     public static func periodic(from startDate: Date, by interval: Double) -> PeriodicTimelineSchedule { return PeriodicTimelineSchedule(from: startDate, by: interval) }
+}
+extension TimelineSchedule where Self == EveryMinuteTimelineSchedule {
     public static func everyMinute() -> EveryMinuteTimelineSchedule { return EveryMinuteTimelineSchedule() }
+}
+extension TimelineSchedule where Self == AnimationTimelineSchedule {
     public static func animation(minimumInterval: Double? = nil, paused: Bool = false) -> AnimationTimelineSchedule { return AnimationTimelineSchedule(minimumInterval: minimumInterval, paused: paused) }
 }
 
@@ -829,42 +908,51 @@ public struct _TypedNavigationStack<Content: View, PathValue: Hashable>: View, _
 
 // ---- TabView with Tab builder -------------------------------------------
 
-public struct Tab<Label: View, Content: View>: View, _SwiftUIViewNode {
+public struct Tab<Value: Hashable, Content: View, Label: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var label: Label
-    public var value: String?
-    public init(_ titleKey: String, @ViewBuilder content: () -> Content) where Label == Text {
-        self.label = Text(titleKey); self.content = content(); self.value = nil
-    }
-    public init(_ titleKey: String, value: String, @ViewBuilder content: () -> Content) where Label == Text {
+    public var value: Value
+    public init(_ titleKey: LocalizedStringKey, value: Value, @ViewBuilder content: () -> Content) where Label == Text {
         self.label = Text(titleKey); self.content = content(); self.value = value
     }
-    public init(value: String, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, value: Value, @ViewBuilder content: () -> Content) where Label == Text {
+        self.label = Text(title); self.content = content(); self.value = value
+    }
+    public init(value: Value, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
         self.label = label(); self.content = content(); self.value = value
+    }
+    public init(_ titleKey: LocalizedStringKey, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == SwiftUI.Label<Text, Image> {
+        self.label = SwiftUI.Label(title: { Text(titleKey) }, icon: { Image(systemName: systemImage) }); self.content = content(); self.value = value
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == SwiftUI.Label<Text, Image> {
+        self.label = SwiftUI.Label(title: { Text(title) }, icon: { Image(systemName: systemImage) }); self.content = content(); self.value = value
+    }
+    public init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) where Label == SwiftUI.Label<Text, Image> {
+        self.label = SwiftUI.Label(title: { Text(titleKey) }, icon: { Image(systemName: systemImage) }); self.content = content(); self.value = Never.self as! Value
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let ln = _renderAny(label)
         var title = ""
         if ln.kind == "Text" { title = ln.props["text"] ?? "" } else { title = ln.children.first?.props["text"] ?? "" }
-        let n = _VNode(kind: "Tab", props: ["title": title, "value": value ?? ""])
-        n.tabValueAny = value
+        let n = _VNode(kind: "Tab", props: ["title": title, "value": "\(value)"])
+        n.tabValueAny = "\(value)"
         n.add(_renderAny(label))
         n.add(_renderAny(content))
         return n
     }
 }
-extension Tab where Label == Text {
-    public init(_ titleKey: String, systemImage: String, @ViewBuilder content: () -> Content) {
-        self.label = Text(titleKey); self.content = content(); self.value = nil
+extension Tab where Value == Never, Label == Text {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey); self.content = content(); self.value = Never.self as! Value
     }
-    public init(_ titleKey: String, systemImage: String, value: String, @ViewBuilder content: () -> Content) {
-        self.label = Text(titleKey); self.content = content(); self.value = value
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) {
+        self.label = Text(title); self.content = content(); self.value = Never.self as! Value
     }
 }
-extension Tab where Label == Text, Content == EmptyView {
-    public init(_ titleKey: String, systemImage: String, value: String) {
-        self.label = Text(titleKey); self.content = EmptyView() as! Content; self.value = value
+extension Tab where Value == Never, Label == Text, Content == EmptyView {
+    public init(_ titleKey: LocalizedStringKey, systemImage: String) {
+        self.label = Text(titleKey); self.content = EmptyView() as! Content; self.value = Never.self as! Value
     }
 }
 
@@ -973,11 +1061,18 @@ public struct CommandGroupPlacement: Hashable, Sendable {
     public static let text = CommandGroupPlacement(rawValue: 22)
 }
 
-public struct ToolbarItem<Content: View>: View, _SwiftUIViewNode {
+public struct ToolbarItem<ID, Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var placement: String
-    public init(placement: String = "automatic", @ViewBuilder content: () -> Content) {
-        self.placement = placement; self.content = content()
+    public var id: ID
+    public init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) where ID == () {
+        self.placement = "\(placement.rawValue)"; self.content = content(); self.id = () as! ID
+    }
+    public init(id: ID, placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) {
+        self.placement = "\(placement.rawValue)"; self.content = content(); self.id = id
+    }
+    public init(placement: String = "automatic", @ViewBuilder content: () -> Content) where ID == () {
+        self.placement = placement; self.content = content(); self.id = () as! ID
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -1085,7 +1180,7 @@ open class NSHostingView<Content: View>: NSView {
     public var rootView: Content
     private var _renderer: _SwiftUIRenderer?
     private var _node: _VNode?
-    public init(rootView: Content) {
+    public required init(rootView: Content) {
         self.rootView = rootView
         super.init(frame: CGRect(x: 0, y: 0, width: 400, height: 300))
     }

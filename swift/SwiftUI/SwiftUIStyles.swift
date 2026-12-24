@@ -1551,7 +1551,7 @@ public struct ScrollContentOffsetAdjustmentBehavior: Equatable, Sendable {
 }
 public struct ScrollPhaseChangeContext {
     public var geometry: ScrollGeometry = ScrollGeometry(contentOffset: .zero, contentSize: .zero, contentInsets: EdgeInsets(), containerSize: .zero)
-    public var velocity: CGPoint = .zero
+    public var velocity: CGVector? = nil
     public init() {}
 }
 public struct ScrollViewProxy {
@@ -1723,14 +1723,14 @@ public struct EmptyMatchedTransitionSourceConfiguration: MatchedTransitionSource
     public init() {}
 }
 public struct MatchedGeometryProperties: OptionSet, Sendable {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
     public static let position = MatchedGeometryProperties(rawValue: 1 << 0)
     public static let size = MatchedGeometryProperties(rawValue: 1 << 1)
     public static let frame: MatchedGeometryProperties = [.position, .size]
     public typealias ArrayLiteralElement = MatchedGeometryProperties
     public typealias Element = MatchedGeometryProperties
-    public typealias RawValue = Int
+    public typealias RawValue = UInt32
 }
 public enum TransitionPhase: Hashable, Sendable {
     case willAppear
@@ -1777,10 +1777,22 @@ public protocol ReferenceFileDocument: AnyObject, ObservableObject, Sendable {
     func fileWrapper(snapshot: Self.Snapshot, configuration: FileDocumentWriteConfiguration) throws -> Any
 }
 
-public struct SharePreview<Image: View> {
+public struct SharePreview<Image, Icon> {
     public var title: String
     public var image: Image
-    public init(_ title: String, image: Image) { self.title = title; self.image = image }
+    public var icon: Icon
+    public init(_ title: String, image: Image, icon: Icon) { self.title = title; self.image = image; self.icon = icon }
+}
+extension SharePreview where Icon == Never {
+    public init(_ title: String, image: Image) { self.title = title; self.image = image; self.icon = Never.self as! Never }
+    public init(_ titleKey: LocalizedStringKey, image: Image) { self.title = titleKey.key; self.image = image; self.icon = Never.self as! Never }
+}
+extension SharePreview where Image == Never {
+    public init(_ title: String, icon: Icon) { self.title = title; self.image = Never.self as! Never; self.icon = icon }
+    public init(_ titleKey: LocalizedStringKey, icon: Icon) { self.title = titleKey.key; self.image = Never.self as! Never; self.icon = icon }
+}
+extension SharePreview where Image == Never, Icon == Never {
+    public init(_ title: String) { self.title = title; self.image = Never.self as! Never; self.icon = Never.self as! Never }
 }
 public struct SnapshotData {
     public var identifier: String = ""
@@ -1954,17 +1966,18 @@ public struct AccessibilityActionCategory: Equatable, Sendable {
     public static let `default` = AccessibilityActionCategory("default")
 }
 public struct AccessibilityDirectTouchOptions: OptionSet, Sendable {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: AccessibilityDirectTouchOptions.RawValue
+    public init(rawValue: UInt) { self.rawValue = rawValue }
     public static let silentOnTouch = AccessibilityDirectTouchOptions(rawValue: 1)
     public static let requiresActivation = AccessibilityDirectTouchOptions(rawValue: 2)
     public typealias ArrayLiteralElement = AccessibilityDirectTouchOptions
     public typealias Element = AccessibilityDirectTouchOptions
-    public typealias RawValue = Int
+    public typealias RawValue = UInt
 }
 public struct AccessibilityZoomGestureAction {
     public enum Direction: Hashable, Sendable { case zoomIn, zoomOut }
     public var id: AnyHashable?
+    public var location: UnitPoint = .center
     public var point: CGPoint = .zero
     public var direction: Direction = .zoomIn
 }
@@ -2136,17 +2149,17 @@ public struct TabContentBuilder {
     public static func buildLimitedAvailability<Content>(_ content: Content) -> AnyView { return AnyView(EmptyView()) }
     public static func buildOptional<Content>(_ content: Content?) -> Content? { return content }
 }
-public struct TableColumnBuilder {
+@resultBuilder public struct TableColumnBuilder<RowValue, Sort> {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Column>(_ content: Column) -> Column { return content }
     public static func buildExpression<Content>(_ content: Content) -> Content { return content }
-    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
     public static func buildIf<Content>(_ content: Content?) -> Content? { return content }
     public static func buildOptional<Content>(_ content: Content?) -> Content? { return content }
 }
-public struct TableRowBuilder {
+@resultBuilder public struct TableRowBuilder<Value> {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<C>(_ content: C) -> C { return content }
     public static func buildExpression<Content>(_ content: Content) -> Content { return content }
-    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
     public static func buildIf<C>(_ content: C?) -> C? { return content }
     public static func buildOptional<C>(_ content: C?) -> C? { return content }
 }
@@ -2273,14 +2286,14 @@ public protocol ContainerValueKey {
     static var defaultValue: Self.Value { get }
 }
 public struct SafeAreaRegions: OptionSet, Sendable {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
     public static let container = SafeAreaRegions(rawValue: 1 << 0)
     public static let keyboard = SafeAreaRegions(rawValue: 1 << 1)
     public static let all: SafeAreaRegions = [.container, .keyboard]
     public typealias ArrayLiteralElement = SafeAreaRegions
     public typealias Element = SafeAreaRegions
-    public typealias RawValue = Int
+    public typealias RawValue = UInt
 }
 public struct DialogSeverity: Hashable, Sendable {
     var rawValue: Int
@@ -2337,7 +2350,7 @@ public struct DropInfo {
     public var location: CGPoint = .zero
     public init() {}
     public func hasItemsConforming(to contentTypes: [Any]) -> Bool { return false }
-    public func itemProviders(for contentTypes: [Any]) -> [Any] { return [] }
+    public func itemProviders(for contentTypes: [Any]) -> [NSItemProvider] { return [] }
 }
 public enum DropOperation: Hashable, Sendable {
     case cancel, forbidden, copy, move
@@ -2514,18 +2527,18 @@ public protocol EditableCollectionContent {
     var data: Self.Data { get }
 }
 public struct PinnedScrollableViews: OptionSet, Sendable {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
     public static let sectionHeaders = PinnedScrollableViews(rawValue: 1 << 0)
     public static let sectionFooters = PinnedScrollableViews(rawValue: 1 << 1)
     public typealias ArrayLiteralElement = PinnedScrollableViews
     public typealias Element = PinnedScrollableViews
-    public typealias RawValue = Int
+    public typealias RawValue = UInt32
 }
 public struct FocusedBinding<Value> {
-    public var wrappedValue: Value
-    public init(_ value: Value) { self.wrappedValue = value }
-    public var projectedValue: Binding<Value> { return Binding.constant(wrappedValue) }
+    public var wrappedValue: Value?
+    public init(_ value: Value?) { self.wrappedValue = value }
+    public var projectedValue: Binding<Value?> { return Binding.constant(wrappedValue) }
 }
 
 // Document / file dialog / task / misc
@@ -2540,13 +2553,13 @@ public struct FileDialogBrowserOptions: OptionSet, Sendable {
     public typealias RawValue = Int
 }
 public struct DatePickerComponents: OptionSet, Sendable {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
     public static let hourAndMinute = DatePickerComponents(rawValue: 1 << 0)
     public static let date = DatePickerComponents(rawValue: 1 << 1)
     public typealias ArrayLiteralElement = DatePickerComponents
     public typealias Element = DatePickerComponents
-    public typealias RawValue = Int
+    public typealias RawValue = UInt
 }
 public struct DefaultFocusEvaluationPriority: Hashable, Sendable {
     var rawValue: Int
@@ -2577,17 +2590,27 @@ public struct SearchScopeActivation: Hashable, Sendable {
     public static let onSearchPresentation = SearchScopeActivation(rawValue: 2)
 }
 public struct SearchScope: Hashable, Sendable { public var value: String; public init(_ value: String) { self.value = value } }
-public struct SizeDependentTextVariant: Hashable, Sendable {
+public protocol TextVariantPreference {}
+public struct SizeDependentTextVariant: TextVariantPreference, Hashable, Sendable {
     var rawValue: Int
+    public init() { self.rawValue = 0 }
     public init(rawValue: Int = 0) { self.rawValue = rawValue }
     public static let automatic = SizeDependentTextVariant(rawValue: 0)
     public static let large = SizeDependentTextVariant(rawValue: 1)
     public static let small = SizeDependentTextVariant(rawValue: 2)
 }
-public struct FixedTextVariant: Hashable, Sendable { var rawValue: Int; public static let `default` = FixedTextVariant(rawValue: 0); public static let large = FixedTextVariant(rawValue: 1); public static let small = FixedTextVariant(rawValue: 2) }
-public struct TextVariantPreference: Hashable, Sendable { var rawValue: Int; public static let automatic = TextVariantPreference(rawValue: 0); public static let sizeDependent = TextVariantPreference(rawValue: 1); public static let fixed = TextVariantPreference(rawValue: 2) }
+public struct FixedTextVariant: TextVariantPreference, Hashable, Sendable { var rawValue: Int
+    public init() { self.rawValue = 0 }
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let `default` = FixedTextVariant(rawValue: 0); public static let large = FixedTextVariant(rawValue: 1); public static let small = FixedTextVariant(rawValue: 2) }
+extension TextVariantPreference where Self == FixedTextVariant {
+    public static var fixed: FixedTextVariant { return FixedTextVariant() }
+}
+extension TextVariantPreference where Self == SizeDependentTextVariant {
+    public static var sizeDependent: SizeDependentTextVariant { return SizeDependentTextVariant() }
+}
 public enum SystemFormatStyle {}
-public struct TextAttribute: Hashable, Sendable { var name: String; public init(_ name: String) { self.name = name } }
+public protocol TextAttribute: Hashable {}
 public struct TextProxy: Sendable { public var text: Text; public init(_ text: Text = Text("")) { self.text = text } }
 public protocol TextRenderer {
     associatedtype Body: View
@@ -2604,7 +2627,7 @@ public struct TextInputDictationBehavior: Hashable, Sendable {
     public static let inline = TextInputDictationBehavior(rawValue: 1)
     public static let prevent = TextInputDictationBehavior(rawValue: 2)
 }
-public protocol VisualEffect {
+public protocol VisualEffect: Sendable, Animatable {
     func effectValue(size: CGSize) -> VisualEffectValue
 }
 public struct VisualEffectValue { public var value: Any; public init(_ value: Any = 0) { self.value = value } }
@@ -2662,14 +2685,13 @@ public struct PencilSqueezeGestureValue: Hashable {
 public enum MoveCommandDirection: Hashable, Sendable {
     case up, down, left, right
 }
-public struct MoveKeyframe: KeyframeTrackContent {
-    public typealias Value = UnitPoint
-    public typealias Body = MoveKeyframe
-    public var body: MoveKeyframe { return self }
-    public var toValue: UnitPoint
-    public var initialValue: UnitPoint
-    public init(to: UnitPoint, initialValue: UnitPoint) { self.toValue = to; self.initialValue = initialValue }
-    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<UnitPoint>) {}
+public struct MoveKeyframe<Value: Animatable>: KeyframeTrackContent {
+    public typealias Body = MoveKeyframe<Value>
+    public var body: MoveKeyframe<Value> { return self }
+    public var toValue: Value
+    public var initialValue: Value
+    public init(to: Value, initialValue: Value) { self.toValue = to; self.initialValue = initialValue }
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
 }
 public struct ScaleKeyframe: KeyframeTrackContent {
     public typealias Value = UnitPoint
@@ -2838,26 +2860,26 @@ public struct DigitalCrownRotationalSensitivity: Equatable, Hashable {
     public static let medium = DigitalCrownRotationalSensitivity(1)
     public static let high = DigitalCrownRotationalSensitivity(2)
 }
-public struct EditActions: OptionSet, Sendable {
+public struct EditActions<Data>: OptionSet, Sendable {
     public let rawValue: Int
     public init(rawValue: Int) { self.rawValue = rawValue }
-    public static let delete = EditActions(rawValue: 1 << 0)
-    public static let move = EditActions(rawValue: 1 << 1)
-    public static let all: EditActions = [.delete, .move]
-    public typealias ArrayLiteralElement = EditActions
-    public typealias Element = EditActions
+    public static var delete: EditActions<Data> { return EditActions(rawValue: 1 << 0) }
+    public static var move: EditActions<Data> { return EditActions(rawValue: 1 << 1) }
+    public static var all: EditActions<Data> { return [.delete, .move] }
+    public typealias ArrayLiteralElement = EditActions<Data>
+    public typealias Element = EditActions<Data>
     public typealias RawValue = Int
 }
-public struct ExplicitTimelineSchedule {
+public struct ExplicitTimelineSchedule<Entries: Sequence> where Entries.Element == Date {
     public var dates: [Date]
     public init(_ dates: [Date]) { self.dates = dates }
-    public func entries(from startDate: Date, mode: TimelineScheduleMode) -> AnySequence<Date> {
-        return AnySequence(dates.filter { $0 >= startDate })
+    public func entries(from startDate: Date, mode: TimelineScheduleMode) -> Entries {
+        return dates.filter { $0 >= startDate } as! Entries
     }
 }
 public struct FocusedValue<Value> {
-    public var wrappedValue: Value
-    public init(_ value: Value) { self.wrappedValue = value }
+    public var wrappedValue: Value?
+    public init(_ value: Value?) { self.wrappedValue = value }
 }
 public struct HierarchicalShapeStyleModifier<Base: ShapeStyle>: ShapeStyle {
     public var base: Base
@@ -2866,7 +2888,7 @@ public struct HierarchicalShapeStyleModifier<Base: ShapeStyle>: ShapeStyle {
     public func _apply(to shape: inout _ShapeStyle_Shape) {}
     public func resolve(in environment: EnvironmentValues) -> Never { fatalError() }
 }
-public enum HorizontalDirection: Sendable { case leading, trailing }
+public enum HorizontalDirection: Int8, Sendable { case leading, trailing }
 public enum HorizontalEdge: Int8, CaseIterable, Codable, Hashable, Sendable {
     case leading, trailing
     public static var allCases: [HorizontalEdge] { return [.leading, .trailing] }
@@ -2899,7 +2921,7 @@ public enum VerticalEdge: Int8, CaseIterable, Codable, Hashable, Sendable {
     }
     public typealias RawValue = Int8
 }
-public enum VerticalDirection: Sendable { case up, down }
+public enum VerticalDirection: Int8, Sendable { case up, down }
 public struct IndexViewStyle: Hashable, Sendable {
     var rawValue: Int
     public static let automatic = IndexViewStyle(rawValue: 0)
@@ -2921,7 +2943,7 @@ public protocol MenuButtonStyle {
     associatedtype _Body = Never
 }
 public struct BorderlessButtonMenuButtonStyle: MenuButtonStyle { public init() {} }
-public struct NSHostingMenu<Content: View> {
+public final class NSHostingMenu<Content: View> {
     public var content: Content
     public init(rootView: Content) { self.content = rootView }
 }
@@ -3019,7 +3041,7 @@ extension Text {
     public struct Layout: RandomAccessCollection {
         public var startIndex: Int { return 0 }
         public var endIndex: Int { return 0 }
-        public subscript(_ i: Int) -> Text.Layout.Run { return Text.Layout.Run() }
+        public subscript(index: Int) -> Text.Layout.Line { return Text.Layout.Line() }
         public struct Run: Sendable { public init() {} }
         public struct Line: Sendable { public init() {} }
         public init() {}
@@ -3394,12 +3416,6 @@ extension ShaderLibrary {
 extension TypesettingLanguage {
     public static let explicit = TypesettingLanguage("explicit")
 }
-extension HorizontalDirection {
-    public var rawValue: Int { return self == .leading ? 0 : 1 }
-}
-extension VerticalDirection {
-    public var rawValue: Int { return self == .up ? 0 : 1 }
-}
 extension TableColumnCustomization {
     public func encode(to encoder: Encoder) throws {}
 }
@@ -3452,12 +3468,9 @@ extension WindowIdealSize {
 
 
 // P27.3o: final member completions
-extension AccessibilityZoomGestureAction { public var location: CGPoint { return .zero } }
 extension Alert { public var sideBySideButtons: Bool { return false } }
-extension AnimationTimelineSchedule { public func entries(from start: Date, mode: TimelineScheduleMode) -> [Date] { return [] } }
 extension Bindable { public var projectedValue: Bindable<Value> { return self } }
 extension DatePickerComponents { public static let hourMinuteAndSecond = DatePickerComponents(rawValue: 1 << 2) }
-extension EveryMinuteTimelineSchedule { public func entries(from startDate: Date, mode: TimelineScheduleMode) -> [Date] { return [] } }
 extension HoverEffectGroup { public var behavior: Behavior { return .activatesGroup } }
 extension KeyframeTrackContentBuilder { public static func buildArray(_ components: [some KeyframeTrackContent<Value>]) -> _ArrayKeyframeTrackContent<Value> { return _ArrayKeyframeTrackContent() } }
 extension NSHostingMenu { public var rootView: Content { return content } }
@@ -3480,12 +3493,37 @@ extension TableColumnCustomizationBehavior { public static func == (a: TableColu
 extension ScenePhase { public static func < (a: ScenePhase, b: ScenePhase) -> Bool { return a.hashValue < b.hashValue } }
 extension Image { public static func == (a: Image, b: Image) -> Bool { return a.name == b.name } }
 
-public struct Gauge<Label: View, CurrentValueLabel: View>: View, _SwiftUIViewNode {
+public struct Gauge<Label: View, CurrentValueLabel: View, BoundsLabel: View, MarkedValueLabels: View>: View, _SwiftUIViewNode {
     public var value: Double
     public var label: Label
     public var currentValueLabel: CurrentValueLabel
-    public init(value: Double, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel) {
-        self.value = value; self.label = label(); self.currentValueLabel = currentValueLabel()
+    public var minimumValueLabel: BoundsLabel?
+    public var maximumValueLabel: BoundsLabel?
+    public var markedValueLabels: MarkedValueLabels?
+    public var bounds: ClosedRange<Double>
+    public init<V: BinaryFloatingPoint>(value: V, in bounds: ClosedRange<V> = 0...1, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel, @ViewBuilder minimumValueLabel: () -> BoundsLabel, @ViewBuilder maximumValueLabel: () -> BoundsLabel) where MarkedValueLabels == EmptyView {
+        self.value = Double(value); self.bounds = Double(bounds.lowerBound)...Double(bounds.upperBound); self.label = label(); self.currentValueLabel = currentValueLabel()
+        self.minimumValueLabel = minimumValueLabel(); self.maximumValueLabel = maximumValueLabel(); self.markedValueLabels = nil
+    }
+    public init(value: Double, in bounds: ClosedRange<Double> = 0...1, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel, @ViewBuilder minimumValueLabel: () -> BoundsLabel, @ViewBuilder maximumValueLabel: () -> BoundsLabel) where MarkedValueLabels == EmptyView {
+        self.value = value; self.bounds = bounds; self.label = label(); self.currentValueLabel = currentValueLabel()
+        self.minimumValueLabel = minimumValueLabel(); self.maximumValueLabel = maximumValueLabel(); self.markedValueLabels = nil
+    }
+    public init<V: BinaryFloatingPoint>(value: V, in bounds: ClosedRange<V> = 0...1, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel, @ViewBuilder markedValueLabels: () -> MarkedValueLabels) where BoundsLabel == EmptyView {
+        self.value = Double(value); self.bounds = Double(bounds.lowerBound)...Double(bounds.upperBound); self.label = label(); self.currentValueLabel = currentValueLabel()
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil; self.markedValueLabels = markedValueLabels()
+    }
+    public init(value: Double, in bounds: ClosedRange<Double> = 0...1, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel, @ViewBuilder markedValueLabels: () -> MarkedValueLabels) where BoundsLabel == EmptyView {
+        self.value = value; self.bounds = bounds; self.label = label(); self.currentValueLabel = currentValueLabel()
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil; self.markedValueLabels = markedValueLabels()
+    }
+    public init<V: BinaryFloatingPoint>(value: V, in bounds: ClosedRange<V> = 0...1, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel) where BoundsLabel == EmptyView, MarkedValueLabels == EmptyView {
+        self.value = Double(value); self.bounds = Double(bounds.lowerBound)...Double(bounds.upperBound); self.label = label(); self.currentValueLabel = currentValueLabel()
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil; self.markedValueLabels = nil
+    }
+    public init(value: Double, in bounds: ClosedRange<Double> = 0...1, @ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel) where BoundsLabel == EmptyView, MarkedValueLabels == EmptyView {
+        self.value = value; self.bounds = bounds; self.label = label(); self.currentValueLabel = currentValueLabel()
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil; self.markedValueLabels = nil
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -3494,9 +3532,15 @@ public struct Gauge<Label: View, CurrentValueLabel: View>: View, _SwiftUIViewNod
         return n
     }
 }
-extension Gauge where CurrentValueLabel == EmptyView {
-    public init(value: Double, @ViewBuilder label: () -> Label) {
-        self.value = value; self.label = label(); self.currentValueLabel = EmptyView() as! CurrentValueLabel
+extension Gauge where CurrentValueLabel == EmptyView, BoundsLabel == EmptyView, MarkedValueLabels == EmptyView {
+    public init(value: Double, in bounds: ClosedRange<Double> = 0...1, @ViewBuilder label: () -> Label) {
+        self.value = value; self.bounds = bounds; self.label = label(); self.currentValueLabel = EmptyView() as! CurrentValueLabel
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil; self.markedValueLabels = nil
+    }
+    public init<V: BinaryFloatingPoint>(value: V, in bounds: ClosedRange<V> = 0...1, @ViewBuilder label: () -> Label) where V.Stride: BinaryFloatingPoint {
+        self.value = Double(value); self.bounds = Double(bounds.lowerBound)...Double(bounds.upperBound); self.label = label()
+        self.currentValueLabel = EmptyView() as! CurrentValueLabel
+        self.minimumValueLabel = nil; self.maximumValueLabel = nil; self.markedValueLabels = nil
     }
 }
 public struct ControlGroup<Content: View>: View, _SwiftUIViewNode {
@@ -3599,7 +3643,8 @@ public struct ItemProviderTableRowModifier: ViewModifier {
     public typealias Body = Never
     public var body: Never { fatalError() }
 }
-public struct TableRow<Value: Identifiable>: View, _SwiftUIViewNode {
+public struct TableRow<Value: Identifiable>: View, TableRowContent, _SwiftUIViewNode {
+    public typealias TableRowValue = Value
     public var value: Value
     public init(_ value: Value) { self.value = value }
     public var body: Never { fatalError() }
