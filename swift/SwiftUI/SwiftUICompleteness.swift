@@ -76,9 +76,6 @@ extension TransitionPhase {
 extension ScrollTransitionPhase {
     public var value: Double { return 0 }
 }
-extension ScrollAnchorRole {
-    public var initialOffset: CGFloat { return 0 }
-}
 
 extension Binding {
     public init<V>(_ base: Binding<V>) where Value == V? {
@@ -95,11 +92,10 @@ extension Binding: Sequence where Value: MutableCollection {
     public typealias Element = Binding<Value.Element>
     public typealias Iterator = IndexingIterator<Binding<Value>>
     public typealias Index = Value.Index
-    public typealias Indices = Value.Indices
     public typealias SubSequence = Slice<Binding<Value>>
     public var startIndex: Index { return wrappedValue.startIndex }
     public var endIndex: Index { return wrappedValue.endIndex }
-    public var indices: Indices { return wrappedValue.indices }
+    public var indices: Value.Indices { return wrappedValue.indices }
     public func index(after i: Index) -> Index { return wrappedValue.index(after: i) }
     public func formIndex(after i: inout Index) { wrappedValue.formIndex(after: &i) }
     public subscript(position: Index) -> Binding<Value.Element> {
@@ -170,12 +166,12 @@ extension ButtonBorderShape {
     public static let `default` = ButtonBorderShape("default")
 }
 extension TableColumnCustomization {
-    public func resetVisibility() {}
-    public func resetOrder() {}
+    public mutating func resetVisibility() {}
+    public mutating func resetOrder() {}
 }
 extension TabViewCustomization {
-    public func resetVisibility() {}
-    public func resetSectionOrder() {}
+    public mutating func resetVisibility() {}
+    public mutating func resetSectionOrder() {}
 }
 extension SquareAzimuth: CaseIterable {
     public static var allCases: [SquareAzimuth] { return [.front, .back, .left, .right, .top, .bottom] }

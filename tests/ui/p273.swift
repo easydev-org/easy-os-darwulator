@@ -215,6 +215,25 @@ struct SectionCanvasProbe: View {
     }
 }
 
+
+struct GestureTabProbe: View {
+    @GestureState var drag: Double = 0
+    var body: some View {
+        VStack(spacing: 2) {
+            Text("G").gesture(
+                DragGesture(minimumDistance: 4)
+                    .updating($drag) { _, state, _ in state = 1 }
+                    .onChanged { _ in }
+                    .onEnded { _ in }
+            )
+            TabView(selection: .constant(0)) {
+                Tab("One", systemImage: "1.circle", value: 0) { Text("TabOne") }
+                Tab("Two", systemImage: "2.circle", value: 1) { Text("TabTwo") }
+            }
+        }.frame(width: 120, height: 60)
+    }
+}
+
 @main
 struct Main {
     static func main() {
@@ -340,6 +359,11 @@ struct Main {
         let r12 = _SwiftUIRenderer(width: 140, height: 100)
         let c12 = r12.render(SectionCanvasProbe())
         print("sectionCanvas=texts=\(r12.stats.texts.joined(separator: ",")) canvasOps=\(c12.ops.count > 0) colResolved=\(Color.red.resolve(in: EnvironmentValues()).opacity)")
+        // 13) Gesture wrapper (GestureStateGesture) + TabContentBuilder TabView (P27.3z).
+        let r13 = _SwiftUIRenderer(width: 140, height: 80)
+        _ = r13.render(GestureTabProbe())
+        let sel = TextSelection(insertionPoint: "abc".startIndex)
+        print("gestureTab=texts=\(r13.stats.texts.joined(separator: ",")) kinds=\(r13.stats.gestureKinds.sorted().joined(separator: ",")) drags=\(r13.stats.dragEvents > 0) insert=\(sel.isInsertion) resolved=\(Color.red.resolve(in: EnvironmentValues()).red)")
         print("P273_TEST_DONE")
     }
 }

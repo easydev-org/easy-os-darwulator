@@ -2757,3 +2757,76 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   Apple-SDK 宽客户端 `swiftui_types` 未解析 71 → **68**（846 中 778 resolved = 92.0%）；`swiftui_surface` 295/300。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/`apple_layout_gate` PASS；
   ABI baseline 12,477 符号；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。
+
+## P27.3z — SwiftUI/SwiftUICore conformance 归零 + Apple-SDK 客户端 96.6%
+
+- conformance 漂移 **SwiftUI 91 → 0，SwiftUICore 52 → 0**（基线 1,976 → **1,833**，new 0）：
+  - `Font.TextStyle` 改为 `Font` 下的 `enum TextStyle: String, CaseIterable, Sendable` + `var font`；
+    `HierarchicalShapeStyle` 仅保留 `static primary`（+ `quinary` extension），`ShapeStyle` 增实例
+    `secondary/tertiary/quaternary/quinary -> some ShapeStyle`（`HierarchicalShapeStyleModifier(base:level: UInt32)`）。
+  - `Binding` 加 `@dynamicMemberLookup` + `subscript(dynamicMember:)`；`Bindable.subscript(dynamicMember:)` 改
+    `ReferenceWritableKeyPath`；`Binding.Indices`/`SubSequence` 归一。
+  - `Color.cgColor` 改 `CGColor?`（内部 `_cg`）、`Color.gradient: AnyGradient`、`Color.Resolved` 增
+    `red/green/blue/opacity/cgColor/AnimatableData`；`EnvironmentValues.subscript<K: EnvironmentKey>(key:)`（`_dwEnvKeyStore`）；
+    `ContainerValues`/`FocusedValues` 下标改为非可选类型化值。
+  - `Gesture<Value>` protocol（`body`、`_makeGestureNode(...)`，`Never: Gesture`），`_ChangedGesture`/`_EndedGesture`/
+    `GestureStateGesture<Base, State>`，`DragGesture`（`coordinateSpace: CoordinateSpace`，`Value: Equatable`，
+    `Eq/Simultaneous/SequenceGesture` 各自 Value enum/struct），`Tap/LongPress/Magnification/Rotation/SpatialTap/Empty/AnyGesture`；
+    `GestureState` 改 `@propertyWrapper` + Box 存储；`View.gesture(_:including:)` 走节点；`@GestureState` 可用。
+  - `Subview`/`SubviewsCollection`/`SubviewsCollectionSlice`/`SectionCollection`/`ForEachSubviewCollection<Content>`/
+    `ForEachSectionCollection<Content>`/`SpatialEventCollection`（自定义 `Index`/`Iterator`/`SubSequence = Slice<Self>`）/
+    `IndexedIdentifierCollection<Base, ID>`（`Element` struct、`Index = Base.Index`、`SubSequence = Slice`）。
+  - `TabContent<TabValue>` protocol + `TabContentBuilder<TabValue>`（`Content<C>`、`buildBlock` 1–4 参 + `AnyTabContent`）+
+    `TabSection<Header, Content, Footer, SelectionValue>` + `Tab: TabContent`（含 `_TupleTabContent`）+
+    `TabView.init<C: TabContent>(selection:@TabContentBuilder)`（`buildIf` 用 `some TabContent`）。
+  - `Scene` protocol 带 `Body`/`@SceneBuilder body`/`_makeScene(scene:inputs:)`（`_SceneInputs`/`_SceneOutputs`）；
+    `Commands` protocol（`_makeCommands`/`_resolve(into:)`，`_CommandsInputs`/`_CommandsOutputs`/`_ResolvedCommands`/`TupleCommandContent`）；
+    `CommandGroup<Content>`/`CommandMenu<Content>`/`EmptyCommands`/`AnyCommands`/`CommandsBuilder` 多参；`Scene.commands(...)`。
+  - `FocusState<Value: Hashable>` + `@propertyWrapper`，`FocusState.Binding` 独立 struct（`getter/setter`、`projectedValue`），
+    `init() where Value == Bool`、`init<T>() where Value == T?, T: Hashable`；`focused(_:)` 写回 `wrappedValue = true`。
+  - `Keyframes`/`KeyframeTrackContent`/`KeyframeTrack`/`KeyframesBuilder`/`KeyframeTrackContentBuilder`（`buildFinalResult -> KeyframeTrack`、
+    `Conditional`、`LinearKeyframe(_:duration:timingCurve:)`）；`KeyframeAnimator<Value: Animatable, KeyframePath: Keyframes, Content>`；
+    `PlaceholderContentView<Value>`；`Animation.base: any CustomAnimation`。
+  - 其它：`InsettableShape.InsetShape: InsettableShape`；`RoundedRectangle.AnimatableData = CGSize.AnimatableData`；
+    `AnyShape.AnimatableData = _AnyAnimatableData`；`AnyLayout.Cache` struct；`LayoutSubviews.Index/Indices` + `index(before:)`；
+    `ViewDimensions.subscript(guide:)`；`ScrollTargetBehaviorContext` `@dynamicMemberLookup` + `velocity: CGVector`；
+    `ScrollTargetBehavior.viewAligned -> Self`；`ScrollAnchorRole.initialOffset` static；`SubmitTriggers.rawValue: RawValue`；
+    `NavigationPath.codable: CodableRepresentation?`；`NSApplicationDelegateAdaptor.projectedValue: ObservedObject<Wrapper>`；
+    `PrimitiveButtonStyleConfiguration.Label` 独立 struct；`Section.contextMenu/itemProvider -> ModifiedContent`；
+    `MatchedTransitionSourceConfiguration: Sendable`；`DynamicTableRowContent: TableRowContent`；`EditableCollectionContent<Content, Data>` struct View；
+    `DocumentBaseBox<Document>: AnyObject` protocol；`PreviewContextKey` protocol；`ShaderLibrary` static subscript；
+    `Shape.rect*/capsule` 改为 `extension Shape where Self == RoundedRectangle/UnevenRoundedRectangle/Capsule -> Self`；
+    `GridItem.alignment: Alignment?`/`Size` 默认参数；`TextSelection` 改为含 `Indices` enum（`selection`/`multiSelection`）的 Apple 结构
+    （`init(range:)/init(ranges:)/init(insertionPoint:)/isInsertion`）；`ToolbarContent`/`AccessibilityRotorContent` `@resultBuilder` +
+    返回类型；`TableColumnBuilder` 参数名；`resetVisibility/resetOrder/resetSectionOrder` mutating；`TextEditorStyle` 各 style `Body = Never`；
+    `AccessibilityAttachmentModifier.body` 返回类型；`EnvironmentalModifier.ResolvedModifier: ViewModifier`；
+    `PreferredColorSchemeKey.Value`；`AXChartDescriptor` struct + `AXChartDescriptorRepresentable.makeChartDescriptor() -> AXChartDescriptor`；
+    `Gradient.body: _ShapeView<Rectangle, X>`；`VStackLayout/HStackLayout.Cache`；`ZStackLayout.makeCache`；`ViewModifier.Content`。
+- `swiftui_types` 未解析 **58 → 29**（846 中 817 resolved = **96.6%**）；`swiftui_p273z` 193/204（94.6%）；
+  `swiftui_surface` 296/300（98.7%）。
+  - Foundation：`Data._bridgeToObjectiveC() -> NSData`；新增 `SortOrder`/`SortComparator<Compared>` protocol，
+    `SwiftUI.SortComparator` 改为 typealias 到 `Foundation.SortComparator`，`Never: Foundation.SortComparator` 带 `order`；
+    `KeyPathComparator.init(_:order: SortOrder)`。
+  - 新增/对齐：`TabView.init<C: TabContent>(selection:content:)`（`TabContentBuilder<SelectionValue>.Content<C>`）；
+    `Tab` 的 `DefaultTabLabel`/`EmptyView` 系列 init（含 `_identifiedView`）；`WindowGroup.init(id:title:lazyContent:)`/`init(_ title: Text, content:)`；
+    `Window.init(_:id:content:)`（LocalizedStringKey/Text）；`MenuBarExtra` systemImage（`Label<Text,Image>`）；
+    `Settings.init(content:)`（`@escaping`）；`Picker/GroupBox/Link/DisclosureGroup` 的 LocalizedStringKey/`StringProtocol` 重载；
+    `Label(_:image:)` LocalizedStringKey；`ShareLink(_:item:subject:message:)`（`Text?`）；`Table.init(columns:rows:)`；
+    `TableColumn(_:value: KeyPath<RowValue, String>)`；`LazyVStack/LazyHStack.pinnedViews: PinnedScrollableViews` + `init()`；
+    `Grid(alignment:horizontalSpacing:verticalSpacing:content:)`、`GridRow(alignment: VerticalAlignment?)`；
+    `ViewThatFits(in: Axis.Set)`；`LabeledContent(_:value:)` 泛型 StringProtocol；
+    `TimelineView<Schedule: TimelineSchedule, Content>` + `Context(date/cadence/Cadence)` + `TimelineViewDefaultContext`；
+    `ExplicitTimelineSchedule` 泛型 `init(_ dates: Entries)` + `TimelineSchedule`；
+    `ProgressView.init<V: BinaryFloatingPoint>(value:total:)`（unconstrained extension）；`Gauge.init<V>(value:in:label:)`（unconstrained extension）；
+    `AngularGradient.init(gradient:center:angle:)`；`ToolbarContentBuilder.buildBlock<A>(_:) -> some ToolbarContent`；
+    `PresentationSizing` 各静态属性改 `where Self == ...`；`HierarchicalShapeStyle.primary/secondary/tertiary/quaternary` static；
+    `EditActions.delete/move/all` 移到 `RangeReplaceableCollection`/`MutableCollection` 约束 extension；
+    `EnvironmentKey._valuesEqual`（默认 false，`Value: Equatable` 时 `==`）；`ProgressView`/`Gauge` 泛型 init；`ToolbarItem` 的
+    `extension ToolbarItem where ID == ()` + `ToolbarContent` conformance；`View.modifier` 保留两种重载。
+- 新增 Apple-SDK 宽客户端 `tests/abi/apple_clients/swiftui_p273z.swift`（204 未解析符号，193 resolved，iOS 18 Tab/Gesture/KeyframeAnimator/
+  Commands/FocusState.Binding/Color.Resolved/EnvironmentValues 下标等），并用 Apple SDK typecheck + 我们的模块 emit-object 双通过。
+- 行为测试：`tests/ui/p273.swift` 新增 `GestureTabProbe`（`@GestureState` + `DragGesture.updating/onChanged/onEnded` +
+  `TabView(selection:) { Tab(systemImage:) }` + `TextSelection(insertionPoint:)` + `Color.resolve`），输出
+  `gestureTab=texts=G,TabOne kinds=drag drags=true insert=true resolved=1.0`，`run_p273.sh` 同步。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；dual-run/layout gate PASS；ABI baseline 12,712 符号；顶层类型 479/479；
+  SwiftUI 成员 1170/1170 = 100%；公开修饰符 417/417 = 100%。

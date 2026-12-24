@@ -49,6 +49,7 @@ enumcheck2=orient=4 menu=true sym=true win=true wl=true
 enumcheck3=true true true true true
 renderSide=texts=HI,lo eoFill=1 blend=true
 sectionCanvas=texts=head,body,foot canvasOps=true colResolved=1.0
+gestureTab=texts=G,TabOne kinds=drag drags=true insert=true resolved=1.0
 P273_TEST_DONE
 EXP
 )"

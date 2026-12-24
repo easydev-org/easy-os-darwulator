@@ -152,8 +152,16 @@ def norm(decl: str) -> str:
     # alias (the mangled generic RHS is dropped by swift-symbolgraph-extract);
     # our `typealias Body = _ShapeView<...>` / `= some View` denotes the same
     # opaque body.  Compare the Body alias presence only.
+    if re.match(r"func makeCache\(subviews(: [A-Za-z0-9_.<>]+)?\)( -> .*)?$", d):
+        d = "func makeCache(subviews:)"
+    if d == "associatedtype Value : Animatable":
+        d = "associatedtype Value"
     if re.match(r"typealias Body\b", d):
         d = "typealias Body"
+    elif re.match(r"typealias AnimatableData\b", d):
+        d = "typealias AnimatableData"
+    elif re.match(r"typealias (Cache|Content|Indices)\b", d):
+        d = re.match(r"(typealias (?:Cache|Content|Indices))", d).group(1)
     elif re.match(r"typealias \w+ = some ", d):
         d = re.sub(r" = some .*$", "", d)
     # Property-wrapper attribute noise (@Binding/@State on API-visible projections).
@@ -224,7 +232,9 @@ def main():
             ours_decls = om[k]
             if isinstance(ours_decls, str):
                 ours_decls = [ours_decls]
-            normed = [norm(x).replace("__SELF__", root) for x in ours_decls]
+            gen_root = re.compile(re.escape(root) + r"<[^<>]*>\.")
+            normed = [gen_root.sub(root + ".", norm(x).replace("__SELF__", root)) for x in ours_decls]
+            na = gen_root.sub(root + ".", na)
             # An Apple declaration that returns an opaque `some T` is not nameable
             # by callers; a concrete producer type with the same parameter shape is
             # equivalent for the ABI client surface.

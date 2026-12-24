@@ -10,28 +10,117 @@
 
 var _dwOnReceiveCancellables: [AnyCancellable] = []
 
-public struct DragGesture {
-    public struct Value {
+public protocol Gesture<Value> {
+    associatedtype Value
+    associatedtype Body: Gesture
+    var body: Self.Body { get }
+    func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode
+}
+extension Gesture where Self.Body == Never {
+    public var body: Never { fatalError() }
+}
+extension Never: Gesture {
+    public typealias Value = Never
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Never) -> Void, onEnded: @escaping (Never) -> Void) -> _VNode {
+        return _VNode(kind: "Empty")
+    }
+}
+extension Gesture {
+    public func onEnded(_ action: @escaping (Self.Value) -> Void) -> _EndedGesture<Self> {
+        return _EndedGesture(content: self, action: action)
+    }
+    public func updating<State>(_ state: GestureState<State>, body: @escaping (Self.Value, inout State, inout Transaction) -> Void) -> GestureStateGesture<Self, State> {
+        return GestureStateGesture(base: self, state: state, body: body)
+    }
+}
+extension Gesture where Self.Value: Equatable {
+    public func onChanged(_ action: @escaping (Self.Value) -> Void) -> _ChangedGesture<Self> {
+        return _ChangedGesture(content: self, action: action)
+    }
+}
+
+public struct _ChangedGesture<Content: Gesture>: Gesture, View, _SwiftUIViewNode where Content.Value: Equatable {
+    public typealias Value = Content.Value
+    public typealias Body = Never
+    public var content: Content
+    public var action: (Content.Value) -> Void
+    public init(content: Content, action: @escaping (Content.Value) -> Void) { self.content = content; self.action = action }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        return content._makeGestureNode(changed: changed, onChanged: { v in self.action(v); onChanged(v) }, onEnded: onEnded)
+    }
+    func _makeNode() -> _VNode {
+        return _makeGestureNode(changed: true, onChanged: { _ in }, onEnded: { _ in })
+    }
+}
+public struct _EndedGesture<Content: Gesture>: Gesture, View, _SwiftUIViewNode {
+    public typealias Value = Content.Value
+    public typealias Body = Never
+    public var content: Content
+    public var action: (Content.Value) -> Void
+    public init(content: Content, action: @escaping (Content.Value) -> Void) { self.content = content; self.action = action }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        return content._makeGestureNode(changed: changed, onChanged: onChanged, onEnded: { v in self.action(v); onEnded(v) })
+    }
+    func _makeNode() -> _VNode {
+        return _makeGestureNode(changed: false, onChanged: { _ in }, onEnded: { _ in })
+    }
+}
+@frozen public struct GestureStateGesture<Base: Gesture, State>: Gesture, View, _SwiftUIViewNode {
+    public typealias Value = Base.Value
+    public typealias Body = Never
+    public var base: Base
+    public var state: GestureState<State>
+    public var body_: (Base.Value, inout State, inout Transaction) -> Void
+    public var body: (GestureStateGesture<Base, State>.Value, inout State, inout Transaction) -> Void {
+        get { return body_ }
+        set { body_ = newValue }
+    }
+    public init(base: Base, state: GestureState<State>, body: @escaping (GestureStateGesture<Base, State>.Value, inout State, inout Transaction) -> Void) {
+        self.base = base; self.state = state; self.body_ = body
+    }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        var st = state.wrappedValue
+        var tx = Transaction()
+        let bodyFn = body_
+        return base._makeGestureNode(changed: true, onChanged: { v in bodyFn(v, &st, &tx); self.state.wrappedValue = st; onChanged(v) }, onEnded: onEnded)
+    }
+    func _makeNode() -> _VNode {
+        return _makeGestureNode(changed: true, onChanged: { _ in }, onEnded: { _ in })
+    }
+}
+
+public struct DragGesture: Gesture {
+    public struct Value: Equatable, Sendable {
         public var startLocation: CGPoint
         public var location: CGPoint
         public var translation: CGSize { return CGSize(width: location.x - startLocation.x, height: location.y - startLocation.y) }
         public var predictedEndLocation: CGPoint { return location }
         public var predictedEndTranslation: CGSize { return translation }
         public var time: Date = Date()
+        public static func == (a: Value, b: Value) -> Bool {
+            return a.startLocation == b.startLocation && a.location == b.location && a.time == b.time
+        }
     }
+    public typealias Body = Never
     public var minimumDistance: CGFloat
-    public var coordinateSpace: Int
-    public init(minimumDistance: CGFloat = 10, coordinateSpace: Int = 0) {
+    public var coordinateSpace: CoordinateSpace
+    public init(minimumDistance: CGFloat = 10, coordinateSpace: CoordinateSpace = .local) {
         self.minimumDistance = minimumDistance; self.coordinateSpace = coordinateSpace
     }
-    public func onChanged(_ action: @escaping (Value) -> Void) -> _DragGestureModifier {
-        return _DragGestureModifier(gesture: self, onChanged: action, onEnded: nil)
-    }
-    public func onEnded(_ action: @escaping (Value) -> Void) -> _DragGestureModifier {
-        return _DragGestureModifier(gesture: self, onChanged: nil, onEnded: action)
-    }
-    public func updating<State>(_ state: State, body: @escaping (Value, inout State) -> Void) -> _DragGestureModifier {
-        return _DragGestureModifier(gesture: self, onChanged: nil, onEnded: nil)
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        let n = _VNode(kind: "DragGestureArea")
+        n.mod = _Mod(name: "drag", args: ["min": "\(Double(minimumDistance))"],
+                     dragChanged: { start, loc in
+                         var v = DragGesture.Value(startLocation: start, location: loc)
+                         v.time = Date()
+                         onChanged(v)
+                     },
+                     dragEnded: { loc in
+                         var v = DragGesture.Value(startLocation: loc, location: loc)
+                         v.time = Date()
+                         onEnded(v)
+                     })
+        return n
     }
 }
 
@@ -50,33 +139,23 @@ public struct _DragGestureModifier {
     }
     public var body: Never { fatalError() }
 }
-
 extension _DragGestureModifier: View, _SwiftUIViewNode {
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "DragGestureArea")
         let changed = onChanged
         let ended = onEnded
-        let minDist = Double(gesture.minimumDistance)
-        n.mod = _Mod(name: "drag", args: ["min": "\(minDist)"],
-                     dragChanged: { start, loc in
-                         var v = DragGesture.Value(startLocation: start, location: loc)
-                         v.time = Date()
-                         changed?(v)
-                     },
-                     dragEnded: { loc in
-                         var v = DragGesture.Value(startLocation: loc, location: loc)
-                         v.time = Date()
-                         ended?(v)
-                     })
-        return n
+        return gesture._makeGestureNode(changed: true, onChanged: { changed?($0) }, onEnded: { ended?($0) })
     }
 }
 
-public struct TapGesture {
+public struct TapGesture: Gesture {
+    public typealias Value = Void
+    public typealias Body = Never
     public var count: Int
     public init(count: Int = 1) { self.count = count }
-    public func onEnded(_ action: @escaping () -> Void) -> _TapGestureModifier {
-        return _TapGestureModifier(count: count, action: action)
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Void) -> Void, onEnded: @escaping (Void) -> Void) -> _VNode {
+        let n = _VNode(kind: "Modified")
+        n.mod = _Mod(name: "onTap", args: ["count": "\(count)"], action: { onEnded(()) })
+        return n
     }
 }
 public struct _TapGestureModifier {
@@ -92,11 +171,17 @@ extension _TapGestureModifier: View, _SwiftUIViewNode {
     }
 }
 
-public struct LongPressGesture {
+public struct LongPressGesture: Gesture {
+    public typealias Value = Bool
+    public typealias Body = Never
     public var minimumDuration: Double
-    public init(minimumDuration: Double = 0.5) { self.minimumDuration = minimumDuration }
-    public func onEnded(_ action: @escaping () -> Void) -> _LongPressModifier {
-        return _LongPressModifier(duration: minimumDuration, action: action)
+    public var maximumDistance: CGFloat = 10
+    public init(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10) { self.minimumDuration = minimumDuration; self.maximumDistance = maximumDistance }
+    public init(minimumDuration: Double) { self.minimumDuration = minimumDuration }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Bool) -> Void, onEnded: @escaping (Bool) -> Void) -> _VNode {
+        let n = _VNode(kind: "Modified")
+        n.mod = _Mod(name: "onLongPress", args: ["duration": "\(minimumDuration)"], action: { onEnded(true) })
+        return n
     }
 }
 public struct _LongPressModifier {
@@ -112,15 +197,31 @@ extension _LongPressModifier: View, _SwiftUIViewNode {
     }
 }
 
-public struct MagnificationGesture {
-    public init(minimumScaleDelta: CGFloat = 0) {}
-    public func onChanged(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "magnify", action: action) }
-    public func onEnded(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "magnifyEnd", action: action) }
+public struct MagnificationGesture: Gesture {
+    public typealias Value = CGFloat
+    public typealias Body = Never
+    public var minimumScaleDelta: CGFloat
+    public init(minimumScaleDelta: CGFloat = 0.01) { self.minimumScaleDelta = minimumScaleDelta }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (CGFloat) -> Void, onEnded: @escaping (CGFloat) -> Void) -> _VNode {
+        let n = _VNode(kind: "Modified")
+        let name = changed ? "magnify" : "magnifyEnd"
+        let cb = changed ? onChanged : onEnded
+        n.mod = _Mod(name: name, action: { cb(0) })
+        return n
+    }
 }
-public struct RotationGesture {
-    public init(minimumAngleDelta: CGFloat = 0) {}
-    public func onChanged(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "rotate", action: action) }
-    public func onEnded(_ action: @escaping (CGFloat) -> Void) -> _GestureValueModifier { return _GestureValueModifier(name: "rotateEnd", action: action) }
+public struct RotationGesture: Gesture {
+    public typealias Value = Angle
+    public typealias Body = Never
+    public var minimumAngleDelta: Angle
+    public init(minimumAngleDelta: Angle = .degrees(1)) { self.minimumAngleDelta = minimumAngleDelta }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Angle) -> Void, onEnded: @escaping (Angle) -> Void) -> _VNode {
+        let n = _VNode(kind: "Modified")
+        let name = changed ? "rotate" : "rotateEnd"
+        let cb = changed ? onChanged : onEnded
+        n.mod = _Mod(name: name, action: { cb(Angle()) })
+        return n
+    }
 }
 public struct _GestureValueModifier {
     public var name: String
@@ -134,49 +235,74 @@ extension _GestureValueModifier: View, _SwiftUIViewNode {
         return n
     }
 }
-public struct ExclusiveGesture<First: View, Second: View> {
+public struct ExclusiveGesture<First: Gesture, Second: Gesture>: Gesture {
+    public enum Value { case first(First.Value), second(Second.Value) }
+    public typealias Body = Never
     public var first: First; public var second: Second
     public init(_ first: First, _ second: Second) { self.first = first; self.second = second }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        return _VNode(kind: "Empty")
+    }
 }
-public struct SimultaneousGesture<First: View, Second: View> {
+public struct SimultaneousGesture<First: Gesture, Second: Gesture>: Gesture {
+    public struct Value { public var first: First.Value?; public var second: Second.Value? }
+    public typealias Body = Never
     public var first: First; public var second: Second
     public init(_ first: First, _ second: Second) { self.first = first; self.second = second }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        return first._makeGestureNode(changed: changed, onChanged: { _ in }, onEnded: { _ in })
+    }
 }
-public struct SequenceGesture<First: View, Second: View> {
+public struct SequenceGesture<First: Gesture, Second: Gesture>: Gesture {
+    public enum Value { case first(First.Value), second(First.Value, Second.Value?) }
+    public typealias Body = Never
     public var first: First; public var second: Second
     public init(_ first: First, _ second: Second) { self.first = first; self.second = second }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        return first._makeGestureNode(changed: changed, onChanged: { _ in }, onEnded: { _ in })
+    }
 }
-public struct EmptyGesture: View {
+public struct EmptyGesture: Gesture, View {
+    public typealias Value = Void
+    public typealias Body = Never
     public init() {}
     public var body: Never { fatalError() }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Void) -> Void, onEnded: @escaping (Void) -> Void) -> _VNode {
+        return _VNode(kind: "Empty")
+    }
 }
-public struct AnyGesture<Value> {
-    public init<T>(_ gesture: T) {}
+public struct AnyGesture<Value>: Gesture {
+    public typealias Body = Never
+    public init<T: Gesture>(_ gesture: T) where T.Value == Value {}
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        return _VNode(kind: "Empty")
+    }
 }
-public struct SpatialTapGesture {
-    public init(count: Int = 1, coordinateSpace: Int = 0) {}
-    public func onEnded(_ action: @escaping (DragGesture.Value) -> Void) -> _TapGestureModifier { return _TapGestureModifier(count: 1, action: {}) }
+public struct SpatialTapGesture: Gesture {
+    public struct Value: Equatable, Sendable {
+        public var location: CGPoint = .zero
+        public static func == (a: Value, b: Value) -> Bool { return a.location == b.location }
+    }
+    public typealias Body = Never
+    public var count: Int
+    public var coordinateSpace: CoordinateSpace
+    public init(count: Int = 1, coordinateSpace: CoordinateSpace = .local) { self.count = count; self.coordinateSpace = coordinateSpace }
+    public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
+        let n = _VNode(kind: "Modified")
+        n.mod = _Mod(name: "onTap", args: ["count": "\(count)"], action: { onEnded(Value()) })
+        return n
+    }
 }
 
 // ---- More View modifiers -------------------------------------------------
 
 extension View {
     public func gesture<T>(_ gesture: T) -> some View {
-        if let d = gesture as? _DragGestureModifier {
-            let n = _VNode(kind: "Modified", props: ["mod": "drag"])
-            n.mod = d._makeNode().mod
-            let v = _VNode(kind: "Modified", props: ["mod": "drag"])
-            v.mod = d._makeNode().mod
-            return AnyView(_DragWrapper(content: self, mod: v.mod!))
-        }
-        if let t = gesture as? _TapGestureModifier {
-            return AnyView(_ModifiedView(self, _Mod(name: "onTap", args: ["count": "\(t.count)"], action: t.action)))
-        }
-        if let l = gesture as? _LongPressModifier {
-            return AnyView(_ModifiedView(self, _Mod(name: "onLongPress", action: l.action)))
-        }
-        if let g = gesture as? _GestureValueModifier {
-            return AnyView(_ModifiedView(self, _Mod(name: g.name, action: { g.action(0) })))
+        if let g = gesture as? any _SwiftUIViewNode {
+            let n = g._makeNode()
+            if let mod = n.mod {
+                return AnyView(_DragWrapper(content: self, mod: mod))
+            }
         }
         return AnyView(self)
     }
@@ -361,7 +487,8 @@ extension View {
     
     public func minimumScaleFactor(_ factor: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "minimumScaleFactor", args: ["f": "\(factor)"])) }
     public func monospacedDigit() -> some View { return _ModifiedView(self, _Mod(name: "monospacedDigit")) }
-    public func textSelection(_ enabled: Bool) -> some View { return self }
+    @_disfavoredOverload public func textSelection(_ enabled: Bool) -> some View { return self }
+    @_disfavoredOverload public func textSelection<S: TextSelectability>(_ selectability: S) -> some View { return self }
     @_disfavoredOverload public func textCase(_ mode: Int) -> some View { return _ModifiedView(self, _Mod(name: "textCase", args: ["mode": "\(mode)"])) }
     @_disfavoredOverload public func textCase(_ textCase: Text.Case?) -> some View {
         let mode: String
@@ -519,12 +646,18 @@ public struct LabeledContent<Label: View, Content: View>: View, _SwiftUIViewNode
     }
 }
 extension LabeledContent where Label == Text, Content == Text {
-    public init(_ titleKey: String, value: String) {
+    public init<S: StringProtocol>(_ titleKey: LocalizedStringKey, value: S) {
+        self.label = Text(titleKey.key); self.content = Text(String(value))
+    }
+    @_disfavoredOverload public init(_ titleKey: String, value: String) {
         self.label = Text(titleKey); self.content = Text(value)
     }
 }
 extension LabeledContent where Label == Text {
-    public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey.key); self.content = content()
+    }
+    @_disfavoredOverload public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
         self.label = Text(titleKey); self.content = content()
     }
 }
@@ -549,12 +682,18 @@ extension ShareLink where Label == Text, PreviewImage == Never, PreviewIcon == N
         self.items = items; self.subject = subject; self.message = message; self.label = Text("Share")
     }
 }
-extension ShareLink where Data == CollectionOfOne<String>, Label == DefaultShareLinkLabel, PreviewImage == Never, PreviewIcon == Never {
-    public init(_ titleKey: LocalizedStringKey, item: String, subject: String? = nil, message: Text? = nil) {
-        self.items = CollectionOfOne(item); self.subject = subject; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
+extension ShareLink where PreviewImage == Never, PreviewIcon == Never, Label == DefaultShareLinkLabel, Data == CollectionOfOne<String> {
+    public init(_ titleKey: LocalizedStringKey, item: String, subject: Text? = nil, message: Text? = nil) {
+        self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
     }
-    public init(item: String, subject: String? = nil, message: Text? = nil) {
-        self.items = CollectionOfOne(item); self.subject = subject; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, item: String, subject: Text? = nil, message: Text? = nil) {
+        self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
+    }
+    public init(_ title: Text, item: String, subject: Text? = nil, message: Text? = nil) {
+        self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
+    }
+    public init(item: String, subject: Text? = nil, message: Text? = nil) {
+        self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
     }
 }
 extension ShareLink where Data == [String], Label == Text, PreviewImage == Never, PreviewIcon == Never {
@@ -589,6 +728,18 @@ public struct DisclosureGroup<Label: View, Content: View>: View, _SwiftUIViewNod
 extension DisclosureGroup where Label == Text {
     public init(_ titleKey: String, isExpanded: Binding<Bool>? = nil, @ViewBuilder content: () -> Content) {
         self.isExpanded = isExpanded; self.content = content(); self.label = Text(titleKey)
+    }
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping () -> Content) {
+        self.isExpanded = nil; self.content = content(); self.label = Text(titleKey)
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ label: S, @ViewBuilder content: @escaping () -> Content) {
+        self.isExpanded = nil; self.content = content(); self.label = Text(label)
+    }
+    public init(_ titleKey: LocalizedStringKey, isExpanded: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) {
+        self.isExpanded = isExpanded; self.content = content(); self.label = Text(titleKey)
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ label: S, isExpanded: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) {
+        self.isExpanded = isExpanded; self.content = content(); self.label = Text(label)
     }
 }
 
@@ -630,17 +781,19 @@ public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Parent: V
 public protocol TableRowContent<TableRowValue> {
     associatedtype TableRowValue: Identifiable
 }
-extension Never: SortComparator {
+public typealias SortComparator = Foundation.SortComparator
+extension Never: Foundation.SortComparator {
     public typealias Compared = Never
     public func compare(_ lhs: Never, _ rhs: Never) -> ComparisonResult { return .orderedSame }
+    public var order: SortOrder {
+        get { return .forward }
+        set {}
+    }
 }
-public protocol SortComparator: Hashable, Sendable {
-    associatedtype Compared
-    func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult
-}
-public struct KeyPathComparator<Compared>: SortComparator {
+public struct KeyPathComparator<Compared>: Foundation.SortComparator {
     public var keyPath: AnyKeyPath
-    public init<Value>(_ keyPath: KeyPath<Compared, Value>, order: ComparisonResult = .orderedAscending) { self.keyPath = keyPath }
+    public var order: SortOrder
+    public init<Value>(_ keyPath: KeyPath<Compared, Value>, order: SortOrder = .forward) { self.keyPath = keyPath; self.order = order }
     public func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult { return .orderedSame }
 }
 public protocol TableColumnContent<TableRowValue, TableColumnSortComparator> {
@@ -667,6 +820,10 @@ public struct Table<Value: Identifiable, Rows: TableRowContent, Columns: TableCo
         self.rows = rows; self.columns = columns()
         _ = rows2()
     }
+    public init(columns: () -> Columns, rows: () -> Rows) {
+        self.columns = columns(); self.rows = []
+        _ = rows()
+    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Table", props: ["rows": "\(rows.count)"])
@@ -685,6 +842,15 @@ public struct TableColumn<RowValue: Identifiable, Sort: SortComparator, Content:
     }
     @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text {
         self.title = String(title); self.content = content; self.label = Text(title); self.sort = nil
+    }
+    public init(_ titleKey: LocalizedStringKey, value: KeyPath<RowValue, String>) where Content == Text, Sort == Never, Label == Text {
+        self.title = titleKey.key; self.content = { Text($0[keyPath: value]) }; self.label = Text(titleKey); self.sort = nil
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, value: KeyPath<RowValue, String>) where Content == Text, Sort == Never, Label == Text {
+        self.title = String(title); self.content = { Text($0[keyPath: value]) }; self.label = Text(title); self.sort = nil
+    }
+    public init(_ text: Text, value: KeyPath<RowValue, String>) where Content == Text, Sort == Never, Label == Text {
+        self.title = _textString(text); self.content = { Text($0[keyPath: value]) }; self.label = text; self.sort = nil
     }
     public init(_ titleKey: LocalizedStringKey, value: @escaping (RowValue) -> String) where Content == Text, Sort == Never, Label == Text {
         self.title = titleKey.key; self.content = { Text(value($0)) }; self.label = Text(titleKey); self.sort = nil
@@ -810,11 +976,15 @@ public struct PhaseAnimator<Phase: Equatable, Content: View>: View, _SwiftUIView
         return n
     }
 }
-public struct KeyframeAnimator<Value, Content: View>: View, _SwiftUIViewNode {
+public struct KeyframeAnimator<Value: Animatable, KeyframePath: Keyframes, Content: View>: View, _SwiftUIViewNode where Value == KeyframePath.Value {
     public var initialValue: Value
     public var content: (Value) -> Content
-    public init(initialValue: Value, @ViewBuilder content: @escaping (Value) -> Content) {
-        self.initialValue = initialValue; self.content = content
+    public var keyframes: (Value) -> KeyframePath
+    public init(initialValue: Value, trigger: some Equatable, @ViewBuilder content: @escaping (Value) -> Content, @KeyframesBuilder<Value> keyframes: @escaping (Value) -> KeyframePath) {
+        self.initialValue = initialValue; self.content = content; self.keyframes = keyframes
+    }
+    public init(initialValue: Value, repeating: Bool = true, @ViewBuilder content: @escaping (Value) -> Content, @KeyframesBuilder<Value> keyframes: @escaping (Value) -> KeyframePath) {
+        self.initialValue = initialValue; self.content = content; self.keyframes = keyframes
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
@@ -823,8 +993,14 @@ public struct KeyframeAnimator<Value, Content: View>: View, _SwiftUIViewNode {
         return n
     }
 }
-public struct KeyframeTrack<Root, Value, Content> where Content: KeyframeTrackContent, Content.Value == Value {
-    public init(_ keyPath: KeyPath<Root, Value>, _ content: Content) {}
+public struct KeyframeTrack<Root, Value, Content>: Keyframes where Content: KeyframeTrackContent, Content.Value == Value, Value: Animatable {
+    public typealias Body = KeyframeTrack<Root, Value, Content>
+    public var body: KeyframeTrack<Root, Value, Content> { return self }
+    public var content: Content
+    public init(_ content: Content) where Root == Value { self.content = content }
+    public init(_ keyPath: WritableKeyPath<Root, Value>, _ content: Content) { self.content = content }
+    public init(_ keyPath: KeyPath<Root, Value>, _ content: Content) { self.content = content }
+    public func _resolve(into resolved: inout _ResolvedKeyframes<Root>, initialValue: Root, initialVelocity: Root?) {}
 }
 public struct CubicKeyframe<Value: Animatable>: KeyframeTrackContent {
     public typealias Body = CubicKeyframe<Value>
@@ -839,7 +1015,10 @@ public struct LinearKeyframe<Value: Animatable>: KeyframeTrackContent {
     public var body: LinearKeyframe<Value> { return self }
     public var toValue: Value
     public var duration: Double
-    public init(_ value: Value, duration: Double) { self.toValue = value; self.duration = duration }
+    public var timingCurve: UnitCurve
+    public init(_ value: Value, duration: Double, timingCurve: UnitCurve = .linear) {
+        self.toValue = value; self.duration = duration; self.timingCurve = timingCurve
+    }
     public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
 }
 public struct SpringKeyframe<Value: Animatable>: KeyframeTrackContent {
@@ -855,7 +1034,10 @@ public struct SpringKeyframe<Value: Animatable>: KeyframeTrackContent {
 
 public struct ViewThatFits<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
-    public init(in axes: Int = 3, @ViewBuilder content: () -> Content) { self.content = content() }
+    public var axes: Axis.Set
+    public init(in axes: Axis.Set = [.horizontal, .vertical], @ViewBuilder content: () -> Content) {
+        self.content = content(); self.axes = axes
+    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "ViewThatFits")
@@ -921,16 +1103,23 @@ public struct Tab<Value: Hashable, Content: View, Label: View>: View, _SwiftUIVi
     public init(value: Value, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
         self.label = label(); self.content = content(); self.value = value
     }
-    public init(_ titleKey: LocalizedStringKey, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == SwiftUI.Label<Text, Image> {
-        self.label = SwiftUI.Label(title: { Text(titleKey) }, icon: { Image(systemName: systemImage) }); self.content = content(); self.value = value
+    public init(_ titleKey: LocalizedStringKey, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel {
+        self.label = DefaultTabLabel(); self.content = content(); self.value = value
     }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == SwiftUI.Label<Text, Image> {
-        self.label = SwiftUI.Label(title: { Text(title) }, icon: { Image(systemName: systemImage) }); self.content = content(); self.value = value
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel {
+        self.label = DefaultTabLabel(); self.content = content(); self.value = value
     }
-    public init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) where Label == SwiftUI.Label<Text, Image> {
-        self.label = SwiftUI.Label(title: { Text(titleKey) }, icon: { Image(systemName: systemImage) }); self.content = content(); self.value = Never.self as! Value
+    public init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel {
+        self.label = DefaultTabLabel(); self.content = content(); self.value = Never.self as! Value
     }
-    public var body: Never { fatalError() }
+    public init(value: Value, @ViewBuilder content: () -> Content) where Label == EmptyView {
+        self.label = EmptyView() as! Label; self.content = content(); self.value = value
+    }
+    public init(_ title: Text, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel {
+        self.label = DefaultTabLabel(); self.content = content(); self.value = value
+    }
+    public var body: Tab<Value, Content, Label> { return self }
+    public var _identifiedView: some View { return EmptyView() }
     func _makeNode() -> _VNode {
         let ln = _renderAny(label)
         var title = ""
@@ -941,6 +1130,9 @@ public struct Tab<Value: Hashable, Content: View, Label: View>: View, _SwiftUIVi
         n.add(_renderAny(content))
         return n
     }
+}
+extension Tab: TabContent where Value: Hashable, Content: View, Label: View {
+    public typealias TabValue = Value
 }
 extension Tab where Value == Never, Label == Text {
     public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
@@ -981,6 +1173,12 @@ public struct Window<Content: View>: Scene {
     public init(_ titleKey: String, id: String, @ViewBuilder content: @escaping () -> Content) {
         self.title = titleKey; self.id = id; self.content = content
     }
+    public init(_ titleKey: LocalizedStringKey, id: String, @ViewBuilder content: @escaping () -> Content) {
+        self.title = titleKey.key; self.id = id; self.content = content
+    }
+    public init(_ title: Text, id: String, @ViewBuilder content: @escaping () -> Content) {
+        self.title = _textString(title); self.id = id; self.content = content
+    }
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "Window")
         n.title = title
@@ -1017,21 +1215,48 @@ public struct DocumentGroup<Document: AnyObject, Content: View>: Scene {
     }
 }
 
-public struct Commands: Scene {
-    public var content: () -> Any
-    public init(@ViewBuilder content: @escaping () -> Any) { self.content = content }
-    public var _sceneNode: _SceneNode { let n = _SceneNode(kind: "Commands"); return n }
+public struct _CommandsInputs { public init() {} }
+public struct _CommandsOutputs { public init() {} }
+public struct _ResolvedCommands { public init() {} }
+public protocol Commands {
+    associatedtype Body: Commands
+    @CommandsBuilder var body: Self.Body { get }
+    static func _makeCommands(content: _GraphValue<Self>, inputs: _CommandsInputs) -> _CommandsOutputs
+    func _resolve(into resolved: inout _ResolvedCommands)
 }
-public struct CommandGroup: Scene {
-    public var content: () -> Any
-    public init(replacing: Int = 0, @ViewBuilder content: @escaping () -> Any) { self.content = content }
-    public var _sceneNode: _SceneNode { let n = _SceneNode(kind: "CommandGroup"); return n }
+extension Commands {
+    public static func _makeCommands(content: _GraphValue<Self>, inputs: _CommandsInputs) -> _CommandsOutputs { return _CommandsOutputs() }
+    public func _resolve(into resolved: inout _ResolvedCommands) {}
 }
-public struct CommandMenu: Scene {
+extension Never: Commands {
+    public typealias Body = Never
+}
+public struct EmptyCommands: Commands {
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+    public init() {}
+}
+public struct CommandGroup<Content: View>: Commands {
+    public typealias Body = Never
+    public var content: Content
+    public var body: Never { fatalError() }
+    public init(before group: CommandGroupPlacement, @ViewBuilder addition: () -> Content) { self.content = addition() }
+    public init(after group: CommandGroupPlacement, @ViewBuilder addition: () -> Content) { self.content = addition() }
+    public init(replacing group: CommandGroupPlacement, @ViewBuilder addition: () -> Content) { self.content = addition() }
+}
+public struct CommandMenu<Content: View>: Commands {
+    public typealias Body = Never
     public var title: String
-    public var content: () -> Any
-    public init(_ name: String, @ViewBuilder content: @escaping () -> Any) { self.title = name; self.content = content }
-    public var _sceneNode: _SceneNode { let n = _SceneNode(kind: "CommandMenu"); n.title = title; return n }
+    public var content: Content
+    public var body: Never { fatalError() }
+    public init(_ nameKey: LocalizedStringKey, @ViewBuilder content: () -> Content) { self.title = nameKey.key; self.content = content() }
+    public init(_ name: Text, @ViewBuilder content: () -> Content) { self.title = name.content; self.content = content() }
+    @_disfavoredOverload public init<S: StringProtocol>(_ name: S, @ViewBuilder content: () -> Content) { self.title = String(name); self.content = content() }
+}
+public struct TupleCommandContent<T>: Commands {
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+    public init(_ value: T) {}
 }
 public struct CommandGroupPlacement: Hashable, Sendable {
     public var rawValue: Int
@@ -1065,9 +1290,6 @@ public struct ToolbarItem<ID, Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var placement: String
     public var id: ID
-    public init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) where ID == () {
-        self.placement = "\(placement.rawValue)"; self.content = content(); self.id = () as! ID
-    }
     public init(id: ID, placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) {
         self.placement = "\(placement.rawValue)"; self.content = content(); self.id = id
     }
@@ -1079,6 +1301,12 @@ public struct ToolbarItem<ID, Content: View>: View, _SwiftUIViewNode {
         let n = _VNode(kind: "ToolbarItem", props: ["placement": placement])
         n.add(_renderAny(content))
         return n
+    }
+}
+extension ToolbarItem: ToolbarContent {}
+extension ToolbarItem where ID == () {
+    public init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) {
+        self.placement = "\(placement.rawValue)"; self.content = content(); self.id = () as! ID
     }
 }
 public struct ToolbarItemGroup<Content: View>: View, _SwiftUIViewNode {
@@ -1228,7 +1456,7 @@ open class NSHostingController<Content: View>: NSViewController {
 final class _DelegateBox<D> { var value: D; init(_ v: D) { value = v } }
 @propertyWrapper
 public struct NSApplicationDelegateAdaptor<DelegateType: NSObject> {
-    private let box: _DelegateBox<DelegateType>
+    let box: _DelegateBox<DelegateType>
     public init(_ delegateType: DelegateType.Type = DelegateType.self) {
         self.box = _DelegateBox(DelegateType.init())
     }
@@ -1236,8 +1464,10 @@ public struct NSApplicationDelegateAdaptor<DelegateType: NSObject> {
         get { return box.value }
         nonmutating set { box.value = newValue }
     }
-    public var projectedValue: Binding<DelegateType> {
-        return Binding(get: { self.box.value }, set: { self.box.value = $0 })
+}
+extension NSApplicationDelegateAdaptor where DelegateType: ObservableObject {
+    public var projectedValue: ObservedObject<DelegateType>.Wrapper {
+        return ObservedObject<DelegateType>.Wrapper(obj: box.value)
     }
 }
 

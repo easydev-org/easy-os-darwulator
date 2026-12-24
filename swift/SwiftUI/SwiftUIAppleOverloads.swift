@@ -165,9 +165,10 @@ public struct DefaultShareLinkLabel: View {
     public init() {}
     public var body: some View { return Text("Share") }
 }
-public struct DefaultTabLabel: View {
+public struct DefaultTabLabel: View, _SwiftUIViewNode {
     public init() {}
-    public var body: some View { return EmptyView() }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return _VNode(kind: "Empty") }
 }
 public struct CollectionOfOne<Element>: RandomAccessCollection {
     public var element: Element
@@ -183,7 +184,7 @@ extension View {
     public func navigationSubtitle(_ subtitleKey: LocalizedStringKey) -> some View {
         return _ModifiedView(self, _Mod(name: "navigationSubtitle"))
     }
-    public func keyframeAnimator<Value>(initialValue: Value, repeating: Bool = true, @ViewBuilder content: @escaping @Sendable (PlaceholderContentView<Self>, Value) -> some View, @KeyframesBuilder<Value> keyframes: @escaping (Value) -> some Keyframes<Value>) -> some View {
+    public func keyframeAnimator<Value: Animatable>(initialValue: Value, repeating: Bool = true, @ViewBuilder content: @escaping @Sendable (PlaceholderContentView<Self>, Value) -> some View, @KeyframesBuilder<Value> keyframes: @escaping (Value) -> some Keyframes<Value>) -> some View {
         var m = _Mod(name: "keyframeAnimator")
         m.keyframeValue = "\(initialValue)"
         _ = keyframes(initialValue)
@@ -233,7 +234,7 @@ extension View {
         return _ModifiedView(self, _Mod(name: "onSubmit", action: action))
     }
     public func focused(_ binding: FocusState<Bool>.Binding) -> some View {
-        return _ModifiedView(self, _Mod(name: "focused", args: ["f": "\(binding.wrappedValue)"]))
+        return _ModifiedView(self, _Mod(name: "focused", args: ["f": "\(binding.wrappedValue)"], action: { binding.wrappedValue = true }))
     }
     public func alert(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ViewBuilder actions: () -> some View) -> some View {
         return _ModifiedView(self, _Mod(name: "alert", args: ["title": titleKey.key], isPresented: { isPresented.wrappedValue }))

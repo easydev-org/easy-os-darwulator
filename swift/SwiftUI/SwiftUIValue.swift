@@ -771,13 +771,13 @@ public struct EllipticalGradient: View, _SwiftUIViewNode {
         self.startRadiusFraction = startRadiusFraction; self.endRadiusFraction = endRadiusFraction
         self.locations = stops.map { $0.location }
     }
-    public var body: Never { fatalError() }
+    public var body: _ShapeView<Rectangle, EllipticalGradient> { return _ShapeView(shape: Rectangle(), style: self, fillStyle: FillStyle()) }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "EllipticalGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ","),
                                                            "center": "\(center.x),\(center.y)",
                                                            "startRadiusFraction": "\(startRadiusFraction)",
                                                            "endRadiusFraction": "\(endRadiusFraction)"])
-        n.colors = colors.map { $0.cgColor }
+        n.colors = colors.map { $0._cg }
         n.props["locations"] = locations.map { "\($0)" }.joined(separator: ",")
         return n
     }
@@ -921,7 +921,10 @@ extension DynamicProperty {
     public static var _propertyBehaviors: UInt32 { return 0 }
 }
 extension EnvironmentKey {
-    public static func _valuesEqual(_ lhs: Self.Value, _ rhs: Self.Value) -> Bool { return true }
+    public static func _valuesEqual(_ lhs: Self.Value, _ rhs: Self.Value) -> Bool { return false }
+}
+extension EnvironmentKey where Self.Value: Equatable {
+    public static func _valuesEqual(_ lhs: Self.Value, _ rhs: Self.Value) -> Bool { return lhs == rhs }
 }
 
 @propertyWrapper @dynamicMemberLookup public struct Bindable<Value> {
@@ -936,13 +939,9 @@ extension EnvironmentKey {
         get { return instance[keyPath: storageKeyPath].wrappedValue }
         set { instance[keyPath: storageKeyPath].wrappedValue = newValue }
     }
-    public subscript<Subject>(dynamicMember keyPath: WritableKeyPath<Value, Subject>) -> Binding<Subject> {
-        var value = wrappedValue
-        return Binding(get: { var v = value; return v[keyPath: keyPath] }, set: { var v = value; v[keyPath: keyPath] = $0; value = v })
-    }
-    public subscript<Subject>(dynamicMember keyPath: WritableKeyPath<Value, Subject?>) -> Binding<Subject?> {
-        var value = wrappedValue
-        return Binding(get: { var v = value; return v[keyPath: keyPath] }, set: { var v = value; v[keyPath: keyPath] = $0; value = v })
+    public subscript<Subject>(dynamicMember keyPath: ReferenceWritableKeyPath<Value, Subject>) -> Binding<Subject> {
+        let object = wrappedValue
+        return Binding(get: { object[keyPath: keyPath] }, set: { object[keyPath: keyPath] = $0 })
     }
 }
 
@@ -1223,15 +1222,18 @@ public struct SeparatorShapeStyle: ShapeStyle {
 
 @frozen public struct HierarchicalShapeStyle: ShapeStyle {
     var id: UInt32
+    public init(id: UInt32) { self.id = id }
     public static let primary = HierarchicalShapeStyle(id: 0)
     public static let secondary = HierarchicalShapeStyle(id: 1)
     public static let tertiary = HierarchicalShapeStyle(id: 2)
     public static let quaternary = HierarchicalShapeStyle(id: 3)
-    public static let quinary = HierarchicalShapeStyle(id: 4)
     public typealias Resolved = Never
     public func _apply(to shape: inout _ShapeStyle_Shape) {}
     public static func _apply(to type: inout _ShapeStyle_ShapeType) {}
     public func resolve(in environment: EnvironmentValues) -> Never { fatalError() }
+}
+extension HierarchicalShapeStyle {
+    public static let quinary = HierarchicalShapeStyle(id: 4)
 }
 
 @frozen public struct AnyShapeStyle: ShapeStyle {
@@ -1348,18 +1350,16 @@ extension ShapeStyle where Self == Material {
 }
 extension ShapeStyle where Self == HierarchicalShapeStyle {
     @_alwaysEmitIntoClient public static var primary: HierarchicalShapeStyle { return .primary }
-}
-extension ShapeStyle where Self == HierarchicalShapeStyle {
     @_alwaysEmitIntoClient public static var secondary: HierarchicalShapeStyle { return .secondary }
-}
-extension ShapeStyle where Self == HierarchicalShapeStyle {
     @_alwaysEmitIntoClient public static var tertiary: HierarchicalShapeStyle { return .tertiary }
-}
-extension ShapeStyle where Self == HierarchicalShapeStyle {
     @_alwaysEmitIntoClient public static var quaternary: HierarchicalShapeStyle { return .quaternary }
-}
-extension ShapeStyle where Self == HierarchicalShapeStyle {
     @_alwaysEmitIntoClient public static var quinary: HierarchicalShapeStyle { return .quinary }
+}
+extension ShapeStyle {
+    @_alwaysEmitIntoClient public var secondary: some ShapeStyle { return HierarchicalShapeStyleModifier(base: self, level: 1) }
+    @_alwaysEmitIntoClient public var tertiary: some ShapeStyle { return HierarchicalShapeStyleModifier(base: self, level: 2) }
+    @_alwaysEmitIntoClient public var quaternary: some ShapeStyle { return HierarchicalShapeStyleModifier(base: self, level: 3) }
+    @_alwaysEmitIntoClient public var quinary: some ShapeStyle { return HierarchicalShapeStyleModifier(base: self, level: 4) }
 }
 extension ShapeStyle where Self == Color {
     @_alwaysEmitIntoClient public static var red: Color { return Color.red }
@@ -1594,7 +1594,7 @@ public struct SubmitLabel: Hashable, Sendable {
 }
 
 public struct SubmitTriggers: OptionSet, Sendable {
-    public let rawValue: Int
+    public let rawValue: SubmitTriggers.RawValue
     public init(rawValue: Int) { self.rawValue = rawValue }
     public static let text = SubmitTriggers(rawValue: 1 << 0)
     public static let search = SubmitTriggers(rawValue: 1 << 1)
@@ -1678,10 +1678,11 @@ public protocol FocusedValueKey {
     associatedtype Value
 }
 public struct FocusedValues {
+    var values: [ObjectIdentifier: Any] = [:]
     public init() {}
-    public subscript<K: FocusedValueKey>(key: K.Type) -> K.Value? {
-        get { return nil }
-        set {}
+    public subscript<Key: FocusedValueKey>(key: Key.Type) -> Key.Value? {
+        get { return values[ObjectIdentifier(key)] as? Key.Value }
+        set { values[ObjectIdentifier(key)] = newValue }
     }
 }
 public struct _PreferenceValue<Key: PreferenceKey> {
@@ -1900,7 +1901,7 @@ extension BlendMode: Hashable {
         try content(&copy)
     }
     private func _shadingColor(_ shading: Shading) -> CGColor {
-        return (shading.color ?? Color.black).cgColor
+        return (shading.color ?? Color.black)._cg
     }
     public func fill(_ path: Path, with shading: Shading, style: FillStyle = FillStyle()) {
         storage.ctx.beginPath()
@@ -1957,7 +1958,7 @@ extension BlendMode: Hashable {
     }
     public func draw(_ text: ResolvedText, in rect: CGRect) {
         _ = text
-        storage.ctx.setFillColor(text.shading.color?.cgColor ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+        storage.ctx.setFillColor(text.shading.color?._cg ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1))
         storage.ctx.fill(rect)
     }
     public func draw(_ text: ResolvedText, at point: CGPoint, anchor: UnitPoint = .center) {
@@ -2030,16 +2031,13 @@ extension Shader {
     public var name: String
     public init(name: String = "default") { self.name = name }
     public static let `default` = ShaderLibrary(name: "default")
-    public subscript(dynamicMember member: String) -> ShaderFunction { return ShaderFunction(name: member) }
+    public static subscript(dynamicMember member: String) -> ShaderFunction { return ShaderFunction(name: member) }
     public func dynamicallyCall(withArguments args: [Shader.Argument]) -> Shader { return Shader(function: ShaderFunction(name: name)) }
 }
 
 
 
 
-extension Font {
-    public typealias TextStyle = SwiftUI.TextStyle
-}
 extension Image {
     public enum Scale: Hashable, Sendable { case small, medium, large }
     public enum Interpolation: Hashable, Sendable { case none, low, medium, high }

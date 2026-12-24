@@ -7894,6 +7894,9 @@ extension NSMutableData {
 }
 
 extension Data {
+    @_semantics("convertToObjectiveC") public func _bridgeToObjectiveC() -> NSData {
+        return self.ns
+    }
     public init?(base64Encoded string: String, options: Int = 0) {
         guard let dec = _dwBase64Decode(string, ignoreUnknown: options & 1 != 0) else { return nil }
         self.ns = NSData(bytes: dec, count: dec.count)
@@ -9889,4 +9892,15 @@ open class FileWrapper: NSObject {
     open func keyForFileWrapper(_ child: FileWrapper) -> String? { return child.filename }
     open func childFileWrappers() -> [String: FileWrapper]? { return fileWrappers }
     open func serializedRepresentation() -> Data? { return contents }
+}
+
+// ---- SortOrder / SortComparator (Foundation ABI) ----
+@frozen public enum SortOrder: Hashable, Codable, Sendable {
+    case forward
+    case reverse
+}
+public protocol SortComparator<Compared>: Hashable, Sendable {
+    associatedtype Compared
+    func compare(_ lhs: Self.Compared, _ rhs: Self.Compared) -> ComparisonResult
+    var order: SortOrder { get set }
 }

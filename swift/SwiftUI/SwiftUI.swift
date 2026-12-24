@@ -523,7 +523,8 @@ public struct _VariadicView_Children: View {
     public static let accentColor = Color(red: 0, green: 0.478, blue: 1)
     public static let primaryLabel = Color(red: 0, green: 0, blue: 0)
     public static let secondaryLabel = Color(red: 0.4, green: 0.4, blue: 0.4)
-    public var cgColor: CGColor { return CGColor(red: CGFloat(r), green: CGFloat(g), blue: CGFloat(b), alpha: CGFloat(a)) }
+    public var cgColor: CGColor? { return CGColor(red: CGFloat(r), green: CGFloat(g), blue: CGFloat(b), alpha: CGFloat(a)) }
+    public var _cg: CGColor { return CGColor(red: CGFloat(r), green: CGFloat(g), blue: CGFloat(b), alpha: CGFloat(a)) }
     public func opacity(_ o: Double) -> Color { return Color(red: r, green: g, blue: b, opacity: a * o) }
     public func mix(with other: Color, by fraction: Double) -> Color {
         let f = max(0, min(1, fraction))
@@ -538,16 +539,29 @@ public struct _VariadicView_Children: View {
         public typealias Resolved = Never
         public func _apply(to shape: inout _ShapeStyle_Shape) {}
         public static func _apply(to type: inout _ShapeStyle_ShapeType) {}
-        public var linearRed: Float
-        public var linearGreen: Float
-        public var linearBlue: Float
+        public var red: Float
+        public var green: Float
+        public var blue: Float
+        public var linearRed: Float { return red }
+        public var linearGreen: Float { return green }
+        public var linearBlue: Float { return blue }
         public var opacity: Float
-        public init(linearRed: Float = 0, linearGreen: Float = 0, linearBlue: Float = 0, opacity: Float = 1) {
-            self.linearRed = linearRed; self.linearGreen = linearGreen; self.linearBlue = linearBlue; self.opacity = opacity
+        public init(colorSpace: Color.RGBColorSpace = .sRGB, red: Float, green: Float, blue: Float, opacity: Float = 1) {
+            self.red = red; self.green = green; self.blue = blue; self.opacity = opacity
         }
+        public init(linearRed: Float = 0, linearGreen: Float = 0, linearBlue: Float = 0, opacity: Float = 1) {
+            self.red = linearRed; self.green = linearGreen; self.blue = linearBlue; self.opacity = opacity
+        }
+        public var cgColor: CGColor { return CGColor(red: CGFloat(red), green: CGFloat(green), blue: CGFloat(blue), alpha: CGFloat(opacity)) }
+        public typealias AnimatableData = AnimatablePair<Float, AnimatablePair<Float, AnimatablePair<Float, Float>>>
+        public var animatableData: AnimatableData {
+            get { AnimatablePair(red, AnimatablePair(green, AnimatablePair(blue, opacity))) }
+            set { red = newValue.first; green = newValue.second.first; blue = newValue.second.second.first; opacity = newValue.second.second.second }
+        }
+        public var description: String { return "Color.Resolved(red: \(red), green: \(green), blue: \(blue), opacity: \(opacity))" }
     }
     public func resolve(in environment: EnvironmentValues) -> Color.Resolved {
-        return Color.Resolved(linearRed: 0, linearGreen: 0, linearBlue: 0, opacity: 1)
+        return Color.Resolved(colorSpace: .sRGB, red: Float(r), green: Float(g), blue: Float(b), opacity: Float(a))
     }
     public var animatableData: AnimatablePair<Float, AnimatablePair<Float, AnimatablePair<Float, Float>>> {
         get { AnimatablePair(Float(r), AnimatablePair(Float(g), AnimatablePair(Float(b), Float(a)))) }
@@ -659,7 +673,7 @@ public struct _VariadicView_Children: View {
         self.provider = Box(size: size, weight: weight, design: "default")
     }
     public init(_ name: String, size: CGFloat) { self.provider = Box(size: size, weight: .regular, design: name) }
-    public init(_ style: TextStyle) { self = style.font }
+    public init(_ style: Font.TextStyle) { self = style.font }
     public static func system(size: CGFloat, weight: Weight? = nil, design: Design? = nil) -> Font {
         var f = Font(size: size, weight: weight ?? .regular)
         f.design = (design ?? .default).rawValue
@@ -704,19 +718,25 @@ extension Font: Hashable {
     public var hashValue: Int { return size.hashValue }
 }
 
-public struct TextStyle: Equatable {
-    public var font: Font
-    public static let largeTitle = TextStyle(font: .largeTitle)
-    public static let title = TextStyle(font: .title)
-    public static let title2 = TextStyle(font: .title2)
-    public static let title3 = TextStyle(font: .title3)
-    public static let headline = TextStyle(font: .headline)
-    public static let body = TextStyle(font: .body)
-    public static let callout = TextStyle(font: .callout)
-    public static let subheadline = TextStyle(font: .subheadline)
-    public static let footnote = TextStyle(font: .footnote)
-    public static let caption = TextStyle(font: .caption)
-    public static let caption2 = TextStyle(font: .caption2)
+extension Font {
+    public enum TextStyle: String, CaseIterable, Sendable {
+        case largeTitle, title, title2, title3, headline, body, callout, subheadline, footnote, caption, caption2
+        public var font: Font {
+            switch self {
+            case .largeTitle: return .largeTitle
+            case .title: return .title
+            case .title2: return .title2
+            case .title3: return .title3
+            case .headline: return .headline
+            case .body: return .body
+            case .callout: return .callout
+            case .subheadline: return .subheadline
+            case .footnote: return .footnote
+            case .caption: return .caption
+            case .caption2: return .caption2
+            }
+        }
+    }
 }
 
 // ---- alignment / edge sets / unit point ----
@@ -903,7 +923,14 @@ public struct Animation: Equatable {
     public static func timingCurve(_ p1x: Double, _ p1y: Double, _ p2x: Double, _ p2y: Double, duration: TimeInterval = 0.35) -> Animation { return Animation(.easeInOut, duration: duration) }
     public static func timingCurve(_ curve: UnitCurve, duration: TimeInterval) -> Animation { return Animation(.easeInOut, duration: duration) }
     public static func spring(_ spring: Spring, blendDuration: TimeInterval = 0) -> Animation { return .spring }
-    public var base: Any { return self }
+    public var base: any CustomAnimation { return _DefaultAnimationBase(kind: kind.rawValue, duration: duration) }
+}
+struct _DefaultAnimationBase: CustomAnimation {
+    var kind: String
+    var duration: Double
+    func animate<V: VectorArithmetic>(value: V, time: Double, context: inout AnimationContext<V>) -> V? { return nil }
+    func hash(into hasher: inout Hasher) { hasher.combine(kind); hasher.combine(duration) }
+    static func == (a: _DefaultAnimationBase, b: _DefaultAnimationBase) -> Bool { return a.kind == b.kind && a.duration == b.duration }
 }
 extension Animation: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(kind.rawValue); hasher.combine(duration) }
@@ -983,7 +1010,7 @@ public struct State<Value> {
     final class Box<V> { var value: V; init(_ v: V) { value = v } }
 }
 
-@propertyWrapper
+@propertyWrapper @dynamicMemberLookup
 public struct Binding<Value> {
     private let getter: () -> Value
     private let setter: (Value) -> Void
@@ -1002,6 +1029,9 @@ public struct Binding<Value> {
         return Binding(get: { value }, set: { _ in })
     }
     public func animation(_ a: Animation? = .default) -> Binding<Value> { return self }
+    public subscript<Subject>(dynamicMember keyPath: WritableKeyPath<Value, Subject>) -> Binding<Subject> {
+        return Binding<Subject>(get: { self.wrappedValue[keyPath: keyPath] }, set: { self.wrappedValue[keyPath: keyPath] = $0 })
+    }
 }
 
 @propertyWrapper
@@ -1035,6 +1065,7 @@ public struct ObservedObject<ObjectType: ObservableObject> {
 public protocol EnvironmentKey {
     associatedtype Value
     static var defaultValue: Value { get }
+    static func _valuesEqual(_ lhs: Self.Value, _ rhs: Self.Value) -> Bool
 }
 
 @propertyWrapper
@@ -1158,10 +1189,15 @@ public struct EnvironmentValues {
     public var badgeProminence: BadgeProminence = .standard
     public var undoManager: AnyObject? = nil
     public var _dwObservables: [ObjectIdentifier: AnyObject] = [:]
+    var _dwEnvKeyStore: [ObjectIdentifier: Any] = [:]
     public init() {}
     public subscript<T: AnyObject & Observation.Observable>(objectType: T.Type) -> T? {
         get { return _dwObservables[ObjectIdentifier(objectType)] as? T }
         set { _dwObservables[ObjectIdentifier(objectType)] = newValue }
+    }
+    public subscript<K: EnvironmentKey>(key: K.Type) -> K.Value {
+        get { return (_dwEnvKeyStore[ObjectIdentifier(key)] as? K.Value) ?? K.defaultValue }
+        set { _dwEnvKeyStore[ObjectIdentifier(key)] = newValue }
     }
     func _dwObservable<T: AnyObject>(_ t: T.Type) -> AnyObject? { return _dwObservables[ObjectIdentifier(t)] }
 }
@@ -1188,6 +1224,12 @@ extension UserInterfaceSizeClass: Hashable {
 }
 
 public struct EnvironmentObject<ObjectType: ObservableObject>: DynamicProperty {
+    @dynamicMemberLookup public struct Wrapper {
+        let root: ObjectType
+        public subscript<Subject>(dynamicMember keyPath: ReferenceWritableKeyPath<ObjectType, Subject>) -> Binding<Subject> {
+            return Binding(get: { self.root[keyPath: keyPath] }, set: { self.root[keyPath: keyPath] = $0 })
+        }
+    }
     private var obj: ObjectType?
     public init() { self.obj = nil }
     public init(wrappedValue: ObjectType) { self.obj = wrappedValue }
@@ -1195,8 +1237,8 @@ public struct EnvironmentObject<ObjectType: ObservableObject>: DynamicProperty {
         guard let o = obj else { fatalError("No ObservableObject of type \(ObjectType.self) found") }
         return o
     }
-    public var projectedValue: ObservedObject<ObjectType>.Wrapper {
-        return ObservedObject<ObjectType>.Wrapper(obj: wrappedValue)
+    public var projectedValue: EnvironmentObject<ObjectType>.Wrapper {
+        return EnvironmentObject<ObjectType>.Wrapper(root: wrappedValue)
     }
     public static subscript<T: ObservableObject>(
         _enclosingInstance instance: T,
@@ -1229,11 +1271,28 @@ public struct AppStorage<Value> {
 }
 
 @propertyWrapper
-public struct FocusState<Value> {
-    private let box: _BoxValue<Value>
+public struct FocusState<Value: Hashable> {
+    public struct Binding {
+        private let getter: () -> Value
+        private let setter: (Value) -> Void
+        public init(get: @escaping () -> Value, set: @escaping (Value) -> Void) { self.getter = get; self.setter = set }
+        public var wrappedValue: Value {
+            get { return getter() }
+            nonmutating set { setter(newValue) }
+        }
+        public var projectedValue: FocusState<Value>.Binding { return self }
+    }
+    private let box: _BoxValue<Value?>
     public init(wrappedValue: Value) { self.box = _BoxValue(wrappedValue) }
-    public var wrappedValue: Value { get { box.value } nonmutating set { box.value = newValue } }
-    public var projectedValue: SwiftUI.Binding<Value> { return SwiftUI.Binding(get: { self.box.value }, set: { self.box.value = $0 }) }
+    public init() where Value == Bool { self.box = _BoxValue(false as? Value) }
+    public init<T>() where Value == T?, T: Hashable { self.box = _BoxValue(nil) }
+    public var wrappedValue: Value {
+        get { return box.value! }
+        nonmutating set { box.value = newValue }
+    }
+    public var projectedValue: FocusState<Value>.Binding {
+        return FocusState<Value>.Binding(get: { self.box.value! }, set: { self.box.value = $0 })
+    }
 }
 
 // MARK: - ViewModifier
@@ -1262,7 +1321,8 @@ extension ViewModifier where Self.Body == Never {
     }
 }
 extension ModifiedContent: _SwiftUIViewNode where Content: View, Modifier: ViewModifier {
-    public var body: Never { fatalError() }
+    public typealias Body = Never
+    public var body: ModifiedContent<Content, Modifier>.Body { fatalError() }
     func _makeNode() -> _VNode {
         if let m = modifier as? _SwiftUIModifierNode { return m._makeModNode { _renderAny(content) } }
         let inner = _renderAny(content)
@@ -1748,19 +1808,6 @@ public extension Shape {
     static var ellipse: Ellipse { return Ellipse() }
     static var circle: Circle { return Circle() }
     static var containerRelative: ContainerRelativeShape { return ContainerRelativeShape() }
-    @_alwaysEmitIntoClient static func rect(cornerSize: CGSize, style: RoundedCornerStyle = .continuous) -> RoundedRectangle {
-        return RoundedRectangle(cornerSize: cornerSize, style: style)
-    }
-    @_alwaysEmitIntoClient static func rect(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) -> RoundedRectangle {
-        return RoundedRectangle(cornerRadius: cornerRadius, style: style)
-    }
-    @_alwaysEmitIntoClient static func rect(cornerRadii: RectangleCornerRadii, style: RoundedCornerStyle = .continuous) -> UnevenRoundedRectangle {
-        return UnevenRoundedRectangle(cornerRadii: cornerRadii, style: style)
-    }
-    @_alwaysEmitIntoClient static func rect(topLeadingRadius: CGFloat = 0, bottomLeadingRadius: CGFloat = 0, bottomTrailingRadius: CGFloat = 0, topTrailingRadius: CGFloat = 0, style: RoundedCornerStyle = .continuous) -> UnevenRoundedRectangle {
-        return UnevenRoundedRectangle(topLeadingRadius: topLeadingRadius, bottomLeadingRadius: bottomLeadingRadius, bottomTrailingRadius: bottomTrailingRadius, topTrailingRadius: topTrailingRadius, style: style)
-    }
-    @_alwaysEmitIntoClient static func capsule(style: RoundedCornerStyle) -> Capsule { return Capsule(style: style) }
     @inlinable func offset(_ offset: CGSize) -> OffsetShape<Self> { return OffsetShape(shape: self, offset: offset) }
     @inlinable func offset(_ offset: CGPoint) -> OffsetShape<Self> { return OffsetShape(shape: self, offset: CGSize(width: offset.x, height: offset.y)) }
     @inlinable func offset(x: CGFloat = 0, y: CGFloat = 0) -> OffsetShape<Self> { return OffsetShape(shape: self, offset: CGSize(width: x, height: y)) }
@@ -1825,9 +1872,9 @@ public enum RoundedCornerStyle: Hashable, Sendable {
         self.init(cornerSize: CGSize(width: cornerRadius, height: cornerRadius), style: style)
     }
     public var cornerRadius: CGFloat { return cornerSize.width }
-    public typealias AnimatableData = AnimatablePair<CGFloat, CGFloat>
-    public var animatableData: AnimatableData {
-        get { AnimatablePair(cornerSize.width, cornerSize.height) }
+    public typealias AnimatableData = CGSize.AnimatableData
+    public var animatableData: CGSize.AnimatableData {
+        get { CGSize.AnimatableData(cornerSize.width, cornerSize.height) }
         set { cornerSize = CGSize(width: newValue.first, height: newValue.second) }
     }
     public func path(in rect: CGRect) -> Path {
@@ -1835,6 +1882,26 @@ public enum RoundedCornerStyle: Hashable, Sendable {
         p.addRoundedRect(in: rect, cornerSize: cornerSize, style: style)
         return p
     }
+}
+
+extension Shape where Self == RoundedRectangle {
+    @_alwaysEmitIntoClient public static func rect(cornerSize: CGSize, style: RoundedCornerStyle = .continuous) -> Self {
+        return RoundedRectangle(cornerSize: cornerSize, style: style)
+    }
+    @_alwaysEmitIntoClient public static func rect(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) -> Self {
+        return RoundedRectangle(cornerRadius: cornerRadius, style: style)
+    }
+}
+extension Shape where Self == UnevenRoundedRectangle {
+    @_alwaysEmitIntoClient public static func rect(cornerRadii: RectangleCornerRadii, style: RoundedCornerStyle = .continuous) -> Self {
+        return UnevenRoundedRectangle(cornerRadii: cornerRadii, style: style)
+    }
+    @_alwaysEmitIntoClient public static func rect(topLeadingRadius: CGFloat = 0, bottomLeadingRadius: CGFloat = 0, bottomTrailingRadius: CGFloat = 0, topTrailingRadius: CGFloat = 0, style: RoundedCornerStyle = .continuous) -> Self {
+        return UnevenRoundedRectangle(topLeadingRadius: topLeadingRadius, bottomLeadingRadius: bottomLeadingRadius, bottomTrailingRadius: bottomTrailingRadius, topTrailingRadius: topTrailingRadius, style: style)
+    }
+}
+extension Shape where Self == Capsule {
+    @_alwaysEmitIntoClient public static func capsule(style: RoundedCornerStyle) -> Self { return Capsule(style: style) }
 }
 
 @frozen public struct Circle: Shape {
@@ -1878,7 +1945,11 @@ public struct AnyShape: Shape {
     public typealias Body = _ShapeView<AnyShape, ForegroundStyle>
     private let builder: (CGRect) -> Path
     public init<S: Shape>(_ shape: S) { self.builder = { shape.path(in: $0) } }
-    public typealias AnimatableData = EmptyAnimatableData
+    public typealias AnimatableData = _AnyAnimatableData
+    public var animatableData: AnyShape.AnimatableData {
+        get { return _AnyAnimatableData() }
+        set {}
+    }
     public func path(in rect: CGRect) -> Path { return builder(rect) }
 }
 
@@ -1929,7 +2000,7 @@ public struct AnyShape: Shape {
     }
 }
 public protocol InsettableShape: Shape {
-    associatedtype InsetShape: Shape
+    associatedtype InsetShape: InsettableShape
     func inset(by amount: CGFloat) -> InsetShape
 }
 extension Shape {
@@ -2207,7 +2278,7 @@ public struct ColorView: View, _SwiftUIViewNode {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Color", props: ["hex": color.hexString])
-        n.colors = [color.cgColor]
+        n.colors = [color._cg]
         return n
     }
 }
@@ -2218,7 +2289,7 @@ extension Color: View {
 extension Color: _SwiftUIViewNode {
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Color", props: ["hex": hexString])
-        n.colors = [cgColor]
+        n.colors = [_cg]
         return n
     }
 }
@@ -2284,11 +2355,11 @@ public struct LinearGradient: View, _SwiftUIViewNode {
         self.colors = stops.map { $0.color }; self.startPoint = startPoint; self.endPoint = endPoint
         self.locations = stops.map { $0.location }
     }
-    public var body: Never { fatalError() }
+    public var body: _ShapeView<Rectangle, LinearGradient> { return _ShapeView(shape: Rectangle(), style: self, fillStyle: FillStyle()) }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "LinearGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ","),
                                                        "start": "\(startPoint.x),\(startPoint.y)", "end": "\(endPoint.x),\(endPoint.y)"])
-        n.colors = colors.map { $0.cgColor }
+        n.colors = colors.map { $0._cg }
         n.props["locations"] = locations.map { "\($0)" }.joined(separator: ",")
         return n
     }
@@ -2305,11 +2376,11 @@ public struct RadialGradient: View, _SwiftUIViewNode {
     public init(gradient: Gradient, center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat) {
         self.colors = gradient.colors; self.center = center; self.startRadius = startRadius; self.endRadius = endRadius
     }
-    public var body: Never { fatalError() }
+    public var body: _ShapeView<Rectangle, RadialGradient> { return _ShapeView(shape: Rectangle(), style: self, fillStyle: FillStyle()) }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "RadialGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ","),
                                                         "center": "\(center.x),\(center.y)", "startRadius": "\(startRadius)", "endRadius": "\(endRadius)"])
-        n.colors = colors.map { $0.cgColor }
+        n.colors = colors.map { $0._cg }
         return n
     }
 }
@@ -2319,23 +2390,27 @@ public struct AngularGradient: View, _SwiftUIViewNode {
     public var center: UnitPoint
     public var startAngle: CGFloat
     public var endAngle: CGFloat
+    public init(gradient: Gradient, center: UnitPoint, angle: Angle = .zero) {
+        self.colors = gradient.colors; self.center = center
+        self.startAngle = CGFloat(angle.radians); self.endAngle = CGFloat(angle.radians) + 6.283185307179586
+    }
     public init(colors: [Color], center: UnitPoint = .center, startAngle: CGFloat = 0, endAngle: CGFloat = 6.283185307179586) {
         self.colors = colors; self.center = center; self.startAngle = startAngle; self.endAngle = endAngle
     }
     public init(gradient: Gradient, center: UnitPoint, startAngle: CGFloat = 0, endAngle: CGFloat = 6.283185307179586) {
         self.colors = gradient.colors; self.center = center; self.startAngle = startAngle; self.endAngle = endAngle
     }
-    public var body: Never { fatalError() }
+    public var body: _ShapeView<Rectangle, AngularGradient> { return _ShapeView(shape: Rectangle(), style: self, fillStyle: FillStyle()) }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "AngularGradient", props: ["colors": colors.map { $0.hexString }.joined(separator: ","),
                                                          "center": "\(center.x),\(center.y)", "startAngle": "\(startAngle)", "endAngle": "\(endAngle)"])
-        n.colors = colors.map { $0.cgColor }
+        n.colors = colors.map { $0._cg }
         return n
     }
 }
 
 extension Color {
-    public var gradient: LinearGradient { return LinearGradient(colors: [self.opacity(0.85), self], startPoint: .top, endPoint: .bottom) }
+    public var gradient: AnyGradient { return AnyGradient(Gradient(colors: [self.opacity(0.85), self])) }
 }
 
 public enum Axis2 { case horizontal, vertical }
@@ -2384,9 +2459,9 @@ public enum Axis2 { case horizontal, vertical }
 public struct LazyVStack<Content: View>: View, _SwiftUIViewNode {
     public var alignment: HorizontalAlignment
     public var spacing: CGFloat?
-    public var pinnedViews: Int
+    public var pinnedViews: PinnedScrollableViews
     public var content: Content
-    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: Int = 0, @ViewBuilder content: () -> Content) {
+    public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: PinnedScrollableViews = .init(), @ViewBuilder content: () -> Content) {
         self.alignment = alignment; self.spacing = spacing; self.pinnedViews = pinnedViews; self.content = content()
     }
     public var body: Never { fatalError() }
@@ -2399,9 +2474,9 @@ public struct LazyVStack<Content: View>: View, _SwiftUIViewNode {
 public struct LazyHStack<Content: View>: View, _SwiftUIViewNode {
     public var alignment: VerticalAlignment
     public var spacing: CGFloat?
-    public var pinnedViews: Int
+    public var pinnedViews: PinnedScrollableViews
     public var content: Content
-    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: Int = 0, @ViewBuilder content: () -> Content) {
+    public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, pinnedViews: PinnedScrollableViews = .init(), @ViewBuilder content: () -> Content) {
         self.alignment = alignment; self.spacing = spacing; self.pinnedViews = pinnedViews; self.content = content()
     }
     public var body: Never { fatalError() }
@@ -2502,12 +2577,11 @@ public struct Group<Content: View>: View, _SwiftUIViewNode {
 }
 
 public struct GridItem: Equatable {
-    public enum Size: Equatable { case fixed(CGFloat), flexible(minimum: CGFloat, maximum: CGFloat), adaptive(minimum: CGFloat, maximum: CGFloat) }
-    public enum Alignment: Equatable { case leading, center, trailing }
+    public enum Size: Equatable { case fixed(CGFloat), flexible(minimum: CGFloat = 10, maximum: CGFloat = .infinity), adaptive(minimum: CGFloat, maximum: CGFloat = .infinity) }
     public var size: Size
     public var spacing: CGFloat?
-    public var alignment: Alignment
-    public init(_ size: Size, spacing: CGFloat? = nil, alignment: Alignment = .center) {
+    public var alignment: Alignment?
+    public init(_ size: Size = .flexible(), spacing: CGFloat? = nil, alignment: Alignment? = nil) {
         self.size = size; self.spacing = spacing; self.alignment = alignment
     }
     public static let flexible = GridItem(.flexible(minimum: 10, maximum: .infinity))
@@ -2517,8 +2591,8 @@ public struct GridItem: Equatable {
 
 public struct GridRow<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
-    public var alignment: VerticalAlignment
-    public init(alignment: VerticalAlignment = .center, @ViewBuilder content: () -> Content) {
+    public var alignment: VerticalAlignment?
+    public init(alignment: VerticalAlignment? = nil, @ViewBuilder content: () -> Content) {
         self.content = content(); self.alignment = alignment
     }
     public var body: Never { fatalError() }
@@ -2531,10 +2605,12 @@ public struct GridRow<Content: View>: View, _SwiftUIViewNode {
 
 public struct Grid<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
+    public var alignment: Alignment
     public var horizontalSpacing: CGFloat
     public var verticalSpacing: CGFloat
-    public init(horizontalSpacing: CGFloat? = nil, verticalSpacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
+    public init(alignment: Alignment = .center, horizontalSpacing: CGFloat? = nil, verticalSpacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
         self.content = content()
+        self.alignment = alignment
         self.horizontalSpacing = horizontalSpacing ?? 8
         self.verticalSpacing = verticalSpacing ?? 8
     }
@@ -2625,7 +2701,7 @@ public struct LayoutSubviews: RandomAccessCollection, Equatable {
     public typealias SubSequence = LayoutSubviews
     public typealias Element = LayoutSubview
     public typealias Index = Int
-    public typealias Indices = Range<Int>
+    public typealias Indices = Range<LayoutSubviews.Index>
     public typealias Iterator = IndexingIterator<LayoutSubviews>
     public var nodes: [_VNode]
     public var sizes: [CGSize]
@@ -2636,7 +2712,8 @@ public struct LayoutSubviews: RandomAccessCollection, Equatable {
     public var count: Int { return nodes.count }
     public var startIndex: Int { return 0 }
     public var endIndex: Int { return nodes.count }
-    public func index(after i: Int) -> Int { return i + 1 }
+    public func index(after i: LayoutSubviews.Index) -> LayoutSubviews.Index { return i + 1 }
+    public func index(before i: LayoutSubviews.Index) -> LayoutSubviews.Index { return i - 1 }
     public subscript(i: Int) -> LayoutSubview { return LayoutSubview(node: nodes[i], size: sizes[i]) }
     public subscript(bounds: Range<Int>) -> LayoutSubviews {
         return LayoutSubviews(nodes: Array(nodes[bounds]), sizes: Array(sizes[bounds]), layoutDirection: layoutDirection)
@@ -2691,14 +2768,14 @@ public struct AnyLayout {
         }
         _ = layout
     }
+    public struct Cache { public init() {} }
     public typealias AnimatableData = _AnyAnimatableData
     public typealias Subviews = LayoutSubviews
-    public typealias Cache = Void
-    public var animatableData: _AnyAnimatableData {
+    public var animatableData: AnyLayout.AnimatableData {
         get { return _AnyAnimatableData() }
         set {}
     }
-    public func makeCache(subviews: Subviews) -> Cache { return () }
+    public func makeCache(subviews: Subviews) -> Cache { return Cache() }
     public func updateCache(_ cache: inout Cache, subviews: Subviews) {}
     public func spacing(subviews: Subviews, cache: inout Cache) -> ViewSpacing { return ViewSpacing() }
     public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) -> CGSize {
@@ -2817,8 +2894,8 @@ public struct ViewDimensions: Equatable {
     public var width: CGFloat
     public var height: CGFloat
     public init(width: CGFloat = 0, height: CGFloat = 0) { self.width = width; self.height = height }
-    public subscript(_ g: HorizontalAlignment) -> CGFloat { return width / 2 }
-    public subscript(_ g: VerticalAlignment) -> CGFloat { return height / 2 }
+    public subscript(guide: HorizontalAlignment) -> CGFloat { return width / 2 }
+    public subscript(guide: VerticalAlignment) -> CGFloat { return height / 2 }
     public subscript(explicit g: HorizontalAlignment) -> CGFloat? { return nil }
     public subscript(explicit g: VerticalAlignment) -> CGFloat? { return nil }
 }
@@ -3060,7 +3137,9 @@ public struct ProgressView<Label: View, CurrentValueLabel: View>: View, _SwiftUI
 extension ProgressView where Label == EmptyView, CurrentValueLabel == EmptyView {
     public init() { self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = nil; self.total = 1 }
     public init(value: Double?, total: Double = 1.0) { self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = total }
-    public init<V: BinaryFloatingPoint>(value: V?, total: V = 1.0) {
+}
+extension ProgressView {
+    public init<V: BinaryFloatingPoint>(value: V?, total: V = 1.0) where Label == EmptyView, CurrentValueLabel == EmptyView {
         self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel
         self.value = value.map { Double($0) }; self.total = Double(total)
     }
@@ -3109,6 +3188,9 @@ public struct Picker<Label: View, SelectionValue: Hashable, Content: View>: View
 extension Picker where Label == Text {
     public init(_ title: String, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) {
         self.selection = selection; self.label = Text(title); self.content = content()
+    }
+    @_disfavoredOverload public init(_ titleKey: LocalizedStringKey, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) {
+        self.selection = selection; self.label = Text(titleKey); self.content = content()
     }
 }
 
@@ -3178,6 +3260,9 @@ public struct Link<Label: View>: View, _SwiftUIViewNode {
     public init(_ titleKey: String, destination: URL) where Label == Text {
         self.destination = destination.absoluteString; self.url = destination; self.label = Text(titleKey)
     }
+    public init(_ titleKey: LocalizedStringKey, destination: URL) where Label == Text {
+        self.destination = destination.absoluteString; self.url = destination; self.label = Text(titleKey)
+    }
     public init(destination: URL, @ViewBuilder label: () -> Label) {
         self.destination = destination.absoluteString; self.url = destination; self.label = label()
     }
@@ -3205,6 +3290,9 @@ public struct GroupBox<Label: View, Content: View>: View, _SwiftUIViewNode {
 }
 extension GroupBox where Label == Text {
     public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey); self.content = content()
+    }
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
         self.label = Text(titleKey); self.content = content()
     }
 }
@@ -3361,6 +3449,14 @@ extension TabView where SelectionValue == Never {
     }
 }
 extension TabView {
+    public init<C: TabContent>(selection: Binding<SelectionValue>, @TabContentBuilder<SelectionValue> content: () -> C) where Content == TabContentBuilder<SelectionValue>.Content<C> {
+        self.content = TabContentBuilder<SelectionValue>.Content(content())
+        self.selection = Binding<SelectionValue?>(get: { Optional(selection.wrappedValue) }, set: { if let v = $0 { selection.wrappedValue = v } })
+        self.intSelection = selection as? Binding<Int>
+        self.stringSelection = selection as? Binding<String>
+    }
+}
+extension TabView {
     public init(selection: Binding<Int>, @ViewBuilder content: () -> Content) where SelectionValue == Int {
         self.content = content(); self.selection = nil; self.intSelection = selection; self.stringSelection = nil
     }
@@ -3413,6 +3509,14 @@ extension Section where Parent == Text {
     }
     @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
         self.content = content(); self.header = Text(title) as! Parent; self.footer = footer()
+    }
+}
+extension Section {
+    public func contextMenu<M: View>(@ViewBuilder menuItems: @escaping () -> M) -> ModifiedContent<Self, _ContextMenuTableRowModifier<M>> {
+        return ModifiedContent(content: self, modifier: _ContextMenuTableRowModifier(menuItems: menuItems))
+    }
+    public func itemProvider(_ action: (() -> NSItemProvider?)?) -> ModifiedContent<Self, ItemProviderTableRowModifier> {
+        return ModifiedContent(content: self, modifier: ItemProviderTableRowModifier(action: action))
     }
 }
 
@@ -3889,8 +3993,21 @@ public struct _AlertView<Content: View>: View, _SwiftUIViewNode {
 
 // MARK: - App / Scene / WindowGroup
 
+public struct _SceneInputs { public init() {} }
+public struct _SceneOutputs { public init() {} }
 public protocol Scene {
+    associatedtype Body: Scene = Never
+    @SceneBuilder var body: Self.Body { get }
     var _sceneNode: _SceneNode { get }
+    static func _makeScene(scene: _GraphValue<Self>, inputs: _SceneInputs) -> _SceneOutputs
+}
+extension Never: Scene {
+    public var _sceneNode: _SceneNode { return _SceneNode(kind: "Empty") }
+}
+extension Scene {
+    public var body: Never { fatalError() }
+    public var _sceneNode: _SceneNode { return body._sceneNode }
+    public static func _makeScene(scene: _GraphValue<Self>, inputs: _SceneInputs) -> _SceneOutputs { return _SceneOutputs() }
 }
 
 public final class _SceneNode {
@@ -3915,6 +4032,10 @@ public struct WindowGroup<Content: View>: Scene {
         self.title = titleKey; self.content = content
     }
     public init(@ViewBuilder content: @escaping () -> Content) { self.title = ""; self.content = content }
+    public init(_ title: Text, @ViewBuilder content: @escaping () -> Content) { self.title = _textString(title); self.content = content }
+    public init(id: String?, title: Text?, lazyContent: @escaping () -> Content) {
+        self.title = title.map { _textString($0) } ?? ""; self.content = lazyContent
+    }
     public var _sceneNode: _SceneNode {
         let n = _SceneNode(kind: "WindowGroup")
         n.title = title
@@ -3969,6 +4090,11 @@ public protocol App {
     init()
     @SceneBuilder var body: Self.Body { get }
     static func main()
+}
+extension Scene {
+    public func commands<Content: Commands>(@CommandsBuilder content: () -> Content) -> some Scene { return self }
+    public func commandsRemoved() -> some Scene { return self }
+    public func commandsReplaced<Content: Commands>(@CommandsBuilder content: () -> Content) -> some Scene { return self }
 }
 extension App {
     public static func main() { let app = Self(); _ = app.body }
@@ -4853,10 +4979,10 @@ public final class _SwiftUIRenderer {
                 ctx.fill(rect)
                 return
             }
-            ctx.drawTextAligned(t, in: rect, fontSize: env.fontSize, color: env.foreground.cgColor, alignment: env.textAlign)
+            ctx.drawTextAligned(t, in: rect, fontSize: env.fontSize, color: env.foreground._cg, alignment: env.textAlign)
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
                 // Faux bold: draw the glyphs once more shifted right by 1px.
-                ctx.drawTextAligned(t, in: rect.offsetBy(dx: 1, dy: 0), fontSize: env.fontSize, color: env.foreground.cgColor, alignment: env.textAlign)
+                ctx.drawTextAligned(t, in: rect.offsetBy(dx: 1, dy: 0), fontSize: env.fontSize, color: env.foreground._cg, alignment: env.textAlign)
             }
             return
         case "Image", "Image.symbol":
@@ -4880,7 +5006,7 @@ public final class _SwiftUIRenderer {
         case "Shape":
             let path: Path
             if let s = n.shape as? any Shape { path = s.path(in: CGRect(origin: .zero, size: rect.size)) } else { path = Path(rect) }
-            _emitPath(path, in: rect, ctx: ctx, fill: env.shapeStyle == "fill", color: env.foreground.cgColor, lineWidth: env.lineWidth)
+            _emitPath(path, in: rect, ctx: ctx, fill: env.shapeStyle == "fill", color: env.foreground._cg, lineWidth: env.lineWidth)
             return
         case "LinearGradient":
             ctx.saveGState()
@@ -5072,7 +5198,7 @@ public final class _SwiftUIRenderer {
                 let tf = NSFont.systemFontOfSize(13)
                 let tw = tf.width(of: t)
                 let th = tf.lineHeight
-                ctx.drawText(t, at: CGPoint(x: rect.midX - tw / 2, y: rect.midY - th / 2), fontSize: 13, color: Color.white.cgColor)
+                ctx.drawText(t, at: CGPoint(x: rect.midX - tw / 2, y: rect.midY - th / 2), fontSize: 13, color: Color.white._cg)
             } else {
                 _draw(label, rect: lr, env: lenv, ctx: ctx)
             }
@@ -5137,7 +5263,7 @@ public final class _SwiftUIRenderer {
             let label = n.props["title"] ?? _labelText(n.children.first ?? n)
             ctx.setFillColor(NSColor.controlBackgroundColor.cgColorValue)
             ctx.fillRoundedRect(rect, cornerRadius: 4)
-            ctx.drawText(label, at: CGPoint(x: rect.minX + 6, y: rect.minY + (rect.height - env.fontSize * 1.3) / 2), fontSize: env.fontSize, color: env.foreground.cgColor)
+            ctx.drawText(label, at: CGPoint(x: rect.minX + 6, y: rect.minY + (rect.height - env.fontSize * 1.3) / 2), fontSize: env.fontSize, color: env.foreground._cg)
             return
         case "Label":
             _drawHStack(n, rect: rect, env: env, ctx: ctx, spacing: 6)
@@ -5147,7 +5273,7 @@ public final class _SwiftUIRenderer {
             stats.buttons.append(title)
             var lenv = env
             lenv.foreground = Color.blue
-            ctx.drawText(title, in: rect, fontSize: env.fontSize, color: Color.blue.cgColor)
+            ctx.drawText(title, in: rect, fontSize: env.fontSize, color: Color.blue._cg)
             return
         case "Modified":
             _drawModified(n, rect: rect, env: env, ctx: ctx)
@@ -5518,7 +5644,7 @@ public final class _SwiftUIRenderer {
         case "underline":
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
-            ctx.setStrokeColor(env.foreground.cgColor)
+            ctx.setStrokeColor(env.foreground._cg)
             ctx.setLineWidth(1)
             ctx.stroke(CGRect(x: rect.minX, y: rect.maxY - 2, width: rect.width, height: 0.5))
             return
@@ -5571,7 +5697,7 @@ public final class _SwiftUIRenderer {
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return
         case "background.color":
-            let col = m.color?.cgColor ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1)
+            let col = m.color?._cg ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1)
             ctx.saveGState()
             ctx.setFillColor(col)
             if m.args["shape"] != nil {
@@ -5617,7 +5743,7 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             let w = CGFloat(_swDouble(m.args["w"] ?? "1", 1))
-            ctx.setStrokeColor((m.color ?? Color.black).cgColor)
+            ctx.setStrokeColor((m.color ?? Color.black)._cg)
             ctx.setLineWidth(w)
             ctx.stroke(rect)
             return
@@ -5659,7 +5785,7 @@ public final class _SwiftUIRenderer {
                 let grow = rad * CGFloat(i + 1) * 0.6
                 ctx.saveGState()
                 ctx.setAlpha(0.12)
-                ctx.setFillColor(col.cgColor)
+                ctx.setFillColor(col._cg)
                 ctx.fillRoundedRect(rect.offsetBy(dx: sx, dy: sy).insetBy(dx: -grow, dy: -grow), cornerRadius: 6 + grow)
                 ctx.restoreGState()
                 i += 1
@@ -5863,7 +5989,7 @@ public final class _SwiftUIRenderer {
             _draw(child, rect: rect, env: env, ctx: ctx)
             if let st = m.shapeStyleValue {
                 if let c = st as? Color {
-                    ctx.setFillColor(c.cgColor)
+                    ctx.setFillColor(c._cg)
                     if let sh = m.shapeValue as? any Shape {
                         let path = sh.path(in: CGRect(origin: .zero, size: rect.size))
                         let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
@@ -5903,10 +6029,10 @@ public final class _SwiftUIRenderer {
                         case .closeSubpath: ctx.closePath()
                         }
                     }
-                    ctx.setFillColor(c.cgColor)
+                    ctx.setFillColor(c._cg)
                     ctx.fillPath()
                 } else {
-                    ctx.setFillColor(c.cgColor)
+                    ctx.setFillColor(c._cg)
                     ctx.fill(rect)
                 }
                 n.childRects = [rect]
@@ -6053,7 +6179,7 @@ public final class _SwiftUIRenderer {
                 if let c = m.shapeStyleValue as? Color {
                     let br = CGRect(x: rect.midX - rect.width * 0.44, y: rect.midY - rect.height * 0.44, width: rect.width * 0.88, height: rect.height * 0.88)
                     ctx.saveGState()
-                    ctx.setFillColor(c.cgColor)
+                    ctx.setFillColor(c._cg)
                     let cr = m.cornerRadiusValue ?? 12
                     if cr > 0 { ctx.fillRoundedRect(br, cornerRadius: cr) } else { ctx.fill(br) }
                     ctx.restoreGState()
@@ -6321,7 +6447,7 @@ public final class _SwiftUIRenderer {
             let tf = NSTextField.labelWithString(n.props["text"] ?? "")
             tf.frame = rect
             tf.font = NSFont.systemFontOfSize(env.fontSize)
-            tf.textColor = NSColor(cg: env.foreground.cgColor)
+            tf.textColor = NSColor(cg: env.foreground._cg)
             return tf
         case "Image", "Image.symbol":
             let v = NSView(frame: rect)
@@ -6333,7 +6459,7 @@ public final class _SwiftUIRenderer {
             return v
         case "Shape", "LinearGradient", "RadialGradient", "AngularGradient":
             let v = NSView(frame: rect)
-            v.backgroundColor = NSColor(cg: env.foreground.cgColor)
+            v.backgroundColor = NSColor(cg: env.foreground._cg)
             return v
         case "Button":
             let btn = NSButton(frame: rect)
@@ -6430,7 +6556,7 @@ public final class _SwiftUIRenderer {
                 return v
             case "background.color":
                 let v = NSView(frame: rect)
-                v.backgroundColor = m.color.map { NSColor(cg: $0.cgColor) }
+                v.backgroundColor = m.color.map { NSColor(cg: $0._cg) }
                 let cr = n.childRects.first ?? rect
                 let inner = _buildAppKitView(child, rect: CGRect(x: cr.minX - rect.minX, y: cr.minY - rect.minY, width: cr.width, height: cr.height), env: env)
                 v.addSubview(inner)
