@@ -63976,7 +63976,7 @@
     "content"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAhF10Foundation14SortComparatorAAyHCg0_GAA18LocalizedStringKeyV_SSxctcAFRs_AHRs0_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGAA18LocalizedStringKeyV_SSxctcAFRs_AHRs0_AHRs1_rlufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, value: @escaping (RowValue) -> String) where Sort == Never, Content == Text, Label == Text",
@@ -63985,7 +63985,7 @@
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAhF10Foundation14SortComparatorAAyHCg0_GAA18LocalizedStringKeyV_s0M4PathCyxSSGtcAFRs_AHRs0_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGAA18LocalizedStringKeyV_s0J4PathCyxSSGtcAFRs_AHRs0_AHRs1_rlufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, value: KeyPath<RowValue, String>) where Sort == Never, Content == Text, Label == Text",
@@ -63994,7 +63994,7 @@
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAhF10Foundation14SortComparatorAAyHCg0_GAH_s7KeyPathCyxSSGtcAFRs_AHRs0_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGAH_s7KeyPathCyxSSGtcAFRs_AHRs0_AHRs1_rlufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ text: Text, value: KeyPath<RowValue, String>) where Sort == Never, Content == Text, Label == Text",
@@ -64003,7 +64003,7 @@
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAhF10Foundation14SortComparatorAAyHCg0_Gqd___SSxctcAFRs_AHRs0_AHRs1_SyRd__lufc": {
+  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGqd___SSxctcAFRs_AHRs0_AHRs1_SyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, value: @escaping (RowValue) -> String) where Sort == Never, Content == Text, Label == Text, S : StringProtocol",
@@ -64012,7 +64012,7 @@
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAhF10Foundation14SortComparatorAAyHCg0_Gqd___s7KeyPathCyxSSGtcAFRs_AHRs0_AHRs1_SyRd__lufc": {
+  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGqd___s7KeyPathCyxSSGtcAFRs_AHRs0_AHRs1_SyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, value: KeyPath<RowValue, String>) where Sort == Never, Content == Text, Label == Text, S : StringProtocol",
@@ -64030,7 +64030,7 @@
     "init(_:content:label:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_7contentACyxs5NeverOq0_AA4TextVAF10Foundation14SortComparatorAAyHCg0_GAA18LocalizedStringKeyV_q0_xctcAFRs_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnV_7contentACyxs5NeverOq0_AA4TextVGAA18LocalizedStringKeyV_q0_xctcAFRs_AHRs1_rlufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text",
@@ -64039,7 +64039,7 @@
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_7contentACyxs5NeverOq0_AA4TextVAF10Foundation14SortComparatorAAyHCg0_Gqd___q0_xctcAFRs_AHRs1_SyRd__lufc": {
+  "s:7SwiftUI11TableColumnV_7contentACyxs5NeverOq0_AA4TextVGqd___q0_xctcAFRs_AHRs1_SyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text, S : StringProtocol",
@@ -65744,18 +65744,9 @@
   "s:7SwiftUI12OutlineGroupV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct OutlineGroup<Data, ID, Parent, Leaf, Subgroup> where Data : RandomAccessCollection, ID : Hashable, Parent : View, Leaf : View, Subgroup : View, Data.Element : Identifiable",
+   "sig": "struct OutlineGroup<Data, ID, Parent, Leaf, Subgroup> where Data : RandomAccessCollection, ID : Hashable",
    "title": [
     "OutlineGroup"
-   ]
-  },
-  "s:7SwiftUI12OutlineGroupV4bodys5NeverOvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var body: Never { get }",
-   "title": [
-    "OutlineGroup",
-    "body"
    ]
   },
   "s:7SwiftUI12OutlineGroupV4dataxvp": {
@@ -65785,19 +65776,46 @@
     "children"
    ]
   },
-  "s:7SwiftUI12OutlineGroupV_8children7contentACySayqd__Gq_q0_q0_AA0C16SubgroupChildrenVGqd___s7KeyPathCyqd__AFSgGq0_qd__ctcAFRsz2IDQyd__Rs_q1_Rs0_AHRs2_s12IdentifiableRd__lufc": {
+  "s:7SwiftUI12OutlineGroupVA2A4ViewR0_AaDR1_AaDR2_rlE4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "OutlineGroup",
+    "body"
+   ]
+  },
+  "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA4ViewR0_q1_Rs0_AA010DisclosureD0Vyq0_AA0C16SubgroupChildrenVGRs2_s12IdentifiableADRpzrlE_8children7contentACySayqd__Gq_q0_q0_ALGqd___s7KeyPathCyqd__AQSgGq0_qd__ctcAQRszAEQyd__Rs_sAMRd__lufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where Data == [DataElement], ID == DataElement.ID, Parent == Leaf, Subgroup == OutlineSubgroupChildren, DataElement : Identifiable",
+   "sig": "init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where Data == [DataElement], ID == DataElement.ID, DataElement : Identifiable",
    "title": [
     "OutlineGroup",
     "init(_:children:content:)"
    ]
   },
-  "s:7SwiftUI12OutlineGroupV_8children7contentACyxq_q0_q0_AA0C16SubgroupChildrenVGx_s7KeyPathCy7ElementQzxSgGSgq0_ALctcAK_2IDQZRs_q1_Rs0_AGRs2_rlufc": {
+  "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA4ViewR0_q1_Rs0_AA010DisclosureD0Vyq0_AA0C16SubgroupChildrenVGRs2_s12IdentifiableADRpzrlE_8children7contentACyxq_q0_q0_ALGx_s7KeyPathCyqd__xSgGq0_qd__ctcAEQyd__Rs_sAMRd__ANRsd__lufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ data: Data, children: KeyPath<Data.Element, Data?>?, @ViewBuilder content: @escaping (Data.Element) -> Leaf) where ID == Data.Element.ID, Parent == Leaf, Subgroup == OutlineSubgroupChildren",
+   "sig": "init<DataElement>(_ data: Data, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where ID == DataElement.ID, DataElement : Identifiable, DataElement == Data.Element",
+   "title": [
+    "OutlineGroup",
+    "init(_:children:content:)"
+   ]
+  },
+  "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA4ViewR0_q1_Rs0_AA0C16SubgroupChildrenVRs2_s12IdentifiableADRpzrlE_8children7contentACySayqd__Gq_q0_q0_AIGqd___s7KeyPathCyqd__ANSgGq0_qd__ctcANRszAEQyd__Rs_sAJRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where Data == [DataElement], ID == DataElement.ID, DataElement : Identifiable",
+   "title": [
+    "OutlineGroup",
+    "init(_:children:content:)"
+   ]
+  },
+  "s:7SwiftUI12OutlineGroupVAA7Element_2IDQZRs_AA4ViewR0_q1_Rs0_AA0C16SubgroupChildrenVRs2_s12IdentifiableADRpzrlE_8children7contentACyxq_q0_q0_AIGx_s7KeyPathCyAKxSgGSgq0_AKctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ data: Data, children: KeyPath<Data.Element, Data?>?, @ViewBuilder content: @escaping (Data.Element) -> Leaf)",
    "title": [
     "OutlineGroup",
     "init(_:children:content:)"
@@ -66903,18 +66921,9 @@
   "s:7SwiftUI12TimelineViewV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct TimelineView<Schedule, Content> where Schedule : Equatable, Content : View",
+   "sig": "struct TimelineView<Schedule, Content> where Schedule : TimelineSchedule",
    "title": [
     "TimelineView"
-   ]
-  },
-  "s:7SwiftUI12TimelineViewV4bodys5NeverOvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var body: Never { get }",
-   "title": [
-    "TimelineView",
-    "body"
    ]
   },
   "s:7SwiftUI12TimelineViewV4date10Foundation4DateVvp": {
@@ -66926,10 +66935,114 @@
     "date"
    ]
   },
-  "s:7SwiftUI12TimelineViewV7contentyq_10Foundation4DateVcvp": {
+  "s:7SwiftUI12TimelineViewV7ContextV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Context",
+   "title": [
+    "TimelineView",
+    "Context"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV4date10Foundation4DateVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var content: (Date) -> Content",
+   "sig": "let date: Date",
+   "title": [
+    "TimelineView",
+    "Context",
+    "date"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV4date7cadenceAEyxq__G10Foundation4DateV_AE7CadenceOyxq___Gtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(date: Date = Date(timeIntervalSince1970: 0), cadence: TimelineView<Schedule, Content>.Context.Cadence = .live)",
+   "title": [
+    "TimelineView",
+    "Context",
+    "init(date:cadence:)"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV7CadenceO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum Cadence",
+   "title": [
+    "TimelineView",
+    "Context",
+    "Cadence"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV7CadenceO1loiySbAGyxq___G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (a: TimelineView<Schedule, Content>.Context.Cadence, b: TimelineView<Schedule, Content>.Context.Cadence) -> Bool",
+   "title": [
+    "TimelineView",
+    "Context",
+    "Cadence",
+    "<(_:_:)"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV7CadenceO2eeoiySbAGyxq___G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: TimelineView<Schedule, Content>.Context.Cadence, b: TimelineView<Schedule, Content>.Context.Cadence) -> Bool",
+   "title": [
+    "TimelineView",
+    "Context",
+    "Cadence",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV7CadenceO4liveyAGyxq___GAImAA0C8ScheduleRzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case live",
+   "title": [
+    "TimelineView",
+    "Context",
+    "Cadence",
+    "live"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV7CadenceO7minutesyAGyxq___GAImAA0C8ScheduleRzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case minutes",
+   "title": [
+    "TimelineView",
+    "Context",
+    "Cadence",
+    "minutes"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV7CadenceO7secondsyAGyxq___GAImAA0C8ScheduleRzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case seconds",
+   "title": [
+    "TimelineView",
+    "Context",
+    "Cadence",
+    "seconds"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7ContextV7cadenceAE7CadenceOyxq___Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let cadence: TimelineView<Schedule, Content>.Context.Cadence",
+   "title": [
+    "TimelineView",
+    "Context",
+    "cadence"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewV7contentyq_AC7ContextVyxq__Gcvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var content: (TimelineView<Schedule, Content>.Context) -> Content",
    "title": [
     "TimelineView",
     "content"
@@ -66944,19 +67057,46 @@
     "schedule"
    ]
   },
-  "s:7SwiftUI12TimelineViewV_7contentACyxq_Gx_q_10Foundation4DateVctcfc": {
+  "s:7SwiftUI12TimelineViewVA2A0D0R_rlE4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = Never",
+   "title": [
+    "TimelineView",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewVA2A0D0R_rlE4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "TimelineView",
+    "body"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewVA2A0D0R_rlE_7contentACyxq_Gx_q_AC7ContextVyAA011EveryMinuteC8ScheduleVs5NeverO_Gctcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ schedule: Schedule, @ViewBuilder content: @escaping (Date) -> Content)",
+   "sig": "init(_ schedule: Schedule, @ViewBuilder content: @escaping (TimelineViewDefaultContext) -> Content)",
    "title": [
     "TimelineView",
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI12TimelineViewV__7contentACyxq_Gx_10Foundation4DateVq_AHctcfc": {
+  "s:7SwiftUI12TimelineViewVA2A0D0R_rlE_7contentACyxq_Gx_q_AC7ContextVyxq__Gctcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ schedule: Schedule, _ date: Date, @ViewBuilder content: @escaping (Date) -> Content)",
+   "sig": "init(_ schedule: Schedule, @ViewBuilder content: @escaping (TimelineView<Schedule, Content>.Context) -> Content)",
+   "title": [
+    "TimelineView",
+    "init(_:content:)"
+   ]
+  },
+  "s:7SwiftUI12TimelineViewVA2A0D0R_rlE__7contentACyxq_Gx_10Foundation4DateVq_AC7ContextVyxq__Gctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ schedule: Schedule, _ date: Date, @ViewBuilder content: @escaping (TimelineView<Schedule, Content>.Context) -> Content)",
    "title": [
     "TimelineView",
     "init(_:_:content:)"
@@ -70008,18 +70148,9 @@
   "s:7SwiftUI14LabeledContentV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct LabeledContent<Label, Content> where Label : View, Content : View",
+   "sig": "struct LabeledContent<Label, Content>",
    "title": [
     "LabeledContent"
-   ]
-  },
-  "s:7SwiftUI14LabeledContentV4bodys5NeverOvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var body: Never { get }",
-   "title": [
-    "LabeledContent",
-    "body"
    ]
   },
   "s:7SwiftUI14LabeledContentV5labelxvp": {
@@ -70031,15 +70162,6 @@
     "label"
    ]
   },
-  "s:7SwiftUI14LabeledContentV7content5labelACyxq_Gq_yXE_xyXEtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label)",
-   "title": [
-    "LabeledContent",
-    "init(content:label:)"
-   ]
-  },
   "s:7SwiftUI14LabeledContentV7contentq_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -70047,6 +70169,24 @@
    "title": [
     "LabeledContent",
     "content"
+   ]
+  },
+  "s:7SwiftUI14LabeledContentVA2A4TextVRszAA4ViewR_rlE_7contentACyAEq_GAA18LocalizedStringKeyV_q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
+   "title": [
+    "LabeledContent",
+    "init(_:content:)"
+   ]
+  },
+  "s:7SwiftUI14LabeledContentVA2A4TextVRszAA4ViewR_rlE_7contentACyAEq_GSS_q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: String, @ViewBuilder content: () -> Content)",
+   "title": [
+    "LabeledContent",
+    "init(_:content:)"
    ]
   },
   "s:7SwiftUI14LabeledContentVA2A4TextVRszAERs_rlE_5valueACyA2EGAA18LocalizedStringKeyV_qd__tcSyRd__lufc": {
@@ -70067,22 +70207,31 @@
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI14LabeledContentVA2A4TextVRszrlE_7contentACyAEq_GAA18LocalizedStringKeyV_q_yXEtcfc": {
+  "s:7SwiftUI14LabeledContentVA2A4ViewRzAaDR_rlE4Bodya": {
    "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = Never",
    "title": [
     "LabeledContent",
-    "init(_:content:)"
+    "Body"
    ]
   },
-  "s:7SwiftUI14LabeledContentVA2A4TextVRszrlE_7contentACyAEq_GSS_q_yXEtcfc": {
+  "s:7SwiftUI14LabeledContentVA2A4ViewRzAaDR_rlE4bodys5NeverOvp": {
    "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ titleKey: String, @ViewBuilder content: () -> Content)",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
    "title": [
     "LabeledContent",
-    "init(_:content:)"
+    "body"
+   ]
+  },
+  "s:7SwiftUI14LabeledContentVA2A4ViewRzAaDR_rlE7content5labelACyxq_Gq_yXE_xyXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label)",
+   "title": [
+    "LabeledContent",
+    "init(content:label:)"
    ]
   },
   "s:7SwiftUI14LayoutSubviewsV": {
@@ -80293,7 +80442,7 @@
   "s:7SwiftUI17TabContentBuilderV0D0V": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Content<C> where TabValue == C.TabValue, C : TabContent",
+   "sig": "struct Content<C> where C : TabContent",
    "title": [
     "TabContentBuilder",
     "Content"
@@ -93110,6 +93259,14 @@
     "automatic"
    ]
   },
+  "s:7SwiftUI26TimelineViewDefaultContexta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias TimelineViewDefaultContext = TimelineView<EveryMinuteTimelineSchedule, Never>.Context",
+   "title": [
+    "TimelineViewDefaultContext"
+   ]
+  },
   "s:7SwiftUI26WindowBackgroundShapeStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -97537,27 +97694,9 @@
   "s:7SwiftUI3TabV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Tab<Value, Content, Label> where Value : Hashable, Content : View, Label : View",
+   "sig": "struct Tab<Value, Content, Label>",
    "title": [
     "Tab"
-   ]
-  },
-  "s:7SwiftUI3TabV0C5Valuea": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias TabValue = Value",
-   "title": [
-    "Tab",
-    "TabValue"
-   ]
-  },
-  "s:7SwiftUI3TabV4bodyACyxq_q0_Gvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var body: Tab<Value, Content, Label> { get }",
-   "title": [
-    "Tab",
-    "body"
    ]
   },
   "s:7SwiftUI3TabV5labelq0_vp": {
@@ -97567,24 +97706,6 @@
    "title": [
     "Tab",
     "label"
-   ]
-  },
-  "s:7SwiftUI3TabV5value7content5labelACyxq_q0_Gx_q_yXEq0_yXEtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(value: Value, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label)",
-   "title": [
-    "Tab",
-    "init(value:content:label:)"
-   ]
-  },
-  "s:7SwiftUI3TabV5value7contentACyxq_AA9EmptyViewVGx_q_yXEtcAGRs0_rlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(value: Value, @ViewBuilder content: () -> Content) where Label == EmptyView",
-   "title": [
-    "Tab",
-    "init(value:content:)"
    ]
   },
   "s:7SwiftUI3TabV5valuexvp": {
@@ -97605,19 +97726,145 @@
     "content"
    ]
   },
-  "s:7SwiftUI3TabVAAs5NeverORszAA4TextVRs0_rlE_7contentACyAEq_AGGAA18LocalizedStringKeyV_q_yXEtcfc": {
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE0C5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias TabValue = Value",
+   "title": [
+    "Tab",
+    "TabValue"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = Tab<Value, Content, Label>",
+   "title": [
+    "Tab",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE4bodyACyxq_q0_Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Tab<Value, Content, Label> { get }",
+   "title": [
+    "Tab",
+    "body"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE5value7content5labelACyxq_q0_Gx_q_yXEq0_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
+   "sig": "init(value: Value, @ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label)",
+   "title": [
+    "Tab",
+    "init(value:content:label:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE5value7contentACyxq_AA05EmptyD0VGx_q_yXEtcAHRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(value: Value, @ViewBuilder content: () -> Content) where Label == EmptyView",
+   "title": [
+    "Tab",
+    "init(value:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE_11systemImage5value7contentACyxq_AA07DefaultC5LabelVGAA18LocalizedStringKeyV_SSxq_yXEtcAIRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel",
+   "title": [
+    "Tab",
+    "init(_:systemImage:value:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE_11systemImage5value7contentACyxq_AA07DefaultC5LabelVGAA4TextV_SSxq_yXEtcAIRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ title: Text, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel",
+   "title": [
+    "Tab",
+    "init(_:systemImage:value:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE_11systemImage5value7contentACyxq_AA07DefaultC5LabelVGqd___SSxq_yXEtcAIRs0_SyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel, S : StringProtocol",
+   "title": [
+    "Tab",
+    "init(_:systemImage:value:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE_11systemImage7contentACyxq_AA07DefaultC5LabelVGAA18LocalizedStringKeyV_SSq_yXEtcAHRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel",
+   "title": [
+    "Tab",
+    "init(_:systemImage:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE_5value7contentACyxq_AA4TextVGAA18LocalizedStringKeyV_xq_yXEtcAHRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, value: Value, @ViewBuilder content: () -> Content) where Label == Text",
+   "title": [
+    "Tab",
+    "init(_:value:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAASHRzAA4ViewR_AaDR0_rlE_5value7contentACyxq_AA4TextVGqd___xq_yXEtcAHRs0_SyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, value: Value, @ViewBuilder content: () -> Content) where Label == Text, S : StringProtocol",
+   "title": [
+    "Tab",
+    "init(_:value:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAAs5NeverORszAA4ViewR_AaFR0_rlE7contentACyAEq_AA05EmptyE0VGq_yXE_tcAIRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content) where Label == EmptyView",
+   "title": [
+    "Tab",
+    "init(content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAAs5NeverORszAA4ViewR_AaFR0_rlE_11systemImage7contentACyAEq_AA07DefaultC5LabelVGAA18LocalizedStringKeyV_SSq_yXEtcAJRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel",
+   "title": [
+    "Tab",
+    "init(_:systemImage:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAAs5NeverORszAA4ViewR_AaFR0_rlE_11systemImage7contentACyAEq_AA07DefaultC5LabelVGqd___SSq_yXEtcAJRs0_SyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, systemImage: String, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel, S : StringProtocol",
+   "title": [
+    "Tab",
+    "init(_:systemImage:content:)"
+   ]
+  },
+  "s:7SwiftUI3TabVAAs5NeverORszAA4ViewR_AaFR0_rlE_7contentACyAEq_AA4TextVGAA18LocalizedStringKeyV_q_yXEtcAIRs0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Label == Text",
    "title": [
     "Tab",
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI3TabVAAs5NeverORszAA4TextVRs0_rlE_7contentACyAEq_AGGqd___q_yXEtcSyRd__lufc": {
+  "s:7SwiftUI3TabVAAs5NeverORszAA4ViewR_AaFR0_rlE_7contentACyAEq_AA4TextVGqd___q_yXEtcAIRs0_SyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init<S>(_ title: S, @ViewBuilder content: () -> Content) where S : StringProtocol",
+   "sig": "init<S>(_ title: S, @ViewBuilder content: () -> Content) where Label == Text, S : StringProtocol",
    "title": [
     "Tab",
     "init(_:content:)"
@@ -97630,60 +97877,6 @@
    "title": [
     "Tab",
     "init(_:systemImage:)"
-   ]
-  },
-  "s:7SwiftUI3TabV_11systemImage5value7contentACyxq_AA07DefaultC5LabelVGAA18LocalizedStringKeyV_SSxq_yXEtcAHRs0_rlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel",
-   "title": [
-    "Tab",
-    "init(_:systemImage:value:content:)"
-   ]
-  },
-  "s:7SwiftUI3TabV_11systemImage5value7contentACyxq_AA07DefaultC5LabelVGAA4TextV_SSxq_yXEtcAHRs0_rlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ title: Text, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel",
-   "title": [
-    "Tab",
-    "init(_:systemImage:value:content:)"
-   ]
-  },
-  "s:7SwiftUI3TabV_11systemImage5value7contentACyxq_AA07DefaultC5LabelVGqd___SSxq_yXEtcAHRs0_SyRd__lufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init<S>(_ title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel, S : StringProtocol",
-   "title": [
-    "Tab",
-    "init(_:systemImage:value:content:)"
-   ]
-  },
-  "s:7SwiftUI3TabV_11systemImage7contentACyxq_AA07DefaultC5LabelVGAA18LocalizedStringKeyV_SSq_yXEtcAGRs0_rlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel",
-   "title": [
-    "Tab",
-    "init(_:systemImage:content:)"
-   ]
-  },
-  "s:7SwiftUI3TabV_5value7contentACyxq_AA4TextVGAA18LocalizedStringKeyV_xq_yXEtcAGRs0_rlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, value: Value, @ViewBuilder content: () -> Content) where Label == Text",
-   "title": [
-    "Tab",
-    "init(_:value:content:)"
-   ]
-  },
-  "s:7SwiftUI3TabV_5value7contentACyxq_AA4TextVGqd___xq_yXEtcAGRs0_SyRd__lufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init<S>(_ title: S, value: Value, @ViewBuilder content: () -> Content) where Label == Text, S : StringProtocol",
-   "title": [
-    "Tab",
-    "init(_:value:content:)"
    ]
   },
   "s:7SwiftUI41EmptyMatchedTransitionSourceConfigurationV": {
@@ -110262,18 +110455,9 @@
   "s:7SwiftUI7ForEachV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable, Content : View",
+   "sig": "struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable",
    "title": [
     "ForEach"
-   ]
-  },
-  "s:7SwiftUI7ForEachV4bodys5NeverOvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var body: Never { get }",
-   "title": [
-    "ForEach",
-    "body"
    ]
   },
   "s:7SwiftUI7ForEachV4dataxvp": {
@@ -110294,16 +110478,16 @@
     "content"
    ]
   },
-  "s:7SwiftUI7ForEachVAA7Element_2IDQZRs_s12IdentifiableADRpzrlE_7contentACyxq_q0_Gx_q0_AHctcfc": {
+  "s:7SwiftUI7ForEachVA2A4ViewR0_rlE4bodys5NeverOvp": {
    "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content)",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
    "title": [
     "ForEach",
-    "init(_:content:)"
+    "body"
    ]
   },
-  "s:7SwiftUI7ForEachV_2id7contentACyxq_q0_Gx_s7KeyPathCy7ElementQzq_Gq0_AJctcfc": {
+  "s:7SwiftUI7ForEachVA2A4ViewR0_rlE_2id7contentACyxq_q0_Gx_s7KeyPathCy7ElementQzq_Gq0_AKctcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content)",
@@ -110312,19 +110496,28 @@
     "init(_:id:content:)"
    ]
   },
-  "s:7SwiftUI7ForEachV_7contentACySaySSGSSq0_GAE_q0_SSctcAERszSSRs_rlufc": {
+  "s:7SwiftUI7ForEachVAA7Element_2IDQZRs_AA4ViewR0_s12IdentifiableADRpzrlE_7contentACyxq_q0_Gx_q0_AIctcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ data: [String], @ViewBuilder content: @escaping (String) -> Content) where Data == [String], ID == String",
+   "sig": "init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content)",
    "title": [
     "ForEach",
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI7ForEachV_7contentACySnySiGSiq0_GAE_q0_SictcAERszSiRs_rlufc": {
+  "s:7SwiftUI7ForEachVAASaySSGRszSSRs_AA4ViewR0_rlE_7contentACyADSSq0_GAD_q0_SSctcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int",
+   "sig": "init(_ data: [String], @ViewBuilder content: @escaping (String) -> Content)",
+   "title": [
+    "ForEach",
+    "init(_:content:)"
+   ]
+  },
+  "s:7SwiftUI7ForEachVAASnySiGRszSiRs_AA4ViewR0_rlE_7contentACyADSiq0_GAD_q0_Sictcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content)",
    "title": [
     "ForEach",
     "init(_:content:)"
@@ -110448,7 +110641,7 @@
   "s:7SwiftUI7SectionV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Section<Parent, Content, Footer> where Parent : View, Content : View, Footer : View",
+   "sig": "struct Section<Parent, Content, Footer>",
    "title": [
     "Section"
    ]
@@ -110471,24 +110664,6 @@
     "itemProvider(_:)"
    ]
   },
-  "s:7SwiftUI7SectionV4bodys5NeverOvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var body: Never { get }",
-   "title": [
-    "Section",
-    "body"
-   ]
-  },
-  "s:7SwiftUI7SectionV6footer7contentACyAA9EmptyViewVq_q0_Gq0__q_yXEtcAGRszrlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(footer: Footer, @ViewBuilder content: () -> Content) where Parent == EmptyView",
-   "title": [
-    "Section",
-    "init(footer:content:)"
-   ]
-  },
   "s:7SwiftUI7SectionV6footerq0_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -110496,24 +110671,6 @@
    "title": [
     "Section",
     "footer"
-   ]
-  },
-  "s:7SwiftUI7SectionV6header6footer7contentACyxq_q0_Gx_q0_q_yXEtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(header: Parent, footer: Footer, @ViewBuilder content: () -> Content)",
-   "title": [
-    "Section",
-    "init(header:footer:content:)"
-   ]
-  },
-  "s:7SwiftUI7SectionV6header7contentACyxq_AA9EmptyViewVGx_q_yXEtcAGRs0_rlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(header: Parent, @ViewBuilder content: () -> Content) where Footer == EmptyView",
-   "title": [
-    "Section",
-    "init(header:content:)"
    ]
   },
   "s:7SwiftUI7SectionV6headerxvp": {
@@ -110525,24 +110682,6 @@
     "header"
    ]
   },
-  "s:7SwiftUI7SectionV7content6header6footerACyxq_q0_Gq_yXE_xyXEq0_yXEtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer)",
-   "title": [
-    "Section",
-    "init(content:header:footer:)"
-   ]
-  },
-  "s:7SwiftUI7SectionV7content6headerACyxq_AA9EmptyViewVGq_yXE_xyXEtcAGRs0_rlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Footer == EmptyView",
-   "title": [
-    "Section",
-    "init(content:header:)"
-   ]
-  },
   "s:7SwiftUI7SectionV7contentq_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -110552,7 +110691,7 @@
     "content"
    ]
   },
-  "s:7SwiftUI7SectionVA2A4TextVRszAA9EmptyViewVRs0_rlE_7contentACyAEq_AGGAA18LocalizedStringKeyV_q_yXEtcfc": {
+  "s:7SwiftUI7SectionVA2A4TextVRszAA4ViewR_AA05EmptyE0VRs0_rlE_7contentACyAEq_AHGAA18LocalizedStringKeyV_q_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
@@ -110561,7 +110700,7 @@
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI7SectionVA2A4TextVRszAA9EmptyViewVRs0_rlE_7contentACyAEq_AGGqd___q_yXEtcSyRd__lufc": {
+  "s:7SwiftUI7SectionVA2A4TextVRszAA4ViewR_AA05EmptyE0VRs0_rlE_7contentACyAEq_AHGqd___q_yXEtcSyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, @ViewBuilder content: () -> Content) where S : StringProtocol",
@@ -110570,7 +110709,7 @@
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI7SectionVA2A4TextVRszrlE_7content6footerACyAEq_q0_GAA18LocalizedStringKeyV_q_yXEq0_yXEtcfc": {
+  "s:7SwiftUI7SectionVA2A4TextVRszAA4ViewR_AaFR0_rlE_7content6footerACyAEq_q0_GAA18LocalizedStringKeyV_q_yXEq0_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer)",
@@ -110579,7 +110718,7 @@
     "init(_:content:footer:)"
    ]
   },
-  "s:7SwiftUI7SectionVA2A4TextVRszrlE_7content6footerACyAEq_q0_Gqd___q_yXEq0_yXEtcSyRd__lufc": {
+  "s:7SwiftUI7SectionVA2A4TextVRszAA4ViewR_AaFR0_rlE_7content6footerACyAEq_q0_Gqd___q_yXEq0_yXEtcSyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) where S : StringProtocol",
@@ -110588,13 +110727,85 @@
     "init(_:content:footer:)"
    ]
   },
-  "s:7SwiftUI7SectionVA2A9EmptyViewVRszAERs0_rlE7contentACyAEq_AEGq_yXE_tcfc": {
+  "s:7SwiftUI7SectionVA2A4ViewRzAaDR_AA05EmptyD0VRs0_rlE6header7contentACyxq_AFGx_q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: Parent, @ViewBuilder content: () -> Content)",
+   "title": [
+    "Section",
+    "init(header:content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A4ViewRzAaDR_AA05EmptyD0VRs0_rlE7content6headerACyxq_AFGq_yXE_xyXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent)",
+   "title": [
+    "Section",
+    "init(content:header:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A4ViewRzAaDR_AaDR0_rlE4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = Never",
+   "title": [
+    "Section",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A4ViewRzAaDR_AaDR0_rlE4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "Section",
+    "body"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A4ViewRzAaDR_AaDR0_rlE6header6footer7contentACyxq_q0_Gx_q0_q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: Parent, footer: Footer, @ViewBuilder content: () -> Content)",
+   "title": [
+    "Section",
+    "init(header:footer:content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A4ViewRzAaDR_AaDR0_rlE7content6header6footerACyxq_q0_Gq_yXE_xyXEq0_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer)",
+   "title": [
+    "Section",
+    "init(content:header:footer:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A9EmptyViewVRszAA0E0R_AERs0_rlE7contentACyAEq_AEGq_yXE_tcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(@ViewBuilder content: () -> Content)",
    "title": [
     "Section",
     "init(content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A9EmptyViewVRszAA0E0R_AaFR0_rlE6footer7contentACyAEq_q0_Gq0__q_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(footer: Footer, @ViewBuilder content: () -> Content)",
+   "title": [
+    "Section",
+    "init(footer:content:)"
+   ]
+  },
+  "s:7SwiftUI7SectionVA2A9EmptyViewVRszAA0E0R_AaFR0_rlE7content6footerACyAEq_q0_Gq_yXE_q0_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer)",
+   "title": [
+    "Section",
+    "init(content:footer:)"
    ]
   },
   "s:7SwiftUI7StepperV": {
@@ -110900,10 +111111,10 @@
     "init(selection:content:)"
    ]
   },
-  "s:7SwiftUI7TabViewV9selection7contentACyxAA0C14ContentBuilderV0G0Vyx_qd__GGAA7BindingVyxG_qd__yXEtc0C5ValueQyd__RszAJRs_AA0cG0Rd__lufc": {
+  "s:7SwiftUI7TabViewV9selection7contentACyxAA0C14ContentBuilderV0G0Vyx_qd__GGAA7BindingVyxG_qd__yXEtcAJRs_AA0cG0Rd__lufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init<C>(selection: Binding<SelectionValue>, @TabContentBuilder<SelectionValue> content: () -> C) where SelectionValue == C.TabValue, Content == TabContentBuilder<SelectionValue>.Content<C>, C : TabContent",
+   "sig": "init<C>(selection: Binding<SelectionValue>, @TabContentBuilder<SelectionValue> content: () -> C) where Content == TabContentBuilder<SelectionValue>.Content<C>, C : TabContent",
    "title": [
     "TabView",
     "init(selection:content:)"

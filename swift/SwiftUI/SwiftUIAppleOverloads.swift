@@ -194,7 +194,7 @@ extension View {
         }
         return _ModifiedView(self, m)
     }
-    @_alwaysEmitIntoClient @_disfavoredOverload public func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> {
+    @inlinable @_disfavoredOverload public func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> {
         return ModifiedContent(content: self, modifier: modifier)
     }
     public func submitLabel(_ label: SubmitLabel) -> some View {

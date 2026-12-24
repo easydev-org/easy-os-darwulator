@@ -2266,7 +2266,7 @@ public struct TabSection<Header: View, Content: TabContent, Footer: View, Select
     }
 }
 @resultBuilder public struct TabContentBuilder<TabValue: Hashable> {
-    public struct Content<C: TabContent>: View where C.TabValue == TabValue {
+    public struct Content<C: TabContent>: View {
         public let content: C
         public init(_ content: C) { self.content = content }
         public var body: Never { fatalError() }
@@ -2290,7 +2290,9 @@ public struct TabSection<Header: View, Content: TabContent, Footer: View, Select
     }
 }
 extension TabContentBuilder.Content: _SwiftUIViewNode {}
+protocol _TabRenderNode { func _makeTabNode() -> _VNode }
 private func _tabContentViewNode<C: TabContent>(_ content: C) -> _VNode {
+    if let t = content as? _TabRenderNode { return t._makeTabNode() }
     if let v = content as? any View { return _renderAny(v) }
     if let bodyAny = content.body as? any View { return _renderAny(bodyAny) }
     return _VNode(kind: "Empty")

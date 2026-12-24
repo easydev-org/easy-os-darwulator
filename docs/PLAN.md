@@ -2848,3 +2848,30 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - conformance 归一化：`typealias (Cache|Content|Indices|InsetShape)` 只看别名存在（`Rectangle.InsetShape = Rectangle._Inset`）。
 - 结果：`swiftui_types` 未解析 29 → **19**（846 中 827 resolved = 97.8%），`swiftui_p273z` 194/204，`swiftui_surface` 296/300；
   conformance SwiftUI 0 / SwiftUICore 0（基线 1,834）；门禁 host 74/74、oracle 12/12、dual/layout/ABI/symgate 全 PASS。
+
+## P27.3z+2 — 条件扩展重构：ForEach/Section/LabeledContent/OutlineGroup/Tab/TimelineView + Never: SortComparator 归位
+
+- 与 Apple 接口对齐的“无约束 struct + 条件扩展”重构（修复泛型约束放在 struct 声明导致的 mangle 偏差）：
+  - `ForEach<Data: RandomAccessCollection, ID: Hashable, Content>`：`View`/`_SwiftUIViewNode` 一致性改 `where Content: View`；
+    `init(_:content:)`（Identifiable）改 `where ID == Data.Element.ID, Content: View, Data.Element: Identifiable`；
+    `Range<Int>`/`[String]` init 移到各自条件扩展。
+  - `Section<Parent, Content, Footer>`：`View`（`Body = Never`）与 `_SwiftUIViewNode` 改条件扩展；所有 init 按 Apple 的
+    `where Parent: View, Content: View, Footer: View/EmptyView` 组合拆分（含 `Parent == EmptyView` 的 `content:footer:`）。
+  - `LabeledContent<Label, Content>`：条件扩展拆分 `Label: View, Content: View` / `Label == Text, Content: View` / `Label == Text, Content == Text`。
+  - `OutlineGroup<Data, ID, Parent, Leaf, Subgroup>`：`View`/`_SwiftUIViewNode` 改 `where Parent: View, Leaf: View, Subgroup: View`；
+    补 Apple 版 `where ... Subgroup == DisclosureGroup<Parent, OutlineSubgroupChildren>` 的 `init(_ root:/_ data:children:content:)`，
+    保留 `OutlineSubgroupChildren` 版本并加 `Data == [DataElement]` 约束。
+  - `TimelineView<Schedule: TimelineSchedule, Content>`：新增 `Context`（`date`/`cadence`/`Cadence: Comparable, Sendable`）与
+    `TimelineViewDefaultContext`；按 Apple 先 raw init 再 `extension TimelineView where Content: View` 提供
+    `@_alwaysEmitIntoClient init(_:content: (TimelineViewDefaultContext) -> Content)` 与 `@_disfavoredOverload init(_:content: (Context) -> Content)`。
+  - `Tab<Value, Content, Label>`：`TabContent` 一致性带 `where Value: Hashable, Content: View, Label: View`，内含 Apple 全部
+    `init`（`Text`/`DefaultTabLabel`/`EmptyView` 组合、systemImage、role 缺省），另加 `Value == Never, Content: View, Label: View`
+    扩展（`DefaultTabLabel`/`EmptyView`/`Text` 版本）；`_TabRenderNode` 供 `_tabContentViewNode` 渲染；`switch` 版 `TabView` 仍可用。
+  - `TabContentBuilder.Content<C>` 去掉 `C.TabValue == TabValue` 约束；`TabView.init<C>(selection: TabContentBuilder)` 现在 mangle 与 Apple
+    完全一致。
+  - `View.modifier<T>(_:)`：无约束版改 `@inlinable`，使 `ViewPAAE8modifier...qd__lF` 真实导出（仍保留 `@_disfavoredOverload` 与
+    constrained 版）。
+  - Foundation：`extension Never: Foundation.SortComparator`（`compare`/`order`）从 SwiftUI 移到 Foundation，使
+    `$ss5NeverO10Foundation14SortComparatorACWP` 与 `TableColumn` 约束 mangle 与 Apple 一致。
+- 结果：`swiftui_types` 缺失 19 → **7**（846 中 839 = 99.2%）；`swiftui_surface` 缺失 4 → **0**（300/300）；
+  `swiftui_p273z` 198/204；conformance SwiftUI 0 / SwiftUICore 0（基线 1,835，fixed 2）；host 74/74、oracle 12/12、ABI 12,754 符号。

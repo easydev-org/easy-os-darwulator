@@ -2555,20 +2555,23 @@ extension List {
     }
 }
 
-public struct ForEach<Data: RandomAccessCollection, ID: Hashable, Content: View>: View, _SwiftUIViewNode {
+public struct ForEach<Data: RandomAccessCollection, ID: Hashable, Content> {
     public var data: Data
     public var content: (Data.Element) -> Content
-    public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int {
-        self.data = data; self.content = content
-    }
-    public init(_ data: [String], @ViewBuilder content: @escaping (String) -> Content) where Data == [String], ID == String {
-        self.data = data; self.content = content
-    }
+}
+extension ForEach: View where Content: View {
     public var body: Never { fatalError() }
+}
+extension ForEach: _SwiftUIViewNode where Content: View {
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "ForEach")
         for item in data { n.add(_renderAny(content(item))) }
         return n
+    }
+}
+extension ForEach where ID == Data.Element.ID, Content: View, Data.Element: Identifiable {
+    public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) {
+        self.data = data; self.content = content
     }
 }
 extension ForEach where Content: View {
@@ -2576,8 +2579,13 @@ extension ForEach where Content: View {
         self.data = data; self.content = content
     }
 }
-extension ForEach where Data.Element: Identifiable, ID == Data.Element.ID {
-    public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) {
+extension ForEach where Data == Range<Int>, ID == Int, Content: View {
+    public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) {
+        self.data = data; self.content = content
+    }
+}
+extension ForEach where Data == [String], ID == String, Content: View {
+    public init(_ data: [String], @ViewBuilder content: @escaping (String) -> Content) {
         self.data = data; self.content = content
     }
 }
@@ -3524,26 +3532,16 @@ extension TabView {
     }
 }
 
-public struct Section<Parent: View, Content: View, Footer: View>: View, _SwiftUIViewNode {
+public struct Section<Parent, Content, Footer> {
     public var content: Content
     public var header: Parent
     public var footer: Footer
-    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer) {
-        self.content = content(); self.header = header(); self.footer = footer()
-    }
-    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Footer == EmptyView {
-        self.content = content(); self.header = header(); self.footer = EmptyView() as! Footer
-    }
-    public init(header: Parent, @ViewBuilder content: () -> Content) where Footer == EmptyView {
-        self.content = content(); self.header = header; self.footer = EmptyView() as! Footer
-    }
-    public init(footer: Footer, @ViewBuilder content: () -> Content) where Parent == EmptyView {
-        self.content = content(); self.header = EmptyView() as! Parent; self.footer = footer
-    }
-    public init(header: Parent, footer: Footer, @ViewBuilder content: () -> Content) {
-        self.content = content(); self.header = header; self.footer = footer
-    }
+}
+extension Section: View where Parent: View, Content: View, Footer: View {
+    public typealias Body = Never
     public var body: Never { fatalError() }
+}
+extension Section: _SwiftUIViewNode where Parent: View, Content: View, Footer: View {
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Section")
         n.add(_renderAny(header)); n.add(_renderAny(content))
@@ -3551,10 +3549,34 @@ public struct Section<Parent: View, Content: View, Footer: View>: View, _SwiftUI
         return n
     }
 }
-extension Section where Parent == EmptyView, Footer == EmptyView {
+extension Section where Parent: View, Content: View, Footer: View {
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer) {
+        self.content = content(); self.header = header(); self.footer = footer()
+    }
+    public init(header: Parent, footer: Footer, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.header = header; self.footer = footer
+    }
+}
+extension Section where Parent: View, Content: View, Footer == EmptyView {
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) {
+        self.content = content(); self.header = header(); self.footer = EmptyView() as! Footer
+    }
+    public init(header: Parent, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.header = header; self.footer = EmptyView() as! Footer
+    }
+}
+extension Section where Parent == EmptyView, Content: View, Footer: View {
+    public init(footer: Footer, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.header = EmptyView() as! Parent; self.footer = footer
+    }
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
+        self.content = content(); self.header = EmptyView() as! Parent; self.footer = footer()
+    }
+}
+extension Section where Parent == EmptyView, Content: View, Footer == EmptyView {
     public init(@ViewBuilder content: () -> Content) { self.content = content(); self.header = EmptyView() as! Parent; self.footer = EmptyView() as! Footer }
 }
-extension Section where Parent == Text, Footer == EmptyView {
+extension Section where Parent == Text, Content: View, Footer == EmptyView {
     public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
         self.content = content(); self.header = Text(titleKey) as! Parent; self.footer = EmptyView() as! Footer
     }
@@ -3562,7 +3584,7 @@ extension Section where Parent == Text, Footer == EmptyView {
         self.content = content(); self.header = Text(title) as! Parent; self.footer = EmptyView() as! Footer
     }
 }
-extension Section where Parent == Text {
+extension Section where Parent == Text, Content: View, Footer: View {
     public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
         self.content = content(); self.header = Text(titleKey) as! Parent; self.footer = footer()
     }

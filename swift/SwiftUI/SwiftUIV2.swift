@@ -632,17 +632,32 @@ public struct ButtonMenu<Label: View, Content: View>: View {
     public var body: Never { fatalError() }
 }
 
-public struct LabeledContent<Label: View, Content: View>: View, _SwiftUIViewNode {
+public struct LabeledContent<Label, Content> {
     public var content: Content
     public var label: Label
-    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
-        self.content = content(); self.label = label()
-    }
+}
+extension LabeledContent: View where Label: View, Content: View {
+    public typealias Body = Never
     public var body: Never { fatalError() }
+}
+extension LabeledContent: _SwiftUIViewNode where Label: View, Content: View {
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "LabeledContent")
         n.add(_renderAny(label)); n.add(_renderAny(content))
         return n
+    }
+}
+extension LabeledContent where Label: View, Content: View {
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
+        self.content = content(); self.label = label()
+    }
+}
+extension LabeledContent where Label == Text, Content: View {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey.key); self.content = content()
+    }
+    @_disfavoredOverload public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+        self.label = Text(titleKey); self.content = content()
     }
 }
 extension LabeledContent where Label == Text, Content == Text {
@@ -651,14 +666,6 @@ extension LabeledContent where Label == Text, Content == Text {
     }
     @_disfavoredOverload public init(_ titleKey: String, value: String) {
         self.label = Text(titleKey); self.content = Text(value)
-    }
-}
-extension LabeledContent where Label == Text {
-    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
-        self.label = Text(titleKey.key); self.content = content()
-    }
-    @_disfavoredOverload public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
-        self.label = Text(titleKey); self.content = content()
     }
 }
 
@@ -743,17 +750,15 @@ extension DisclosureGroup where Label == Text {
     }
 }
 
-public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Parent: View, Leaf: View, Subgroup: View>: View, _SwiftUIViewNode where Data.Element: Identifiable {
+public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Parent, Leaf, Subgroup> {
     public var data: Data
     public var children: KeyPath<Data.Element, Data?>?
     public var content: (Data.Element) -> Leaf
-    public init(_ data: Data, children: KeyPath<Data.Element, Data?>?, @ViewBuilder content: @escaping (Data.Element) -> Leaf) where ID == Data.Element.ID, Parent == Leaf, Subgroup == OutlineSubgroupChildren {
-        self.data = data; self.children = children; self.content = content
-    }
-    public init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where ID == DataElement.ID, DataElement : Identifiable, DataElement == Data.Element, Parent == Leaf, Subgroup == OutlineSubgroupChildren, Data == [DataElement] {
-        self.data = [root]; self.children = children; self.content = content
-    }
+}
+extension OutlineGroup: View where Parent: View, Leaf: View, Subgroup: View {
     public var body: Never { fatalError() }
+}
+extension OutlineGroup: _SwiftUIViewNode where Parent: View, Leaf: View, Subgroup: View {
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "OutlineGroup")
         var nodes: [_VNode] = []
@@ -777,19 +782,27 @@ public struct OutlineGroup<Data: RandomAccessCollection, ID: Hashable, Parent: V
         return n
     }
 }
+extension OutlineGroup where ID == Data.Element.ID, Parent: View, Parent == Leaf, Subgroup == DisclosureGroup<Parent, OutlineSubgroupChildren>, Data.Element: Identifiable {
+    public init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where ID == DataElement.ID, DataElement : Identifiable, DataElement == Data.Element, Data == [DataElement] {
+        self.data = [root]; self.children = children; self.content = content
+    }
+    public init<DataElement>(_ data: Data, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where ID == DataElement.ID, DataElement : Identifiable, DataElement == Data.Element {
+        self.data = data; self.children = children; self.content = content
+    }
+}
+extension OutlineGroup where ID == Data.Element.ID, Parent: View, Parent == Leaf, Subgroup == OutlineSubgroupChildren, Data.Element: Identifiable {
+    public init(_ data: Data, children: KeyPath<Data.Element, Data?>?, @ViewBuilder content: @escaping (Data.Element) -> Leaf) {
+        self.data = data; self.children = children; self.content = content
+    }
+    public init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where ID == DataElement.ID, DataElement : Identifiable, DataElement == Data.Element, Data == [DataElement] {
+        self.data = [root]; self.children = children; self.content = content
+    }
+}
 
 public protocol TableRowContent<TableRowValue> {
     associatedtype TableRowValue: Identifiable
 }
 public typealias SortComparator = Foundation.SortComparator
-extension Never: Foundation.SortComparator {
-    public typealias Compared = Never
-    public func compare(_ lhs: Never, _ rhs: Never) -> ComparisonResult { return .orderedSame }
-    public var order: SortOrder {
-        get { return .forward }
-        set {}
-    }
-}
 public struct KeyPathComparator<Compared>: Foundation.SortComparator {
     public var keyPath: AnyKeyPath
     public var order: SortOrder
@@ -904,22 +917,53 @@ extension AsyncImage where Content == Image {
 extension AsyncImage {
 }
 
-public struct TimelineView<Schedule: Equatable, Content: View>: View, _SwiftUIViewNode {
+public struct TimelineView<Schedule: TimelineSchedule, Content> {
+    public struct Context {
+        public enum Cadence: Comparable, Sendable {
+            case live, seconds, minutes
+            public static func == (a: Cadence, b: Cadence) -> Bool {
+                func rank(_ c: Cadence) -> Int { switch c { case .live: return 0; case .seconds: return 1; case .minutes: return 2 } }
+                return rank(a) == rank(b)
+            }
+            public static func < (a: Cadence, b: Cadence) -> Bool {
+                func rank(_ c: Cadence) -> Int { switch c { case .live: return 0; case .seconds: return 1; case .minutes: return 2 } }
+                return rank(a) < rank(b)
+            }
+        }
+        public let date: Date
+        public let cadence: TimelineView<Schedule, Content>.Context.Cadence
+        public init(date: Date = Date(timeIntervalSince1970: 0), cadence: Cadence = .live) {
+            self.date = date; self.cadence = cadence
+        }
+    }
     public var schedule: Schedule
-    public var content: (Date) -> Content
+    public var content: (TimelineView<Schedule, Content>.Context) -> Content
     public var date: Date
-    public init(_ schedule: Schedule, @ViewBuilder content: @escaping (Date) -> Content) {
-        self.schedule = schedule; self.content = content; self.date = Date(timeIntervalSince1970: 0)
-    }
-    public init(_ schedule: Schedule, _ date: Date, @ViewBuilder content: @escaping (Date) -> Content) {
-        self.schedule = schedule; self.content = content; self.date = date
-    }
+}
+public typealias TimelineViewDefaultContext = TimelineView<EveryMinuteTimelineSchedule, Never>.Context
+extension TimelineView: View where Content: View {
+    public typealias Body = Never
     public var body: Never { fatalError() }
+}
+extension TimelineView: _SwiftUIViewNode where Content: View {
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "TimelineView")
         let d = date
-        n.timelineBuilder = { _ in _renderAny(self.content(d)) }
+        n.timelineBuilder = { _ in _renderAny(self.content(TimelineView<Schedule, Content>.Context(date: d, cadence: .live))) }
         return n
+    }
+}
+extension TimelineView where Content: View {
+    @_alwaysEmitIntoClient public init(_ schedule: Schedule, @ViewBuilder content: @escaping (TimelineViewDefaultContext) -> Content) {
+        self.init(schedule) { (ctx: TimelineView<Schedule, Content>.Context) -> Content in
+            content(unsafeBitCast(ctx, to: TimelineViewDefaultContext.self))
+        }
+    }
+    @_disfavoredOverload public init(_ schedule: Schedule, @ViewBuilder content: @escaping (TimelineView<Schedule, Content>.Context) -> Content) {
+        self.schedule = schedule; self.content = content; self.date = Date(timeIntervalSince1970: 0)
+    }
+    public init(_ schedule: Schedule, _ date: Date, @ViewBuilder content: @escaping (TimelineView<Schedule, Content>.Context) -> Content) {
+        self.schedule = schedule; self.content = content; self.date = date
     }
 }
 public struct Period: Equatable {
@@ -1090,10 +1134,29 @@ public struct _TypedNavigationStack<Content: View, PathValue: Hashable>: View, _
 
 // ---- TabView with Tab builder -------------------------------------------
 
-public struct Tab<Value: Hashable, Content: View, Label: View>: View, _SwiftUIViewNode {
+public struct Tab<Value, Content, Label> {
     public var content: Content
     public var label: Label
     public var value: Value
+}
+extension Tab: _TabRenderNode where Value: Hashable, Content: View, Label: View {
+    func _makeTabNode() -> _VNode {
+        let ln = _renderAny(label)
+        var title = ""
+        if ln.kind == "Text" { title = ln.props["text"] ?? "" } else { title = ln.children.first?.props["text"] ?? "" }
+        let n = _VNode(kind: "Tab", props: ["title": title, "value": "\(value)"])
+        n.tabValueAny = "\(value)"
+        n.add(_renderAny(label))
+        n.add(_renderAny(content))
+        return n
+    }
+}
+extension Tab: TabContent where Value: Hashable, Content: View, Label: View {
+    public typealias TabValue = Value
+    public typealias Body = Tab<Value, Content, Label>
+    public typealias _IdentifiedView = AnyView
+    public var body: Tab<Value, Content, Label> { return self }
+    public var _identifiedView: AnyView { return AnyView(EmptyView()) }
     public init(_ titleKey: LocalizedStringKey, value: Value, @ViewBuilder content: () -> Content) where Label == Text {
         self.label = Text(titleKey); self.content = content(); self.value = value
     }
@@ -1118,31 +1181,25 @@ public struct Tab<Value: Hashable, Content: View, Label: View>: View, _SwiftUIVi
     public init(_ title: Text, systemImage: String, value: Value, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel {
         self.label = DefaultTabLabel(); self.content = content(); self.value = value
     }
-    public var body: Tab<Value, Content, Label> { return self }
-    public var _identifiedView: some View { return EmptyView() }
-    func _makeNode() -> _VNode {
-        let ln = _renderAny(label)
-        var title = ""
-        if ln.kind == "Text" { title = ln.props["text"] ?? "" } else { title = ln.children.first?.props["text"] ?? "" }
-        let n = _VNode(kind: "Tab", props: ["title": title, "value": "\(value)"])
-        n.tabValueAny = "\(value)"
-        n.add(_renderAny(label))
-        n.add(_renderAny(content))
-        return n
+}
+extension Tab where Value == Never, Content: View, Label: View {
+    public init(_ titleKey: LocalizedStringKey, systemImage: String, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel {
+        self.label = DefaultTabLabel(); self.content = content(); self.value = Never.self as! Value
     }
-}
-extension Tab: TabContent where Value: Hashable, Content: View, Label: View {
-    public typealias TabValue = Value
-}
-extension Tab where Value == Never, Label == Text {
-    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, systemImage: String, @ViewBuilder content: () -> Content) where Label == DefaultTabLabel {
+        self.label = DefaultTabLabel(); self.content = content(); self.value = Never.self as! Value
+    }
+    public init(@ViewBuilder content: () -> Content) where Label == EmptyView {
+        self.label = EmptyView() as! Label; self.content = content(); self.value = Never.self as! Value
+    }
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Label == Text {
         self.label = Text(titleKey); self.content = content(); self.value = Never.self as! Value
     }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) {
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) where Label == Text {
         self.label = Text(title); self.content = content(); self.value = Never.self as! Value
     }
 }
-extension Tab where Value == Never, Label == Text, Content == EmptyView {
+extension Tab where Value == Never, Content == EmptyView, Label == Text {
     public init(_ titleKey: LocalizedStringKey, systemImage: String) {
         self.label = Text(titleKey); self.content = EmptyView() as! Content; self.value = Never.self as! Value
     }

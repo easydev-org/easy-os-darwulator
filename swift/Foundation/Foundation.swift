@@ -9904,3 +9904,12 @@ public protocol SortComparator<Compared>: Hashable, Sendable {
     func compare(_ lhs: Self.Compared, _ rhs: Self.Compared) -> ComparisonResult
     var order: SortOrder { get set }
 }
+
+extension Never: SortComparator {
+    public typealias Compared = Never
+    public func compare(_ lhs: Never, _ rhs: Never) -> ComparisonResult { return .orderedSame }
+    public var order: SortOrder {
+        get { return .forward }
+        set {}
+    }
+}
