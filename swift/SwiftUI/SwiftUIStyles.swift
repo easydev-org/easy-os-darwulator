@@ -2181,6 +2181,7 @@ public protocol ToolbarContent {
     public static func buildOptional<Content: ToolbarContent>(_ content: Content?) -> Content? { return content }
 }
 extension Never: ToolbarContent {}
+extension Never: CustomizableToolbarContent {}
 public struct _EmptyToolbarContent: ToolbarContent {
     public typealias Body = _EmptyToolbarContent
     public var body: _EmptyToolbarContent { return self }
@@ -2313,20 +2314,16 @@ extension _ConditionalContent: TabContent where TrueContent: TabContent, FalseCo
 }
 
 @resultBuilder public struct TableColumnBuilder<RowValue, Sort> {
-    public static func buildBlock() -> Never { fatalError() }
-    public static func buildBlock<Column>(_ column: Column) -> Column { return column }
-    public static func buildExpression<Content, Label>(_ column: TableColumn<RowValue, Sort, Content, Label>) -> TableColumn<RowValue, Sort, Content, Label> { return column }
+    public static func buildBlock<Column>(_ column: Column) -> Column where RowValue == Column.TableRowValue, Sort == Column.TableColumnSortComparator, Column: TableColumnContent { return column }
+    public static func buildExpression<Content, Label>(_ column: TableColumn<RowValue, Sort, Content, Label>) -> TableColumn<RowValue, Sort, Content, Label> where Content: View, Label: View { return column }
     public static func buildIf<C>(_ content: C?) -> C? { return content }
     public static func buildOptional<C>(_ content: C?) -> C? { return content }
 }
-@resultBuilder public struct TableRowBuilder<Value> {
-    public static func buildBlock() -> Never { fatalError() }
-    public static func buildBlock<C>(_ content: C) -> C { return content }
-    public static func buildExpression<Content>(_ content: Content) -> Content { return content }
-    public static func buildIf<C>(_ content: C?) -> C? { return content }
-    public static func buildOptional<C>(_ content: C?) -> C? { return content }
+@resultBuilder public struct TableRowBuilder<Value: Identifiable> {
+    public static func buildExpression<Content: TableRowContent>(_ content: Content) -> Content where Value == Content.TableRowValue { return content }
+    public static func buildBlock<C: TableRowContent>(_ content: C) -> C where Value == C.TableRowValue { return content }
 }
-public struct WidgetBundleBuilder {
+@resultBuilder public struct WidgetBundleBuilder {
     public static func buildBlock() -> Never { fatalError() }
     public static func buildExpression<Content>(_ content: Content) -> Content { return content }
     public static func buildBlock<Content>(_ content: Content) -> Content { return content }
@@ -3422,8 +3419,10 @@ public struct TouchBar<Content: View> {
 // P27.3: supporting public types referenced by Apple-ABI clients.
 public struct OpacityTransition: Transition {
     public init() {}
-    public typealias Body = EmptyView
-    public var body: EmptyView { return EmptyView() }
+    public typealias Body = PlaceholderContentView<OpacityTransition>
+    public func body(content: OpacityTransition.Content, phase: TransitionPhase) -> OpacityTransition.Body { return content }
+    public static let properties = TransitionProperties()
+    public func _makeContentTransition(transition: inout _Transition_ContentTransition) {}
 }
 public struct TransitionTraitKey {}
 public struct ListRowInsetsTraitKey {}
@@ -3587,7 +3586,10 @@ extension Toggle where Label == Text {
 
 public protocol Transition {
     associatedtype Body: View
-    @ViewBuilder var body: Self.Body { get }
+    typealias Content = PlaceholderContentView<Self>
+    @ViewBuilder func body(content: Self.Content, phase: TransitionPhase) -> Self.Body
+    static var properties: TransitionProperties { get }
+    func _makeContentTransition(transition: inout _Transition_ContentTransition)
 }
 extension AnyTransition {
     public init<T: Transition>(_ transition: T) { self.init(name: "\(T.self)") }
@@ -3874,6 +3876,7 @@ public struct ItemProviderTableRowModifier: ViewModifier {
 }
 public struct TableRow<Value: Identifiable>: View, TableRowContent, _SwiftUIViewNode {
     public typealias TableRowValue = Value
+    public typealias TableRowBody = Never
     public var value: Value
     public init(_ value: Value) { self.value = value }
     public var body: Never { fatalError() }
@@ -3883,5 +3886,8 @@ public struct TableRow<Value: Identifiable>: View, TableRowContent, _SwiftUIView
     }
     public func itemProvider(_ action: (() -> NSItemProvider?)?) -> ModifiedContent<Self, ItemProviderTableRowModifier> {
         return ModifiedContent(content: self, modifier: ItemProviderTableRowModifier(action: action))
+    }
+    public func contextMenu<M: View, P: View>(@ViewBuilder menuItems: @escaping () -> M, @ViewBuilder preview: @escaping () -> P) -> ModifiedContent<Self, _ContextMenuPreviewTableRowModifier<M, P>> {
+        return ModifiedContent(content: self, modifier: _ContextMenuPreviewTableRowModifier(menuItems: menuItems, preview: preview))
     }
 }

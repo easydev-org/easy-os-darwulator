@@ -2910,3 +2910,50 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   `rebuild_all_ui.sh`/`rebuild_p22cd.sh`/`rebuild_tests.sh` 同步）。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；conformance SwiftUI 0 / SwiftUICore 0；ABI baseline 12,751 符号；
   `apple_symbol_gate` 全 12 客户端 missing=0；dual-run / dual3 / layout gate PASS。
+
+## P27.3z+5 — SwiftUI 顶层类型缺失归零（479/479）+ 覆盖率 57.7% → 73.9%
+
+- 新增 `swift/SwiftUI/SwiftUISurfaceP27.swift`，一次性补齐全部 79 个缺失顶层类型（SwiftUI 66 + SwiftUICore 13），
+  Apple-SDK 顶层类型缺失 **79 → 0**（479/479，ours 827）：
+  - Transition 族：`Transition` 协议改为 Apple 形状（`Content = PlaceholderContentView<Self>`、
+    `body(content:phase:)`、`properties`、`_makeContentTransition(transition:)`、`apply(content:phase:)`、`animation(_:)`、
+    `combined(with:)`）；新增 `_Transition_ContentTransition`、`OffsetTransition`、`MoveTransition`、`PushTransition`、
+    `SlideTransition`、`ScaleTransition`、`IdentityTransition`、`BlurReplaceTransition(.Configuration)`、
+    `AsymmetricTransition<Insertion, Removal>`、`SymbolEffectTransition` 及 `extension Transition where Self == ...`
+    的静态工厂（`offset/move/push/slide/scale/identity/blurReplace/symbolEffect`），`OpacityTransition` 同步改 Apple 形状。
+  - `MeshGradient`（`Locations`/`Colors`/`BezierPoint`、全部 init、`==`、`ShapeStyle`/`View`、`Body = _ShapeView<Rectangle, MeshGradient>`）。
+  - `EmptyModifier`、`FillShapeView`、`StrokeBorderShapeView`（`ShapeView` 包装、`ViewType` 布局）。
+  - `GridLayout: Layout & _VariadicView.UnaryViewRoot`（`Cache`、`makeCache/updateCache/spacing/sizeThatFits/placeSubviews/explicitAlignment`）。
+  - 预览/宏：`Preview`、`Preview.ViewTraits`、`PreviewTrait<T>`、`PreviewModifier`（`Content = PreviewModifierContent`、`makeSharedContext`、
+    `body(content:context:)`）、`PreviewModifierContent`、`PreviewProvider`/`_PreviewProvider`，以及宏 `Preview(_:body:)`、
+    `Preview(_:traits:_:body:)`、`Previewable()`、`Entry()`。
+  - Widget：`Widget`、`WidgetBundle`、`WidgetConfiguration`、`EmptyWidgetConfiguration`、`LimitedAvailabilityConfiguration`、
+    `_WidgetInputs`/`_WidgetOutputs`、`@resultBuilder WidgetBundleBuilder`、`extension Never: WidgetConfiguration`。
+  - `DropDelegate`（含默认实现）；`_TableRowInputs/_TableRowOutputs/_TableColumnInputs/_TableColumnOutputs/_ToolbarInputs/_ToolbarOutputs/_GestureInputs/_GestureOutputs`。
+  - 视图包装：`HSplitView`、`VSplitView`、`EquatableView`、`ScrollViewReader`（`content: (ScrollViewProxy) -> Content`）、
+    `DefaultDateProgressLabel`、`DefaultDocumentGroupLaunchActions`、`DefaultSettingsLinkLabel`、`DefaultWindowVisibilityToggleLabel`、
+    `GroupElementsOfContent`、`GroupSectionsOfContent`、`LabeledControlGroupContent`、`LabeledToolbarItemGroupContent`、
+    `PresentedWindowContent`、`HelpLink`（action/destination/anchor/book）、`SettingsLink`、`WindowVisibilityToggle`、`RenameButton`、
+    `NewDocumentButton`（Text/LocalizedStringKey/StringProtocol/FileDocument/ReferenceFileDocument 全部 init）、
+    `PasteButton`（supportedContentTypes/supportedTypes/payloadType 全部 init）、`SubscriptionView`。
+  - Scene/Commands：`AlertScene<Actions, Message>`（全部 title/actions/message/presenting init）、`UtilityWindow`、
+    `TextEditingCommands`、`TextFormattingCommands`、`ToolbarCommands`、`SidebarCommands`、`InspectorCommands`、
+    `ImportFromDevicesCommands`、`ToolbarTitleMenu`、`ContentUnavailableView`、`GroupedTabViewStyle`（+ `TabViewStyle.grouped`）。
+  - 手势：`MagnifyGesture`、`RotateGesture`（各自 `Value` + `minimumScaleDelta/minimumAngleDelta`）、`WindowDragGesture`、
+    `SpatialEventGesture`（`Value = SpatialEventCollection`、`init(coordinateSpace: any CoordinateSpaceProtocol)`）。
+  - 表格：`TableRowContent`/`TableColumnContent` 协议改为 Apple 形状（`TableRowBody`/`TableColumnBody`、`tableRowBody`/`tableColumnBody`、
+    `_makeRows/_tableRowCount/_containsOutlineSymbol`、`_makeContent/_tableColumnCount`）；新增 `TableColumnForEach`、`TableForEachContent`、
+    `TableHeaderRowContent`、`TableOutlineGroupContent`、`DisclosureTableRow`、`TupleTableColumnContent`、`TupleTableRowContent`、
+    `OnInsertTableRowModifier`/`_TableRowContentModifier`、`_ContextMenuPreviewTableRowModifier`、`PullDownButton`（`_PullDownButton`）；
+    `TableRow` 加 `TableRowBody`/`contextMenu(menuItems:preview:)`；`extension Never: TableRowContent, TableColumnContent`。
+  - CoreData 风格：`NSFetchRequestResult`、`FetchRequest`、`FetchedResults`、`SectionedFetchRequest`、`SectionedFetchResults(.Section)`。
+  - `FocusedObject<ObjectType>`（`Wrapper` dynamicMember 下标、`wrappedValue`/`projectedValue`/`update()`）、
+    `ReferenceFileDocumentConfiguration<Document>`。
+  - `ImageRenderer<Content>: ObservableObject`（`content`/`proposedSize`/`scale`/`isOpaque`/`colorMode`/`cgImage`/`nsImage`/
+    `render(rasterizationScale:renderer:)`，真实走 `_SwiftUIRenderer` + `CGContext.makeImage()`）。
+  - `withAnimation(_:completionCriteria:_:completion:)`。
+- conformance 归一化：`typealias X = _XImpl` 在比较时按 Apple 的裸 `typealias X` 处理（作用域限定在单符号比较，不污染 Foundation 的
+  `NSRange`/`Timer.TimerPublisher` 等已有基线）。
+- 结果：conformance SwiftUI 0 / SwiftUICore 0（基线 1,833）；SwiftUI 覆盖率 **57.7% → 73.9%**（common 34,416 → 44,129），
+  SwiftUICore **74.1% → 78.2%**；12 个 Apple-SDK 客户端仍 100% resolved；顶层类型 479/479；成员 1170/1170；公开修饰符 417/417；
+  ABI 基线 13,324 符号；host 74/74、oracle 12/12、dual/dual3/layout/symleak PASS。

@@ -235,6 +235,10 @@ def main():
             gen_root = re.compile(re.escape(root) + r"<[^<>]*>\.")
             normed = [gen_root.sub(root + ".", norm(x).replace("__SELF__", root)) for x in ours_decls]
             na = gen_root.sub(root + ".", na)
+            # `typealias X = _XImpl` in our graph vs bare `typealias X` in Apple's
+            # (the RHS of a typealias to a private/underscored type is elided there).
+            if na.startswith("typealias ") and "=" not in na:
+                normed = [re.sub(r"^(typealias \w+) = _\w+$", r"\1", n) for n in normed]
             # An Apple declaration that returns an opaque `some T` is not nameable
             # by callers; a concrete producer type with the same parameter shape is
             # equivalent for the ABI client surface.

@@ -817,6 +817,19 @@ extension OutlineGroup where ID == Data.Element.ID, Parent: View, Parent == Leaf
 
 public protocol TableRowContent<TableRowValue> {
     associatedtype TableRowValue: Identifiable
+    associatedtype TableRowBody: TableRowContent = Never
+    var tableRowBody: Self.TableRowBody { get }
+    static func _makeRows(content: _GraphValue<Self>, inputs: _TableRowInputs) -> _TableRowOutputs
+    static func _tableRowCount(inputs: _TableRowInputs) -> Int?
+    static func _containsOutlineSymbol(inputs: _TableRowInputs) -> Bool
+}
+extension TableRowContent where TableRowBody == Never {
+    public var tableRowBody: Never { fatalError() }
+}
+extension TableRowContent {
+    public static func _makeRows(content: _GraphValue<Self>, inputs: _TableRowInputs) -> _TableRowOutputs { return _TableRowOutputs() }
+    public static func _tableRowCount(inputs: _TableRowInputs) -> Int? { return 1 }
+    public static func _containsOutlineSymbol(inputs: _TableRowInputs) -> Bool { return false }
 }
 public typealias SortComparator = Foundation.SortComparator
 public struct KeyPathComparator<Compared>: Foundation.SortComparator {
@@ -828,9 +841,21 @@ public struct KeyPathComparator<Compared>: Foundation.SortComparator {
 public protocol TableColumnContent<TableRowValue, TableColumnSortComparator> {
     associatedtype TableRowValue: Identifiable
     associatedtype TableColumnSortComparator: SortComparator
+    associatedtype TableColumnBody: TableColumnContent = Never
+    var tableColumnBody: Self.TableColumnBody { get }
+    static func _makeContent(content: _GraphValue<Self>, inputs: _TableColumnInputs) -> _TableColumnOutputs
+    static func _tableColumnCount(inputs: _TableColumnInputs) -> Int?
+}
+extension TableColumnContent where TableColumnBody == Never {
+    public var tableColumnBody: Never { fatalError() }
+}
+extension TableColumnContent {
+    public static func _makeContent(content: _GraphValue<Self>, inputs: _TableColumnInputs) -> _TableColumnOutputs { return _TableColumnOutputs() }
+    public static func _tableColumnCount(inputs: _TableColumnInputs) -> Int? { return 1 }
 }
 public struct EmptyTableRowContent<Value: Identifiable>: TableRowContent {
     public typealias TableRowValue = Value
+    public typealias TableRowBody = Never
     public init() {}
 }
 
@@ -862,6 +887,7 @@ public struct Table<Value: Identifiable, Rows: TableRowContent, Columns: TableCo
 public struct TableColumn<RowValue: Identifiable, Sort: SortComparator, Content: View, Label: View>: View, TableColumnContent {
     public typealias TableRowValue = RowValue
     public typealias TableColumnSortComparator = Sort
+    public typealias TableColumnBody = Never
     public var title: String
     public var content: (RowValue) -> Content
     public var label: Label?
