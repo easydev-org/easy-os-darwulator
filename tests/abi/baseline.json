@@ -63375,6 +63375,15 @@
     "Transaction"
    ]
   },
+  "s:7SwiftUI11TransactionV7isEmptySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "Transaction",
+    "isEmpty"
+   ]
+  },
   "s:7SwiftUI11TransactionVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -71723,6 +71732,15 @@
    "title": [
     "GraphicsContext",
     "clipBoundingRect"
+   ]
+  },
+  "s:7SwiftUI15GraphicsContextV3ctxAC04CoreC09CGContextC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(ctx: CGContext)",
+   "title": [
+    "GraphicsContext",
+    "init(ctx:)"
    ]
   },
   "s:7SwiftUI15GraphicsContextV4clip2to5style7optionsyAA4PathV_AA9FillStyleVAC11ClipOptionsVtF": {
@@ -97752,6 +97770,24 @@
    "title": [
     "View",
     "refreshable(action:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11scaleEffect1x1y6anchorQr12CoreGraphics7CGFloatV_AjA9UnitPointVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scaleEffect(x: CGFloat = 1, y: CGFloat = 1, anchor: UnitPoint = .center) -> some View\n",
+   "title": [
+    "View",
+    "scaleEffect(x:y:anchor:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE11scaleEffect_6anchorQr12CoreGraphics7CGFloatV_AA9UnitPointVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scaleEffect(_ scale: CGFloat, anchor: UnitPoint = .center) -> some View\n",
+   "title": [
+    "View",
+    "scaleEffect(_:anchor:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE11scaleEffect_6anchorQrSo6CGSizeV_AA9UnitPointVtF": {
