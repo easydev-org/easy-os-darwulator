@@ -328,7 +328,7 @@ extension View {
         return AnyView(self)
     }
     public func allowsHitTesting(_ enabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "allowsHitTesting", args: ["enabled": enabled ? "1" : "0"])) }
-    public func contentShape<S: Shape>(_ shape: S) -> some View { return self }
+    public func contentShape<S: Shape>(_ shape: S) -> some View { return _ModifiedView(self, _Mod(name: "contentShape")) }
     public func hoverEffect(_ effect: Int = 0) -> some View { return self }
     public func selectionDisabled(_ disabled: Bool = true) -> some View { return self }
     public func symbolRenderingMode(_ mode: Int) -> some View { return self }

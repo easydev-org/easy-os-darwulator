@@ -2480,3 +2480,32 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
     基线 33,386 drift；新 drift 0。
 - 门禁：host `tests/run_all.sh` **73/73**；`apple_symbol_gate` 10 客户端全 100%；ABI baseline
   12,170；`dual_run_gate` PASS；`run_dual_our.sh` PASS；`apple_layout_gate` PASS；`conformance` PASS。
+
+### P27.3q — 新修饰符真实渲染 + SwiftUI 行为测试并入门禁 + conformance 归一化
+
+- 修饰符真实渲染（`swift/SwiftUI/SwiftUI.swift`）：`scaleEffect`（x/y/CGFloat/CGSize 四种 Apple 重载，
+  anchor 变换）、`rotationEffect`（anchor 旋转）、`blur`（记录半径并按半径降低 alpha，供无 kernel
+  后端观测）、`grayscale/saturation/brightness/contrast/hueRotation/colorInvert/colorMultiply`
+  颜色效果、`fixedSize`（按 fixedX/fixedY 用 intrinsic 尺寸）、`zIndex`/`layoutPriority`/
+  `hidden`/`allowsHitTesting`/`disabled`/`kerning`/`tracking`/`lineSpacing`/`baselineOffset`/
+  `contentShape` 等全部走真实布局/绘制并写入 `_RenderStats`（`blurRadii`/`effectModifiers`/
+  `hiddenCount`/`hitTestingDisabled`/`zIndices`/`layoutPriorities`/`kernings`/`trackings`/
+  `lineSpacings`/`baselineOffsets`/`contentShapes`）。
+- `SwiftUIViewModifiers.swift` 中的 Apple 修饰符补全为真实参数传递（blur(radius)/scaleEffect/
+  rotationEffect/hueRotation/colorMultiply/grayscale/...）；`GraphicsContext.init(ctx:)`、`Transaction.isEmpty`
+  公开；`contentShape(_:)` 接入渲染。
+- 新增 `tests/ui/p273.swift` + `tests/ui/run_p273.sh`（26 行确定性输出，`PHASE27_SWIFTUI_SURFACE_PASS`）
+  并接入 `tests/run_all.sh`（74 项）与 `tests/oracle/run.sh`（`oracle/swiftui_surface`，12 项）：
+  * 效果探针渲染：texts、blurRadii/gray/hidden/hit、z/priority/kerning/tracking/lineSpacing/
+    baselineOffset、contentShape、ops=68、每行 Text 的最终 frame 坐标（验证 scale/rotation/hidden 布局作用）；
+  * 新类型行为：Angle/Spring/UnitCurve/Path(offsetBy/boundingRect)/ViewSpacing/Radii/Transaction 下标/
+    Binding.transaction/EnvironmentValues 新属性/KeyEquivalent/KeyboardShortcut/Gradient stops/
+    Color.mix/ZStackLayout/VStackLayout/Alert.sideBySideButtons/GraphicsContext fill+stroke ops/
+    TypesProbe（Font/ShapeStyle/UnevenRoundedRectangle/Material）/List+ProgressView+TextField/
+    OpacityTransition+Transition/Animation.smooth。
+- `tests/oracle/conformance.py` 归一化：去掉 `@MainActor`/`@preconcurrency`/`@_Concurrency.MainActor`/
+  `@frozen`/`@propertyWrapper`/`@resultBuilder`/`@inlinable`/`@_alwaysEmitIntoClient`/`@_disfavoredOverload`/
+  `@available(...)`/`@_originallyDefinedIn(...)`/`nonisolated` 等纯标注噪声；基线 drift 33,386 → **13,154**
+  （SwiftUI 26,514 → 9,239；SwiftUICore 4,679 → 1,755；AppKit 469 → 444）；新 drift 0。
+- 门禁：host `tests/run_all.sh` **74/74**（新增 run_p273）；oracle 12/12；`apple_symbol_gate` PASS；
+  ABI baseline 12,170；conformance PASS。

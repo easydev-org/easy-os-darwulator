@@ -34,7 +34,18 @@ MODULES = ["Foundation", "OSLog", "UniformTypeIdentifiers", "UserNotifications",
 def norm(decl: str) -> str:
     d = re.sub(r"\s+", " ", decl).strip()
     d = d.replace("final class ", "class ")
+    # SwiftUI/SwiftUICore annotations that do not change the callable surface.
+    for attr in ("@MainActor", "@preconcurrency", "@_Concurrency.MainActor",
+                 "@frozen", "@propertyWrapper", "@resultBuilder", "@_functionBuilder",
+                 "@usableFromInline", "@inlinable", "@_alwaysEmitIntoClient",
+                 "@_disfavoredOverload", "@_inheritActorContext", "@_weakLinked",
+                 "@discardableResult", "@_hasMissingDesignatedInitializers",
+                 "@_transparent", "@_documentation(visibility: private)"):
+        d = d.replace(attr + " ", "")
+    d = re.sub(r"@available\([^)]*\)\s*", "", d)
+    d = re.sub(r"@_originallyDefinedIn\([^)]*\)\s*", "", d)
     d = re.sub(r"@objc\([^)]*\) ", "", d)
+    d = re.sub(r"(^|\s)nonisolated ", r"\1", d)
     d = d.replace("@Sendable ", "").replace("@NSCopying ", "")
     d = d.replace("convenience init", "init")
     d = d.replace("static let ", "static var ").replace("class let ", "class var ")

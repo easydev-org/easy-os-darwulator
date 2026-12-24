@@ -80,6 +80,8 @@ dual="$(python3 "$HERE/../abi/dual_run_gate.py" 2>/dev/null | tail -1)"
 report "oracle/apple_dual" "$dual"
 dual3="$(bash "$HERE/../abi/run_dual_our.sh" 2>/dev/null | tail -1)"
 report "oracle/apple_dual3" "$dual3"
+surf="$(bash "$HERE/../ui/run_p273.sh" 2>/dev/null | tail -1)"
+report "oracle/swiftui_surface" "$surf"
 
 echo "oracle: $pass passed, $fail failed"
 if [ "$fail" -eq 0 ]; then echo "PHASE23_ORACLE_PASS"; else echo "PHASE23_ORACLE_FAIL"; exit 1; fi

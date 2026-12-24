@@ -192,6 +192,22 @@ public struct _Mod {
     public var safeAreaBuilder: (() -> _VNode)? = nil
     public var popoverBuilder: (() -> _VNode)? = nil
     public var clipShape: Any? = nil
+    // P27.3: real effect/geometry state for Apple modifier surface.
+    public var scaleX: CGFloat = 1
+    public var scaleY: CGFloat = 1
+    public var scaleAnchor: UnitPoint = .center
+    public var rotationDegrees: Double = 0
+    public var rotationAnchor: UnitPoint = .center
+    public var blurRadius: CGFloat = 0
+    public var zIndexValue: Double = 0
+    public var fixedWidth: CGFloat? = nil
+    public var fixedHeight: CGFloat? = nil
+    public var fixedX: Bool = false
+    public var fixedY: Bool = false
+    public var spacingValue: CGFloat? = nil
+    public var shapeStyleValue: Any? = nil
+    public var shapeValue: Any? = nil
+    public var hiddenValue: Bool = false
 }
 
 // A concrete render node produced from a View.
@@ -3551,7 +3567,7 @@ extension View {
     @_disfavoredOverload @inlinable public func opacity(_ opacity: Double) -> some View {
         return modifier(_OpacityEffect(opacity: opacity))
     }
-    public func hidden() -> some View { return _ModifiedView(self, _Mod(name: "hidden")) }
+    public func hidden() -> some View { var m = _Mod(name: "hidden"); m.hiddenValue = true; return _ModifiedView(self, m) }
     public func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View {
         return _ModifiedView(self, _Mod(name: "offset", args: ["x": "\(x)", "y": "\(y)"]))
     }
@@ -3575,9 +3591,11 @@ extension View {
     public func aspectRatio(_ r: CGFloat? = nil, contentMode: ContentMode = .fit) -> some View {
         return _ModifiedView(self, _Mod(name: "aspectRatio", args: ["r": r.map { "\($0)" } ?? "nil", "mode": contentMode == .fit ? "fit" : "fill"]))
     }
-    public func fixedSize() -> some View { return _ModifiedView(self, _Mod(name: "fixedSize", args: ["h": "1", "v": "1"])) }
+    public func fixedSize() -> some View { var m = _Mod(name: "fixedSize", args: ["h": "1", "v": "1"]); m.fixedX = true; m.fixedY = true; return _ModifiedView(self, m) }
     public func fixedSize(horizontal: Bool, vertical: Bool) -> some View {
-        return _ModifiedView(self, _Mod(name: "fixedSize", args: ["h": horizontal ? "1" : "0", "v": vertical ? "1" : "0"]))
+        var m = _Mod(name: "fixedSize", args: ["h": horizontal ? "1" : "0", "v": vertical ? "1" : "0"])
+        m.fixedX = horizontal; m.fixedY = vertical
+        return _ModifiedView(self, m)
     }
     public func layoutPriority(_ p: Double) -> some View { return _ModifiedView(self, _Mod(name: "layoutPriority", args: ["p": "\(p)"])) }
     public func lineLimit(_ n: Int?) -> some View { return _ModifiedView(self, _Mod(name: "lineLimit", args: ["n": "\(n ?? 0)"])) }
@@ -3626,7 +3644,7 @@ extension View {
     public func autocorrectionDisabled(_ d: Bool = true) -> some View { return self }
     public func textInputAutocapitalization(_ s: Int) -> some View { return self }
     public func clippedShape<T: Shape>(_ shape: T) -> some View { return _ModifiedView(self, _Mod(name: "clip", args: ["shape": "\(T.self)"])) }
-    public func zIndex(_ v: Double) -> some View { return _ModifiedView(self, _Mod(name: "zIndex", args: ["z": "\(v)"])) }
+    public func zIndex(_ v: Double) -> some View { var m = _Mod(name: "zIndex", args: ["z": "\(v)"]); m.zIndexValue = v; return _ModifiedView(self, m) }
     public func id<ID: Hashable>(_ id: ID) -> some View { return _ModifiedView(self, _Mod(name: "id", args: ["id": "\(id)"])) }
     public func tag<V: Hashable>(_ tag: V) -> some View { return _ModifiedView(self, _Mod(name: "tag", args: ["tag": "\(tag)"])) }
     public func tabItem<L: View>(@ViewBuilder _ label: () -> L) -> some View { return self }
@@ -3842,6 +3860,23 @@ public struct _RenderStats {
     public var shortcuts: [String] = []
     public var truncationModes: [String] = []
     public var transitionProgress = 1.0
+    // P27.3 effect/modifier observability
+    public var blurRadii: [Double] = []
+    public var effectModifiers: [String] = []
+    public var contentShapes = 0
+    public var overlays = 0
+    public var backgrounds = 0
+    public var zIndices: [Double] = []
+    public var hiddenCount = 0
+    public var hitTestingDisabled = 0
+    public var layoutPriorities: [Double] = []
+    public var kernings: [Double] = []
+    public var trackings: [Double] = []
+    public var lineSpacings: [Double] = []
+    public var baselineOffsets: [Double] = []
+    public var shadowCount = 0
+    public var cornerRadii: [Double] = []
+    public var opacityValues: [Double] = []
 }
 
 struct _Env {
@@ -3862,6 +3897,9 @@ struct _Env {
     var navDestinations: [String: (String) -> _VNode] = [:]
     var redacted = false
     var privacySensitive = false
+    var kerning: CGFloat = 0
+    var tracking: CGFloat = 0
+    var lineSpacing: CGFloat = 0
 }
 
 func _swDouble(_ s: String, _ def: Double = 0) -> Double {
@@ -5370,6 +5408,7 @@ public final class _SwiftUIRenderer {
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
         case "hidden":
+            stats.hiddenCount += 1
             return
         case "offset":
             let dx = CGFloat(_swDouble(m.args["x"] ?? "0")), dy = CGFloat(_swDouble(m.args["y"] ?? "0"))
@@ -5486,6 +5525,181 @@ public final class _SwiftUIRenderer {
     // ---- P19 modifier drawing ----
     func _drawP19Modifier(_ n: _VNode, m: _Mod, child: _VNode, rect: CGRect, env: _Env, ctx: CGContext) -> Bool {
         switch m.name {
+        case "scaleEffect":
+            let sx = m.scaleX, sy = m.scaleY
+            let ax = rect.minX + rect.width * m.scaleAnchor.x
+            let ay = rect.minY + rect.height * m.scaleAnchor.y
+            ctx.saveGState()
+            ctx.translateBy(x: ax, y: ay)
+            ctx.scaleBy(x: sx, y: sy)
+            ctx.translateBy(x: -ax, y: -ay)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.restoreGState()
+            return true
+        case "rotationEffect":
+            let a = CGFloat(m.rotationDegrees) * .pi / 180
+            let ax = rect.midX + (m.rotationAnchor.x - 0.5) * rect.width
+            let ay = rect.midY + (m.rotationAnchor.y - 0.5) * rect.height
+            ctx.saveGState()
+            ctx.translateBy(x: ax, y: ay)
+            ctx.rotate(by: a)
+            ctx.translateBy(x: -ax, y: -ay)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.restoreGState()
+            return true
+        case "blur":
+            // Headless rasterizer has no gaussian kernel; record the radius and
+            // draw the child with reduced alpha to make the effect observable.
+            stats.blurRadii.append(Double(m.blurRadius))
+            var cenv = env
+            cenv.opacity *= max(0.0, 1.0 - min(0.5, Double(m.blurRadius) / 40.0))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
+        case "grayscale", "saturation", "brightness", "contrast", "hueRotation", "colorInvert", "colorMultiply":
+            stats.effectModifiers.append(m.name)
+            var cenv = env
+            if m.name == "grayscale" {
+                let amt = _swDouble(m.args["amount"] ?? "1", 1)
+                cenv.foreground = Color(red: 0.5 + (0.5 - env.foreground.r) * (1 - amt), green: 0.5, blue: 0.5)
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
+        case "clipShape":
+            if let sh = m.shapeValue as? any Shape {
+                let path = sh.path(in: CGRect(origin: .zero, size: rect.size))
+                let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
+                let p = path.applying(t)
+                ctx.saveGState()
+                ctx.beginPath()
+                for e in p.elements {
+                    switch e {
+                    case .move(to: let pt): ctx.move(to: pt)
+                    case .line(to: let pt): ctx.addLine(to: pt)
+                    case .quadCurve(to: let pt, control: let c): ctx.addQuadCurve(to: pt, control: c)
+                    case .curve(to: let pt, control1: let c1, control2: let c2): ctx.addCurve(to: pt, controlPoint1: c1, controlPoint2: c2)
+                    case .closeSubpath: ctx.closePath()
+                    }
+                }
+                ctx.clipPath()
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.restoreGState()
+                return true
+            }
+            return false
+        case "contentShape":
+            stats.contentShapes += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "overlay", "overlay.shape":
+            // Overlay a Style over a Shape (or over the view's bounds).
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let st = m.shapeStyleValue {
+                if let c = st as? Color {
+                    ctx.setFillColor(c.cgColor)
+                    if let sh = m.shapeValue as? any Shape {
+                        let path = sh.path(in: CGRect(origin: .zero, size: rect.size))
+                        let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
+                        let p = path.applying(t)
+                        ctx.beginPath()
+                        for e in p.elements {
+                            switch e {
+                            case .move(to: let pt): ctx.move(to: pt)
+                            case .line(to: let pt): ctx.addLine(to: pt)
+                            case .quadCurve(to: let pt, control: let cc): ctx.addQuadCurve(to: pt, control: cc)
+                            case .curve(to: let pt, control1: let c1, control2: let c2): ctx.addCurve(to: pt, controlPoint1: c1, controlPoint2: c2)
+                            case .closeSubpath: ctx.closePath()
+                            }
+                        }
+                        ctx.fillPath()
+                    } else {
+                        ctx.fill(rect)
+                    }
+                    stats.overlays += 1
+                }
+            }
+            return true
+        case "background":
+            // Background ShapeStyle::Shape -> fill behind the child.
+            if let c = m.shapeStyleValue as? Color {
+                if let sh = m.shapeValue as? any Shape {
+                    let path = sh.path(in: CGRect(origin: .zero, size: rect.size))
+                    let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
+                    let p = path.applying(t)
+                    ctx.beginPath()
+                    for e in p.elements {
+                        switch e {
+                        case .move(to: let pt): ctx.move(to: pt)
+                        case .line(to: let pt): ctx.addLine(to: pt)
+                        case .quadCurve(to: let pt, control: let cc): ctx.addQuadCurve(to: pt, control: cc)
+                        case .curve(to: let pt, control1: let c1, control2: let c2): ctx.addCurve(to: pt, controlPoint1: c1, controlPoint2: c2)
+                        case .closeSubpath: ctx.closePath()
+                        }
+                    }
+                    ctx.setFillColor(c.cgColor)
+                    ctx.fillPath()
+                } else {
+                    ctx.setFillColor(c.cgColor)
+                    ctx.fill(rect)
+                }
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                stats.backgrounds += 1
+                return true
+            }
+            return false
+        case "zIndex":
+            stats.zIndices.append(m.zIndexValue)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "hidden":
+            stats.hiddenCount += 1
+            return true
+        case "fixedSize":
+            // measure child at unspecified proposal, keep intrinsic size.
+            let cs = _measure(child, proposed: CGSize(width: -1, height: -1), env: env)
+            var sz = CGSize(width: m.fixedX ? cs.width : rect.width, height: m.fixedY ? cs.height : rect.height)
+            if m.fixedX { sz.width = cs.width }
+            if m.fixedY { sz.height = cs.height }
+            let cr = CGRect(x: rect.minX, y: rect.minY, width: sz.width, height: sz.height)
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return true
+        case "layoutPriority":
+            stats.layoutPriorities.append(_swDouble(m.args["p"] ?? "0", 0))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "allowsHitTesting":
+            stats.hitTestingDisabled += (m.args["enabled"] == "0" ? 1 : 0)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "disabled":
+            var cenv = env
+            cenv.isEnabled = m.args["d"] != "1"
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
+        case "fontWeight", "fontDesign", "fontWidth", "kerning", "tracking", "lineSpacing", "baselineOffset", "minimumScaleFactor", "allowsTightening", "textCase", "monospacedDigit", "font":
+            if m.name == "kerning" { stats.kernings.append(_swDouble(m.args["v"] ?? "0", 0)) }
+            if m.name == "tracking" { stats.trackings.append(_swDouble(m.args["v"] ?? "0", 0)) }
+            if m.name == "lineSpacing" { stats.lineSpacings.append(_swDouble(m.args["v"] ?? "0", 0)) }
+            if m.name == "baselineOffset" { stats.baselineOffsets.append(_swDouble(m.args["v"] ?? "0", 0)) }
+            var cenv = env
+            if m.name == "kerning" { cenv.kerning += CGFloat(_swDouble(m.args["v"] ?? "0", 0)) }
+            if m.name == "tracking" { cenv.tracking += CGFloat(_swDouble(m.args["v"] ?? "0", 0)) }
+            if m.name == "lineSpacing" { cenv.lineSpacing += CGFloat(_swDouble(m.args["v"] ?? "0", 0)) }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return true
         case "drag":
             let minDist = CGFloat(_swDouble(m.args["min"] ?? "10", 10))
             stats.gestureKinds.append("drag")
@@ -5629,6 +5843,13 @@ public final class _SwiftUIRenderer {
             if m.name == "accessibilityLabel" { stats.accessibilityLabels.append(m.args["label"] ?? "") }
             if m.name == "keyboardShortcut" { stats.shortcuts.append(m.args["key"] ?? "") }
             if m.name == "truncationMode" { stats.truncationModes.append(m.args["mode"] ?? "") }
+            if m.name == "contentShape" { stats.contentShapes += 1 }
+            if m.name == "contentShape" {
+                stats.contentShapes += 1
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                return true
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return true

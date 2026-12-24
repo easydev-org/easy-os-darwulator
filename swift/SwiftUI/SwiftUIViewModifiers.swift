@@ -34,19 +34,19 @@ extension View {
     public func alternatingRowBackgrounds(_ behavior: AlternatingRowBackgroundBehavior = .enabled) -> some View {return _ModifiedView(self, _Mod(name: "alternatingRowBackgrounds"))}
     public func backgroundStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "backgroundStyle"))}
     public func badgeProminence(_ prominence: BadgeProminence) -> some View {return _ModifiedView(self, _Mod(name: "badgeProminence"))}
-    public func blur(radius: CGFloat, opaque: Bool = false) -> some View {return _ModifiedView(self, _Mod(name: "blur"))}
-    public func brightness(_ amount: Double) -> some View {return _ModifiedView(self, _Mod(name: "brightness"))}
+    public func blur(radius: CGFloat, opaque: Bool = false) -> some View { var m = _Mod(name: "blur"); m.blurRadius = radius; return _ModifiedView(self, m) }
+    public func brightness(_ amount: Double) -> some View { var m = _Mod(name: "brightness", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func buttonRepeatBehavior(_ behavior: ButtonRepeatBehavior) -> some View {return _ModifiedView(self, _Mod(name: "buttonRepeatBehavior"))}
     public func colorEffect(_ shader: Shader, isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "colorEffect"))}
-    public func colorInvert() -> some View {return _ModifiedView(self, _Mod(name: "colorInvert"))}
-    public func colorMultiply(_ color: Color) -> some View {return _ModifiedView(self, _Mod(name: "colorMultiply"))}
+    public func colorInvert() -> some View { var m = _Mod(name: "colorInvert", args: ["amount": "1"]); return _ModifiedView(self, m) }
+    public func colorMultiply(_ color: Color) -> some View { var m = _Mod(name: "colorMultiply", color: color); return _ModifiedView(self, m) }
     public func colorScheme(_ colorScheme: ColorScheme) -> some View {return _ModifiedView(self, _Mod(name: "colorScheme"))}
     public func containerBackground<S>(_ style: S, for container: ContainerBackgroundPlacement) -> some View {return _ModifiedView(self, _Mod(name: "containerBackground"))}
     public func containerShape<T>(_ shape: T) -> some View {return _ModifiedView(self, _Mod(name: "containerShape"))}
     public func containerValue<V>(_ keyPath: WritableKeyPath<ContainerValues, V>, _ value: V) -> some View {return _ModifiedView(self, _Mod(name: "containerValue"))}
     public func contentMargins(_ edges: Edge.Set = .all, _ insets: EdgeInsets, for placement: ContentMarginPlacement = .automatic) -> some View {return _ModifiedView(self, _Mod(name: "contentMargins"))}
     public func contentTransition(_ transition: ContentTransition) -> some View {return _ModifiedView(self, _Mod(name: "contentTransition"))}
-    public func contrast(_ amount: Double) -> some View {return _ModifiedView(self, _Mod(name: "contrast"))}
+    public func contrast(_ amount: Double) -> some View { var m = _Mod(name: "contrast", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func controlGroupStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "controlGroupStyle"))}
     public func datePickerStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "datePickerStyle"))}
     public func defaultAdaptableTabBarPlacement(_ defaultPlacement: AdaptableTabBarPlacement = .automatic) -> some View {return _ModifiedView(self, _Mod(name: "defaultAdaptableTabBarPlacement"))}
@@ -83,7 +83,7 @@ extension View {
     public func fontWidth(_ width: Font.Width?) -> some View {return _ModifiedView(self, _Mod(name: "fontWidth"))}
     public func gaugeStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "gaugeStyle"))}
     public func geometryGroup() -> some View {return _ModifiedView(self, _Mod(name: "geometryGroup"))}
-    public func grayscale(_ amount: Double) -> some View {return _ModifiedView(self, _Mod(name: "grayscale"))}
+    public func grayscale(_ amount: Double) -> some View { var m = _Mod(name: "grayscale", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func gridCellAnchor(_ anchor: UnitPoint) -> some View {return _ModifiedView(self, _Mod(name: "gridCellAnchor"))}
     public func gridCellColumns(_ count: Int) -> some View {return _ModifiedView(self, _Mod(name: "gridCellColumns"))}
     public func gridCellUnsizedAxes(_ axes: Axis.Set) -> some View {return _ModifiedView(self, _Mod(name: "gridCellUnsizedAxes"))}
@@ -93,7 +93,7 @@ extension View {
     public func horizontalRadioGroupLayout() -> some View {return _ModifiedView(self, _Mod(name: "horizontalRadioGroupLayout"))}
     public func hoverEffectDisabled(_ disabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "hoverEffectDisabled"))}
     public func hoverEffectGroup(id: String? = nil, in namespace: Namespace.ID, behavior: HoverEffectGroup.Behavior = .activatesGroup) -> some View {return _ModifiedView(self, _Mod(name: "hoverEffectGroup"))}
-    public func hueRotation(_ angle: Angle) -> some View {return _ModifiedView(self, _Mod(name: "hueRotation"))}
+    public func hueRotation(_ angle: Angle) -> some View { var m = _Mod(name: "hueRotation"); m.rotationDegrees = angle.degrees; return _ModifiedView(self, m) }
     public func immersiveEnvironmentPicker<Content>(@ViewBuilder content: () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "immersiveEnvironmentPicker"))}
     public func inspectorColumnWidth(min: CGFloat? = nil, ideal: CGFloat, max: CGFloat? = nil) -> some View {return _ModifiedView(self, _Mod(name: "inspectorColumnWidth"))}
     public func interactionActivityTrackingTag(_ tag: String) -> some View {return _ModifiedView(self, _Mod(name: "interactionActivityTrackingTag"))}
@@ -166,9 +166,11 @@ extension View {
     public func renameAction(_ isFocused: FocusState<Bool>.Binding) -> some View {return _ModifiedView(self, _Mod(name: "renameAction"))}
     public func replaceDisabled(_ isDisabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "replaceDisabled"))}
     public func rotation3DEffect(_ angle: Angle, axis: (x: CGFloat, y: CGFloat, z: CGFloat), anchor: UnitPoint = .center, anchorZ: CGFloat = 0, perspective: CGFloat = 1) -> some View {return _ModifiedView(self, _Mod(name: "rotation3DEffect"))}
-    public func rotationEffect(_ angle: Angle, anchor: UnitPoint = .center) -> some View {return _ModifiedView(self, _Mod(name: "rotationEffect"))}
-    public func saturation(_ amount: Double) -> some View {return _ModifiedView(self, _Mod(name: "saturation"))}
-    public func scaleEffect(_ scale: CGSize, anchor: UnitPoint = .center) -> some View {return _ModifiedView(self, _Mod(name: "scaleEffect"))}
+    public func rotationEffect(_ angle: Angle, anchor: UnitPoint = .center) -> some View { var m = _Mod(name: "rotationEffect"); m.rotationDegrees = angle.degrees; m.rotationAnchor = anchor; return _ModifiedView(self, m) }
+    public func saturation(_ amount: Double) -> some View { var m = _Mod(name: "saturation", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
+    public func scaleEffect(_ scale: CGSize, anchor: UnitPoint = .center) -> some View { var m = _Mod(name: "scaleEffect"); m.scaleX = scale.width; m.scaleY = scale.height; m.scaleAnchor = anchor; return _ModifiedView(self, m) }
+    public func scaleEffect(_ scale: CGFloat, anchor: UnitPoint = .center) -> some View { var m = _Mod(name: "scaleEffect"); m.scaleX = scale; m.scaleY = scale; m.scaleAnchor = anchor; return _ModifiedView(self, m) }
+    public func scaleEffect(x: CGFloat = 1, y: CGFloat = 1, anchor: UnitPoint = .center) -> some View { var m = _Mod(name: "scaleEffect"); m.scaleX = x; m.scaleY = y; m.scaleAnchor = anchor; return _ModifiedView(self, m) }
     public func scrollBounceBehavior(_ behavior: ScrollBounceBehavior, axes: Axis.Set = [.vertical]) -> some View {return _ModifiedView(self, _Mod(name: "scrollBounceBehavior"))}
     public func scrollContentBackground(_ visibility: Visibility) -> some View {return _ModifiedView(self, _Mod(name: "scrollContentBackground"))}
     public func scrollDisabled(_ disabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "scrollDisabled"))}

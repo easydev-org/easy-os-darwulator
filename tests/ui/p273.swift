@@ -1,0 +1,127 @@
+import Foundation
+import CoreGraphics
+import AppKit
+import SwiftUI
+
+struct EffectsProbe: View {
+    var body: some View {
+        VStack(spacing: 4) {
+            Text("Base").foregroundColor(.red).padding(4)
+                .background(Color.yellow)
+                .cornerRadius(4)
+                .opacity(0.9)
+                .shadow(radius: 2)
+            Text("Blur").blur(radius: 6)
+            Text("Gray").grayscale(0.5)
+            Text("Rot").rotationEffect(.degrees(15))
+            Text("Scale").scaleEffect(1.5)
+            Text("Hidden").hidden()
+            Text("Z").zIndex(3).layoutPriority(2)
+            Text("Track").kerning(1.5).tracking(2.0).lineSpacing(3.0).baselineOffset(1.0)
+            Text("Hit").allowsHitTesting(false).disabled(true).contentShape(Rectangle())
+            Text("Fix").fixedSize(horizontal: true, vertical: true)
+            Text("Overlay").overlay(Color.blue.opacity(0.4))
+            Rectangle().fill(Color.green).frame(width: 20, height: 10)
+                .overlay(Color.red, in: Circle())
+                .background(Color.black, in: Capsule())
+                .clipShape(RoundedRectangle(cornerRadius: 3))
+        }
+        .frame(width: 140, height: 220)
+    }
+}
+
+struct TypesProbe: View {
+    var body: some View {
+        HStack(spacing: 6) {
+            Text("A").font(.system(size: 14, weight: .semibold, design: .rounded))
+            Text("B").fontWeight(.bold)
+            Capsule().fill(.linearGradient(colors: [.red, .blue], startPoint: .top, endPoint: .bottom)).frame(width: 20, height: 8)
+            Circle().fill(.regularMaterial).frame(width: 12, height: 12)
+            UnevenRoundedRectangle(topLeadingRadius: 4).fill(.tint).frame(width: 16, height: 10)
+        }
+        .frame(width: 160, height: 30)
+    }
+}
+
+@main
+struct Main {
+    static func main() {
+        // 1) Render effects probe and collect observability stats.
+        let r = _SwiftUIRenderer(width: 200, height: 240)
+        let ctx = r.render(EffectsProbe())
+        let s = r.stats
+        print("effects=texts=\(s.texts.joined(separator: ","))")
+        print("effects=blur=\(s.blurRadii) gray=\(s.effectModifiers) hidden=\(s.hiddenCount) hit=\(s.hitTestingDisabled)")
+        print("effects=z=\(s.zIndices) prio=\(s.layoutPriorities) kern=\(s.kernings) track=\(s.trackings) line=\(s.lineSpacings) base=\(s.baselineOffsets)")
+        print("effects=shapes=\(s.contentShapes) ops=\(ctx.ops.count)")
+        // Frames are recorded for Text nodes; rotation/scale move childRects.
+        var rects: [String] = []
+        func walk(_ n: _VNode) {
+            if n.kind == "Text" { rects.append("\(n.props["text"] ?? ""):\(Int(n.frames.first?.minX ?? -1)),\(Int(n.frames.first?.minY ?? -1))") }
+            for c in n.children { walk(c) }
+        }
+        if let root = r.rootNode { walk(root) }
+        print("effects=rects=\(rects.joined(separator: "|"))")
+
+        // 2) Value types / shapes / state behavior.
+        print("angle=\(Angle(degrees: 180).radians) spring=\(Spring(response: 0.5, dampingRatio: 0.8).bounce)")
+        print("curve=\(UnitCurve.linear.value(at: 0.25))")
+        var p = Path(CGRect(x: 0, y: 0, width: 10, height: 20))
+        p.addLine(to: CGPoint(x: 20, y: 20))
+        let b = p.boundingRect
+        let moved = p.offsetBy(dx: 5, dy: 5).boundingRect
+        print("path=\(Int(b.width))x\(Int(b.height)) moved=\(Int(moved.minX)),\(Int(moved.minY)) elements=\(p.elements.count)")
+        var sp = ViewSpacing()
+        var sp2 = ViewSpacing(); sp2.top = 12; sp2.trailing = 8
+        sp.formUnion(sp2)
+        print("spacing=\(Int(sp.top)) \(Int(sp.distance(to: sp2, along: .vertical)))")
+        let rr = RectangleCornerRadii(topLeading: 1, bottomLeading: 2, bottomTrailing: 3, topTrailing: 4)
+        print("radii=\(rr.topLeading),\(rr.topLeading),\(rr.bottomTrailing),\(rr.topTrailing) anim=\(rr.animatableData.first)")
+        var tx = Transaction()
+        tx[ProbeTxKey.self] = 7
+        print("tx=\(tx[ProbeTxKey.self])")
+        var bnd = Binding.constant(3)
+        bnd = bnd.transaction(Transaction())
+        print("binding=\(bnd.wrappedValue) trans=\(bnd.transaction.isEmpty)")
+        let ev = EnvironmentValues.current
+        print("env=\(ev.colorScheme) \(ev.multilineTextAlignment) \(ev.contentTransition == .identity) \(ev.labelsVisibility)")
+        print("key=\(KeyEquivalent("x").character) mods=\(EventModifiers([.command, .option]).rawValue) kc=\(KeyboardShortcut.defaultAction.key == .return)")
+        print("gradient=\(Gradient(stops: [.init(color: .red, location: 0.25), .init(color: .blue, location: 0.75)]).stops.count)")
+        print("color=\(Color(red: 1, green: 0, blue: 0).mix(with: .blue, by: 0.5).hexString)")
+        var cacheZ = ()
+        var cacheV = ()
+        print("zstack=\(ZStackLayout().sizeThatFits(proposal: ProposedViewSize(width: 10, height: 20), subviews: LayoutSubviews(nodes: [], sizes: []), cache: &cacheZ))")
+        print("layoutprops=\(VStackLayout().sizeThatFits(proposal: ProposedViewSize(width: nil, height: nil), subviews: LayoutSubviews(nodes: [], sizes: []), cache: &cacheV))")
+        print("alert=\(Alert(title: Text("t"), primaryButton: .default(Text("ok")), secondaryButton: nil).sideBySideButtons)")
+
+        // 3) GraphicsContext fill/stroke emits ops.
+        let rctx = _SwiftUIRenderer(width: 20, height: 20)
+        let gctx = rctx.render(EmptyView())
+        var gc = GraphicsContext(ctx: gctx)
+        gc.fill(Path(CGRect(x: 0, y: 0, width: 10, height: 10)), with: .color(.red))
+        gc.stroke(Path(CGRect(x: 2, y: 2, width: 8, height: 8)), with: .color(.blue), lineWidth: 2)
+        print("gctx=ops=\(gctx.ops.count > 0)")
+
+        // 4) Types probe renders.
+        let r2 = _SwiftUIRenderer(width: 200, height: 40)
+        _ = r2.render(TypesProbe())
+        print("types=texts=\(r2.stats.texts.joined(separator: ","))")
+
+        // 5) List/ProgressView/TextField generic API behavior
+        let r3 = _SwiftUIRenderer(width: 160, height: 80)
+        _ = r3.render(VStack {
+            List { Text("row1"); Text("row2") }
+            ProgressView(value: 0.5)
+            TextField("name", text: .constant("x"))
+        }.frame(width: 160, height: 80))
+        print("api=texts=\(r3.stats.texts.joined(separator: ","))")
+
+        // 6) Transition/phase helpers
+        print("transition=\(OpacityTransition() is Transition) anim=\(Animation.smooth == Animation.smooth)")
+        print("P273_TEST_DONE")
+    }
+}
+
+struct ProbeTxKey: TransactionKey {
+    static var defaultValue: Int { 0 }
+}

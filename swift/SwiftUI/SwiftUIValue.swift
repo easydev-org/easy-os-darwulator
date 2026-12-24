@@ -264,7 +264,7 @@ extension TransactionKey where Self: EnvironmentKey, Self.Value: Equatable {
         get { return values[ObjectIdentifier(K.self)] as? K.Value ?? K.defaultValue }
         set { values[ObjectIdentifier(K.self)] = newValue }
     }
-    @usableFromInline var isEmpty: Bool { return values.isEmpty }
+    public var isEmpty: Bool { return values.isEmpty }
 }
 
 public func withTransaction<Result>(_ transaction: Transaction, _ body: () throws -> Result) rethrows -> Result {
@@ -1722,7 +1722,7 @@ extension BlendMode: Hashable {
         get { return storage.ctx.ctm }
         set { storage.ctx.concatenate(newValue) }
     }
-    init(ctx: CGContext) { storage = Storage(ctx) }
+    public init(ctx: CGContext) { storage = Storage(ctx) }
     public mutating func scaleBy(x: CGFloat, y: CGFloat) { storage.ctx.scaleBy(x: x, y: y) }
     public mutating func translateBy(x: CGFloat, y: CGFloat) { storage.ctx.translateBy(x: x, y: y) }
     public mutating func rotate(by angle: Angle) { storage.ctx.rotate(by: CGFloat(angle.radians)) }
