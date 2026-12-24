@@ -2535,3 +2535,31 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   `SwiftUI common 28,400`，`SwiftUICore common 6,915 (69.8%)`；新 drift 0。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`apple_layout_gate`/`dual_run_gate`/`run_dual_our` PASS；
   ABI baseline 12,198；conformance PASS。
+
+### P27.3s — 关键枚举改为 Apple enum + *StyleConfiguration.makeBody 真实渲染管线
+
+- 将 14 个 struct+static 常量命名空间改为 Apple `enum`（`TransitionPhase`/`AccessibilityAdjustmentDirection`/
+  `AccessibilityHeadingLevel`（`UInt` rawValue，`init?(rawValue:)`）/`AccessibilityLabeledPairRole`/
+  `AccessibilityZoomGestureAction.Direction`/`HoverPhase`/`DropOperation`/`FrameResizePosition`/
+  `FrameResizeDirection`（`Int8` rawValue）/`MoveCommandDirection`/`PencilSqueezeGesturePhase`（`indirect`，
+  case 带 `PencilSqueezeGestureValue`）/`PopoverAttachmentAnchor`/`ColorRenderingMode`/`Font.Leading`/
+  `KeyPress.Result`/`AsyncImagePhase`（`empty`/`success(Image)`/`failure(Error)` + `image`/`error`））。
+  `Shader.UsageType`/`SizeDependentTextVariant` 改为 struct（与 Apple 表面一致）。
+  conformance 归一化允许 `indirect enum` 与 `enum` 等价。
+- `*StyleConfiguration.makeBody` 真正驱动渲染：`_Mod` 新增 `styleBody: ((_VNode) -> _VNode)?`；
+  `_drawModified`/`_measureModified` 在 `styleBody` 存在时用当前子节点构造配置并调用
+  `style.makeBody(configuration:)` 后继续布局/绘制。`buttonStyle`（Primitive/Button 两种）、
+  `toggleStyle`、`labelStyle`、`progressViewStyle`、`textFieldStyle`、`menuStyle`、`groupBoxStyle`
+  都改为在渲染时构造 `ButtonStyleConfiguration(Label/role/isPressed)`、`PrimitiveButtonStyleConfiguration`、
+  `ToggleStyleConfiguration(label/isOn)`、`LabelStyleConfiguration(title/icon)`、
+  `ProgressViewStyleConfiguration(fractionCompleted)`、`TextFieldStyleConfiguration`、
+  `MenuStyleConfiguration(label/content)`、`GroupBoxStyleConfiguration(label/content)`。
+  新增 `_styleLabel`/`_styleIcon` 从 Button/Toggle/Label/Picker/ProgressView/TextField 子节点提取真实
+  label/icon；`groupBoxStyle(Int)` 不再 `return self`。
+- 行为测试扩展 `tests/ui/p273.swift`：`StylesProbe` 现在产出 `progressViewStyle:LinearProgressViewStyle`，
+  并新增 `CustomStyleProbe` + `TagButtonStyle`/`TagLabelStyle`（自定义 `makeBody` 产生
+  `tagged,Go,L:,[img:star],Item`，`styles=["buttonStyle:TagButtonStyle", "labelStyle:TagLabelStyle"]`）；
+  `run_p273.sh` 预期同步更新。
+- conformance：SwiftUI drift 307 → **267**，SwiftUICore 218 → **196**，基线 2,370 → **2,308**（新 drift 0）。
+  门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our` PASS；
+  ABI baseline 12,197。

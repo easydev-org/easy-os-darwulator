@@ -36,7 +36,8 @@ a11y=labels=["lbl"] hints=["hnt"] values=["val"] ids=["aid"]
 a11y=traits=["4"] headings=["2"] prio=[4.0] inputs=["one"] actions=["accessibilityCustomContent", "accessibilityAction"]
 focus=["focusEffectDisabled", "focusable"] scroll=["scrollClipDisabled", "scrollIndicators", "scrollTargetBehavior"] pres=["presentationDetents"] search=q toolbar=0
 styles=["badge", "controlSize", "buttonStyle:BorderedProminentButtonStyle", "toolbarBackground", "searchable"]
-styles2=["controlSize", "buttonStyle:BorderedProminentButtonStyle", "labelStyle:TitleAndIconLabelStyle", "toggleStyle:SwitchToggleStyle", "textFieldStyle:RoundedBorderTextFieldStyle", "pickerStyle:SegmentedPickerStyle"] texts=Go,L,T
+styles2=["controlSize", "buttonStyle:BorderedProminentButtonStyle", "labelStyle:TitleAndIconLabelStyle", "toggleStyle:SwitchToggleStyle", "progressViewStyle:LinearProgressViewStyle", "textFieldStyle:RoundedBorderTextFieldStyle", "pickerStyle:SegmentedPickerStyle"] texts=Go,L,T
+custom=tagged,Go,L:,[img:star],Item styles=["buttonStyle:TagButtonStyle", "labelStyle:TagLabelStyle"]
 P273_TEST_DONE
 EXP
 )"

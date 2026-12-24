@@ -336,7 +336,7 @@ extension View {
     public func labelStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "labelStyle", args: ["style": "\(style)"])) }
     public func controlSize(_ size: Int) -> some View { return _ModifiedView(self, _Mod(name: "controlSize", args: ["size": "\(size)"])) }
     public func formStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "formStyle", args: ["style": "\(style)"])) }
-    public func groupBoxStyle(_ style: Int) -> some View { return self }
+    public func groupBoxStyle(_ style: Int) -> some View { return _ModifiedView(self, _Mod(name: "groupBoxStyle", args: ["style": "\(style)"])) }
     public func navigationSplitViewStyle(_ style: Int) -> some View { return self }
     public func tabViewStyle(_ style: Int) -> some View { return self }
     public func tableStyle(_ style: Int) -> some View { return self }
@@ -627,11 +627,18 @@ public struct TableColumn<RowValue, Content: View>: View, _SwiftUIViewNode {
 
 // ---- AsyncImage / TimelineView / PhaseAnimator / KeyframeAnimator --------
 
-public struct AsyncImagePhase {
-    public var image: Image?
-    public var error: Error?
-    public var isSuccess: Bool { return image != nil }
-    public static let empty = AsyncImagePhase(image: nil, error: nil)
+public enum AsyncImagePhase {
+    case empty
+    case success(Image)
+    case failure(Error)
+    public var image: Image? {
+        if case .success(let i) = self { return i }
+        return nil
+    }
+    public var error: Error? {
+        if case .failure(let e) = self { return e }
+        return nil
+    }
 }
 public struct AsyncImage<Content: View>: View, _SwiftUIViewNode {
     public var url: URL?

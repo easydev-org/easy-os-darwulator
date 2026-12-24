@@ -1677,10 +1677,9 @@ public struct KeyPress {
         public static let up = Phases(rawValue: 1 << 2)
         public static let all: Phases = [.down, .repeat, .up]
     }
-    public struct Result: Sendable {
-        var handled: Bool
-        public static let handled = Result(handled: true)
-        public static let ignored = Result(handled: false)
+    public enum Result: Sendable, Equatable, Hashable {
+        case handled
+        case ignored
     }
     public var key: KeyEquivalent = KeyEquivalent(" ")
     public var characters: String = ""

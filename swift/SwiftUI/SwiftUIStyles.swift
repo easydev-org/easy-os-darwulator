@@ -1711,11 +1711,10 @@ public struct MatchedGeometryProperties: OptionSet, Sendable {
     public typealias Element = MatchedGeometryProperties
     public typealias RawValue = Int
 }
-public struct TransitionPhase: Hashable, Sendable {
-    var rawValue: Int
-    public static let willAppear = TransitionPhase(rawValue: 0)
-    public static let identity = TransitionPhase(rawValue: 1)
-    public static let didDisappear = TransitionPhase(rawValue: 2)
+public enum TransitionPhase: Hashable, Sendable {
+    case willAppear
+    case identity
+    case didDisappear
 }
 public struct TransitionProperties: Sendable {
     public var hasMotion: Bool = true
@@ -1799,15 +1798,9 @@ public struct AccessibilityActionKind: Equatable, Sendable {
     public init(rawValue: Int) { self.rawValue = rawValue }
     public static func named(_ name: String) -> AccessibilityActionKind { return AccessibilityActionKind(rawValue: 100) }
 }
-public struct AccessibilityAdjustmentDirection: Sendable {
-    var rawValue: Int
-    public static let increment = AccessibilityAdjustmentDirection(rawValue: 0)
-    public static let decrement = AccessibilityAdjustmentDirection(rawValue: 1)
-}
-extension AccessibilityAdjustmentDirection: Equatable {}
-extension AccessibilityAdjustmentDirection: Hashable {
-    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
-    public var hashValue: Int { return rawValue.hashValue }
+public enum AccessibilityAdjustmentDirection: Hashable, Sendable {
+    case increment
+    case decrement
 }
 public struct AccessibilityChildBehavior: Hashable, Sendable {
     var rawValue: Int
@@ -1815,21 +1808,18 @@ public struct AccessibilityChildBehavior: Hashable, Sendable {
     public static let contain = AccessibilityChildBehavior(rawValue: 1)
     public static let combine = AccessibilityChildBehavior(rawValue: 2)
 }
-public struct AccessibilityHeadingLevel: RawRepresentable, Hashable, Sendable {
-    public var rawValue: UInt
-    public init(rawValue: UInt) { self.rawValue = rawValue }
-    public static let unspecified = AccessibilityHeadingLevel(rawValue: 0)
-    public static let h1 = AccessibilityHeadingLevel(rawValue: 1)
-    public static let h2 = AccessibilityHeadingLevel(rawValue: 2)
-    public static let h3 = AccessibilityHeadingLevel(rawValue: 3)
-    public static let h4 = AccessibilityHeadingLevel(rawValue: 4)
-    public static let h5 = AccessibilityHeadingLevel(rawValue: 5)
-    public static let h6 = AccessibilityHeadingLevel(rawValue: 6)
+public enum AccessibilityHeadingLevel: UInt, Hashable, Sendable {
+    case unspecified = 0
+    case h1 = 1
+    case h2 = 2
+    case h3 = 3
+    case h4 = 4
+    case h5 = 5
+    case h6 = 6
 }
-public struct AccessibilityLabeledPairRole: Equatable, Hashable, Sendable {
-    var rawValue: Int
-    public static let content = AccessibilityLabeledPairRole(rawValue: 0)
-    public static let label = AccessibilityLabeledPairRole(rawValue: 1)
+public enum AccessibilityLabeledPairRole: Hashable, Sendable {
+    case content
+    case label
 }
 public struct AccessibilityTechnologies: SetAlgebra, Sendable {
     public var rawValue: Int
@@ -1935,7 +1925,7 @@ public struct AccessibilityDirectTouchOptions: OptionSet, Sendable {
     public typealias RawValue = Int
 }
 public struct AccessibilityZoomGestureAction {
-    public struct Direction: Hashable, Sendable { var rawValue: Int; public static let zoomIn = Direction(rawValue: 0); public static let zoomOut = Direction(rawValue: 1) }
+    public enum Direction: Hashable, Sendable { case zoomIn, zoomOut }
     public var id: AnyHashable?
     public var point: CGPoint = .zero
     public var direction: Direction = .zoomIn
@@ -2143,9 +2133,9 @@ public struct ImmersiveSpaceContentBuilder {
 }
 
 // Display / Hover / Pointer / Menu / Table / Gesture extras
-public struct HoverPhase: Hashable, Sendable {
-    public static let active = HoverPhase()
-    public static let inactive = HoverPhase()
+public enum HoverPhase: Hashable, Sendable {
+    case active(CGPoint)
+    case ended
 }
 public protocol HoverEffectContent {
     associatedtype Body: HoverEffectContent
@@ -2293,21 +2283,12 @@ public struct PresentationContentInteraction: Hashable, Sendable {
     public static let resizes = PresentationContentInteraction(rawValue: 1)
     public static let scrolls = PresentationContentInteraction(rawValue: 2)
 }
-public struct FrameResizePosition: Hashable, Sendable {
-    var rawValue: Int
-    public static let top = FrameResizePosition(rawValue: 1)
-    public static let topLeading = FrameResizePosition(rawValue: 2)
-    public static let topTrailing = FrameResizePosition(rawValue: 3)
-    public static let leading = FrameResizePosition(rawValue: 4)
-    public static let trailing = FrameResizePosition(rawValue: 5)
-    public static let bottom = FrameResizePosition(rawValue: 6)
-    public static let bottomLeading = FrameResizePosition(rawValue: 7)
-    public static let bottomTrailing = FrameResizePosition(rawValue: 8)
+public enum FrameResizePosition: Int8, Hashable, Sendable {
+    case top = 1, leading = 4, bottom = 6, trailing = 5
+    case topLeading = 2, topTrailing = 3, bottomLeading = 7, bottomTrailing = 8
 }
-public struct FrameResizeDirection: Hashable, Sendable {
-    var rawValue: Int
-    public static let inward = FrameResizeDirection(rawValue: 0)
-    public static let outward = FrameResizeDirection(rawValue: 1)
+public enum FrameResizeDirection: Int8, Hashable, Sendable {
+    case inward = 0, outward = 1
 }
 public struct TouchBarItemPresence: Hashable, Sendable {
     var rawValue: Int
@@ -2321,12 +2302,8 @@ public struct DropInfo {
     public func hasItemsConforming(to contentTypes: [Any]) -> Bool { return false }
     public func itemProviders(for contentTypes: [Any]) -> [Any] { return [] }
 }
-public struct DropOperation: Hashable, Sendable {
-    var rawValue: Int
-    public static let cancel = DropOperation(rawValue: 0)
-    public static let forbidden = DropOperation(rawValue: 1)
-    public static let copy = DropOperation(rawValue: 2)
-    public static let move = DropOperation(rawValue: 3)
+public enum DropOperation: Hashable, Sendable {
+    case cancel, forbidden, copy, move
 }
 public struct DropProposal: Sendable {
     public var operation: DropOperation
@@ -2557,7 +2534,13 @@ public struct SearchScopeActivation: Hashable, Sendable {
     public static let onSearchPresentation = SearchScopeActivation(rawValue: 2)
 }
 public struct SearchScope: Hashable, Sendable { public var value: String; public init(_ value: String) { self.value = value } }
-public enum SizeDependentTextVariant: Hashable, Sendable { case automatic, large, small }
+public struct SizeDependentTextVariant: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let automatic = SizeDependentTextVariant(rawValue: 0)
+    public static let large = SizeDependentTextVariant(rawValue: 1)
+    public static let small = SizeDependentTextVariant(rawValue: 2)
+}
 public struct FixedTextVariant: Hashable, Sendable { var rawValue: Int; public static let `default` = FixedTextVariant(rawValue: 0); public static let large = FixedTextVariant(rawValue: 1); public static let small = FixedTextVariant(rawValue: 2) }
 public struct TextVariantPreference: Hashable, Sendable { var rawValue: Int; public static let automatic = TextVariantPreference(rawValue: 0); public static let sizeDependent = TextVariantPreference(rawValue: 1); public static let fixed = TextVariantPreference(rawValue: 2) }
 public enum SystemFormatStyle {}
@@ -2623,22 +2606,18 @@ public struct PencilHoverPose: Equatable, Hashable {
     public var azimuth: Angle = Angle()
     public var roll: Angle = Angle()
 }
-public struct PencilSqueezeGesturePhase: Hashable, Sendable {
-    var rawValue: Int
-    public static let active = PencilSqueezeGesturePhase(rawValue: 0)
-    public static let ended = PencilSqueezeGesturePhase(rawValue: 1)
-    public static let failed = PencilSqueezeGesturePhase(rawValue: 2)
+public indirect enum PencilSqueezeGesturePhase: Hashable, Sendable {
+    case active(PencilSqueezeGestureValue)
+    case ended(PencilSqueezeGestureValue)
+    case failed
 }
-public struct PencilSqueezeGestureValue {
-    public var phase: PencilSqueezeGesturePhase = .active
+public struct PencilSqueezeGestureValue: Hashable {
+    public var phase: PencilSqueezeGesturePhase = .failed
     public var hoverPose: PencilHoverPose? = nil
+    public init() {}
 }
-public struct MoveCommandDirection: Hashable, Sendable {
-    var rawValue: Int
-    public static let up = MoveCommandDirection(rawValue: 0)
-    public static let down = MoveCommandDirection(rawValue: 1)
-    public static let left = MoveCommandDirection(rawValue: 2)
-    public static let right = MoveCommandDirection(rawValue: 3)
+public enum MoveCommandDirection: Hashable, Sendable {
+    case up, down, left, right
 }
 public struct MoveKeyframe: KeyframeTrackContent {
     public typealias Value = UnitPoint
@@ -2781,11 +2760,8 @@ open class AnyLocation<Value>: AnyLocationBase, @unchecked Sendable {
     open var value: Value { fatalError() }
     public override init() { super.init() }
 }
-public struct ColorRenderingMode: Hashable, Sendable {
-    var rawValue: Int
-    public static let nonLinear = ColorRenderingMode(rawValue: 0)
-    public static let linear = ColorRenderingMode(rawValue: 1)
-    public static let extendedLinear = ColorRenderingMode(rawValue: 2)
+public enum ColorRenderingMode: Hashable, Sendable {
+    case nonLinear, linear, extendedLinear
 }
 public struct ContextMenu<MenuItems: View>: View, _SwiftUIViewNode {
     public var menuItems: MenuItems
@@ -2913,10 +2889,9 @@ public struct PaletteSelectionEffect: Hashable, Sendable {
     public static let symbolOnly = PaletteSelectionEffect(rawValue: 2)
     public static let custom = PaletteSelectionEffect(rawValue: 3)
 }
-public struct PopoverAttachmentAnchor: Hashable, Sendable {
-    var rawValue: Int
-    public static let rect = PopoverAttachmentAnchor(rawValue: 0)
-    public static let point = PopoverAttachmentAnchor(rawValue: 1)
+public enum PopoverAttachmentAnchor: Sendable {
+    case rect(Anchor<CGRect>.Source)
+    case point(UnitPoint)
 }
 public struct PreferredColorSchemeKey: EnvironmentKey {
     public static var defaultValue: ColorScheme? { return nil }
@@ -3019,12 +2994,8 @@ extension Font {
         public static let standard = Width(0.0)
         public static let expanded = Width(0.25)
     }
-    public struct Leading: Hashable, Sendable {
-        public var value: CGFloat
-        public init(_ value: CGFloat) { self.value = value }
-        public static let standard = Leading(0)
-        public static let tight = Leading(1)
-        public static let loose = Leading(2)
+    public enum Leading: Hashable, Sendable {
+        case standard, tight, loose
     }
     public func width(_ width: Width) -> Font { return self }
     public func leading(_ leading: Leading) -> Font { return self }
@@ -3390,7 +3361,7 @@ extension PencilDoubleTapGestureValue {
     public func hash(into hasher: inout Hasher) { hasher.combine(hoverLocation.x) }
 }
 extension PencilSqueezeGestureValue {
-    public func hash(into hasher: inout Hasher) { hasher.combine(phase.rawValue) }
+    public func hash(into hasher: inout Hasher) { hasher.combine(0) }
 }
 extension DigitalCrownRotationalSensitivity {
     public func hash(into hasher: inout Hasher) { hasher.combine(value) }

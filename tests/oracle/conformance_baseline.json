@@ -7384,18 +7384,6 @@
   ]
  },
  "SwiftUI": {
-  "AccessibilityAdjustmentDirection": [
-   "enum AccessibilityAdjustmentDirection",
-   "struct AccessibilityAdjustmentDirection"
-  ],
-  "AccessibilityAdjustmentDirection.decrement": [
-   "case decrement",
-   "static var decrement: AccessibilityAdjustmentDirection"
-  ],
-  "AccessibilityAdjustmentDirection.increment": [
-   "case increment",
-   "static var increment: AccessibilityAdjustmentDirection"
-  ],
   "AccessibilityAttachmentModifier.body(content:)": [
    "func body(content) -> AccessibilityAttachmentModifier.Body",
    "func body(content) -> Never"
@@ -7403,18 +7391,6 @@
   "AccessibilityDirectTouchOptions.rawValue": [
    "var rawValue: AccessibilityDirectTouchOptions.RawValue",
    "var rawValue: Int"
-  ],
-  "AccessibilityLabeledPairRole": [
-   "enum AccessibilityLabeledPairRole",
-   "struct AccessibilityLabeledPairRole"
-  ],
-  "AccessibilityLabeledPairRole.content": [
-   "case content",
-   "static var content: AccessibilityLabeledPairRole"
-  ],
-  "AccessibilityLabeledPairRole.label": [
-   "case label",
-   "static var label: AccessibilityLabeledPairRole"
   ],
   "AccessibilityRotorContent.body": [
    "@AccessibilityRotorContentBuilder var body: AccessibilityRotorContent.Body",
@@ -7427,18 +7403,6 @@
   "AccessibilityRotorContentBuilder.buildIf(_:)": [
    "static func buildIf(_) -> some AccessibilityRotorContent",
    "static func buildIf(_) -> Content?"
-  ],
-  "AccessibilityZoomGestureAction.Direction": [
-   "enum Direction",
-   "struct Direction"
-  ],
-  "AccessibilityZoomGestureAction.Direction.zoomIn": [
-   "case zoomIn",
-   "static var zoomIn: AccessibilityZoomGestureAction.Direction"
-  ],
-  "AccessibilityZoomGestureAction.Direction.zoomOut": [
-   "case zoomOut",
-   "static var zoomOut: AccessibilityZoomGestureAction.Direction"
   ],
   "AccessibilityZoomGestureAction.location": [
    "var location: UnitPoint",
@@ -7459,14 +7423,6 @@
   "AsyncImage.body": [
    "var body: some View",
    "var body: Never"
-  ],
-  "AsyncImagePhase": [
-   "enum AsyncImagePhase",
-   "struct AsyncImagePhase"
-  ],
-  "AsyncImagePhase.empty": [
-   "case empty",
-   "static var empty: AsyncImagePhase"
   ],
   "AutomaticTextEditorStyle.makeBody(configuration:)": [
    "func makeBody(configuration) -> AutomaticTextEditorStyle.Body",
@@ -7576,26 +7532,6 @@
    "func itemProviders(for) -> [NSItemProvider]",
    "func itemProviders(for) -> [Any]"
   ],
-  "DropOperation": [
-   "enum DropOperation",
-   "struct DropOperation"
-  ],
-  "DropOperation.cancel": [
-   "case cancel",
-   "static var cancel: DropOperation"
-  ],
-  "DropOperation.copy": [
-   "case copy",
-   "static var copy: DropOperation"
-  ],
-  "DropOperation.forbidden": [
-   "case forbidden",
-   "static var forbidden: DropOperation"
-  ],
-  "DropOperation.move": [
-   "case move",
-   "static var move: DropOperation"
-  ],
   "DynamicTableRowContent": [
    "protocol DynamicTableRowContent : TableRowContent",
    "protocol DynamicTableRowContent"
@@ -7696,54 +7632,6 @@
    "var body: some View",
    "var body: Never"
   ],
-  "FrameResizeDirection": [
-   "enum FrameResizeDirection",
-   "struct FrameResizeDirection"
-  ],
-  "FrameResizeDirection.inward": [
-   "case inward",
-   "static var inward: FrameResizeDirection"
-  ],
-  "FrameResizeDirection.outward": [
-   "case outward",
-   "static var outward: FrameResizeDirection"
-  ],
-  "FrameResizePosition": [
-   "enum FrameResizePosition",
-   "struct FrameResizePosition"
-  ],
-  "FrameResizePosition.bottom": [
-   "case bottom",
-   "static var bottom: FrameResizePosition"
-  ],
-  "FrameResizePosition.bottomLeading": [
-   "case bottomLeading",
-   "static var bottomLeading: FrameResizePosition"
-  ],
-  "FrameResizePosition.bottomTrailing": [
-   "case bottomTrailing",
-   "static var bottomTrailing: FrameResizePosition"
-  ],
-  "FrameResizePosition.leading": [
-   "case leading",
-   "static var leading: FrameResizePosition"
-  ],
-  "FrameResizePosition.top": [
-   "case top",
-   "static var top: FrameResizePosition"
-  ],
-  "FrameResizePosition.topLeading": [
-   "case topLeading",
-   "static var topLeading: FrameResizePosition"
-  ],
-  "FrameResizePosition.topTrailing": [
-   "case topTrailing",
-   "static var topTrailing: FrameResizePosition"
-  ],
-  "FrameResizePosition.trailing": [
-   "case trailing",
-   "static var trailing: FrameResizePosition"
-  ],
   "GridItem.alignment": [
    "var alignment: Alignment?",
    "var alignment: GridItem.Alignment"
@@ -7751,10 +7639,6 @@
   "GroupBox.body": [
    "var body: some View",
    "var body: Never"
-  ],
-  "HoverPhase": [
-   "enum HoverPhase",
-   "struct HoverPhase"
   ],
   "IndexedIdentifierCollection.distance(from:to:)": [
    "func distance(from, to) -> Int",
@@ -7811,18 +7695,6 @@
   "InterfaceOrientation.portraitUpsideDown": [
    "static var portraitUpsideDown: InterfaceOrientation",
    "case portraitUpsideDown"
-  ],
-  "KeyPress.Result": [
-   "enum Result",
-   "struct Result"
-  ],
-  "KeyPress.Result.handled": [
-   "case handled",
-   "static var handled: KeyPress.Result"
-  ],
-  "KeyPress.Result.ignored": [
-   "case ignored",
-   "static var ignored: KeyPress.Result"
   ],
   "Label.body": [
    "var body: some View",
@@ -7895,26 +7767,6 @@
   "MenuOrder.fixed": [
    "static var fixed: MenuOrder",
    "case fixed"
-  ],
-  "MoveCommandDirection": [
-   "enum MoveCommandDirection",
-   "struct MoveCommandDirection"
-  ],
-  "MoveCommandDirection.down": [
-   "case down",
-   "static var down: MoveCommandDirection"
-  ],
-  "MoveCommandDirection.left": [
-   "case left",
-   "static var left: MoveCommandDirection"
-  ],
-  "MoveCommandDirection.right": [
-   "case right",
-   "static var right: MoveCommandDirection"
-  ],
-  "MoveCommandDirection.up": [
-   "case up",
-   "static var up: MoveCommandDirection"
   ],
   "NSApplicationDelegateAdaptor.projectedValue": [
    "var projectedValue: ObservedObject<DelegateType>.Wrapper",
@@ -8048,14 +7900,6 @@
    "static var switchPrevious: PencilPreferredAction",
    "case switchPrevious"
   ],
-  "PencilSqueezeGesturePhase": [
-   "enum PencilSqueezeGesturePhase",
-   "struct PencilSqueezeGesturePhase"
-  ],
-  "PencilSqueezeGesturePhase.failed": [
-   "case failed",
-   "static var failed: PencilSqueezeGesturePhase"
-  ],
   "Picker.body": [
    "var body: some View",
    "var body: Never"
@@ -8063,10 +7907,6 @@
   "PlainButtonStyle.makeBody(configuration:)": [
    "func makeBody(configuration) -> some View",
    "func makeBody(configuration) -> PlainButtonStyle.Body"
-  ],
-  "PopoverAttachmentAnchor": [
-   "enum PopoverAttachmentAnchor",
-   "struct PopoverAttachmentAnchor"
   ],
   "PreviewContextKey": [
    "protocol PreviewContextKey",
@@ -8618,42 +8458,6 @@
    "func makeChartDescriptor() -> AXChartDescriptor",
    "func makeChartDescriptor() -> AXChartDescriptorRepresentable.ChartDescriptor"
   ],
-  "AccessibilityHeadingLevel": [
-   "enum AccessibilityHeadingLevel",
-   "struct AccessibilityHeadingLevel"
-  ],
-  "AccessibilityHeadingLevel.h1": [
-   "case h1",
-   "static var h1: AccessibilityHeadingLevel"
-  ],
-  "AccessibilityHeadingLevel.h2": [
-   "case h2",
-   "static var h2: AccessibilityHeadingLevel"
-  ],
-  "AccessibilityHeadingLevel.h3": [
-   "case h3",
-   "static var h3: AccessibilityHeadingLevel"
-  ],
-  "AccessibilityHeadingLevel.h4": [
-   "case h4",
-   "static var h4: AccessibilityHeadingLevel"
-  ],
-  "AccessibilityHeadingLevel.h5": [
-   "case h5",
-   "static var h5: AccessibilityHeadingLevel"
-  ],
-  "AccessibilityHeadingLevel.h6": [
-   "case h6",
-   "static var h6: AccessibilityHeadingLevel"
-  ],
-  "AccessibilityHeadingLevel.init(rawValue:)": [
-   "init?(rawValue)",
-   "init(rawValue)"
-  ],
-  "AccessibilityHeadingLevel.unspecified": [
-   "case unspecified",
-   "static var unspecified: AccessibilityHeadingLevel"
-  ],
   "Anchor.Source.init(_:)": [
    "init<T>(array: [Anchor<T>.Source])",
    "init(_)"
@@ -8782,22 +8586,6 @@
    "func resolve(in) -> Color.Resolved",
    "func resolve(in) -> Color"
   ],
-  "ColorRenderingMode": [
-   "enum ColorRenderingMode",
-   "struct ColorRenderingMode"
-  ],
-  "ColorRenderingMode.extendedLinear": [
-   "case extendedLinear",
-   "static var extendedLinear: ColorRenderingMode"
-  ],
-  "ColorRenderingMode.linear": [
-   "case linear",
-   "static var linear: ColorRenderingMode"
-  ],
-  "ColorRenderingMode.nonLinear": [
-   "case nonLinear",
-   "static var nonLinear: ColorRenderingMode"
-  ],
   "ColorScheme.==(_:_:)": [
    "static func, b) -> Bool",
    "static func, rhs) -> Bool"
@@ -8893,22 +8681,6 @@
   "ExplicitTimelineSchedule.entries(from:mode:)": [
    "func entries(from, mode) -> Entries",
    "func entries(from, mode) -> AnySequence<Date>"
-  ],
-  "Font.Leading": [
-   "enum Leading",
-   "struct Leading"
-  ],
-  "Font.Leading.loose": [
-   "case loose",
-   "static var loose: Font.Leading"
-  ],
-  "Font.Leading.standard": [
-   "case standard",
-   "static var standard: Font.Leading"
-  ],
-  "Font.Leading.tight": [
-   "case tight",
-   "static var tight: Font.Leading"
   ],
   "Font.TextStyle": [
    "enum TextStyle",
@@ -9278,10 +9050,6 @@
    "func resolve(in) -> ShapeStyle.Resolved",
    "func resolve(in) -> Never"
   ],
-  "SizeDependentTextVariant": [
-   "struct SizeDependentTextVariant",
-   "enum SizeDependentTextVariant"
-  ],
   "SpringKeyframe": [
    "struct SpringKeyframe<Value>",
    "struct SpringKeyframe"
@@ -9425,22 +9193,6 @@
   "TransformedShape.offset(x:y:)": [
    "func offset(x, y) -> some View",
    "func offset(x, y) -> OffsetShape<TransformedShape>"
-  ],
-  "TransitionPhase": [
-   "enum TransitionPhase",
-   "struct TransitionPhase"
-  ],
-  "TransitionPhase.didDisappear": [
-   "case didDisappear",
-   "static var didDisappear: TransitionPhase"
-  ],
-  "TransitionPhase.identity": [
-   "case identity",
-   "static var identity: TransitionPhase"
-  ],
-  "TransitionPhase.willAppear": [
-   "case willAppear",
-   "static var willAppear: TransitionPhase"
   ],
   "UnevenRoundedRectangle.Body": [
    "typealias Body",

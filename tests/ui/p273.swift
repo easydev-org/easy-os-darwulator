@@ -44,6 +44,15 @@ struct TypesProbe: View {
 }
 
 
+struct CustomStyleProbe: View {
+    var body: some View {
+        VStack {
+            Button("Go") {}.buttonStyle(TagButtonStyle())
+            Label("Item", systemImage: "star").labelStyle(TagLabelStyle())
+        }.frame(width: 160, height: 80)
+    }
+}
+
 struct ModifiersProbe: View {
     @State var sel: Int = 0
     var body: some View {
@@ -84,6 +93,22 @@ struct StylesProbe: View {
             Picker("P", selection: .constant(0)) { Text("a").tag(0) }.pickerStyle(.segmented)
         }
         .frame(width: 160, height: 120)
+    }
+}
+
+
+struct StyleTag: View {
+    let text: String
+    var body: some View { Text(text) }
+}
+struct TagButtonStyle: ButtonStyle {
+    func makeBody(configuration: ButtonStyleConfiguration) -> some View {
+        VStack { Text("tagged"); configuration.label }
+    }
+}
+struct TagLabelStyle: LabelStyle {
+    func makeBody(configuration: LabelStyleConfiguration) -> some View {
+        HStack { Text("L:"); configuration.title; configuration.icon }
     }
 }
 
@@ -174,6 +199,9 @@ struct Main {
         let r5 = _SwiftUIRenderer(width: 180, height: 140)
         _ = r5.render(StylesProbe())
         print("styles2=\(r5.stats.styleModifiers) texts=\(r5.stats.texts.joined(separator: ","))")
+        let r6 = _SwiftUIRenderer(width: 180, height: 100)
+        _ = r6.render(CustomStyleProbe())
+        print("custom=\(r6.stats.texts.joined(separator: ",")) styles=\(r6.stats.styleModifiers)")
         print("P273_TEST_DONE")
     }
 }

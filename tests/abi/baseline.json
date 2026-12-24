@@ -59593,7 +59593,7 @@
     "url"
    ]
   },
-  "s:7SwiftUI10AsyncImageV3url7contentACyxG10Foundation3URLVSg_xAA0cD5PhaseVctcfc": {
+  "s:7SwiftUI10AsyncImageV3url7contentACyxG10Foundation3URLVSg_xAA0cD5PhaseOctcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(url: URL?, @ViewBuilder content: @escaping (AsyncImagePhase) -> Content)",
@@ -59611,7 +59611,7 @@
     "body"
    ]
   },
-  "s:7SwiftUI10AsyncImageV7contentyxAA0cD5PhaseVcvp": {
+  "s:7SwiftUI10AsyncImageV7contentyxAA0cD5PhaseOcvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var content: (AsyncImagePhase) -> Content",
@@ -60004,30 +60004,30 @@
     "circular"
    ]
   },
-  "s:7SwiftUI10HoverPhaseV": {
+  "s:7SwiftUI10HoverPhaseO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct HoverPhase",
+   "kind": "swift.enum",
+   "sig": "enum HoverPhase",
    "title": [
     "HoverPhase"
    ]
   },
-  "s:7SwiftUI10HoverPhaseV6activeACvpZ": {
+  "s:7SwiftUI10HoverPhaseO5endedyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let active: HoverPhase",
+   "kind": "swift.enum.case",
+   "sig": "case ended",
    "title": [
     "HoverPhase",
-    "active"
+    "ended"
    ]
   },
-  "s:7SwiftUI10HoverPhaseV8inactiveACvpZ": {
+  "s:7SwiftUI10HoverPhaseO6activeyACSo7CGPointVcACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let inactive: HoverPhase",
+   "kind": "swift.enum.case",
+   "sig": "case active(CGPoint)",
    "title": [
     "HoverPhase",
-    "inactive"
+    "active(_:)"
    ]
   },
   "s:7SwiftUI10ImagePaintV": {
@@ -64244,7 +64244,7 @@
     "DropProposal"
    ]
   },
-  "s:7SwiftUI12DropProposalV9operationAA0C9OperationVvp": {
+  "s:7SwiftUI12DropProposalV9operationAA0C9OperationOvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var operation: DropOperation",
@@ -64253,7 +64253,7 @@
     "operation"
    ]
   },
-  "s:7SwiftUI12DropProposalV9operationAcA0C9OperationV_tcfc": {
+  "s:7SwiftUI12DropProposalV9operationAcA0C9OperationO_tcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(operation: DropOperation = .copy)",
@@ -66522,45 +66522,45 @@
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI13DropOperationV": {
+  "s:7SwiftUI13DropOperationO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct DropOperation",
+   "kind": "swift.enum",
+   "sig": "enum DropOperation",
    "title": [
     "DropOperation"
    ]
   },
-  "s:7SwiftUI13DropOperationV4copyACvpZ": {
+  "s:7SwiftUI13DropOperationO4copyyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let copy: DropOperation",
+   "kind": "swift.enum.case",
+   "sig": "case copy",
    "title": [
     "DropOperation",
     "copy"
    ]
   },
-  "s:7SwiftUI13DropOperationV4moveACvpZ": {
+  "s:7SwiftUI13DropOperationO4moveyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let move: DropOperation",
+   "kind": "swift.enum.case",
+   "sig": "case move",
    "title": [
     "DropOperation",
     "move"
    ]
   },
-  "s:7SwiftUI13DropOperationV6cancelACvpZ": {
+  "s:7SwiftUI13DropOperationO6cancelyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let cancel: DropOperation",
+   "kind": "swift.enum.case",
+   "sig": "case cancel",
    "title": [
     "DropOperation",
     "cancel"
    ]
   },
-  "s:7SwiftUI13DropOperationV9forbiddenACvpZ": {
+  "s:7SwiftUI13DropOperationO9forbiddenyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let forbidden: DropOperation",
+   "kind": "swift.enum.case",
+   "sig": "case forbidden",
    "title": [
     "DropOperation",
     "forbidden"
@@ -70373,48 +70373,57 @@
     "init()"
    ]
   },
-  "s:7SwiftUI15AsyncImagePhaseV": {
+  "s:7SwiftUI15AsyncImagePhaseO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct AsyncImagePhase",
+   "kind": "swift.enum",
+   "sig": "enum AsyncImagePhase",
    "title": [
     "AsyncImagePhase"
    ]
   },
-  "s:7SwiftUI15AsyncImagePhaseV5emptyACvpZ": {
+  "s:7SwiftUI15AsyncImagePhaseO5emptyyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let empty: AsyncImagePhase",
+   "kind": "swift.enum.case",
+   "sig": "case empty",
    "title": [
     "AsyncImagePhase",
     "empty"
    ]
   },
-  "s:7SwiftUI15AsyncImagePhaseV5errors5Error_pSgvp": {
+  "s:7SwiftUI15AsyncImagePhaseO5errors5Error_pSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var error: (any Error)?",
+   "sig": "var error: (any Error)? { get }",
    "title": [
     "AsyncImagePhase",
     "error"
    ]
   },
-  "s:7SwiftUI15AsyncImagePhaseV5imageAA0D0VSgvp": {
+  "s:7SwiftUI15AsyncImagePhaseO5imageAA0D0VSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var image: Image?",
+   "sig": "var image: Image? { get }",
    "title": [
     "AsyncImagePhase",
     "image"
    ]
   },
-  "s:7SwiftUI15AsyncImagePhaseV9isSuccessSbvp": {
+  "s:7SwiftUI15AsyncImagePhaseO7failureyACs5Error_pcACmF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var isSuccess: Bool { get }",
+   "kind": "swift.enum.case",
+   "sig": "case failure(any Error)",
    "title": [
     "AsyncImagePhase",
-    "isSuccess"
+    "failure(_:)"
+   ]
+  },
+  "s:7SwiftUI15AsyncImagePhaseO7successyAcA0D0VcACmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case success(Image)",
+   "title": [
+    "AsyncImagePhase",
+    "success(_:)"
    ]
   },
   "s:7SwiftUI15BackgroundStyleV": {
@@ -73816,15 +73825,15 @@
     "automatic"
    ]
   },
-  "s:7SwiftUI15TransitionPhaseV": {
+  "s:7SwiftUI15TransitionPhaseO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct TransitionPhase",
+   "kind": "swift.enum",
+   "sig": "enum TransitionPhase",
    "title": [
     "TransitionPhase"
    ]
   },
-  "s:7SwiftUI15TransitionPhaseV10isIdentitySbvp": {
+  "s:7SwiftUI15TransitionPhaseO10isIdentitySbvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var isIdentity: Bool { get }",
@@ -73833,25 +73842,25 @@
     "isIdentity"
    ]
   },
-  "s:7SwiftUI15TransitionPhaseV10willAppearACvpZ": {
+  "s:7SwiftUI15TransitionPhaseO10willAppearyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let willAppear: TransitionPhase",
+   "kind": "swift.enum.case",
+   "sig": "case willAppear",
    "title": [
     "TransitionPhase",
     "willAppear"
    ]
   },
-  "s:7SwiftUI15TransitionPhaseV12didDisappearACvpZ": {
+  "s:7SwiftUI15TransitionPhaseO12didDisappearyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let didDisappear: TransitionPhase",
+   "kind": "swift.enum.case",
+   "sig": "case didDisappear",
    "title": [
     "TransitionPhase",
     "didDisappear"
    ]
   },
-  "s:7SwiftUI15TransitionPhaseV5valueSdvp": {
+  "s:7SwiftUI15TransitionPhaseO5valueSdvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var value: Double { get }",
@@ -73860,10 +73869,10 @@
     "value"
    ]
   },
-  "s:7SwiftUI15TransitionPhaseV8identityACvpZ": {
+  "s:7SwiftUI15TransitionPhaseO8identityyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let identity: TransitionPhase",
+   "kind": "swift.enum.case",
+   "sig": "case identity",
    "title": [
     "TransitionPhase",
     "identity"
@@ -78553,36 +78562,36 @@
     "init()"
    ]
   },
-  "s:7SwiftUI18ColorRenderingModeV": {
+  "s:7SwiftUI18ColorRenderingModeO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct ColorRenderingMode",
+   "kind": "swift.enum",
+   "sig": "enum ColorRenderingMode",
    "title": [
     "ColorRenderingMode"
    ]
   },
-  "s:7SwiftUI18ColorRenderingModeV14extendedLinearACvpZ": {
+  "s:7SwiftUI18ColorRenderingModeO14extendedLinearyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let extendedLinear: ColorRenderingMode",
+   "kind": "swift.enum.case",
+   "sig": "case extendedLinear",
    "title": [
     "ColorRenderingMode",
     "extendedLinear"
    ]
   },
-  "s:7SwiftUI18ColorRenderingModeV6linearACvpZ": {
+  "s:7SwiftUI18ColorRenderingModeO6linearyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let linear: ColorRenderingMode",
+   "kind": "swift.enum.case",
+   "sig": "case linear",
    "title": [
     "ColorRenderingMode",
     "linear"
    ]
   },
-  "s:7SwiftUI18ColorRenderingModeV9nonLinearACvpZ": {
+  "s:7SwiftUI18ColorRenderingModeO9nonLinearyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let nonLinear: ColorRenderingMode",
+   "kind": "swift.enum.case",
+   "sig": "case nonLinear",
    "title": [
     "ColorRenderingMode",
     "nonLinear"
@@ -80764,81 +80773,90 @@
     "init()"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV": {
+  "s:7SwiftUI19FrameResizePositionO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct FrameResizePosition",
+   "kind": "swift.enum",
+   "sig": "enum FrameResizePosition",
    "title": [
     "FrameResizePosition"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV10topLeadingACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO10topLeadingyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let topLeading: FrameResizePosition",
+   "kind": "swift.enum.case",
+   "sig": "case topLeading",
    "title": [
     "FrameResizePosition",
     "topLeading"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV11topTrailingACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO11topTrailingyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let topTrailing: FrameResizePosition",
+   "kind": "swift.enum.case",
+   "sig": "case topTrailing",
    "title": [
     "FrameResizePosition",
     "topTrailing"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV13bottomLeadingACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO13bottomLeadingyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let bottomLeading: FrameResizePosition",
+   "kind": "swift.enum.case",
+   "sig": "case bottomLeading",
    "title": [
     "FrameResizePosition",
     "bottomLeading"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV14bottomTrailingACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO14bottomTrailingyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let bottomTrailing: FrameResizePosition",
+   "kind": "swift.enum.case",
+   "sig": "case bottomTrailing",
    "title": [
     "FrameResizePosition",
     "bottomTrailing"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV3topACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO3topyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let top: FrameResizePosition",
+   "kind": "swift.enum.case",
+   "sig": "case top",
    "title": [
     "FrameResizePosition",
     "top"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV6bottomACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO6bottomyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let bottom: FrameResizePosition",
+   "kind": "swift.enum.case",
+   "sig": "case bottom",
    "title": [
     "FrameResizePosition",
     "bottom"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV7leadingACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO7leadingyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let leading: FrameResizePosition",
+   "kind": "swift.enum.case",
+   "sig": "case leading",
    "title": [
     "FrameResizePosition",
     "leading"
    ]
   },
-  "s:7SwiftUI19FrameResizePositionV8trailingACvpZ": {
+  "s:7SwiftUI19FrameResizePositionO8rawValueACSgs4Int8V_tcfc": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let trailing: FrameResizePosition",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int8)",
+   "title": [
+    "FrameResizePosition",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI19FrameResizePositionO8trailingyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case trailing",
    "title": [
     "FrameResizePosition",
     "trailing"
@@ -82297,30 +82315,39 @@
     "init()"
    ]
   },
-  "s:7SwiftUI20FrameResizeDirectionV": {
+  "s:7SwiftUI20FrameResizeDirectionO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct FrameResizeDirection",
+   "kind": "swift.enum",
+   "sig": "enum FrameResizeDirection",
    "title": [
     "FrameResizeDirection"
    ]
   },
-  "s:7SwiftUI20FrameResizeDirectionV6inwardACvpZ": {
+  "s:7SwiftUI20FrameResizeDirectionO6inwardyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let inward: FrameResizeDirection",
+   "kind": "swift.enum.case",
+   "sig": "case inward",
    "title": [
     "FrameResizeDirection",
     "inward"
    ]
   },
-  "s:7SwiftUI20FrameResizeDirectionV7outwardACvpZ": {
+  "s:7SwiftUI20FrameResizeDirectionO7outwardyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let outward: FrameResizeDirection",
+   "kind": "swift.enum.case",
+   "sig": "case outward",
    "title": [
     "FrameResizeDirection",
     "outward"
+   ]
+  },
+  "s:7SwiftUI20FrameResizeDirectionO8rawValueACSgs4Int8V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int8)",
+   "title": [
+    "FrameResizeDirection",
+    "init(rawValue:)"
    ]
   },
   "s:7SwiftUI20HighlightHoverEffectV": {
@@ -82507,45 +82534,45 @@
     "onChanged(_:)"
    ]
   },
-  "s:7SwiftUI20MoveCommandDirectionV": {
+  "s:7SwiftUI20MoveCommandDirectionO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct MoveCommandDirection",
+   "kind": "swift.enum",
+   "sig": "enum MoveCommandDirection",
    "title": [
     "MoveCommandDirection"
    ]
   },
-  "s:7SwiftUI20MoveCommandDirectionV2upACvpZ": {
+  "s:7SwiftUI20MoveCommandDirectionO2upyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let up: MoveCommandDirection",
+   "kind": "swift.enum.case",
+   "sig": "case up",
    "title": [
     "MoveCommandDirection",
     "up"
    ]
   },
-  "s:7SwiftUI20MoveCommandDirectionV4downACvpZ": {
+  "s:7SwiftUI20MoveCommandDirectionO4downyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let down: MoveCommandDirection",
+   "kind": "swift.enum.case",
+   "sig": "case down",
    "title": [
     "MoveCommandDirection",
     "down"
    ]
   },
-  "s:7SwiftUI20MoveCommandDirectionV4leftACvpZ": {
+  "s:7SwiftUI20MoveCommandDirectionO4leftyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let left: MoveCommandDirection",
+   "kind": "swift.enum.case",
+   "sig": "case left",
    "title": [
     "MoveCommandDirection",
     "left"
    ]
   },
-  "s:7SwiftUI20MoveCommandDirectionV5rightACvpZ": {
+  "s:7SwiftUI20MoveCommandDirectionO5rightyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let right: MoveCommandDirection",
+   "kind": "swift.enum.case",
+   "sig": "case right",
    "title": [
     "MoveCommandDirection",
     "right"
@@ -86748,30 +86775,30 @@
     "init()"
    ]
   },
-  "s:7SwiftUI23PopoverAttachmentAnchorV": {
+  "s:7SwiftUI23PopoverAttachmentAnchorO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct PopoverAttachmentAnchor",
+   "kind": "swift.enum",
+   "sig": "enum PopoverAttachmentAnchor",
    "title": [
     "PopoverAttachmentAnchor"
    ]
   },
-  "s:7SwiftUI23PopoverAttachmentAnchorV4rectACvpZ": {
+  "s:7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let rect: PopoverAttachmentAnchor",
+   "kind": "swift.enum.case",
+   "sig": "case rect(Anchor<CGRect>.Source)",
    "title": [
     "PopoverAttachmentAnchor",
-    "rect"
+    "rect(_:)"
    ]
   },
-  "s:7SwiftUI23PopoverAttachmentAnchorV5pointACvpZ": {
+  "s:7SwiftUI23PopoverAttachmentAnchorO5pointyAcA9UnitPointVcACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let point: PopoverAttachmentAnchor",
+   "kind": "swift.enum.case",
+   "sig": "case point(UnitPoint)",
    "title": [
     "PopoverAttachmentAnchor",
-    "point"
+    "point(_:)"
    ]
   },
   "s:7SwiftUI23PreferredColorSchemeKeyV": {
@@ -88263,36 +88290,45 @@
     "init()"
    ]
   },
-  "s:7SwiftUI24SizeDependentTextVariantO": {
+  "s:7SwiftUI24SizeDependentTextVariantV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum SizeDependentTextVariant",
+   "kind": "swift.struct",
+   "sig": "struct SizeDependentTextVariant",
    "title": [
     "SizeDependentTextVariant"
    ]
   },
-  "s:7SwiftUI24SizeDependentTextVariantO5largeyA2CmF": {
+  "s:7SwiftUI24SizeDependentTextVariantV5largeACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case large",
+   "kind": "swift.type.property",
+   "sig": "static let large: SizeDependentTextVariant",
    "title": [
     "SizeDependentTextVariant",
     "large"
    ]
   },
-  "s:7SwiftUI24SizeDependentTextVariantO5smallyA2CmF": {
+  "s:7SwiftUI24SizeDependentTextVariantV5smallACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case small",
+   "kind": "swift.type.property",
+   "sig": "static let small: SizeDependentTextVariant",
    "title": [
     "SizeDependentTextVariant",
     "small"
    ]
   },
-  "s:7SwiftUI24SizeDependentTextVariantO9automaticyA2CmF": {
+  "s:7SwiftUI24SizeDependentTextVariantV8rawValueACSi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case automatic",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "SizeDependentTextVariant",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI24SizeDependentTextVariantV9automaticACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let automatic: SizeDependentTextVariant",
    "title": [
     "SizeDependentTextVariant",
     "automatic"
@@ -88679,102 +88715,84 @@
     "AXCustomContentImportance"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct AccessibilityHeadingLevel",
+   "kind": "swift.enum",
+   "sig": "enum AccessibilityHeadingLevel",
    "title": [
     "AccessibilityHeadingLevel"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV11unspecifiedACvpZ": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO11unspecifiedyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let unspecified: AccessibilityHeadingLevel",
+   "kind": "swift.enum.case",
+   "sig": "case unspecified",
    "title": [
     "AccessibilityHeadingLevel",
     "unspecified"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV2h1ACvpZ": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO2h1yA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let h1: AccessibilityHeadingLevel",
+   "kind": "swift.enum.case",
+   "sig": "case h1",
    "title": [
     "AccessibilityHeadingLevel",
     "h1"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV2h2ACvpZ": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO2h2yA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let h2: AccessibilityHeadingLevel",
+   "kind": "swift.enum.case",
+   "sig": "case h2",
    "title": [
     "AccessibilityHeadingLevel",
     "h2"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV2h3ACvpZ": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO2h3yA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let h3: AccessibilityHeadingLevel",
+   "kind": "swift.enum.case",
+   "sig": "case h3",
    "title": [
     "AccessibilityHeadingLevel",
     "h3"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV2h4ACvpZ": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO2h4yA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let h4: AccessibilityHeadingLevel",
+   "kind": "swift.enum.case",
+   "sig": "case h4",
    "title": [
     "AccessibilityHeadingLevel",
     "h4"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV2h5ACvpZ": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO2h5yA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let h5: AccessibilityHeadingLevel",
+   "kind": "swift.enum.case",
+   "sig": "case h5",
    "title": [
     "AccessibilityHeadingLevel",
     "h5"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV2h6ACvpZ": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO2h6yA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let h6: AccessibilityHeadingLevel",
+   "kind": "swift.enum.case",
+   "sig": "case h6",
    "title": [
     "AccessibilityHeadingLevel",
     "h6"
    ]
   },
-  "s:7SwiftUI25AccessibilityHeadingLevelV8rawValueACSu_tcfc": {
+  "s:7SwiftUI25AccessibilityHeadingLevelO8rawValueACSgSu_tcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(rawValue: UInt)",
+   "sig": "init?(rawValue: UInt)",
    "title": [
     "AccessibilityHeadingLevel",
     "init(rawValue:)"
-   ]
-  },
-  "s:7SwiftUI25AccessibilityHeadingLevelV8rawValueSuvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var rawValue: UInt",
-   "title": [
-    "AccessibilityHeadingLevel",
-    "rawValue"
-   ]
-  },
-  "s:7SwiftUI25AccessibilityHeadingLevelVyACSucfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ rawValue: UInt)",
-   "title": [
-    "AccessibilityHeadingLevel",
-    "init(_:)"
    ]
   },
   "s:7SwiftUI25AccessibilityRotorContentP": {
@@ -89452,36 +89470,36 @@
     "sidebar"
    ]
   },
-  "s:7SwiftUI25PencilSqueezeGesturePhaseV": {
+  "s:7SwiftUI25PencilSqueezeGesturePhaseO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct PencilSqueezeGesturePhase",
+   "kind": "swift.enum",
+   "sig": "indirect enum PencilSqueezeGesturePhase",
    "title": [
     "PencilSqueezeGesturePhase"
    ]
   },
-  "s:7SwiftUI25PencilSqueezeGesturePhaseV5endedACvpZ": {
+  "s:7SwiftUI25PencilSqueezeGesturePhaseO5endedyAcA0cdE5ValueVcACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let ended: PencilSqueezeGesturePhase",
+   "kind": "swift.enum.case",
+   "sig": "case ended(PencilSqueezeGestureValue)",
    "title": [
     "PencilSqueezeGesturePhase",
-    "ended"
+    "ended(_:)"
    ]
   },
-  "s:7SwiftUI25PencilSqueezeGesturePhaseV6activeACvpZ": {
+  "s:7SwiftUI25PencilSqueezeGesturePhaseO6activeyAcA0cdE5ValueVcACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let active: PencilSqueezeGesturePhase",
+   "kind": "swift.enum.case",
+   "sig": "case active(PencilSqueezeGestureValue)",
    "title": [
     "PencilSqueezeGesturePhase",
-    "active"
+    "active(_:)"
    ]
   },
-  "s:7SwiftUI25PencilSqueezeGesturePhaseV6failedACvpZ": {
+  "s:7SwiftUI25PencilSqueezeGesturePhaseO6failedyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let failed: PencilSqueezeGesturePhase",
+   "kind": "swift.enum.case",
+   "sig": "case failed",
    "title": [
     "PencilSqueezeGesturePhase",
     "failed"
@@ -89522,7 +89540,7 @@
     "hash(into:)"
    ]
   },
-  "s:7SwiftUI25PencilSqueezeGestureValueV5phaseAA0cdE5PhaseVvp": {
+  "s:7SwiftUI25PencilSqueezeGestureValueV5phaseAA0cdE5PhaseOvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var phase: PencilSqueezeGesturePhase",
@@ -89538,6 +89556,15 @@
    "title": [
     "PencilSqueezeGestureValue",
     "hoverPose"
+   ]
+  },
+  "s:7SwiftUI25PencilSqueezeGestureValueVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "PencilSqueezeGestureValue",
+    "init()"
    ]
   },
   "s:7SwiftUI25PlaceholderTextShapeStyleV": {
@@ -90934,27 +90961,27 @@
     "rawValue"
    ]
   },
-  "s:7SwiftUI28AccessibilityLabeledPairRoleV": {
+  "s:7SwiftUI28AccessibilityLabeledPairRoleO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct AccessibilityLabeledPairRole",
+   "kind": "swift.enum",
+   "sig": "enum AccessibilityLabeledPairRole",
    "title": [
     "AccessibilityLabeledPairRole"
    ]
   },
-  "s:7SwiftUI28AccessibilityLabeledPairRoleV5labelACvpZ": {
+  "s:7SwiftUI28AccessibilityLabeledPairRoleO5labelyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let label: AccessibilityLabeledPairRole",
+   "kind": "swift.enum.case",
+   "sig": "case label",
    "title": [
     "AccessibilityLabeledPairRole",
     "label"
    ]
   },
-  "s:7SwiftUI28AccessibilityLabeledPairRoleV7contentACvpZ": {
+  "s:7SwiftUI28AccessibilityLabeledPairRoleO7contentyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let content: AccessibilityLabeledPairRole",
+   "kind": "swift.enum.case",
+   "sig": "case content",
    "title": [
     "AccessibilityLabeledPairRole",
     "content"
@@ -92277,36 +92304,36 @@
     "location"
    ]
   },
-  "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionV": {
+  "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct Direction",
+   "kind": "swift.enum",
+   "sig": "enum Direction",
    "title": [
     "AccessibilityZoomGestureAction",
     "Direction"
    ]
   },
-  "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionV6zoomInAEvpZ": {
+  "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO6zoomInyA2EmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let zoomIn: AccessibilityZoomGestureAction.Direction",
+   "kind": "swift.enum.case",
+   "sig": "case zoomIn",
    "title": [
     "AccessibilityZoomGestureAction",
     "Direction",
     "zoomIn"
    ]
   },
-  "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionV7zoomOutAEvpZ": {
+  "s:7SwiftUI30AccessibilityZoomGestureActionV9DirectionO7zoomOutyA2EmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let zoomOut: AccessibilityZoomGestureAction.Direction",
+   "kind": "swift.enum.case",
+   "sig": "case zoomOut",
    "title": [
     "AccessibilityZoomGestureAction",
     "Direction",
     "zoomOut"
    ]
   },
-  "s:7SwiftUI30AccessibilityZoomGestureActionV9directionAC9DirectionVvp": {
+  "s:7SwiftUI30AccessibilityZoomGestureActionV9directionAC9DirectionOvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var direction: AccessibilityZoomGestureAction.Direction",
@@ -92833,7 +92860,7 @@
     "hint"
    ]
   },
-  "s:7SwiftUI31AccessibilityAttachmentModifierV5label4hint5value10identifier8isHidden9addTraits06removeM012sortPriority7heading15textContentType15activationPoint04dragV004dropV011inputLabels06customS010actionKind12scrollAction10zoomAction11directTouch8respondsACSSSg_A3XSbSgAA0cM0VSgA0_SdSgAA0C12HeadingLevelVSgAA0c4TextsT0VSgSo7CGPointVSgAA04UnitV0VSgA13_SaySSGSgA2XS2bA2Ytcfc": {
+  "s:7SwiftUI31AccessibilityAttachmentModifierV5label4hint5value10identifier8isHidden9addTraits06removeM012sortPriority7heading15textContentType15activationPoint04dragV004dropV011inputLabels06customS010actionKind12scrollAction10zoomAction11directTouch8respondsACSSSg_A3XSbSgAA0cM0VSgA0_SdSgAA0C12HeadingLevelOSgAA0c4TextsT0VSgSo7CGPointVSgAA04UnitV0VSgA13_SaySSGSgA2XS2bA2Ytcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil, addTraits: AccessibilityTraits? = nil, removeTraits: AccessibilityTraits? = nil, sortPriority: Double? = nil, heading: AccessibilityHeadingLevel? = nil, textContentType: AccessibilityTextContentType? = nil, activationPoint: CGPoint? = nil, dragPoint: UnitPoint? = nil, dropPoint: UnitPoint? = nil, inputLabels: [String]? = nil, customContent: String? = nil, actionKind: String? = nil, scrollAction: Bool = false, zoomAction: Bool = false, directTouch: Bool? = nil, responds: Bool? = nil)",
@@ -92860,7 +92887,7 @@
     "value"
    ]
   },
-  "s:7SwiftUI31AccessibilityAttachmentModifierV7headingAA0C12HeadingLevelVSgvp": {
+  "s:7SwiftUI31AccessibilityAttachmentModifierV7headingAA0C12HeadingLevelOSgvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var heading: AccessibilityHeadingLevel?",
@@ -93105,45 +93132,27 @@
     "updateTarget(_:context:)"
    ]
   },
-  "s:7SwiftUI32AccessibilityAdjustmentDirectionV": {
+  "s:7SwiftUI32AccessibilityAdjustmentDirectionO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct AccessibilityAdjustmentDirection",
+   "kind": "swift.enum",
+   "sig": "enum AccessibilityAdjustmentDirection",
    "title": [
     "AccessibilityAdjustmentDirection"
    ]
   },
-  "s:7SwiftUI32AccessibilityAdjustmentDirectionV4hash4intoys6HasherVz_tF": {
+  "s:7SwiftUI32AccessibilityAdjustmentDirectionO9decrementyA2CmF": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "AccessibilityAdjustmentDirection",
-    "hash(into:)"
-   ]
-  },
-  "s:7SwiftUI32AccessibilityAdjustmentDirectionV9decrementACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let decrement: AccessibilityAdjustmentDirection",
+   "kind": "swift.enum.case",
+   "sig": "case decrement",
    "title": [
     "AccessibilityAdjustmentDirection",
     "decrement"
    ]
   },
-  "s:7SwiftUI32AccessibilityAdjustmentDirectionV9hashValueSivp": {
+  "s:7SwiftUI32AccessibilityAdjustmentDirectionO9incrementyA2CmF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "AccessibilityAdjustmentDirection",
-    "hashValue"
-   ]
-  },
-  "s:7SwiftUI32AccessibilityAdjustmentDirectionV9incrementACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let increment: AccessibilityAdjustmentDirection",
+   "kind": "swift.enum.case",
+   "sig": "case increment",
    "title": [
     "AccessibilityAdjustmentDirection",
     "increment"
@@ -95521,63 +95530,43 @@
     "weight(_:)"
    ]
   },
-  "s:7SwiftUI4FontV7LeadingV": {
+  "s:7SwiftUI4FontV7LeadingO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct Leading",
+   "kind": "swift.enum",
+   "sig": "enum Leading",
    "title": [
     "Font",
     "Leading"
    ]
   },
-  "s:7SwiftUI4FontV7LeadingV5looseAEvpZ": {
+  "s:7SwiftUI4FontV7LeadingO5looseyA2EmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let loose: Font.Leading",
+   "kind": "swift.enum.case",
+   "sig": "case loose",
    "title": [
     "Font",
     "Leading",
     "loose"
    ]
   },
-  "s:7SwiftUI4FontV7LeadingV5tightAEvpZ": {
+  "s:7SwiftUI4FontV7LeadingO5tightyA2EmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let tight: Font.Leading",
+   "kind": "swift.enum.case",
+   "sig": "case tight",
    "title": [
     "Font",
     "Leading",
     "tight"
    ]
   },
-  "s:7SwiftUI4FontV7LeadingV5value12CoreGraphics7CGFloatVvp": {
+  "s:7SwiftUI4FontV7LeadingO8standardyA2EmF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var value: CGFloat",
-   "title": [
-    "Font",
-    "Leading",
-    "value"
-   ]
-  },
-  "s:7SwiftUI4FontV7LeadingV8standardAEvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let standard: Font.Leading",
+   "kind": "swift.enum.case",
+   "sig": "case standard",
    "title": [
     "Font",
     "Leading",
     "standard"
-   ]
-  },
-  "s:7SwiftUI4FontV7LeadingVyAE12CoreGraphics7CGFloatVcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ value: CGFloat)",
-   "title": [
-    "Font",
-    "Leading",
-    "init(_:)"
    ]
   },
   "s:7SwiftUI4FontV7calloutACvpZ": {
@@ -95598,7 +95587,7 @@
     "caption"
    ]
   },
-  "s:7SwiftUI4FontV7leadingyA2C7LeadingVF": {
+  "s:7SwiftUI4FontV7leadingyA2C7LeadingOF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func leading(_ leading: Font.Leading) -> Font",
@@ -96720,7 +96709,7 @@
     "+(_:_:)"
    ]
   },
-  "s:7SwiftUI4TextV20accessibilityHeadingyAcA013AccessibilityE5LevelVF": {
+  "s:7SwiftUI4TextV20accessibilityHeadingyAcA013AccessibilityE5LevelOF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> Text",
@@ -97610,7 +97599,7 @@
     "monospaced(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress10characters6phases6actionQrSS_AA0eF0V6PhasesVAI6ResultVAIctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress10characters6phases6actionQrSS_AA0eF0V6PhasesVAI6ResultOAIctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onKeyPress(characters: String, phases: KeyPress.Phases = [.down, .repeat], action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
@@ -97619,7 +97608,7 @@
     "onKeyPress(characters:phases:action:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress6phases6actionQrAA0eF0V6PhasesV_AH6ResultVAHctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress6phases6actionQrAA0eF0V6PhasesV_AH6ResultOAHctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onKeyPress(phases: KeyPress.Phases, action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
@@ -97628,7 +97617,7 @@
     "onKeyPress(phases:action:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress6phases_QrAA0eF0V6PhasesV_AG6ResultVAGctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress6phases_QrAA0eF0V6PhasesV_AG6ResultOAGctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onKeyPress(phases: KeyPress.Phases, _ action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
@@ -97637,7 +97626,7 @@
     "onKeyPress(phases:_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE10onKeyPress_6actionQrAA0E10EquivalentV_AA0eF0V6ResultVAIctF": {
+  "s:7SwiftUI4ViewPAAE10onKeyPress_6actionQrAA0E10EquivalentV_AA0eF0V6ResultOAIctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onKeyPress(_ key: KeyEquivalent, action: @escaping (KeyPress) -> KeyPress.Result) -> some View\n",
@@ -98402,7 +98391,7 @@
     "onExitCommand(perform:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE13onMoveCommand7performQryAA0eF9DirectionVcSg_tF": {
+  "s:7SwiftUI4ViewPAAE13onMoveCommand7performQryAA0eF9DirectionOcSg_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onMoveCommand(perform action: ((MoveCommandDirection) -> Void)?) -> some View\n",
@@ -98843,7 +98832,7 @@
     "onDeleteCommand(perform:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE15onPencilSqueeze7performQryAA0eF12GesturePhaseVc_tF": {
+  "s:7SwiftUI4ViewPAAE15onPencilSqueeze7performQryAA0eF12GesturePhaseOc_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onPencilSqueeze(perform action: @escaping (PencilSqueezeGesturePhase) -> Void) -> some View\n",
@@ -99239,7 +99228,7 @@
     "menuBarExtraStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE17onContinuousHover15coordinateSpace7performQrAA010CoordinateH0O_yAA0F5PhaseVctF": {
+  "s:7SwiftUI4ViewPAAE17onContinuousHover15coordinateSpace7performQrAA010CoordinateH0O_yAA0F5PhaseOctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onContinuousHover(coordinateSpace: CoordinateSpace = .local, perform action: @escaping (HoverPhase) -> Void) -> some View\n",
@@ -99869,7 +99858,7 @@
     "accessibilityFocused(_:equals:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20accessibilityHeadingyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA0hE5LevelVF": {
+  "s:7SwiftUI4ViewPAAE20accessibilityHeadingyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGAA0hE5LevelOF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
@@ -100499,7 +100488,7 @@
     "accessibilityInputLabels(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE24accessibilityLabeledPair4role2id2inQrAA013AccessibilityeF4RoleV_qd__AA9NamespaceV2IDVtlF": {
+  "s:7SwiftUI4ViewPAAE24accessibilityLabeledPair4role2id2inQrAA013AccessibilityeF4RoleO_qd__AA9NamespaceV2IDVtlF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func accessibilityLabeledPair<ID>(role: AccessibilityLabeledPairRole, id: ID, in namespace: Namespace.ID) -> some View\n",
@@ -100877,7 +100866,7 @@
     "defaultWheelPickerItemHeight(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE29accessibilityAdjustableActionyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGyAA0I19AdjustmentDirectionVcF": {
+  "s:7SwiftUI4ViewPAAE29accessibilityAdjustableActionyAA15ModifiedContentVyxAA31AccessibilityAttachmentModifierVGyAA0I19AdjustmentDirectionOcF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
@@ -106771,29 +106760,29 @@
     "rawValue"
    ]
   },
-  "s:7SwiftUI8KeyPressV6ResultV": {
+  "s:7SwiftUI8KeyPressV6ResultO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct Result",
+   "kind": "swift.enum",
+   "sig": "enum Result",
    "title": [
     "KeyPress",
     "Result"
    ]
   },
-  "s:7SwiftUI8KeyPressV6ResultV7handledAEvpZ": {
+  "s:7SwiftUI8KeyPressV6ResultO7handledyA2EmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let handled: KeyPress.Result",
+   "kind": "swift.enum.case",
+   "sig": "case handled",
    "title": [
     "KeyPress",
     "Result",
     "handled"
    ]
   },
-  "s:7SwiftUI8KeyPressV6ResultV7ignoredAEvpZ": {
+  "s:7SwiftUI8KeyPressV6ResultO7ignoredyA2EmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let ignored: KeyPress.Result",
+   "kind": "swift.enum.case",
+   "sig": "case ignored",
    "title": [
     "KeyPress",
     "Result",

@@ -208,6 +208,7 @@ public struct _Mod {
     public var shapeStyleValue: Any? = nil
     public var shapeValue: Any? = nil
     public var hiddenValue: Bool = false
+    public var styleBody: ((_VNode) -> _VNode)? = nil
 }
 
 // A concrete render node produced from a View.
@@ -4365,6 +4366,9 @@ public final class _SwiftUIRenderer {
 
     private func _measureModified(_ n: _VNode, proposed: CGSize, env: _Env) -> CGSize {
         guard let m = n.mod, let child = n.children.first else { return CGSize(width: 0, height: 0) }
+        if let sb = m.styleBody {
+            return _measure(sb(child), proposed: proposed, env: env)
+        }
         var cenv = env
         switch m.name {
         case "padding", "padding.insets":
@@ -5235,6 +5239,13 @@ public final class _SwiftUIRenderer {
 
     private func _drawModified(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
         guard let m = n.mod, let child = n.children.first else { return }
+        if let sb = m.styleBody {
+            stats.styleModifiers.append(m.name + (m.args["style"] != nil ? ":" + (m.args["style"] ?? "") : ""))
+            let styled = sb(child)
+            n.childRects = [rect]
+            _draw(styled, rect: rect, env: env, ctx: ctx)
+            return
+        }
         switch m.name {
         case "padding", "padding.insets":
             let (t, l, b, r) = _modInsets(m)

@@ -61,8 +61,14 @@ extension Text.DateStyle: Codable {
 }
 
 extension TransitionPhase {
-    public var isIdentity: Bool { return rawValue == 1 }
-    public var value: Double { return Double(rawValue) / 2.0 }
+    public var isIdentity: Bool { return self == .identity }
+    public var value: Double {
+        switch self {
+        case .willAppear: return 0
+        case .identity: return 1
+        case .didDisappear: return 2
+        }
+    }
 }
 extension ScrollTransitionPhase {
     public var value: Double { return 0 }
@@ -188,9 +194,7 @@ extension AccessibilityTextContentType {
 extension AccessibilityActionCategory: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(value) }
 }
-extension AccessibilityHeadingLevel {
-    public init(_ rawValue: UInt) { self.rawValue = rawValue }
-}
+
 extension HorizontalDirection: CaseIterable {
     public static var allCases: [HorizontalDirection] { return [.leading, .trailing] }
 }

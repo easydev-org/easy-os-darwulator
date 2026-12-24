@@ -86,6 +86,7 @@ def _canon_params(d: str) -> str:
 def norm(decl: str) -> str:
     d = re.sub(r"\s+", " ", decl).strip()
     d = d.replace("final class ", "class ")
+    d = d.replace("indirect enum ", "enum ")
     d = _canon_params(d)
     # Generic parameter lists on funcs are not part of the external call shape
     # (argument labels + return kind are); drop them so `<K, V>` vs `<Key, T>`
