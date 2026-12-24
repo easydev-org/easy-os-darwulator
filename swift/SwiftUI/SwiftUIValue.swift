@@ -1381,8 +1381,13 @@ extension ShapeStyle where Self == Color {
 }
 // P27.3a: Environment / Scene / Presentation support value types & actions.
 
-public enum SymbolRenderingMode: Hashable, Sendable {
-    case monochrome, multicolor, hierarchical, palette
+public struct SymbolRenderingMode: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let monochrome = SymbolRenderingMode(rawValue: 0)
+    public static let multicolor = SymbolRenderingMode(rawValue: 1)
+    public static let hierarchical = SymbolRenderingMode(rawValue: 2)
+    public static let palette = SymbolRenderingMode(rawValue: 3)
 }
 
 public struct SymbolVariants: Hashable, Sendable {
@@ -1407,8 +1412,12 @@ public struct BackgroundProminence: Hashable, Sendable {
     public static let increased = BackgroundProminence(1)
 }
 
-public enum MenuOrder: Hashable, Sendable {
-    case automatic, fixed, priority
+public struct MenuOrder: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let automatic = MenuOrder(rawValue: 0)
+    public static let fixed = MenuOrder(rawValue: 1)
+    public static let priority = MenuOrder(rawValue: 2)
 }
 
 public struct SpringLoadingBehavior: Hashable, Sendable {
@@ -1420,8 +1429,13 @@ public struct SpringLoadingBehavior: Hashable, Sendable {
     public static let disabled = SpringLoadingBehavior(2)
 }
 
-public enum TabBarPlacement: Hashable, Sendable {
-    case automatic, sidebar, top, bottom
+public struct TabBarPlacement: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let automatic = TabBarPlacement(rawValue: 0)
+    public static let sidebar = TabBarPlacement(rawValue: 1)
+    public static let top = TabBarPlacement(rawValue: 2)
+    public static let bottom = TabBarPlacement(rawValue: 3)
 }
 
 public enum ScenePhase: Hashable, Comparable, Sendable {
@@ -1450,16 +1464,30 @@ public enum SidebarRowSize: Hashable, Sendable {
     case small, medium, large
 }
 
-public enum ScrollIndicatorVisibility: Hashable, Sendable {
-    case automatic, visible, hidden, never
+public struct ScrollIndicatorVisibility: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let automatic = ScrollIndicatorVisibility(rawValue: 0)
+    public static let visible = ScrollIndicatorVisibility(rawValue: 1)
+    public static let hidden = ScrollIndicatorVisibility(rawValue: 2)
+    public static let never = ScrollIndicatorVisibility(rawValue: 3)
 }
 
-public enum ScrollDismissesKeyboardMode: Hashable, Sendable {
-    case automatic, immediately, interactively, never
+public struct ScrollDismissesKeyboardMode: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let automatic = ScrollDismissesKeyboardMode(rawValue: 0)
+    public static let immediately = ScrollDismissesKeyboardMode(rawValue: 1)
+    public static let interactively = ScrollDismissesKeyboardMode(rawValue: 2)
+    public static let never = ScrollDismissesKeyboardMode(rawValue: 3)
 }
 
-public enum ScrollBounceBehavior: Hashable, Sendable {
-    case automatic, always, basedOnSize
+public struct ScrollBounceBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let automatic = ScrollBounceBehavior(rawValue: 0)
+    public static let always = ScrollBounceBehavior(rawValue: 1)
+    public static let basedOnSize = ScrollBounceBehavior(rawValue: 2)
 }
 
 public struct DismissSearchAction {
@@ -1492,17 +1520,22 @@ public struct ResetFocusAction {
     public func callAsFunction() async {}
 }
 
-public enum PencilPreferredAction: Hashable, Sendable {
-    case ignore, switchEraser, switchPrevious, showColorPalette, showInkAttributes, showContextualPalette, runSystemShortcut
+public struct PencilPreferredAction: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let ignore = PencilPreferredAction(rawValue: 0)
+    public static let switchEraser = PencilPreferredAction(rawValue: 1)
+    public static let switchPrevious = PencilPreferredAction(rawValue: 2)
+    public static let showColorPalette = PencilPreferredAction(rawValue: 3)
+    public static let showInkAttributes = PencilPreferredAction(rawValue: 4)
+    public static let showContextualPalette = PencilPreferredAction(rawValue: 5)
+    public static let runSystemShortcut = PencilPreferredAction(rawValue: 6)
 }
 
-public struct TextSelectionAffinity: Hashable, Sendable {
-    public init(rawValue: Int) { self.rawValue = rawValue }
-    var rawValue: Int
-    init(_ r: Int) { rawValue = r }
-    public static let automatic = TextSelectionAffinity(0)
-    public static let up = TextSelectionAffinity(1)
-    public static let down = TextSelectionAffinity(2)
+public enum TextSelectionAffinity: Hashable, Sendable {
+    case automatic
+    case upstream
+    case downstream
 }
 
 public struct ToolbarLabelStyle: Hashable, Sendable {
@@ -1965,22 +1998,24 @@ public struct Shader: Equatable, Sendable {
     public func colorEffect(_ args: [Shader.Argument]) -> Shader { return self }
 }
 extension Shader {
-    public enum Argument: Equatable, Sendable {
-        case float(Float)
-        case color(Color)
-        case image(Image)
-        case size(CGSize)
-        case point(CGPoint)
-        public static func == (a: Argument, b: Argument) -> Bool {
-            switch (a, b) {
-            case (.float(let x), .float(let y)): return x == y
-            case (.color(let x), .color(let y)): return x == y
-            case (.size(let x), .size(let y)): return x == y
-            case (.point(let x), .point(let y)): return x == y
-            case (.image, .image): return true
-            default: return false
-            }
-        }
+    public struct Argument: Equatable, Sendable {
+        public var kind: String
+        public var desc: String
+        public init(kind: String, desc: String) { self.kind = kind; self.desc = desc }
+        public static func == (a: Argument, b: Argument) -> Bool { return a.kind == b.kind && a.desc == b.desc }
+        public static var boundingRect: Shader.Argument { return Shader.Argument(kind: "boundingRect", desc: "boundingRect") }
+        public static func float<T: BinaryFloatingPoint>(_ x: T) -> Shader.Argument { return Shader.Argument(kind: "float", desc: "\(x)") }
+        public static func float2<T: BinaryFloatingPoint>(_ x: T, _ y: T) -> Shader.Argument { return Shader.Argument(kind: "float2", desc: "\(x),\(y)") }
+        public static func float2(_ point: CGPoint) -> Shader.Argument { return Shader.Argument(kind: "float2", desc: "\(point.x),\(point.y)") }
+        public static func float3<T: BinaryFloatingPoint>(_ x: T, _ y: T, _ z: T) -> Shader.Argument { return Shader.Argument(kind: "float3", desc: "\(x),\(y),\(z)") }
+        public static func float4<T: BinaryFloatingPoint>(_ x: T, _ y: T, _ z: T, _ w: T) -> Shader.Argument { return Shader.Argument(kind: "float4", desc: "\(x),\(y),\(z),\(w)") }
+        public static func floatArray(_ array: [Float]) -> Shader.Argument { return Shader.Argument(kind: "floatArray", desc: "\(array.count)") }
+        public static func color(_ color: Color) -> Shader.Argument { return Shader.Argument(kind: "color", desc: color.hexString) }
+        public static func colorArray(_ array: [Color]) -> Shader.Argument { return Shader.Argument(kind: "colorArray", desc: "\(array.count)") }
+        public static func image(_ image: Image) -> Shader.Argument { return Shader.Argument(kind: "image", desc: image.name) }
+        public static func data(_ data: Data) -> Shader.Argument { return Shader.Argument(kind: "data", desc: "\(data.count)") }
+        public static func size(_ size: CGSize) -> Shader.Argument { return Shader.Argument(kind: "size", desc: "\(size.width),\(size.height)") }
+        public static func point(_ point: CGPoint) -> Shader.Argument { return Shader.Argument(kind: "point", desc: "\(point.x),\(point.y)") }
     }
 }
 @dynamicCallable public struct ShaderFunction: Equatable, Sendable {
@@ -2017,8 +2052,32 @@ extension Image {
 extension Text {
     public enum TruncationMode: Hashable, Sendable { case head, tail, middle }
     public enum Case: Hashable, Sendable { case uppercase, lowercase }
-    public enum DateStyle: Hashable, Sendable { case date, time, relative, offset, timer }
-    public enum LineStyle: Hashable, Sendable { case single, thick, double }
+    public struct DateStyle: Hashable, Sendable, Codable {
+        var rawValue: Int
+        public init(rawValue: Int = 0) { self.rawValue = rawValue }
+        public static let date = DateStyle(rawValue: 0)
+        public static let time = DateStyle(rawValue: 1)
+        public static let relative = DateStyle(rawValue: 2)
+        public static let offset = DateStyle(rawValue: 3)
+        public static let timer = DateStyle(rawValue: 4)
+    }
+    public struct LineStyle: Hashable, Sendable {
+        public struct Pattern: Hashable, Sendable {
+            var rawValue: Int
+            public init(rawValue: Int = 0) { self.rawValue = rawValue }
+            public static let solid = Pattern(rawValue: 0)
+            public static let dot = Pattern(rawValue: 1)
+            public static let dash = Pattern(rawValue: 2)
+            public static let dashDot = Pattern(rawValue: 3)
+            public static let dashDotDot = Pattern(rawValue: 4)
+        }
+        public var pattern: Pattern
+        public var color: Color?
+        public init(pattern: Pattern = .solid, color: Color? = nil) { self.pattern = pattern; self.color = color }
+        public static let single = LineStyle()
+        public static let thick = LineStyle(pattern: .solid)
+        public static let double = LineStyle(pattern: .solid)
+    }
 }
 
 private func _swSqrt(_ x: Double) -> Double {

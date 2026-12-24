@@ -268,14 +268,16 @@ extension View {
     @_disfavoredOverload public func badge(_ count: Int) -> some View { return _ModifiedView(self, _Mod(name: "badge", args: ["n": "\(count)"])) }
 }
 extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
-    func _copy(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil) -> ModifiedContent<Content, Modifier> {
-        let old = modifier
-        var m = AccessibilityAttachmentModifier(label: old.label, hint: old.hint, value: old.value, identifier: old.identifier, isHidden: old.isHidden)
-        m.label = label ?? old.label; m.hint = hint ?? old.hint; m.value = value ?? old.value
-        m.identifier = identifier ?? old.identifier; m.isHidden = isHidden ?? old.isHidden
-        m.addTraits = old.addTraits; m.removeTraits = old.removeTraits; m.sortPriority = old.sortPriority
-        m.heading = old.heading; m.textContentType = old.textContentType; m.inputLabels = old.inputLabels
-        m.customContent = old.customContent; m.actionKind = old.actionKind
+    func _copy(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil,
+               addTraits: AccessibilityTraits? = nil, sortPriority: Double? = nil, heading: AccessibilityHeadingLevel? = nil,
+               inputLabels: [String]? = nil, actionKind: String? = nil, scrollAction: Bool = false, customContent: String? = nil) -> ModifiedContent<Content, Modifier> {
+        var m = modifier
+        m.label = label ?? m.label; m.hint = hint ?? m.hint; m.value = value ?? m.value
+        m.identifier = identifier ?? m.identifier; m.isHidden = isHidden ?? m.isHidden
+        m.addTraits = addTraits ?? m.addTraits; m.sortPriority = sortPriority ?? m.sortPriority
+        m.heading = heading ?? m.heading; m.inputLabels = inputLabels ?? m.inputLabels
+        m.actionKind = actionKind ?? m.actionKind; m.customContent = customContent ?? m.customContent
+        if scrollAction { m.scrollAction = true }
         return ModifiedContent(content: content, modifier: m)
     }
     public func accessibilityHint(_ hint: Text) -> ModifiedContent<Content, Modifier> { return _copy(hint: _textString(hint)) }

@@ -1987,9 +1987,12 @@ extension Shape {
         let kerning: CGFloat?
         let tracking: CGFloat?
         let baseline: CGFloat?
-        init(font: Font? = nil, color: Color? = nil, weight: Font.Weight? = nil, italic: Bool = false, rounded: Bool = false, kerning: CGFloat? = nil, tracking: CGFloat? = nil, baseline: CGFloat? = nil) {
+        let underline: Bool
+        let strikethrough: Bool
+        init(font: Font? = nil, color: Color? = nil, weight: Font.Weight? = nil, italic: Bool = false, rounded: Bool = false, kerning: CGFloat? = nil, tracking: CGFloat? = nil, baseline: CGFloat? = nil, underline: Bool = false, strikethrough: Bool = false) {
             self.font = font; self.color = color; self.weight = weight; self.italic = italic; self.rounded = rounded
             self.kerning = kerning; self.tracking = tracking; self.baseline = baseline
+            self.underline = underline; self.strikethrough = strikethrough
         }
     }
     public var content: String {
@@ -2075,6 +2078,34 @@ extension Shape {
             m.mod = _Mod(name: "foreground", args: ["hex": c.hexString], color: c)
             m.add(n)
             n = m
+        }
+        for mod in modifiers {
+            switch mod {
+            case .kerning(let k):
+                let m = _VNode(kind: "Modified", props: ["mod": "kerning"])
+                m.mod = _Mod(name: "kerning", args: ["v": "\(Double(k))"])
+                m.add(n); n = m
+            case .tracking(let t):
+                let m = _VNode(kind: "Modified", props: ["mod": "tracking"])
+                m.mod = _Mod(name: "tracking", args: ["v": "\(Double(t))"])
+                m.add(n); n = m
+            case .baseline(let b):
+                let m = _VNode(kind: "Modified", props: ["mod": "baselineOffset"])
+                m.mod = _Mod(name: "baselineOffset", args: ["v": "\(Double(b))"])
+                m.add(n); n = m
+            case .anyTextModifier(let tm):
+                if tm.underline {
+                    let m = _VNode(kind: "Modified", props: ["mod": "underline"])
+                    m.mod = _Mod(name: "underline", args: ["on": "1"])
+                    m.add(n); n = m
+                }
+                if tm.strikethrough {
+                    let m = _VNode(kind: "Modified", props: ["mod": "strikethrough"])
+                    m.mod = _Mod(name: "strikethrough", args: ["on": "1"])
+                    m.add(n); n = m
+                }
+            default: break
+            }
         }
         return n
     }
@@ -3560,7 +3591,7 @@ extension View {
     public func bold(_ on: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "font.weight", args: ["weight": on ? "bold" : "regular"])) }
     public func italic() -> some View { return _ModifiedView(self, _Mod(name: "italic", args: [:])) }
     public func underline(_ on: Bool = true, color: Color? = nil) -> some View { return _ModifiedView(self, _Mod(name: "underline", args: ["on": on ? "1" : "0"])) }
-    public func strikethrough(_ on: Bool = true, color: Color? = nil) -> some View { return self }
+    public func strikethrough(_ on: Bool = true, color: Color? = nil) -> some View { return _ModifiedView(self, _Mod(name: "strikethrough", args: ["on": on ? "1" : "0"])) }
     @inlinable public func cornerRadius(_ radius: CGFloat, antialiased: Bool = true) -> some View {
         return clipShape(RoundedRectangle(cornerRadius: radius), style: FillStyle(antialiased: antialiased))
     }

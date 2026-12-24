@@ -55,10 +55,7 @@ extension Text {
         self.init(verbatim: "\(timerInterval)")
     }
 }
-extension Text.DateStyle: Codable {
-    public func encode(to encoder: Encoder) throws {}
-    public init(from decoder: Decoder) throws { self = .date }
-}
+
 
 extension TransitionPhase {
     public var isIdentity: Bool { return self == .identity }
@@ -134,7 +131,17 @@ extension Shader {
     public var dithersColor: Bool { return false }
     public init(function: ShaderFunction, arguments: [Shader.Argument]) { self.name = function.name }
     public static func == (a: Shader, b: Shader) -> Bool { return a.name == b.name }
-    public enum UsageType: Hashable, Sendable { case fill, stroke, shapeStyle, colorEffect, distortionEffect, layerEffect, colorMatrix }
+    public struct UsageType: Hashable, Sendable {
+        var rawValue: Int
+        public init(rawValue: Int = 0) { self.rawValue = rawValue }
+        public static let fill = UsageType(rawValue: 0)
+        public static let stroke = UsageType(rawValue: 1)
+        public static let shapeStyle = UsageType(rawValue: 2)
+        public static let colorEffect = UsageType(rawValue: 3)
+        public static let distortionEffect = UsageType(rawValue: 4)
+        public static let layerEffect = UsageType(rawValue: 5)
+        public static let colorMatrix = UsageType(rawValue: 6)
+    }
     public func compile(as type: UsageType) async throws {}
 }
 extension Animation {
@@ -163,13 +170,6 @@ extension TableColumnCustomization {
 extension TabViewCustomization {
     public func resetVisibility() {}
     public func resetSectionOrder() {}
-}
-extension WritingToolsBehavior {
-    public static let disabled = WritingToolsBehavior.none
-    public static let `default` = WritingToolsBehavior.automatic
-}
-extension InterfaceOrientation: CaseIterable {
-    public static var allCases: [InterfaceOrientation] { return [.portrait, .landscapeLeft, .landscapeRight, .portraitUpsideDown] }
 }
 extension SquareAzimuth: CaseIterable {
     public static var allCases: [SquareAzimuth] { return [.front, .back, .left, .right, .top, .bottom] }

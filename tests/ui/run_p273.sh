@@ -33,7 +33,7 @@ types=texts=A,B
 api=texts=row1,row2
 transition=true anim=true
 a11y=labels=["lbl"] hints=["hnt"] values=["val"] ids=["aid"]
-a11y=traits=["4"] headings=["2"] prio=[4.0] inputs=["one"] actions=["accessibilityCustomContent", "accessibilityAction"]
+a11y=traits=["4"] headings=["2"] prio=[4.0] inputs=["one"] actions=["accessibilityAction", "accessibilityCustomContent"]
 focus=["focusEffectDisabled", "focusable"] scroll=["scrollClipDisabled", "scrollIndicators", "scrollTargetBehavior"] pres=["presentationDetents"] search=q toolbar=0
 styles=["badge", "controlSize", "buttonStyle:BorderedProminentButtonStyle", "toolbarBackground", "searchable"]
 styles2=["controlSize", "buttonStyle:BorderedProminentButtonStyle", "labelStyle:TitleAndIconLabelStyle", "toggleStyle:SwitchToggleStyle", "progressViewStyle:LinearProgressViewStyle", "textFieldStyle:RoundedBorderTextFieldStyle", "pickerStyle:SegmentedPickerStyle"] texts=Go,L,T
@@ -44,6 +44,9 @@ side=ringPixels=true disabledAlpha=true
 anim=phase=1 phases=[0, 1] kf=2 vals=["0.0", "1.0"]
 anim=texts=phase,p1,kf,k,K1,k2
 cfg=texts=LC,Name,Ada,GAUGE,G,CG,c1,c2,c1,c2,DG,Det,Det styles=["labeledContentStyle:MyLC", "gaugeStyle:MyGauge", "controlGroupStyle:MyCG", "disclosureGroupStyle:MyDG"]
+enumcheck=true true true false true
+enumcheck2=orient=4 menu=true sym=true win=true wl=true
+enumcheck3=true true true true true
 P273_TEST_DONE
 EXP
 )"

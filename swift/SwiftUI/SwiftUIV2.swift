@@ -208,7 +208,7 @@ extension View {
     public func contextMenu<I, M: View>(forSelectionType itemType: I.Type = Int.self, @ViewBuilder menu: @escaping (Set<I>) -> M, primaryAction: ((Set<I>) -> Void)? = nil) -> some View {
         return self
     }
-    public func popover<Content: View>(isPresented: Binding<Bool>, attachmentAnchor: Int = 0, arrowEdge: Edge = .top, @ViewBuilder content: @escaping () -> Content) -> some View {
+    @_disfavoredOverload public func popover<Content: View>(isPresented: Binding<Bool>, attachmentAnchor: Int = 0, arrowEdge: Edge = .top, @ViewBuilder content: @escaping () -> Content) -> some View {
         let n = _renderAny(content())
         return _PopoverView(content: self, isPresented: isPresented, popoverContent: content)
     }
@@ -224,10 +224,10 @@ extension View {
     }
     public func toolbar(removing defaultItemKind: Int) -> some View { return self }
     public func toolbarBackground<S: ShapeStyle>(_ style: S, for bars: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "toolbarBackground")) }
-    public func searchable(text: Binding<String>, placement: Int = 0, prompt: String? = nil) -> some View {
+    @_disfavoredOverload public func searchable(text: Binding<String>, placement: Int = 0, prompt: String? = nil) -> some View {
         return _ModifiedView(self, _Mod(name: "searchable", args: ["text": text.wrappedValue, "prompt": prompt ?? "Search"]))
     }
-    public func searchable(text: Binding<String>, isPresented: Binding<Bool>, placement: Int = 0, prompt: String? = nil) -> some View {
+    @_disfavoredOverload public func searchable(text: Binding<String>, isPresented: Binding<Bool>, placement: Int = 0, prompt: String? = nil) -> some View {
         return searchable(text: text, placement: placement, prompt: prompt)
     }
     public func refreshable(action: @escaping @Sendable () async -> Void) -> some View {

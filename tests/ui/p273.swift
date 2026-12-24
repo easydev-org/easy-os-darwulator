@@ -296,6 +296,11 @@ struct Main {
         let r10 = _SwiftUIRenderer(width: 200, height: 160)
         _ = r10.render(LabeledContentProbe())
         print("cfg=texts=\(r10.stats.texts.joined(separator: ",")) styles=\(r10.stats.styleModifiers)")
+        // 10) Apple-kind-aligned enums / structs (P27.3v).
+        let phase = ScrollTransitionPhase.topLeading
+        print("enumcheck=\(ScrollBounceBehavior.basedOnSize == .basedOnSize) \(TextSelectionAffinity.downstream == .downstream) \(TouchBarItemPresence.required("x") == .required("x")) \(phase.isIdentity) \(ScrollTransitionPhase.identity.isIdentity)")
+        print("enumcheck2=orient=\(InterfaceOrientation.allCases.count) menu=\(MenuOrder.fixed == .fixed) sym=\(SymbolRenderingMode.palette == .palette) win=\(WindowLevel.floating == .floating) wl=\(WindowLevel.automatic == .normal)")
+        print("enumcheck3=\(WritingToolsBehavior.disabled == .disabled) \(ScrollIndicatorVisibility.hidden == .hidden) \(Shader.Argument.float(1.5) == Shader.Argument.float(1.5)) \(Text.LineStyle.single == Text.LineStyle(pattern: .solid)) \(Text.DateStyle.timer == .timer)")
         print("P273_TEST_DONE")
     }
 }

@@ -63785,177 +63785,186 @@
     "init(_:content:)"
    ]
   },
-  "s:7SwiftUI11WindowLevelO": {
+  "s:7SwiftUI11WindowLevelV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum WindowLevel",
+   "kind": "swift.struct",
+   "sig": "struct WindowLevel",
    "title": [
     "WindowLevel"
    ]
   },
-  "s:7SwiftUI11WindowLevelO10modalPanelyA2CmF": {
+  "s:7SwiftUI11WindowLevelV10modalPanelACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case modalPanel",
+   "kind": "swift.type.property",
+   "sig": "static let modalPanel: WindowLevel",
    "title": [
     "WindowLevel",
     "modalPanel"
    ]
   },
-  "s:7SwiftUI11WindowLevelO11desktopIconyA2CmF": {
+  "s:7SwiftUI11WindowLevelV11desktopIconACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case desktopIcon",
+   "kind": "swift.type.property",
+   "sig": "static let desktopIcon: WindowLevel",
    "title": [
     "WindowLevel",
     "desktopIcon"
    ]
   },
-  "s:7SwiftUI11WindowLevelO11screenSaveryA2CmF": {
+  "s:7SwiftUI11WindowLevelV11screenSaverACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case screenSaver",
+   "kind": "swift.type.property",
+   "sig": "static let screenSaver: WindowLevel",
    "title": [
     "WindowLevel",
     "screenSaver"
    ]
   },
-  "s:7SwiftUI11WindowLevelO11tornOffMenuyA2CmF": {
+  "s:7SwiftUI11WindowLevelV11tornOffMenuACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case tornOffMenu",
+   "kind": "swift.type.property",
+   "sig": "static let tornOffMenu: WindowLevel",
    "title": [
     "WindowLevel",
     "tornOffMenu"
    ]
   },
-  "s:7SwiftUI11WindowLevelO14floatingExtrasyA2CmF": {
+  "s:7SwiftUI11WindowLevelV14floatingExtrasACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case floatingExtras",
+   "kind": "swift.type.property",
+   "sig": "static let floatingExtras: WindowLevel",
    "title": [
     "WindowLevel",
     "floatingExtras"
    ]
   },
-  "s:7SwiftUI11WindowLevelO17assistiveTechHighyA2CmF": {
+  "s:7SwiftUI11WindowLevelV17assistiveTechHighACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case assistiveTechHigh",
+   "kind": "swift.type.property",
+   "sig": "static let assistiveTechHigh: WindowLevel",
    "title": [
     "WindowLevel",
     "assistiveTechHigh"
    ]
   },
-  "s:7SwiftUI11WindowLevelO4dockyA2CmF": {
+  "s:7SwiftUI11WindowLevelV4dockACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case dock",
+   "kind": "swift.type.property",
+   "sig": "static let dock: WindowLevel",
    "title": [
     "WindowLevel",
     "dock"
    ]
   },
-  "s:7SwiftUI11WindowLevelO6cursoryA2CmF": {
+  "s:7SwiftUI11WindowLevelV6cursorACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case cursor",
+   "kind": "swift.type.property",
+   "sig": "static let cursor: WindowLevel",
    "title": [
     "WindowLevel",
     "cursor"
    ]
   },
-  "s:7SwiftUI11WindowLevelO6normalyA2CmF": {
+  "s:7SwiftUI11WindowLevelV6normalACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case normal",
+   "kind": "swift.type.property",
+   "sig": "static let normal: WindowLevel",
    "title": [
     "WindowLevel",
     "normal"
    ]
   },
-  "s:7SwiftUI11WindowLevelO6statusyA2CmF": {
+  "s:7SwiftUI11WindowLevelV6statusACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case status",
+   "kind": "swift.type.property",
+   "sig": "static let status: WindowLevel",
    "title": [
     "WindowLevel",
     "status"
    ]
   },
-  "s:7SwiftUI11WindowLevelO7desktopyA2CmF": {
+  "s:7SwiftUI11WindowLevelV7desktopACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case desktop",
+   "kind": "swift.type.property",
+   "sig": "static let desktop: WindowLevel",
    "title": [
     "WindowLevel",
     "desktop"
    ]
   },
-  "s:7SwiftUI11WindowLevelO7helpTagyA2CmF": {
+  "s:7SwiftUI11WindowLevelV7helpTagACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case helpTag",
+   "kind": "swift.type.property",
+   "sig": "static let helpTag: WindowLevel",
    "title": [
     "WindowLevel",
     "helpTag"
    ]
   },
-  "s:7SwiftUI11WindowLevelO7overlayyA2CmF": {
+  "s:7SwiftUI11WindowLevelV7overlayACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case overlay",
+   "kind": "swift.type.property",
+   "sig": "static let overlay: WindowLevel",
    "title": [
     "WindowLevel",
     "overlay"
    ]
   },
-  "s:7SwiftUI11WindowLevelO7submenuyA2CmF": {
+  "s:7SwiftUI11WindowLevelV7submenuACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case submenu",
+   "kind": "swift.type.property",
+   "sig": "static let submenu: WindowLevel",
    "title": [
     "WindowLevel",
     "submenu"
    ]
   },
-  "s:7SwiftUI11WindowLevelO7toolTipyA2CmF": {
+  "s:7SwiftUI11WindowLevelV7toolTipACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case toolTip",
+   "kind": "swift.type.property",
+   "sig": "static let toolTip: WindowLevel",
    "title": [
     "WindowLevel",
     "toolTip"
    ]
   },
-  "s:7SwiftUI11WindowLevelO8criticalyA2CmF": {
+  "s:7SwiftUI11WindowLevelV8criticalACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case critical",
+   "kind": "swift.type.property",
+   "sig": "static let critical: WindowLevel",
    "title": [
     "WindowLevel",
     "critical"
    ]
   },
-  "s:7SwiftUI11WindowLevelO8floatingyA2CmF": {
+  "s:7SwiftUI11WindowLevelV8floatingACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case floating",
+   "kind": "swift.type.property",
+   "sig": "static let floating: WindowLevel",
    "title": [
     "WindowLevel",
     "floating"
    ]
   },
-  "s:7SwiftUI11WindowLevelO8mainMenuyA2CmF": {
+  "s:7SwiftUI11WindowLevelV8mainMenuACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case mainMenu",
+   "kind": "swift.type.property",
+   "sig": "static let mainMenu: WindowLevel",
    "title": [
     "WindowLevel",
     "mainMenu"
    ]
   },
-  "s:7SwiftUI11WindowLevelO9automaticACvpZ": {
+  "s:7SwiftUI11WindowLevelV8rawValueACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "WindowLevel",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI11WindowLevelV9automaticACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static let automatic: WindowLevel",
@@ -63964,10 +63973,10 @@
     "automatic"
    ]
   },
-  "s:7SwiftUI11WindowLevelO9popUpMenuyA2CmF": {
+  "s:7SwiftUI11WindowLevelV9popUpMenuACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case popUpMenu",
+   "kind": "swift.type.property",
+   "sig": "static let popUpMenu: WindowLevel",
    "title": [
     "WindowLevel",
     "popUpMenu"
@@ -67493,7 +67502,7 @@
     "subscript(dynamicMember:)"
    ]
   },
-  "s:7SwiftUI13ShaderLibraryV15dynamicallyCall13withArgumentsAA0C0VSayAG8ArgumentOG_tF": {
+  "s:7SwiftUI13ShaderLibraryV15dynamicallyCall13withArgumentsAA0C0VSayAG8ArgumentVG_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func dynamicallyCall(withArguments args: [Shader.Argument]) -> Shader",
@@ -67858,7 +67867,7 @@
     "indices"
    ]
   },
-  "s:7SwiftUI13TextSelectionV8affinityAA0cD8AffinityVvp": {
+  "s:7SwiftUI13TextSelectionV8affinityAA0cD8AffinityOvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var affinity: TextSelectionAffinity { get }",
@@ -69908,7 +69917,7 @@
     "ShaderFunction"
    ]
   },
-  "s:7SwiftUI14ShaderFunctionV15dynamicallyCall13withArgumentsAA0C0VSayAG8ArgumentOG_tF": {
+  "s:7SwiftUI14ShaderFunctionV15dynamicallyCall13withArgumentsAA0C0VSayAG8ArgumentVG_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func dynamicallyCall(withArguments args: [Shader.Argument]) -> Shader",
@@ -69917,7 +69926,7 @@
     "dynamicallyCall(withArguments:)"
    ]
   },
-  "s:7SwiftUI14ShaderFunctionV15dynamicallyCall20withKeywordArgumentsAA0C0Vs13KeyValuePairsVySSAG8ArgumentOG_tF": {
+  "s:7SwiftUI14ShaderFunctionV15dynamicallyCall20withKeywordArgumentsAA0C0Vs13KeyValuePairsVySSAG8ArgumentVG_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func dynamicallyCall(withKeywordArguments args: KeyValuePairs<String, Shader.Argument>) -> Shader",
@@ -70692,6 +70701,59 @@
     "init()"
    ]
   },
+  "s:7SwiftUI15CollectionOfOneV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CollectionOfOne<Element>",
+   "title": [
+    "CollectionOfOne"
+   ]
+  },
+  "s:7SwiftUI15CollectionOfOneV10startIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var startIndex: Int { get }",
+   "title": [
+    "CollectionOfOne",
+    "startIndex"
+   ]
+  },
+  "s:7SwiftUI15CollectionOfOneV7elementxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var element: Element",
+   "title": [
+    "CollectionOfOne",
+    "element"
+   ]
+  },
+  "s:7SwiftUI15CollectionOfOneV8endIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var endIndex: Int { get }",
+   "title": [
+    "CollectionOfOne",
+    "endIndex"
+   ]
+  },
+  "s:7SwiftUI15CollectionOfOneVyACyxGxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ element: Element)",
+   "title": [
+    "CollectionOfOne",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI15CollectionOfOneVyxSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(i: Int) -> Element { get }",
+   "title": [
+    "CollectionOfOne",
+    "subscript(_:)"
+   ]
+  },
   "s:7SwiftUI15CommandsBuilderV": {
    "access": "public",
    "kind": "swift.struct",
@@ -70955,6 +71017,32 @@
    "title": [
     "DatePickerStyle",
     "graphical"
+   ]
+  },
+  "s:7SwiftUI15DefaultTabLabelV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct DefaultTabLabel",
+   "title": [
+    "DefaultTabLabel"
+   ]
+  },
+  "s:7SwiftUI15DefaultTabLabelV4bodyQrvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: some View { get }",
+   "title": [
+    "DefaultTabLabel",
+    "body"
+   ]
+  },
+  "s:7SwiftUI15DefaultTabLabelVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "DefaultTabLabel",
+    "init()"
    ]
   },
   "s:7SwiftUI15DisclosureGroupV": {
@@ -72980,6 +73068,15 @@
     "modifier"
    ]
   },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE019accessibilityCustomD0__10importanceACyxAEGAA0eiD3KeyV_AA4TextVSgAJ10ImportanceVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityCustomContent(_ key: AccessibilityCustomContentKey, _ value: Text?, importance: AXCustomContentImportance = .default) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityCustomContent(_:_:importance:)"
+   ]
+  },
   "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE17accessibilityHintyACyxAEGAA18LocalizedStringKeyVF": {
    "access": "public",
    "kind": "swift.method",
@@ -73034,6 +73131,33 @@
     "accessibilityValue(_:)"
    ]
   },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityAction5named_ACyxAEGAA18LocalizedStringKeyV_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAction(named nameKey: LocalizedStringKey, _ handler: @escaping () -> Void) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityAction(named:_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityAction5named_ACyxAEGAA4TextV_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAction(named name: Text, _ handler: @escaping () -> Void) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityAction(named:_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityActionyACyxAEGAA0eI4KindV_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAction(_ kind: AccessibilityActionKind, _ handler: @escaping () -> Void) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityAction(_:_:)"
+   ]
+  },
   "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE19accessibilityHiddenyACyxAEGSbF": {
    "access": "public",
    "kind": "swift.method",
@@ -73043,6 +73167,24 @@
     "accessibilityHidden(_:)"
    ]
   },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE20accessibilityHeadingyACyxAEGAA0eI5LevelOF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityHeading(_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE22accessibilityAddTraitsyACyxAEGAA0eJ0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityAddTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityAddTraits(_:)"
+   ]
+  },
   "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE23accessibilityIdentifieryACyxAEGSSF": {
    "access": "public",
    "kind": "swift.method",
@@ -73050,6 +73192,33 @@
    "title": [
     "ModifiedContent",
     "accessibilityIdentifier(_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE24accessibilityInputLabelsyACyxAEGSayAA4TextVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityInputLabels(_ labels: [Text]) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityInputLabels(_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE25accessibilityScrollActionyACyxAEGyAA4EdgeOcF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityScrollAction(_ handler: @escaping (Edge) -> Void) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilityScrollAction(_:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE25accessibilitySortPriorityyACyxAEGSdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilitySortPriority(_ priority: Double) -> ModifiedContent<Content, Modifier>",
+   "title": [
+    "ModifiedContent",
+    "accessibilitySortPriority(_:)"
    ]
   },
   "s:7SwiftUI15ModifiedContentVA2A4ViewRzAA0E8ModifierR_rlE4bodys5NeverOvp": {
@@ -73574,43 +73743,53 @@
     "start"
    ]
   },
-  "s:7SwiftUI15SensoryFeedbackV6WeightO": {
+  "s:7SwiftUI15SensoryFeedbackV6WeightV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum Weight",
+   "kind": "swift.struct",
+   "sig": "struct Weight",
    "title": [
     "SensoryFeedback",
     "Weight"
    ]
   },
-  "s:7SwiftUI15SensoryFeedbackV6WeightO5heavyyA2EmF": {
+  "s:7SwiftUI15SensoryFeedbackV6WeightV5heavyAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case heavy",
+   "kind": "swift.type.property",
+   "sig": "static let heavy: SensoryFeedback.Weight",
    "title": [
     "SensoryFeedback",
     "Weight",
     "heavy"
    ]
   },
-  "s:7SwiftUI15SensoryFeedbackV6WeightO5lightyA2EmF": {
+  "s:7SwiftUI15SensoryFeedbackV6WeightV5lightAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case light",
+   "kind": "swift.type.property",
+   "sig": "static let light: SensoryFeedback.Weight",
    "title": [
     "SensoryFeedback",
     "Weight",
     "light"
    ]
   },
-  "s:7SwiftUI15SensoryFeedbackV6WeightO6mediumyA2EmF": {
+  "s:7SwiftUI15SensoryFeedbackV6WeightV6mediumAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case medium",
+   "kind": "swift.type.property",
+   "sig": "static let medium: SensoryFeedback.Weight",
    "title": [
     "SensoryFeedback",
     "Weight",
     "medium"
+   ]
+  },
+  "s:7SwiftUI15SensoryFeedbackV6WeightV8rawValueAESi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "SensoryFeedback",
+    "Weight",
+    "init(rawValue:)"
    ]
   },
   "s:7SwiftUI15SensoryFeedbackV6impact6weight9intensityACSd_SdtFZ": {
@@ -73800,15 +73979,15 @@
     "style"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO": {
+  "s:7SwiftUI15TabBarPlacementV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum TabBarPlacement",
+   "kind": "swift.struct",
+   "sig": "struct TabBarPlacement",
    "title": [
     "TabBarPlacement"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO03topD0ACvpZ": {
+  "s:7SwiftUI15TabBarPlacementV03topD0ACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static let topBar: TabBarPlacement",
@@ -73817,7 +73996,7 @@
     "topBar"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO06bottomD0ACvpZ": {
+  "s:7SwiftUI15TabBarPlacementV06bottomD0ACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static let bottomBar: TabBarPlacement",
@@ -73826,7 +74005,7 @@
     "bottomBar"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO13pageIndicatorACvpZ": {
+  "s:7SwiftUI15TabBarPlacementV13pageIndicatorACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static let pageIndicator: TabBarPlacement",
@@ -73835,34 +74014,34 @@
     "pageIndicator"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO3topyA2CmF": {
+  "s:7SwiftUI15TabBarPlacementV3topACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case top",
+   "kind": "swift.type.property",
+   "sig": "static let top: TabBarPlacement",
    "title": [
     "TabBarPlacement",
     "top"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO6bottomyA2CmF": {
+  "s:7SwiftUI15TabBarPlacementV6bottomACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case bottom",
+   "kind": "swift.type.property",
+   "sig": "static let bottom: TabBarPlacement",
    "title": [
     "TabBarPlacement",
     "bottom"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO7sidebaryA2CmF": {
+  "s:7SwiftUI15TabBarPlacementV7sidebarACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case sidebar",
+   "kind": "swift.type.property",
+   "sig": "static let sidebar: TabBarPlacement",
    "title": [
     "TabBarPlacement",
     "sidebar"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO8ornamentACvpZ": {
+  "s:7SwiftUI15TabBarPlacementV8ornamentACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static let ornament: TabBarPlacement",
@@ -73871,10 +74050,19 @@
     "ornament"
    ]
   },
-  "s:7SwiftUI15TabBarPlacementO9automaticyA2CmF": {
+  "s:7SwiftUI15TabBarPlacementV8rawValueACSi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case automatic",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "TabBarPlacement",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI15TabBarPlacementV9automaticACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let automatic: TabBarPlacement",
    "title": [
     "TabBarPlacement",
     "automatic"
@@ -77029,7 +77217,7 @@
     "layoutDirection"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV15tabBarPlacementAA03TabfG0OSgvp": {
+  "s:7SwiftUI17EnvironmentValuesV15tabBarPlacementAA03TabfG0VSgvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var tabBarPlacement: TabBarPlacement?",
@@ -77182,7 +77370,7 @@
     "horizontalSizeClass"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV19symbolRenderingModeAA06SymbolfG0OSgvp": {
+  "s:7SwiftUI17EnvironmentValuesV19symbolRenderingModeAA06SymbolfG0VSgvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var symbolRenderingMode: SymbolRenderingMode?",
@@ -77263,7 +77451,7 @@
     "springLoadingBehavior"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV21textSelectionAffinityAA04TextfG0Vvp": {
+  "s:7SwiftUI17EnvironmentValuesV21textSelectionAffinityAA04TextfG0Ovp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var textSelectionAffinity: TextSelectionAffinity",
@@ -77371,7 +77559,7 @@
     "isUserAuthenticationEnabled"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV27scrollDismissesKeyboardModeAA06ScrollfgH0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV27scrollDismissesKeyboardModeAA06ScrollfgH0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var scrollDismissesKeyboardMode: ScrollDismissesKeyboardMode",
@@ -77389,7 +77577,7 @@
     "defaultWheelPickerItemHeight"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV28preferredPencilSqueezeActionAA0f9PreferredH0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV28preferredPencilSqueezeActionAA0f9PreferredH0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var preferredPencilSqueezeAction: PencilPreferredAction",
@@ -77398,7 +77586,7 @@
     "preferredPencilSqueezeAction"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV28verticalScrollBounceBehaviorAA0fgH0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV28verticalScrollBounceBehaviorAA0fgH0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var verticalScrollBounceBehavior: ScrollBounceBehavior",
@@ -77434,7 +77622,7 @@
     "accessibilityDimFlashingLights"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV30horizontalScrollBounceBehaviorAA0fgH0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV30horizontalScrollBounceBehaviorAA0fgH0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var horizontalScrollBounceBehavior: ScrollBounceBehavior",
@@ -77443,7 +77631,7 @@
     "horizontalScrollBounceBehavior"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV30preferredPencilDoubleTapActionAA0f9PreferredI0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV30preferredPencilDoubleTapActionAA0f9PreferredI0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var preferredPencilDoubleTapAction: PencilPreferredAction",
@@ -77497,7 +77685,7 @@
     "contentTransitionAddsDrawingGroup"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV33verticalScrollIndicatorVisibilityAA0fgH0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV33verticalScrollIndicatorVisibilityAA0fgH0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var verticalScrollIndicatorVisibility: ScrollIndicatorVisibility",
@@ -77515,7 +77703,7 @@
     "accessibilityAssistiveAccessEnabled"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV35horizontalScrollIndicatorVisibilityAA0fgH0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV35horizontalScrollIndicatorVisibilityAA0fgH0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var horizontalScrollIndicatorVisibility: ScrollIndicatorVisibility",
@@ -77659,7 +77847,7 @@
     "lineLimit"
    ]
   },
-  "s:7SwiftUI17EnvironmentValuesV9menuOrderAA04MenuF0Ovp": {
+  "s:7SwiftUI17EnvironmentValuesV9menuOrderAA04MenuF0Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var menuOrder: MenuOrder",
@@ -79216,7 +79404,7 @@
     "appendInterpolation(accessibilityName:)"
    ]
   },
-  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0_5styley10Foundation4DateV_AA4TextV0J5StyleOtF": {
+  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0_5styley10Foundation4DateV_AA4TextV0J5StyleVtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func appendInterpolation(_ date: Date, style: Text.DateStyle)",
@@ -81978,48 +82166,57 @@
     "init()"
    ]
   },
-  "s:7SwiftUI19SymbolRenderingModeO": {
+  "s:7SwiftUI19SymbolRenderingModeV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum SymbolRenderingMode",
+   "kind": "swift.struct",
+   "sig": "struct SymbolRenderingMode",
    "title": [
     "SymbolRenderingMode"
    ]
   },
-  "s:7SwiftUI19SymbolRenderingModeO10monochromeyA2CmF": {
+  "s:7SwiftUI19SymbolRenderingModeV10monochromeACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case monochrome",
+   "kind": "swift.type.property",
+   "sig": "static let monochrome: SymbolRenderingMode",
    "title": [
     "SymbolRenderingMode",
     "monochrome"
    ]
   },
-  "s:7SwiftUI19SymbolRenderingModeO10multicoloryA2CmF": {
+  "s:7SwiftUI19SymbolRenderingModeV10multicolorACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case multicolor",
+   "kind": "swift.type.property",
+   "sig": "static let multicolor: SymbolRenderingMode",
    "title": [
     "SymbolRenderingMode",
     "multicolor"
    ]
   },
-  "s:7SwiftUI19SymbolRenderingModeO12hierarchicalyA2CmF": {
+  "s:7SwiftUI19SymbolRenderingModeV12hierarchicalACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case hierarchical",
+   "kind": "swift.type.property",
+   "sig": "static let hierarchical: SymbolRenderingMode",
    "title": [
     "SymbolRenderingMode",
     "hierarchical"
    ]
   },
-  "s:7SwiftUI19SymbolRenderingModeO7paletteyA2CmF": {
+  "s:7SwiftUI19SymbolRenderingModeV7paletteACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case palette",
+   "kind": "swift.type.property",
+   "sig": "static let palette: SymbolRenderingMode",
    "title": [
     "SymbolRenderingMode",
     "palette"
+   ]
+  },
+  "s:7SwiftUI19SymbolRenderingModeV8rawValueACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "SymbolRenderingMode",
+    "init(rawValue:)"
    ]
   },
   "s:7SwiftUI19TitleBarWindowStyleV": {
@@ -82546,66 +82743,84 @@
     "init()"
    ]
   },
-  "s:7SwiftUI20InterfaceOrientationO": {
+  "s:7SwiftUI20InterfaceOrientationV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum InterfaceOrientation",
+   "kind": "swift.struct",
+   "sig": "struct InterfaceOrientation",
    "title": [
     "InterfaceOrientation"
    ]
   },
-  "s:7SwiftUI20InterfaceOrientationO13landscapeLeftyA2CmF": {
+  "s:7SwiftUI20InterfaceOrientationV13landscapeLeftACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case landscapeLeft",
+   "kind": "swift.type.property",
+   "sig": "static let landscapeLeft: InterfaceOrientation",
    "title": [
     "InterfaceOrientation",
     "landscapeLeft"
    ]
   },
-  "s:7SwiftUI20InterfaceOrientationO14landscapeRightyA2CmF": {
+  "s:7SwiftUI20InterfaceOrientationV14landscapeRightACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case landscapeRight",
+   "kind": "swift.type.property",
+   "sig": "static let landscapeRight: InterfaceOrientation",
    "title": [
     "InterfaceOrientation",
     "landscapeRight"
    ]
   },
-  "s:7SwiftUI20InterfaceOrientationO18portraitUpsideDownyA2CmF": {
+  "s:7SwiftUI20InterfaceOrientationV18portraitUpsideDownACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case portraitUpsideDown",
+   "kind": "swift.type.property",
+   "sig": "static let portraitUpsideDown: InterfaceOrientation",
    "title": [
     "InterfaceOrientation",
     "portraitUpsideDown"
    ]
   },
-  "s:7SwiftUI20InterfaceOrientationO2idSivp": {
+  "s:7SwiftUI20InterfaceOrientationV2idSSvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var id: Int { get }",
+   "sig": "var id: String { get }",
    "title": [
     "InterfaceOrientation",
     "id"
    ]
   },
-  "s:7SwiftUI20InterfaceOrientationO8allCasesSayACGvpZ": {
+  "s:7SwiftUI20InterfaceOrientationV8allCasesSayACGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
-   "sig": "static var allCases: [InterfaceOrientation] { get }",
+   "sig": "static let allCases: [InterfaceOrientation]",
    "title": [
     "InterfaceOrientation",
     "allCases"
    ]
   },
-  "s:7SwiftUI20InterfaceOrientationO8portraityA2CmF": {
+  "s:7SwiftUI20InterfaceOrientationV8portraitACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case portrait",
+   "kind": "swift.type.property",
+   "sig": "static let portrait: InterfaceOrientation",
    "title": [
     "InterfaceOrientation",
     "portrait"
+   ]
+  },
+  "s:7SwiftUI20InterfaceOrientationV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String = \"portrait\")",
+   "title": [
+    "InterfaceOrientation",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI20InterfaceOrientationV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "InterfaceOrientation",
+    "rawValue"
    ]
   },
   "s:7SwiftUI20KeyframeTrackContentP": {
@@ -83022,36 +83237,45 @@
     "init(topLeft:topRight:bottomRight:bottomLeft:)"
    ]
   },
-  "s:7SwiftUI20ScrollBounceBehaviorO": {
+  "s:7SwiftUI20ScrollBounceBehaviorV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum ScrollBounceBehavior",
+   "kind": "swift.struct",
+   "sig": "struct ScrollBounceBehavior",
    "title": [
     "ScrollBounceBehavior"
    ]
   },
-  "s:7SwiftUI20ScrollBounceBehaviorO11basedOnSizeyA2CmF": {
+  "s:7SwiftUI20ScrollBounceBehaviorV11basedOnSizeACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case basedOnSize",
+   "kind": "swift.type.property",
+   "sig": "static let basedOnSize: ScrollBounceBehavior",
    "title": [
     "ScrollBounceBehavior",
     "basedOnSize"
    ]
   },
-  "s:7SwiftUI20ScrollBounceBehaviorO6alwaysyA2CmF": {
+  "s:7SwiftUI20ScrollBounceBehaviorV6alwaysACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case always",
+   "kind": "swift.type.property",
+   "sig": "static let always: ScrollBounceBehavior",
    "title": [
     "ScrollBounceBehavior",
     "always"
    ]
   },
-  "s:7SwiftUI20ScrollBounceBehaviorO9automaticyA2CmF": {
+  "s:7SwiftUI20ScrollBounceBehaviorV8rawValueACSi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case automatic",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "ScrollBounceBehavior",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI20ScrollBounceBehaviorV9automaticACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let automatic: ScrollBounceBehavior",
    "title": [
     "ScrollBounceBehavior",
     "automatic"
@@ -83665,39 +83889,39 @@
     "init()"
    ]
   },
-  "s:7SwiftUI20TouchBarItemPresenceV": {
+  "s:7SwiftUI20TouchBarItemPresenceO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct TouchBarItemPresence",
+   "kind": "swift.enum",
+   "sig": "enum TouchBarItemPresence",
    "title": [
     "TouchBarItemPresence"
    ]
   },
-  "s:7SwiftUI20TouchBarItemPresenceV7defaultACvpZ": {
+  "s:7SwiftUI20TouchBarItemPresenceO7defaultyACSScACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let `default`: TouchBarItemPresence",
+   "kind": "swift.enum.case",
+   "sig": "case `default`(String)",
    "title": [
     "TouchBarItemPresence",
-    "default"
+    "default(_:)"
    ]
   },
-  "s:7SwiftUI20TouchBarItemPresenceV8optionalACvpZ": {
+  "s:7SwiftUI20TouchBarItemPresenceO8optionalyACSScACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let optional: TouchBarItemPresence",
+   "kind": "swift.enum.case",
+   "sig": "case optional(String)",
    "title": [
     "TouchBarItemPresence",
-    "optional"
+    "optional(_:)"
    ]
   },
-  "s:7SwiftUI20TouchBarItemPresenceV8requiredACvpZ": {
+  "s:7SwiftUI20TouchBarItemPresenceO8requiredyACSScACmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let required: TouchBarItemPresence",
+   "kind": "swift.enum.case",
+   "sig": "case required(String)",
    "title": [
     "TouchBarItemPresence",
-    "required"
+    "required(_:)"
    ]
   },
   "s:7SwiftUI20TransitionPropertiesV": {
@@ -83726,51 +83950,33 @@
     "hasMotion"
    ]
   },
-  "s:7SwiftUI20WritingToolsBehaviorO": {
+  "s:7SwiftUI20WritingToolsBehaviorV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum WritingToolsBehavior",
+   "kind": "swift.struct",
+   "sig": "struct WritingToolsBehavior",
    "title": [
     "WritingToolsBehavior"
    ]
   },
-  "s:7SwiftUI20WritingToolsBehaviorO4noneyA2CmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case none",
-   "title": [
-    "WritingToolsBehavior",
-    "none"
-   ]
-  },
-  "s:7SwiftUI20WritingToolsBehaviorO7defaultACvpZ": {
+  "s:7SwiftUI20WritingToolsBehaviorV7limitedACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
-   "sig": "static let `default`: WritingToolsBehavior",
-   "title": [
-    "WritingToolsBehavior",
-    "default"
-   ]
-  },
-  "s:7SwiftUI20WritingToolsBehaviorO7limitedyA2CmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case limited",
+   "sig": "static let limited: WritingToolsBehavior",
    "title": [
     "WritingToolsBehavior",
     "limited"
    ]
   },
-  "s:7SwiftUI20WritingToolsBehaviorO8completeyA2CmF": {
+  "s:7SwiftUI20WritingToolsBehaviorV8completeACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case complete",
+   "kind": "swift.type.property",
+   "sig": "static let complete: WritingToolsBehavior",
    "title": [
     "WritingToolsBehavior",
     "complete"
    ]
   },
-  "s:7SwiftUI20WritingToolsBehaviorO8disabledACvpZ": {
+  "s:7SwiftUI20WritingToolsBehaviorV8disabledACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static let disabled: WritingToolsBehavior",
@@ -83779,10 +83985,19 @@
     "disabled"
    ]
   },
-  "s:7SwiftUI20WritingToolsBehaviorO9automaticyA2CmF": {
+  "s:7SwiftUI20WritingToolsBehaviorV8rawValueACSi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case automatic",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "WritingToolsBehavior",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI20WritingToolsBehaviorV9automaticACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let automatic: WritingToolsBehavior",
    "title": [
     "WritingToolsBehavior",
     "automatic"
@@ -84065,6 +84280,32 @@
     "printItem"
    ]
   },
+  "s:7SwiftUI21DefaultShareLinkLabelV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct DefaultShareLinkLabel",
+   "title": [
+    "DefaultShareLinkLabel"
+   ]
+  },
+  "s:7SwiftUI21DefaultShareLinkLabelV4bodyQrvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: some View { get }",
+   "title": [
+    "DefaultShareLinkLabel",
+    "body"
+   ]
+  },
+  "s:7SwiftUI21DefaultShareLinkLabelVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "DefaultShareLinkLabel",
+    "init()"
+   ]
+  },
   "s:7SwiftUI21DefaultTextFieldStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -84264,75 +84505,84 @@
     "init()"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO": {
+  "s:7SwiftUI21PencilPreferredActionV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum PencilPreferredAction",
+   "kind": "swift.struct",
+   "sig": "struct PencilPreferredAction",
    "title": [
     "PencilPreferredAction"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO12switchEraseryA2CmF": {
+  "s:7SwiftUI21PencilPreferredActionV12switchEraserACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case switchEraser",
+   "kind": "swift.type.property",
+   "sig": "static let switchEraser: PencilPreferredAction",
    "title": [
     "PencilPreferredAction",
     "switchEraser"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO14switchPreviousyA2CmF": {
+  "s:7SwiftUI21PencilPreferredActionV14switchPreviousACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case switchPrevious",
+   "kind": "swift.type.property",
+   "sig": "static let switchPrevious: PencilPreferredAction",
    "title": [
     "PencilPreferredAction",
     "switchPrevious"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO16showColorPaletteyA2CmF": {
+  "s:7SwiftUI21PencilPreferredActionV16showColorPaletteACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case showColorPalette",
+   "kind": "swift.type.property",
+   "sig": "static let showColorPalette: PencilPreferredAction",
    "title": [
     "PencilPreferredAction",
     "showColorPalette"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO17runSystemShortcutyA2CmF": {
+  "s:7SwiftUI21PencilPreferredActionV17runSystemShortcutACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case runSystemShortcut",
+   "kind": "swift.type.property",
+   "sig": "static let runSystemShortcut: PencilPreferredAction",
    "title": [
     "PencilPreferredAction",
     "runSystemShortcut"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO17showInkAttributesyA2CmF": {
+  "s:7SwiftUI21PencilPreferredActionV17showInkAttributesACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case showInkAttributes",
+   "kind": "swift.type.property",
+   "sig": "static let showInkAttributes: PencilPreferredAction",
    "title": [
     "PencilPreferredAction",
     "showInkAttributes"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO21showContextualPaletteyA2CmF": {
+  "s:7SwiftUI21PencilPreferredActionV21showContextualPaletteACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case showContextualPalette",
+   "kind": "swift.type.property",
+   "sig": "static let showContextualPalette: PencilPreferredAction",
    "title": [
     "PencilPreferredAction",
     "showContextualPalette"
    ]
   },
-  "s:7SwiftUI21PencilPreferredActionO6ignoreyA2CmF": {
+  "s:7SwiftUI21PencilPreferredActionV6ignoreACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case ignore",
+   "kind": "swift.type.property",
+   "sig": "static let ignore: PencilPreferredAction",
    "title": [
     "PencilPreferredAction",
     "ignore"
+   ]
+  },
+  "s:7SwiftUI21PencilPreferredActionV8rawValueACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "PencilPreferredAction",
+    "init(rawValue:)"
    ]
   },
   "s:7SwiftUI21PinnedScrollableViewsV": {
@@ -84494,15 +84744,15 @@
     "snapshot(contentType:)"
    ]
   },
-  "s:7SwiftUI21ScrollTransitionPhaseV": {
+  "s:7SwiftUI21ScrollTransitionPhaseO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct ScrollTransitionPhase",
+   "kind": "swift.enum",
+   "sig": "enum ScrollTransitionPhase",
    "title": [
     "ScrollTransitionPhase"
    ]
   },
-  "s:7SwiftUI21ScrollTransitionPhaseV10isIdentitySbvp": {
+  "s:7SwiftUI21ScrollTransitionPhaseO10isIdentitySbvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var isIdentity: Bool { get }",
@@ -84511,25 +84761,25 @@
     "isIdentity"
    ]
   },
-  "s:7SwiftUI21ScrollTransitionPhaseV10topLeadingACvpZ": {
+  "s:7SwiftUI21ScrollTransitionPhaseO10topLeadingyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let topLeading: ScrollTransitionPhase",
+   "kind": "swift.enum.case",
+   "sig": "case topLeading",
    "title": [
     "ScrollTransitionPhase",
     "topLeading"
    ]
   },
-  "s:7SwiftUI21ScrollTransitionPhaseV14bottomTrailingACvpZ": {
+  "s:7SwiftUI21ScrollTransitionPhaseO14bottomTrailingyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let bottomTrailing: ScrollTransitionPhase",
+   "kind": "swift.enum.case",
+   "sig": "case bottomTrailing",
    "title": [
     "ScrollTransitionPhase",
     "bottomTrailing"
    ]
   },
-  "s:7SwiftUI21ScrollTransitionPhaseV5valueSdvp": {
+  "s:7SwiftUI21ScrollTransitionPhaseO5valueSdvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var value: Double { get }",
@@ -84538,10 +84788,10 @@
     "value"
    ]
   },
-  "s:7SwiftUI21ScrollTransitionPhaseV8identityACvpZ": {
+  "s:7SwiftUI21ScrollTransitionPhaseO8identityyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let identity: ScrollTransitionPhase",
+   "kind": "swift.enum.case",
+   "sig": "case identity",
    "title": [
     "ScrollTransitionPhase",
     "identity"
@@ -84626,54 +84876,36 @@
     "automatic"
    ]
   },
-  "s:7SwiftUI21TextSelectionAffinityV": {
+  "s:7SwiftUI21TextSelectionAffinityO": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct TextSelectionAffinity",
+   "kind": "swift.enum",
+   "sig": "enum TextSelectionAffinity",
    "title": [
     "TextSelectionAffinity"
    ]
   },
-  "s:7SwiftUI21TextSelectionAffinityV2upACvpZ": {
+  "s:7SwiftUI21TextSelectionAffinityO10downstreamyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let up: TextSelectionAffinity",
+   "kind": "swift.enum.case",
+   "sig": "case downstream",
    "title": [
     "TextSelectionAffinity",
-    "up"
+    "downstream"
    ]
   },
-  "s:7SwiftUI21TextSelectionAffinityV4downACvpZ": {
+  "s:7SwiftUI21TextSelectionAffinityO8upstreamyA2CmF": {
    "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let down: TextSelectionAffinity",
+   "kind": "swift.enum.case",
+   "sig": "case upstream",
    "title": [
     "TextSelectionAffinity",
-    "down"
+    "upstream"
    ]
   },
-  "s:7SwiftUI21TextSelectionAffinityV4hash4intoys6HasherVz_tF": {
+  "s:7SwiftUI21TextSelectionAffinityO9automaticyA2CmF": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "TextSelectionAffinity",
-    "hash(into:)"
-   ]
-  },
-  "s:7SwiftUI21TextSelectionAffinityV8rawValueACSi_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: Int)",
-   "title": [
-    "TextSelectionAffinity",
-    "init(rawValue:)"
-   ]
-  },
-  "s:7SwiftUI21TextSelectionAffinityV9automaticACvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static let automatic: TextSelectionAffinity",
+   "kind": "swift.enum.case",
+   "sig": "case automatic",
    "title": [
     "TextSelectionAffinity",
     "automatic"
@@ -89832,45 +90064,54 @@
     "init()"
    ]
   },
-  "s:7SwiftUI25ScrollIndicatorVisibilityO": {
+  "s:7SwiftUI25ScrollIndicatorVisibilityV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum ScrollIndicatorVisibility",
+   "kind": "swift.struct",
+   "sig": "struct ScrollIndicatorVisibility",
    "title": [
     "ScrollIndicatorVisibility"
    ]
   },
-  "s:7SwiftUI25ScrollIndicatorVisibilityO5neveryA2CmF": {
+  "s:7SwiftUI25ScrollIndicatorVisibilityV5neverACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case never",
+   "kind": "swift.type.property",
+   "sig": "static let never: ScrollIndicatorVisibility",
    "title": [
     "ScrollIndicatorVisibility",
     "never"
    ]
   },
-  "s:7SwiftUI25ScrollIndicatorVisibilityO6hiddenyA2CmF": {
+  "s:7SwiftUI25ScrollIndicatorVisibilityV6hiddenACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case hidden",
+   "kind": "swift.type.property",
+   "sig": "static let hidden: ScrollIndicatorVisibility",
    "title": [
     "ScrollIndicatorVisibility",
     "hidden"
    ]
   },
-  "s:7SwiftUI25ScrollIndicatorVisibilityO7visibleyA2CmF": {
+  "s:7SwiftUI25ScrollIndicatorVisibilityV7visibleACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case visible",
+   "kind": "swift.type.property",
+   "sig": "static let visible: ScrollIndicatorVisibility",
    "title": [
     "ScrollIndicatorVisibility",
     "visible"
    ]
   },
-  "s:7SwiftUI25ScrollIndicatorVisibilityO9automaticyA2CmF": {
+  "s:7SwiftUI25ScrollIndicatorVisibilityV8rawValueACSi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case automatic",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "ScrollIndicatorVisibility",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI25ScrollIndicatorVisibilityV9automaticACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let automatic: ScrollIndicatorVisibility",
    "title": [
     "ScrollIndicatorVisibility",
     "automatic"
@@ -90893,45 +91134,54 @@
     "init()"
    ]
   },
-  "s:7SwiftUI27ScrollDismissesKeyboardModeO": {
+  "s:7SwiftUI27ScrollDismissesKeyboardModeV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum ScrollDismissesKeyboardMode",
+   "kind": "swift.struct",
+   "sig": "struct ScrollDismissesKeyboardMode",
    "title": [
     "ScrollDismissesKeyboardMode"
    ]
   },
-  "s:7SwiftUI27ScrollDismissesKeyboardModeO11immediatelyyA2CmF": {
+  "s:7SwiftUI27ScrollDismissesKeyboardModeV11immediatelyACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case immediately",
+   "kind": "swift.type.property",
+   "sig": "static let immediately: ScrollDismissesKeyboardMode",
    "title": [
     "ScrollDismissesKeyboardMode",
     "immediately"
    ]
   },
-  "s:7SwiftUI27ScrollDismissesKeyboardModeO13interactivelyyA2CmF": {
+  "s:7SwiftUI27ScrollDismissesKeyboardModeV13interactivelyACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case interactively",
+   "kind": "swift.type.property",
+   "sig": "static let interactively: ScrollDismissesKeyboardMode",
    "title": [
     "ScrollDismissesKeyboardMode",
     "interactively"
    ]
   },
-  "s:7SwiftUI27ScrollDismissesKeyboardModeO5neveryA2CmF": {
+  "s:7SwiftUI27ScrollDismissesKeyboardModeV5neverACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case never",
+   "kind": "swift.type.property",
+   "sig": "static let never: ScrollDismissesKeyboardMode",
    "title": [
     "ScrollDismissesKeyboardMode",
     "never"
    ]
   },
-  "s:7SwiftUI27ScrollDismissesKeyboardModeO9automaticyA2CmF": {
+  "s:7SwiftUI27ScrollDismissesKeyboardModeV8rawValueACSi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case automatic",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "ScrollDismissesKeyboardMode",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI27ScrollDismissesKeyboardModeV9automaticACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let automatic: ScrollDismissesKeyboardMode",
    "title": [
     "ScrollDismissesKeyboardMode",
     "automatic"
@@ -96777,6 +97027,15 @@
     "fontWeight(_:)"
    ]
   },
+  "s:7SwiftUI4TextV13strikethrough_5colorACSb_AA5ColorVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func strikethrough(_ active: Bool = true, color: Color? = nil) -> Text",
+   "title": [
+    "Text",
+    "strikethrough(_:color:)"
+   ]
+  },
   "s:7SwiftUI4TextV13timerInterval9pauseTime10countsDown10showsHoursACSNy10Foundation4DateVG_AJSgS2btcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -97157,6 +97416,15 @@
     "descent"
    ]
   },
+  "s:7SwiftUI4TextV7kerningyAC12CoreGraphics7CGFloatVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func kerning(_ kerning: CGFloat) -> Text",
+   "title": [
+    "Text",
+    "kerning(_:)"
+   ]
+  },
   "s:7SwiftUI4TextV8ModifierO": {
    "access": "public",
    "kind": "swift.enum",
@@ -97265,6 +97533,15 @@
     "advanced"
    ]
   },
+  "s:7SwiftUI4TextV8trackingyAC12CoreGraphics7CGFloatVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tracking(_ tracking: CGFloat) -> Text",
+   "title": [
+    "Text",
+    "tracking(_:)"
+   ]
+  },
   "s:7SwiftUI4TextV8verbatimACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -97274,26 +97551,26 @@
     "init(verbatim:)"
    ]
   },
-  "s:7SwiftUI4TextV9DateStyleO": {
+  "s:7SwiftUI4TextV9DateStyleV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum DateStyle",
+   "kind": "swift.struct",
+   "sig": "struct DateStyle",
    "title": [
     "Text",
     "DateStyle"
    ]
   },
-  "s:7SwiftUI4TextV9DateStyleO4dateyA2EmF": {
+  "s:7SwiftUI4TextV9DateStyleV4dateAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case date",
+   "kind": "swift.type.property",
+   "sig": "static let date: Text.DateStyle",
    "title": [
     "Text",
     "DateStyle",
     "date"
    ]
   },
-  "s:7SwiftUI4TextV9DateStyleO4fromAEs7Decoder_p_tKcfc": {
+  "s:7SwiftUI4TextV9DateStyleV4fromAEs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(from decoder: any Decoder) throws",
@@ -97303,93 +97580,199 @@
     "init(from:)"
    ]
   },
-  "s:7SwiftUI4TextV9DateStyleO4timeyA2EmF": {
+  "s:7SwiftUI4TextV9DateStyleV4timeAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case time",
+   "kind": "swift.type.property",
+   "sig": "static let time: Text.DateStyle",
    "title": [
     "Text",
     "DateStyle",
     "time"
    ]
   },
-  "s:7SwiftUI4TextV9DateStyleO5timeryA2EmF": {
+  "s:7SwiftUI4TextV9DateStyleV5timerAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case timer",
+   "kind": "swift.type.property",
+   "sig": "static let timer: Text.DateStyle",
    "title": [
     "Text",
     "DateStyle",
     "timer"
    ]
   },
-  "s:7SwiftUI4TextV9DateStyleO6encode2toys7Encoder_p_tKF": {
+  "s:7SwiftUI4TextV9DateStyleV6offsetAEvpZ": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func encode(to encoder: any Encoder) throws",
-   "title": [
-    "Text",
-    "DateStyle",
-    "encode(to:)"
-   ]
-  },
-  "s:7SwiftUI4TextV9DateStyleO6offsetyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case offset",
+   "kind": "swift.type.property",
+   "sig": "static let offset: Text.DateStyle",
    "title": [
     "Text",
     "DateStyle",
     "offset"
    ]
   },
-  "s:7SwiftUI4TextV9DateStyleO8relativeyA2EmF": {
+  "s:7SwiftUI4TextV9DateStyleV8rawValueAESi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case relative",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "Text",
+    "DateStyle",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI4TextV9DateStyleV8relativeAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let relative: Text.DateStyle",
    "title": [
     "Text",
     "DateStyle",
     "relative"
    ]
   },
-  "s:7SwiftUI4TextV9LineStyleO": {
+  "s:7SwiftUI4TextV9LineStyleV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum LineStyle",
+   "kind": "swift.struct",
+   "sig": "struct LineStyle",
    "title": [
     "Text",
     "LineStyle"
    ]
   },
-  "s:7SwiftUI4TextV9LineStyleO5thickyA2EmF": {
+  "s:7SwiftUI4TextV9LineStyleV5colorAA5ColorVSgvp": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case thick",
+   "kind": "swift.property",
+   "sig": "var color: Color?",
+   "title": [
+    "Text",
+    "LineStyle",
+    "color"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV5thickAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let thick: Text.LineStyle",
    "title": [
     "Text",
     "LineStyle",
     "thick"
    ]
   },
-  "s:7SwiftUI4TextV9LineStyleO6doubleyA2EmF": {
+  "s:7SwiftUI4TextV9LineStyleV6doubleAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case double",
+   "kind": "swift.type.property",
+   "sig": "static let double: Text.LineStyle",
    "title": [
     "Text",
     "LineStyle",
     "double"
    ]
   },
-  "s:7SwiftUI4TextV9LineStyleO6singleyA2EmF": {
+  "s:7SwiftUI4TextV9LineStyleV6singleAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case single",
+   "kind": "swift.type.property",
+   "sig": "static let single: Text.LineStyle",
    "title": [
     "Text",
     "LineStyle",
     "single"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7PatternV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Pattern",
+   "title": [
+    "Text",
+    "LineStyle",
+    "Pattern"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7PatternV07dashDotH0AGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dashDotDot: Text.LineStyle.Pattern",
+   "title": [
+    "Text",
+    "LineStyle",
+    "Pattern",
+    "dashDotDot"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7PatternV3dotAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dot: Text.LineStyle.Pattern",
+   "title": [
+    "Text",
+    "LineStyle",
+    "Pattern",
+    "dot"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7PatternV4dashAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dash: Text.LineStyle.Pattern",
+   "title": [
+    "Text",
+    "LineStyle",
+    "Pattern",
+    "dash"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7PatternV5solidAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let solid: Text.LineStyle.Pattern",
+   "title": [
+    "Text",
+    "LineStyle",
+    "Pattern",
+    "solid"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7PatternV7dashDotAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let dashDot: Text.LineStyle.Pattern",
+   "title": [
+    "Text",
+    "LineStyle",
+    "Pattern",
+    "dashDot"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7PatternV8rawValueAGSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "Text",
+    "LineStyle",
+    "Pattern",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7pattern5colorA2E7PatternV_AA5ColorVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil)",
+   "title": [
+    "Text",
+    "LineStyle",
+    "init(pattern:color:)"
+   ]
+  },
+  "s:7SwiftUI4TextV9LineStyleV7patternAE7PatternVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pattern: Text.LineStyle.Pattern",
+   "title": [
+    "Text",
+    "LineStyle",
+    "pattern"
    ]
   },
   "s:7SwiftUI4TextV9textScale_9isEnabledA2C0E0V_SbtF": {
@@ -97401,7 +97784,16 @@
     "textScale(_:isEnabled:)"
    ]
   },
-  "s:7SwiftUI4TextV_5styleAC10Foundation4DateV_AC0F5StyleOtcfc": {
+  "s:7SwiftUI4TextV9underline_5colorACSb_AA5ColorVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func underline(_ active: Bool = true, color: Color? = nil) -> Text",
+   "title": [
+    "Text",
+    "underline(_:color:)"
+   ]
+  },
+  "s:7SwiftUI4TextV_5styleAC10Foundation4DateV_AC0F5StyleVtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ date: Date, style: Text.DateStyle)",
@@ -97724,6 +98116,15 @@
     "fontWeight(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10gaugeStyleyQrqd__AA05GaugeE0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func gaugeStyle<S>(_ style: S) -> some View where S : GaugeStyle\n",
+   "title": [
+    "View",
+    "gaugeStyle(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10gaugeStyleyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -97731,6 +98132,15 @@
    "title": [
     "View",
     "gaugeStyle(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10imageScaleyQrAA5ImageV0E0OF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func imageScale(_ scale: Image.Scale) -> some View\n",
+   "title": [
+    "View",
+    "imageScale(_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE10imageScaleyQrSiF": {
@@ -97805,6 +98215,15 @@
     "onKeyPress(_:action:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10onKeyPress_6actionQrAA0E10EquivalentV_AA0eF0V6ResultOyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onKeyPress(_ key: KeyEquivalent, action: @escaping () -> KeyPress.Result) -> some View\n",
+   "title": [
+    "View",
+    "onKeyPress(_:action:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10preference3key5valueQrqd__m_5ValueQyd__tAA13PreferenceKeyRd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -97823,6 +98242,15 @@
     "saturation(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE10searchable4text11isPresented9placement6promptQrAA7BindingVySSG_AJySbGAA20SearchFieldPlacementVAA4TextVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func searchable(text: Binding<String>, isPresented: Binding<Bool>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View\n",
+   "title": [
+    "View",
+    "searchable(text:isPresented:placement:prompt:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE10searchable4text11isPresented9placement6promptQrAA7BindingVySSG_AJySbGSiSSSgtF": {
    "access": "public",
    "kind": "swift.method",
@@ -97830,6 +98258,24 @@
    "title": [
     "View",
     "searchable(text:isPresented:placement:prompt:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10searchable4text9placement6promptQrAA7BindingVySSG_AA20SearchFieldPlacementVAA18LocalizedStringKeyVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: LocalizedStringKey) -> some View\n",
+   "title": [
+    "View",
+    "searchable(text:placement:prompt:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE10searchable4text9placement6promptQrAA7BindingVySSG_AA20SearchFieldPlacementVAA4TextVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View\n",
+   "title": [
+    "View",
+    "searchable(text:placement:prompt:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE10searchable4text9placement6promptQrAA7BindingVySSG_SiSSSgtF": {
@@ -98129,6 +98575,15 @@
     "scaledToFit()"
    ]
   },
+  "s:7SwiftUI4ViewPAAE11submitLabelyQrAA06SubmitE0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func submitLabel(_ label: SubmitLabel) -> some View\n",
+   "title": [
+    "View",
+    "submitLabel(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE11submitLabelyQrSiF": {
    "access": "public",
    "kind": "swift.method",
@@ -98226,6 +98681,15 @@
    "title": [
     "View",
     "defaultFocus(_:_:priority:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE12drawingGroup6opaque9colorModeQrSb_AA014ColorRenderingH0OtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawingGroup(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear) -> some View\n",
+   "title": [
+    "View",
+    "drawingGroup(opaque:colorMode:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE12drawingGroup6opaque9colorModeQrSb_SitF": {
@@ -98885,6 +99349,15 @@
     "coordinateSpace(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE15datePickerStyleyQrqd__AA04DateeF0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func datePickerStyle<S>(_ style: S) -> some View where S : DatePickerStyle\n",
+   "title": [
+    "View",
+    "datePickerStyle(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE15datePickerStyleyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -99146,6 +99619,15 @@
     "hoverEffectGroup(id:in:behavior:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE16keyboardShortcut_9modifiersQrAA13KeyEquivalentV_AA14EventModifiersVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func keyboardShortcut(_ key: KeyEquivalent, modifiers: EventModifiers = .command) -> some View\n",
+   "title": [
+    "View",
+    "keyboardShortcut(_:modifiers:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE16keyboardShortcut_9modifiersQrSS_SitF": {
    "access": "public",
    "kind": "swift.method",
@@ -99263,7 +99745,7 @@
     "rotation3DEffect(_:axis:anchor:anchorZ:perspective:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE16scrollIndicators_4axesQrAA25ScrollIndicatorVisibilityO_AA4AxisO3SetVtF": {
+  "s:7SwiftUI4ViewPAAE16scrollIndicators_4axesQrAA25ScrollIndicatorVisibilityV_AA4AxisO3SetVtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func scrollIndicators(_ visibility: ScrollIndicatorVisibility, axes: Axis.Set = [.vertical, .horizontal]) -> some View\n",
@@ -99272,7 +99754,7 @@
     "scrollIndicators(_:axes:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE16scrollTransition_4axis10transitionQrAA06ScrollE13ConfigurationV_AA4AxisOSgqd__AA17EmptyVisualEffectV_AA0hE5PhaseVtYbctAA0lM0Rd__lF": {
+  "s:7SwiftUI4ViewPAAE16scrollTransition_4axis10transitionQrAA06ScrollE13ConfigurationV_AA4AxisOSgqd__AA17EmptyVisualEffectV_AA0hE5PhaseOtYbctAA0lM0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func scrollTransition(_ configuration: ScrollTransitionConfiguration = .identity, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View\n",
@@ -99342,6 +99824,15 @@
    "title": [
     "View",
     "contentTransition(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE17controlGroupStyleyQrqd__AA07ControleF0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func controlGroupStyle<S>(_ style: S) -> some View where S : ControlGroupStyle\n",
+   "title": [
+    "View",
+    "controlGroupStyle(_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE17controlGroupStyleyQrqd__lF": {
@@ -99452,6 +99943,24 @@
     "selectionDisabled(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE17toolbarBackground_3forQrAA10VisibilityO_AA16ToolbarPlacementVdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toolbarBackground(_ visibility: Visibility, for bars: ToolbarPlacement...) -> some View\n",
+   "title": [
+    "View",
+    "toolbarBackground(_:for:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE17toolbarBackground_3forQrqd___AA16ToolbarPlacementVdtAA10ShapeStyleRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toolbarBackground<S>(_ style: S, for bars: ToolbarPlacement...) -> some View where S : ShapeStyle\n",
+   "title": [
+    "View",
+    "toolbarBackground(_:for:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE17toolbarBackground_3forQrqd___SitAA10ShapeStyleRd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -99560,6 +100069,15 @@
     "accessibilityValue(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actions7messageQrAA18LocalizedStringKeyV_AA7BindingVySbGAA0I0Oqd__yXEqd_0_yXEtAaBRd__AaBRd_0_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func confirmationDialog<A, M>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> M) -> some View where A : View, M : View\n",
+   "title": [
+    "View",
+    "confirmationDialog(_:isPresented:titleVisibility:actions:message:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actions7messageQrSS_AA7BindingVySbGSiqd__yXEqd_0_yXEtAaBRd__AaBRd_0_r0_lF": {
    "access": "public",
    "kind": "swift.method",
@@ -99567,6 +100085,15 @@
    "title": [
     "View",
     "confirmationDialog(_:isPresented:titleVisibility:actions:message:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actionsQrAA18LocalizedStringKeyV_AA7BindingVySbGAA0I0Oqd__yXEtAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func confirmationDialog<A>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ViewBuilder actions: () -> A) -> some View where A : View\n",
+   "title": [
+    "View",
+    "confirmationDialog(_:isPresented:titleVisibility:actions:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE18confirmationDialog_11isPresented15titleVisibility7actionsQrSS_AA7BindingVySbGSiqd__yXEtAaBRd__lF": {
@@ -99666,6 +100193,15 @@
    "title": [
     "View",
     "onLongPressGesture(minimumDuration:maximumDistance:perform:onPressingChanged:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE18onLongPressGesture15minimumDuration15maximumDistance8pressing7performQrSd_12CoreGraphics7CGFloatVySbcSgyyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, pressing: ((Bool) -> Void)?, perform action: @escaping () -> Void) -> some View\n",
+   "title": [
+    "View",
+    "onLongPressGesture(minimumDuration:maximumDistance:pressing:perform:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE18onLongTouchGesture15minimumDuration7perform0D15TouchingChangedQrSd_yycySbcSgtF": {
@@ -99884,6 +100420,15 @@
     "hoverEffectDisabled(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE19labeledContentStyleyQrqd__AA07LabeledeF0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func labeledContentStyle<S>(_ style: S) -> some View where S : LabeledContentStyle\n",
+   "title": [
+    "View",
+    "labeledContentStyle(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE19labeledContentStyleyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -100082,6 +100627,15 @@
     "digitalCrownRotation(_:from:through:by:sensitivity:isContinuous:isHapticFeedbackEnabled:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE20disclosureGroupStyleyQrqd__AA010DisclosureeF0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func disclosureGroupStyle<S>(_ style: S) -> some View where S : DisclosureGroupStyle\n",
+   "title": [
+    "View",
+    "disclosureGroupStyle(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE20disclosureGroupStyleyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -100199,7 +100753,7 @@
     "presentedWindowStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20scrollBounceBehavior_4axesQrAA06ScrolleF0O_AA4AxisO3SetVtF": {
+  "s:7SwiftUI4ViewPAAE20scrollBounceBehavior_4axesQrAA06ScrolleF0V_AA4AxisO3SetVtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func scrollBounceBehavior(_ behavior: ScrollBounceBehavior, axes: Axis.Set = [.vertical]) -> some View\n",
@@ -100244,7 +100798,7 @@
     "textInputSuggestions(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20touchBarItemPresenceyQrAA05TouchefG0VF": {
+  "s:7SwiftUI4ViewPAAE20touchBarItemPresenceyQrAA05TouchefG0OF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func touchBarItemPresence(_ presence: TouchBarItemPresence) -> some View\n",
@@ -100280,7 +100834,7 @@
     "windowResizeBehavior(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20writingToolsBehavioryQrAA07WritingeF0OF": {
+  "s:7SwiftUI4ViewPAAE20writingToolsBehavioryQrAA07WritingeF0VF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func writingToolsBehavior(_ behavior: WritingToolsBehavior) -> some View\n",
@@ -100379,7 +100933,7 @@
     "springLoadingBehavior(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE21textSelectionAffinityyQrAA04TexteF0VF": {
+  "s:7SwiftUI4ViewPAAE21textSelectionAffinityyQrAA04TexteF0OF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func textSelectionAffinity(_ affinity: TextSelectionAffinity) -> some View\n",
@@ -100523,6 +101077,15 @@
     "paletteSelectionEffect(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE22presentationBackgroundyQrqd__AA10ShapeStyleRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func presentationBackground<S>(_ style: S) -> some View where S : ShapeStyle\n",
+   "title": [
+    "View",
+    "presentationBackground(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE22presentationBackgroundyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -100613,7 +101176,7 @@
     "scrollContentBackground(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE23scrollDismissesKeyboardyQrAA06ScrolleF4ModeOF": {
+  "s:7SwiftUI4ViewPAAE23scrollDismissesKeyboardyQrAA06ScrolleF4ModeVF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func scrollDismissesKeyboard(_ mode: ScrollDismissesKeyboardMode) -> some View\n",
@@ -100973,7 +101536,7 @@
     "presentedWindowToolbarStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE27previewInterfaceOrientationyQrAA0eF0OF": {
+  "s:7SwiftUI4ViewPAAE27previewInterfaceOrientationyQrAA0eF0VF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func previewInterfaceOrientation(_ value: InterfaceOrientation) -> some View\n",
@@ -101306,6 +101869,15 @@
     "tint(_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE5alert_11isPresented7actions7messageQrAA18LocalizedStringKeyV_AA7BindingVySbGqd__yXEAA4TextVyXEtAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func alert<A>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> Text) -> some View where A : View\n",
+   "title": [
+    "View",
+    "alert(_:isPresented:actions:message:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE5alert_11isPresented7actions7messageQrSS_AA7BindingVySbGqd__yXEAA4TextVyXEtAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -101313,6 +101885,15 @@
    "title": [
     "View",
     "alert(_:isPresented:actions:message:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE5alert_11isPresented7actionsQrAA18LocalizedStringKeyV_AA7BindingVySbGqd__yXEtAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func alert(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, @ViewBuilder actions: () -> some View) -> some View\n",
+   "title": [
+    "View",
+    "alert(_:isPresented:actions:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE5alert_11isPresented7actionsQrSS_AA7BindingVySbGqd__yXEtAaBRd__lF": {
@@ -101432,6 +102013,15 @@
     "border(_:width:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE6border_5widthQrqd___12CoreGraphics7CGFloatVtAA10ShapeStyleRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func border<S>(_ style: S, width: CGFloat = 1) -> some View where S : ShapeStyle\n",
+   "title": [
+    "View",
+    "border(_:width:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE6border_5widthQrqd___12CoreGraphics7CGFloatVtAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -101531,6 +102121,15 @@
     "focused(_:onFocusChange:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7focusedyQrAA10FocusStateV7BindingVySb_GF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func focused(_ binding: FocusState<Bool>.Binding) -> some View\n",
+   "title": [
+    "View",
+    "focused(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7gestureyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -101565,6 +102164,15 @@
    "title": [
     "View",
     "opacity(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7overlay9alignment7contentQrAA9AlignmentV_qd__yctAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func overlay<Overlay>(alignment: Alignment = .center, @ViewBuilder content: @escaping () -> Overlay) -> some View where Overlay : View\n",
+   "title": [
+    "View",
+    "overlay(alignment:content:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE7overlay9alignment_QrAA9AlignmentV_qd__yXEtAaBRd__lF": {
@@ -101639,6 +102247,15 @@
     "padding(_:_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE7popover11isPresented16attachmentAnchor9arrowEdge7contentQrAA7BindingVySbG_AA017PopoverAttachmentH0OAA0J0Oqd__yctAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func popover<Content>(isPresented: Binding<Bool>, attachmentAnchor: PopoverAttachmentAnchor = .rect(Anchor<CGRect>.Source(CGRect.zero)), arrowEdge: Edge = .top, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View\n",
+   "title": [
+    "View",
+    "popover(isPresented:attachmentAnchor:arrowEdge:content:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE7popover11isPresented16attachmentAnchor9arrowEdge7contentQrAA7BindingVySbG_SiAA0J0Oqd__yctAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -101655,6 +102272,15 @@
    "title": [
     "View",
     "tabItem(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7toolbar7contentQrqd__yXE_tAA14ToolbarContentRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func toolbar<Content>(content: () -> Content) -> some View where Content : ToolbarContent\n",
+   "title": [
+    "View",
+    "toolbar(content:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE7toolbar7contentQrqd__yXE_tAaBRd__lF": {
@@ -101763,6 +102389,15 @@
    "title": [
     "View",
     "onChange(of:perform:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8onSubmit2of_QrAA0E8TriggersV_yyctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func onSubmit(of triggers: SubmitTriggers = .text, _ action: @escaping () -> Void) -> some View\n",
+   "title": [
+    "View",
+    "onSubmit(of:_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE8onSubmit2of_QrSi_yyctF": {
@@ -101990,7 +102625,7 @@
     "listStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE9menuOrderyQrAA04MenuE0OF": {
+  "s:7SwiftUI4ViewPAAE9menuOrderyQrAA04MenuE0VF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func menuOrder(_ order: MenuOrder) -> some View\n",
@@ -103421,7 +104056,7 @@
     "allowedDynamicRange(_:)"
    ]
   },
-  "s:7SwiftUI5ImageV19symbolRenderingModeyAcA06SymboleF0OSgF": {
+  "s:7SwiftUI5ImageV19symbolRenderingModeyAcA06SymboleF0VSgF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func symbolRenderingMode(_ mode: SymbolRenderingMode?) -> Image",
@@ -104709,7 +105344,7 @@
     "Shader"
    ]
   },
-  "s:7SwiftUI6ShaderV11colorEffectyACSayAC8ArgumentOGF": {
+  "s:7SwiftUI6ShaderV11colorEffectyACSayAC8ArgumentVGF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func colorEffect(_ args: [Shader.Argument]) -> Shader",
@@ -104745,7 +105380,7 @@
     "name"
    ]
   },
-  "s:7SwiftUI6ShaderV7compile2asyAC9UsageTypeO_tYaKF": {
+  "s:7SwiftUI6ShaderV7compile2asyAC9UsageTypeV_tYaKF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func compile(as type: Shader.UsageType) async throws",
@@ -104754,16 +105389,46 @@
     "compile(as:)"
    ]
   },
-  "s:7SwiftUI6ShaderV8ArgumentO": {
+  "s:7SwiftUI6ShaderV8ArgumentV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum Argument",
+   "kind": "swift.struct",
+   "sig": "struct Argument",
    "title": [
     "Shader",
     "Argument"
    ]
   },
-  "s:7SwiftUI6ShaderV8ArgumentO2eeoiySbAE_AEtFZ": {
+  "s:7SwiftUI6ShaderV8ArgumentV10colorArrayyAESayAA5ColorVGFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func colorArray(_ array: [Color]) -> Shader.Argument",
+   "title": [
+    "Shader",
+    "Argument",
+    "colorArray(_:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV10floatArrayyAESaySfGFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func floatArray(_ array: [Float]) -> Shader.Argument",
+   "title": [
+    "Shader",
+    "Argument",
+    "floatArray(_:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV12boundingRectAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var boundingRect: Shader.Argument { get }",
+   "title": [
+    "Shader",
+    "Argument",
+    "boundingRect"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
    "sig": "static func == (a: Shader.Argument, b: Shader.Argument) -> Bool",
@@ -104773,57 +105438,137 @@
     "==(_:_:)"
    ]
   },
-  "s:7SwiftUI6ShaderV8ArgumentO4sizeyAESo6CGSizeVcAEmF": {
+  "s:7SwiftUI6ShaderV8ArgumentV4datayAE10Foundation4DataVFZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case size(CGSize)",
+   "kind": "swift.type.method",
+   "sig": "static func data(_ data: Data) -> Shader.Argument",
+   "title": [
+    "Shader",
+    "Argument",
+    "data(_:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV4descSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var desc: String",
+   "title": [
+    "Shader",
+    "Argument",
+    "desc"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV4kind4descAESS_SStcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(kind: String, desc: String)",
+   "title": [
+    "Shader",
+    "Argument",
+    "init(kind:desc:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV4kindSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var kind: String",
+   "title": [
+    "Shader",
+    "Argument",
+    "kind"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV4sizeyAESo6CGSizeVFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func size(_ size: CGSize) -> Shader.Argument",
    "title": [
     "Shader",
     "Argument",
     "size(_:)"
    ]
   },
-  "s:7SwiftUI6ShaderV8ArgumentO5coloryAeA5ColorVcAEmF": {
+  "s:7SwiftUI6ShaderV8ArgumentV5coloryAeA5ColorVFZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case color(Color)",
+   "kind": "swift.type.method",
+   "sig": "static func color(_ color: Color) -> Shader.Argument",
    "title": [
     "Shader",
     "Argument",
     "color(_:)"
    ]
   },
-  "s:7SwiftUI6ShaderV8ArgumentO5floatyAESfcAEmF": {
+  "s:7SwiftUI6ShaderV8ArgumentV5floatyAExSBRzlFZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case float(Float)",
+   "kind": "swift.type.method",
+   "sig": "static func float<T>(_ x: T) -> Shader.Argument where T : BinaryFloatingPoint",
    "title": [
     "Shader",
     "Argument",
     "float(_:)"
    ]
   },
-  "s:7SwiftUI6ShaderV8ArgumentO5imageyAeA5ImageVcAEmF": {
+  "s:7SwiftUI6ShaderV8ArgumentV5imageyAeA5ImageVFZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case image(Image)",
+   "kind": "swift.type.method",
+   "sig": "static func image(_ image: Image) -> Shader.Argument",
    "title": [
     "Shader",
     "Argument",
     "image(_:)"
    ]
   },
-  "s:7SwiftUI6ShaderV8ArgumentO5pointyAESo7CGPointVcAEmF": {
+  "s:7SwiftUI6ShaderV8ArgumentV5pointyAESo7CGPointVFZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case point(CGPoint)",
+   "kind": "swift.type.method",
+   "sig": "static func point(_ point: CGPoint) -> Shader.Argument",
    "title": [
     "Shader",
     "Argument",
     "point(_:)"
    ]
   },
-  "s:7SwiftUI6ShaderV8function9argumentsAcA0C8FunctionV_SayAC8ArgumentOGtcfc": {
+  "s:7SwiftUI6ShaderV8ArgumentV6float2yAESo7CGPointVFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func float2(_ point: CGPoint) -> Shader.Argument",
+   "title": [
+    "Shader",
+    "Argument",
+    "float2(_:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV6float2yAEx_xtSBRzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func float2<T>(_ x: T, _ y: T) -> Shader.Argument where T : BinaryFloatingPoint",
+   "title": [
+    "Shader",
+    "Argument",
+    "float2(_:_:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV6float3yAEx_xxtSBRzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func float3<T>(_ x: T, _ y: T, _ z: T) -> Shader.Argument where T : BinaryFloatingPoint",
+   "title": [
+    "Shader",
+    "Argument",
+    "float3(_:_:_:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8ArgumentV6float4yAEx_xxxtSBRzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func float4<T>(_ x: T, _ y: T, _ z: T, _ w: T) -> Shader.Argument where T : BinaryFloatingPoint",
+   "title": [
+    "Shader",
+    "Argument",
+    "float4(_:_:_:_:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV8function9argumentsAcA0C8FunctionV_SayAC8ArgumentVGtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(function: ShaderFunction, arguments: [Shader.Argument])",
@@ -104850,86 +105595,96 @@
     "init(function:)"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO": {
+  "s:7SwiftUI6ShaderV9UsageTypeV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum UsageType",
+   "kind": "swift.struct",
+   "sig": "struct UsageType",
    "title": [
     "Shader",
     "UsageType"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO10shapeStyleyA2EmF": {
+  "s:7SwiftUI6ShaderV9UsageTypeV10shapeStyleAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case shapeStyle",
+   "kind": "swift.type.property",
+   "sig": "static let shapeStyle: Shader.UsageType",
    "title": [
     "Shader",
     "UsageType",
     "shapeStyle"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO11colorEffectyA2EmF": {
+  "s:7SwiftUI6ShaderV9UsageTypeV11colorEffectAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case colorEffect",
+   "kind": "swift.type.property",
+   "sig": "static let colorEffect: Shader.UsageType",
    "title": [
     "Shader",
     "UsageType",
     "colorEffect"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO11colorMatrixyA2EmF": {
+  "s:7SwiftUI6ShaderV9UsageTypeV11colorMatrixAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case colorMatrix",
+   "kind": "swift.type.property",
+   "sig": "static let colorMatrix: Shader.UsageType",
    "title": [
     "Shader",
     "UsageType",
     "colorMatrix"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO11layerEffectyA2EmF": {
+  "s:7SwiftUI6ShaderV9UsageTypeV11layerEffectAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case layerEffect",
+   "kind": "swift.type.property",
+   "sig": "static let layerEffect: Shader.UsageType",
    "title": [
     "Shader",
     "UsageType",
     "layerEffect"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO16distortionEffectyA2EmF": {
+  "s:7SwiftUI6ShaderV9UsageTypeV16distortionEffectAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case distortionEffect",
+   "kind": "swift.type.property",
+   "sig": "static let distortionEffect: Shader.UsageType",
    "title": [
     "Shader",
     "UsageType",
     "distortionEffect"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO4fillyA2EmF": {
+  "s:7SwiftUI6ShaderV9UsageTypeV4fillAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case fill",
+   "kind": "swift.type.property",
+   "sig": "static let fill: Shader.UsageType",
    "title": [
     "Shader",
     "UsageType",
     "fill"
    ]
   },
-  "s:7SwiftUI6ShaderV9UsageTypeO6strokeyA2EmF": {
+  "s:7SwiftUI6ShaderV9UsageTypeV6strokeAEvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case stroke",
+   "kind": "swift.type.property",
+   "sig": "static let stroke: Shader.UsageType",
    "title": [
     "Shader",
     "UsageType",
     "stroke"
    ]
   },
-  "s:7SwiftUI6ShaderV9argumentsSayAC8ArgumentOGvp": {
+  "s:7SwiftUI6ShaderV9UsageTypeV8rawValueAESi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "Shader",
+    "UsageType",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI6ShaderV9argumentsSayAC8ArgumentVGvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var arguments: [Shader.Argument] { get }",
@@ -106172,39 +106927,48 @@
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI7TabRoleO": {
+  "s:7SwiftUI7TabRoleV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum TabRole",
+   "kind": "swift.struct",
+   "sig": "struct TabRole",
    "title": [
     "TabRole"
    ]
   },
-  "s:7SwiftUI7TabRoleO11sidebarOnlyyA2CmF": {
+  "s:7SwiftUI7TabRoleV11sidebarOnlyACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case sidebarOnly",
+   "kind": "swift.type.property",
+   "sig": "static let sidebarOnly: TabRole",
    "title": [
     "TabRole",
     "sidebarOnly"
    ]
   },
-  "s:7SwiftUI7TabRoleO6searchyA2CmF": {
+  "s:7SwiftUI7TabRoleV6searchACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case search",
+   "kind": "swift.type.property",
+   "sig": "static let search: TabRole",
    "title": [
     "TabRole",
     "search"
    ]
   },
-  "s:7SwiftUI7TabRoleO7defaultyA2CmF": {
+  "s:7SwiftUI7TabRoleV7defaultACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case `default`",
+   "kind": "swift.type.property",
+   "sig": "static let `default`: TabRole",
    "title": [
     "TabRole",
     "default"
+   ]
+  },
+  "s:7SwiftUI7TabRoleV8rawValueACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "TabRole",
+    "init(rawValue:)"
    ]
   },
   "s:7SwiftUI7TabViewV": {
@@ -108623,36 +109387,45 @@
     "carousel"
    ]
   },
-  "s:7SwiftUI9MenuOrderO": {
+  "s:7SwiftUI9MenuOrderV": {
    "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum MenuOrder",
+   "kind": "swift.struct",
+   "sig": "struct MenuOrder",
    "title": [
     "MenuOrder"
    ]
   },
-  "s:7SwiftUI9MenuOrderO5fixedyA2CmF": {
+  "s:7SwiftUI9MenuOrderV5fixedACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case fixed",
+   "kind": "swift.type.property",
+   "sig": "static let fixed: MenuOrder",
    "title": [
     "MenuOrder",
     "fixed"
    ]
   },
-  "s:7SwiftUI9MenuOrderO8priorityyA2CmF": {
+  "s:7SwiftUI9MenuOrderV8priorityACvpZ": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case priority",
+   "kind": "swift.type.property",
+   "sig": "static let priority: MenuOrder",
    "title": [
     "MenuOrder",
     "priority"
    ]
   },
-  "s:7SwiftUI9MenuOrderO9automaticyA2CmF": {
+  "s:7SwiftUI9MenuOrderV8rawValueACSi_tcfc": {
    "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case automatic",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int = 0)",
+   "title": [
+    "MenuOrder",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI9MenuOrderV9automaticACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let automatic: MenuOrder",
    "title": [
     "MenuOrder",
     "automatic"

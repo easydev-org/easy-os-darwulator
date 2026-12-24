@@ -1274,10 +1274,6 @@
    "func ignoreOutput() -> Publishers.IgnoreOutput<AnyPublisher>",
    "func ignoreOutput() -> AnyPublisher<Never, AnyPublisher.Failure>"
   ],
-  "AnyPublisher.init(_:)": [
-   "init<P>(publisher: P)",
-   "init(_)"
-  ],
   "AnyPublisher.last()": [
    "func last() -> Publishers.Last<AnyPublisher>",
    "func last() -> AnyPublisher<AnyPublisher.Output, AnyPublisher.Failure>"
@@ -6292,10 +6288,6 @@
    "func withUnsafeBytes(_) -> ResultType",
    "func withUnsafeBytes(_) -> Result"
   ],
-  "Date.-(_:_:)": [
-   "static func - () -> Date",
-   "static func - () -> Double"
-  ],
   "Date.<(_:_:)": [
    "static func < (lhs, rhs) -> Bool",
    "static func < (a, b) -> Bool"
@@ -6362,7 +6354,7 @@
   ],
   "IndexSet.init(integersIn:)": [
    "init?(integersIn)",
-   "init<R>(range: R)"
+   "init(integersIn)"
   ],
   "IntegerFormatStyle": [
    "struct IntegerFormatStyle<Value>",
@@ -6418,11 +6410,11 @@
   ],
   "NSCalendar.components(_:from:)": [
    "func components(_, from) -> DateComponents",
-   "@objc func components(_, from) -> NSDateComponents"
+   "func components(_, from) -> NSDateComponents!"
   ],
   "NSCalendar.date(from:)": [
    "func date(from) -> Date?",
-   "@objc func date(from) -> NSDate?"
+   "func date(from) -> NSDate!"
   ],
   "NSCalendar.init(identifier:)": [
    "init?(identifier)",
@@ -6440,21 +6432,9 @@
    "var subpredicates: [Any]",
    "var subpredicates: [NSPredicate]"
   ],
-  "NSCondition.broadcast()": [
-   "func broadcast()",
-   "@objc func broadcast()"
-  ],
-  "NSCondition.signal()": [
-   "func signal()",
-   "@objc func signal()"
-  ],
-  "NSCondition.wait()": [
-   "func wait()",
-   "@objc func wait() -> Int32"
-  ],
   "NSDate.compare(_:)": [
    "func compare(_) -> ComparisonResult",
-   "@objc func compare(_) -> Int32"
+   "func compare(_) -> Int"
   ],
   "NSDate.earlierDate(_:)": [
    "func earlierDate(_) -> Date",
@@ -6462,11 +6442,11 @@
   ],
   "NSDate.init()": [
    "init()",
-   "override init()"
+   "init!()"
   ],
   "NSDate.init(timeIntervalSince1970:)": [
    "init(timeIntervalSince1970)",
-   "@objc init(timeIntervalSince1970)"
+   "init!(v: Double)"
   ],
   "NSDate.laterDate(_:)": [
    "func laterDate(_) -> Date",
@@ -6518,11 +6498,11 @@
   ],
   "NSEnumerator.nextObject()": [
    "func nextObject() -> Any?",
-   "@objc func nextObject() -> NSObject?"
+   "func nextObject() -> NSObject!"
   ],
   "NSError.init(domain:code:userInfo:)": [
    "init(domain, code, userInfo)",
-   "@objc init(domain, code, userInfo)"
+   "init!(domain: UnsafePointer<CChar>!, code: Int64, userInfo: NSDictionary!)"
   ],
   "NSExpression.expressionType": [
    "var expressionType: NSExpression.ExpressionType",
@@ -6574,19 +6554,15 @@
   ],
   "NSKeyedArchiver.archivedData(withRootObject:)": [
    "class func archivedData(withRootObject) -> Data",
-   "class func archivedData(withRootObject) -> NSData"
+   "class func archivedData(withRootObject) -> NSData!"
   ],
   "NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)": [
    "class func archivedData(withRootObject, requiringSecureCoding) -> Data",
-   "@objc class func archivedData(withRootObject, requiringSecureCoding) -> NSData"
-  ],
-  "NSKeyedArchiver.finishEncoding()": [
-   "func finishEncoding()",
-   "@objc func finishEncoding()"
+   "class func archivedData(withRootObject, requiringSecureCoding) -> NSData!"
   ],
   "NSKeyedArchiver.init()": [
    "init()",
-   "override init()"
+   "init!()"
   ],
   "NSKeyedArchiver.requiresSecureCoding": [
    "var requiresSecureCoding: Bool",
@@ -6612,13 +6588,9 @@
    "optional func archiverWillFinish(_)",
    "func archiverWillFinish(_)"
   ],
-  "NSKeyedUnarchiver.containsValue(forKey:)": [
-   "func containsValue(forKey) -> Bool",
-   "func containsValue(forKey) -> Int32"
-  ],
   "NSKeyedUnarchiver.decodeObject(forKey:)": [
    "func decodeObject(forKey) -> Any?",
-   "func decodeObject(forKey) -> NSObject?"
+   "func decodeObject(forKey) -> NSObject!"
   ],
   "NSKeyedUnarchiver.init(forReadingWithData:)": [
    "init(forReadingWithData)",
@@ -6716,10 +6688,6 @@
    "init()",
    "override init()"
   ],
-  "NSMutableOrderedSet.removeAllObjects()": [
-   "func removeAllObjects()",
-   "@objc func removeAllObjects()"
-  ],
   "NSMutableSet.init()": [
    "init()",
    "override init()"
@@ -6738,7 +6706,7 @@
   ],
   "NSNotification.init(name:object:userInfo:)": [
    "init(name, object, userInfo)",
-   "@objc init(name, object, userInfo)"
+   "init!(name: NSString!, object: NSObject!, userInfo: NSDictionary!)"
   ],
   "NSNumber.compare(_:)": [
    "func compare(_) -> ComparisonResult",
@@ -6746,11 +6714,11 @@
   ],
   "NSNumber.init(bool:)": [
    "init(bool)",
-   "@objc init(bool)"
+   "init!(value: Bool)"
   ],
   "NSNumber.init(double:)": [
    "init(double)",
-   "@objc init(double)"
+   "init!(value: Double)"
   ],
   "NSOrderedSet.init()": [
    "init()",
@@ -6787,10 +6755,6 @@
   "NSSet.anyObject()": [
    "func anyObject() -> Any?",
    "@objc func anyObject() -> NSObject?"
-  ],
-  "NSSet.contains(_:)": [
-   "func contains(_) -> Bool",
-   "@objc func contains(_) -> Int32"
   ],
   "NSSet.init()": [
    "init()",
@@ -6834,7 +6798,7 @@
   ],
   "NSString.init(utf8String:)": [
    "init?(utf8String)",
-   "init(utf8String)"
+   "init!(s: UnsafePointer<CChar>!)"
   ],
   "NSString.localizedCaseInsensitiveCompare(_:)": [
    "func localizedCaseInsensitiveCompare(_) -> ComparisonResult",
@@ -6858,7 +6822,7 @@
   ],
   "NSURL.appendingPathComponent(_:)": [
    "func appendingPathComponent(_) -> URL?",
-   "@objc func appendingPathComponent(_) -> NSURL"
+   "func appendingPathComponent(_) -> NSURL!"
   ],
   "NSURLComponents.init(string:)": [
    "init?(string)",
@@ -6874,7 +6838,7 @@
   ],
   "NSUUID.getBytes(_:)": [
    "func getBytes(_)",
-   "@objc func getBytes(_) -> Int32"
+   "func getBytes(_) -> Int"
   ],
   "NSUUID.init()": [
    "init()",
@@ -7436,14 +7400,6 @@
    "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> BorderlessButtonStyle.Body"
   ],
-  "Button.init(_:action:)": [
-   "init(_, action)",
-   "init<S>(title: S, action: () -> Void)"
-  ],
-  "Button.init(_:role:action:)": [
-   "init(_, role, action)",
-   "init<S>(title: S, role: ButtonRole?, action: () -> Void)"
-  ],
   "ColorPicker": [
    "struct ColorPicker<Label>",
    "struct ColorPicker"
@@ -7614,7 +7570,7 @@
   ],
   "ForEachSectionCollection.subscript(_:)": [
    "subscript(index) -> SectionConfiguration",
-   "subscript(bounds) -> ForEachSectionCollection"
+   "subscript(i) -> SectionConfiguration"
   ],
   "ForEachSubviewCollection": [
    "struct ForEachSubviewCollection<Content>",
@@ -7634,7 +7590,7 @@
   ],
   "ForEachSubviewCollection.subscript(_:)": [
    "subscript(index) -> Subview",
-   "subscript(bounds) -> ForEachSubviewCollection"
+   "subscript(i) -> LayoutSubview"
   ],
   "Gauge": [
    "struct Gauge<Label, CurrentValueLabel, BoundsLabel, MarkedValueLabels>",
@@ -7674,31 +7630,7 @@
   ],
   "IndexedIdentifierCollection.subscript(_:)": [
    "subscript(position) -> IndexedIdentifierCollection<Base, ID>.Element",
-   "subscript(bounds) -> IndexedIdentifierCollection<Base, ID>"
-  ],
-  "InterfaceOrientation": [
-   "struct InterfaceOrientation",
-   "enum InterfaceOrientation"
-  ],
-  "InterfaceOrientation.id": [
-   "var id: String",
-   "var id: Int"
-  ],
-  "InterfaceOrientation.landscapeLeft": [
-   "static var landscapeLeft: InterfaceOrientation",
-   "case landscapeLeft"
-  ],
-  "InterfaceOrientation.landscapeRight": [
-   "static var landscapeRight: InterfaceOrientation",
-   "case landscapeRight"
-  ],
-  "InterfaceOrientation.portrait": [
-   "static var portrait: InterfaceOrientation",
-   "case portrait"
-  ],
-  "InterfaceOrientation.portraitUpsideDown": [
-   "static var portraitUpsideDown: InterfaceOrientation",
-   "case portraitUpsideDown"
+   "subscript(i) -> (Base.Element, ID)"
   ],
   "LabeledContent.init(_:value:)": [
    "init<S>(titleKey: LocalizedStringKey, value: S)",
@@ -7735,18 +7667,6 @@
   "MenuBarExtra": [
    "struct MenuBarExtra<Label, Content>",
    "struct MenuBarExtra<Content>"
-  ],
-  "MenuOrder": [
-   "struct MenuOrder",
-   "enum MenuOrder"
-  ],
-  "MenuOrder.automatic": [
-   "static var automatic: MenuOrder",
-   "case automatic"
-  ],
-  "MenuOrder.fixed": [
-   "static var fixed: MenuOrder",
-   "case fixed"
   ],
   "NSApplicationDelegateAdaptor.projectedValue": [
    "var projectedValue: ObservedObject<DelegateType>.Wrapper",
@@ -7828,38 +7748,6 @@
    "init<DataElement>(root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: (DataElement) -> Leaf)",
    "init(_, children, content)"
   ],
-  "PencilPreferredAction": [
-   "struct PencilPreferredAction",
-   "enum PencilPreferredAction"
-  ],
-  "PencilPreferredAction.ignore": [
-   "static var ignore: PencilPreferredAction",
-   "case ignore"
-  ],
-  "PencilPreferredAction.runSystemShortcut": [
-   "static var runSystemShortcut: PencilPreferredAction",
-   "case runSystemShortcut"
-  ],
-  "PencilPreferredAction.showColorPalette": [
-   "static var showColorPalette: PencilPreferredAction",
-   "case showColorPalette"
-  ],
-  "PencilPreferredAction.showContextualPalette": [
-   "static var showContextualPalette: PencilPreferredAction",
-   "case showContextualPalette"
-  ],
-  "PencilPreferredAction.showInkAttributes": [
-   "static var showInkAttributes: PencilPreferredAction",
-   "case showInkAttributes"
-  ],
-  "PencilPreferredAction.switchEraser": [
-   "static var switchEraser: PencilPreferredAction",
-   "case switchEraser"
-  ],
-  "PencilPreferredAction.switchPrevious": [
-   "static var switchPrevious: PencilPreferredAction",
-   "case switchPrevious"
-  ],
   "PlainButtonStyle.makeBody(configuration:)": [
    "func makeBody(configuration) -> some",
    "func makeBody(configuration) -> PlainButtonStyle.Body"
@@ -7912,62 +7800,6 @@
    "static var initialOffset: ScrollAnchorRole",
    "var initialOffset: CGFloat"
   ],
-  "ScrollBounceBehavior": [
-   "struct ScrollBounceBehavior",
-   "enum ScrollBounceBehavior"
-  ],
-  "ScrollBounceBehavior.always": [
-   "static var always: ScrollBounceBehavior",
-   "case always"
-  ],
-  "ScrollBounceBehavior.automatic": [
-   "static var automatic: ScrollBounceBehavior",
-   "case automatic"
-  ],
-  "ScrollBounceBehavior.basedOnSize": [
-   "static var basedOnSize: ScrollBounceBehavior",
-   "case basedOnSize"
-  ],
-  "ScrollDismissesKeyboardMode": [
-   "struct ScrollDismissesKeyboardMode",
-   "enum ScrollDismissesKeyboardMode"
-  ],
-  "ScrollDismissesKeyboardMode.automatic": [
-   "static var automatic: ScrollDismissesKeyboardMode",
-   "case automatic"
-  ],
-  "ScrollDismissesKeyboardMode.immediately": [
-   "static var immediately: ScrollDismissesKeyboardMode",
-   "case immediately"
-  ],
-  "ScrollDismissesKeyboardMode.interactively": [
-   "static var interactively: ScrollDismissesKeyboardMode",
-   "case interactively"
-  ],
-  "ScrollDismissesKeyboardMode.never": [
-   "static var never: ScrollDismissesKeyboardMode",
-   "case never"
-  ],
-  "ScrollIndicatorVisibility": [
-   "struct ScrollIndicatorVisibility",
-   "enum ScrollIndicatorVisibility"
-  ],
-  "ScrollIndicatorVisibility.automatic": [
-   "static var automatic: ScrollIndicatorVisibility",
-   "case automatic"
-  ],
-  "ScrollIndicatorVisibility.hidden": [
-   "static var hidden: ScrollIndicatorVisibility",
-   "case hidden"
-  ],
-  "ScrollIndicatorVisibility.never": [
-   "static var never: ScrollIndicatorVisibility",
-   "case never"
-  ],
-  "ScrollIndicatorVisibility.visible": [
-   "static var visible: ScrollIndicatorVisibility",
-   "case visible"
-  ],
   "ScrollPhaseChangeContext.velocity": [
    "var velocity: CGVector?",
    "var velocity: CGPoint"
@@ -7983,22 +7815,6 @@
   "ScrollTargetBehaviorContext.velocity": [
    "var velocity: CGVector",
    "var velocity: CGPoint"
-  ],
-  "ScrollTransitionPhase": [
-   "enum ScrollTransitionPhase",
-   "struct ScrollTransitionPhase"
-  ],
-  "ScrollTransitionPhase.bottomTrailing": [
-   "case bottomTrailing",
-   "static var bottomTrailing: ScrollTransitionPhase"
-  ],
-  "ScrollTransitionPhase.identity": [
-   "case identity",
-   "static var identity: ScrollTransitionPhase"
-  ],
-  "ScrollTransitionPhase.topLeading": [
-   "case topLeading",
-   "static var topLeading: ScrollTransitionPhase"
   ],
   "ScrollView.axes": [
    "var axes: Axis.Set",
@@ -8034,7 +7850,7 @@
   ],
   "SectionCollection.subscript(_:)": [
    "subscript(index) -> SectionConfiguration",
-   "subscript(bounds) -> SectionCollection"
+   "subscript(i) -> SectionConfiguration"
   ],
   "SectionConfiguration.content": [
    "var content: SubviewsCollection",
@@ -8055,22 +7871,6 @@
   "SecureField": [
    "struct SecureField<Label>",
    "struct SecureField"
-  ],
-  "SensoryFeedback.Weight": [
-   "struct Weight",
-   "enum Weight"
-  ],
-  "SensoryFeedback.Weight.heavy": [
-   "static var heavy: SensoryFeedback.Weight",
-   "case heavy"
-  ],
-  "SensoryFeedback.Weight.light": [
-   "static var light: SensoryFeedback.Weight",
-   "case light"
-  ],
-  "SensoryFeedback.Weight.medium": [
-   "static var medium: SensoryFeedback.Weight",
-   "case medium"
   ],
   "ShareLink": [
    "struct ShareLink<Data, PreviewImage, PreviewIcon, Label>",
@@ -8130,7 +7930,7 @@
   ],
   "SpatialEventCollection.subscript(_:)": [
    "subscript(bounds) -> Slice<SpatialEventCollection>",
-   "subscript(bounds) -> SpatialEventCollection"
+   "subscript(i) -> SpatialEventCollection.Event"
   ],
   "SpatialTapGesture.onEnded(_:)": [
    "func onEnded(_) -> _EndedGesture<SpatialTapGesture>",
@@ -8152,17 +7952,9 @@
    "func index(before) -> Int",
    "func index(before) -> SubviewsCollection.Index"
   ],
-  "SubviewsCollection.subscript(_:)": [
-   "subscript(subranges) -> DiscontiguousSlice<SubviewsCollection>",
-   "subscript(bounds) -> SubviewsCollectionSlice"
-  ],
   "SubviewsCollectionSlice.Element": [
    "typealias Element = Subview",
    "typealias Element = LayoutSubview"
-  ],
-  "SubviewsCollectionSlice.subscript(_:)": [
-   "subscript(subranges) -> DiscontiguousSlice<SubviewsCollectionSlice>",
-   "subscript(bounds) -> SubviewsCollectionSlice"
   ],
   "Tab": [
    "struct Tab<Value, Content, Label>",
@@ -8188,14 +7980,6 @@
    "init<S>(title: S, systemImage: String, value: Value, @ViewBuilder content: () -> Content)",
    "init(_, systemImage, value, content)"
   ],
-  "TabBarPlacement": [
-   "struct TabBarPlacement",
-   "enum TabBarPlacement"
-  ],
-  "TabBarPlacement.sidebar": [
-   "static var sidebar: TabBarPlacement",
-   "case sidebar"
-  ],
   "TabContentBuilder": [
    "struct TabContentBuilder<TabValue>",
    "struct TabContentBuilder"
@@ -8215,14 +7999,6 @@
   "TabContentBuilder.buildLimitedAvailability(_:)": [
    "static func buildLimitedAvailability(_) -> AnyTabContent<T.TabValue>",
    "static func buildLimitedAvailability(_) -> AnyView"
-  ],
-  "TabRole": [
-   "struct TabRole",
-   "enum TabRole"
-  ],
-  "TabRole.search": [
-   "static var search: TabRole",
-   "case search"
   ],
   "TabSection": [
    "struct TabSection<Header, Content, Footer, SelectionValue>",
@@ -8284,25 +8060,9 @@
    "static func buildBlock(_) -> C",
    "static func buildBlock(_) -> Content"
   ],
-  "TextField.init(_:text:onEditingChanged:onCommit:)": [
-   "init(_, text, onEditingChanged, onCommit)",
-   "init<S>(title: S, text: Binding<String>, onEditingChanged: (Bool) -> Void, onCommit: () -> Void)"
-  ],
-  "TextField.init(_:text:prompt:)": [
-   "init(_, text, prompt)",
-   "init<S>(title: S, text: Binding<String>, prompt: Text?)"
-  ],
   "TextSelection.indices": [
    "var indices: TextSelection.Indices",
    "var indices: Range<Int>"
-  ],
-  "TextSelectionAffinity": [
-   "enum TextSelectionAffinity",
-   "struct TextSelectionAffinity"
-  ],
-  "TextSelectionAffinity.automatic": [
-   "case automatic",
-   "static var automatic: TextSelectionAffinity"
   ],
   "ToolbarContent.body": [
    "@ToolbarContentBuilder var body: ToolbarContent.Body",
@@ -8320,10 +8080,6 @@
    "struct ToolbarItem<ID, Content>",
    "struct ToolbarItem<Content>"
   ],
-  "TouchBarItemPresence": [
-   "enum TouchBarItemPresence",
-   "struct TouchBarItemPresence"
-  ],
   "WidgetBundleBuilder.buildBlock()": [
    "static func buildBlock() -> some",
    "static func buildBlock() -> Never"
@@ -8331,38 +8087,6 @@
   "WidgetBundleBuilder.buildBlock(_:)": [
    "static func buildBlock(_) -> some",
    "static func buildBlock(_) -> Content"
-  ],
-  "WindowLevel": [
-   "struct WindowLevel",
-   "enum WindowLevel"
-  ],
-  "WindowLevel.desktop": [
-   "static var desktop: WindowLevel",
-   "case desktop"
-  ],
-  "WindowLevel.floating": [
-   "static var floating: WindowLevel",
-   "case floating"
-  ],
-  "WindowLevel.normal": [
-   "static var normal: WindowLevel",
-   "case normal"
-  ],
-  "WritingToolsBehavior": [
-   "struct WritingToolsBehavior",
-   "enum WritingToolsBehavior"
-  ],
-  "WritingToolsBehavior.automatic": [
-   "static var automatic: WritingToolsBehavior",
-   "case automatic"
-  ],
-  "WritingToolsBehavior.complete": [
-   "static var complete: WritingToolsBehavior",
-   "case complete"
-  ],
-  "WritingToolsBehavior.limited": [
-   "static var limited: WritingToolsBehavior",
-   "case limited"
   ]
  },
  "SwiftUICore": {
@@ -8385,10 +8109,6 @@
   "AngularGradient.conicGradient(_:center:angle:)": [
    "static func conicGradient(_, center, angle) -> some",
    "static func conicGradient(_, center, angle) -> AngularGradient"
-  ],
-  "Animatable.animatableData": [
-   "var animatableData: Animatable.AnimatableData",
-   "var animatableData: EmptyAnimatableData"
   ],
   "Animation.base": [
    "var base: any CustomAnimation",
@@ -8424,7 +8144,7 @@
   ],
   "Bindable.subscript(dynamicMember:)": [
    "subscript<Subject>(keyPath: ReferenceWritableKeyPath<Value, Subject>) -> Binding<Subject>",
-   "subscript<Subject>(keyPath: WritableKeyPath<Value, Subject?>) -> Binding<Subject?>"
+   "subscript<Subject>(keyPath: WritableKeyPath<Value, Subject>) -> Binding<Subject>"
   ],
   "Binding": [
    "@dynamicMemberLookup struct Binding<Value>",
@@ -8433,14 +8153,6 @@
   "Binding.indices": [
    "var indices: Value.Indices",
    "var indices: Binding<Value>.Indices"
-  ],
-  "Binding.makeIterator()": [
-   "func makeIterator() -> IndexingIterator<Binding>",
-   "func makeIterator() -> IndexingIterator<Binding<Value>>"
-  ],
-  "Binding.subscript(_:)": [
-   "subscript(bounds) -> Slice<Binding>",
-   "subscript(bounds) -> Slice<Binding<Value>>"
   ],
   "Binding.transaction": [
    "var transaction: Transaction",
@@ -8482,10 +8194,6 @@
    "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<ContainerRelativeShape>"
   ],
-  "Edge.Set.init(_:)": [
-   "init<S>(sequence: S)",
-   "init(_)"
-  ],
   "Ellipse.offset(x:y:)": [
    "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<Ellipse>"
@@ -8497,10 +8205,6 @@
   "EllipticalGradient.ellipticalGradient(_:center:startRadiusFraction:endRadiusFraction:)": [
    "static func ellipticalGradient(_, center, startRadiusFraction, endRadiusFraction) -> some",
    "static func ellipticalGradient(_, center, startRadiusFraction, endRadiusFraction) -> EllipticalGradient"
-  ],
-  "Environment.init(_:)": [
-   "init(_)",
-   "init<T>(objectType: T.Type)"
   ],
   "EnvironmentObject.projectedValue": [
    "var projectedValue: EnvironmentObject<ObjectType>.Wrapper",
@@ -8517,10 +8221,6 @@
   "EnvironmentalModifier.ResolvedModifier": [
    "associatedtype ResolvedModifier : ViewModifier",
    "associatedtype ResolvedModifier"
-  ],
-  "EnvironmentalModifier.resolve(in:)": [
-   "func resolve(in) -> EnvironmentalModifier.ResolvedModifier",
-   "func resolve(in) -> EnvironmentalModifier.Modifier"
   ],
   "EveryMinuteTimelineSchedule.entries(from:mode:)": [
    "func entries(from, mode) -> EveryMinuteTimelineSchedule.Entries",
@@ -8541,10 +8241,6 @@
   "GestureMask.rawValue": [
    "var rawValue: UInt32",
    "var rawValue: Int"
-  ],
-  "GraphicsContext.resolve(_:)": [
-   "func resolve(_) -> GraphicsContext.Shading",
-   "func resolve(_) -> GraphicsContext.ResolvedText"
   ],
   "HStackLayout.Cache": [
    "typealias Cache",
@@ -8569,10 +8265,6 @@
   "HorizontalDirection.rawValue": [
    "var rawValue: Int8",
    "var rawValue: Int"
-  ],
-  "HorizontalEdge.Set.init(_:)": [
-   "init<S>(sequence: S)",
-   "init(_)"
   ],
   "Image.font(_:)": [
    "func font(_) -> some",
@@ -8626,10 +8318,6 @@
    "static func buildEither(first) -> KeyframeTrackContentBuilder<Value>.Conditional<Value, First, Second>",
    "static func buildEither(first) -> _EitherKeyframeContent<Value, First, Second>"
   ],
-  "KeyframesBuilder.buildExpression(_:)": [
-   "static func buildExpression(_) -> K",
-   "static func buildExpression(_) -> Content"
-  ],
   "KeyframesBuilder.buildFinalResult(_:)": [
    "static func buildFinalResult(_) -> KeyframeTrack<Value, Value, Content>",
    "static func buildFinalResult(_) -> _SingleKeyframe<Value>"
@@ -8638,10 +8326,6 @@
    "static func buildPartialBlock(accumulated, next) -> some",
    "static func buildPartialBlock(accumulated, next) -> A"
   ],
-  "Layout.makeCache(subviews:)": [
-   "func makeCache(subviews) -> Layout.Cache",
-   "func makeCache(subviews)"
-  ],
   "LayoutSubviews.Indices": [
    "typealias Indices = Range<LayoutSubviews.Index>",
    "typealias Indices = Range<Int>"
@@ -8649,10 +8333,6 @@
   "LayoutSubviews.index(after:)": [
    "func index(after) -> LayoutSubviews.Index",
    "func index(after) -> Int"
-  ],
-  "LayoutSubviews.subscript(_:)": [
-   "subscript(subranges) -> DiscontiguousSlice<LayoutSubviews>",
-   "subscript<S>(indices: S) -> LayoutSubviews"
   ],
   "LinearGradient.body": [
    "var body: _ShapeView<Rectangle, LinearGradient>",
@@ -8688,7 +8368,7 @@
   ],
   "ObservedObject.Wrapper.subscript(dynamicMember:)": [
    "subscript<Subject>(keyPath: ReferenceWritableKeyPath<ObjectType, Subject>) -> Binding<Subject>",
-   "subscript<Value>(keyPath: ReferenceWritableKeyPath<ObjectType, Value?>) -> Binding<Value?>"
+   "subscript<Value>(keyPath: ReferenceWritableKeyPath<ObjectType, Value>) -> Binding<Value>"
   ],
   "OffsetShape.offset(x:y:)": [
    "func offset(x, y) -> some",
@@ -8786,42 +8466,6 @@
    "func offset(x, y) -> some",
    "func offset(x, y) -> OffsetShape<ScaledShape>"
   ],
-  "Shader.Argument": [
-   "struct Argument",
-   "enum Argument"
-  ],
-  "Shader.Argument.color(_:)": [
-   "static func color(_) -> Shader.Argument",
-   "case color(Color)"
-  ],
-  "Shader.Argument.float(_:)": [
-   "static func float(_) -> Shader.Argument",
-   "case float(Float)"
-  ],
-  "Shader.Argument.image(_:)": [
-   "static func image(_) -> Shader.Argument",
-   "case image(Image)"
-  ],
-  "Shader.UsageType": [
-   "struct UsageType",
-   "enum UsageType"
-  ],
-  "Shader.UsageType.colorEffect": [
-   "static var colorEffect: Shader.UsageType",
-   "case colorEffect"
-  ],
-  "Shader.UsageType.distortionEffect": [
-   "static var distortionEffect: Shader.UsageType",
-   "case distortionEffect"
-  ],
-  "Shader.UsageType.layerEffect": [
-   "static var layerEffect: Shader.UsageType",
-   "case layerEffect"
-  ],
-  "Shader.UsageType.shapeStyle": [
-   "static var shapeStyle: Shader.UsageType",
-   "case shapeStyle"
-  ],
   "ShaderLibrary.subscript(dynamicMember:)": [
    "static subscript(dynamicMember) -> ShaderFunction",
    "subscript(dynamicMember) -> ShaderFunction"
@@ -8833,10 +8477,6 @@
   "Shape.capsule(style:)": [
    "static func capsule(style) -> Shape",
    "static func capsule(style) -> Capsule"
-  ],
-  "Shape.fill(_:style:)": [
-   "func fill(_, style) -> some",
-   "func fill(_, style) -> _ShapeView<Shape, S>"
   ],
   "Shape.rect(cornerRadii:style:)": [
    "static func rect(cornerRadii, style) -> Shape",
@@ -8858,69 +8498,13 @@
    "protocol ShapeStyle : Sendable",
    "protocol ShapeStyle"
   ],
-  "ShapeStyle.resolve(in:)": [
-   "func resolve(in) -> ShapeStyle.Resolved",
-   "func resolve(in) -> Never"
-  ],
-  "SymbolRenderingMode": [
-   "struct SymbolRenderingMode",
-   "enum SymbolRenderingMode"
-  ],
-  "SymbolRenderingMode.hierarchical": [
-   "static var hierarchical: SymbolRenderingMode",
-   "case hierarchical"
-  ],
-  "SymbolRenderingMode.monochrome": [
-   "static var monochrome: SymbolRenderingMode",
-   "case monochrome"
-  ],
-  "SymbolRenderingMode.multicolor": [
-   "static var multicolor: SymbolRenderingMode",
-   "case multicolor"
-  ],
-  "SymbolRenderingMode.palette": [
-   "static var palette: SymbolRenderingMode",
-   "case palette"
-  ],
   "TapGesture.onEnded(_:)": [
    "func onEnded(_) -> _EndedGesture<TapGesture>",
    "func onEnded(_) -> _TapGestureModifier"
   ],
-  "Text.DateStyle": [
-   "struct DateStyle",
-   "enum DateStyle"
-  ],
-  "Text.DateStyle.date": [
-   "static var date: Text.DateStyle",
-   "case date"
-  ],
-  "Text.DateStyle.offset": [
-   "static var offset: Text.DateStyle",
-   "case offset"
-  ],
-  "Text.DateStyle.relative": [
-   "static var relative: Text.DateStyle",
-   "case relative"
-  ],
-  "Text.DateStyle.time": [
-   "static var time: Text.DateStyle",
-   "case time"
-  ],
-  "Text.DateStyle.timer": [
-   "static var timer: Text.DateStyle",
-   "case timer"
-  ],
   "Text.Layout.subscript(_:)": [
    "subscript(index) -> Text.Layout.Line",
    "subscript(i) -> Text.Layout.Run"
-  ],
-  "Text.LineStyle": [
-   "struct LineStyle",
-   "enum LineStyle"
-  ],
-  "Text.LineStyle.single": [
-   "static var single: Text.LineStyle",
-   "case single"
   ],
   "Text.baselineOffset(_:)": [
    "func baselineOffset(_) -> Text",
@@ -8938,10 +8522,6 @@
    "func fontWidth(_) -> Text",
    "func fontWidth(_) -> some"
   ],
-  "Text.kerning(_:)": [
-   "func kerning(_) -> Text",
-   "func kerning(_) -> some"
-  ],
   "Text.monospaced(_:)": [
    "func monospaced(_) -> Text",
    "func monospaced(_) -> some"
@@ -8949,18 +8529,6 @@
   "Text.monospacedDigit()": [
    "func monospacedDigit() -> Text",
    "func monospacedDigit() -> some"
-  ],
-  "Text.strikethrough(_:color:)": [
-   "func strikethrough(_, color) -> Text",
-   "func strikethrough(_, color) -> some"
-  ],
-  "Text.tracking(_:)": [
-   "func tracking(_) -> Text",
-   "func tracking(_) -> some"
-  ],
-  "Text.underline(_:color:)": [
-   "func underline(_, color) -> Text",
-   "func underline(_, color) -> some"
   ],
   "TextAttribute": [
    "protocol TextAttribute : Hashable",
@@ -9006,14 +8574,6 @@
    "var rawValue: Int8",
    "var rawValue: Int"
   ],
-  "VerticalEdge.Set.init(_:)": [
-   "init<S>(sequence: S)",
-   "init(_)"
-  ],
-  "ViewBuilder.buildBlock(_:)": [
-   "static func buildBlock(_) -> Content",
-   "static func buildBlock(_) -> TupleView<(repeat each Content)>"
-  ],
   "ViewDimensions.subscript(_:)": [
    "subscript(guide) -> CGFloat",
    "subscript(g) -> CGFloat"
@@ -9021,10 +8581,6 @@
   "ViewModifier.Content": [
    "typealias Content",
    "typealias Content = _ViewModifierContent"
-  ],
-  "ViewModifier.body(content:)": [
-   "@ViewBuilder func body(content) -> ViewModifier.Body",
-   "func body(content) -> ViewModifier.Body"
   ],
   "VisualEffect": [
    "protocol VisualEffect : Sendable, Animatable",

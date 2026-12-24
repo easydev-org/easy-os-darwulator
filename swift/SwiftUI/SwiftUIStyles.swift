@@ -1508,11 +1508,11 @@ extension ScrollTransitionConfiguration: Hashable {
     public func hash(into hasher: inout Hasher) {}
     public var hashValue: Int { return 0 }
 }
-public struct ScrollTransitionPhase: Hashable, Sendable {
-    public static let identity = ScrollTransitionPhase()
-    public static let topLeading = ScrollTransitionPhase()
-    public static let bottomTrailing = ScrollTransitionPhase()
-    public var isIdentity: Bool { return true }
+public enum ScrollTransitionPhase: Hashable, Sendable {
+    case topLeading
+    case identity
+    case bottomTrailing
+    public var isIdentity: Bool { return self == .identity }
 }
 public struct ScrollTransitionConfigurationPhaseContext {
     public init() {}
@@ -1563,8 +1563,29 @@ public struct ScrollBounceBehaviorExtras {
 }
 
 // Presentation / Window / Scene / Document types
-public enum WindowLevel: Hashable, Sendable {
-    case normal, floating, submenu, tornOffMenu, modalPanel, mainMenu, status, popUpMenu, screenSaver, dock, desktopIcon, desktop, cursor, assistiveTechHigh, overlay, helpTag, toolTip, critical, floatingExtras
+public struct WindowLevel: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let normal = WindowLevel(rawValue: 0)
+    public static let floating = WindowLevel(rawValue: 1)
+    public static let submenu = WindowLevel(rawValue: 2)
+    public static let tornOffMenu = WindowLevel(rawValue: 3)
+    public static let modalPanel = WindowLevel(rawValue: 4)
+    public static let mainMenu = WindowLevel(rawValue: 5)
+    public static let status = WindowLevel(rawValue: 6)
+    public static let popUpMenu = WindowLevel(rawValue: 7)
+    public static let screenSaver = WindowLevel(rawValue: 8)
+    public static let dock = WindowLevel(rawValue: 9)
+    public static let desktopIcon = WindowLevel(rawValue: 10)
+    public static let desktop = WindowLevel(rawValue: 11)
+    public static let cursor = WindowLevel(rawValue: 12)
+    public static let assistiveTechHigh = WindowLevel(rawValue: 13)
+    public static let overlay = WindowLevel(rawValue: 14)
+    public static let helpTag = WindowLevel(rawValue: 15)
+    public static let toolTip = WindowLevel(rawValue: 16)
+    public static let critical = WindowLevel(rawValue: 17)
+    public static let floatingExtras = WindowLevel(rawValue: 18)
+    public static let automatic = WindowLevel(rawValue: 0)
 }
 public struct WindowPlacement: Hashable, Sendable {
     var rawValue: Int
@@ -1788,8 +1809,24 @@ public struct TypesettingLanguage: Hashable, Sendable {
     public static let automatic = TypesettingLanguage("automatic")
     public static func language(_ code: String) -> TypesettingLanguage { return TypesettingLanguage(code) }
 }
-public enum WritingToolsBehavior: Hashable, Sendable { case automatic, none, complete, limited }
-public enum InterfaceOrientation: Hashable, Sendable { case portrait, landscapeLeft, landscapeRight, portraitUpsideDown }
+public struct WritingToolsBehavior: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let automatic = WritingToolsBehavior(rawValue: 0)
+    public static let complete = WritingToolsBehavior(rawValue: 1)
+    public static let limited = WritingToolsBehavior(rawValue: 2)
+    public static let disabled = WritingToolsBehavior(rawValue: 3)
+}
+public struct InterfaceOrientation: Hashable, Sendable, CaseIterable, Identifiable {
+    public var rawValue: String
+    public init(rawValue: String = "portrait") { self.rawValue = rawValue }
+    public var id: String { return rawValue }
+    public static let portrait = InterfaceOrientation(rawValue: "portrait")
+    public static let portraitUpsideDown = InterfaceOrientation(rawValue: "portraitUpsideDown")
+    public static let landscapeLeft = InterfaceOrientation(rawValue: "landscapeLeft")
+    public static let landscapeRight = InterfaceOrientation(rawValue: "landscapeRight")
+    public static let allCases: [InterfaceOrientation] = [.portrait, .portraitUpsideDown, .landscapeLeft, .landscapeRight]
+}
 public struct AccessibilityActionKind: Equatable, Sendable {
     public var rawValue: Int
     public static let `default` = AccessibilityActionKind(rawValue: 0)
@@ -2290,11 +2327,10 @@ public enum FrameResizePosition: Int8, Hashable, Sendable {
 public enum FrameResizeDirection: Int8, Hashable, Sendable {
     case inward = 0, outward = 1
 }
-public struct TouchBarItemPresence: Hashable, Sendable {
-    var rawValue: Int
-    public static let `default` = TouchBarItemPresence(rawValue: 0)
-    public static let optional = TouchBarItemPresence(rawValue: 1)
-    public static let required = TouchBarItemPresence(rawValue: 2)
+public enum TouchBarItemPresence: Hashable, Sendable {
+    case `default`(String)
+    case optional(String)
+    case required(String)
 }
 public struct DropInfo {
     public var location: CGPoint = .zero
@@ -2362,7 +2398,13 @@ public struct TabCustomizationBehavior: Hashable, Sendable {
     public static let overflowable = TabCustomizationBehavior(rawValue: 4)
     public static let sidebarOnly = TabCustomizationBehavior(rawValue: 5)
 }
-public enum TabRole: Hashable, Sendable { case `default`, search, sidebarOnly }
+public struct TabRole: Hashable, Sendable {
+    var rawValue: Int
+    public init(rawValue: Int = 0) { self.rawValue = rawValue }
+    public static let `default` = TabRole(rawValue: 0)
+    public static let search = TabRole(rawValue: 1)
+    public static let sidebarOnly = TabRole(rawValue: 2)
+}
 public struct TabPlacement: Hashable, Sendable {
     var rawValue: Int
     public static let automatic = TabPlacement(rawValue: 0)
@@ -2916,7 +2958,13 @@ public struct SensoryFeedback: Hashable, Sendable {
     public static let increase = SensoryFeedback(rawValue: 14)
     public static func impact(weight: Double, intensity: Double = 1) -> SensoryFeedback { return .impact }
     public static func impact(intensity: Double) -> SensoryFeedback { return .impact }
-    public enum Weight: Hashable, Sendable { case light, medium, heavy }
+    public struct Weight: Hashable, Sendable {
+        var rawValue: Int
+        public init(rawValue: Int = 0) { self.rawValue = rawValue }
+        public static let light = Weight(rawValue: 0)
+        public static let medium = Weight(rawValue: 1)
+        public static let heavy = Weight(rawValue: 2)
+    }
 }
 public protocol ShapeView<Content>: View {
     associatedtype Content: Shape
@@ -3385,14 +3433,9 @@ extension WindowLayoutRoot {
 extension TextSelection {
     public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
 }
-extension TextSelectionAffinity {
-    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
-}
+
 extension NavigationPath {
     public var codable: Any? { return nil }
-}
-extension InterfaceOrientation {
-    public var id: Int { return hashValue }
 }
 extension ListSectionSpacing {
     public static let custom = ListSectionSpacing(rawValue: 8)
@@ -3429,7 +3472,6 @@ extension SensoryFeedback { public static let pathComplete = SensoryFeedback(raw
 extension ShaderFunction { public var library: ShaderLibrary { return ShaderLibrary(name: "default") } }
 extension TextInputDictationBehavior { public static let preventDictation = TextInputDictationBehavior(rawValue: 2) }
 extension ToolbarCustomizationOptions { public static let alwaysAvailable = ToolbarCustomizationOptions(rawValue: 2) }
-extension WindowLevel { public static let automatic = WindowLevel.normal }
 extension WindowManagerRole { public static let associated = WindowManagerRole(rawValue: 3) }
 
 

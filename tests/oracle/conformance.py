@@ -171,7 +171,8 @@ def load_ours(module):
         if s.get("accessLevel") not in ("public", "open"):
             continue
         key = ".".join(s.get("pathComponents", []))
-        out[key] = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
+        decl = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
+        out.setdefault(key, []).append(decl)
     # Protocol-extension synthesized members live in a compact gzip sidecar for
     # SwiftUI (keeps the checked-in graph small).
     sp = os.path.join(SYM_DIR, module + ".synthesized.json.gz")
@@ -179,8 +180,8 @@ def load_ours(module):
         sd = json.loads(gzip.open(sp, "rt").read())
         for s in sd.get("symbols", []):
             key = ".".join(s.get("pathComponents", []))
-            if key not in out:
-                out[key] = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
+            decl = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
+            out.setdefault(key, []).append(decl)
     return out
 
 
@@ -205,14 +206,17 @@ def main():
         tot_common += len(common); tot_apple += len(am); tot_ours += len(om)
         drifts = {}
         for k in sorted(common):
-            na, no = norm(am[k]), norm(om[k])
+            na = norm(am[k])
             # `Self` in a declaration means the enclosing type; expand it to the
             # symbol's root type so both spellings compare equal.
             root = k.split(".")[0]
             na = na.replace("__SELF__", root)
-            no = no.replace("__SELF__", root)
-            if na != no:
-                drifts[k] = [na, no]
+            ours_decls = om[k]
+            if isinstance(ours_decls, str):
+                ours_decls = [ours_decls]
+            normed = [norm(x).replace("__SELF__", root) for x in ours_decls]
+            if na not in normed:
+                drifts[k] = [na, normed[0]]
         cur[m] = drifts
         cov = len(common) / len(am) * 100.0 if am else 0.0
         report.append((m, len(am), len(om), len(common), len(am) - len(common), len(om) - len(common), cov, len(drifts)))

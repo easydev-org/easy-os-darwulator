@@ -2607,3 +2607,44 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   基线 2,260 → **2,257**，新 drift 0；common 从 40,825 → **41,708**（coverage 34.7%）。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/
   `apple_layout_gate` PASS；ABI baseline 12,224；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。
+
+### P27.3v — 剩余 kind 差异对齐（enum/struct）+ Apple-SDK 宽客户端与重载符号
+
+- 按 Apple swiftinterface 对齐剩余 struct/enum kind 差异（conformance 中 `case` vs `static var`）：
+  * `InterfaceOrientation`/`MenuOrder`/`PencilPreferredAction`/`ScrollBounceBehavior`/`ScrollDismissesKeyboardMode`/
+    `ScrollIndicatorVisibility`/`TabBarPlacement`/`TabRole`/`WindowLevel`/`WritingToolsBehavior`/`SymbolRenderingMode`/
+    `Text.DateStyle`/`Text.LineStyle`/`Shader.UsageType`/`SensoryFeedback.Weight` 改为 Apple 的 struct 常量命名空间；
+  * `TextSelectionAffinity`/`ScrollTransitionPhase`/`TouchBarItemPresence` 改为 Apple 的 enum（`automatic/upstream/downstream`、
+    `topLeading/identity/bottomTrailing`、`default(String)/optional(String)/required(String)`）；
+  * `Shader.Argument` 改为 struct 并提供 Apple 全部工厂方法（`float/float2/float3/float4/floatArray/color/colorArray/image/data/size/point/boundingRect`）；
+    `Text.LineStyle.Pattern` 补齐 `solid/dot/dash/dashDot/dashDotDot`。
+- `ops=71` 与 `underline/strikethrough/kerning/tracking/baselineOffset`：`Text._makeNode` 现在把 Text.modifiers 中
+  kerning/tracking/baseline/underline/strikethrough 转成 `Modified` 节点（`Text.kerning/_tracking/_underline()` 之前是空实现导致
+  `app2` 的 `multi=... stroke=true` 回归，已修复）。`Text.kerning/underline/strikethrough/tracking` 在 `SwiftUIAppleOverloads.swift`
+  中返回带 modifier 的 Text，`View.strikethrough` 改为 `_ModifiedView`。
+- Apple-ABI 重载与 effect 类型：新增 `SwiftUIAppleOverloads.swift`，包含 `_GrayscaleEffect/_BrightnessEffect/_ContrastEffect/
+  _SaturationEffect/_ColorInvertEffect/_ColorMultiplyEffect/_HueRotationEffect/_BlendModeEffect/_CompositingGroupEffect/_BlurEffect/
+  _ScaleEffect/_OffsetEffect/_RotationEffect/_FixedSizeLayout/_AspectRatioLayout/_HiddenModifier/_OverlayModifier/_MaskEffect/
+  _AllowsHitTestingModifier/_ContentShapeModifier/_HoverRegionModifier/_GeometryActionModifier/_EnvironmentKeyTransformModifier/
+  _LayoutPriorityTraitKey/_ZIndexTraitKey/_TagValueTraitKey/DefaultShareLinkLabel/DefaultTabLabel/CollectionOfOne` 以及一批
+  Apple 重载（`submitLabel(SubmitLabel)`、`keyboardShortcut(KeyEquivalent, EventModifiers)`、`searchable(text:placement:prompt:)`、
+  `toolbarBackground(Visibility/ToolbarPlacement...)`、`drawingGroup(opaque:colorMode:)`、`imageScale(Image.Scale)`、
+  `onKeyPress(KeyEquivalent, ()->KeyPress.Result)`、`onLongPressGesture(...pressing:perform:)`、`onSubmit(of:_:)`、
+  `focused(FocusState<Bool>.Binding)`、`alert/confirmationDialog` LocalizedStringKey、`popover(...attachmentAnchor: PopoverAttachmentAnchor)`、
+  `inspector`、`overlay/mask/border/toolbar`、`gaugeStyle/controlGroupStyle/labeledContentStyle/disclosureGroupStyle/datePickerStyle`、
+  `Text.strikethrough/underline/kerning/tracking`、`Link/Label/GroupBox/Picker/LabeledContent/DisclosureGroup/DatePicker/
+  SecureField/ColorPicker` LocalizedStringKey init、`Anchor.Source.bounds` 等）。与已有 `Int` 版重载冲突处使用
+  `@_disfavoredOverload`；`popover` 新重载改为复用 `_PopoverView` 保证 p19 `popover=1` 行为。
+- `ModifiedContent where Modifier == AccessibilityAttachmentModifier` 的链式 a11y 方法现在通过扩展后的 `_copy`
+  正确合并 `heading/sortPriority/inputLabels/addTraits/actionKind/scrollAction/customContent` 字段（修复 p273 中
+  `headings=[]/prio=[]/inputs=[]` 回归）。
+- 新增 Apple-SDK 宽客户端 `tests/abi/apple_clients/swiftui_types.swift`（846 个 SwiftUI 未定义符号，711 resolved = 84.0%，
+  135 missing），并重新生成 `apple_symbol_gate.json`；`SwiftUIAppleOverloads.swift` 使 `swiftui_surface` 294/300 保持，
+  `swiftui_types` 进入门禁基线。
+- 行为测试 `tests/ui/p273.swift` 新增 `enumcheck/enumcheck2/enumcheck3` 三行（switch/enum case、struct 常量相等、
+  `ScrollTransitionPhase.isIdentity`、`InterfaceOrientation.allCases.count=4`、`Shader.Argument.float`、`Text.LineStyle`、
+  `Text.DateStyle`），`run_p273.sh` 预期同步。
+- conformance：SwiftUI drift 246 → **186**，SwiftUICore 171 → **125**，基线 2,260 → **2,146**（新 drift 0）；
+  common 41,708 → **42,781**（coverage 35.6%）。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/`apple_layout_gate` PASS；
+  ABI baseline 12,307 符号；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。
