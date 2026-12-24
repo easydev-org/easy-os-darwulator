@@ -693,6 +693,7 @@ extension Material: ShapeStyle {
 }
 
 public struct MaterialActiveAppearance: Sendable, Equatable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     public var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let automatic = MaterialActiveAppearance(0)
@@ -1400,6 +1401,7 @@ public struct SymbolVariants: Hashable, Sendable {
 }
 
 public struct BackgroundProminence: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let standard = BackgroundProminence(0)
@@ -1411,6 +1413,7 @@ public enum MenuOrder: Hashable, Sendable {
 }
 
 public struct SpringLoadingBehavior: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let automatic = SpringLoadingBehavior(0)
@@ -1466,6 +1469,7 @@ public struct DismissSearchAction {
 }
 
 public struct SearchSuggestionsPlacement: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let automatic = SearchSuggestionsPlacement(0)
@@ -1493,6 +1497,7 @@ public enum PencilPreferredAction: Hashable, Sendable {
 }
 
 public struct TextSelectionAffinity: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let automatic = TextSelectionAffinity(0)
@@ -1501,6 +1506,7 @@ public struct TextSelectionAffinity: Hashable, Sendable {
 }
 
 public struct ToolbarLabelStyle: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let automatic = ToolbarLabelStyle(0)
@@ -1521,6 +1527,7 @@ public struct RenameAction {
 }
 
 public struct BadgeProminence: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let standard = BadgeProminence(0)
@@ -1539,6 +1546,7 @@ public struct OpenDocumentAction {
 
 // Small enums used by modifiers.
 public struct SubmitLabel: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     init(_ r: Int) { rawValue = r }
     public static let done = SubmitLabel(0)

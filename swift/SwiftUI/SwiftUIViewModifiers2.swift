@@ -116,14 +116,12 @@ extension View {
     @_disfavoredOverload public func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": titleKey.key])) }
     @_disfavoredOverload public func navigationTitle(_ title: Text) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": String(describing: title)])) }
     @_disfavoredOverload public func help(_ textKey: LocalizedStringKey) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": textKey.key])) }
-    @_disfavoredOverload public func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
-    @inlinable public func accessibilityLabel(_ label: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @_disfavoredOverload public func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: label.key)) }
+    @inlinable public func accessibilityLabel(_ label: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: "\(label)")) }
     @_disfavoredOverload public func accessibilityLabel(_ label: LocalizedStringKey, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
     @inlinable public func accessibilityLabel(_ label: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
     @inlinable public func accessibilityHint(_ hint: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
     @inlinable public func accessibilityValue(_ value: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
-    @inlinable public func accessibilityIdentifier(_ identifier: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
-    @inlinable public func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
 }
 
 extension View {
@@ -136,8 +134,6 @@ extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
     @inlinable public func accessibilityHint(_ hint: LocalizedStringKey) -> ModifiedContent<Content, Modifier> { return self }
     @inlinable public func accessibilityValue(_ value: Text) -> ModifiedContent<Content, Modifier> { return self }
     @inlinable public func accessibilityValue(_ value: LocalizedStringKey) -> ModifiedContent<Content, Modifier> { return self }
-    @inlinable public func accessibilityLabel(_ label: Text) -> ModifiedContent<Content, Modifier> { return self }
-    @inlinable public func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Content, Modifier> { return self }
 }
 // P27.3h: final View modifiers (focus/keyboard/scroll geometry/preferences).
 extension View {

@@ -1522,6 +1522,7 @@ public struct ScrollInputBehavior: Equatable, Sendable {
     public static func disabled(_ kind: ScrollInputKind) -> ScrollInputBehavior { return disabled }
 }
 public struct ScrollAnchorRole: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     public static let initialization = ScrollAnchorRole(rawValue: 0)
     public static let sizeChanges = ScrollAnchorRole(rawValue: 1)
@@ -1988,6 +1989,7 @@ public struct TextSelection: Hashable, Sendable {
 
 // Toolbar / Commands / Window extras
 public struct ToolbarPlacement: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     public static let automatic = ToolbarPlacement(rawValue: 0)
     public static let bottomBar = ToolbarPlacement(rawValue: 1)
@@ -2163,6 +2165,7 @@ public struct ContentMarginPlacement: Hashable, Sendable {
     public static let scrollIndicators = ContentMarginPlacement(rawValue: 2)
 }
 public struct ContainerBackgroundPlacement: Hashable, Sendable {
+    public init(rawValue: Int) { self.rawValue = rawValue }
     var rawValue: Int
     public static let automatic = ContainerBackgroundPlacement(rawValue: 0)
     public static let navigation = ContainerBackgroundPlacement(rawValue: 1)
@@ -2988,9 +2991,28 @@ public struct _AppearanceActionModifier: ViewModifier {
     public func body(content: _ViewModifierContent) -> Never { fatalError() }
 }
 public struct AccessibilityAttachmentModifier: ViewModifier {
+    public var label: String? = nil
+    public var hint: String? = nil
+    public var value: String? = nil
+    public var identifier: String? = nil
+    public var isHidden: Bool? = nil
     public init() {}
+    public init(label: String? = nil, hint: String? = nil, value: String? = nil, identifier: String? = nil, isHidden: Bool? = nil) {
+        self.label = label; self.hint = hint; self.value = value; self.identifier = identifier; self.isHidden = isHidden
+    }
     public typealias Body = Never
     public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+extension AccessibilityAttachmentModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let child = content()
+        if let l = label { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityLabel"]); n.mod = _Mod(name: "accessibilityLabel", args: ["label": l]); n.add(child); return n }
+        if let h = hint { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityHint"]); n.mod = _Mod(name: "accessibilityHint", args: ["hint": h]); n.add(child); return n }
+        if let v = value { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityValue"]); n.mod = _Mod(name: "accessibilityValue", args: ["value": v]); n.add(child); return n }
+        if let id = identifier { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityIdentifier"]); n.mod = _Mod(name: "accessibilityIdentifier", args: ["id": id]); n.add(child); return n }
+        if let hd = isHidden { let n = _VNode(kind: "Modified", props: ["mod": "accessibilityHidden"]); n.mod = _Mod(name: "accessibilityHidden", args: ["hidden": hd ? "1" : "0"]); n.add(child); return n }
+        return child
+    }
 }
 extension Environment {
     public enum Content<Value> {

@@ -2380,3 +2380,25 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 度量：SwiftUI 顶层类型 Apple 479 / 我们全部 present；View 修饰符 425/449；
   Apple 公开类型成员（func/var/subscript，非下划线）覆盖 1043/1848（56.4%），
   其余为 Apple 内部/协议派生的重载与下划线成员。
+
+### P27.3i — 成员覆盖补全 + accessibility 附件修饰符接线
+
+- 新增 `swift/SwiftUI/SwiftUICompleteness.swift`：补齐 Apple 表面成员
+  `Spring`（smooth/snappy/bouncy/settlingDuration/value/velocity/update/force）、
+  `PointerStyle` 12 个光标常量与 `shape`、`Text` 属性与初始化器（`Image`/`Date`/日期区间/
+  计时区间/accessibility/layout 指标）、`Text.DateStyle: Codable`、`TransitionPhase.isIdentity/value`、
+  `Binding` 条件 `Collection`/`Identifiable` 与可选/AnyHashable 初始化器、
+  `EdgeInsets.rounded/approximates/r`、`Shader`（function/arguments/dithersColor/compile/UsageType）、
+  `Animation` 自定义动画回调与调试描述、`Color` 线性分量与 darken/lighten、`TabBarPlacement`/
+  `ToolbarItemPlacement`/`ToolbarPlacement`/`ContainerBackgroundPlacement` 等常量、
+  `ScrollTransitionConfiguration` 工厂与 `PencilHoverPose`/`PencilDoubleTapGestureValue`/`Viewpoint3D`
+  相等性、多种杂项枚举的 CaseIterable/常量。
+- `AccessibilityAttachmentModifier` 携带 label/hint/value/identifier/isHidden 并通过
+  `_SwiftUIModifierNode` 输出到 `_Mod`，`accessibilityLabel(_:)`/`accessibilityIdentifier`/
+  `accessibilityHint`/`accessibilityValue`/`accessibilityHidden` 等 Apple 重载返回
+  `ModifiedContent<Self, AccessibilityAttachmentModifier>` 且保持渲染 stats 统计
+  （`ui/run_p19.sh` 恢复 PASS）。
+- 门禁：host `tests/run_all.sh` **73/73**；`apple_symbol_gate` 全客户端 100%；
+  `conformance` 0 new drift；ABI baseline 11,978；度量：Apple 公开类型成员覆盖
+  **1153/1619 = 71.2%**（非下划线 func/var/subscript），SwiftUI 顶层类型 479/479 全 present，
+  View 修饰符 425/449。

@@ -280,11 +280,11 @@ extension View {
         return clipShape(Rectangle(), style: FillStyle(antialiased: antialiased))
     }
     public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
-    @_disfavoredOverload public func accessibilityLabel(_ label: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityLabel", args: ["label": label])) }
-    @_disfavoredOverload public func accessibilityIdentifier(_ id: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityIdentifier", args: ["id": id])) }
-    @_disfavoredOverload public func accessibilityHint(_ hint: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHint", args: ["hint": hint])) }
-    @_disfavoredOverload public func accessibilityValue(_ value: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityValue", args: ["value": value])) }
-    @_disfavoredOverload public func accessibilityHidden(_ hidden: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHidden", args: ["hidden": hidden ? "1" : "0"])) }
+    @_disfavoredOverload public func accessibilityLabel(_ label: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: label)) }
+    @_disfavoredOverload public func accessibilityIdentifier(_ id: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(identifier: id)) }
+    @_disfavoredOverload public func accessibilityHint(_ hint: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(hint: hint)) }
+    @_disfavoredOverload public func accessibilityValue(_ value: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(value: value)) }
+    @_disfavoredOverload public func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(isHidden: hidden)) }
     public func accessibilityElement(children: Int = 0) -> some View { return self }
     public func accessibilityAddTraits(_ traits: Int) -> some View { return self }
     public func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View { return self }
@@ -956,6 +956,9 @@ public struct ToolbarItemGroup<Content: View>: View, _SwiftUIViewNode {
     }
 }
 public struct ToolbarItemPlacement {
+    public var rawValue: Int
+    public init() { rawValue = 0 }
+    public init(rawValue: Int) { self.rawValue = rawValue }
     public static let automatic = ToolbarItemPlacement()
     public static let principal = ToolbarItemPlacement()
     public static let navigation = ToolbarItemPlacement()
