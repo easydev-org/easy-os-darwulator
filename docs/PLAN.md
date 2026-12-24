@@ -2957,3 +2957,21 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：conformance SwiftUI 0 / SwiftUICore 0（基线 1,833）；SwiftUI 覆盖率 **57.7% → 73.9%**（common 34,416 → 44,129），
   SwiftUICore **74.1% → 78.2%**；12 个 Apple-SDK 客户端仍 100% resolved；顶层类型 479/479；成员 1170/1170；公开修饰符 417/417；
   ABI 基线 13,324 符号；host 74/74、oracle 12/12、dual/dual3/layout/symleak PASS。
+
+## P27.3z+6 — 32 个内部 `_` 前缀 View 修饰符 + 支持类型（`_ColorMatrix` / `_VAlignment` / `_Detachable` / `_ScrollView` 族）
+
+- 新增 `swift/SwiftUI/SwiftUIPrivModifiers.swift`：
+  - 支持类型：`_ColorMatrix`（`Equatable, Codable`、`init(color:in:)`、`*`）、`_VAlignment`、`_Detachable`/`_DetachableProperties`/
+    `_EmptyDetached`/`_DetachedPlaceholder<T>`、`_BackdropEffectPlaceholder`、`_ScrollableContentProvider`、`_ScrollViewConfig`、
+    `_ScrollView<Provider>`（含 `Main`）、`_AligningContentProvider<Content>`（`AligningContentProviderLayout: ViewModifier`）、
+    `_ScrollViewRoot<P>`。
+  - View 修饰符：`_automaticPadding(_:)`、`_ignoresAutomaticPadding(_:)`、`_colorMonochrome(_:amount:bias:)`、`_colorMatrix(_:)`、
+    `_containerShape(_:)`、`_cover(item:onDismiss:content:)`/`_cover(isPresented:onDismiss:content:)`、`_defaultContext()`、
+    `_detached(with:_:)`/`_detached(_:)`、`_identified(by:)`、`_listLinkedGroup(_:)`、`_logChanges()`、`_printChanges()`、
+    `_navigationDestination(isPresented:content:)`/`(item:content:)`/`(isPresented:storyboardName:)`/`(item:storyboardName:)`、
+    `_onBindingChange(_:perform:)`、`_onButtonGesture(pressing:perform:)`、`_onEnvironmentChange(_:perform:)` 两版、
+    `_prefersDefaultFocus(_:)`、`_scrollable(stretchChildrenToMaxHeight:horizontal:vertical:)`、`_texturedSegmentedControlStyle()`、
+    `_trait(_:_:isEnabled:)`、`_backdropEffect(_:)`、`_lineHeightMultiple(_:)`（internal，与 Apple 一致）。
+- 结果：Apple 接口中 32 个 `_` 前缀 View 修饰符 **全部在 `libSwiftUI.dylib` 导出**（31 public + `_lineHeightMultiple` internal）；
+  conformance SwiftUI 0 / SwiftUICore 0（基线 1,833）；顶层类型 479/479；12 个 Apple-SDK 客户端 100% resolved；
+  host 74/74、oracle 12/12、dual/dual3/layout/symleak PASS；ABI 基线 13,324 符号。
