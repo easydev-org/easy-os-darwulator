@@ -1338,36 +1338,47 @@ extension ShapeStyle where Self == SelectionShapeStyle {
     @_alwaysEmitIntoClient public static var selection: SelectionShapeStyle { return SelectionShapeStyle() }
 }
 
-public extension ShapeStyle {
-    @_alwaysEmitIntoClient static var regularMaterial: Material { return .regular }
-    @_alwaysEmitIntoClient static var thickMaterial: Material { return .thick }
-    @_alwaysEmitIntoClient static var thinMaterial: Material { return .thin }
-    @_alwaysEmitIntoClient static var ultraThinMaterial: Material { return .ultraThin }
-    @_alwaysEmitIntoClient static var ultraThickMaterial: Material { return .ultraThick }
-    @_alwaysEmitIntoClient static var bar: Material { return .bar }
-    @_alwaysEmitIntoClient static var primary: HierarchicalShapeStyle { return .primary }
-    @_alwaysEmitIntoClient static var secondary: HierarchicalShapeStyle { return .secondary }
-    @_alwaysEmitIntoClient static var tertiary: HierarchicalShapeStyle { return .tertiary }
-    @_alwaysEmitIntoClient static var quaternary: HierarchicalShapeStyle { return .quaternary }
-    @_alwaysEmitIntoClient static var quinary: HierarchicalShapeStyle { return .quinary }
-    @_alwaysEmitIntoClient static var red: Color { return Color.red }
-    @_alwaysEmitIntoClient static var orange: Color { return Color.orange }
-    @_alwaysEmitIntoClient static var yellow: Color { return Color.yellow }
-    @_alwaysEmitIntoClient static var green: Color { return Color.green }
-    @_alwaysEmitIntoClient static var mint: Color { return Color.mint }
-    @_alwaysEmitIntoClient static var teal: Color { return Color.teal }
-    @_alwaysEmitIntoClient static var cyan: Color { return Color.cyan }
-    @_alwaysEmitIntoClient static var blue: Color { return Color.blue }
-    @_alwaysEmitIntoClient static var indigo: Color { return Color.indigo }
-    @_alwaysEmitIntoClient static var purple: Color { return Color.purple }
-    @_alwaysEmitIntoClient static var pink: Color { return Color.pink }
-    @_alwaysEmitIntoClient static var brown: Color { return Color.brown }
-    @_alwaysEmitIntoClient static var white: Color { return Color.white }
-    @_alwaysEmitIntoClient static var gray: Color { return Color.gray }
-    @_alwaysEmitIntoClient static var black: Color { return Color.black }
-    @_alwaysEmitIntoClient static var clear: Color { return Color.clear }
+extension ShapeStyle where Self == Material {
+    @_alwaysEmitIntoClient public static var regularMaterial: Material { return .regular }
+    @_alwaysEmitIntoClient public static var thickMaterial: Material { return .thick }
+    @_alwaysEmitIntoClient public static var thinMaterial: Material { return .thin }
+    @_alwaysEmitIntoClient public static var ultraThinMaterial: Material { return .ultraThin }
+    @_alwaysEmitIntoClient public static var ultraThickMaterial: Material { return .ultraThick }
+    @_alwaysEmitIntoClient public static var bar: Material { return .bar }
 }
-
+extension ShapeStyle where Self == HierarchicalShapeStyle {
+    @_alwaysEmitIntoClient public static var primary: HierarchicalShapeStyle { return .primary }
+}
+extension ShapeStyle where Self == HierarchicalShapeStyle {
+    @_alwaysEmitIntoClient public static var secondary: HierarchicalShapeStyle { return .secondary }
+}
+extension ShapeStyle where Self == HierarchicalShapeStyle {
+    @_alwaysEmitIntoClient public static var tertiary: HierarchicalShapeStyle { return .tertiary }
+}
+extension ShapeStyle where Self == HierarchicalShapeStyle {
+    @_alwaysEmitIntoClient public static var quaternary: HierarchicalShapeStyle { return .quaternary }
+}
+extension ShapeStyle where Self == HierarchicalShapeStyle {
+    @_alwaysEmitIntoClient public static var quinary: HierarchicalShapeStyle { return .quinary }
+}
+extension ShapeStyle where Self == Color {
+    @_alwaysEmitIntoClient public static var red: Color { return Color.red }
+    @_alwaysEmitIntoClient public static var orange: Color { return Color.orange }
+    @_alwaysEmitIntoClient public static var yellow: Color { return Color.yellow }
+    @_alwaysEmitIntoClient public static var green: Color { return Color.green }
+    @_alwaysEmitIntoClient public static var mint: Color { return Color.mint }
+    @_alwaysEmitIntoClient public static var teal: Color { return Color.teal }
+    @_alwaysEmitIntoClient public static var cyan: Color { return Color.cyan }
+    @_alwaysEmitIntoClient public static var blue: Color { return Color.blue }
+    @_alwaysEmitIntoClient public static var indigo: Color { return Color.indigo }
+    @_alwaysEmitIntoClient public static var purple: Color { return Color.purple }
+    @_alwaysEmitIntoClient public static var pink: Color { return Color.pink }
+    @_alwaysEmitIntoClient public static var brown: Color { return Color.brown }
+    @_alwaysEmitIntoClient public static var white: Color { return Color.white }
+    @_alwaysEmitIntoClient public static var gray: Color { return Color.gray }
+    @_alwaysEmitIntoClient public static var black: Color { return Color.black }
+    @_alwaysEmitIntoClient public static var clear: Color { return Color.clear }
+}
 // P27.3a: Environment / Scene / Presentation support value types & actions.
 
 public enum SymbolRenderingMode: Hashable, Sendable {

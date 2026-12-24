@@ -39,56 +39,103 @@ public enum PreviewLayout {
     case device
 }
 extension View {
-    @_disfavoredOverload public func accessibilityRotor<Content: AccessibilityRotorContent>(_ label: Text, @ViewBuilder entries: @escaping () -> Content) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "accessibilityRotor")))
-    }
-    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, trigger: some Equatable, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "keyframeAnimator")))
-    }
-    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, repeating: Bool = true, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "keyframeAnimator")))
-    }
-    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(trigger: some Equatable, initialValue: Value, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "keyframeAnimator")))
-    }
-    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, trigger: some Equatable, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "phaseAnimator")))
-    }
-    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "phaseAnimator")))
-    }
-    @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, isActive: Bool = true) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "symbolEffect")))
-    }
-    @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "symbolEffect")))
-    }
-    @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Int) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "symbolEffect")))
-    }
-    @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Bool) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "symbolEffect")))
-    }
-    @_disfavoredOverload public func textScale(_ scale: Text.Scale = .default, isEnabled: Bool = true) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "textScale")))
-    }
-    @_disfavoredOverload public func navigationDocument<D: FileDocument>(_ document: D) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "navigationDocument")))
-    }
-    @_disfavoredOverload public func previewLayout(_ value: PreviewLayout) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "previewLayout")))
-    }
-    @_disfavoredOverload public func previewContext<C>(_ value: C) -> AnyView where C: PreviewContext {
-        return AnyView(_ModifiedView(self, _Mod(name: "previewContext")))
-    }
-    @_disfavoredOverload public func typesettingLanguage(_ language: _TypesettingLanguageValue, isEnabled: Bool = true) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "typesettingLanguage")))
-    }
-    @_disfavoredOverload public func onVolumeViewpointChange(updateStrategy: VolumeViewpointUpdateStrategy = .supported, initial: Bool = true, _ action: @escaping (Viewpoint3D?, Viewpoint3D) -> Void) -> AnyView {
-        return AnyView(_ModifiedView(self, _Mod(name: "onVolumeViewpointChange")))
-    }
+    @_disfavoredOverload public func accessibilityRotor<Content: AccessibilityRotorContent>(_ label: Text, @ViewBuilder entries: @escaping () -> Content) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityRotor")) }
+    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, trigger: some Equatable, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View { return _ModifiedView(self, _Mod(name: "keyframeAnimator")) }
+    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, repeating: Bool = true, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View { return _ModifiedView(self, _Mod(name: "keyframeAnimator")) }
+    @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(trigger: some Equatable, initialValue: Value, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View { return _ModifiedView(self, _Mod(name: "keyframeAnimator")) }
+    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, trigger: some Equatable, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> some View { return _ModifiedView(self, _Mod(name: "phaseAnimator")) }
+    @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> some View { return _ModifiedView(self, _Mod(name: "phaseAnimator")) }
+    @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, isActive: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
+    @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
+    @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Int) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
+    @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Bool) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
+    @_disfavoredOverload public func textScale(_ scale: Text.Scale = .default, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "textScale")) }
+    @_disfavoredOverload public func navigationDocument<D: FileDocument>(_ document: D) -> some View { return _ModifiedView(self, _Mod(name: "navigationDocument")) }
+    @_disfavoredOverload public func previewLayout(_ value: PreviewLayout) -> some View { return _ModifiedView(self, _Mod(name: "previewLayout")) }
+    @_disfavoredOverload public func previewContext<C>(_ value: C) -> some View {return _ModifiedView(self, _Mod(name: "previewContext"))}
+    @_disfavoredOverload public func typesettingLanguage(_ language: _TypesettingLanguageValue, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "typesettingLanguage")) }
+    @_disfavoredOverload public func onVolumeViewpointChange(updateStrategy: VolumeViewpointUpdateStrategy = .supported, initial: Bool = true, _ action: @escaping (Viewpoint3D?, Viewpoint3D) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onVolumeViewpointChange")) }
 }
 public struct _TypesettingLanguageValue: Hashable, Sendable {
     public var code: String
     public init(_ code: String) { self.code = code }
+}
+// P27.3f: remaining View modifiers that are implementable with our current modules
+// (Transferable / UTType / UserDefaults / Predicate / ObjectiveC.Selector / drag & drop).
+extension View {
+    @_disfavoredOverload public func defaultAppStorage(_ store: UserDefaults) -> some View { return _ModifiedView(self, _Mod(name: "defaultAppStorage")) }
+    @_disfavoredOverload public func indexViewStyle(_ style: IndexViewStyle) -> some View { return _ModifiedView(self, _Mod(name: "indexViewStyle")) }
+    @_disfavoredOverload public func copyable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "copyable")) }
+    @_disfavoredOverload public func cuttable<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "cuttable")) }
+    @_disfavoredOverload public func draggable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "draggable")) }
+    @_disfavoredOverload public func dropDestination<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T], CGPoint) -> Bool, isTargeted: @escaping (Bool) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "dropDestination")) }
+    @_disfavoredOverload public func itemProvider(_ action: (() -> NSItemProvider?)?) -> some View { return _ModifiedView(self, _Mod(name: "itemProvider")) }
+    @_disfavoredOverload public func onCopyCommand(perform payloadAction: @escaping () -> [NSItemProvider]) -> some View { return _ModifiedView(self, _Mod(name: "onCopyCommand")) }
+    @_disfavoredOverload public func onCutCommand(perform payloadAction: @escaping () -> [NSItemProvider]) -> some View { return _ModifiedView(self, _Mod(name: "onCutCommand")) }
+    @_disfavoredOverload public func onPasteCommand(of supportedContentTypes: [UTType], perform payloadAction: @escaping ([NSItemProvider]) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onPasteCommand")) }
+    @_disfavoredOverload public func onPasteCommand(of supportedContentTypes: [UTType], perform payloadAction: @escaping ([NSItemProvider]) -> Void, options: Any = ()) -> some View { return _ModifiedView(self, _Mod(name: "onPasteCommand")) }
+    @_disfavoredOverload public func pasteDestination<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "pasteDestination")) }
+    @_disfavoredOverload public func onCommand(_ selector: Selector, perform action: (() -> Void)? = nil) -> some View { return _ModifiedView(self, _Mod(name: "onCommand")) }
+    @_disfavoredOverload public func exportsItemProviders(_ contentTypes: [UTType], onExport: @escaping ([NSItemProvider]) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "exportsItemProviders")) }
+    @_disfavoredOverload public func importsItemProviders(_ contentTypes: [UTType], onImport: @escaping ([NSItemProvider]) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "importsItemProviders")) }
+    @_disfavoredOverload public func exportableToServices<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "exportableToServices")) }
+    @_disfavoredOverload public func importableFromServices<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Bool) -> some View { return _ModifiedView(self, _Mod(name: "importableFromServices")) }
+    @_disfavoredOverload public func fileDialogURLEnabled(_ predicate: Predicate<URL>) -> some View { return _ModifiedView(self, _Mod(name: "fileDialogURLEnabled")) }
+    @_disfavoredOverload public func textContentType(_ textContentType: NSTextContentType?) -> some View { return _ModifiedView(self, _Mod(name: "textContentType")) }
+    @_disfavoredOverload public func touchBar<Content: View>(_ touchBar: TouchBar<Content>) -> some View { return _ModifiedView(self, _Mod(name: "touchBar")) }
+}
+// P27.3g: Apple generic style modifiers (shadowing legacy Int overloads via @_disfavoredOverload).
+extension View {
+    @_disfavoredOverload public func buttonStyle<S: PrimitiveButtonStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "buttonStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func buttonStyle<S: ButtonStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "buttonStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func toggleStyle<S: ToggleStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "toggleStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func labelStyle<S: LabelStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "labelStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func pickerStyle<S: PickerStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "pickerStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func textFieldStyle<S: TextFieldStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "textFieldStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func menuStyle<S: MenuStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "menuStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func formStyle<S: FormStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "formStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func groupBoxStyle<S: GroupBoxStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "groupBoxStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func navigationSplitViewStyle<S: NavigationSplitViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "navigationSplitViewStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func tabViewStyle<S: TabViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "tabViewStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func tableStyle<S: TableStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "tableStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func textEditorStyle<S: TextEditorStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "textEditorStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func navigationViewStyle<S: NavigationViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "navigationViewStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func controlSize(_ size: ControlSize) -> some View { return _ModifiedView(self, _Mod(name: "controlSize", args: ["size": "\(size)"])) }
+    @_disfavoredOverload public func buttonBorderShape(_ shape: ButtonBorderShape) -> some View { return _ModifiedView(self, _Mod(name: "buttonBorderShape", args: ["shape": shape.name])) }
+    @_disfavoredOverload public func listStyle<S: ListStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "listStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func windowStyle<S: WindowStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "windowStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func windowToolbarStyle<S: WindowToolbarStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "windowToolbarStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func menuBarExtraStyle<S: MenuBarExtraStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "menuBarExtraStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func badge(_ key: LocalizedStringKey) -> some View { return _ModifiedView(self, _Mod(name: "badge", args: ["text": key.key])) }
+    @_disfavoredOverload public func badge(_ count: Text) -> some View { return _ModifiedView(self, _Mod(name: "badge")) }
+}
+
+extension View {
+    @_disfavoredOverload public func progressViewStyle<S: ProgressViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "progressViewStyle", args: ["style": "\(S.self)"])) }
+    @_disfavoredOverload public func truncationMode(_ mode: Text.TruncationMode) -> some View { return _ModifiedView(self, _Mod(name: "truncationMode", args: ["mode": "\(mode)"])) }
+    @_disfavoredOverload public func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": titleKey.key])) }
+    @_disfavoredOverload public func navigationTitle(_ title: Text) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": String(describing: title)])) }
+    @_disfavoredOverload public func help(_ textKey: LocalizedStringKey) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": textKey.key])) }
+    @_disfavoredOverload public func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @inlinable public func accessibilityLabel(_ label: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @_disfavoredOverload public func accessibilityLabel(_ label: LocalizedStringKey, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @inlinable public func accessibilityLabel(_ label: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @inlinable public func accessibilityHint(_ hint: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @inlinable public func accessibilityValue(_ value: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @inlinable public func accessibilityIdentifier(_ identifier: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @inlinable public func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+}
+
+extension View {
+    @inlinable public func accessibilityHint(_ hint: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @inlinable public func accessibilityValue(_ value: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier()) }
+    @_disfavoredOverload public func badge(_ count: Int) -> some View { return _ModifiedView(self, _Mod(name: "badge", args: ["n": "\(count)"])) }
+}
+extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
+    @inlinable public func accessibilityHint(_ hint: Text) -> ModifiedContent<Content, Modifier> { return self }
+    @inlinable public func accessibilityHint(_ hint: LocalizedStringKey) -> ModifiedContent<Content, Modifier> { return self }
+    @inlinable public func accessibilityValue(_ value: Text) -> ModifiedContent<Content, Modifier> { return self }
+    @inlinable public func accessibilityValue(_ value: LocalizedStringKey) -> ModifiedContent<Content, Modifier> { return self }
+    @inlinable public func accessibilityLabel(_ label: Text) -> ModifiedContent<Content, Modifier> { return self }
+    @inlinable public func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Content, Modifier> { return self }
 }

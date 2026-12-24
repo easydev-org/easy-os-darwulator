@@ -2342,3 +2342,25 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   `VolumeViewpointUpdateStrategy.supported`、`PlaceholderContentView` 等支撑类型补齐。
 - 门禁：host `tests/run_all.sh` **73/73**；`p273_measure`: 顶层类型 present **479/479**；
   `p273_viewmods`: View 修饰符 404/449；ABI baseline 待重生成（下一步）。
+
+### P27.3f–g — SwiftUI Apple-ABI 客户端门禁 + 修饰符/泛型容器对齐
+
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_surface.swift`（用 Apple SDK 编译：
+  `SurfaceView`/`SurfaceApp` 覆盖 `Label`/`Button`/`Toggle`/`ProgressView`/`TextField`/`List`/`Section`/
+  `ForEach`/`Path`/`ShapeStyle`/`Animation`/`ShadowStyle`/`emphasis` 等，并在 `main` 中构造
+  `Angle`/`Spring`/`EventModifiers`/`Transaction`/`Gradient`/`Path`/`ViewSpacing`/`UnitCurve`/
+  `RectangleCornerRadii`/`KeyEquivalent` 打印确定性输出）。
+- Apple 修饰符签名对齐：`SwiftUIViewModifiers*.swift` 全部改为 `-> some View`（从 `-> AnyView`
+  转换，避免 Apple 客户端符号不匹配）；补齐 `progressViewStyle`/`truncationMode`/`navigationTitle`/
+  `help`/`accessibilityLabel`/`badge` 等 Apple 精确重载；`accessibilityLabel/Hint/Value/Identifier/Hidden`
+  返回 `ModifiedContent<Self, AccessibilityAttachmentModifier>`（`AccessibilityAttachmentModifier`
+  加入 SwiftUI 模块）。
+- 泛型容器对齐 Apple ABI：`List<Content, SelectionValue>`（`SelectionValue == Never` 的
+  `init(content:)`/`init(selection:content:)`/`ForEach` 便捷初始化）、`ProgressView<Label, CurrentValueLabel>`
+  （含 `init<V: BinaryFloatingPoint>(value:total:)` 等）、`TextField<Label>`（`Label == Text` 的
+  `LocalizedStringKey`/`String`/`onEditingChanged`/`onCommit`/`axis` 重载）；`ForEach` 的
+  `init(_:id:content:)` 移入 `extension ForEach where Content: View`；`AnyTransition.init(_ transition:)`
+  与 `Transition` 协议、`OpacityTransition` 补齐。
+- 门禁：`apple_symbol_gate` 新客户端 `swiftui_surface` **300 个 SwiftUI/Foundation 符号全部解析**
+  （基线已重生成）；`apple_layout_gate` 通过（补 UniformTypeIdentifiers/UserNotifications/OSLog
+  的 `-I`）；ABI baseline 10,940 符号；host `tests/run_all.sh` **73/73**。

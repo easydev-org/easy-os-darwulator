@@ -267,19 +267,24 @@ extension View {
     public func mask<S: View>(alignment: Alignment = .center, @ViewBuilder _ mask: @escaping () -> S) -> some View {
         return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(mask()) }))
     }
-    public func overlay<S: ShapeStyle>(_ style: S, in shape: Int = 0) -> some View { return self }
-    public func overlay<T: View>(_ overlay: T, alignment: Alignment = .center) -> some View {
+    @_disfavoredOverload public func overlay<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
+        return self
+    }
+    @_disfavoredOverload public func overlay<S: ShapeStyle, T: Shape>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View {
+        return self
+    }
+    public func overlay<Overlay: View>(_ overlay: Overlay, alignment: Alignment = .center) -> some View {
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { _renderAny(overlay) }))
     }
     @inlinable public func clipped(antialiased: Bool = false) -> some View {
         return clipShape(Rectangle(), style: FillStyle(antialiased: antialiased))
     }
     public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
-    public func accessibilityLabel(_ label: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityLabel", args: ["label": label])) }
-    public func accessibilityIdentifier(_ id: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityIdentifier", args: ["id": id])) }
-    public func accessibilityHint(_ hint: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHint", args: ["hint": hint])) }
-    public func accessibilityValue(_ value: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityValue", args: ["value": value])) }
-    public func accessibilityHidden(_ hidden: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHidden", args: ["hidden": hidden ? "1" : "0"])) }
+    @_disfavoredOverload public func accessibilityLabel(_ label: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityLabel", args: ["label": label])) }
+    @_disfavoredOverload public func accessibilityIdentifier(_ id: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityIdentifier", args: ["id": id])) }
+    @_disfavoredOverload public func accessibilityHint(_ hint: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHint", args: ["hint": hint])) }
+    @_disfavoredOverload public func accessibilityValue(_ value: String) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityValue", args: ["value": value])) }
+    @_disfavoredOverload public func accessibilityHidden(_ hidden: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityHidden", args: ["hidden": hidden ? "1" : "0"])) }
     public func accessibilityElement(children: Int = 0) -> some View { return self }
     public func accessibilityAddTraits(_ traits: Int) -> some View { return self }
     public func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View { return self }
@@ -336,7 +341,7 @@ extension View {
     public func tabViewStyle(_ style: Int) -> some View { return self }
     public func tableStyle(_ style: Int) -> some View { return self }
     public func scenePadding(_ edges: Edge.Set = .all) -> some View { return self }
-    public func truncationMode(_ mode: Int) -> some View { return _ModifiedView(self, _Mod(name: "truncationMode", args: ["mode": "\(mode)"])) }
+    
     public func minimumScaleFactor(_ factor: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "minimumScaleFactor", args: ["f": "\(factor)"])) }
     public func monospacedDigit() -> some View { return _ModifiedView(self, _Mod(name: "monospacedDigit")) }
     public func textSelection(_ enabled: Bool) -> some View { return self }

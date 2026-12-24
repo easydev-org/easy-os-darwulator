@@ -57,6 +57,9 @@ def main():
         "-I", os.path.join(ROOT, "swift", "Metal"),
         "-I", os.path.join(ROOT, "swift", "Combine"),
         "-I", os.path.join(ROOT, "swift", "Dispatch"),
+        "-I", os.path.join(ROOT, "swift", "UniformTypeIdentifiers"),
+        "-I", os.path.join(ROOT, "swift", "UserNotifications"),
+        "-I", os.path.join(ROOT, "swift", "OSLog"),
     ]
     r = subprocess.run([SWIFTC, "-target", "x86_64-apple-macosx26.0", "-sdk", SDK,
                         "-resource-dir", RES, "-parse-as-library"] + inc +

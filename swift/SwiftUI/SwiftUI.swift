@@ -2348,44 +2348,44 @@ public struct ScrollView<Content: View>: View, _SwiftUIViewNode {
     }
 }
 
-public struct List<Content: View>: View, _SwiftUIViewNode {
+public struct List<Content: View, SelectionValue: Hashable>: View, _SwiftUIViewNode {
     public var content: Content
-    public var style: Int = 0
-    private var rowNodes: [_VNode] = []
-    private var dataRows: Bool = false
-    public init(@ViewBuilder content: () -> Content) { self.content = content() }
-    public init<Data: RandomAccessCollection>(_ data: Data, rowContent: @escaping (Data.Element) -> Content) where Data.Element: Identifiable {
-        self.content = rowContent(data.first!) 
-        self.dataRows = true
-        self.rowNodes = data.map { _renderAny(rowContent($0)) }
-    }
-    public init<Data: RandomAccessCollection>(_ data: Data, id: KeyPath<Data.Element, String>, rowContent: @escaping (Data.Element) -> Content) {
-        self.content = rowContent(data.first!)
-        self.dataRows = true
-        self.rowNodes = data.map { _renderAny(rowContent($0)) }
-    }
-    public init(data: [String], @ViewBuilder rowContent: @escaping (String) -> Content) {
-        self.content = rowContent(data.first ?? "")
-        self.dataRows = true
-        self.rowNodes = data.map { _renderAny(rowContent($0)) }
-    }
+    public var style: Int
+    public var selection: Binding<SelectionValue?>?
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "List", props: ["style": "\(style)"])
-        if dataRows { for r in rowNodes { n.add(r) } }
-        else { n.add(_renderAny(content)) }
+        n.add(_renderAny(content))
         return n
     }
-    public func listStyle(_ s: Int) -> List { var c = self; c.style = s; return c }
-    public func listRowSeparator(_ visible: Bool) -> List { return self }
+    public func listStyle(_ s: Int) -> List<Content, SelectionValue> { var c = self; c.style = s; return c }
+    public func listRowSeparator(_ visible: Bool) -> List<Content, SelectionValue> { return self }
+}
+extension List where SelectionValue == Never {
+    public init(@ViewBuilder content: () -> Content) {
+        self.content = content(); self.style = 0; self.selection = nil
+    }
+    public init(selection: Binding<Never?>?, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.style = 0; self.selection = selection
+    }
+    public init<Data: RandomAccessCollection, RowContent: View>(_ data: Data, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where Content == ForEach<Data, Data.Element.ID, RowContent>, Data.Element: Identifiable {
+        self.content = ForEach(data, content: rowContent) as! Content
+        self.style = 0; self.selection = nil
+    }
+    public init<Data: RandomAccessCollection, ID: Hashable, RowContent: View>(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where Content == ForEach<Data, ID, RowContent> {
+        self.content = ForEach(data, id: id, content: rowContent) as! Content
+        self.style = 0; self.selection = nil
+    }
+}
+extension List {
+    public init(selection: Binding<SelectionValue?>?, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.style = 0; self.selection = selection
+    }
 }
 
 public struct ForEach<Data: RandomAccessCollection, ID: Hashable, Content: View>: View, _SwiftUIViewNode {
     public var data: Data
     public var content: (Data.Element) -> Content
-    public init(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content) {
-        self.data = data; self.content = content
-    }
     public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int {
         self.data = data; self.content = content
     }
@@ -2397,6 +2397,11 @@ public struct ForEach<Data: RandomAccessCollection, ID: Hashable, Content: View>
         let n = _VNode(kind: "ForEach")
         for item in data { n.add(_renderAny(content(item))) }
         return n
+    }
+}
+extension ForEach where Content: View {
+    public init(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content) {
+        self.data = data; self.content = content
     }
 }
 extension ForEach where Data.Element: Identifiable, ID == Data.Element.ID {
@@ -2859,19 +2864,56 @@ extension Stepper where Label == Text {
     }
 }
 
-public struct TextField: View, _SwiftUIViewNode {
-    private var text: Binding<String>
-    public var title: String
+@frozen public struct TextField<Label: View>: View, _SwiftUIViewNode {
+    public var label: Label
+    public var text: Binding<String>
+    public var onEditingChanged: (Bool) -> Void
     public var onCommit: (() -> Void)?
-    public init(_ titleKey: String, text: Binding<String>) { self.title = titleKey; self.text = text; self.onCommit = nil }
-    public init(_ titleKey: String, text: Binding<String>, onCommit: @escaping () -> Void) { self.title = titleKey; self.text = text; self.onCommit = onCommit }
-    public init(_ titleKey: String, value: Binding<String>, format: Int) { self.title = titleKey; self.text = value; self.onCommit = nil }
-    public init(_ titleKey: String, text: Binding<String>, axis: Axis) { self.title = titleKey; self.text = text; self.onCommit = nil }
+    public var prompt: Text?
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "TextField", props: ["title": title, "text": text.wrappedValue])
+        let n = _VNode(kind: "TextField", props: ["title": "\(Label.self)", "text": text.wrappedValue])
         n.setString = { s in self.text.wrappedValue = s }
+        n.add(_renderAny(label))
         return n
+    }
+}
+extension TextField {
+    public init(@ViewBuilder label: () -> Label, text: Binding<String>, prompt: Text? = nil) {
+        self.label = label(); self.text = text; self.onEditingChanged = { _ in }; self.onCommit = nil; self.prompt = prompt
+    }
+}
+extension TextField where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text? = nil) {
+        self.init(label: { Text(titleKey.key) }, text: text, prompt: prompt)
+    }
+    public init(_ title: String, text: Binding<String>, prompt: Text? = nil) {
+        self.init(label: { Text(title) }, text: text, prompt: prompt)
+    }
+    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, onEditingChanged: @escaping (Bool) -> Void = { _ in }, onCommit: @escaping () -> Void = {}) {
+        self.init(label: { Text(titleKey.key) }, text: text)
+        self.onEditingChanged = onEditingChanged; self.onCommit = onCommit
+    }
+    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, axis: Axis) {
+        self.init(label: { Text(titleKey.key) }, text: text)
+    }
+    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text? = nil, axis: Axis) {
+        self.init(label: { Text(titleKey.key) }, text: text, prompt: prompt)
+    }
+    public init(_ title: String, text: Binding<String>, axis: Axis) {
+        self.init(label: { Text(title) }, text: text)
+    }
+    public init<S: StringProtocol>(_ title: S, text: Binding<String>, onEditingChanged: @escaping (Bool) -> Void = { _ in }, onCommit: @escaping () -> Void = {}) {
+        self.init(label: { Text(String(title)) }, text: text)
+    }
+    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, axis: Axis, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
+        self.init(label: { Text(titleKey.key) }, text: text)
+        self.onEditingChanged = onEditingChanged
+    }
+}
+extension TextField where Label == Text {
+    public init<S: StringProtocol>(_ title: S, text: Binding<String>, prompt: Text? = nil) {
+        self.init(label: { Text(String(title)) }, text: text, prompt: prompt)
     }
 }
 
@@ -2887,19 +2929,51 @@ public struct SecureField: View, _SwiftUIViewNode {
     }
 }
 
-public struct ProgressView: View, _SwiftUIViewNode {
-    public var label: String
+public struct ProgressView<Label: View, CurrentValueLabel: View>: View, _SwiftUIViewNode {
+    public var label: Label
+    public var currentValueLabel: CurrentValueLabel
     public var value: Double?
     public var total: Double
-    public init() { self.label = ""; self.value = nil; self.total = 1 }
-    public init(_ label: String) { self.label = label; self.value = nil; self.total = 1 }
-    public init(value: Double?, total: Double = 1.0) { self.label = ""; self.value = value; self.total = total }
-    public init(_ label: String, value: Double?, total: Double = 1.0) { self.label = label; self.value = value; self.total = total }
-    public init(_ label: String, value: Double, total: Double = 1.0) { self.label = label; self.value = value; self.total = total }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "ProgressView", props: ["label": label, "value": value.map { "\($0)" } ?? "", "total": "\(total)"])
+        let n = _VNode(kind: "ProgressView", props: ["label": "\(Label.self)", "value": value.map { "\($0)" } ?? "", "total": "\(total)"])
+        n.add(_renderAny(label)); n.add(_renderAny(currentValueLabel))
         return n
+    }
+}
+extension ProgressView where Label == EmptyView, CurrentValueLabel == EmptyView {
+    public init() { self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = nil; self.total = 1 }
+    public init(value: Double?, total: Double = 1.0) { self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = total }
+    public init<V: BinaryFloatingPoint>(value: V?, total: V = 1.0) {
+        self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel
+        self.value = value.map { Double($0) }; self.total = Double(total)
+    }
+}
+extension ProgressView where CurrentValueLabel == EmptyView {
+    public init(@ViewBuilder label: () -> Label) {
+        self.label = label(); self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = nil; self.total = 1
+    }
+    public init(@ViewBuilder label: () -> Label, value: Double?, total: Double = 1.0) {
+        self.label = label(); self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = total
+    }
+}
+extension ProgressView where Label == Text, CurrentValueLabel == EmptyView {
+    public init(_ labelKey: LocalizedStringKey, value: Double? = nil, total: Double = 1.0) {
+        self.label = Text(labelKey.key) as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = total
+    }
+    public init(_ label: String, value: Double? = nil, total: Double = 1.0) {
+        self.label = Text(label) as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = total
+    }
+    public init(_ label: String, value: Double, total: Double = 1.0) {
+        self.label = Text(label) as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = total
+    }
+    public init(_ labelKey: LocalizedStringKey, value: Double) {
+        self.label = Text(labelKey.key) as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = 1
+    }
+}
+extension ProgressView {
+    public init(@ViewBuilder label: () -> Label, @ViewBuilder currentValueLabel: () -> CurrentValueLabel, value: Double?, total: Double = 1.0) {
+        self.label = label(); self.currentValueLabel = currentValueLabel(); self.value = value; self.total = total
     }
 }
 
@@ -3134,9 +3208,6 @@ public struct Section<Content: View, Header: View>: View, _SwiftUIViewNode {
     public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header) {
         self.content = content(); self.header = header()
     }
-    public init(_ title: String, @ViewBuilder content: () -> Content) {
-        self.content = content(); self.header = Text(title) as! Header
-    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Section")
@@ -3145,6 +3216,14 @@ public struct Section<Content: View, Header: View>: View, _SwiftUIViewNode {
 }
 extension Section where Header == EmptyView {
     public init(@ViewBuilder content: () -> Content) { self.content = content(); self.header = EmptyView() as! Header }
+}
+extension Section where Header == Text {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.header = Text(titleKey) as! Header
+    }
+    public init(_ title: String, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.header = Text(title) as! Header
+    }
 }
 
 public struct GeometryReader<Content: View>: View, _SwiftUIViewNode {
@@ -3465,7 +3544,7 @@ extension View {
         let n = _renderAny(overlay())
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
     }
-    @inlinable public func opacity(_ opacity: Double) -> some View {
+    @_disfavoredOverload @inlinable public func opacity(_ opacity: Double) -> some View {
         return modifier(_OpacityEffect(opacity: opacity))
     }
     public func hidden() -> some View { return _ModifiedView(self, _Mod(name: "hidden")) }
@@ -5827,4 +5906,8 @@ extension FocusState: Equatable where Value: Equatable {
 }
 extension LocalizedStringKey: CustomStringConvertible {
     public var description: String { return key }
+}
+
+extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
+    @inlinable public func accessibilityIdentifier(_ identifier: String) -> ModifiedContent<Content, Modifier> { return self }
 }

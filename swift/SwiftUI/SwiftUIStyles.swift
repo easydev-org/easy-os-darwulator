@@ -2242,9 +2242,6 @@ public struct FrameResizeDirection: Hashable, Sendable {
     public static let inward = FrameResizeDirection(rawValue: 0)
     public static let outward = FrameResizeDirection(rawValue: 1)
 }
-public struct TouchBar {
-    public init() {}
-}
 public struct TouchBarItemPresence: Hashable, Sendable {
     var rawValue: Int
     public static let `default` = TouchBarItemPresence(rawValue: 0)
@@ -2932,4 +2929,96 @@ extension IndexViewStyle {
 }
 extension Axis {
     public struct SetExtras {}
+}
+
+// P27.3f: support types for Transferable/drag-drop/paste/command modifiers.
+public typealias UserDefaults = NSUserDefaults
+public typealias UTType = UniformTypeIdentifiers.UTType
+public struct Selector: Hashable, Sendable {
+    public var name: String
+    public init(_ name: String = "") { self.name = name }
+}
+@_exported import UniformTypeIdentifiers
+public protocol Transferable {
+    associatedtype Representation
+    static var transferRepresentation: Representation { get }
+}
+public struct TransferRepresentation: Sendable {
+    public init() {}
+}
+public struct Predicate<Input> {
+    public var format: String
+    public init(_ format: String = "") { self.format = format }
+}
+public typealias NSTextContentType = String
+public struct TouchBar<Content: View> {
+    public let content: Content
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+}
+
+
+// P27.3: supporting public types referenced by Apple-ABI clients.
+public struct OpacityTransition: Transition {
+    public init() {}
+    public typealias Body = EmptyView
+    public var body: EmptyView { return EmptyView() }
+}
+public struct TransitionTraitKey {}
+public struct ListRowInsetsTraitKey {}
+public struct _AnimationModifier<Value>: ViewModifier {
+    public var value: Value
+    public init(value: Value) { self.value = value }
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+public struct _OverlayStyleModifier<Style>: ViewModifier {
+    public var style: Style
+    public init(style: Style) { self.style = style }
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+public struct _TraitWritingModifier<Trait>: ViewModifier {
+    public init() {}
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+public struct _AppearanceActionModifier: ViewModifier {
+    public init() {}
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+public struct AccessibilityAttachmentModifier: ViewModifier {
+    public init() {}
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+extension Environment {
+    public enum Content<Value> {
+        case value(Value)
+        case keyPath(KeyPath<EnvironmentValues, Value>)
+    }
+}
+extension RectangleCornerRadii {
+    public init(topLeft: CGFloat, topRight: CGFloat, bottomRight: CGFloat, bottomLeft: CGFloat) {
+        self.init(topLeading: topLeft, bottomLeading: bottomLeft, bottomTrailing: bottomRight, topTrailing: topRight)
+    }
+}
+extension Animation {
+    public static func spring(response: Double = 0.55, dampingFraction: Double = 0.825, blendDuration: Double = 0) -> Animation { return .spring }
+}
+
+extension Label where Title == Text, Icon == Image {
+    public init(_ titleKey: LocalizedStringKey, systemImage: String) { self.init(titleKey.key, systemImage: systemImage) }
+}
+extension Toggle where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, isOn: Binding<Bool>) { self.init(titleKey.key, isOn: isOn) }
+}
+
+
+public protocol Transition {
+    associatedtype Body: View
+    @ViewBuilder var body: Self.Body { get }
+}
+extension AnyTransition {
+    public init<T: Transition>(_ transition: T) { self.init(name: "\(T.self)") }
 }
