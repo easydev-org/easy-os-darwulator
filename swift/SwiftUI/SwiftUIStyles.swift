@@ -1944,6 +1944,7 @@ public struct AccessibilityTextContentType: Hashable, Sendable {
 public struct AccessibilityCustomContentKey: Hashable, Sendable {
     public var key: String
     public init(_ key: String) { self.key = key }
+    public init(_ key: LocalizedStringKey) { self.key = key.key }
     public init(_ key: String, id: String) { self.key = key }
 }
 public struct AccessibilityActionCategory: Equatable, Sendable {
@@ -3071,8 +3072,6 @@ extension AccessibilityCustomContentKey {
     }
     public typealias AXCustomContentImportance = Importance
 }
-public typealias AXCustomContentImportance = AccessibilityCustomContentKey.Importance
-public typealias AXCustomContent = AccessibilityCustomContentKey
 extension NavigationBarItem {
     public struct TitleDisplayMode: Hashable, Sendable {
         var rawValue: Int
@@ -3140,7 +3139,6 @@ public struct Predicate<Input> {
     public var format: String
     public init(_ format: String = "") { self.format = format }
 }
-public typealias NSTextContentType = String
 public struct TouchBar<Content: View> {
     public let content: Content
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
@@ -3520,5 +3518,96 @@ extension LabeledContent where Label == Text {
 extension DisclosureGroup where Label == Text {
     public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
         self.isExpanded = nil; self.content = content(); self.label = Text(titleKey.key)
+    }
+}
+
+extension BlendMode {
+    public var cgIndex: Int {
+        switch self {
+        case .normal: return 0
+        case .multiply: return 1
+        case .screen: return 2
+        case .overlay: return 3
+        case .darken: return 4
+        case .lighten: return 5
+        case .colorDodge: return 6
+        case .colorBurn: return 7
+        case .softLight: return 8
+        case .hardLight: return 9
+        case .difference: return 10
+        case .exclusion: return 11
+        case .hue: return 12
+        case .saturation: return 13
+        case .color: return 14
+        case .luminosity: return 15
+        case .sourceAtop: return 16
+        case .destinationOver: return 17
+        case .destinationOut: return 18
+        case .plusDarker: return 19
+        case .plusLighter: return 20
+        }
+    }
+}
+
+// P27.3w: types referenced by the Apple-SDK broad client.
+public struct TextEditor: View, _SwiftUIViewNode {
+    private var text: Binding<String>
+    public init(text: Binding<String>) { self.text = text }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return _VNode(kind: "TextEditor", props: ["text": text.wrappedValue]) }
+}
+public struct DatePicker<Label: View>: View, _SwiftUIViewNode {
+    public var selection: Binding<Date>
+    public var label: Label
+    public var components: DatePickerComponents
+    public init(selection: Binding<Date>, displayedComponents: DatePickerComponents = [.hourAndMinute, .date], @ViewBuilder label: () -> Label) {
+        self.selection = selection; self.components = displayedComponents; self.label = label()
+    }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "DatePicker", props: ["date": "\(selection.wrappedValue.timeIntervalSince1970)", "components": "\(components.rawValue)"])
+        n.add(_renderAny(label)); return n
+    }
+}
+extension DatePicker where Label == Text {
+    public init(_ titleKey: LocalizedStringKey, selection: Binding<Date>, displayedComponents: DatePickerComponents = [.hourAndMinute, .date]) {
+        self.selection = selection; self.components = displayedComponents; self.label = Text(titleKey)
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, selection: Binding<Date>, displayedComponents: DatePickerComponents = [.hourAndMinute, .date]) {
+        self.selection = selection; self.components = displayedComponents; self.label = Text(title)
+    }
+}
+public struct ZIndexTraitKey: _ViewTraitKey { public static var defaultValue: Double { return 0 } }
+public struct LayoutPriorityTraitKey: _ViewTraitKey { public static var defaultValue: Double { return 0 } }
+public struct TagValueTraitKey<V: Hashable>: _ViewTraitKey {
+    public enum Value: Hashable { case untagged, tagged(V) }
+    public static var defaultValue: Value { return .untagged }
+}
+public struct OutlineSubgroupChildren: View {
+    public init() {}
+    public var body: Never { fatalError() }
+}
+public struct _ContextMenuTableRowModifier<M: View>: ViewModifier {
+    public var menuItems: () -> M
+    public init(menuItems: @escaping () -> M) { self.menuItems = menuItems }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+public struct ItemProviderTableRowModifier: ViewModifier {
+    public var action: (() -> NSItemProvider?)?
+    public init(action: (() -> NSItemProvider?)? = nil) { self.action = action }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+public struct TableRow<Value: Identifiable>: View, _SwiftUIViewNode {
+    public var value: Value
+    public init(_ value: Value) { self.value = value }
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode { return _VNode(kind: "TableRow", props: ["id": "\(value.id)"]) }
+    public func contextMenu<M: View>(@ViewBuilder menuItems: @escaping () -> M) -> ModifiedContent<Self, _ContextMenuTableRowModifier<M>> {
+        return ModifiedContent(content: self, modifier: _ContextMenuTableRowModifier(menuItems: menuItems))
+    }
+    public func itemProvider(_ action: (() -> NSItemProvider?)?) -> ModifiedContent<Self, ItemProviderTableRowModifier> {
+        return ModifiedContent(content: self, modifier: ItemProviderTableRowModifier(action: action))
     }
 }

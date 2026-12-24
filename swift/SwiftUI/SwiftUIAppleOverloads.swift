@@ -1,3 +1,4 @@
+import AppleBridgeC
 // P27.3v: Apple-ABI effect/modifier types and LocalizedStringKey/enum overloads.
 
 // ---- Effect / trait / modifier ABI types ------------------------------------
@@ -179,6 +180,22 @@ public struct CollectionOfOne<Element>: RandomAccessCollection {
 // ---- View overloads ---------------------------------------------------------
 
 extension View {
+    public func navigationSubtitle(_ subtitleKey: LocalizedStringKey) -> some View {
+        return _ModifiedView(self, _Mod(name: "navigationSubtitle"))
+    }
+    public func keyframeAnimator<Value>(initialValue: Value, repeating: Bool = true, @ViewBuilder content: @escaping @Sendable (PlaceholderContentView<Self>, Value) -> some View, @KeyframesBuilder<Value> keyframes: @escaping (Value) -> some Keyframes<Value>) -> some View {
+        var m = _Mod(name: "keyframeAnimator")
+        m.keyframeValue = "\(initialValue)"
+        _ = keyframes(initialValue)
+        m.keyframeContent = { child in
+            var ph = PlaceholderContentView(self); ph._override = child
+            return _renderAny(content(ph, initialValue))
+        }
+        return _ModifiedView(self, m)
+    }
+    @_alwaysEmitIntoClient @_disfavoredOverload public func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> {
+        return ModifiedContent(content: self, modifier: modifier)
+    }
     public func submitLabel(_ label: SubmitLabel) -> some View {
         return _ModifiedView(self, _Mod(name: "submitLabel", args: ["label": "\(label)"]))
     }
@@ -233,18 +250,26 @@ extension View {
     public func popover<Content: View>(isPresented: Binding<Bool>, attachmentAnchor: PopoverAttachmentAnchor = .rect(Anchor<CGRect>.Source(CGRect.zero)), arrowEdge: Edge = .top, @ViewBuilder content: @escaping () -> Content) -> some View {
         return _PopoverView(content: self, isPresented: isPresented, popoverContent: content)
     }
+    public func popover<Content: View>(isPresented: Binding<Bool>, attachmentAnchor: PopoverAttachmentAnchor = .rect(Anchor<CGRect>.Source(CGRect.zero)), @ViewBuilder content: @escaping () -> Content) -> some View {
+        return _PopoverView(content: self, isPresented: isPresented, popoverContent: content)
+    }
     public func toolbar<Content: ToolbarContent>(content: () -> Content) -> some View {
         return _ModifiedView(self, _Mod(name: "toolbar", args: ["count": "1"]))
     }
-    public func overlay<Overlay: View>(alignment: Alignment = .center, @ViewBuilder content: @escaping () -> Overlay) -> some View {
-        return _ModifiedView(self, _Mod(name: "overlay.view", builder: { _renderAny(content()) }))
+    public func overlay<Overlay: View>(alignment: Alignment = .center, @ViewBuilder content: () -> Overlay) -> some View {
+        let n = _renderAny(content())
+        return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
     }
     public func border<S: ShapeStyle>(_ style: S, width: CGFloat = 1) -> some View {
         var m = _Mod(name: "border", args: ["w": "\(width)"])
         if let c = style as? Color { m.color = c }
         return _ModifiedView(self, m)
     }
+    public func sheet<Item: Identifiable, Content: View>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
+        return _ModifiedView(self, _Mod(name: "sheet", isPresented: { item.wrappedValue != nil }))
+    }
     public func _trait<K: _ViewTraitKey>(_ key: K.Type, value: K.Value) -> some View { return self }
+    public func _trait<K: _ViewTraitKey>(_ key: K.Type, _ value: K.Value) -> some View { return _ModifiedView(self, _Mod(name: "_trait")) }
     public func gaugeStyle<S: GaugeStyle>(_ style: S) -> some View {
         var m = _Mod(name: "gaugeStyle", args: ["style": "\(S.self)"])
         m.styleBody = { child in
@@ -286,6 +311,9 @@ extension View {
     }
 }
 extension Text {
+    public func accessibilityLabel(_ label: LocalizedStringKey) -> Text { var t = self; t.modifiers.append(.accessibilityLabel(label.key)); return t }
+    public func accessibilityLabel(_ label: Text) -> Text { var t = self; t.modifiers.append(.accessibilityLabel(_textString(label))); return t }
+    @_disfavoredOverload public func accessibilityLabel<S: StringProtocol>(_ label: S) -> Text { var t = self; t.modifiers.append(.accessibilityLabel(String(label))); return t }
     public func strikethrough(_ active: Bool = true, color: Color? = nil) -> Text { var t = self; if active { let tm = AnyTextModifier(strikethrough: true); t.modifiers.append(.anyTextModifier(tm)) }; return t }
     public func underline(_ active: Bool = true, color: Color? = nil) -> Text { var t = self; if active { let tm = AnyTextModifier(underline: true); t.modifiers.append(.anyTextModifier(tm)) }; return t }
     public func kerning(_ kerning: CGFloat) -> Text { var t = self; t.modifiers.append(.kerning(kerning)); return t }
@@ -301,4 +329,15 @@ extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
     public func accessibilityAction(named name: Text, _ handler: @escaping () -> Void) -> ModifiedContent<Content, Modifier> { return _copy(actionKind: "named:\(_textString(name))") }
     public func accessibilityAction(_ kind: AccessibilityActionKind, _ handler: @escaping () -> Void) -> ModifiedContent<Content, Modifier> { return _copy(actionKind: "\(kind.rawValue)") }
     public func accessibilityCustomContent(_ key: AccessibilityCustomContentKey, _ value: Text?, importance: AXCustomContentImportance = .default) -> ModifiedContent<Content, Modifier> { return _copy(customContent: key.key) }
+}
+
+// Objective-C enum cases from the Apple headers, exposed with Swift names.
+public extension AXCustomContentImportance {
+    static let `default` = AXCustomContentImportanceDefault
+    static let high = AXCustomContentImportanceHigh
+}
+public extension NSTextContentType {
+    static let username: String? = nil
+    static let password: String? = nil
+    static let name: String? = nil
 }

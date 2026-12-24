@@ -266,12 +266,18 @@ extension View {
     public func visualEffect(_ effect: @escaping (Any, CGSize) -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "visualEffect"))
     }
-    public func blendMode(_ mode: Int) -> some View {
+    @_disfavoredOverload public func blendMode(_ mode: Int) -> some View {
         return _ModifiedView(self, _Mod(name: "blendMode", args: ["mode": "\(mode)"]))
+    }
+    @_disfavoredOverload public func blendMode(_ blendMode: BlendMode) -> some View {
+        return _ModifiedView(self, _Mod(name: "blendMode", args: ["mode": "\(blendMode.cgIndex)"]))
     }
     public func compositingGroup() -> some View { return _ModifiedView(self, _Mod(name: "compositingGroup")) }
     public func drawingGroup(opaque: Bool = false, colorMode: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "drawingGroup")) }
-    public func mask<S: View>(alignment: Alignment = .center, @ViewBuilder _ mask: @escaping () -> S) -> some View {
+    public func mask<Mask: View>(_ mask: Mask) -> some View {
+        return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(mask) }))
+    }
+    @_disfavoredOverload public func mask<S: View>(alignment: Alignment = .center, @ViewBuilder _ mask: @escaping () -> S) -> some View {
         return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(mask()) }))
     }
     @_disfavoredOverload public func overlay<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
@@ -289,8 +295,8 @@ extension View {
     public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
     @_disfavoredOverload public func accessibilityLabel(_ label: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: label)) }
     @_disfavoredOverload public func accessibilityIdentifier(_ id: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(identifier: id)) }
-    @_disfavoredOverload public func accessibilityHint(_ hint: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(hint: hint)) }
-    @_disfavoredOverload public func accessibilityValue(_ value: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(value: value)) }
+    public func accessibilityHint(_ hint: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(hint: hint)) }
+    public func accessibilityValue(_ value: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(value: value)) }
     @_disfavoredOverload public func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(isHidden: hidden)) }
     public func accessibilityElement(children: Int = 0) -> some View { return self }
     @_disfavoredOverload public func accessibilityAddTraits(_ traits: Int) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityAddTraits", args: ["traits": "\(traits)"])) }
@@ -303,8 +309,9 @@ extension View {
     }
     public func redacted(reason: Int) -> some View { return _ModifiedView(self, _Mod(name: "redacted", args: ["reason": "\(reason)"])) }
     public func privacySensitive(_ sensitive: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "privacySensitive", args: ["s": sensitive ? "1" : "0"])) }
-    public func inspector<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
-        return _ModifiedView(self, _Mod(name: "inspector", args: ["presented": isPresented.wrappedValue ? "1" : "0"], builder: { _renderAny(content()) }))
+    public func inspector<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: () -> Content) -> some View {
+        let n = _renderAny(content())
+        return _ModifiedView(self, _Mod(name: "inspector", args: ["presented": isPresented.wrappedValue ? "1" : "0"], builder: { n }))
     }
     public func fileImporter(isPresented: Binding<Bool>, allowedContentTypes: [String], onCompletion: @escaping (Result<[URL], Error>) -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "fileImporter", args: ["presented": isPresented.wrappedValue ? "1" : "0"]))
@@ -336,6 +343,9 @@ extension View {
     }
     public func allowsHitTesting(_ enabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "allowsHitTesting", args: ["enabled": enabled ? "1" : "0"])) }
     public func contentShape<S: Shape>(_ shape: S) -> some View { return _ModifiedView(self, _Mod(name: "contentShape")) }
+    @_disfavoredOverload public func contentShape<S: Shape>(_ shape: S, eoFill: Bool = false) -> some View {
+        return _ModifiedView(self, _Mod(name: "contentShape", args: ["eoFill": eoFill ? "1" : "0"]))
+    }
     public func hoverEffect(_ effect: Int = 0) -> some View { return self }
     public func selectionDisabled(_ disabled: Bool = true) -> some View { return self }
     public func symbolRenderingMode(_ mode: Int) -> some View { return self }
@@ -352,7 +362,12 @@ extension View {
     public func minimumScaleFactor(_ factor: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "minimumScaleFactor", args: ["f": "\(factor)"])) }
     public func monospacedDigit() -> some View { return _ModifiedView(self, _Mod(name: "monospacedDigit")) }
     public func textSelection(_ enabled: Bool) -> some View { return self }
-    public func textCase(_ mode: Int) -> some View { return _ModifiedView(self, _Mod(name: "textCase", args: ["mode": "\(mode)"])) }
+    @_disfavoredOverload public func textCase(_ mode: Int) -> some View { return _ModifiedView(self, _Mod(name: "textCase", args: ["mode": "\(mode)"])) }
+    @_disfavoredOverload public func textCase(_ textCase: Text.Case?) -> some View {
+        let mode: String
+        switch textCase { case .uppercase: mode = "uppercase"; case .lowercase: mode = "lowercase"; default: mode = "" }
+        return _ModifiedView(self, _Mod(name: "textCase", args: ["mode": mode]))
+    }
     public func tracking(_ value: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "tracking", args: ["v": "\(value)"])) }
     public func kerning(_ value: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "kerning", args: ["v": "\(value)"])) }
     public func lineSpacing(_ value: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "lineSpacing", args: ["v": "\(value)"])) }

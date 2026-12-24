@@ -184,6 +184,19 @@ struct MyDG: DisclosureGroupStyle {
     }
 }
 
+
+struct RenderSideProbe: View {
+    var body: some View {
+        VStack(spacing: 2) {
+            Text("hi").textCase(.uppercase)
+            Text("LO").textCase(.lowercase)
+            Rectangle().fill(Color.red).frame(width: 10, height: 10)
+                .contentShape(Rectangle(), eoFill: true)
+                .blendMode(.multiply)
+        }.frame(width: 100, height: 60)
+    }
+}
+
 @main
 struct Main {
     static func main() {
@@ -301,6 +314,10 @@ struct Main {
         print("enumcheck=\(ScrollBounceBehavior.basedOnSize == .basedOnSize) \(TextSelectionAffinity.downstream == .downstream) \(TouchBarItemPresence.required("x") == .required("x")) \(phase.isIdentity) \(ScrollTransitionPhase.identity.isIdentity)")
         print("enumcheck2=orient=\(InterfaceOrientation.allCases.count) menu=\(MenuOrder.fixed == .fixed) sym=\(SymbolRenderingMode.palette == .palette) win=\(WindowLevel.floating == .floating) wl=\(WindowLevel.automatic == .normal)")
         print("enumcheck3=\(WritingToolsBehavior.disabled == .disabled) \(ScrollIndicatorVisibility.hidden == .hidden) \(Shader.Argument.float(1.5) == Shader.Argument.float(1.5)) \(Text.LineStyle.single == Text.LineStyle(pattern: .solid)) \(Text.DateStyle.timer == .timer)")
+        // 11) textCase / contentShape(eoFill) / blendMode(BlendMode) real effects (P27.3w).
+        let r11 = _SwiftUIRenderer(width: 120, height: 80)
+        let c11 = r11.render(RenderSideProbe())
+        print("renderSide=texts=\(r11.stats.texts.joined(separator: ",")) eoFill=\(r11.stats.eoFillShapes) blend=\(c11.ops.contains { $0.name == "setBlendMode" })")
         print("P273_TEST_DONE")
     }
 }

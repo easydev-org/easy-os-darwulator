@@ -133,6 +133,12 @@ def norm(decl: str) -> str:
     # opaque view body.  Treat as equivalent (Layout/render paths are covered by the
     # behavior and layout gates).
     d = d.replace("var body: Never", "var body: some View")
+    d = re.sub(r"var body: some \w+$", "var body: some View", d)
+    # Generic arguments on the enclosing type when Apple spells the receiver as
+    # `Self`-expanded bare type: `ModifiedContent<TableRow<Value>, M>` ~
+    # `ModifiedContent<TableRow, M>`.
+    d = re.sub(r"ModifiedContent<([A-Z][A-Za-z0-9_]*)<[^<>]*>", r"ModifiedContent<\1", d)
+    d = re.sub(r"var body: some \w+$", "var body: some View", d)
     # Opaque `some T` return types are not nameable by callers; compare only the
     # opacity marker, so `some View` / `some ShapeStyle` / concrete producer types
     # with the same call shape are equivalent for the ABI client surface.

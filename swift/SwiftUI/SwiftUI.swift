@@ -1,4 +1,5 @@
 import Foundation
+@_exported import AppleBridgeC
 @_exported import Foundation
 @_exported import CoreGraphics
 @_exported import AppKit
@@ -1259,6 +1260,10 @@ extension ModifiedContent: _SwiftUIViewNode where Content: View, Modifier: ViewM
 extension ModifiedContent: View where Content: View, Modifier: ViewModifier {}
 
 extension View {
+    // Keep the Apple macOS-14 exported mangle (`View.modifier<A>(_:)` with a
+    // `ViewModifier` constraint) so our-SDK binaries only reference symbols the
+    // real macOS exports. The unconstrained overload used by the Apple-ABI client
+    // is provided in SwiftUIAppleOverloads.swift.
     @_alwaysEmitIntoClient public func modifier<T: ViewModifier>(_ modifier: T) -> ModifiedContent<Self, T> {
         return ModifiedContent(content: self, modifier: modifier)
     }
@@ -1760,10 +1765,7 @@ public extension Shape {
     }
 }
 
-public protocol Identifiable {
-    associatedtype ID: Hashable
-    var id: ID { get }
-}
+// Identifiable is provided by the Swift standard library.
 
 public struct FillStyle: Equatable {
     public var isEOFilled: Bool
@@ -1966,6 +1968,7 @@ extension Shape {
         case tracking(CGFloat)
         case baseline(CGFloat)
         case rounded
+        case accessibilityLabel(String)
         case anyTextModifier(AnyTextModifier)
     }
     @usableFromInline var storage: Storage
@@ -2092,6 +2095,10 @@ extension Shape {
             case .baseline(let b):
                 let m = _VNode(kind: "Modified", props: ["mod": "baselineOffset"])
                 m.mod = _Mod(name: "baselineOffset", args: ["v": "\(Double(b))"])
+                m.add(n); n = m
+            case .accessibilityLabel(let lbl):
+                let m = _VNode(kind: "Modified", props: ["mod": "accessibilityLabel"])
+                m.mod = _Mod(name: "accessibilityLabel", args: ["label": lbl])
                 m.add(n); n = m
             case .anyTextModifier(let tm):
                 if tm.underline {
@@ -3909,6 +3916,7 @@ public struct _RenderStats {
     public var blurRadii: [Double] = []
     public var effectModifiers: [String] = []
     public var contentShapes = 0
+    public var eoFillShapes = 0
     public var overlays = 0
     public var backgrounds = 0
     public var zIndices: [Double] = []
@@ -3956,6 +3964,7 @@ struct _Env {
     var foregroundExplicit: Bool = false
     var opacity: Double = 1
     var isEnabled: Bool = true
+    var textCase: Text.Case? = nil
     var lineLimit: Int? = nil
     var textAlign: Int = 0
     var inHorizontalStack: Bool = false
@@ -4242,7 +4251,13 @@ public final class _SwiftUIRenderer {
             if env.inHorizontalStack { return CGSize(width: 1, height: ph >= 0 ? ph : 1) }
             return CGSize(width: pw >= 0 ? pw : 1, height: 1)
         case "Text":
-            let t = n.props["text"] ?? ""
+            let rawT = n.props["text"] ?? ""
+            let t: String
+            switch env.textCase {
+            case .uppercase: t = rawT.uppercased()
+            case .lowercase: t = rawT.lowercased()
+            default: t = rawT
+            }
             let size = env.fontSize
             let natural = _swTextWidth(t, size)
             let lineH = size * 1.3
@@ -4679,7 +4694,12 @@ public final class _SwiftUIRenderer {
             }
             return
         case "Text":
-            let t = n.props["text"] ?? ""
+            var t = n.props["text"] ?? ""
+            switch env.textCase {
+            case .uppercase: t = t.uppercased()
+            case .lowercase: t = t.lowercased()
+            default: break
+            }
             stats.texts.append(t)
             if env.redacted {
                 ctx.setFillColor(CGColor(red: 0.75, green: 0.75, blue: 0.75, alpha: 1))
@@ -5691,6 +5711,7 @@ public final class _SwiftUIRenderer {
             return false
         case "contentShape":
             stats.contentShapes += 1
+            if m.args["eoFill"] == "1" { stats.eoFillShapes += 1 }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return true
@@ -5952,6 +5973,14 @@ public final class _SwiftUIRenderer {
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return true
         case "fontWeight", "fontDesign", "fontWidth", "kerning", "tracking", "lineSpacing", "baselineOffset", "minimumScaleFactor", "allowsTightening", "textCase", "monospacedDigit", "font":
+            if m.name == "textCase" {
+                let mode = m.args["mode"] ?? ""
+                var cenv = env
+                if mode == "uppercase" { cenv.textCase = .uppercase } else if mode == "lowercase" { cenv.textCase = .lowercase } else { cenv.textCase = nil }
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: cenv, ctx: ctx)
+                return true
+            }
             if m.name == "kerning" { stats.kernings.append(_swDouble(m.args["v"] ?? "0", 0)) }
             if m.name == "tracking" { stats.trackings.append(_swDouble(m.args["v"] ?? "0", 0)) }
             if m.name == "lineSpacing" { stats.lineSpacings.append(_swDouble(m.args["v"] ?? "0", 0)) }

@@ -47,6 +47,7 @@ cfg=texts=LC,Name,Ada,GAUGE,G,CG,c1,c2,c1,c2,DG,Det,Det styles=["labeledContentS
 enumcheck=true true true false true
 enumcheck2=orient=4 menu=true sym=true win=true wl=true
 enumcheck3=true true true true true
+renderSide=texts=HI,lo eoFill=1 blend=true
 P273_TEST_DONE
 EXP
 )"

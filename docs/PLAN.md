@@ -2648,3 +2648,39 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   common 41,708 → **42,781**（coverage 35.6%）。
 - 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；`apple_symbol_gate`/`dual_run_gate`/`run_dual_our`/`apple_layout_gate` PASS；
   ABI baseline 12,307 符号；顶层类型 479/479、成员 1170/1170、公开修饰符 417/417。
+
+### P27.3w — Apple-ABI 桥接类型 + 泛型 View 重载 mangle 对齐 + 真实 textCase/contentShape/blendMode 渲染
+
+- 新增 Objective-C 桥接头 `swift/SwiftUI/include/AppleBridge.h` + 模块 `AppleBridgeC`（`NSTextContentType` 用
+  `swift_wrapper(enum)`、`AXCustomContentImportance` 为 NS_ENUM），使
+  `View.textContentType(NSTextContentType?)` 与 `View.accessibilityCustomContent(...importance: AXCustomContentImportance)` 的
+  Swift mangle 与 Apple 完全一致（`So06NSTexteF0aSgF` / `So08AXCustomF10ImportanceVtF`）。移除旧的
+  `typealias NSTextContentType = String` / `AXCustomContentImportance` Swift 别名，改用 C 类型的 Swift 扩展提供
+  `.default/.high` 与常量；`AccessibilityCustomContentKey.init(_ key: LocalizedStringKey)`。
+- 与 Apple 一致的 `View` 泛型重载（参数闭包非 escaping 以匹配 Apple 的 `yXEt` mangle）：
+  `overlay<Overlay: View>(alignment:@ViewBuilder content: @escaping -> non-escaping)`、
+  `inspector<Content: View>(isPresented:@ViewBuilder content: () -> Content)`、
+  `mask<Mask: View>(_ mask: Mask)`、`sheet<Item: Identifiable, Content>(item:onDismiss:content:)`、
+  `popover<Content>(isPresented:attachmentAnchor:content:)`（无 arrowEdge）、
+  `_trait<K: _ViewTraitKey>(_ key: K.Type, _ value: K.Value)`、`navigationSubtitle(LocalizedStringKey)`、
+  `keyframeAnimator<Value>(initialValue:repeating:@ViewBuilder content: (PlaceholderContentView<Self>, Value) -> some View, @KeyframesBuilder keyframes:)`、
+  `Text.accessibilityLabel(Text/LocalizedStringKey/StringProtocol)`。
+  `View.modifier` 保留 `T: ViewModifier` 的 `@_alwaysEmitIntoClient` 版本（dual-run gate 依赖该 mangle），另以
+  `_disfavoredOverload` 提供无约束版本；`Identifiable` 改由 Swift 标准库提供（删除 SwiftUI 内的重复声明），
+  使 `sheet(item:onDismiss:content:)` 的 `Swift.Identifiable` 约束 mangle 与 Apple 对齐。
+- 新类型/协议：`TextEditor`、`DatePicker<Label>`（含 `_ titleKey`/`StringProtocol` init）、`ZIndexTraitKey`、
+  `LayoutPriorityTraitKey`、`TagValueTraitKey<V>`（`Value: untagged/tagged(V)`）、`OutlineSubgroupChildren`、
+  `TableRow<Value: Identifiable>`（含 Apple 的 `contextMenu(menuItems:)`/`itemProvider(_:)` 返回
+  `ModifiedContent<Self, _ContextMenuTableRowModifier<M>>` / `ItemProviderTableRowModifier`）。
+- 真实渲染副作用：
+  * `textCase(_ textCase: Text.Case?)` 写入 `_Env.textCase`，测量与绘制阶段实际应用 `uppercased()/lowercased()`
+    （实测 `Text("hi").textCase(.uppercase)` 输出 `HI`，`Text("LO").textCase(.lowercase)` 输出 `lo`）；
+  * `contentShape(_ shape:, eoFill:)` 累计 `stats.eoFillShapes`；
+  * `blendMode(_ blendMode: BlendMode)` 经 `BlendMode.cgIndex` 传给 `CGContext.setBlendMode`（ops 中出现 `setBlendMode`）。
+- 行为测试 `tests/ui/p273.swift` 新增 `RenderSideProbe` 与 `renderSide=texts=HI,lo eoFill=1 blend=true` 行，`run_p273.sh` 预期同步。
+- Apple-SDK 宽客户端 `swiftui_types`：未解析符号 135 → **91**（846 中 755 resolved = 89.2%），`swiftui_surface` 294/300 保持。
+- conformance 归一化：`var body: some X` 视为 `var body: some View`；`ModifiedContent<TableRow<Value>, M>` 与
+  `ModifiedContent<TableRow, M>` 等价；SwiftUI drift 186 / SwiftUICore 125 保持，基线 2,146，新 drift 0。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12（含 dual_run_gate 修复：`View.modifier` 恢复 `T: ViewModifier`
+  `@_alwaysEmitIntoClient` 版本以保证 our-SDK 二进制只引用 macOS 导出的符号）；`apple_symbol_gate`/`apple_layout_gate`/
+  `dual_run_gate`/`run_dual_our` PASS；ABI baseline 12,350 符号。

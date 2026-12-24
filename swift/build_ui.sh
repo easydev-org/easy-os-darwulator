@@ -40,7 +40,7 @@ build_mod() {
   # symbols) and resilient metadata for the Apple-ABI SwiftUI facade
   # (SwiftUICore/SwiftUI are library-evolution modules upstream).
   EVO=""
-  if [ "$name" = "SwiftUI" ]; then EVO="-enable-library-evolution"; fi
+  if [ "$name" = "SwiftUI" ]; then EVO="-enable-library-evolution -I $ROOT/swift/SwiftUI/include -F $SDK/System/Library/Frameworks"; fi
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
     -parse-as-library -whole-module-optimization $EVO -Xfrontend -disable-stack-protector \
     -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \
