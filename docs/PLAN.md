@@ -2875,3 +2875,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
     `$ss5NeverO10Foundation14SortComparatorACWP` 与 `TableColumn` 约束 mangle 与 Apple 一致。
 - 结果：`swiftui_types` 缺失 19 → **7**（846 中 839 = 99.2%）；`swiftui_surface` 缺失 4 → **0**（300/300）；
   `swiftui_p273z` 198/204；conformance SwiftUI 0 / SwiftUICore 0（基线 1,835，fixed 2）；host 74/74、oracle 12/12、ABI 12,754 符号。
+
+## P27.3z+3 — Tab 去 View 一致性 + opaque `_identifiedView`，TableColumn/ShareLink 扩展位置，手势泛型 init + `gesture(_:including:)`
+
+- `Tab` 去掉 `View` 一致性（Apple 的 `Tab` 不是 `View`，只 `TabContent`），`_identifiedView` 改 `some View`（生成 opaque type
+  descriptor `Tab._identifiedView ...QOMQ` 与 `...Qrvg`）。
+- `TableColumn`：`Sort == Never, Label == Text` 系列 init 移入 `extension TableColumn where Sort == Never, Label == Text`
+  （并补 `init(_ text: Text, content:)`），另加 `where RowValue == Sort.Compared, Label == Text` 的 `sortUsing:` init。
+- `ShareLink`：改用标准库 `Swift.CollectionOfOne`（删除 SwiftUI 版 `CollectionOfOne`），`Data == CollectionOfOne<String>`
+  约束移到每个 init 的 where 子句，`Label == DefaultShareLinkLabel, PreviewImage == Never, PreviewIcon == Never` 保持扩展。
+- 手势：`DragGesture` / `SpatialTapGesture` 新增 `init<A: CoordinateSpaceProtocol>(minimumDistance:/count:, coordinateSpace: A = .local)`
+  （原 `CoordinateSpace` 版标 `@_disfavoredOverload`）；`View.gesture<T: Gesture>(_:including: GestureMask = .all)` 以及
+  `highPriorityGesture` / `simultaneousGesture` 带 `including:` 版本（保留无约束 fallback 供 `_DragGestureModifier` 等）。
+- 结果：`swiftui_types` 842/846（99.5%，剩 4 个：`Data._bridgeToObjectiveC`、`FileDocument` method descriptors、`Image: Transferable`）；
+  `swiftui_p273z` 203/204（只剩 `Color.cgColor` 的 `__C.CGColorRef` 类名）；`swiftui_surface` 300/300；
+  conformance SwiftUI 0 / SwiftUICore 0；ABI 12,755 符号；host 74/74、oracle 12/12、全部门禁 PASS。

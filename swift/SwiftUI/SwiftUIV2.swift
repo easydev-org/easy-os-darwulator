@@ -104,8 +104,11 @@ public struct DragGesture: Gesture {
     public typealias Body = Never
     public var minimumDistance: CGFloat
     public var coordinateSpace: CoordinateSpace
-    public init(minimumDistance: CGFloat = 10, coordinateSpace: CoordinateSpace = .local) {
+    @_disfavoredOverload public init(minimumDistance: CGFloat = 10, coordinateSpace: CoordinateSpace = .local) {
         self.minimumDistance = minimumDistance; self.coordinateSpace = coordinateSpace
+    }
+    public init<A: CoordinateSpaceProtocol>(minimumDistance: CGFloat = 10, coordinateSpace: A = .local) {
+        self.minimumDistance = minimumDistance; self.coordinateSpace = coordinateSpace.coordinateSpace
     }
     public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
         let n = _VNode(kind: "DragGestureArea")
@@ -286,7 +289,10 @@ public struct SpatialTapGesture: Gesture {
     public typealias Body = Never
     public var count: Int
     public var coordinateSpace: CoordinateSpace
-    public init(count: Int = 1, coordinateSpace: CoordinateSpace = .local) { self.count = count; self.coordinateSpace = coordinateSpace }
+    @_disfavoredOverload public init(count: Int = 1, coordinateSpace: CoordinateSpace = .local) { self.count = count; self.coordinateSpace = coordinateSpace }
+    public init<A: CoordinateSpaceProtocol>(count: Int = 1, coordinateSpace: A = .local) {
+        self.count = count; self.coordinateSpace = coordinateSpace.coordinateSpace
+    }
     public func _makeGestureNode(changed: Bool, onChanged: @escaping (Value) -> Void, onEnded: @escaping (Value) -> Void) -> _VNode {
         let n = _VNode(kind: "Modified")
         n.mod = _Mod(name: "onTap", args: ["count": "\(count)"], action: { onEnded(Value()) })
@@ -297,7 +303,15 @@ public struct SpatialTapGesture: Gesture {
 // ---- More View modifiers -------------------------------------------------
 
 extension View {
-    public func gesture<T>(_ gesture: T) -> some View {
+    public func gesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View {
+        var node = _VNode(kind: "Empty")
+        node = gesture._makeGestureNode(changed: true, onChanged: { _ in }, onEnded: { _ in })
+        if let mod = node.mod {
+            return AnyView(_DragWrapper(content: self, mod: mod))
+        }
+        return AnyView(self)
+    }
+    @_disfavoredOverload public func gesture<T>(_ gesture: T) -> some View {
         if let g = gesture as? any _SwiftUIViewNode {
             let n = g._makeNode()
             if let mod = n.mod {
@@ -306,6 +320,8 @@ extension View {
         }
         return AnyView(self)
     }
+    public func highPriorityGesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View { return self.gesture(gesture, including: mask) }
+    public func simultaneousGesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View { return self.gesture(gesture, including: mask) }
     public func highPriorityGesture<T>(_ gesture: T) -> some View { return self.gesture(gesture) }
     public func simultaneousGesture<T>(_ gesture: T) -> some View { return self.gesture(gesture) }
     public func onHover(perform action: @escaping (Bool) -> Void) -> some View {
@@ -689,17 +705,17 @@ extension ShareLink where Label == Text, PreviewImage == Never, PreviewIcon == N
         self.items = items; self.subject = subject; self.message = message; self.label = Text("Share")
     }
 }
-extension ShareLink where PreviewImage == Never, PreviewIcon == Never, Label == DefaultShareLinkLabel, Data == CollectionOfOne<String> {
-    public init(_ titleKey: LocalizedStringKey, item: String, subject: Text? = nil, message: Text? = nil) {
+extension ShareLink where PreviewImage == Never, PreviewIcon == Never, Label == DefaultShareLinkLabel {
+    public init(_ titleKey: LocalizedStringKey, item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String> {
         self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
     }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, item: String, subject: Text? = nil, message: Text? = nil) {
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String> {
         self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
     }
-    public init(_ title: Text, item: String, subject: Text? = nil, message: Text? = nil) {
+    public init(_ title: Text, item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String> {
         self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
     }
-    public init(item: String, subject: Text? = nil, message: Text? = nil) {
+    public init(item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String> {
         self.items = CollectionOfOne(item); self.subject = subject.map { _textString($0) }; self.message = message.map { _textString($0) }; self.label = DefaultShareLinkLabel()
     }
 }
@@ -850,33 +866,41 @@ public struct TableColumn<RowValue: Identifiable, Sort: SortComparator, Content:
     public var content: (RowValue) -> Content
     public var label: Label?
     public var sort: Sort?
-    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text {
-        self.title = titleKey.key; self.content = content; self.label = Text(titleKey); self.sort = nil
-    }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text {
-        self.title = String(title); self.content = content; self.label = Text(title); self.sort = nil
-    }
-    public init(_ titleKey: LocalizedStringKey, value: KeyPath<RowValue, String>) where Content == Text, Sort == Never, Label == Text {
-        self.title = titleKey.key; self.content = { Text($0[keyPath: value]) }; self.label = Text(titleKey); self.sort = nil
-    }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, value: KeyPath<RowValue, String>) where Content == Text, Sort == Never, Label == Text {
-        self.title = String(title); self.content = { Text($0[keyPath: value]) }; self.label = Text(title); self.sort = nil
-    }
-    public init(_ text: Text, value: KeyPath<RowValue, String>) where Content == Text, Sort == Never, Label == Text {
-        self.title = _textString(text); self.content = { Text($0[keyPath: value]) }; self.label = text; self.sort = nil
-    }
-    public init(_ titleKey: LocalizedStringKey, value: @escaping (RowValue) -> String) where Content == Text, Sort == Never, Label == Text {
-        self.title = titleKey.key; self.content = { Text(value($0)) }; self.label = Text(titleKey); self.sort = nil
-    }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, value: @escaping (RowValue) -> String) where Content == Text, Sort == Never, Label == Text {
-        self.title = String(title); self.content = { Text(value($0)) }; self.label = Text(title); self.sort = nil
-    }
     public init(_ titleKey: LocalizedStringKey, content: @escaping (RowValue) -> Content, @ViewBuilder label: () -> Label) {
         self.title = titleKey.key; self.content = content; self.label = label(); self.sort = nil
+    }
+    public init(_ titleKey: LocalizedStringKey, sortUsing comparator: Sort, @ViewBuilder content: @escaping (RowValue) -> Content) where RowValue == Sort.Compared, Label == Text {
+        self.title = titleKey.key; self.content = content; self.label = Text(titleKey); self.sort = comparator
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, sortUsing comparator: Sort, @ViewBuilder content: @escaping (RowValue) -> Content) where RowValue == Sort.Compared, Label == Text {
+        self.title = String(title); self.content = content; self.label = Text(title); self.sort = comparator
+    }
+    public init(_ text: Text, sortUsing comparator: Sort, @ViewBuilder content: @escaping (RowValue) -> Content) where RowValue == Sort.Compared, Label == Text {
+        self.title = _textString(text); self.content = content; self.label = text; self.sort = comparator
     }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         return _VNode(kind: "TableColumn", props: ["title": title])
+    }
+}
+extension TableColumn where Sort == Never, Label == Text {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping (RowValue) -> Content) {
+        self.title = titleKey.key; self.content = content; self.label = Text(titleKey); self.sort = nil
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, @ViewBuilder content: @escaping (RowValue) -> Content) {
+        self.title = String(title); self.content = content; self.label = Text(title); self.sort = nil
+    }
+    public init(_ text: Text, @ViewBuilder content: @escaping (RowValue) -> Content) {
+        self.title = _textString(text); self.content = content; self.label = text; self.sort = nil
+    }
+    public init(_ titleKey: LocalizedStringKey, value: KeyPath<RowValue, String>) where Content == Text {
+        self.title = titleKey.key; self.content = { Text($0[keyPath: value]) }; self.label = Text(titleKey); self.sort = nil
+    }
+    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, value: KeyPath<RowValue, String>) where Content == Text {
+        self.title = String(title); self.content = { Text($0[keyPath: value]) }; self.label = Text(title); self.sort = nil
+    }
+    public init(_ text: Text, value: KeyPath<RowValue, String>) where Content == Text {
+        self.title = _textString(text); self.content = { Text($0[keyPath: value]) }; self.label = text; self.sort = nil
     }
 }
 extension Table where Rows == EmptyTableRowContent<Value> {
@@ -1154,9 +1178,8 @@ extension Tab: _TabRenderNode where Value: Hashable, Content: View, Label: View 
 extension Tab: TabContent where Value: Hashable, Content: View, Label: View {
     public typealias TabValue = Value
     public typealias Body = Tab<Value, Content, Label>
-    public typealias _IdentifiedView = AnyView
     public var body: Tab<Value, Content, Label> { return self }
-    public var _identifiedView: AnyView { return AnyView(EmptyView()) }
+    public var _identifiedView: some View { return EmptyView() }
     public init(_ titleKey: LocalizedStringKey, value: Value, @ViewBuilder content: () -> Content) where Label == Text {
         self.label = Text(titleKey); self.content = content(); self.value = value
     }

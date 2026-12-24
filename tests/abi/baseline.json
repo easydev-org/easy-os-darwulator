@@ -62758,6 +62758,15 @@
     "init(minimumDistance:coordinateSpace:)"
    ]
   },
+  "s:7SwiftUI11DragGestureV15minimumDistance15coordinateSpaceAC12CoreGraphics7CGFloatV_xtcAA010CoordinateH8ProtocolRzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<A>(minimumDistance: CGFloat = 10, coordinateSpace: A = .local) where A : CoordinateSpaceProtocol",
+   "title": [
+    "DragGesture",
+    "init(minimumDistance:coordinateSpace:)"
+   ]
+  },
   "s:7SwiftUI11DragGestureV4Bodya": {
    "access": "public",
    "kind": "swift.typealias",
@@ -63976,49 +63985,58 @@
     "content"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGAA18LocalizedStringKeyV_SSxctcAFRs_AHRs0_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnVAAs5NeverORs_AA4TextVRs1_rlE_5valueACyxAe2GGAA18LocalizedStringKeyV_s0J4PathCyxSSGtcAGRs0_rlufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, value: @escaping (RowValue) -> String) where Sort == Never, Content == Text, Label == Text",
+   "sig": "init(_ titleKey: LocalizedStringKey, value: KeyPath<RowValue, String>) where Content == Text",
    "title": [
     "TableColumn",
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGAA18LocalizedStringKeyV_s0J4PathCyxSSGtcAFRs_AHRs0_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnVAAs5NeverORs_AA4TextVRs1_rlE_5valueACyxAe2GGAG_s7KeyPathCyxSSGtcAGRs0_rlufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, value: KeyPath<RowValue, String>) where Sort == Never, Content == Text, Label == Text",
+   "sig": "init(_ text: Text, value: KeyPath<RowValue, String>) where Content == Text",
    "title": [
     "TableColumn",
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGAH_s7KeyPathCyxSSGtcAFRs_AHRs0_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnVAAs5NeverORs_AA4TextVRs1_rlE_5valueACyxAe2GGqd___s7KeyPathCyxSSGtcAGRs0_SyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ text: Text, value: KeyPath<RowValue, String>) where Sort == Never, Content == Text, Label == Text",
+   "sig": "init<S>(_ title: S, value: KeyPath<RowValue, String>) where Content == Text, S : StringProtocol",
    "title": [
     "TableColumn",
     "init(_:value:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGqd___SSxctcAFRs_AHRs0_AHRs1_SyRd__lufc": {
+  "s:7SwiftUI11TableColumnVAAs5NeverORs_AA4TextVRs1_rlE_7contentACyxAEq0_AGGAA18LocalizedStringKeyV_q0_xctcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init<S>(_ title: S, value: @escaping (RowValue) -> String) where Sort == Never, Content == Text, Label == Text, S : StringProtocol",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping (RowValue) -> Content)",
    "title": [
     "TableColumn",
-    "init(_:value:)"
+    "init(_:content:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_5valueACyxs5NeverOAA4TextVAHGqd___s7KeyPathCyxSSGtcAFRs_AHRs0_AHRs1_SyRd__lufc": {
+  "s:7SwiftUI11TableColumnVAAs5NeverORs_AA4TextVRs1_rlE_7contentACyxAEq0_AGGAG_q0_xctcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init<S>(_ title: S, value: KeyPath<RowValue, String>) where Sort == Never, Content == Text, Label == Text, S : StringProtocol",
+   "sig": "init(_ text: Text, @ViewBuilder content: @escaping (RowValue) -> Content)",
    "title": [
     "TableColumn",
-    "init(_:value:)"
+    "init(_:content:)"
+   ]
+  },
+  "s:7SwiftUI11TableColumnVAAs5NeverORs_AA4TextVRs1_rlE_7contentACyxAEq0_AGGqd___q0_xctcSyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, @ViewBuilder content: @escaping (RowValue) -> Content) where S : StringProtocol",
+   "title": [
+    "TableColumn",
+    "init(_:content:)"
    ]
   },
   "s:7SwiftUI11TableColumnV_7content5labelACyxq_q0_q1_GAA18LocalizedStringKeyV_q0_xcq1_yXEtcfc": {
@@ -64030,22 +64048,31 @@
     "init(_:content:label:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_7contentACyxs5NeverOq0_AA4TextVGAA18LocalizedStringKeyV_q0_xctcAFRs_AHRs1_rlufc": {
+  "s:7SwiftUI11TableColumnV_9sortUsing7contentACyxq_q0_AA4TextVGAA18LocalizedStringKeyV_q_q0_xctc8ComparedQy_RszAGRs1_rlufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text",
+   "sig": "init(_ titleKey: LocalizedStringKey, sortUsing comparator: Sort, @ViewBuilder content: @escaping (RowValue) -> Content) where RowValue == Sort.Compared, Label == Text",
    "title": [
     "TableColumn",
-    "init(_:content:)"
+    "init(_:sortUsing:content:)"
    ]
   },
-  "s:7SwiftUI11TableColumnV_7contentACyxs5NeverOq0_AA4TextVGqd___q0_xctcAFRs_AHRs1_SyRd__lufc": {
+  "s:7SwiftUI11TableColumnV_9sortUsing7contentACyxq_q0_AA4TextVGAG_q_q0_xctc8ComparedQy_RszAGRs1_rlufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init<S>(_ title: S, @ViewBuilder content: @escaping (RowValue) -> Content) where Sort == Never, Label == Text, S : StringProtocol",
+   "sig": "init(_ text: Text, sortUsing comparator: Sort, @ViewBuilder content: @escaping (RowValue) -> Content) where RowValue == Sort.Compared, Label == Text",
    "title": [
     "TableColumn",
-    "init(_:content:)"
+    "init(_:sortUsing:content:)"
+   ]
+  },
+  "s:7SwiftUI11TableColumnV_9sortUsing7contentACyxq_q0_AA4TextVGqd___q_q0_xctc8ComparedQy_RszAGRs1_SyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, sortUsing comparator: Sort, @ViewBuilder content: @escaping (RowValue) -> Content) where RowValue == Sort.Compared, Label == Text, S : StringProtocol",
+   "title": [
+    "TableColumn",
+    "init(_:sortUsing:content:)"
    ]
   },
   "s:7SwiftUI11ToggleStyleP": {
@@ -72174,59 +72201,6 @@
    "title": [
     "ButtonMenuStyle",
     "init()"
-   ]
-  },
-  "s:7SwiftUI15CollectionOfOneV": {
-   "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct CollectionOfOne<Element>",
-   "title": [
-    "CollectionOfOne"
-   ]
-  },
-  "s:7SwiftUI15CollectionOfOneV10startIndexSivp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var startIndex: Int { get }",
-   "title": [
-    "CollectionOfOne",
-    "startIndex"
-   ]
-  },
-  "s:7SwiftUI15CollectionOfOneV7elementxvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var element: Element",
-   "title": [
-    "CollectionOfOne",
-    "element"
-   ]
-  },
-  "s:7SwiftUI15CollectionOfOneV8endIndexSivp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var endIndex: Int { get }",
-   "title": [
-    "CollectionOfOne",
-    "endIndex"
-   ]
-  },
-  "s:7SwiftUI15CollectionOfOneVyACyxGxcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ element: Element)",
-   "title": [
-    "CollectionOfOne",
-    "init(_:)"
-   ]
-  },
-  "s:7SwiftUI15CollectionOfOneVyxSicip": {
-   "access": "public",
-   "kind": "swift.subscript",
-   "sig": "subscript(i: Int) -> Element { get }",
-   "title": [
-    "CollectionOfOne",
-    "subscript(_:)"
    ]
   },
   "s:7SwiftUI15CommandsBuilderV": {
@@ -80383,6 +80357,15 @@
    "access": "public",
    "kind": "swift.init",
    "sig": "init(count: Int = 1, coordinateSpace: CoordinateSpace = .local)",
+   "title": [
+    "SpatialTapGesture",
+    "init(count:coordinateSpace:)"
+   ]
+  },
+  "s:7SwiftUI17SpatialTapGestureV5count15coordinateSpaceACSi_xtcAA010CoordinateH8ProtocolRzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<A>(count: Int = 1, coordinateSpace: A = .local) where A : CoordinateSpaceProtocol",
    "title": [
     "SpatialTapGesture",
     "init(count:coordinateSpace:)"
@@ -103673,6 +103656,15 @@
     "handGestureShortcut(_:isEnabled:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE19highPriorityGesture_9includingQrqd___AA0F4MaskVtAA0F0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func highPriorityGesture<T>(_ gesture: T, including mask: GestureMask = .all) -> some View where T : Gesture\n",
+   "title": [
+    "View",
+    "highPriorityGesture(_:including:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE19highPriorityGestureyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -103770,6 +103762,15 @@
    "title": [
     "View",
     "scrollInputBehavior(_:for:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE19simultaneousGesture_9includingQrqd___AA0E4MaskVtAA0E0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func simultaneousGesture<T>(_ gesture: T, including mask: GestureMask = .all) -> some View where T : Gesture\n",
+   "title": [
+    "View",
+    "simultaneousGesture(_:including:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE19simultaneousGestureyQrqd__lF": {
@@ -105417,6 +105418,15 @@
    "title": [
     "View",
     "focused(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE7gesture_9includingQrqd___AA11GestureMaskVtAA0F0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func gesture<T>(_ gesture: T, including mask: GestureMask = .all) -> some View where T : Gesture\n",
+   "title": [
+    "View",
+    "gesture(_:including:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE7gestureyQrqd__lF": {
@@ -113970,42 +113980,6 @@
     "subject"
    ]
   },
-  "s:7SwiftUI9ShareLinkVA2A15CollectionOfOneVySSGRszs5NeverORs_AHRs0_AA07DefaultcD5LabelVRs1_rlE4item7subject7messageACyAf2hJGSS_AA4TextVSgAQtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(item: String, subject: Text? = nil, message: Text? = nil)",
-   "title": [
-    "ShareLink",
-    "init(item:subject:message:)"
-   ]
-  },
-  "s:7SwiftUI9ShareLinkVA2A15CollectionOfOneVySSGRszs5NeverORs_AHRs0_AA07DefaultcD5LabelVRs1_rlE_4item7subject7messageACyAf2hJGAA18LocalizedStringKeyV_SSAA4TextVSgAStcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ titleKey: LocalizedStringKey, item: String, subject: Text? = nil, message: Text? = nil)",
-   "title": [
-    "ShareLink",
-    "init(_:item:subject:message:)"
-   ]
-  },
-  "s:7SwiftUI9ShareLinkVA2A15CollectionOfOneVySSGRszs5NeverORs_AHRs0_AA07DefaultcD5LabelVRs1_rlE_4item7subject7messageACyAf2hJGAA4TextV_SSAPSgAQtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ title: Text, item: String, subject: Text? = nil, message: Text? = nil)",
-   "title": [
-    "ShareLink",
-    "init(_:item:subject:message:)"
-   ]
-  },
-  "s:7SwiftUI9ShareLinkVA2A15CollectionOfOneVySSGRszs5NeverORs_AHRs0_AA07DefaultcD5LabelVRs1_rlE_4item7subject7messageACyAf2hJGqd___SSAA4TextVSgAQtcSyRd__lufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init<S>(_ title: S, item: String, subject: Text? = nil, message: Text? = nil) where S : StringProtocol",
-   "title": [
-    "ShareLink",
-    "init(_:item:subject:message:)"
-   ]
-  },
   "s:7SwiftUI9ShareLinkVAASaySSGRszs5NeverORs_AFRs0_AA4TextVRs1_rlE4item7subject7message5labelACyAd2fHGSS_SSSgAnHyXEtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -114022,6 +113996,42 @@
    "title": [
     "ShareLink",
     "init(item:subject:message:)"
+   ]
+  },
+  "s:7SwiftUI9ShareLinkVAAs5NeverORs_AERs0_AA07DefaultcD5LabelVRs1_rlE4item7subject7messageACys15CollectionOfOneVySSGA2eGGSS_AA4TextVSgAQtcAMRszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String>",
+   "title": [
+    "ShareLink",
+    "init(item:subject:message:)"
+   ]
+  },
+  "s:7SwiftUI9ShareLinkVAAs5NeverORs_AERs0_AA07DefaultcD5LabelVRs1_rlE_4item7subject7messageACys15CollectionOfOneVySSGA2eGGAA18LocalizedStringKeyV_SSAA4TextVSgAStcAMRszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String>",
+   "title": [
+    "ShareLink",
+    "init(_:item:subject:message:)"
+   ]
+  },
+  "s:7SwiftUI9ShareLinkVAAs5NeverORs_AERs0_AA07DefaultcD5LabelVRs1_rlE_4item7subject7messageACys15CollectionOfOneVySSGA2eGGAA4TextV_SSAPSgAQtcAMRszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ title: Text, item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String>",
+   "title": [
+    "ShareLink",
+    "init(_:item:subject:message:)"
+   ]
+  },
+  "s:7SwiftUI9ShareLinkVAAs5NeverORs_AERs0_AA07DefaultcD5LabelVRs1_rlE_4item7subject7messageACys15CollectionOfOneVySSGA2eGGqd___SSAA4TextVSgAQtcAMRszSyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, item: String, subject: Text? = nil, message: Text? = nil) where Data == CollectionOfOne<String>, S : StringProtocol",
+   "title": [
+    "ShareLink",
+    "init(_:item:subject:message:)"
    ]
   },
   "s:7SwiftUI9ShareLinkVAAs5NeverORs_AERs0_AA4TextVRs1_rlE5items7subject7messageACyxA2eGGx_SSSgALtcfc": {

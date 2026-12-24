@@ -170,14 +170,6 @@ public struct DefaultTabLabel: View, _SwiftUIViewNode {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode { return _VNode(kind: "Empty") }
 }
-public struct CollectionOfOne<Element>: RandomAccessCollection {
-    public var element: Element
-    public init(_ element: Element) { self.element = element }
-    public var startIndex: Int { return 0 }
-    public var endIndex: Int { return 1 }
-    public subscript(i: Int) -> Element { return element }
-}
-
 // ---- View overloads ---------------------------------------------------------
 
 extension View {
