@@ -2986,3 +2986,29 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：SwiftUI 覆盖率 **73.9% → 74.0%**（common 44,129 → 44,200），SwiftUICore **78.2% → 78.9%**（common 7,747 → 7,817）；
   过滤合成成员后的实际缺口 SwiftUI 259 → 189、SwiftUICore 328 → 261；conformance 0/0（基线 1,833）；12 个客户端 100%；
   host 74/74、oracle 12/12、ABI 基线 13,458 符号。
+
+## P27.3z+8 — ShapeStyle.in(_:)、Anchor.Source 点、Angle/EdgeInsets 算术、Image.Orientation、ScrollTransitionConfiguration.Threshold、SensoryFeedback.Flexibility 等成员补齐
+
+- 新增 `swift/SwiftUI/SwiftUIMembersP27.swift`：
+  - `ShapeStyle.in(_ rect: CGRect) -> some ShapeStyle`（`_AnchoredShapeStyle<S>`）；`Anchor.Source` 九宫格点 + `unitPoint(_:)`；
+    `Angle` 算术（`+ += - -= 前缀- * *= / /= magnitude negate`）与 `EdgeInsets` 算术。
+  - `Image.Orientation`（8 方向，`CaseIterable`）、`Image.DynamicRange.constrainedHigh`；`OpenURLAction.Result`（handled/discarded/
+    systemAction/systemAction(_:)）；`ScrollTransitionConfiguration.Threshold`（centered/visible/visible(_:)、`interactive`、
+    `interactive(timingCurve:)`、`threshold(_:)`）；`SensoryFeedback.Flexibility`（rigid/soft/solid）与 `impact(flexibility:intensity:)`；
+    `SpatialEventCollection.Event.timestamp` / `InputDevicePose(altitude/azimuth)`。
+  - 工厂/静态属性：`AccessibilitySystemRotor.links(visited:)`、`TableColumnAlignment.numeric(_:)`、`ToolbarPlacement.accessoryBar(id:)`、
+    `PointerStyle.image/columnResize/rowResize/frameResize`、`ListItemTint.preferred(_:)`、`BorderedListStyle/TableStyle.bordered(alternatesRowBackgrounds:)`、
+    `WindowToolbarStyle/Unified*ToolbarStyle.unified(showsTitle:)/unifiedCompact(showsTitle:)`、`PrimitiveButtonStyle.borderedProminent`、
+    `NavigationTransition.automatic`、`WindowBackgroundShapeStyle.windowBackground`、`TextSelectability.enabled`、
+    `TimelineSchedule.everyMinute`（`TimelineSchedule.Mode = TimelineScheduleMode`）、`CoordinateSpaceProtocol/NamedCoordinateSpace.scrollView(axis:)`、
+    `GraphicsContext.Shading.meshGradient(_:)`、`ShaderLibrary.bundle(_:)`、`Shader.resolve(in:)`、`ContentUnavailableView.search`/`search(text:)`。
+  - 类型：`NSViewRepresentable/NSViewControllerRepresentable.LayoutOptions = _PlatformViewRepresentableLayoutOptions`、
+    `DatePicker.Components`、`OpenWindowAction.SharingBehavior`、`HorizontalDirection/VerticalDirection/FrameResizeDirection/SearchSuggestionsPlacement.Set`、
+    `TabViewCustomization.resetSectionOrder(for:)`、`Binding/Bindable.ID`、`Binding.Indices`、`View.equatable()`、`Section.collapsible(_:)`、
+    `ButtonBorderShape: Shape`（含 `path(in:)`/`AnimatableData`/`InsetShape`）、各 Shape 的 `InsetShape` 别名、`StrokeStyle/EmptyVisualEffect.AnimatableData`、
+    各枚举 `AllCases`/`RawValue` 别名、`*TimelineSchedule.Entries.Iterator`、`LocalizedStringKey.StringInterpolation.StringLiteralType`。
+- 修正：`BorderedProminentButtonStyle` 改为仅 `PrimitiveButtonStyle`（Apple 形状，消除 `.buttonStyle(.borderedProminent)` 歧义）；
+  `TimelineSchedule.everyMinute` 从 `func` 改为 Apple 的 `static var`。
+- 结果：SwiftUI 覆盖率 **74.0% → 75.0%**（common 44,200 → 44,755），SwiftUICore **78.9% → 80.6%**（common 7,817 → 7,987）；
+  过滤合成成员后的实际缺口 SwiftUI 189 → **99**、SwiftUICore 261 → **129**；conformance 0/0（基线 1,833）；12 个客户端 100%；
+  host 74/74、oracle 12/12、ABI 基线 13,637 符号。

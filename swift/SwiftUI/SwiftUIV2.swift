@@ -1051,7 +1051,7 @@ extension TimelineSchedule where Self == PeriodicTimelineSchedule {
     public static func periodic(from startDate: Date, by interval: Double) -> PeriodicTimelineSchedule { return PeriodicTimelineSchedule(from: startDate, by: interval) }
 }
 extension TimelineSchedule where Self == EveryMinuteTimelineSchedule {
-    public static func everyMinute() -> EveryMinuteTimelineSchedule { return EveryMinuteTimelineSchedule() }
+    public static var everyMinute: EveryMinuteTimelineSchedule { return EveryMinuteTimelineSchedule() }
 }
 extension TimelineSchedule where Self == AnimationTimelineSchedule {
     public static func animation(minimumInterval: Double? = nil, paused: Bool = false) -> AnimationTimelineSchedule { return AnimationTimelineSchedule(minimumInterval: minimumInterval, paused: paused) }

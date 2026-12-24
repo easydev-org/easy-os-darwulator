@@ -34,7 +34,6 @@ public protocol ButtonStyle {
 extension ButtonStyle where Self == DefaultButtonStyle { public static var automatic: DefaultButtonStyle { return DefaultButtonStyle() } }
 extension ButtonStyle where Self == BorderlessButtonStyle { public static var borderless: BorderlessButtonStyle { return BorderlessButtonStyle() } }
 extension ButtonStyle where Self == BorderedButtonStyle { public static var bordered: BorderedButtonStyle { return BorderedButtonStyle() } }
-extension ButtonStyle where Self == BorderedProminentButtonStyle { public static var borderedProminent: BorderedProminentButtonStyle { return BorderedProminentButtonStyle() } }
 extension ButtonStyle where Self == PlainButtonStyle { public static var plain: PlainButtonStyle { return PlainButtonStyle() } }
 extension ButtonStyle where Self == LinkButtonStyle { public static var link: LinkButtonStyle { return LinkButtonStyle() } }
 extension ButtonStyle where Self == AccessoryBarButtonStyle { public static var accessoryBar: AccessoryBarButtonStyle { return AccessoryBarButtonStyle() } }
@@ -57,11 +56,10 @@ public struct BorderedButtonStyle: PrimitiveButtonStyle, ButtonStyle {
     public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return ButtonStyleConfiguration.Label(configuration.label.node) }
     public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
 }
-public struct BorderedProminentButtonStyle: PrimitiveButtonStyle, ButtonStyle {
+public struct BorderedProminentButtonStyle: PrimitiveButtonStyle {
     public typealias Body = ButtonStyleConfiguration.Label
     public init() {}
     public func makeBody(configuration: PrimitiveButtonStyleConfiguration) -> Body { return ButtonStyleConfiguration.Label(configuration.label.node) }
-    public func makeBody(configuration: ButtonStyleConfiguration) -> Body { return configuration.label }
 }
 public struct PlainButtonStyle: PrimitiveButtonStyle, ButtonStyle {
     public typealias Body = ButtonStyleConfiguration.Label
