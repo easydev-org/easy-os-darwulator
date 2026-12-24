@@ -79221,6 +79221,14 @@
     "init()"
    ]
   },
+  "s:7SwiftUI16AttributedStringa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias AttributedString = NSAttributedString",
+   "title": [
+    "AttributedString"
+   ]
+  },
   "s:7SwiftUI16ColumnsFormStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -84164,6 +84172,482 @@
    "sig": "enum SystemFormatStyle",
    "title": [
     "SystemFormatStyle"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "FormatInput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "FormatOutput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV13discreteInput5after10Foundation0F0VSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(after referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "discreteInput(after:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV13discreteInput6before10Foundation0F0VSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(before referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "discreteInput(before:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SystemFormatStyle.DateOffset, b: SystemFormatStyle.DateOffset) -> Bool",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV2to13allowedFields13maxFieldCount4signAE10Foundation0F0V_Shys11AnyHashableVGSiyptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(to anchor: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, sign: Any = 0)",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "init(to:allowedFields:maxFieldCount:sign:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "hash(into:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV6formaty10Foundation18NSAttributedStringCAG0F0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ destDate: Date) -> AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "format(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV6localeyAE10Foundation6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> SystemFormatStyle.DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "locale(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV8calendaryAE10Foundation8CalendarVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func calendar(_ calendar: Calendar) -> SystemFormatStyle.DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "calendar(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "FormatInput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "FormatOutput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV13discreteInput5after10Foundation0F0VSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(after referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "discreteInput(after:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV13discreteInput6before10Foundation0F0VSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(before referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "discreteInput(before:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SystemFormatStyle.DateReference, b: SystemFormatStyle.DateReference) -> Bool",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV2to13allowedFields13maxFieldCount09thresholdL0AE10Foundation0F0V_Shys11AnyHashableVGSiANtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(to date: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, thresholdField: AnyHashable = 0)",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "init(to:allowedFields:maxFieldCount:thresholdField:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "hash(into:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV5input5after10Foundation0F0VSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func input(after referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "input(after:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV5input6before10Foundation0F0VSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func input(before referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "input(before:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV6formaty10Foundation18NSAttributedStringCAG0F0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ referenceDate: Date) -> AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "format(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV6localeyAE10Foundation6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "locale(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV8calendaryAE10Foundation8CalendarVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func calendar(_ calendar: Calendar) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "calendar(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV9reference2to13allowedFields13maxFieldCount09thresholdM0AE10Foundation0F0V_Shys11AnyHashableVGSiAOtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func reference(to date: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, thresholdField: AnyHashable = 0) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "reference(to:allowedFields:maxFieldCount:thresholdField:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "FormatInput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "FormatOutput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV12countingUpIn0g4DownI010showsHours13maxFieldCount0M9PrecisionAESNy10Foundation4DateVGSg_AOSbSiyptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(countingUpIn upInterval: ClosedRange<Date>? = nil, countingDownIn downInterval: ClosedRange<Date>? = nil, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0)",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "init(countingUpIn:countingDownIn:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV13discreteInput5after10Foundation4DateVSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(after referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "discreteInput(after:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV13discreteInput6before10Foundation4DateVSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(before referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "discreteInput(before:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SystemFormatStyle.Timer, b: SystemFormatStyle.Timer) -> Bool",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "hash(into:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV5timer12countingUpIn10showsHours13maxFieldCount0M9PrecisionAESNy10Foundation4DateVG_SbSiyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func timer(countingUpIn interval: ClosedRange<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "timer(countingUpIn:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV5timer14countingDownIn10showsHours13maxFieldCount0M9PrecisionAESNy10Foundation4DateVG_SbSiyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func timer(countingDownIn interval: ClosedRange<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "timer(countingDownIn:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV6formaty10Foundation18NSAttributedStringCAG4DateVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ destDate: Date) -> AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "format(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV6localeyAE10Foundation6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "locale(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "FormatInput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "FormatOutput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV10startingAt10showsHours13maxFieldCount0K9PrecisionAE10Foundation4DateV_SbSiyptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0)",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "init(startingAt:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV13discreteInput5after10Foundation4DateVSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(after referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "discreteInput(after:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV13discreteInput6before10Foundation4DateVSgAJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(before referenceDate: Date) -> Date?",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "discreteInput(before:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SystemFormatStyle.Stopwatch, b: SystemFormatStyle.Stopwatch) -> Bool",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "hash(into:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV6formaty10Foundation18NSAttributedStringCAG4DateVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ destDate: Date) -> AttributedString",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "format(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV6localeyAE10Foundation6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> SystemFormatStyle.Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "locale(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV9stopwatch10startingAt10showsHours13maxFieldCount0L9PrecisionAE10Foundation4DateV_SbSiyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func stopwatch(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> SystemFormatStyle.Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "stopwatch(startingAt:showsHours:maxFieldCount:maxPrecision:)"
    ]
   },
   "s:7SwiftUI17TabContentBuilderV": {
@@ -107635,6 +108119,386 @@
     "startIndex"
    ]
   },
+  "s:7SwiftUI4TextV6LayoutV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<Text.Layout>",
+   "title": [
+    "Text",
+    "Layout",
+    "SubSequence"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV11isTruncatedSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isTruncated: Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "isTruncated"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "@frozen struct CharacterIndex",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV1goiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (a: Text.Layout.CharacterIndex, b: Text.Layout.CharacterIndex) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    ">(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV1loiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (lhs: Text.Layout.CharacterIndex, rhs: Text.Layout.CharacterIndex) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "<(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Layout.CharacterIndex, b: Text.Layout.CharacterIndex) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV2geoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (a: Text.Layout.CharacterIndex, b: Text.Layout.CharacterIndex) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    ">=(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV2leoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (a: Text.Layout.CharacterIndex, b: Text.Layout.CharacterIndex) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "<=(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV3zzloiySnyAGGAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Text.Layout.CharacterIndex, maximum: Text.Layout.CharacterIndex) -> Range<Text.Layout.CharacterIndex>",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "..<(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV3zzlopys16PartialRangeUpToVyAGGAGFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Text.Layout.CharacterIndex) -> PartialRangeUpTo<Text.Layout.CharacterIndex>",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "..<(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV3zzzoiySNyAGGAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Text.Layout.CharacterIndex, maximum: Text.Layout.CharacterIndex) -> ClosedRange<Text.Layout.CharacterIndex>",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "...(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV3zzzopys19PartialRangeThroughVyAGGAGFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Text.Layout.CharacterIndex) -> PartialRangeThrough<Text.Layout.CharacterIndex>",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "...(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "hash(into:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV6Stridea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Stride = Int",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "Stride"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV8advanced2byAGSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func advanced(by n: Int) -> Text.Layout.CharacterIndex",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "advanced(by:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV8distance2toSiAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func distance(to other: Text.Layout.CharacterIndex) -> Int",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "distance(to:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "hashValue"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14CharacterIndexVyAGSicfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ offset: Int = 0)",
+   "title": [
+    "Text",
+    "Layout",
+    "CharacterIndex",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14DrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "@frozen struct DrawingOptions",
+   "title": [
+    "Text",
+    "Layout",
+    "DrawingOptions"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14DrawingOptionsV19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = Text.Layout.DrawingOptions",
+   "title": [
+    "Text",
+    "Layout",
+    "DrawingOptions",
+    "ArrayLiteralElement"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14DrawingOptionsV28disablesSubpixelQuantizationAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var disablesSubpixelQuantization: Text.Layout.DrawingOptions { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "DrawingOptions",
+    "disablesSubpixelQuantization"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14DrawingOptionsV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Text.Layout.DrawingOptions",
+   "title": [
+    "Text",
+    "Layout",
+    "DrawingOptions",
+    "Element"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14DrawingOptionsV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = UInt32",
+   "title": [
+    "Text",
+    "Layout",
+    "DrawingOptions",
+    "RawValue"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14DrawingOptionsV8rawValueAGs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "Text",
+    "Layout",
+    "DrawingOptions",
+    "init(rawValue:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV14DrawingOptionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "Text",
+    "Layout",
+    "DrawingOptions",
+    "rawValue"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "@frozen struct TypographicBounds",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Layout.TypographicBounds, b: Text.Layout.TypographicBounds) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV4rectSo6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rect: CGRect { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "rect"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV5width12CoreGraphics7CGFloatVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var width: CGFloat",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "width"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV6ascent12CoreGraphics7CGFloatVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var ascent: CGFloat",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "ascent"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV6origin5width6ascent7descent7leadingAGSo7CGPointV_12CoreGraphics7CGFloatVA3Qtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(origin: CGPoint = .zero, width: CGFloat = 0, ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0)",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "init(origin:width:ascent:descent:leading:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV6originSo7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var origin: CGPoint",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "origin"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV7descent12CoreGraphics7CGFloatVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var descent: CGFloat",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "descent"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsV7leading12CoreGraphics7CGFloatVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var leading: CGFloat",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "leading"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV17TypographicBoundsVAGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "Text",
+    "Layout",
+    "TypographicBounds",
+    "init()"
+   ]
+  },
   "s:7SwiftUI4TextV6LayoutV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -107655,15 +108519,125 @@
     "Run"
    ]
   },
+  "s:7SwiftUI4TextV6LayoutV3RunV10startIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var startIndex: Int { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "startIndex"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Text.Layout.RunSlice",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "SubSequence"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV15layoutDirectionAA0dG0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var layoutDirection: LayoutDirection { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "layoutDirection"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV16characterIndicesSayAE14CharacterIndexVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var characterIndices: [Text.Layout.CharacterIndex] { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "characterIndices"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV17typographicBoundsAE011TypographicG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var typographicBounds: Text.Layout.TypographicBounds { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "typographicBounds"
+   ]
+  },
   "s:7SwiftUI4TextV6LayoutV3RunV2eeoiySbAG_AGtFZ": {
    "access": "public",
    "kind": "swift.func.op",
-   "sig": "static func == (a: Text.Layout.Run, b: Text.Layout.Run) -> Bool",
+   "sig": "static func == (lhs: Text.Layout.Run, rhs: Text.Layout.Run) -> Bool",
    "title": [
     "Text",
     "Layout",
     "Run",
     "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV5Indexa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Index = Int",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "Index"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Text.Layout.RunSlice",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "Element"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = Range<Int>",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "Indices"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<Text.Layout.Run>",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "Iterator"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunV8endIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var endIndex: Int { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "endIndex"
    ]
   },
   "s:7SwiftUI4TextV6LayoutV3RunVAGycfc": {
@@ -107677,6 +108651,39 @@
     "init()"
    ]
   },
+  "s:7SwiftUI4TextV6LayoutV3RunVyAE0E5SliceVSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: Int) -> Text.Layout.RunSlice { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "subscript(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunVyAE0E5SliceVSnySiGcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<Int>) -> Text.Layout.RunSlice { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "subscript(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV3RunVyxSgxmcAA0C9AttributeRzluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(key: T.Type) -> T? where T : TextAttribute { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Run",
+    "subscript(_:)"
+   ]
+  },
   "s:7SwiftUI4TextV6LayoutV4LineV": {
    "access": "public",
    "kind": "swift.struct",
@@ -107687,15 +108694,114 @@
     "Line"
    ]
   },
+  "s:7SwiftUI4TextV6LayoutV4LineV10startIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var startIndex: Int { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "startIndex"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<Text.Layout.Line>",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "SubSequence"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV17typographicBoundsAE011TypographicG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var typographicBounds: Text.Layout.TypographicBounds { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "typographicBounds"
+   ]
+  },
   "s:7SwiftUI4TextV6LayoutV4LineV2eeoiySbAG_AGtFZ": {
    "access": "public",
    "kind": "swift.func.op",
-   "sig": "static func == (a: Text.Layout.Line, b: Text.Layout.Line) -> Bool",
+   "sig": "static func == (lhs: Text.Layout.Line, rhs: Text.Layout.Line) -> Bool",
    "title": [
     "Text",
     "Layout",
     "Line",
     "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV5Indexa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Index = Int",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "Index"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV6originSo7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var origin: CGPoint",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "origin"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Text.Layout.Run",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "Element"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = Range<Int>",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "Indices"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<Text.Layout.Line>",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "Iterator"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineV8endIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var endIndex: Int { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "endIndex"
    ]
   },
   "s:7SwiftUI4TextV6LayoutV4LineVAGycfc": {
@@ -107707,6 +108813,243 @@
     "Layout",
     "Line",
     "init()"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV4LineVyAE3RunVSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: Int) -> Text.Layout.Run { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "Line",
+    "subscript(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV5Indexa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Index = Int",
+   "title": [
+    "Text",
+    "Layout",
+    "Index"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Text.Layout.Line",
+   "title": [
+    "Text",
+    "Layout",
+    "Element"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = Range<Int>",
+   "title": [
+    "Text",
+    "Layout",
+    "Indices"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<Text.Layout>",
+   "title": [
+    "Text",
+    "Layout",
+    "Iterator"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct RunSlice",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV10startIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var startIndex: Int { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "startIndex"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Text.Layout.RunSlice",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "SubSequence"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV16characterIndicesSayAE14CharacterIndexVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var characterIndices: [Text.Layout.CharacterIndex] { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "characterIndices"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV17typographicBoundsAE011TypographicH0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var typographicBounds: Text.Layout.TypographicBounds { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "typographicBounds"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.Layout.RunSlice, b: Text.Layout.RunSlice) -> Bool",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV3run7indicesAgE0E0V_SnySiGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(run: Text.Layout.Run, indices: Range<Int>)",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "init(run:indices:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV3runAE0E0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var run: Text.Layout.Run",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "run"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV5Indexa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Index = Int",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "Index"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Text.Layout.RunSlice",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "Element"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = Range<Int>",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "Indices"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV7indicesSnySiGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var indices: Range<Int>",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "indices"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<Text.Layout.RunSlice>",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "Iterator"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceV8endIndexSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var endIndex: Int { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "endIndex"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceVyAGSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: Int) -> Text.Layout.RunSlice { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "subscript(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceVyAGSnySiGcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<Int>) -> Text.Layout.RunSlice { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "subscript(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV6LayoutV8RunSliceVyxSgxmcAA0C9AttributeRzluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(key: T.Type) -> T? where T : TextAttribute { get }",
+   "title": [
+    "Text",
+    "Layout",
+    "RunSlice",
+    "subscript(_:)"
    ]
   },
   "s:7SwiftUI4TextV6LayoutV8endIndexSivp": {
@@ -108036,6 +109379,99 @@
     "Text",
     "DateStyle",
     "relative"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct LayoutKey",
+   "title": [
+    "Text",
+    "LayoutKey"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV08AnchoredD0V": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AnchoredLayout",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "AnchoredLayout"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV08AnchoredD0V2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Text.LayoutKey.AnchoredLayout, b: Text.LayoutKey.AnchoredLayout) -> Bool",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "AnchoredLayout",
+    "==(_:_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV08AnchoredD0V6layout6originAgC0D0V_AA6AnchorVySo7CGPointVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(layout: Text.Layout = Text.Layout(), origin: Anchor<CGPoint> = Anchor<CGPoint>(.zero))",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "AnchoredLayout",
+    "init(layout:origin:)"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV08AnchoredD0V6layoutAC0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var layout: Text.Layout",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "AnchoredLayout",
+    "layout"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV08AnchoredD0V6originAA6AnchorVySo7CGPointVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var origin: Anchor<CGPoint>",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "AnchoredLayout",
+    "origin"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV12defaultValueSayAE08AnchoredD0VGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Text.LayoutKey.Value { get }",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "defaultValue"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = [Text.LayoutKey.AnchoredLayout]",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "Value"
+   ]
+  },
+  "s:7SwiftUI4TextV9LayoutKeyV6reduce5value9nextValueySayAE08AnchoredD0VGz_AKyXEtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func reduce(value: inout Text.LayoutKey.Value, nextValue: () -> Text.LayoutKey.Value)",
+   "title": [
+    "Text",
+    "LayoutKey",
+    "reduce(value:nextValue:)"
    ]
   },
   "s:7SwiftUI4TextV9LineStyleV": {

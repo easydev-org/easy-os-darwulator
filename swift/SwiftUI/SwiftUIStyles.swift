@@ -3296,16 +3296,6 @@ public struct _SingleKeyframe<Value: Animatable>: Keyframes {
     public func _resolve(into resolved: inout _ResolvedKeyframes<Value>, initialValue: Value, initialVelocity: Value?) {}
 }
 
-extension Text {
-    public struct Layout: RandomAccessCollection {
-        public var startIndex: Int { return 0 }
-        public var endIndex: Int { return 0 }
-        public subscript(index: Int) -> Text.Layout.Line { return Text.Layout.Line() }
-        public struct Run: Sendable { public init() {} }
-        public struct Line: Sendable { public init() {} }
-        public init() {}
-    }
-}
 
 public struct _EitherKeyframeContent<Value: Animatable, First: KeyframeTrackContent, Second: KeyframeTrackContent>: KeyframeTrackContent where Value == First.Value, First.Value == Second.Value {
     public typealias Body = _EitherKeyframeContent<Value, First, Second>

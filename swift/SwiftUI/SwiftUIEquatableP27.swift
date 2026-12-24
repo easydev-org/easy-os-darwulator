@@ -372,15 +372,6 @@ extension Text.Case {
 extension Text.DateStyle {
     public static func == (a: Text.DateStyle, b: Text.DateStyle) -> Bool { return _dwDeepEqual(a, b) }
 }
-extension Text.Layout {
-    public static func == (a: Text.Layout, b: Text.Layout) -> Bool { return _dwDeepEqual(a, b) }
-}
-extension Text.Layout.Line {
-    public static func == (a: Text.Layout.Line, b: Text.Layout.Line) -> Bool { return _dwDeepEqual(a, b) }
-}
-extension Text.Layout.Run {
-    public static func == (a: Text.Layout.Run, b: Text.Layout.Run) -> Bool { return _dwDeepEqual(a, b) }
-}
 extension Text.LineStyle {
     public static func == (a: Text.LineStyle, b: Text.LineStyle) -> Bool { return _dwDeepEqual(a, b) }
 }

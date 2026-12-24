@@ -3012,3 +3012,21 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：SwiftUI 覆盖率 **74.0% → 75.0%**（common 44,200 → 44,755），SwiftUICore **78.9% → 80.6%**（common 7,817 → 7,987）；
   过滤合成成员后的实际缺口 SwiftUI 189 → **99**、SwiftUICore 261 → **129**；conformance 0/0（基线 1,833）；12 个客户端 100%；
   host 74/74、oracle 12/12、ABI 基线 13,637 符号。
+
+## P27.3z+9 — Text.Layout 家族（CharacterIndex/TypographicBounds/Line/Run/RunSlice/DrawingOptions/LayoutKey）+ SystemFormatStyle
+
+- 新增 `swift/SwiftUI/SwiftUITextLayoutP27.swift`：
+  - `Text.Layout`：`isTruncated`、`Equatable`、`Element = Line`、`Index = Int`、`Indices = Range<Int>`、`Iterator`、`SubSequence`；
+    `CharacterIndex`（`Comparable/Hashable/Strideable/Sendable`、`...`/`..<` 前缀与二元区间、`advanced(by:)`/`distance(to:)`）；
+    `TypographicBounds`（`origin/width/ascent/descent/leading/rect`）；`Line`（`origin/typographicBounds` + Collection 别名）；
+    `Run`（`subscript(key:)/layoutDirection/typographicBounds/characterIndices` + `Element = RunSlice`）；
+    `RunSlice`（`run/indices`、Collection 别名、`==`）。
+  - `Text.Layout.DrawingOptions`（`OptionSet`、`disablesSubpixelQuantization`）。
+  - `Text.LayoutKey: PreferenceKey`（`AnchoredLayout(layout/origin)`、`Value = [AnchoredLayout]`）。
+  - `SystemFormatStyle.DateReference`/`DateOffset`/`Stopwatch`/`Timer`（`Equatable/Sendable`、`FormatInput = Date`、`FormatOutput = AttributedString`、
+    `format(_:)`/`locale(_:)`/`discreteInput(before/after:)`/`input(before/after:)`、`reference(to:allowedFields:maxFieldCount:thresholdField:)`、
+    `stopwatch(startingAt:showsHours:maxFieldCount:maxPrecision:)`、`timer(countingDownIn/countingUpIn:showsHours:maxFieldCount:maxPrecision:)`）；
+    `typealias AttributedString = NSAttributedString`。
+  - 移除 `SwiftUIEquatableP27.swift` 中与 `Text.Layout/Line/Run` 重复的 `==`。
+- 结果：SwiftUICore 覆盖率 **80.6% → 84.7%**（common 7,987 → 8,388），过滤合成成员后的实际缺口 SwiftUICore 129 → **33**、
+  SwiftUI 99；conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 13,774 符号。
