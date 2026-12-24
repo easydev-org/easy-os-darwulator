@@ -211,3 +211,13 @@ extension View {
         return _ModifiedView(self, _Mod(name: "digitalCrownRotation"))
     }
 }
+
+extension View {
+    public func _statusBarHidden(_ hidden: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "_statusBarHidden")) }
+    public func _statusBar(hidden: Bool) -> some View { return _ModifiedView(self, _Mod(name: "_statusBar")) }
+    public func _safeAreaInsets(_ insets: EdgeInsets) -> some View { return _ModifiedView(self, _Mod(name: "_safeAreaInsets")) }
+    public func _tightPadding() -> some View { return _ModifiedView(self, _Mod(name: "_tightPadding")) }
+    public func _untagged() -> some View { return _ModifiedView(self, _Mod(name: "_untagged")) }
+    public func _addingBackgroundGroup() -> some View { return _ModifiedView(self, _Mod(name: "_addingBackgroundGroup")) }
+    public func _addingBackgroundLayer() -> some View { return _ModifiedView(self, _Mod(name: "_addingBackgroundLayer")) }
+}

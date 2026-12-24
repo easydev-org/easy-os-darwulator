@@ -27,7 +27,8 @@ APPLE = os.path.join(HERE, "apple_surface.json.gz")
 BASELINE = os.path.join(HERE, "conformance_baseline.json")
 
 MODULES = ["Foundation", "OSLog", "UniformTypeIdentifiers", "UserNotifications", "Combine",
-           "Observation", "CoreGraphics", "QuartzCore", "Metal", "CoreText", "AppKit"]
+           "Observation", "CoreGraphics", "QuartzCore", "Metal", "CoreText", "AppKit",
+           "SwiftUI", "SwiftUICore"]
 
 
 def norm(decl: str) -> str:
@@ -62,6 +63,15 @@ def load_ours(module):
             continue
         key = ".".join(s.get("pathComponents", []))
         out[key] = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
+    # Protocol-extension synthesized members live in a compact gzip sidecar for
+    # SwiftUI (keeps the checked-in graph small).
+    sp = os.path.join(SYM_DIR, module + ".synthesized.json.gz")
+    if os.path.isfile(sp):
+        sd = json.loads(gzip.open(sp, "rt").read())
+        for s in sd.get("symbols", []):
+            key = ".".join(s.get("pathComponents", []))
+            if key not in out:
+                out[key] = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
     return out
 
 
@@ -78,7 +88,10 @@ def main():
         if m not in apple:
             continue
         am = apple[m]
-        om = load_ours(m)
+        # Our SwiftUI module also exports the SwiftUICore surface (SwiftUI@SwiftUICore,
+        # @_originallyDefinedIn(module: "SwiftUI")).  Compare both Apple surfaces
+        # against the single merged graph so SwiftUICore coverage is measured.
+        om = load_ours("SwiftUI" if m == "SwiftUICore" else m)
         common = set(am) & set(om)
         tot_common += len(common); tot_apple += len(am); tot_ours += len(om)
         drifts = {}

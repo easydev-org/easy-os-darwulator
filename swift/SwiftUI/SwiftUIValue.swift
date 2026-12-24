@@ -1424,7 +1424,7 @@ public enum TabBarPlacement: Hashable, Sendable {
     case automatic, sidebar, top, bottom
 }
 
-public enum ScenePhase: Hashable, Sendable {
+public enum ScenePhase: Hashable, Comparable, Sendable {
     case active, inactive, background
 }
 
@@ -1478,6 +1478,7 @@ public struct SearchSuggestionsPlacement: Hashable, Sendable {
 
 public struct DocumentConfiguration {
     public var fileURL: URL?
+    public var isEditable: Bool = true
     public init(fileURL: URL? = nil) { self.fileURL = fileURL }
 }
 

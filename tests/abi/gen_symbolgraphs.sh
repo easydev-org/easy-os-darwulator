@@ -28,10 +28,25 @@ import json, glob, os, sys
 out = sys.argv[1]
 for p in glob.glob(os.path.join(out, "*.json")):
     d = json.load(open(p))
-    # For SwiftUI only, drop protocol-extension synthesized duplicates (keeps the
-    # large graph small); other modules keep the full graph for conformance.
+    # For SwiftUI only, move protocol-extension synthesized duplicates into a
+    # compact gzip sidecar (keeps the checked-in graph small while conformance
+    # still sees them); other modules keep the full graph.
     if os.path.basename(p) == "SwiftUI.symbols.json":
-        d["symbols"] = [s for s in d.get("symbols", []) if "::SYNTHESIZED::" not in s.get("identifier", {}).get("precise", "")]
+        import gzip
+        synth = []
+        real = []
+        for s in d.get("symbols", []):
+            if "::SYNTHESIZED::" in s.get("identifier", {}).get("precise", ""):
+                synth.append({
+                    "identifier": {"precise": s["identifier"]["precise"]},
+                    "pathComponents": s.get("pathComponents", []),
+                    "declarationFragments": s.get("declarationFragments", []),
+                })
+            else:
+                real.append(s)
+        d["symbols"] = real
         d["relationships"] = [r for r in d.get("relationships", []) if "::SYNTHESIZED::" not in str(r)]
+        with gzip.open(os.path.join(out, "SwiftUI.synthesized.json.gz"), "wt") as f:
+            json.dump({"symbols": synth}, f, separators=(",", ":"))
     json.dump(d, open(p, "w"), separators=(",", ":"))
 PY2

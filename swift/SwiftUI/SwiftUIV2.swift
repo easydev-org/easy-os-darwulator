@@ -1103,3 +1103,10 @@ public struct NSApplicationDelegateAdaptor<DelegateType: NSObject> {
         return Binding(get: { self.box.value }, set: { self.box.value = $0 })
     }
 }
+
+extension NavigationPath {
+    public struct CodableRepresentation: Codable {
+        public init(from decoder: Decoder) throws {}
+        public func encode(to encoder: Encoder) throws {}
+    }
+}

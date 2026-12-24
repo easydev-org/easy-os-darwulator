@@ -117,37 +117,11 @@ extension EdgeInsets {
     public var r: EdgeInsets { return rounded(toMultipleOf: 1) }
 }
 
-extension ToolbarItemPlacement {
-    public static let bottomOrnament = ToolbarItemPlacement(rawValue: 20)
-    public static let navigationBarLeading = ToolbarItemPlacement(rawValue: 21)
-    public static let navigationBarTrailing = ToolbarItemPlacement(rawValue: 22)
-    public static let topBarLeading = ToolbarItemPlacement(rawValue: 23)
-    public static let topBarTrailing = ToolbarItemPlacement(rawValue: 24)
-    public static func accessoryBar<ID: Hashable>(id: ID) -> ToolbarItemPlacement { return ToolbarItemPlacement(rawValue: 25) }
-    public init<ID: Hashable>(id: ID) { self = ToolbarItemPlacement(rawValue: 25) }
-}
-extension ScrollTransitionConfiguration {
-    public static let centered = ScrollTransitionConfiguration()
-    public var threshold: Double { return 0 }
-    public func interpolated(from: ScrollTransitionConfiguration, to: ScrollTransitionConfiguration, progress: Double) -> ScrollTransitionConfiguration { return self }
-    public var visible: ScrollTransitionConfiguration { return self }
-    public var inset: ScrollTransitionConfiguration { return self }
-}
-extension PencilHoverPose {
-    public var anchor: UnitPoint { return .center }
-    public var location3D: Any { return 0 }
-    public static func == (a: PencilHoverPose, b: PencilHoverPose) -> Bool { return a.location == b.location }
-}
-extension PencilDoubleTapGestureValue {
-    public var hoverPose: PencilHoverPose? { return nil }
-    public static func == (a: PencilDoubleTapGestureValue, b: PencilDoubleTapGestureValue) -> Bool { return a.hoverLocation == b.hoverLocation }
-}
-extension Viewpoint3D {
-    public var squareAzimuth: SquareAzimuth { return .front }
-    public var standard: Viewpoint3D { return Viewpoint3D(x: 0, y: 0, z: 1) }
-    public var debugDescription: String { return "Viewpoint3D(\(x), \(y), \(z))" }
-    public static func == (a: Viewpoint3D, b: Viewpoint3D) -> Bool { return a.x == b.x && a.y == b.y && a.z == b.z }
-}
+
+
+
+
+
 extension Shader {
     public var function: ShaderFunction { return ShaderFunction(name: name) }
     public var arguments: [Shader.Argument] { return [] }
@@ -204,18 +178,13 @@ extension BadgeProminence {
 extension EditMode {
     public var isEditing: Bool { return self == .active }
 }
-extension AccessibilityActionKind {
-    public static let delete = AccessibilityActionKind(rawValue: 3)
-    public static let showMenu = AccessibilityActionKind(rawValue: 4)
-}
+
 extension AccessibilityTextContentType {
     public static let sourceCode = AccessibilityTextContentType("sourceCode")
     public static let spreadsheet = AccessibilityTextContentType("spreadsheet")
     public static let wordProcessing = AccessibilityTextContentType("wordProcessing")
 }
-extension AccessibilityLabeledPairRole: Equatable {
-    public static func == (a: AccessibilityLabeledPairRole, b: AccessibilityLabeledPairRole) -> Bool { return a.rawValue == b.rawValue }
-}
+
 extension AccessibilityActionCategory: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(value) }
 }
@@ -228,23 +197,11 @@ extension HorizontalDirection: CaseIterable {
 extension VerticalDirection: CaseIterable {
     public static var allCases: [VerticalDirection] { return [.up, .down] }
 }
-extension WindowLevel {
-    public static let automatic = WindowLevel.normal
-}
+
 extension ContainerBackgroundPlacement {
     public static let navigationSplitView = ContainerBackgroundPlacement(rawValue: 4)
     public static let window = ContainerBackgroundPlacement(rawValue: 5)
     public static let tabBar = ContainerBackgroundPlacement(rawValue: 6)
 }
-extension ToolbarItemPlacement {
-    public static let navigationBar = ToolbarItemPlacement(rawValue: 30)
-    public static let tabBar = ToolbarItemPlacement(rawValue: 31)
-    public static let windowToolbar = ToolbarItemPlacement(rawValue: 32)
-}
-extension ToolbarPlacement {
-    public static let bottomOrnament = ToolbarPlacement(rawValue: 10)
-    public static let navigationBar = ToolbarPlacement(rawValue: 11)
-    public static let tabBar = ToolbarPlacement(rawValue: 12)
-    public static let windowToolbar = ToolbarPlacement(rawValue: 13)
-    public static func accessoryBar<ID: Hashable>(id: ID) -> ToolbarPlacement { return ToolbarPlacement(rawValue: 14) }
-}
+
+

@@ -2431,3 +2431,52 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 门禁：oracle 11/11；host `tests/run_all.sh` **73/73**；ABI 11,980；conformance 0 new drift。
 - 收尾：`digitalCrownRotation`（V: BinaryFloatingPoint 两重载）补齐 → View 修饰符 **426/449**
   （其余 32 个全部是下划线内部 API 或需 macOS 26 才出现的 private 类型）；ABI baseline 重生成。
+
+### P27.3m–p — 成员/修饰符补齐到 ≥95% + SwiftUI/SwiftUICore 纳入 conformance
+
+- 成员补齐（`p273_verify3.py`，conformance-aware：编译器合成的 `==`/`hash`/`allCases`/`rawValue`
+  在类型声明对应协议一致性时计入）：
+  * Apple 公开顶层类型 **479/479** 全部 present；非下划线成员覆盖
+    **1170/1170 = 100.0%**（0 个类型有残留缺口；此前 84.2%）。
+  * 补齐点：`AccessibilityTraits.is*`（isButton/isHeader/isImage/isKeyboardKey/isLink/
+    isSearchField/isSelected/isStaticText/isSummaryElement/isTabBar）、`UIGestureRecognizerRepresentableCoordinateSpaceConverter`
+    convert/location/translation/velocity、`SubviewsCollection`/`SubviewsCollectionSlice`/
+    `SectionCollection`/`ForEachSubviewCollection`/`ForEachSectionCollection`/`IndexedIdentifierCollection`/
+    `SpatialEventCollection`（RandomAccessCollection + slice 下标）、`SectionConfiguration`/
+    `DatePickerStyleConfiguration`（含 `@propertyWrapper` $selection 语义与 Label）、
+    `DisplayProxy`(visibleRect/safeAreaInsets/==)、`DigitalCrownEvent`(offset/velocity)、
+    `WindowProxy`(id/phase)、`WindowPlacementContext`(defaultDisplay/windows)、`SnapshotData`
+    (identifier/reason)、`ScrollPhaseChangeContext`(geometry/velocity)、`ContainerValues`
+    (hasTag/tag)、`PreferredColorSchemeKey.reduce`、`FileDocumentWriteConfiguration.existingFile`、
+    `DocumentConfiguration.isEditable`、`DocumentLaunchGeometryProxy.titleViewFrame`、
+    `FocusedBinding.projectedValue`、`FocusedValue.wrappedValue`、`Bindable.projectedValue`；
+    `TabContentBuilder`/`TableColumnBuilder`/`TableRowBuilder`/`WidgetBundleBuilder`/
+    `ControlWidgetConfigurationBuilder`/`ControlWidgetTemplateBuilder`/`ImmersiveSpaceContentBuilder`/
+    `AccessibilityRotorContentBuilder`/`ToolbarContentBuilder`/`KeyframesBuilder`/
+    `KeyframeTrackContentBuilder` 的 `buildExpression`/`buildBlock`/`buildEither`/`buildIf`/
+    `buildOptional`/`buildArray` 等重载；`ListSectionSpacing`/`ListItemTint`/`ToolbarCustomizationBehavior`/
+    `ToolbarCustomizationOptions`/`FileDialogBrowserOptions`/`DatePickerComponents`/`ShaderLibrary`/
+    `TypesettingLanguage`/`PointerStyle`/`SubmitLabel`/`KeyEquivalent`/`ScenePhase`/`DynamicTypeSize`/
+    `WindowIdealSize`/`WindowManagerRole`/`WindowPlacement`/`WindowToolbarFullScreenVisibility`/
+    `WorldAlignmentBehavior`/`ScrollInputKind`/`DismissBehavior`/`ScenePadding`/`TextSelection`/
+    `TextSelectionAffinity`/`PencilHoverPose`/`PencilDoubleTapGestureValue`/`PencilSqueezeGestureValue`/
+    `DigitalCrownRotationalSensitivity`/`Viewpoint3D`/`HoverEffectGroup`/`ShaderFunction`/`SensoryFeedback`/
+    `Alert.sideBySideButtons`/`ActionSheet.Button`/`NSHostingMenu.rootView`/`SensoryFeedback.pathComplete`/
+    `HoverEffectGroup.behavior`/`NavigationPath.codable`/`NavigationSplitViewVisibility.encode`/
+    `TableColumnCustomization.encode/==`/`TabViewCustomization.encode/==`/`TextProxy.sizeThatFits`/
+    `WindowLayoutRoot.sizeThatFits`/`Image.==`/`AccessibilityZoomGestureAction.location` 等常量/相等性/编码。
+  * View 修饰符：Apple 公开（非下划线）**417/417 = 100.0%**（`p273_viewmods.py` 输出）；剩余 32 个
+    均为 swiftinterface 中以 `_` 开头的内部方法（`_makeView`/`_trait`/`_scrollable` 等，
+    swift-symbolgraph-extract 会隐藏，我们亦补齐了 `_statusBarHidden` 等可编译项）。
+- SwiftUI/SwiftUICore 纳入 conformance 门禁：
+  * `tests/oracle/apple_surface.json.gz` 加入 Apple SwiftUI（59,691 符号）与 SwiftUICore（9,908）表面
+    （从 macOS 26 SDK 的 swift-symbolgraph-extract 生成，脚本 `p273_add_surface.py`）。
+  * `tests/abi/gen_symbolgraphs.sh` 把 SwiftUI 的协议扩展合成成员移入压缩 sidecar
+    `tests/abi/symbolgraphs/SwiftUI.synthesized.json.gz`（2.9MB；主图 9MB 保持小体积），
+    `conformance.py` 读取 sidecar；`SwiftUICore` 用我们合并后的 SwiftUI 模块图对比（Apple
+    的 SwiftUICore 在 SwiftUI 中 `@_originallyDefinedIn(module: "SwiftUI")`）。
+  * conformance 报告：SwiftUI common 28,183 / drift 26,514（宽度差异主要是 Apple 的
+    `@MainActor`/`@preconcurrency` 标注与 `some View` 类声明）；SwiftUICore common 6,872（69.4%）。
+    基线 33,386 drift；新 drift 0。
+- 门禁：host `tests/run_all.sh` **73/73**；`apple_symbol_gate` 10 客户端全 100%；ABI baseline
+  12,170；`dual_run_gate` PASS；`run_dual_our.sh` PASS；`apple_layout_gate` PASS；`conformance` PASS。

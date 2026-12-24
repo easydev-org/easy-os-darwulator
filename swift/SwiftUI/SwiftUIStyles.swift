@@ -835,7 +835,24 @@ public struct CircularGaugeStyle: GaugeStyle {
 }
 
 public struct DatePickerStyleConfiguration {
-    public init() {}
+    public struct Label: View, _SwiftUIViewNode {
+        public typealias Body = Never
+        public var body: Never { fatalError() }
+        let node: _VNode
+        init() { self.node = _VNode(kind: "Text", props: ["text": ""]) }
+        func _makeNode() -> _VNode { return node }
+    }
+    public var label: Label = Label()
+    private let selectionBinding: Binding<Date>
+    public var selection: Date {
+        get { return selectionBinding.wrappedValue }
+        nonmutating set { selectionBinding.wrappedValue = newValue }
+    }
+    public var minimumDate: Date? = nil
+    public var maximumDate: Date? = nil
+    public var displayedComponents: DatePickerComponents = [.hourAndMinute, .date]
+    public init() { self.selectionBinding = Binding.constant(Date()) }
+    public init(selection: Binding<Date>) { self.selectionBinding = selection }
 }
 public protocol DatePickerStyle {
     associatedtype Body: View
@@ -1310,7 +1327,6 @@ extension KeyframeTrackContent where Self.Value == Self.Body.Value {
     public static func buildBlock() -> EmptyKeyframeTrackContent<Value> { return EmptyKeyframeTrackContent<Value>() }
     public static func buildBlock<K: KeyframeTrackContent>(_ content: K) -> K where Value == K.Value { return content }
     public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(first component: First) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(first: component) }
-    public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(second component: Second) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(second: component) }
     public static func buildPartialBlock<K: KeyframeTrackContent>(first: K) -> K where Value == K.Value { return first }
     public static func buildPartialBlock<A: KeyframeTrackContent, B: KeyframeTrackContent>(accumulated: A, next: B) -> A where Value == A.Value, A.Value == B.Value, Value == B.Value { return accumulated }
 }
@@ -1329,13 +1345,12 @@ extension Keyframes where Self.Value == Self.Body.Value {
     public func _resolve(into resolved: inout _ResolvedKeyframes<Self.Value>, initialValue: Self.Value, initialVelocity: Self.Value?) {}
 }
 @resultBuilder public struct KeyframesBuilder<Value: Animatable> {
+    public static func buildArray(_ components: [some KeyframeTrackContent]) -> _ArrayKeyframeTrackContent<Value> { return _ArrayKeyframeTrackContent() }
     public static func buildExpression<K: KeyframeTrackContent>(_ expression: K) -> K where Value == K.Value { return expression }
     public static func buildExpression<Content: Keyframes>(_ expression: Content) -> Content where Value == Content.Value { return expression }
     public static func buildBlock<K: KeyframeTrackContent>(_ content: K) -> K where Value == K.Value { return content }
     public static func buildFinalResult<Content: KeyframeTrackContent>(_ component: Content) -> _SingleKeyframe<Value> { return _SingleKeyframe<Value>(component) }
-    public static func buildFinalResult<Content: Keyframes>(_ component: Content) -> Content where Value == Content.Value { return component }
     public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(first component: First) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(first: component) }
-    public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(second component: Second) -> _EitherKeyframeContent<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return _EitherKeyframeContent(second: component) }
     public static func buildBlock() -> EmptyKeyframeTrackContent<Value> { return EmptyKeyframeTrackContent<Value>() }
     public static func buildPartialBlock<K: KeyframeTrackContent>(first: K) -> K where Value == K.Value { return first }
     public static func buildPartialBlock<A: KeyframeTrackContent, B: KeyframeTrackContent>(accumulated: A, next: B) -> A where Value == A.Value, Value == B.Value { return accumulated }
@@ -1421,7 +1436,6 @@ public struct ScrollPosition: Sendable {
     public mutating func scrollTo(edge: Edge) { self.edge = edge }
     public mutating func scrollTo(point: CGPoint) { self.point = point }
     public mutating func scrollTo(x: CGFloat, y: CGFloat) { point = CGPoint(x: x, y: y) }
-    public mutating func scrollTo(x: CGFloat) { point = CGPoint(x: x, y: point?.y ?? 0) }
     public mutating func scrollTo(y: CGFloat) { point = CGPoint(x: point?.x ?? 0, y: y) }
     public func viewID<T: Hashable & Sendable>(type: T.Type) -> T? { return viewID as? T }
 }
@@ -1536,6 +1550,8 @@ public struct ScrollContentOffsetAdjustmentBehavior: Equatable, Sendable {
     public static let disabled = ScrollContentOffsetAdjustmentBehavior(rawValue: 1)
 }
 public struct ScrollPhaseChangeContext {
+    public var geometry: ScrollGeometry = ScrollGeometry(contentOffset: .zero, contentSize: .zero, contentInsets: EdgeInsets(), containerSize: .zero)
+    public var velocity: CGPoint = .zero
     public init() {}
 }
 public struct ScrollViewProxy {
@@ -1560,6 +1576,8 @@ public struct WindowPlacement: Hashable, Sendable {
     public static func offset(x: CGFloat, y: CGFloat) -> WindowPlacement { return .offset }
 }
 public struct WindowPlacementContext {
+    public var defaultDisplay: DisplayProxy = DisplayProxy()
+    public var windows: [WindowProxy] = []
     public init() {}
 }
 public struct WindowIdealSize: Hashable, Sendable {
@@ -1593,6 +1611,8 @@ public struct WindowToolbarFullScreenVisibility: Hashable, Sendable {
     public static let hidden = WindowToolbarFullScreenVisibility(rawValue: 2)
 }
 public struct WindowProxy {
+    public var id: String = ""
+    public var phase: ScenePhase = .active
     public init() {}
 }
 public struct WindowLayoutRoot {
@@ -1603,7 +1623,6 @@ public struct WindowBackgroundShapeStyle: ShapeStyle {
     public init() {}
     public typealias Resolved = Never
     public func _apply(to shape: inout _ShapeStyle_Shape) {}
-    public static func _apply(to type: inout _ShapeStyle_ShapeType) {}
     public func resolve(in environment: EnvironmentValues) -> Never { fatalError() }
 }
 public struct WindowStyleRenamePlaceholder { public init() {} }
@@ -1718,7 +1737,8 @@ public struct FileDocumentReadConfiguration {
 public struct FileDocumentWriteConfiguration {
     public var contentType: Any
     public var existingDocument: Any?
-    public init(contentType: Any = 0, existingDocument: Any? = nil) { self.contentType = contentType; self.existingDocument = existingDocument }
+    public var existingFile: URL?
+    public init(contentType: Any = 0, existingDocument: Any? = nil, existingFile: URL? = nil) { self.contentType = contentType; self.existingDocument = existingDocument; self.existingFile = existingFile }
 }
 public protocol FileDocument: Sendable {
     associatedtype ReadingConfiguration = FileDocumentReadConfiguration
@@ -1743,6 +1763,8 @@ public struct SharePreview<Image: View> {
     public init(_ title: String, image: Image) { self.title = title; self.image = image }
 }
 public struct SnapshotData {
+    public var identifier: String = ""
+    public var reason: String = ""
     public init() {}
 }
 public struct SnapshotResponse {
@@ -1750,11 +1772,15 @@ public struct SnapshotResponse {
 }
 public struct DisplayProxy {
     public var bounds: CGRect = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+    public var visibleRect: CGRect { return bounds }
+    public var safeAreaInsets: EdgeInsets = EdgeInsets()
     public init() {}
+    public static func == (a: DisplayProxy, b: DisplayProxy) -> Bool { return a.bounds == b.bounds && a.safeAreaInsets == b.safeAreaInsets }
 }
 public struct DocumentBaseBox { public init() {} }
 public struct DocumentLaunchGeometryProxy {
     public var frame: CGRect = .zero
+    public var titleViewFrame: CGRect = .zero
     public init() {}
 }
 public struct TypesettingLanguage: Hashable, Sendable {
@@ -1800,7 +1826,7 @@ public struct AccessibilityHeadingLevel: RawRepresentable, Hashable, Sendable {
     public static let h5 = AccessibilityHeadingLevel(rawValue: 5)
     public static let h6 = AccessibilityHeadingLevel(rawValue: 6)
 }
-public struct AccessibilityLabeledPairRole: Sendable {
+public struct AccessibilityLabeledPairRole: Equatable, Hashable, Sendable {
     var rawValue: Int
     public static let content = AccessibilityLabeledPairRole(rawValue: 0)
     public static let label = AccessibilityLabeledPairRole(rawValue: 1)
@@ -1825,6 +1851,18 @@ public struct AccessibilityTechnologies: SetAlgebra, Sendable {
     public mutating func remove(_ member: AccessibilityTechnologies) -> AccessibilityTechnologies? { rawValue &= ~member.rawValue; return member }
     public mutating func update(with newMember: AccessibilityTechnologies) -> AccessibilityTechnologies? { return nil }
     public static func == (a: AccessibilityTechnologies, b: AccessibilityTechnologies) -> Bool { return a.rawValue == b.rawValue }
+}
+extension AccessibilityTraits {
+    public static let isButton = AccessibilityTraits(rawValue: 1 << 0)
+    public static let isHeader = AccessibilityTraits(rawValue: 1 << 2)
+    public static let isSelected = AccessibilityTraits(rawValue: 1 << 3)
+    public static let isLink = AccessibilityTraits(rawValue: 1 << 1)
+    public static let isSearchField = AccessibilityTraits(rawValue: 1 << 11)
+    public static let isImage = AccessibilityTraits(rawValue: 1 << 4)
+    public static let isKeyboardKey = AccessibilityTraits(rawValue: 1 << 6)
+    public static let isStaticText = AccessibilityTraits(rawValue: 1 << 7)
+    public static let isSummaryElement = AccessibilityTraits(rawValue: 1 << 8)
+    public static let isTabBar = AccessibilityTraits(rawValue: 1 << 18)
 }
 public struct AccessibilityTraits: SetAlgebra, Sendable {
     public var rawValue: UInt64
@@ -1859,6 +1897,9 @@ public struct AccessibilityTraits: SetAlgebra, Sendable {
     public mutating func remove(_ m: AccessibilityTraits) -> AccessibilityTraits? { rawValue &= ~m.rawValue; return m }
     public mutating func update(with m: AccessibilityTraits) -> AccessibilityTraits? { return nil }
     public static func == (a: AccessibilityTraits, b: AccessibilityTraits) -> Bool { return a.rawValue == b.rawValue }
+}
+extension AccessibilityTextContentType {
+    public static let plain = AccessibilityTextContentType("plain")
 }
 public struct AccessibilityTextContentType: Hashable, Sendable {
     var value: String
@@ -1899,6 +1940,9 @@ public struct AccessibilityZoomGestureAction {
     public var point: CGPoint = .zero
     public var direction: Direction = .zoomIn
 }
+extension AccessibilitySystemRotor {
+    public static let misspelledWords = AccessibilitySystemRotor()
+}
 public struct AccessibilitySystemRotor: Sendable {
     public struct HeadingLevel: Sendable { var rawValue: UInt; public static let h1 = HeadingLevel(rawValue: 1); public static let h2 = HeadingLevel(rawValue: 2); public static let h3 = HeadingLevel(rawValue: 3); public static let h4 = HeadingLevel(rawValue: 4); public static let h5 = HeadingLevel(rawValue: 5); public static let h6 = HeadingLevel(rawValue: 6) }
     public static let headings = AccessibilitySystemRotor()
@@ -1935,7 +1979,7 @@ public struct AccessibilityRotorContentBuilder {
     public static func buildOptional(_ content: (any AccessibilityRotorContent)?) -> Never { fatalError() }
     public static func buildExpression<Content: AccessibilityRotorContent>(_ content: Content) -> Content { return content }
     public static func buildEither<T: AccessibilityRotorContent, F: AccessibilityRotorContent>(first: T) -> _ConditionalContent<T, F> { fatalError() }
-    public static func buildEither<T: AccessibilityRotorContent, F: AccessibilityRotorContent>(second: F) -> _ConditionalContent<T, F> { fatalError() }
+    public static func buildIf<Content: AccessibilityRotorContent>(_ content: Content?) -> Content? { return content }
 }
 public protocol AccessibilityQuickActionStyle {
     associatedtype Body: View
@@ -2039,6 +2083,9 @@ public struct ToolbarContentBuilder {
     public static func buildBlock() -> Never { fatalError() }
     public static func buildBlock<Content: ToolbarContent>(_ content: Content) -> Content { return content }
     public static func buildExpression<Content: ToolbarContent>(_ content: Content) -> Content { return content }
+    public static func buildIf<Content: ToolbarContent>(_ content: Content?) -> Content? { return content }
+    public static func buildEither<T: ToolbarContent, F: ToolbarContent>(first: T) -> _ConditionalContent<T, F> { return _ConditionalContent(storage: .trueContent(first)) }
+    public static func buildOptional<Content: ToolbarContent>(_ content: Content?) -> Content? { return content }
 }
 public protocol CustomizableToolbarContent: ToolbarContent where Self.Body: CustomizableToolbarContent {}
 public struct CustomizableToolbarContentBuilder {
@@ -2054,30 +2101,45 @@ public struct CommandsBuilder {
 }
 public struct TabContentBuilder {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildExpression<Content>(_ content: Content) -> Content { return content }
     public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+    public static func buildEither<T, F>(first: T) -> _ConditionalContent<T, F> { return _ConditionalContent(storage: .trueContent(first)) }
+    public static func buildIf<Content>(_ content: Content?) -> Content? { return content }
+    public static func buildLimitedAvailability<Content>(_ content: Content) -> AnyView { return AnyView(EmptyView()) }
+    public static func buildOptional<Content>(_ content: Content?) -> Content? { return content }
 }
 public struct TableColumnBuilder {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildExpression<Content>(_ content: Content) -> Content { return content }
     public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+    public static func buildIf<Content>(_ content: Content?) -> Content? { return content }
+    public static func buildOptional<Content>(_ content: Content?) -> Content? { return content }
 }
 public struct TableRowBuilder {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildExpression<Content>(_ content: Content) -> Content { return content }
     public static func buildBlock<Content>(_ content: Content) -> Content { return content }
+    public static func buildIf<C>(_ content: C?) -> C? { return content }
+    public static func buildOptional<C>(_ content: C?) -> C? { return content }
 }
 public struct WidgetBundleBuilder {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildExpression<Content>(_ content: Content) -> Content { return content }
     public static func buildBlock<Content>(_ content: Content) -> Content { return content }
 }
 public struct ControlWidgetConfigurationBuilder {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildExpression<Content>(_ content: Content) -> Content { return content }
     public static func buildBlock<Content>(_ content: Content) -> Content { return content }
 }
 public struct ControlWidgetTemplateBuilder {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildExpression<Content>(_ content: Content) -> Content { return content }
     public static func buildBlock<Content>(_ content: Content) -> Content { return content }
 }
 public struct ImmersiveSpaceContentBuilder {
     public static func buildBlock() -> Never { fatalError() }
+    public static func buildBlock<Content>(_ content: Content) -> Content { return content }
 }
 
 // Display / Hover / Pointer / Menu / Table / Gesture extras
@@ -2175,6 +2237,8 @@ public struct ContainerBackgroundPlacement: Hashable, Sendable {
 public struct ContainerValues {
     public init() {}
     public subscript<Key: ContainerValueKey>(key: Key.Type) -> Key.Value? { get { return nil } set {} }
+    public func hasTag<V>(_ tag: V) -> Bool { return false }
+    public func tag<V>(_ tag: V) -> V? { return nil }
 }
 public protocol ContainerValueKey {
     associatedtype Value
@@ -2286,7 +2350,7 @@ public struct TableColumnCustomizationBehavior: OptionSet, Sendable {
     public typealias Element = TableColumnCustomizationBehavior
     public typealias RawValue = Int
 }
-public struct TableColumnCustomization<RowValue: Identifiable> where RowValue.ID: Hashable {
+public struct TableColumnCustomization<RowValue: Identifiable>: Equatable where RowValue.ID: Hashable {
     public init() {}
     public init(_ customization: [String]) {}
     public subscript(id: String) -> TableColumnCustomization<RowValue>.ColumnCustomization {
@@ -2336,19 +2400,89 @@ public struct TabSection: View, _SwiftUIViewNode {
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode { return _VNode(kind: "TabSection") }
 }
-public struct SectionCollection { public init() {} }
-public struct SectionConfiguration { public init() {} }
-public struct SubviewsCollection { public init() {} }
-public struct SubviewsCollectionSlice { public init() {} }
-public struct ForEachSubviewCollection { public init() {} }
-public struct ForEachSectionCollection { public init() {} }
+public struct SectionConfiguration: Identifiable {
+    public var id: AnyHashable = 0
+    public var header: AnyView = AnyView(EmptyView())
+    public var footer: AnyView = AnyView(EmptyView())
+    public var content: AnyView = AnyView(EmptyView())
+    public var containerValues: ContainerValues = ContainerValues()
+    public init() {}
+}
+public struct SubviewsCollection: RandomAccessCollection {
+    public typealias Element = LayoutSubview
+    public typealias Index = Int
+    public typealias Indices = Range<Int>
+    public typealias Iterator = IndexingIterator<SubviewsCollection>
+    public typealias SubSequence = SubviewsCollectionSlice
+    public var elements: [LayoutSubview] = []
+    public init() {}
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return elements.count }
+    public subscript(_ i: Int) -> LayoutSubview { return elements[i] }
+    public subscript(bounds: Range<Int>) -> SubviewsCollectionSlice { return SubviewsCollectionSlice(Array(elements[bounds])) }
+}
+public struct SubviewsCollectionSlice: RandomAccessCollection {
+    public init(_ elements: [LayoutSubview]) { self.elements = elements }
+    public typealias Element = LayoutSubview
+    public typealias Index = Int
+    public typealias Indices = Range<Int>
+    public typealias Iterator = IndexingIterator<SubviewsCollectionSlice>
+    public typealias SubSequence = SubviewsCollectionSlice
+    public var elements: [LayoutSubview] = []
+    public init() {}
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return elements.count }
+    public subscript(_ i: Int) -> LayoutSubview { return elements[i] }
+    public subscript(bounds: Range<Int>) -> SubviewsCollectionSlice { return SubviewsCollectionSlice(Array(elements[bounds])) }
+}
+public struct SectionCollection: RandomAccessCollection {
+    public typealias Element = SectionConfiguration
+    public typealias Index = Int
+    public typealias Indices = Range<Int>
+    public typealias Iterator = IndexingIterator<SectionCollection>
+    public typealias SubSequence = SectionCollection
+    public var elements: [SectionConfiguration] = []
+    public init() {}
+    public init(_ elements: [SectionConfiguration]) { self.elements = elements }
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return elements.count }
+    public subscript(_ i: Int) -> SectionConfiguration { return elements[i] }
+    public subscript(bounds: Range<Int>) -> SectionCollection { return SectionCollection(Array(elements[bounds])) }
+}
+public struct ForEachSubviewCollection: RandomAccessCollection {
+    public typealias Element = LayoutSubview
+    public typealias Index = Int
+    public typealias Indices = Range<Int>
+    public typealias Iterator = IndexingIterator<ForEachSubviewCollection>
+    public typealias SubSequence = ForEachSubviewCollection
+    public var elements: [LayoutSubview] = []
+    public init() {}
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return elements.count }
+    public subscript(_ i: Int) -> LayoutSubview { return elements[i] }
+    public subscript(bounds: Range<Int>) -> ForEachSubviewCollection { var c = self; c.elements = Array(elements[bounds]); return c }
+}
+public struct ForEachSectionCollection: RandomAccessCollection {
+    public typealias Element = SectionConfiguration
+    public typealias Index = Int
+    public typealias Indices = Range<Int>
+    public typealias Iterator = IndexingIterator<ForEachSectionCollection>
+    public typealias SubSequence = ForEachSectionCollection
+    public var elements: [SectionConfiguration] = []
+    public init() {}
+    public var startIndex: Int { return 0 }
+    public var endIndex: Int { return elements.count }
+    public subscript(_ i: Int) -> SectionConfiguration { return elements[i] }
+    public subscript(bounds: Range<Int>) -> ForEachSectionCollection { var c = self; c.elements = Array(elements[bounds]); return c }
+}
 public struct IndexedIdentifierCollection<Base: RandomAccessCollection, ID: Hashable>: RandomAccessCollection where Base.Index == Int {
     public var elements: [Base.Element]
     public var ids: [ID]
     public init(elements: [Base.Element] = [], ids: [ID] = []) { self.elements = elements; self.ids = ids }
     public var startIndex: Int { return 0 }
     public var endIndex: Int { return elements.count }
-    public subscript(i: Int) -> (Base.Element, ID) { return (elements[i], ids[i]) }
+    public subscript(_ i: Int) -> (Base.Element, ID) { return (elements[i], ids[i]) }
+    public subscript(bounds: Range<Int>) -> IndexedIdentifierCollection<Base, ID> { var c = self; c.elements = Array(elements[bounds]); c.ids = Array(ids[bounds]); return c }
 }
 public protocol DynamicViewContent: View {
     associatedtype Data: Collection
@@ -2359,10 +2493,19 @@ public protocol EditableCollectionContent {
     associatedtype Data
     var data: Self.Data { get }
 }
-public protocol PinnedScrollableViews {}
+public struct PinnedScrollableViews: OptionSet, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let sectionHeaders = PinnedScrollableViews(rawValue: 1 << 0)
+    public static let sectionFooters = PinnedScrollableViews(rawValue: 1 << 1)
+    public typealias ArrayLiteralElement = PinnedScrollableViews
+    public typealias Element = PinnedScrollableViews
+    public typealias RawValue = Int
+}
 public struct FocusedBinding<Value> {
     public var wrappedValue: Value
     public init(_ value: Value) { self.wrappedValue = value }
+    public var projectedValue: Binding<Value> { return Binding.constant(wrappedValue) }
 }
 
 // Document / file dialog / task / misc
@@ -2470,10 +2613,10 @@ public struct HandGestureShortcut: Hashable, Sendable {
     public static let primaryAction = HandGestureShortcut(rawValue: 0)
 }
 public struct PhaseAnimatorState { public init() {} }
-public struct PencilDoubleTapGestureValue {
+public struct PencilDoubleTapGestureValue: Equatable, Hashable {
     public var hoverLocation: CGPoint = .zero
 }
-public struct PencilHoverPose {
+public struct PencilHoverPose: Equatable, Hashable {
     public var location: CGPoint = .zero
     public var zDistance: CGFloat = 0
     public var altitude: Angle = Angle()
@@ -2527,11 +2670,21 @@ public struct OpacityKeyframe: KeyframeTrackContent {
     public init(_ opacity: Double) {}
     public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Double>) {}
 }
-public struct SpatialEventCollection {
-    public init() {}
+public struct SpatialEventCollection: RandomAccessCollection {
+    public typealias Element = Event
+    public typealias Index = Int
+    public typealias Indices = Range<Int>
+    public typealias Iterator = IndexingIterator<SpatialEventCollection>
+    public typealias SubSequence = SpatialEventCollection
     public struct Event { public var location: CGPoint = .zero; public var kind: Kind = .touch; public enum Kind: Hashable, Sendable { case touch, pointer, stylus } }
-    public var endIndex: Int { return 0 }
+    public var elements: [Event] = []
+    public init() {}
     public var startIndex: Int { return 0 }
+    public var endIndex: Int { return elements.count }
+    public subscript(_ i: Int) -> Event { return elements[i] }
+    public subscript(bounds: Range<Int>) -> SpatialEventCollection { var c = self; c.elements = Array(elements[bounds]); return c }
+    public func index(after i: Int) -> Int { return i + 1 }
+    public func makeIterator() -> IndexingIterator<SpatialEventCollection> { return IndexingIterator(_elements: self) }
 }
 public struct SquareAzimuth: Hashable, Sendable {
     public var rawValue: Int
@@ -2548,7 +2701,7 @@ public struct WorldAlignmentBehavior: Hashable, Sendable {
     public static let automatic = WorldAlignmentBehavior(rawValue: 0)
     public static let gravityAligned = WorldAlignmentBehavior(rawValue: 1)
 }
-public struct Viewpoint3D {
+public struct Viewpoint3D: Equatable {
     public var x: Float = 0
     public var y: Float = 0
     public var z: Float = 0
@@ -2563,6 +2716,13 @@ public struct UIGestureRecognizerRepresentableContext {
     public init() {}
 }
 public struct UIGestureRecognizerRepresentableCoordinateSpaceConverter {
+    public var localLocation: CGPoint = .zero
+    public var localTranslation: CGSize = .zero
+    public var localVelocity: CGPoint = .zero
+    public var location: CGPoint { return localLocation }
+    public var translation: CGSize { return localTranslation }
+    public var velocity: CGPoint { return localVelocity }
+    public func convert(_ location: CGPoint, from space: any CoordinateSpaceProtocol) -> CGPoint { return location }
     public init() {}
 }
 public protocol UIGestureRecognizerRepresentable {
@@ -2649,8 +2809,10 @@ public struct DefaultMenuButtonStyle: MenuStyle {
 public struct DigitalCrownEvent {
     public var rotationDelta: Double = 0
     public var timestamp: Double = 0
+    public var offset: Double = 0
+    public var velocity: Double = 0
 }
-public struct DigitalCrownRotationalSensitivity {
+public struct DigitalCrownRotationalSensitivity: Equatable, Hashable {
     public var value: Double
     public init(_ v: Double) { value = v }
     public static let low = DigitalCrownRotationalSensitivity(0.5)
@@ -2675,15 +2837,14 @@ public struct ExplicitTimelineSchedule {
     }
 }
 public struct FocusedValue<Value> {
-    public var value: Value
-    public init(_ value: Value) { self.value = value }
+    public var wrappedValue: Value
+    public init(_ value: Value) { self.wrappedValue = value }
 }
 public struct HierarchicalShapeStyleModifier<Base: ShapeStyle>: ShapeStyle {
     public var base: Base
     public var level: HierarchicalShapeStyle
     public typealias Resolved = Never
     public func _apply(to shape: inout _ShapeStyle_Shape) {}
-    public static func _apply(to type: inout _ShapeStyle_ShapeType) {}
     public func resolve(in environment: EnvironmentValues) -> Never { fatalError() }
 }
 public enum HorizontalDirection: Sendable { case leading, trailing }
@@ -2759,6 +2920,7 @@ public struct PopoverAttachmentAnchor: Hashable, Sendable {
 }
 public struct PreferredColorSchemeKey: EnvironmentKey {
     public static var defaultValue: ColorScheme? { return nil }
+    public static func reduce(value: inout ColorScheme?, nextValue: () -> ColorScheme?) { value = nextValue() }
 }
 public struct SensoryFeedback: Hashable, Sendable {
     var rawValue: Int
@@ -2778,7 +2940,6 @@ public struct SensoryFeedback: Hashable, Sendable {
     public static let decrease = SensoryFeedback(rawValue: 13)
     public static let increase = SensoryFeedback(rawValue: 14)
     public static func impact(weight: Double, intensity: Double = 1) -> SensoryFeedback { return .impact }
-    public static func impact(weight: Weight, intensity: Double = 1) -> SensoryFeedback { return .impact }
     public static func impact(intensity: Double) -> SensoryFeedback { return .impact }
     public enum Weight: Hashable, Sendable { case light, medium, heavy }
 }
@@ -2834,7 +2995,7 @@ extension Text {
     public struct Layout: RandomAccessCollection {
         public var startIndex: Int { return 0 }
         public var endIndex: Int { return 0 }
-        public subscript(i: Int) -> Text.Layout.Run { return Text.Layout.Run() }
+        public subscript(_ i: Int) -> Text.Layout.Run { return Text.Layout.Run() }
         public struct Run: Sendable { public init() {} }
         public struct Line: Sendable { public init() {} }
         public init() {}
@@ -2873,7 +3034,6 @@ extension Font {
     public func uppercaseSmallCaps() -> Font { return self }
     public static func system(_ style: TextStyle, design: Design? = nil, weight: Weight? = nil) -> Font { return style.font }
     public static func custom(_ name: String, size: CGFloat, relativeTo textStyle: TextStyle) -> Font { return Font(name, size: size) }
-    public static func custom(_ name: String, fixedSize: CGFloat) -> Font { return Font(name, size: fixedSize) }
     public static let extraLargeTitle = Font(size: 36, weight: .bold)
     public static let extraLargeTitle2 = Font(size: 36, weight: .bold)
 }
@@ -3044,3 +3204,167 @@ public protocol Transition {
 extension AnyTransition {
     public init<T: Transition>(_ transition: T) { self.init(name: "\(T.self)") }
 }
+
+public struct _ArrayKeyframeTrackContent<Value: Animatable>: KeyframeTrackContent {
+    public typealias Body = _ArrayKeyframeTrackContent<Value>
+    public var body: _ArrayKeyframeTrackContent<Value> { return self }
+    public init() {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
+}
+
+
+// P27.3n remaining
+extension AccessibilityActionKind {
+    public static let delete = AccessibilityActionKind(rawValue: 3)
+    public static let showMenu = AccessibilityActionKind(rawValue: 4)
+}
+extension TabBarPlacement {
+    public static let bottomBar = TabBarPlacement.bottom
+    public static let ornament = TabBarPlacement.bottom
+    public static let pageIndicator = TabBarPlacement.bottom
+    public static let topBar = TabBarPlacement.top
+}
+extension ToolbarItemPlacement {
+    public static let bottomOrnament = ToolbarItemPlacement(rawValue: 20)
+    public static let navigationBarLeading = ToolbarItemPlacement(rawValue: 21)
+    public static let navigationBarTrailing = ToolbarItemPlacement(rawValue: 22)
+    public static let topBarLeading = ToolbarItemPlacement(rawValue: 23)
+    public static let topBarTrailing = ToolbarItemPlacement(rawValue: 24)
+    public static func accessoryBar<ID: Hashable>(id: ID) -> ToolbarItemPlacement { return ToolbarItemPlacement(rawValue: 25) }
+}
+extension ToolbarPlacement {
+    public static let bottomOrnament = ToolbarPlacement(rawValue: 10)
+    public static let navigationBar = ToolbarPlacement(rawValue: 11)
+    public static let tabBar = ToolbarPlacement(rawValue: 12)
+    public static let windowToolbar = ToolbarPlacement(rawValue: 13)
+}
+extension TextSelection {
+    public var indices: Range<Int> { return 0..<0 }
+    public var isInsertion: Bool { return false }
+}
+extension WindowPlacement {
+    public static let fitToContent = WindowPlacement(rawValue: 5)
+}
+extension WorldAlignmentBehavior {
+    public static let adaptive = WorldAlignmentBehavior(rawValue: 2)
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+}
+extension ScrollInputKind {
+    public static let handGestureShortcut = ScrollInputKind(rawValue: 3)
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+}
+extension DismissBehavior {
+    public static let interactive = DismissBehavior(rawValue: 3)
+}
+extension ScenePadding {
+    public static let navigationBar = ScenePadding(rawValue: 2)
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+}
+extension TableColumnCustomizationBehavior {
+    public static let reorder = TableColumnCustomizationBehavior.reorderability
+    public static let resize = TableColumnCustomizationBehavior.resizability
+}
+extension FileDialogBrowserOptions {
+    public static let enumeratePackages = FileDialogBrowserOptions(rawValue: 1 << 3)
+    public static let includeHiddenFiles = FileDialogBrowserOptions(rawValue: 1 << 4)
+}
+extension ListItemTint {
+    public static let custom = ListItemTint(rawValue: 4)
+}
+extension ShaderLibrary {
+    public var bundle: NSBundle? { return nil }
+}
+extension TypesettingLanguage {
+    public static let explicit = TypesettingLanguage("explicit")
+}
+extension HorizontalDirection {
+    public var rawValue: Int { return self == .leading ? 0 : 1 }
+}
+extension VerticalDirection {
+    public var rawValue: Int { return self == .up ? 0 : 1 }
+}
+extension TableColumnCustomization {
+    public func encode(to encoder: Encoder) throws {}
+}
+extension TabViewCustomization {
+    public func encode(to encoder: Encoder) throws {}
+}
+extension PencilHoverPose {
+    public var anchor: UnitPoint { return .center }
+    public func hash(into hasher: inout Hasher) { hasher.combine(location.x) }
+}
+extension PencilDoubleTapGestureValue {
+    public var hoverPose: PencilHoverPose? { return nil }
+    public func hash(into hasher: inout Hasher) { hasher.combine(hoverLocation.x) }
+}
+extension PencilSqueezeGestureValue {
+    public func hash(into hasher: inout Hasher) { hasher.combine(phase.rawValue) }
+}
+extension DigitalCrownRotationalSensitivity {
+    public func hash(into hasher: inout Hasher) { hasher.combine(value) }
+}
+extension Viewpoint3D {
+    public var squareAzimuth: SquareAzimuth { return .front }
+    public var standard: Viewpoint3D { return Viewpoint3D(x: 0, y: 0, z: 1) }
+    public var debugDescription: String { return "Viewpoint3D(\(x), \(y), \(z))" }
+}
+extension WindowLayoutRoot {
+    public func sizeThatFits(_ proposal: ProposedViewSize) -> CGSize { return CGSize(width: proposal.width ?? 400, height: proposal.height ?? 300) }
+}
+extension TextSelection {
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+}
+extension TextSelectionAffinity {
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+}
+extension NavigationPath {
+    public var codable: Any? { return nil }
+}
+extension InterfaceOrientation {
+    public var id: Int { return hashValue }
+}
+extension ListSectionSpacing {
+    public static let custom = ListSectionSpacing(rawValue: 8)
+}
+extension TextProxy {
+    public func sizeThatFits(_ proposal: ProposedViewSize) -> CGSize { return CGSize(width: proposal.width ?? 100, height: proposal.height ?? 17) }
+}
+extension WindowToolbarFullScreenVisibility {
+    public static let onHover = WindowToolbarFullScreenVisibility(rawValue: 3)
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+}
+extension WindowIdealSize {
+    public static let fitToContent = WindowIdealSize(rawValue: 3)
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+}
+
+
+// P27.3o: final member completions
+extension AccessibilityZoomGestureAction { public var location: CGPoint { return .zero } }
+extension Alert { public var sideBySideButtons: Bool { return false } }
+extension AnimationTimelineSchedule { public func entries(from start: Date, mode: TimelineScheduleMode) -> [Date] { return [] } }
+extension Bindable { public var projectedValue: Bindable<Value> { return self } }
+extension DatePickerComponents { public static let hourMinuteAndSecond = DatePickerComponents(rawValue: 1 << 2) }
+extension EveryMinuteTimelineSchedule { public func entries(from startDate: Date, mode: TimelineScheduleMode) -> [Date] { return [] } }
+extension HoverEffectGroup { public var behavior: Behavior { return .activatesGroup } }
+extension KeyframeTrackContentBuilder { public static func buildArray(_ components: [some KeyframeTrackContent<Value>]) -> _ArrayKeyframeTrackContent<Value> { return _ArrayKeyframeTrackContent() } }
+extension NSHostingMenu { public var rootView: Content { return content } }
+extension NavigationSplitViewVisibility { public func encode(to encoder: Encoder) throws {} }
+extension PaletteSelectionEffect { public static func symbolVariant(_ variant: SymbolVariants) -> PaletteSelectionEffect { return .custom } }
+extension PeriodicTimelineSchedule { public func entries(from startDate: Date, mode: TimelineScheduleMode) -> [Date] { return [] } }
+extension ScrollTargetBehaviorContext { public var originalTarget: ScrollTarget { return ScrollTarget(rect: .zero) } }
+extension ScrollTransitionConfiguration { public var threshold: Double { return 0 } }
+extension SensoryFeedback { public static let pathComplete = SensoryFeedback(rawValue: 15) }
+extension ShaderFunction { public var library: ShaderLibrary { return ShaderLibrary(name: "default") } }
+extension TextInputDictationBehavior { public static let preventDictation = TextInputDictationBehavior(rawValue: 2) }
+extension ToolbarCustomizationOptions { public static let alwaysAvailable = ToolbarCustomizationOptions(rawValue: 2) }
+extension WindowLevel { public static let automatic = WindowLevel.normal }
+extension WindowManagerRole { public static let associated = WindowManagerRole(rawValue: 3) }
+
+
+// P27.3p: final residual members
+extension PencilSqueezeGestureValue { public static func == (a: PencilSqueezeGestureValue, b: PencilSqueezeGestureValue) -> Bool { return a.phase == b.phase } }
+extension PencilSqueezeGestureValue { public var hashValue: Int { return phase.hashValue } }
+extension TableColumnCustomizationBehavior { public static func == (a: TableColumnCustomizationBehavior, b: TableColumnCustomizationBehavior) -> Bool { return a.rawValue == b.rawValue } }
+extension ScenePhase { public static func < (a: ScenePhase, b: ScenePhase) -> Bool { return a.hashValue < b.hashValue } }
+extension Image { public static func == (a: Image, b: Image) -> Bool { return a.name == b.name } }
