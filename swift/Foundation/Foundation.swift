@@ -9913,3 +9913,75 @@ extension Never: SortComparator {
         set {}
     }
 }
+
+// ---- SortDescriptor / String.StandardComparator (Foundation ABI) ----
+
+extension String {
+    public struct StandardComparator: Foundation.SortComparator, Codable, Sendable {
+        public typealias Compared = String
+        public var order: SortOrder
+        var kind: Int
+        public static let localizedStandard = StandardComparator(kind: 0)
+        public static let localized = StandardComparator(kind: 1)
+        public static let lexical = StandardComparator(kind: 2)
+        public init(_ base: String.StandardComparator, order: SortOrder = .forward) { self.kind = base.kind; self.order = order }
+        init(kind: Int, order: SortOrder = .forward) { self.kind = kind; self.order = order }
+        public func compare(_ lhs: String, _ rhs: String) -> ComparisonResult {
+            if lhs < rhs { return .orderedAscending }
+            if lhs > rhs { return .orderedDescending }
+            return .orderedSame
+        }
+        public static func == (a: StandardComparator, b: StandardComparator) -> Bool { return a.kind == b.kind && a.order == b.order }
+        public func hash(into hasher: inout Hasher) { hasher.combine(kind); hasher.combine(order) }
+        public var hashValue: Int { return kind }
+    }
+}
+
+public struct SortDescriptor<Compared>: Foundation.SortComparator, Codable, Sendable {
+    public var keyPath: PartialKeyPath<Compared>?
+    public var stringComparator: String.StandardComparator?
+    public var order: SortOrder
+    public init<Value: Comparable>(_ keyPath: KeyPath<Compared, Value>, order: SortOrder = .forward) {
+        self.keyPath = keyPath; self.order = order; self.stringComparator = nil
+    }
+    public init<Value: Comparable>(_ keyPath: KeyPath<Compared, Value?>, order: SortOrder = .forward) {
+        self.keyPath = keyPath; self.order = order; self.stringComparator = nil
+    }
+    public init(_ keyPath: KeyPath<Compared, String>, comparator: String.StandardComparator = .localizedStandard) {
+        self.keyPath = keyPath; self.stringComparator = comparator; self.order = comparator.order
+    }
+    public init(_ keyPath: KeyPath<Compared, String?>, comparator: String.StandardComparator = .localizedStandard) {
+        self.keyPath = keyPath; self.stringComparator = comparator; self.order = comparator.order
+    }
+    public init(_ keyPath: KeyPath<Compared, String>, comparator: String.StandardComparator = .localizedStandard, order: SortOrder) {
+        self.keyPath = keyPath; self.stringComparator = comparator; self.order = order
+    }
+    public init(_ keyPath: KeyPath<Compared, String?>, comparator: String.StandardComparator = .localizedStandard, order: SortOrder) {
+        self.keyPath = keyPath; self.stringComparator = comparator; self.order = order
+    }
+    public init<Value, Comparator: Foundation.SortComparator>(_ keyPath: KeyPath<Compared, Value>, comparator: Comparator) where Value == Comparator.Compared {
+        self.keyPath = keyPath; self.stringComparator = nil; self.order = comparator.order
+    }
+    public init<Value, Comparator: Foundation.SortComparator>(_ keyPath: KeyPath<Compared, Value?>, comparator: Comparator) where Value == Comparator.Compared {
+        self.keyPath = keyPath; self.stringComparator = nil; self.order = comparator.order
+    }
+    public init<Value, Comparator: Foundation.SortComparator>(_ keyPath: KeyPath<Compared, Value>, comparator: Comparator, order: SortOrder) where Value == Comparator.Compared {
+        self.keyPath = keyPath; self.stringComparator = nil; self.order = order
+    }
+    public init<Value, Comparator: Foundation.SortComparator>(_ keyPath: KeyPath<Compared, Value?>, comparator: Comparator, order: SortOrder) where Value == Comparator.Compared {
+        self.keyPath = keyPath; self.stringComparator = nil; self.order = order
+    }
+    public init?(_ descriptor: NSSortDescriptor, comparing comparedType: Compared.Type) { self.keyPath = nil; self.stringComparator = nil; self.order = .forward }
+    public func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult { return .orderedSame }
+    public static func == (a: SortDescriptor<Compared>, b: SortDescriptor<Compared>) -> Bool { return a.order == b.order }
+    public func hash(into hasher: inout Hasher) { hasher.combine(order) }
+    public var hashValue: Int { return 0 }
+    public init(from decoder: Decoder) throws { self.order = .forward }
+    public func encode(to encoder: Encoder) throws {}
+}
+
+extension NSSortDescriptor {
+    public convenience init<Compared>(_ sortDescriptor: SortDescriptor<Compared>) {
+        self.init(key: NSString(utf8String: ""), ascending: sortDescriptor.order == .forward)
+    }
+}

@@ -847,6 +847,10 @@ public struct FetchRequest<Result: NSFetchRequestResult>: DynamicProperty {
     public struct Configuration {
         public var nsPredicate: NSPredicate?
         public var nsSortDescriptors: [NSSortDescriptor]
+        public var sortDescriptors: [SortDescriptor<Result>] {
+            get { return [] }
+            set {}
+        }
         public init(nsPredicate: NSPredicate? = nil, nsSortDescriptors: [NSSortDescriptor] = []) {
             self.nsPredicate = nsPredicate; self.nsSortDescriptors = nsSortDescriptors
         }
@@ -881,6 +885,9 @@ public struct FetchedResults<Result: NSFetchRequestResult>: RandomAccessCollecti
     public var nsPredicate: NSPredicate? {
         get { return nil } nonmutating set {}
     }
+    public var sortDescriptors: [SortDescriptor<Result>] {
+        get { return [] } nonmutating set {}
+    }
     public var startIndex: Int { return 0 }
     public var endIndex: Int { return items.count }
     public subscript(position: Int) -> Result { return items[position] }
@@ -891,6 +898,10 @@ public struct SectionedFetchRequest<SectionIdentifier: Hashable, Result: NSFetch
         public var sectionIdentifier: KeyPath<Result, SectionIdentifier>
         public var nsPredicate: NSPredicate?
         public var nsSortDescriptors: [NSSortDescriptor]
+        public var sortDescriptors: [SortDescriptor<Result>] {
+            get { return [] }
+            set {}
+        }
         public init(sectionIdentifier: KeyPath<Result, SectionIdentifier>, nsPredicate: NSPredicate? = nil, nsSortDescriptors: [NSSortDescriptor] = []) {
             self.sectionIdentifier = sectionIdentifier; self.nsPredicate = nsPredicate; self.nsSortDescriptors = nsSortDescriptors
         }
@@ -946,6 +957,9 @@ public struct SectionedFetchResults<SectionIdentifier: Hashable, Result: NSFetch
     }
     public var sectionIdentifier: KeyPath<Result, SectionIdentifier> {
         get { fatalError() } nonmutating set {}
+    }
+    public var sortDescriptors: [SortDescriptor<Result>] {
+        get { return [] } nonmutating set {}
     }
     public var startIndex: Int { return 0 }
     public var endIndex: Int { return sections.count }

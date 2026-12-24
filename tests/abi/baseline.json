@@ -37320,6 +37320,194 @@
     "Compared"
    ]
   },
+  "s:10Foundation14SortDescriptorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SortDescriptor<Compared>",
+   "title": [
+    "SortDescriptor"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stringComparator: String.StandardComparator?",
+   "title": [
+    "SortDescriptor",
+    "stringComparator"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV2eeoiySbACyxG_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SortDescriptor<Compared>, b: SortDescriptor<Compared>) -> Bool",
+   "title": [
+    "SortDescriptor",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV4fromACyxGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "SortDescriptor",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "SortDescriptor",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV5orderAA0B5OrderOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var order: SortOrder",
+   "title": [
+    "SortDescriptor",
+    "order"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "SortDescriptor",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV7compareyAA16ComparisonResultOx_xtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult",
+   "title": [
+    "SortDescriptor",
+    "compare(_:_:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var keyPath: PartialKeyPath<Compared>?",
+   "title": [
+    "SortDescriptor",
+    "keyPath"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "SortDescriptor",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxSSG_SSAAE18StandardComparatorVAA0B5OrderOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ keyPath: KeyPath<Compared, String>, comparator: String.StandardComparator = .localizedStandard, order: SortOrder)",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:order:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxSSSgG_SSAAE18StandardComparatorVAA0B5OrderOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ keyPath: KeyPath<Compared, String?>, comparator: String.StandardComparator = .localizedStandard, order: SortOrder)",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:order:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxqd__G_qd_0_AA0B5OrderOtc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value, Comparator>(_ keyPath: KeyPath<Compared, Value>, comparator: Comparator, order: SortOrder) where Value == Comparator.Compared, Comparator : SortComparator",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:order:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxqd__SgG_qd_0_AA0B5OrderOtc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value, Comparator>(_ keyPath: KeyPath<Compared, Value?>, comparator: Comparator, order: SortOrder) where Value == Comparator.Compared, Comparator : SortComparator",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:order:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxSSG_SSAAE18StandardComparatorVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ keyPath: KeyPath<Compared, String>, comparator: String.StandardComparator = .localizedStandard)",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxSSSgG_SSAAE18StandardComparatorVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ keyPath: KeyPath<Compared, String?>, comparator: String.StandardComparator = .localizedStandard)",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxqd__G_qd_0_tc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value, Comparator>(_ keyPath: KeyPath<Compared, Value>, comparator: Comparator) where Value == Comparator.Compared, Comparator : SortComparator",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxqd__SgG_qd_0_tc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value, Comparator>(_ keyPath: KeyPath<Compared, Value?>, comparator: Comparator) where Value == Comparator.Compared, Comparator : SortComparator",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparator:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_5orderACyxGs7KeyPathCyxqd__G_AA0B5OrderOtcSLRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value>(_ keyPath: KeyPath<Compared, Value>, order: SortOrder = .forward) where Value : Comparable",
+   "title": [
+    "SortDescriptor",
+    "init(_:order:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_5orderACyxGs7KeyPathCyxqd__SgG_AA0B5OrderOtcSLRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value>(_ keyPath: KeyPath<Compared, Value?>, order: SortOrder = .forward) where Value : Comparable",
+   "title": [
+    "SortDescriptor",
+    "init(_:order:)"
+   ]
+  },
+  "s:10Foundation14SortDescriptorV_9comparingACyxGSgAA06NSSortC0C_xmtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(_ descriptor: NSSortDescriptor, comparing comparedType: Compared.Type)",
+   "title": [
+    "SortDescriptor",
+    "init(_:comparing:)"
+   ]
+  },
   "s:10Foundation14method_getNameySVSgACF": {
    "access": "public",
    "kind": "swift.func",
@@ -37859,6 +38047,15 @@
    "title": [
     "NSOperationQueue",
     "suspended"
+   ]
+  },
+  "s:10Foundation16NSSortDescriptorCyAcA04SortC0VyxGclufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init<Compared>(_ sortDescriptor: SortDescriptor<Compared>)",
+   "title": [
+    "NSSortDescriptor",
+    "init(_:)"
    ]
   },
   "s:10Foundation16NSTextAttachmentC6boundsAA7NSRangeVvp": {
@@ -46936,6 +47133,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "URLComponents",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation14SortDescriptorV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "SortDescriptor",
     "!=(_:_:)"
    ]
   },
@@ -66400,6 +66606,16 @@
     "nsPredicate"
    ]
   },
+  "s:7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sortDescriptors: [SortDescriptor<Result>] { get set }",
+   "title": [
+    "FetchRequest",
+    "Configuration",
+    "sortDescriptors"
+   ]
+  },
   "s:7SwiftUI12FetchRequestV13ConfigurationV17nsSortDescriptorsSay10Foundation16NSSortDescriptorCGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -72193,6 +72409,15 @@
    "title": [
     "FetchedResults",
     "nsPredicate"
+   ]
+  },
+  "s:7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sortDescriptors: [SortDescriptor<Result>] { get nonmutating set }",
+   "title": [
+    "FetchedResults",
+    "sortDescriptors"
    ]
   },
   "s:7SwiftUI14FetchedResultsV17nsSortDescriptorsSay10Foundation16NSSortDescriptorCGvp": {
@@ -92973,6 +93198,16 @@
     "nsPredicate"
    ]
   },
+  "s:7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sortDescriptors: [SortDescriptor<Result>] { get set }",
+   "title": [
+    "SectionedFetchRequest",
+    "Configuration",
+    "sortDescriptors"
+   ]
+  },
   "s:7SwiftUI21SectionedFetchRequestV13ConfigurationV17nsSortDescriptorsSay10Foundation16NSSortDescriptorCGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -93072,6 +93307,15 @@
    "title": [
     "SectionedFetchResults",
     "nsPredicate"
+   ]
+  },
+  "s:7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sortDescriptors: [SortDescriptor<Result>] { get nonmutating set }",
+   "title": [
+    "SectionedFetchResults",
+    "sortDescriptors"
    ]
   },
   "s:7SwiftUI21SectionedFetchResultsV17nsSortDescriptorsSay10Foundation16NSSortDescriptorCGvp": {

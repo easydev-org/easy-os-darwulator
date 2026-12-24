@@ -53011,6 +53011,44 @@
               "Override"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSortDescriptor",
+                "printedName": "Foundation.NSSortDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSSortDescriptor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation16NSSortDescriptorCyAcA04SortC0VyxGclufc",
+            "mangledName": "$s10Foundation16NSSortDescriptorCyAcA04SortC0VyxGclufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           }
         ],
         "declKind": "Class",
@@ -63439,6 +63477,1331 @@
             "printedName": "Hashable",
             "usr": "s:SH",
             "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SortDescriptor",
+        "printedName": "SortDescriptor",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "keyPath",
+            "printedName": "keyPath",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.PartialKeyPath<τ_0_0>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PartialKeyPath",
+                    "printedName": "Swift.PartialKeyPath<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:s14PartialKeyPathC"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvp",
+            "mangledName": "$s10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.PartialKeyPath<τ_0_0>?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PartialKeyPath",
+                        "printedName": "Swift.PartialKeyPath<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:s14PartialKeyPathC"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvg",
+                "mangledName": "$s10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.PartialKeyPath<τ_0_0>?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PartialKeyPath",
+                        "printedName": "Swift.PartialKeyPath<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:s14PartialKeyPathC"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvs",
+                "mangledName": "$s10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvs",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvM",
+                "mangledName": "$s10Foundation14SortDescriptorV7keyPaths010PartialKeyE0CyxGSgvM",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "stringComparator",
+            "printedName": "stringComparator",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String.StandardComparator?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvp",
+            "mangledName": "$s10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String.StandardComparator?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "StandardComparator",
+                        "printedName": "Swift.String.StandardComparator",
+                        "usr": "s:SS10FoundationE18StandardComparatorV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvg",
+                "mangledName": "$s10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String.StandardComparator?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "StandardComparator",
+                        "printedName": "Swift.String.StandardComparator",
+                        "usr": "s:SS10FoundationE18StandardComparatorV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvs",
+                "mangledName": "$s10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvs",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvM",
+                "mangledName": "$s10Foundation14SortDescriptorV16stringComparatorSSAAE08StandardE0VSgvM",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "order",
+            "printedName": "order",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortOrder",
+                "printedName": "Foundation.SortOrder",
+                "usr": "s:10Foundation9SortOrderO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation14SortDescriptorV5orderAA0B5OrderOvp",
+            "mangledName": "$s10Foundation14SortDescriptorV5orderAA0B5OrderOvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SortOrder",
+                    "printedName": "Foundation.SortOrder",
+                    "usr": "s:10Foundation9SortOrderO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV5orderAA0B5OrderOvg",
+                "mangledName": "$s10Foundation14SortDescriptorV5orderAA0B5OrderOvg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SortOrder",
+                    "printedName": "Foundation.SortOrder",
+                    "usr": "s:10Foundation9SortOrderO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV5orderAA0B5OrderOvs",
+                "mangledName": "$s10Foundation14SortDescriptorV5orderAA0B5OrderOvs",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV5orderAA0B5OrderOvM",
+                "mangledName": "$s10Foundation14SortDescriptorV5orderAA0B5OrderOvM",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:order:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortOrder",
+                "printedName": "Foundation.SortOrder",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation9SortOrderO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_5orderACyxGs7KeyPathCyxqd__G_AA0B5OrderOtcSLRd__lufc",
+            "mangledName": "$s10Foundation14SortDescriptorV_5orderACyxGs7KeyPathCyxqd__G_AA0B5OrderOtcSLRd__lufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_1_0 : Swift.Comparable>",
+            "sugared_genericSig": "<Compared, Value where Value : Swift.Comparable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:order:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_1_0?>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_1_0?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortOrder",
+                "printedName": "Foundation.SortOrder",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation9SortOrderO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_5orderACyxGs7KeyPathCyxqd__SgG_AA0B5OrderOtcSLRd__lufc",
+            "mangledName": "$s10Foundation14SortDescriptorV_5orderACyxGs7KeyPathCyxqd__SgG_AA0B5OrderOtcSLRd__lufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_1_0 : Swift.Comparable>",
+            "sugared_genericSig": "<Compared, Value where Value : Swift.Comparable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, Swift.String>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StandardComparator",
+                "printedName": "Swift.String.StandardComparator",
+                "hasDefaultArg": true,
+                "usr": "s:SS10FoundationE18StandardComparatorV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxSSG_SSAAE18StandardComparatorVtcfc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxSSG_SSAAE18StandardComparatorVtcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, Swift.String?>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StandardComparator",
+                "printedName": "Swift.String.StandardComparator",
+                "hasDefaultArg": true,
+                "usr": "s:SS10FoundationE18StandardComparatorV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxSSSgG_SSAAE18StandardComparatorVtcfc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxSSSgG_SSAAE18StandardComparatorVtcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:order:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, Swift.String>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StandardComparator",
+                "printedName": "Swift.String.StandardComparator",
+                "hasDefaultArg": true,
+                "usr": "s:SS10FoundationE18StandardComparatorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortOrder",
+                "printedName": "Foundation.SortOrder",
+                "usr": "s:10Foundation9SortOrderO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxSSG_SSAAE18StandardComparatorVAA0B5OrderOtcfc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxSSG_SSAAE18StandardComparatorVAA0B5OrderOtcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:order:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, Swift.String?>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StandardComparator",
+                "printedName": "Swift.String.StandardComparator",
+                "hasDefaultArg": true,
+                "usr": "s:SS10FoundationE18StandardComparatorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortOrder",
+                "printedName": "Foundation.SortOrder",
+                "usr": "s:10Foundation9SortOrderO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxSSSgG_SSAAE18StandardComparatorVAA0B5OrderOtcfc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxSSSgG_SSAAE18StandardComparatorVAA0B5OrderOtcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxqd__G_qd_0_tc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxqd__G_qd_0_tc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_1_0 == τ_1_1.Compared, τ_1_1 : Foundation.SortComparator>",
+            "sugared_genericSig": "<Compared, Value, Comparator where Value == Comparator.Compared, Comparator : Foundation.SortComparator>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_1_0?>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_1_0?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxqd__SgG_qd_0_tc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparatorACyxGs7KeyPathCyxqd__SgG_qd_0_tc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_1_0 == τ_1_1.Compared, τ_1_1 : Foundation.SortComparator>",
+            "sugared_genericSig": "<Compared, Value, Comparator where Value == Comparator.Compared, Comparator : Foundation.SortComparator>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:order:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortOrder",
+                "printedName": "Foundation.SortOrder",
+                "usr": "s:10Foundation9SortOrderO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxqd__G_qd_0_AA0B5OrderOtc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxqd__G_qd_0_AA0B5OrderOtc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_1_0 == τ_1_1.Compared, τ_1_1 : Foundation.SortComparator>",
+            "sugared_genericSig": "<Compared, Value, Comparator where Value == Comparator.Compared, Comparator : Foundation.SortComparator>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparator:order:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_1_0?>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_1_0?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortOrder",
+                "printedName": "Foundation.SortOrder",
+                "usr": "s:10Foundation9SortOrderO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxqd__SgG_qd_0_AA0B5OrderOtc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "mangledName": "$s10Foundation14SortDescriptorV_10comparator5orderACyxGs7KeyPathCyxqd__SgG_qd_0_AA0B5OrderOtc8ComparedQyd_0_Rsd__AA0B10ComparatorRd_0_r0_lufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_1_0 == τ_1_1.Compared, τ_1_1 : Foundation.SortComparator>",
+            "sugared_genericSig": "<Compared, Value, Comparator where Value == Comparator.Compared, Comparator : Foundation.SortComparator>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:comparing:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SortDescriptor",
+                    "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:10Foundation14SortDescriptorV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSSortDescriptor",
+                "printedName": "Foundation.NSSortDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSSortDescriptor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV_9comparingACyxGSgAA06NSSortC0C_xmtcfc",
+            "mangledName": "$s10Foundation14SortDescriptorV_9comparingACyxGSgAA06NSSortC0C_xmtcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "compare",
+            "printedName": "compare(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ComparisonResult",
+                "printedName": "Foundation.ComparisonResult",
+                "usr": "s:10Foundation16ComparisonResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14SortDescriptorV7compareyAA16ComparisonResultOx_xtF",
+            "mangledName": "$s10Foundation14SortDescriptorV7compareyAA16ComparisonResultOx_xtF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14SortDescriptorV2eeoiySbACyxG_AEtFZ",
+            "mangledName": "$s10Foundation14SortDescriptorV2eeoiySbACyxG_AEtFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14SortDescriptorV4hash4intoys6HasherVz_tF",
+            "mangledName": "$s10Foundation14SortDescriptorV4hash4intoys6HasherVz_tF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation14SortDescriptorV9hashValueSivp",
+            "mangledName": "$s10Foundation14SortDescriptorV9hashValueSivp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14SortDescriptorV9hashValueSivg",
+                "mangledName": "$s10Foundation14SortDescriptorV9hashValueSivg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0>",
+                "sugared_genericSig": "<Compared>",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SortDescriptor",
+                "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation14SortDescriptorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14SortDescriptorV4fromACyxGs7Decoder_p_tKcfc",
+            "mangledName": "$s10Foundation14SortDescriptorV4fromACyxGs7Decoder_p_tKcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14SortDescriptorV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Foundation14SortDescriptorV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:10Foundation14SortDescriptorV",
+        "mangledName": "$s10Foundation14SortDescriptorV",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0>",
+        "sugared_genericSig": "<Compared>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "SortComparator",
+            "printedName": "SortComparator",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Compared",
+                "printedName": "Compared",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:10Foundation14SortComparatorP",
+            "mangledName": "$s10Foundation14SortComparatorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
           },
           {
             "kind": "Conformance",
@@ -111457,6 +112820,546 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "TypeDecl",
+            "name": "StandardComparator",
+            "printedName": "StandardComparator",
+            "children": [
+              {
+                "kind": "Var",
+                "name": "order",
+                "printedName": "order",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SortOrder",
+                    "printedName": "Foundation.SortOrder",
+                    "usr": "s:10Foundation9SortOrderO"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:SS10FoundationE18StandardComparatorV5orderAA9SortOrderOvp",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV5orderAA9SortOrderOvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "HasStorage",
+                  "AccessControl"
+                ],
+                "hasStorage": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortOrder",
+                        "printedName": "Foundation.SortOrder",
+                        "usr": "s:10Foundation9SortOrderO"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE18StandardComparatorV5orderAA9SortOrderOvg",
+                    "mangledName": "$sSS10FoundationE18StandardComparatorV5orderAA9SortOrderOvg",
+                    "moduleName": "Foundation",
+                    "implicit": true,
+                    "accessorKind": "get"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Set",
+                    "printedName": "Set()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortOrder",
+                        "printedName": "Foundation.SortOrder",
+                        "usr": "s:10Foundation9SortOrderO"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE18StandardComparatorV5orderAA9SortOrderOvs",
+                    "mangledName": "$sSS10FoundationE18StandardComparatorV5orderAA9SortOrderOvs",
+                    "moduleName": "Foundation",
+                    "implicit": true,
+                    "accessorKind": "set"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Modify",
+                    "printedName": "Modify()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE18StandardComparatorV5orderAA9SortOrderOvM",
+                    "mangledName": "$sSS10FoundationE18StandardComparatorV5orderAA9SortOrderOvM",
+                    "moduleName": "Foundation",
+                    "implicit": true,
+                    "accessorKind": "_modify"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "localizedStandard",
+                "printedName": "localizedStandard",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:SS10FoundationE18StandardComparatorV09localizedB0ACvpZ",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV09localizedB0ACvpZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "HasInitialValue",
+                  "HasStorage",
+                  "AccessControl"
+                ],
+                "isLet": true,
+                "hasStorage": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "StandardComparator",
+                        "printedName": "Swift.String.StandardComparator",
+                        "usr": "s:SS10FoundationE18StandardComparatorV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE18StandardComparatorV09localizedB0ACvgZ",
+                    "mangledName": "$sSS10FoundationE18StandardComparatorV09localizedB0ACvgZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "localized",
+                "printedName": "localized",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:SS10FoundationE18StandardComparatorV9localizedACvpZ",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV9localizedACvpZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "HasInitialValue",
+                  "HasStorage",
+                  "AccessControl"
+                ],
+                "isLet": true,
+                "hasStorage": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "StandardComparator",
+                        "printedName": "Swift.String.StandardComparator",
+                        "usr": "s:SS10FoundationE18StandardComparatorV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE18StandardComparatorV9localizedACvgZ",
+                    "mangledName": "$sSS10FoundationE18StandardComparatorV9localizedACvgZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "lexical",
+                "printedName": "lexical",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:SS10FoundationE18StandardComparatorV7lexicalACvpZ",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV7lexicalACvpZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "HasInitialValue",
+                  "HasStorage",
+                  "AccessControl"
+                ],
+                "isLet": true,
+                "hasStorage": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "StandardComparator",
+                        "printedName": "Swift.String.StandardComparator",
+                        "usr": "s:SS10FoundationE18StandardComparatorV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE18StandardComparatorV7lexicalACvgZ",
+                    "mangledName": "$sSS10FoundationE18StandardComparatorV7lexicalACvgZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(_:order:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SortOrder",
+                    "printedName": "Foundation.SortOrder",
+                    "hasDefaultArg": true,
+                    "usr": "s:10Foundation9SortOrderO"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:SS10FoundationE18StandardComparatorV_5orderA2C_AA9SortOrderOtcfc",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV_5orderA2C_AA9SortOrderOtcfc",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Function",
+                "name": "compare",
+                "printedName": "compare(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComparisonResult",
+                    "printedName": "Foundation.ComparisonResult",
+                    "usr": "s:10Foundation16ComparisonResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:SS10FoundationE18StandardComparatorV7compareyAA16ComparisonResultOSS_SStF",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV7compareyAA16ComparisonResultOSS_SStF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:SS10FoundationE18StandardComparatorV2eeoiySbAC_ACtFZ",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV2eeoiySbAC_ACtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:SS10FoundationE18StandardComparatorV4hash4intoys6HasherVz_tF",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:SS10FoundationE18StandardComparatorV9hashValueSivp",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV9hashValueSivp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE18StandardComparatorV9hashValueSivg",
+                    "mangledName": "$sSS10FoundationE18StandardComparatorV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StandardComparator",
+                    "printedName": "Swift.String.StandardComparator",
+                    "usr": "s:SS10FoundationE18StandardComparatorV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:SS10FoundationE18StandardComparatorV4fromACs7Decoder_p_tKcfc",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV4fromACs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:SS10FoundationE18StandardComparatorV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$sSS10FoundationE18StandardComparatorV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              }
+            ],
+            "declKind": "Struct",
+            "usr": "s:SS10FoundationE18StandardComparatorV",
+            "mangledName": "$sSS10FoundationE18StandardComparatorV",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "SortComparator",
+                "printedName": "SortComparator",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "Compared",
+                    "printedName": "Compared",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:10Foundation14SortComparatorP",
+                "mangledName": "$s10Foundation14SortComparatorP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Decodable",
+                "printedName": "Decodable",
+                "usr": "s:Se",
+                "mangledName": "$sSe"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Encodable",
+                "printedName": "Encodable",
+                "usr": "s:SE",
+                "mangledName": "$sSE"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Sendable",
+                "printedName": "Sendable",
+                "usr": "s:s8SendableP",
+                "mangledName": "$ss8SendableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Hashable",
+                "printedName": "Hashable",
+                "usr": "s:SH",
+                "mangledName": "$sSH"
+              },
+              {
+                "kind": "Conformance",
+                "name": "SendableMetatype",
+                "printedName": "SendableMetatype",
+                "usr": "s:s16SendableMetatypeP",
+                "mangledName": "$ss16SendableMetatypeP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -116589,6 +118492,27 @@
       "offset": 429095,
       "length": 1,
       "value": "0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "IntegerLiteral",
+      "offset": 431124,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "IntegerLiteral",
+      "offset": 431190,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
+      "kind": "IntegerLiteral",
+      "offset": 431254,
+      "length": 1,
+      "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationP21.swift",

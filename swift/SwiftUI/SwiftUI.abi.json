@@ -321550,6 +321550,138 @@
                 ]
               },
               {
+                "kind": "Var",
+                "name": "sortDescriptors",
+                "printedName": "sortDescriptors",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Foundation.SortDescriptor<τ_0_0>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortDescriptor",
+                        "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:10Foundation14SortDescriptorV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvp",
+                "mangledName": "$s7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvp",
+                "moduleName": "SwiftUI",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Foundation.SortDescriptor<τ_0_0>]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SortDescriptor",
+                            "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "GenericTypeParam",
+                                "printedName": "τ_0_0"
+                              }
+                            ],
+                            "usr": "s:10Foundation14SortDescriptorV"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvg",
+                    "mangledName": "$s7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvg",
+                    "moduleName": "SwiftUI",
+                    "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.NSFetchRequestResult>",
+                    "sugared_genericSig": "<Result where Result : SwiftUI.NSFetchRequestResult>",
+                    "accessorKind": "get"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Set",
+                    "printedName": "Set()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Foundation.SortDescriptor<τ_0_0>]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SortDescriptor",
+                            "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "GenericTypeParam",
+                                "printedName": "τ_0_0"
+                              }
+                            ],
+                            "usr": "s:10Foundation14SortDescriptorV"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvs",
+                    "mangledName": "$s7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvs",
+                    "moduleName": "SwiftUI",
+                    "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.NSFetchRequestResult>",
+                    "sugared_genericSig": "<Result where Result : SwiftUI.NSFetchRequestResult>",
+                    "accessorKind": "set"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Modify",
+                    "printedName": "Modify()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvM",
+                    "mangledName": "$s7SwiftUI12FetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvM",
+                    "moduleName": "SwiftUI",
+                    "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.NSFetchRequestResult>",
+                    "sugared_genericSig": "<Result where Result : SwiftUI.NSFetchRequestResult>",
+                    "implicit": true,
+                    "accessorKind": "_modify"
+                  }
+                ]
+              },
+              {
                 "kind": "Constructor",
                 "name": "init",
                 "printedName": "init(nsPredicate:nsSortDescriptors:)",
@@ -322424,6 +322556,141 @@
           },
           {
             "kind": "Var",
+            "name": "sortDescriptors",
+            "printedName": "sortDescriptors",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Foundation.SortDescriptor<τ_0_0>]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SortDescriptor",
+                    "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:10Foundation14SortDescriptorV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvp",
+            "mangledName": "$s7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Foundation.SortDescriptor<τ_0_0>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortDescriptor",
+                        "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:10Foundation14SortDescriptorV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvg",
+                "mangledName": "$s7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.NSFetchRequestResult>",
+                "sugared_genericSig": "<Result where Result : SwiftUI.NSFetchRequestResult>",
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Foundation.SortDescriptor<τ_0_0>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortDescriptor",
+                        "printedName": "Foundation.SortDescriptor<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:10Foundation14SortDescriptorV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvs",
+                "mangledName": "$s7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.NSFetchRequestResult>",
+                "sugared_genericSig": "<Result where Result : SwiftUI.NSFetchRequestResult>",
+                "declAttributes": [
+                  "NonMutating"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvM",
+                "mangledName": "$s7SwiftUI14FetchedResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyxGGvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0 where τ_0_0 : SwiftUI.NSFetchRequestResult>",
+                "sugared_genericSig": "<Result where Result : SwiftUI.NSFetchRequestResult>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "startIndex",
             "printedName": "startIndex",
             "children": [
@@ -323273,6 +323540,138 @@
                     "declKind": "Accessor",
                     "usr": "s:7SwiftUI21SectionedFetchRequestV13ConfigurationV17nsSortDescriptorsSay10Foundation16NSSortDescriptorCGvM",
                     "mangledName": "$s7SwiftUI21SectionedFetchRequestV13ConfigurationV17nsSortDescriptorsSay10Foundation16NSSortDescriptorCGvM",
+                    "moduleName": "SwiftUI",
+                    "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
+                    "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
+                    "implicit": true,
+                    "accessorKind": "_modify"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "sortDescriptors",
+                "printedName": "sortDescriptors",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Foundation.SortDescriptor<τ_0_1>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortDescriptor",
+                        "printedName": "Foundation.SortDescriptor<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation14SortDescriptorV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvp",
+                "mangledName": "$s7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvp",
+                "moduleName": "SwiftUI",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Foundation.SortDescriptor<τ_0_1>]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SortDescriptor",
+                            "printedName": "Foundation.SortDescriptor<τ_0_1>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "GenericTypeParam",
+                                "printedName": "τ_0_1"
+                              }
+                            ],
+                            "usr": "s:10Foundation14SortDescriptorV"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvg",
+                    "mangledName": "$s7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvg",
+                    "moduleName": "SwiftUI",
+                    "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
+                    "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
+                    "accessorKind": "get"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Set",
+                    "printedName": "Set()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Foundation.SortDescriptor<τ_0_1>]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SortDescriptor",
+                            "printedName": "Foundation.SortDescriptor<τ_0_1>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "GenericTypeParam",
+                                "printedName": "τ_0_1"
+                              }
+                            ],
+                            "usr": "s:10Foundation14SortDescriptorV"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvs",
+                    "mangledName": "$s7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvs",
+                    "moduleName": "SwiftUI",
+                    "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
+                    "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
+                    "accessorKind": "set"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Modify",
+                    "printedName": "Modify()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvM",
+                    "mangledName": "$s7SwiftUI21SectionedFetchRequestV13ConfigurationV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvM",
                     "moduleName": "SwiftUI",
                     "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
                     "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
@@ -325038,6 +325437,141 @@
                 "declKind": "Accessor",
                 "usr": "s:7SwiftUI21SectionedFetchResultsV17sectionIdentifiers7KeyPathCyq_xGvM",
                 "mangledName": "$s7SwiftUI21SectionedFetchResultsV17sectionIdentifiers7KeyPathCyq_xGvM",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
+                "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sortDescriptors",
+            "printedName": "sortDescriptors",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Foundation.SortDescriptor<τ_0_1>]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SortDescriptor",
+                    "printedName": "Foundation.SortDescriptor<τ_0_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ],
+                    "usr": "s:10Foundation14SortDescriptorV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvp",
+            "mangledName": "$s7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Foundation.SortDescriptor<τ_0_1>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortDescriptor",
+                        "printedName": "Foundation.SortDescriptor<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation14SortDescriptorV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvg",
+                "mangledName": "$s7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
+                "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Foundation.SortDescriptor<τ_0_1>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SortDescriptor",
+                        "printedName": "Foundation.SortDescriptor<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation14SortDescriptorV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvs",
+                "mangledName": "$s7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvs",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
+                "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
+                "declAttributes": [
+                  "NonMutating"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvM",
+                "mangledName": "$s7SwiftUI21SectionedFetchResultsV15sortDescriptorsSay10Foundation14SortDescriptorVyq_GGvM",
                 "moduleName": "SwiftUI",
                 "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Hashable, τ_0_1 : SwiftUI.NSFetchRequestResult>",
                 "sugared_genericSig": "<SectionIdentifier, Result where SectionIdentifier : Swift.Hashable, Result : SwiftUI.NSFetchRequestResult>",
@@ -438116,91 +438650,91 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 43975,
+      "offset": 44097,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 44331,
+      "offset": 44453,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 44701,
+      "offset": 44823,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 45411,
+      "offset": 45533,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 46279,
+      "offset": 46633,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 46742,
+      "offset": 47096,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 47475,
+      "offset": 47829,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 48654,
+      "offset": 49008,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "Array",
-      "offset": 49234,
+      "offset": 49588,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "IntegerLiteral",
-      "offset": 51311,
+      "offset": 51775,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "BooleanLiteral",
-      "offset": 51351,
+      "offset": 51815,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "BooleanLiteral",
-      "offset": 51471,
+      "offset": 51935,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurfaceP27.swift",
       "kind": "IntegerLiteral",
-      "offset": 52018,
+      "offset": 52482,
       "length": 1,
       "value": "1"
     },

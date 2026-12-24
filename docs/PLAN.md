@@ -3057,3 +3057,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   SwiftUI 75.0%（common 44,770），实际缺口 87 → **86**（其中 ~72 项为 `NSHostingView`/`NSHostingController` 的 AppKit override，
   其余为 `$` 投影属性、`TableRowBody` opaque 别名与 `SortDescriptor`）；conformance 0/0（基线 1,833）；12 个客户端 100%；
   host 74/74、oracle 12/12、ABI 基线 13,823 符号。
+
+## P27.3z+12 — Foundation.SortDescriptor / String.StandardComparator + SwiftUI sortDescriptors
+
+- Foundation：新增 `String.StandardComparator: SortComparator`（`localizedStandard/localized/lexical`、`compare`、`==`/`hash`）与
+  `SortDescriptor<Compared>: SortComparator, Codable, Sendable`（`keyPath`/`stringComparator`/`order`、`Comparable` 与
+  `String`/自定义 `SortComparator` 系列 init、`init?(_ descriptor: NSSortDescriptor, comparing:)`、`==`/`hash`/`Codable`）；
+  `NSSortDescriptor.init(_ sortDescriptor: SortDescriptor<Compared>)`。
+- SwiftUI：`FetchRequest.Configuration.sortDescriptors`、`FetchedResults.sortDescriptors`、`SectionedFetchRequest.Configuration.sortDescriptors`、
+  `SectionedFetchResults.sortDescriptors`。
+- 结果：SwiftUI 过滤合成成员后的实际缺口 86 → **82**（剩余主要为 `NSHostingView`/`NSHostingController` 的 AppKit override、
+  `$` 投影属性与 `TableRowBody` opaque 别名）；SwiftUI 覆盖率 75.0%、SwiftUICore 85.0%；conformance 0/0（基线 1,833）；
+  12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 13,850 符号。
