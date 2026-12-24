@@ -77456,6 +77456,24 @@
     "modifier"
    ]
   },
+  "s:7SwiftUI15ModifiedContentVA2A011DynamicViewD0RzAA0F8ModifierR_rlE4Dataa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Data = Content.Data",
+   "title": [
+    "ModifiedContent",
+    "Data"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A011DynamicViewD0RzAA0F8ModifierR_rlE4data4DataQzvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var data: Content.Data { get }",
+   "title": [
+    "ModifiedContent",
+    "data"
+   ]
+  },
   "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE019accessibilityCustomD0__10importanceACyxAEGAA0eiD3KeyV_AA4TextVSgSo08AXCustomD10ImportanceVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -84295,6 +84313,26 @@
     "FormatOutput"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV11measurement5width5usage06numberdE0AEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> SystemFormatStyle.DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> SystemFormatStyle.DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO10DateOffsetV13discreteInput5after10Foundation0F0VSgAJ_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -84345,6 +84383,26 @@
     "hash(into:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV4list06memberE04type5widthAEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(memberStyle: Any, type: Any, width: Any) -> SystemFormatStyle.DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV4list4type5widthAEyp_yptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(type: Any, width: Any) -> SystemFormatStyle.DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "list(type:width:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO10DateOffsetV6formaty10Foundation18NSAttributedStringCAG0F0VF": {
    "access": "public",
    "kind": "swift.method",
@@ -84375,6 +84433,16 @@
     "calendar(_:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> SystemFormatStyle.DateOffset",
+   "title": [
+    "SystemFormatStyle",
+    "DateOffset",
+    "currency(code:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO13DateReferenceV": {
    "access": "public",
    "kind": "swift.struct",
@@ -84402,6 +84470,26 @@
     "SystemFormatStyle",
     "DateReference",
     "FormatOutput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV11measurement5width5usage06numberdE0AEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:7SwiftUI17SystemFormatStyleO13DateReferenceV13discreteInput5after10Foundation0F0VSgAJ_tF": {
@@ -84454,6 +84542,26 @@
     "hash(into:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV4list06memberE04type5widthAEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(memberStyle: Any, type: Any, width: Any) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV4list4type5widthAEyp_yptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(type: Any, width: Any) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "list(type:width:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO13DateReferenceV5input5after10Foundation0F0VSgAJ_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -84504,6 +84612,16 @@
     "calendar(_:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> SystemFormatStyle.DateReference",
+   "title": [
+    "SystemFormatStyle",
+    "DateReference",
+    "currency(code:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO13DateReferenceV9reference2to13allowedFields13maxFieldCount09thresholdM0AE10Foundation0F0V_Shys11AnyHashableVGSiAOtFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -84541,6 +84659,26 @@
     "SystemFormatStyle",
     "Timer",
     "FormatOutput"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV11measurement5width5usage06numberdE0AEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:7SwiftUI17SystemFormatStyleO5TimerV12countingUpIn0g4DownI010showsHours13maxFieldCount0M9PrecisionAESNy10Foundation4DateVGSg_AOSbSiyptcfc": {
@@ -84593,6 +84731,26 @@
     "hash(into:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV4list06memberE04type5widthAEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(memberStyle: Any, type: Any, width: Any) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV4list4type5widthAEyp_yptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(type: Any, width: Any) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "list(type:width:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO5TimerV5timer12countingUpIn10showsHours13maxFieldCount0M9PrecisionAESNy10Foundation4DateVG_SbSiyptFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -84633,6 +84791,16 @@
     "locale(_:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "currency(code:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO9StopwatchV": {
    "access": "public",
    "kind": "swift.struct",
@@ -84670,6 +84838,26 @@
     "SystemFormatStyle",
     "Stopwatch",
     "init(startingAt:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV11measurement5width5usage06numberdE0AEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> SystemFormatStyle.Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> SystemFormatStyle.Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:7SwiftUI17SystemFormatStyleO9StopwatchV13discreteInput5after10Foundation4DateVSgAJ_tF": {
@@ -84712,6 +84900,26 @@
     "hash(into:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV4list06memberE04type5widthAEyp_ypyptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(memberStyle: Any, type: Any, width: Any) -> SystemFormatStyle.Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV4list4type5widthAEyp_yptFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list(type: Any, width: Any) -> SystemFormatStyle.Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "list(type:width:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO9StopwatchV6formaty10Foundation18NSAttributedStringCAG4DateVF": {
    "access": "public",
    "kind": "swift.method",
@@ -84730,6 +84938,16 @@
     "SystemFormatStyle",
     "Stopwatch",
     "locale(_:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> SystemFormatStyle.Stopwatch",
+   "title": [
+    "SystemFormatStyle",
+    "Stopwatch",
+    "currency(code:)"
    ]
   },
   "s:7SwiftUI17SystemFormatStyleO9StopwatchV9stopwatch10startingAt10showsHours13maxFieldCount0L9PrecisionAE10Foundation4DateV_SbSiyptFZ": {

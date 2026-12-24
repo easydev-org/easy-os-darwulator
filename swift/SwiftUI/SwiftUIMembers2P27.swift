@@ -73,3 +73,8 @@ extension TableColumnCustomization where RowValue.ID: Hashable {
         return true
     }
 }
+
+extension ModifiedContent: DynamicViewContent where Content: DynamicViewContent, Modifier: ViewModifier {
+    public typealias Data = Content.Data
+    public var data: Content.Data { return content.data }
+}

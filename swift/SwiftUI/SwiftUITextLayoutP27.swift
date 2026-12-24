@@ -231,3 +231,32 @@ extension SystemFormatStyle {
         }
     }
 }
+
+extension SystemFormatStyle.DateReference {
+    public static func currency(code: String) -> Self { return Self(to: Date()) }
+    public static func list(memberStyle: Any, type: Any, width: Any) -> Self { return Self(to: Date()) }
+    public static func list(type: Any, width: Any) -> Self { return Self(to: Date()) }
+    public static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> Self { return Self(to: Date()) }
+    public static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> Self { return Self(to: Date()) }
+}
+extension SystemFormatStyle.DateOffset {
+    public static func currency(code: String) -> Self { return Self(to: Date()) }
+    public static func list(memberStyle: Any, type: Any, width: Any) -> Self { return Self(to: Date()) }
+    public static func list(type: Any, width: Any) -> Self { return Self(to: Date()) }
+    public static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> Self { return Self(to: Date()) }
+    public static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> Self { return Self(to: Date()) }
+}
+extension SystemFormatStyle.Stopwatch {
+    public static func currency(code: String) -> Self { return Self(startingAt: Date()) }
+    public static func list(memberStyle: Any, type: Any, width: Any) -> Self { return Self(startingAt: Date()) }
+    public static func list(type: Any, width: Any) -> Self { return Self(startingAt: Date()) }
+    public static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> Self { return Self(startingAt: Date()) }
+    public static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> Self { return Self(startingAt: Date()) }
+}
+extension SystemFormatStyle.Timer {
+    public static func currency(code: String) -> Self { return Self() }
+    public static func list(memberStyle: Any, type: Any, width: Any) -> Self { return Self() }
+    public static func list(type: Any, width: Any) -> Self { return Self() }
+    public static func measurement(width: Any, usage: Any, hidesScaleName: Bool, numberFormatStyle: Any) -> Self { return Self() }
+    public static func measurement(width: Any, usage: Any, numberFormatStyle: Any) -> Self { return Self() }
+}

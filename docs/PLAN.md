@@ -3045,3 +3045,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：SwiftUI 覆盖率 75.0%（common 44,768），SwiftUICore **84.7% → 84.8%**（common 8,403）；
   过滤合成成员后的实际缺口 SwiftUI 99 → **87**、SwiftUICore 33 → **22**；conformance 0/0（基线 1,833）；12 个客户端 100%；
   host 74/74、oracle 12/12、ABI 基线 13,801 符号。
+
+## P27.3z+11 — DynamicViewContent 一致性、SpatialEventCollection: Equatable、SystemFormatStyle 静态工厂；SwiftUICore 实际缺口归零
+
+- `ModifiedContent: DynamicViewContent where Content: DynamicViewContent, Modifier: ViewModifier`（`Data = Content.Data`、`data`）。
+- `SpatialEventCollection: Equatable`（使 `SpatialEventGesture.onChanged(_:)` 可用）。
+- `SystemFormatStyle.DateReference/DateOffset/Stopwatch/Timer` 补 `currency(code:)`/`list(...)`/`measurement(...)` 静态工厂（返回 `Self`）。
+- conformance 归一化：Apple 嵌套类型扩展中的 `-> Self`（归一为 `-> Root`）接受我们的具体嵌套返回类型 `-> Root.Sub`
+  （仅当 Apple 原始声明含 `-> Self` 且归一化结果以 `-> Root` 结尾时生效，不影响既有基线）。
+- 结果：SwiftUICore 覆盖率 **84.8% → 85.0%**（common 8,403 → 8,425），**SwiftUICore 过滤合成成员后的实际缺口 22 → 0**；
+  SwiftUI 75.0%（common 44,770），实际缺口 87 → **86**（其中 ~72 项为 `NSHostingView`/`NSHostingController` 的 AppKit override，
+  其余为 `$` 投影属性、`TableRowBody` opaque 别名与 `SortDescriptor`）；conformance 0/0（基线 1,833）；12 个客户端 100%；
+  host 74/74、oracle 12/12、ABI 基线 13,823 符号。

@@ -239,6 +239,10 @@ def main():
             # (the RHS of a typealias to a private/underscored type is elided there).
             if na.startswith("typealias ") and "=" not in na:
                 normed = [re.sub(r"^(typealias \w+) = _\w+$", r"\1", n) for n in normed]
+            # Apple's `-> Self` in a nested-type extension normalizes to `-> Root`;
+            # our compiler prints the concrete nested type `-> Root.Sub`.
+            if "-> Self" in am[k] and na.endswith("-> " + root):
+                normed = [re.sub(r"-> " + re.escape(root) + r"\.\w+$", "-> " + root, n) for n in normed]
             # An Apple declaration that returns an opaque `some T` is not nameable
             # by callers; a concrete producer type with the same parameter shape is
             # equivalent for the ABI client surface.

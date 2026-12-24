@@ -80578,6 +80578,48 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Var",
+            "name": "data",
+            "printedName": "data",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.Data"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI15ModifiedContentVA2A011DynamicViewD0RzAA0F8ModifierR_rlE4data4DataQzvp",
+            "mangledName": "$s7SwiftUI15ModifiedContentVA2A011DynamicViewD0RzAA0F8ModifierR_rlE4data4DataQzvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Data"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI15ModifiedContentVA2A011DynamicViewD0RzAA0F8ModifierR_rlE4data4DataQzvg",
+                "mangledName": "$s7SwiftUI15ModifiedContentVA2A011DynamicViewD0RzAA0F8ModifierR_rlE4data4DataQzvg",
+                "moduleName": "SwiftUI",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : SwiftUI.DynamicViewContent, τ_0_1 : SwiftUI.ViewModifier>",
+                "sugared_genericSig": "<Content, Modifier where Content : SwiftUI.DynamicViewContent, Modifier : SwiftUI.ViewModifier>",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Function",
             "name": "accessibilityHint",
             "printedName": "accessibilityHint(_:)",
@@ -80883,6 +80925,27 @@
             "printedName": "Equatable",
             "usr": "s:SQ",
             "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "DynamicViewContent",
+            "printedName": "DynamicViewContent",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Data",
+                "printedName": "Data",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Data"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7SwiftUI18DynamicViewContentP",
+            "mangledName": "$s7SwiftUI18DynamicViewContentP"
           }
         ]
       },
@@ -260426,6 +260489,188 @@
                   "AccessControl"
                 ],
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateReference",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateReference",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV8currency4codeAESS_tFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO13DateReferenceV8currency4codeAESS_tFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(memberStyle:type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateReference",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateReference",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV4list06memberE04type5widthAEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO13DateReferenceV4list06memberE04type5widthAEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateReference",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateReference",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV4list4type5widthAEyp_yptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO13DateReferenceV4list4type5widthAEyp_yptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:hidesScaleName:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateReference",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateReference",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO13DateReferenceV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateReference",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateReference",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO13DateReferenceV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO13DateReferenceV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -260744,6 +260989,188 @@
                 "declAttributes": [
                   "AccessControl"
                 ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateOffset",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateOffset",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV8currency4codeAESS_tFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO10DateOffsetV8currency4codeAESS_tFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(memberStyle:type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateOffset",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateOffset",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV4list06memberE04type5widthAEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO10DateOffsetV4list06memberE04type5widthAEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateOffset",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateOffset",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV4list4type5widthAEyp_yptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO10DateOffsetV4list4type5widthAEyp_yptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:hidesScaleName:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateOffset",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateOffset",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO10DateOffsetV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateOffset",
+                    "printedName": "SwiftUI.SystemFormatStyle.DateOffset",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO10DateOffsetV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO10DateOffsetV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -261076,6 +261503,188 @@
                 "declAttributes": [
                   "AccessControl"
                 ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Stopwatch",
+                    "printedName": "SwiftUI.SystemFormatStyle.Stopwatch",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV8currency4codeAESS_tFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO9StopwatchV8currency4codeAESS_tFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(memberStyle:type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Stopwatch",
+                    "printedName": "SwiftUI.SystemFormatStyle.Stopwatch",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV4list06memberE04type5widthAEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO9StopwatchV4list06memberE04type5widthAEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Stopwatch",
+                    "printedName": "SwiftUI.SystemFormatStyle.Stopwatch",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV4list4type5widthAEyp_yptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO9StopwatchV4list4type5widthAEyp_yptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:hidesScaleName:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Stopwatch",
+                    "printedName": "SwiftUI.SystemFormatStyle.Stopwatch",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO9StopwatchV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Stopwatch",
+                    "printedName": "SwiftUI.SystemFormatStyle.Stopwatch",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO9StopwatchV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO9StopwatchV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -261512,6 +262121,188 @@
                 "declAttributes": [
                   "AccessControl"
                 ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Timer",
+                    "printedName": "SwiftUI.SystemFormatStyle.Timer",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV8currency4codeAESS_tFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO5TimerV8currency4codeAESS_tFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(memberStyle:type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Timer",
+                    "printedName": "SwiftUI.SystemFormatStyle.Timer",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV4list06memberE04type5widthAEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO5TimerV4list06memberE04type5widthAEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "list",
+                "printedName": "list(type:width:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Timer",
+                    "printedName": "SwiftUI.SystemFormatStyle.Timer",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV4list4type5widthAEyp_yptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO5TimerV4list4type5widthAEyp_yptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:hidesScaleName:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Timer",
+                    "printedName": "SwiftUI.SystemFormatStyle.Timer",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO5TimerV11measurement5width5usage14hidesScaleName06numberdE0AEyp_ypSbyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "measurement",
+                "printedName": "measurement(width:usage:numberFormatStyle:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Timer",
+                    "printedName": "SwiftUI.SystemFormatStyle.Timer",
+                    "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7SwiftUI17SystemFormatStyleO5TimerV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "mangledName": "$s7SwiftUI17SystemFormatStyleO5TimerV11measurement5width5usage06numberdE0AEyp_ypyptFZ",
+                "moduleName": "SwiftUI",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -269145,6 +269936,20 @@
         "conformances": [
           {
             "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
             "name": "Collection",
             "printedName": "Collection",
             "children": [
@@ -269232,13 +270037,6 @@
             ],
             "usr": "s:Sl",
             "mangledName": "$sSl"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
           },
           {
             "kind": "Conformance",

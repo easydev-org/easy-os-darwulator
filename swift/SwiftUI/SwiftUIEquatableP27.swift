@@ -159,7 +159,7 @@ extension SensoryFeedback.Weight {
 extension SidebarRowSize {
     public static func == (a: SidebarRowSize, b: SidebarRowSize) -> Bool { return _dwDeepEqual(a, b) }
 }
-extension SpatialEventCollection {
+extension SpatialEventCollection: Equatable {
     public static func == (a: SpatialEventCollection, b: SpatialEventCollection) -> Bool { return _dwDeepEqual(a, b) }
 }
 extension SpatialEventCollection.Event {
