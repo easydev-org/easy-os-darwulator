@@ -8,7 +8,7 @@ struct App {
         let u1 = NSURL(string: "file:///a/b/../c/./d.txt")!
         print("u1=\(String(cString: u1.standardizedURL().absoluteString()!)) \(String(cString: u1.standardizedURL().path()!))")
         let u2 = NSURL(filePath: "/a/b/../c/./d.txt")
-        print("urlstd=\(URL(u2).standardizedFileURL.path) \(URL(u2).standardized?.path ?? "nil")")
+        print("urlstd=\(URL(u2).standardizedFileURL.path) \(URL(u2).standardized.path)")
         let u3 = NSURL(string: "https://example.com:8080/x/y?q=1#frag")!
         print("https=\(String(cString: u3.absoluteString()!)) scheme=\(String(cString: u3.schemeString()!.utf8String()!)) path=\(String(cString: u3.pathCF()!.utf8String()!)) q=\(u3.query() ?? "nil") frag=\(u3.fragment() ?? "nil")")
         let u4 = NSURL(filePath: "/a/b/file.txt")

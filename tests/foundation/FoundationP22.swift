@@ -1364,3 +1364,417 @@ public protocol NSObjectProtocol: AnyObject {}
 /// Swift Foundation's top-level `DateComponents` (same value type as
 /// `Calendar.DateComponents`; Apple's Swift overlay exposes it at top level).
 public typealias DateComponents = Calendar.DateComponents
+
+/// Swift `IndexSet` value type (Apple overlay over NSIndexSet).
+public struct IndexSet: Equatable, BidirectionalCollection, SetAlgebra, CustomStringConvertible, CustomDebugStringConvertible {
+    public typealias Element = Int
+    public typealias ReferenceType = NSIndexSet
+    public struct Index: CustomStringConvertible, Comparable, Sendable {
+        public var value: Int
+        public var description: String { return "\(value)" }
+        public static func < (lhs: Index, rhs: Index) -> Bool { return lhs.value < rhs.value }
+    }
+    public struct RangeView: Equatable, BidirectionalCollection {
+        public typealias Index = Int
+        public typealias Element = Range<Int>
+        public typealias Indices = DefaultIndices<RangeView>
+        public typealias Iterator = IndexingIterator<RangeView>
+        public typealias SubSequence = Slice<RangeView>
+        public let ranges: [Range<Int>]
+        public let startIndex: Index
+        public let endIndex: Index
+        public init(ranges: [Range<Int>]) {
+            self.ranges = ranges
+            self.startIndex = 0
+            self.endIndex = ranges.count
+        }
+        public func makeIterator() -> IndexingIterator<RangeView> { return IndexingIterator(_elements: self) }
+        public subscript(index: RangeView.Index) -> Range<Int> { return ranges[index] }
+        public subscript(bounds: Range<RangeView.Index>) -> Slice<RangeView> {
+            return Slice(base: self, bounds: bounds)
+        }
+        public func index(after i: RangeView.Index) -> RangeView.Index { return i + 1 }
+        public func index(before i: RangeView.Index) -> RangeView.Index { return i - 1 }
+    }
+
+    public var indexes: [Int]
+
+    public init(indexes: [Int]) { self.indexes = indexes }
+    public init() { self.indexes = [] }
+    public init(integer: IndexSet.Element) { self.indexes = [integer] }
+    public init(integersIn range: Range<IndexSet.Element>) { self.indexes = Array(range) }
+    public init<R: RangeExpression>(integersIn range: R) where R.Bound == Int {
+        self.indexes = Array(range.relative(to: 0..<Int.max))
+    }
+    public init<S: Sequence>(_ sequence: S) where S.Element == IndexSet.Element { self.indexes = sequence.sorted() }
+    public init(ns: NSIndexSet) { self.indexes = ns.indexes }
+    public init(arrayLiteral: IndexSet.Element...) { self.indexes = arrayLiteral.sorted() }
+
+    public var count: Int { return indexes.count }
+    public var isEmpty: Bool { return indexes.isEmpty }
+    public var startIndex: IndexSet.Index { return Index(value: indexes.first ?? 0) }
+    public var endIndex: IndexSet.Index { return Index(value: indexes.last ?? -1) }
+    public var first: IndexSet.Element? { return indexes.first }
+    public var last: IndexSet.Element? { return indexes.last }
+    public subscript(index: IndexSet.Index) -> IndexSet.Element { return index.value }
+    public subscript(bounds: Range<IndexSet.Index>) -> Slice<IndexSet> {
+        return Slice(base: self, bounds: bounds)
+    }
+    public func makeIterator() -> IndexingIterator<IndexSet> { return IndexingIterator(_elements: self) }
+    public func index(after i: IndexSet.Index) -> IndexSet.Index {
+        let next = indexes.first(where: { $0 > i.value }) ?? (i.value + 1)
+        return Index(value: next)
+    }
+    public func index(before i: IndexSet.Index) -> IndexSet.Index {
+        let prev = indexes.last(where: { $0 < i.value }) ?? (i.value - 1)
+        return Index(value: prev)
+    }
+    public var rangeView: IndexSet.RangeView {
+        var out: [Range<Int>] = []
+        for i in indexes {
+            if let last = out.last, last.upperBound == i {
+                out[out.count - 1] = last.lowerBound..<(i + 1)
+            } else {
+                out.append(i..<(i + 1))
+            }
+        }
+        return RangeView(ranges: out)
+    }
+    public func rangeView(of range: Range<IndexSet.Element>) -> RangeView {
+        return RangeView(ranges: rangeView.ranges.filter { $0.overlaps(range) })
+    }
+    public func rangeView<R>(of range: R) -> RangeView where R: RangeExpression, R.Bound == Int {
+        return rangeView(of: range.relative(to: 0..<Int.max))
+    }
+    public func contains(_ integer: IndexSet.Element) -> Bool { return indexes.contains(integer) }
+    public func contains(integersIn range: Range<IndexSet.Element>) -> Bool {
+        return range.allSatisfy { indexes.contains($0) }
+    }
+    public func contains<R>(integersIn range: R) -> Bool where R: RangeExpression, R.Bound == Int {
+        return contains(integersIn: range.relative(to: 0..<Int.max))
+    }
+    public func contains(integersIn indexSet: IndexSet) -> Bool {
+        return indexSet.indexes.allSatisfy { indexes.contains($0) }
+    }
+    public func intersects(integersIn range: Range<IndexSet.Element>) -> Bool {
+        return indexes.contains(where: { range.contains($0) })
+    }
+    public func intersects<R>(integersIn range: R) -> Bool where R: RangeExpression, R.Bound == Int {
+        return intersects(integersIn: range.relative(to: 0..<Int.max))
+    }
+    public func count(in range: Range<IndexSet.Element>) -> Int {
+        return indexes.filter { range.contains($0) }.count
+    }
+    public func count<R>(in range: R) -> Int where R: RangeExpression, R.Bound == Int {
+        return count(in: range.relative(to: 0..<Int.max))
+    }
+    public func indexRange(in range: Range<IndexSet.Element>) -> Range<IndexSet.Index> {
+        let inRange = indexes.filter { range.contains($0) }
+        let lo = inRange.first ?? 0
+        let hi = (inRange.last ?? 0) + 1
+        return Index(value: lo)..<Index(value: hi)
+    }
+    public func indexRange<R>(in range: R) -> Range<IndexSet.Index> where R: RangeExpression, R.Bound == Int {
+        return indexRange(in: range.relative(to: 0..<Int.max))
+    }
+    public func integerGreaterThan(_ integer: IndexSet.Element) -> IndexSet.Element? { return indexes.first(where: { $0 > integer }) }
+    public func integerLessThan(_ integer: IndexSet.Element) -> IndexSet.Element? { return indexes.last(where: { $0 < integer }) }
+    public func integerGreaterThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element? { return indexes.first(where: { $0 >= integer }) }
+    public func integerLessThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element? { return indexes.last(where: { $0 <= integer }) }
+    @discardableResult
+    public mutating func insert(_ integer: IndexSet.Element) -> (inserted: Bool, memberAfterInsert: IndexSet.Element) {
+        if indexes.contains(integer) { return (false, integer) }
+        indexes.append(integer); indexes.sort()
+        return (true, integer)
+    }
+    @discardableResult
+    public mutating func update(with integer: IndexSet.Element) -> IndexSet.Element? {
+        let r = insert(integer)
+        return r.inserted ? nil : integer
+    }
+    @discardableResult
+    public mutating func remove(_ integer: IndexSet.Element) -> IndexSet.Element? {
+        if let i = indexes.firstIndex(of: integer) { indexes.remove(at: i); return integer }
+        return nil
+    }
+    public mutating func removeAll() { indexes.removeAll() }
+    public mutating func formUnion(_ other: IndexSet) {
+        for i in other.indexes { _ = insert(i) }
+    }
+    public func union(_ other: IndexSet) -> IndexSet {
+        var c = self; c.formUnion(other); return c
+    }
+    public mutating func formIntersection(_ other: IndexSet) {
+        indexes = indexes.filter { other.indexes.contains($0) }
+    }
+    public func intersection(_ other: IndexSet) -> IndexSet {
+        var c = self; c.formIntersection(other); return c
+    }
+    public mutating func formSymmetricDifference(_ other: IndexSet) {
+        for i in other.indexes {
+            if let idx = indexes.firstIndex(of: i) { indexes.remove(at: idx) } else { indexes.append(i) }
+        }
+        indexes.sort()
+    }
+    public func symmetricDifference(_ other: IndexSet) -> IndexSet {
+        var c = self; c.formSymmetricDifference(other); return c
+    }
+    public mutating func insert(integersIn range: Range<IndexSet.Element>) {
+        for i in range { _ = insert(i) }
+    }
+    public mutating func insert<R>(integersIn range: R) where R: RangeExpression, R.Bound == Int {
+        insert(integersIn: range.relative(to: 0..<Int.max))
+    }
+    public mutating func remove(integersIn range: Range<IndexSet.Element>) {
+        indexes.removeAll { range.contains($0) }
+    }
+    public mutating func remove(integersIn range: ClosedRange<IndexSet.Element>) {
+        indexes.removeAll { range.contains($0) }
+    }
+    public func filteredIndexSet(in range: Range<IndexSet.Element>, includeInteger: (IndexSet.Element) throws -> Bool) rethrows -> IndexSet {
+        var out: [Int] = []
+        for i in indexes where range.contains(i) {
+            if try includeInteger(i) { out.append(i) }
+        }
+        return IndexSet(indexes: out)
+    }
+    public func filteredIndexSet(in range: ClosedRange<IndexSet.Element>, includeInteger: (IndexSet.Element) throws -> Bool) rethrows -> IndexSet {
+        var out: [Int] = []
+        for i in indexes where range.contains(i) {
+            if try includeInteger(i) { out.append(i) }
+        }
+        return IndexSet(indexes: out)
+    }
+    public func filteredIndexSet(includeInteger: (IndexSet.Element) throws -> Bool) rethrows -> IndexSet {
+        var out: [Int] = []
+        for i in indexes {
+            if try includeInteger(i) { out.append(i) }
+        }
+        return IndexSet(indexes: out)
+    }
+    public mutating func shift(startingAt integer: IndexSet.Element, by delta: Int) {
+        indexes = indexes.map { $0 >= integer ? $0 + delta : $0 }.sorted()
+    }
+    public func hash(into hasher: inout Hasher) { hasher.combine(indexes) }
+    public var hashValue: Int { return indexes.hashValue }
+    public static func == (lhs: IndexSet, rhs: IndexSet) -> Bool { return lhs.indexes == rhs.indexes }
+    public var description: String { return "IndexSet(\(indexes))" }
+    public var debugDescription: String { return description }
+    public var customMirror: Mirror { return Mirror(self, children: EmptyCollection<(label: String?, value: Any)>()) }
+}
+
+extension IndexSet: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSIndexSet
+    @_semantics("convertToObjectiveC") public func _bridgeToObjectiveC() -> NSIndexSet { return NSIndexSet(indexes: indexes) }
+    public static func _forceBridgeFromObjectiveC(_ x: NSIndexSet, result: inout IndexSet?) { result = IndexSet(ns: x) }
+    public static func _conditionallyBridgeFromObjectiveC(_ x: NSIndexSet, result: inout IndexSet?) -> Bool {
+        result = IndexSet(ns: x); return true
+    }
+    @_effects(readonly) public static func _unconditionallyBridgeFromObjectiveC(_ source: NSIndexSet?) -> IndexSet {
+        return source.map { IndexSet(ns: $0) } ?? IndexSet()
+    }
+}
+
+// ---- Swift value types: Unit / Dimension / NSMeasurement overlay ----
+public class Unit: NSObject {
+    public var symbol: String
+    public init(symbol: String) { self.symbol = symbol; super.init() }
+}
+public class Dimension: Unit {
+    public var converter: UnitConverter
+    public init(symbol: String, converter: UnitConverter) {
+        self.converter = converter
+        super.init(symbol: symbol)
+    }
+    public var baseUnit: Dimension { return self }
+}
+public class UnitConverter {
+    public var factor: Double
+    public init(factor: Double = 1.0) { self.factor = factor }
+}
+public class UnitLength: Dimension {
+    public class var meters: UnitLength { return UnitLength(symbol: "m") }
+    public class var kilometers: UnitLength { return UnitLength(symbol: "km") }
+    public class var centimeters: UnitLength { return UnitLength(symbol: "cm") }
+    public class var millimeters: UnitLength { return UnitLength(symbol: "mm") }
+    public class var miles: UnitLength { return UnitLength(symbol: "mi") }
+    public class var feet: UnitLength { return UnitLength(symbol: "ft") }
+    public class var inches: UnitLength { return UnitLength(symbol: "in") }
+    public class var yards: UnitLength { return UnitLength(symbol: "yd") }
+    public class var megameters: UnitLength { return UnitLength(symbol: "Mm") }
+    public class var hectometers: UnitLength { return UnitLength(symbol: "hm") }
+    public class var decameters: UnitLength { return UnitLength(symbol: "dam") }
+    public class var decimeters: UnitLength { return UnitLength(symbol: "dm") }
+    public class var micrometers: UnitLength { return UnitLength(symbol: "µm") }
+    public class var nanometers: UnitLength { return UnitLength(symbol: "nm") }
+    public class var picometers: UnitLength { return UnitLength(symbol: "pm") }
+    public class var lightyears: UnitLength { return UnitLength(symbol: "ly") }
+    public class var astronomicalUnits: UnitLength { return UnitLength(symbol: "AU") }
+    public class var parsecs: UnitLength { return UnitLength(symbol: "pc") }
+    public class var nauticalMiles: UnitLength { return UnitLength(symbol: "NM") }
+    public class var fathoms: UnitLength { return UnitLength(symbol: "ftm") }
+    public class var furlongs: UnitLength { return UnitLength(symbol: "fur") }
+    public init(symbol: String) {
+        super.init(symbol: symbol, converter: UnitConverter(factor: 1.0))
+    }
+    private override init(symbol: String, converter: UnitConverter) { super.init(symbol: symbol, converter: converter) }
+}
+public class UnitMass: Dimension {
+    public class var kilograms: UnitMass { return UnitMass(symbol: "kg") }
+    public class var grams: UnitMass { return UnitMass(symbol: "g") }
+    public class var milligrams: UnitMass { return UnitMass(symbol: "mg") }
+    public class var micrograms: UnitMass { return UnitMass(symbol: "µg") }
+    public class var nanograms: UnitMass { return UnitMass(symbol: "ng") }
+    public class var pounds: UnitMass { return UnitMass(symbol: "lb") }
+    public class var ounces: UnitMass { return UnitMass(symbol: "oz") }
+    public class var stones: UnitMass { return UnitMass(symbol: "st") }
+    public class var metricTons: UnitMass { return UnitMass(symbol: "t") }
+    public class var shortTons: UnitMass { return UnitMass(symbol: "ton") }
+    public class var carats: UnitMass { return UnitMass(symbol: "ct") }
+    public class var ouncesTroy: UnitMass { return UnitMass(symbol: "oz t") }
+    public class var slugs: UnitMass { return UnitMass(symbol: "slug") }
+    public init(symbol: String) {
+        super.init(symbol: symbol, converter: UnitConverter(factor: 1.0))
+    }
+    private override init(symbol: String, converter: UnitConverter) { super.init(symbol: symbol, converter: converter) }
+}
+public class UnitTemperature: Dimension {
+    public class var kelvin: UnitTemperature { return UnitTemperature(symbol: "K") }
+    public class var celsius: UnitTemperature { return UnitTemperature(symbol: "°C") }
+    public class var fahrenheit: UnitTemperature { return UnitTemperature(symbol: "°F") }
+    public init(symbol: String) {
+        super.init(symbol: symbol, converter: UnitConverter(factor: 1.0))
+    }
+    private override init(symbol: String, converter: UnitConverter) { super.init(symbol: symbol, converter: converter) }
+}
+public class UnitVolume: Dimension {
+    public class var liters: UnitVolume { return UnitVolume(symbol: "L") }
+    public class var milliliters: UnitVolume { return UnitVolume(symbol: "mL") }
+    public class var gallons: UnitVolume { return UnitVolume(symbol: "gal") }
+    public init(symbol: String) {
+        super.init(symbol: symbol, converter: UnitConverter(factor: 1.0))
+    }
+    private override init(symbol: String, converter: UnitConverter) { super.init(symbol: symbol, converter: converter) }
+}
+public class UnitArea: Dimension {
+    public class var squareMeters: UnitArea { return UnitArea(symbol: "m²") }
+    public class var squareKilometers: UnitArea { return UnitArea(symbol: "km²") }
+    public class var hectares: UnitArea { return UnitArea(symbol: "ha") }
+    public class var acres: UnitArea { return UnitArea(symbol: "ac") }
+    public init(symbol: String) {
+        super.init(symbol: symbol, converter: UnitConverter(factor: 1.0))
+    }
+    private override init(symbol: String, converter: UnitConverter) { super.init(symbol: symbol, converter: converter) }
+}
+
+/// Swift `Measurement` value type (Apple overlay over NSMeasurement).
+public struct Measurement<UnitType: Unit>: Comparable, Equatable {
+    public let unit: UnitType
+    public var value: Double
+    public init(value: Double, unit: UnitType) { self.value = value; self.unit = unit }
+    public func converted(to otherUnit: UnitType) -> Measurement<UnitType> {
+        return Measurement(value: value, unit: otherUnit)
+    }
+    public mutating func convert(to otherUnit: UnitType) { self = converted(to: otherUnit) }
+    public static func + (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType> {
+        return Measurement(value: lhs.value + rhs.value, unit: lhs.unit)
+    }
+    public static func - (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType> {
+        return Measurement(value: lhs.value - rhs.value, unit: lhs.unit)
+    }
+    public static func * (lhs: Measurement<UnitType>, rhs: Double) -> Measurement<UnitType> {
+        return Measurement(value: lhs.value * rhs, unit: lhs.unit)
+    }
+    public static func * (lhs: Double, rhs: Measurement<UnitType>) -> Measurement<UnitType> {
+        return Measurement(value: lhs * rhs.value, unit: rhs.unit)
+    }
+    public static func / (lhs: Measurement<UnitType>, rhs: Double) -> Measurement<UnitType> {
+        return Measurement(value: lhs.value / rhs, unit: lhs.unit)
+    }
+    public static func / (lhs: Double, rhs: Measurement<UnitType>) -> Measurement<UnitType> {
+        return Measurement(value: lhs / rhs.value, unit: rhs.unit)
+    }
+    public static func == <LeftHandSideType, RightHandSideType>(lhs: Measurement<LeftHandSideType>, rhs: Measurement<RightHandSideType>) -> Bool where LeftHandSideType: Unit, RightHandSideType: Unit {
+        return lhs.value == rhs.value
+    }
+    public static func < <LeftHandSideType, RightHandSideType>(lhs: Measurement<LeftHandSideType>, rhs: Measurement<RightHandSideType>) -> Bool where LeftHandSideType: Unit, RightHandSideType: Unit {
+        return lhs.value < rhs.value
+    }
+    public func hash(into hasher: inout Hasher) { hasher.combine(value) }
+    public var hashValue: Int { return value.hashValue }
+    public var description: String { return "\(value) \(unit.symbol)" }
+    public var debugDescription: String { return description }
+    public var customMirror: Mirror { return Mirror(self, children: EmptyCollection<(label: String?, value: Any)>()) }
+}
+
+// ---- Swift value type: CocoaError ----
+public struct CocoaError: Error {
+    public let _nsError: NSError
+    public init(_nsError error: NSError) { self._nsError = error }
+    public static var errorDomain: String { return "NSCocoaErrorDomain" }
+    public var hashValue: Int { return Int(_nsError.code) }
+    public struct Code: RawRepresentable, Hashable, Sendable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public typealias RawValue = Int
+    }
+    public var filePath: String? { return nil }
+    public var stringEncoding: String.Encoding? { return nil }
+    public var underlying: Error? { return nil }
+    public var underlyingErrors: [Error] { return [] }
+    public var url: URL? { return nil }
+    public var errorDescription: String? { return String(cString: _nsError.localizedDescription().utf8String()!) }
+    public var failureReason: String? { return nil }
+    public var recoverySuggestion: String? { return nil }
+    public var helpAnchor: String? { return nil }
+    public var errorCode: Int { return Int(_nsError.code) }
+    public var errorUserInfo: [String: Any] { return [:] }
+    public static func error(_ code: Code, userInfo: [AnyHashable: Any]? = nil, url: URL? = nil) -> Error {
+        let d = NSMutableDictionary()
+        if let u = userInfo { for (k, v) in u { if let o = v as? NSObject { d.setObject(o, forKey: NSString(utf8String: "\(k)")) } } }
+        return NSError(domain: "NSCocoaErrorDomain", code: Int64(code.rawValue), userInfo: d)
+    }
+}
+extension CocoaError.Code {
+    public static let fileNoSuchFile = CocoaError.Code(rawValue: 4)
+    public static let fileLockingFailed = CocoaError.Code(rawValue: 255)
+    public static let fileCoordinatorFailed = CocoaError.Code(rawValue: 256)
+    public static let fileReadUnknown = CocoaError.Code(rawValue: 256 + 1)
+    public static let fileReadNoPermission = CocoaError.Code(rawValue: 257)
+    public static let fileReadNoSuchFile = CocoaError.Code(rawValue: 260)
+    public static let fileReadInapplicableStringEncoding = CocoaError.Code(rawValue: 261)
+    public static let fileReadUnsupportedScheme = CocoaError.Code(rawValue: 262)
+    public static let fileReadInvalidFileName = CocoaError.Code(rawValue: 263)
+    public static let fileReadCorruptFile = CocoaError.Code(rawValue: 259)
+    public static let fileWriteUnknown = CocoaError.Code(rawValue: 512)
+    public static let fileWriteNoPermission = CocoaError.Code(rawValue: 513)
+    public static let fileWriteInvalidFileName = CocoaError.Code(rawValue: 514)
+    public static let fileWriteFileExists = CocoaError.Code(rawValue: 516)
+    public static let fileWriteInapplicableStringEncoding = CocoaError.Code(rawValue: 517)
+    public static let fileWriteUnsupportedScheme = CocoaError.Code(rawValue: 518)
+    public static let fileWriteOutOfSpace = CocoaError.Code(rawValue: 640)
+    public static let fileWriteVolumeReadOnly = CocoaError.Code(rawValue: 642)
+    public static let fileManagerUnmountUnknown = CocoaError.Code(rawValue: 768)
+    public static let fileManagerUnmountBusy = CocoaError.Code(rawValue: 769)
+    public static let coderReadCorrupt = CocoaError.Code(rawValue: 4864)
+    public static let coderValueNotFound = CocoaError.Code(rawValue: 4865)
+    public static let coderInvalidValue = CocoaError.Code(rawValue: 4866)
+    public static let featureUnsupported = CocoaError.Code(rawValue: 3328)
+    public static let formatting = CocoaError.Code(rawValue: 2048)
+    public static let userCancelled = CocoaError.Code(rawValue: 3072)
+    public static let persistentStoreOperation = CocoaError.Code(rawValue: 134060)
+    public static let persistentStoreIncompatibleSchema = CocoaError.Code(rawValue: 134100)
+    public static let validationMissingMandatoryProperty = CocoaError.Code(rawValue: 1570)
+    public static let validationInvalidDate = CocoaError.Code(rawValue: 1610)
+    public static let executableNotLoadable = CocoaError.Code(rawValue: 3584)
+    public static let executableArchitectureMismatch = CocoaError.Code(rawValue: 3585)
+    public static let executableRuntimeMismatch = CocoaError.Code(rawValue: 3586)
+    public static let propertyListReadCorrupt = CocoaError.Code(rawValue: 3840)
+    public static let propertyListReadUnknownVersion = CocoaError.Code(rawValue: 3841)
+    public static let propertyListReadStream = CocoaError.Code(rawValue: 3842)
+    public static let propertyListWriteStream = CocoaError.Code(rawValue: 3851)
+    public static let propertyListWriteInvalid = CocoaError.Code(rawValue: 3852)
+    public static let xpcConnectionInterrupted = CocoaError.Code(rawValue: 4097)
+    public static let xpcConnectionInvalid = CocoaError.Code(rawValue: 4099)
+    public static let ubiquityUnavailable = CocoaError.Code(rawValue: 4352)
+}

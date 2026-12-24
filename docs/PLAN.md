@@ -2061,6 +2061,32 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
     host `tests/run_all.sh` 73/73.
 
 
+- P27.2b Combine Apple surface + Foundation value-type buckets + AppKit conformance:
+  * `Combine`: Apple-ABI `CombineIdentifier` / `CustomCombineIdentifierConvertible`;
+    `Subscribers.Demand` as `@frozen` with `rawValue: UInt` (all Int/Int compare/
+    arithmetic operators, `Codable`, `CustomStringConvertible`),
+    `Subscribers.Completion` `Equatable/Hashable/Codable`, `Subscribers.Sink` /
+    `Subscribers.Assign` final classes with `store(in:)`; `Subscriber` /
+    `Subject` / `Publisher` primary associated types, `Subject.send()` (when
+    `Output == ()`) and `send(subscription:)`, `Subscriber.receive()` (when
+    `Input == ()`); `@Published` `@_alwaysEmitIntoClient init(wrappedValue:)`;
+    `Publishers.Sequence<Elements, Failure>` (so `Collection.publisher` has the
+    Apple return type).
+  * `Foundation` value-type buckets: `IndexSet` (BidirectionalCollection /
+    SetAlgebra / `_ObjectiveCBridgeable`, `RangeView`, Apple spellings/labels),
+    `Unit` / `Dimension` / `UnitConverter` / `UnitLength` / `UnitMass` /
+    `UnitTemperature` / `UnitVolume` / `UnitArea` (`class var` constants),
+    `Measurement<UnitType>` (cross-unit `==`/`<`), `CocoaError` /
+    `CocoaError.Code`; `Date`/`URL` (`standardized: URL`)/`Data`
+    (`append(contentsOf:)` generic + `[UInt8]` overload) label alignment.
+  * `tests/oracle/conformance.py`: `AppKit` added to the compared modules and
+    `@objc(...)` attribute prefix normalised.  Report: Foundation 7.7%
+    (309 drifts), Combine 17.5% (1231), Observation 100% (0), AppKit 7.0%
+    (469), total common 5497 symbols.
+  * ABI baseline 21,563 symbols; conformance baseline 2187 drifts, 0 new;
+    host `tests/run_all.sh` 73/73.
+
+
 目标：Apple SDK 编译的 `Text("hi").font(.title)` 级 app 能在 darwulator 上加载、
 渲染并被我们的测试识别；原型阶段用 macOS VM 跑同一 source 对照输出。
 

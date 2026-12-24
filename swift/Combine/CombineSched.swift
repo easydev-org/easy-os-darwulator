@@ -185,6 +185,25 @@ func _combineEngineEnqueue(delayNs: UInt64, _ action: @escaping () -> Void) -> A
 public enum Publishers {}
 
 extension Publishers {
+    /// Apple-ABI `Publishers.Sequence` (the concrete publisher returned by
+    /// `Sequence.publisher` on Apple platforms).
+    public struct Sequence<Elements: Swift.Sequence, Failure: Error>: Publisher {
+        public typealias Output = Elements.Element
+        public let sequence: Elements
+        public init(sequence: Elements) { self.sequence = sequence }
+        public init(_ elements: Elements) { self.sequence = elements }
+        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
+            subscriber.receive(subscription: Subscriptions.empty)
+            for e in sequence { _ = subscriber.receive(e) }
+            subscriber.receive(completion: .finished)
+        }
+    }
+}
+extension Publishers.Sequence where Failure == Never {
+    public init(sequence: Elements) { self.sequence = sequence }
+}
+
+extension Publishers {
     public struct SubscribeOn<Upstream: Publisher, Context: Scheduler>: Publisher {
         public typealias Output = Upstream.Output
         public typealias Failure = Upstream.Failure

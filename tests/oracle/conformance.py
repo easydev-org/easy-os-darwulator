@@ -27,12 +27,13 @@ APPLE = os.path.join(HERE, "apple_surface.json.gz")
 BASELINE = os.path.join(HERE, "conformance_baseline.json")
 
 MODULES = ["Foundation", "OSLog", "UniformTypeIdentifiers", "UserNotifications", "Combine",
-           "Observation", "CoreGraphics", "QuartzCore", "Metal", "CoreText"]
+           "Observation", "CoreGraphics", "QuartzCore", "Metal", "CoreText", "AppKit"]
 
 
 def norm(decl: str) -> str:
     d = re.sub(r"\s+", " ", decl).strip()
     d = d.replace("final class ", "class ")
+    d = re.sub(r"@objc\([^)]*\) ", "", d)
     d = d.replace("@Sendable ", "").replace("@NSCopying ", "")
     d = d.replace("convenience init", "init")
     d = d.replace("static let ", "static var ").replace("class let ", "class var ")

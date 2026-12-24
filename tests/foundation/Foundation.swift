@@ -2589,7 +2589,7 @@ public struct Date: Comparable, Equatable, Hashable, Codable, Sendable {
     public var timeIntervalSince1970: Double
     public init(timeIntervalSince1970: Double) { self.timeIntervalSince1970 = timeIntervalSince1970 }
     public init() { self.timeIntervalSince1970 = dw_time_interval_since_1970() }
-    public init(timeIntervalSinceReferenceDate: Double) { self.timeIntervalSince1970 = timeIntervalSinceReferenceDate + 978307200.0 }
+    public init(timeIntervalSinceReferenceDate ti: TimeInterval) { self.timeIntervalSince1970 = ti + 978307200.0 }
     public init(timeIntervalSinceNow: Double) { self.timeIntervalSince1970 = dw_time_interval_since_1970() + timeIntervalSinceNow }
     public var timeIntervalSinceReferenceDate: Double { timeIntervalSince1970 - 978307200.0 }
     public var timeIntervalSinceNow: Double { timeIntervalSince1970 - dw_time_interval_since_1970() }
@@ -2600,9 +2600,9 @@ public struct Date: Comparable, Equatable, Hashable, Codable, Sendable {
     public static func + (a: Date, b: Double) -> Date { Date(timeIntervalSince1970: a.timeIntervalSince1970 + b) }
     public static func - (a: Date, b: Double) -> Date { Date(timeIntervalSince1970: a.timeIntervalSince1970 - b) }
     public static func - (a: Date, b: Date) -> Double { a.timeIntervalSince1970 - b.timeIntervalSince1970 }
-    public func addingTimeInterval(_ t: Double) -> Date { Date(timeIntervalSince1970: timeIntervalSince1970 + t) }
-    public mutating func addTimeInterval(_ t: Double) { timeIntervalSince1970 += t }
-    public func timeIntervalSince(_ d: Date) -> Double { timeIntervalSince1970 - d.timeIntervalSince1970 }
+    public func addingTimeInterval(_ timeInterval: TimeInterval) -> Date { Date(timeIntervalSince1970: timeIntervalSince1970 + timeInterval) }
+    public mutating func addTimeInterval(_ timeInterval: TimeInterval) { timeIntervalSince1970 += timeInterval }
+    public func timeIntervalSince(_ date: Date) -> TimeInterval { timeIntervalSince1970 - date.timeIntervalSince1970 }
     public var nsDate: NSDate { NSDate(timeIntervalSince1970: timeIntervalSince1970) }
     public init(_ ns: NSDate) { self.timeIntervalSince1970 = ns.timeIntervalSince1970() }
     public func hash(into hasher: inout Hasher) { hasher.combine(timeIntervalSince1970) }
@@ -2666,6 +2666,11 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
     public typealias Indices = Range<Int>
     public typealias Element = UInt8
     public var ns: NSData
+    /// Apple's `@frozen Data` occupies 2 words in the arm64/x86_64 ABI
+    /// (its internal `_Representation` enum).  Our first word is the NSData
+    /// reference; keep the second word so callers compiled against Apple's
+    /// module (size 16) pass values with the same calling convention.
+    @usableFromInline internal var _abiPad: UInt64 = 0
     public init() { self.ns = NSData(bytes: nil, count: 0) }
     public init(_ ns: NSData) { self.ns = ns }
     public init(count: Int) {
@@ -2718,7 +2723,7 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
             ns = NSData(bytes: b, count: b.count)
         }
     }
-    public mutating func replaceSubrange<C: Collection>(_ subrange: Range<Int>, with newElements: C) where C.Element == UInt8 {
+    public mutating func replaceSubrange<ByteCollection: Collection>(_ subrange: Range<Data.Index>, with newElements: ByteCollection) where ByteCollection.Element == UInt8 {
         var b = bytes
         b.replaceSubrange(subrange, with: newElements)
         ns = NSData(bytes: b, count: b.count)
@@ -2734,6 +2739,13 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
         let nd = NSMutableData()
         nd.appendBytes(ns.bytes(), length: ns.length())
         nd.appendBytes(bytes, length: bytes.count)
+        ns = nd
+    }
+    public mutating func append<S: Sequence>(contentsOf elements: S) where S.Element == UInt8 {
+        let nd = NSMutableData()
+        nd.appendBytes(ns.bytes(), length: ns.length())
+        let arr = Array(elements)
+        nd.appendBytes(arr, length: arr.count)
         ns = nd
     }
     public static func == (a: Data, b: Data) -> Bool {
@@ -2772,9 +2784,9 @@ public struct URL: Equatable, Hashable, Codable {
         guard let u else { return nil }
         self.ns = NSURL(rawCF: u)
     }
-    public init?(string: __shared String, relativeTo base: URL?) {
+    public init?(string: __shared String, relativeTo url: URL?) {
         let s = string.withCString { p in CFStringCreateWithCString(nil, p, 0x08000100) }
-        let u = CFURLCreateWithString(nil, s, base?.ns.cf)
+        let u = CFURLCreateWithString(nil, s, url?.ns.cf)
         if let s { CFRelease(s) }
         guard let u else { return nil }
         self.ns = NSURL(rawCF: u)
@@ -2832,18 +2844,18 @@ public struct URL: Equatable, Hashable, Codable {
         return String(ui[ui.index(after: c)...])
     }
     public var hasDirectoryPath: Bool { return path.hasSuffix("/") }
-    public func appendingPathComponent(_ c: String) -> URL {
-        return URL(c.withCString { p in ns.appendingPathComponent(p) })
+    public func appendingPathComponent(_ pathComponent: String) -> URL {
+        return URL(pathComponent.withCString { p in ns.appendingPathComponent(p) })
     }
-    public func appendingPathComponent(_ c: String, isDirectory: Bool) -> URL {
-        let base = appendingPathComponent(c)
+    public func appendingPathComponent(_ pathComponent: String, isDirectory: Bool) -> URL {
+        let base = appendingPathComponent(pathComponent)
         if isDirectory && !base.path.hasSuffix("/") {
             return URL(fileURLWithPath: base.path + "/")
         }
         return base
     }
-    public func appendingPathExtension(_ ext: String) -> URL {
-        return URL(fileURLWithPath: path + "." + ext)
+    public func appendingPathExtension(_ pathExtension: String) -> URL {
+        return URL(fileURLWithPath: path + "." + pathExtension)
     }
     public var deletingLastPathComponent: URL {
         return URL(ns.URLByDeletingLastPathComponent())
@@ -2862,7 +2874,7 @@ public struct URL: Equatable, Hashable, Codable {
         return out
     }
     public var standardizedFileURL: URL { return URL(ns.standardizedURL()) }
-    public var standardized: URL? { return URL(ns.standardizedURL()) }
+    public var standardized: URL { return URL(ns.standardizedURL()) }
     public func resolvingSymlinksInPath() -> URL { return URL(ns.resolvingSymlinksInPathURL()) }
     public var query: String? { return ns.query() }
     public var fragment: String? { return ns.fragment() }

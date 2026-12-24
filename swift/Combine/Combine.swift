@@ -11,57 +11,310 @@ public protocol Cancellable {
     func cancel()
 }
 
+/// Apple-ABI `CombineIdentifier` (1-word struct wrapping a per-instance id).
+public struct CombineIdentifier: Hashable, CustomStringConvertible {
+    @usableFromInline internal let rawValue: UInt64
+    public init() {
+        self.rawValue = _dwNextCombineIdentifier()
+    }
+    public init(_ obj: AnyObject) {
+        self.rawValue = UInt64(UInt(bitPattern: ObjectIdentifier(obj)))
+    }
+    public var description: String { return "0x\(String(rawValue, radix: 16))" }
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+    public static func == (a: CombineIdentifier, b: CombineIdentifier) -> Bool { return a.rawValue == b.rawValue }
+    public var hashValue: Int { return rawValue.hashValue }
+}
+
+private var _dwCombineIDCounter: UInt64 = 0
+private func _dwNextCombineIdentifier() -> UInt64 {
+    _dwCombineIDCounter &+= 1
+    return _dwCombineIDCounter
+}
+
+/// Apple-ABI protocol requirement for subscribers/subscriptions.
+public protocol CustomCombineIdentifierConvertible {
+    var combineIdentifier: CombineIdentifier { get }
+}
+
+extension CustomCombineIdentifierConvertible where Self: AnyObject {
+    public var combineIdentifier: CombineIdentifier { return CombineIdentifier(self) }
+}
+
 public final class AnyCancellable: Cancellable, Hashable {
     private var cancelBody: (() -> Void)?
     public init(_ cancel: @escaping () -> Void) { self.cancelBody = cancel }
     public init<C: Cancellable>(_ canceller: C) { self.cancelBody = { canceller.cancel() } }
-    public func cancel() {
+    public final func cancel() {
         cancelBody?()
         cancelBody = nil
     }
-    public func store(in set: inout Set<AnyCancellable>) { set.insert(self) }
-    public func store<C: RangeReplaceableCollection>(in collection: inout C) where C.Element == AnyCancellable {
-        collection.append(self)
-    }
-    public static func == (a: AnyCancellable, b: AnyCancellable) -> Bool { return a === b }
-    public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
+    public final func store(in set: inout Set<AnyCancellable>) { set.insert(self) }
+    public static func == (lhs: AnyCancellable, rhs: AnyCancellable) -> Bool { return lhs === rhs }
+    public final func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
     deinit { cancel() }
 }
 
-public protocol Subscription: Cancellable {
+public protocol Subscription: Cancellable, CustomCombineIdentifierConvertible {
     func request(_ demand: Subscribers.Demand)
 }
 
 public enum Subscribers {
-    public struct Demand: Equatable, Comparable, Hashable {
-        public let max: Int?
-        public init(_ value: Int) { self.max = Swift.max(0, value) }
-        fileprivate init(raw: Int?) { self.max = raw }
-        public static let unlimited = Demand(raw: nil)
-        public static let none = Demand(raw: 0)
-        public static func max(_ value: Int) -> Demand { return Demand(raw: Swift.max(0, value)) }
-        public static func + (a: Demand, b: Demand) -> Demand {
-            if a.max == nil || b.max == nil { return .unlimited }
-            return Demand(raw: a.max! + b.max!)
+    /// Apple-ABI `Subscribers.Demand`: @frozen, stores a UInt rawValue.
+    @frozen public struct Demand: Equatable, Comparable, Hashable, Codable, CustomStringConvertible {
+        @usableFromInline internal let rawValue: UInt
+        @inline(__always) @inlinable internal init(rawValue: UInt) {
+            self.rawValue = Swift.min(UInt(Int.max) + 1, rawValue)
         }
-        public static func - (a: Demand, b: Demand) -> Demand {
-            if b.max == nil { return .none }
-            if a.max == nil { return .unlimited }
-            return Demand(raw: Swift.max(0, a.max! - b.max!))
+        public init(_ value: Int) { self.rawValue = UInt(Swift.max(0, value)) }
+        public static let unlimited = Demand(rawValue: UInt(Int.max) + 1)
+        public static let none = Demand(rawValue: 0)
+        @inline(__always) @inlinable public static func max(_ value: Int) -> Demand {
+            precondition(value >= 0)
+            return Demand(rawValue: UInt(value))
         }
-        public static func < (a: Demand, b: Demand) -> Bool {
-            if a.max == nil { return false }
-            if b.max == nil { return true }
-            return a.max! < b.max!
+        public var max: Int? {
+            if self == .unlimited { return nil }
+            return Int(rawValue)
+        }
+        public var description: String {
+            if self == .unlimited { return "unlimited" }
+            return "\(rawValue)"
+        }
+        @inline(__always) @inlinable public static func + (lhs: Demand, rhs: Demand) -> Demand {
+            if lhs == .unlimited { return .unlimited }
+            if rhs == .unlimited { return .unlimited }
+            let r = Int(lhs.rawValue).addingReportingOverflow(Int(rhs.rawValue))
+            if r.overflow { return .unlimited }
+            return .max(r.partialValue)
+        }
+        @inline(__always) @inlinable public static func += (lhs: inout Demand, rhs: Demand) {
+            if lhs == .unlimited { return }
+            lhs = lhs + rhs
+        }
+        @inline(__always) @inlinable public static func + (lhs: Demand, rhs: Int) -> Demand {
+            if lhs == .unlimited { return .unlimited }
+            let r = Int(lhs.rawValue).addingReportingOverflow(rhs)
+            if r.overflow { return .unlimited }
+            return .max(r.partialValue)
+        }
+        @inline(__always) @inlinable public static func += (lhs: inout Demand, rhs: Int) { lhs = lhs + rhs }
+        public static func * (lhs: Demand, rhs: Int) -> Demand {
+            if lhs == .unlimited { return .unlimited }
+            let r = Int(lhs.rawValue).multipliedReportingOverflow(by: rhs)
+            if r.overflow { return .unlimited }
+            return .max(r.partialValue)
+        }
+        @inline(__always) @inlinable public static func *= (lhs: inout Demand, rhs: Int) { lhs = lhs * rhs }
+        @inline(__always) @inlinable public static func - (lhs: Demand, rhs: Demand) -> Demand {
+            if lhs == .unlimited { return .unlimited }
+            if rhs == .unlimited { return .none }
+            let r = Int(lhs.rawValue).subtractingReportingOverflow(Int(rhs.rawValue))
+            if r.overflow { return .max(0) }
+            return .max(r.partialValue)
+        }
+        @inline(__always) @inlinable public static func -= (lhs: inout Demand, rhs: Demand) { lhs = lhs - rhs }
+        @inline(__always) @inlinable public static func - (lhs: Demand, rhs: Int) -> Demand {
+            if lhs == .unlimited { return .unlimited }
+            let r = Int(lhs.rawValue).subtractingReportingOverflow(rhs)
+            if r.overflow { return .max(0) }
+            return .max(r.partialValue)
+        }
+        @inline(__always) @inlinable public static func -= (lhs: inout Demand, rhs: Int) {
+            if lhs == .unlimited { return }
+            lhs = lhs - rhs
+        }
+        @inline(__always) @inlinable public static func > (lhs: Demand, rhs: Int) -> Bool {
+            if lhs == .unlimited { return true }
+            return Int(lhs.rawValue) > rhs
+        }
+        @inline(__always) @inlinable public static func >= (lhs: Demand, rhs: Int) -> Bool {
+            if lhs == .unlimited { return true }
+            return Int(lhs.rawValue) >= rhs
+        }
+        @inline(__always) @inlinable public static func > (lhs: Int, rhs: Demand) -> Bool {
+            if rhs == .unlimited { return false }
+            return lhs > Int(rhs.rawValue)
+        }
+        @inline(__always) @inlinable public static func >= (lhs: Int, rhs: Demand) -> Bool {
+            if rhs == .unlimited { return false }
+            return lhs >= Int(rhs.rawValue)
+        }
+        @inline(__always) @inlinable public static func < (lhs: Demand, rhs: Int) -> Bool {
+            if lhs == .unlimited { return false }
+            return Int(lhs.rawValue) < rhs
+        }
+        @inline(__always) @inlinable public static func < (lhs: Int, rhs: Demand) -> Bool {
+            if rhs == .unlimited { return true }
+            return lhs < Int(rhs.rawValue)
+        }
+        @inline(__always) @inlinable public static func <= (lhs: Demand, rhs: Int) -> Bool {
+            if lhs == .unlimited { return false }
+            return Int(lhs.rawValue) <= rhs
+        }
+        @inline(__always) @inlinable public static func <= (lhs: Int, rhs: Demand) -> Bool {
+            if rhs == .unlimited { return true }
+            return lhs <= Int(rhs.rawValue)
+        }
+        @inline(__always) @inlinable public static func < (lhs: Demand, rhs: Demand) -> Bool {
+            if lhs == .unlimited { return false }
+            if rhs == .unlimited { return true }
+            return lhs.rawValue < rhs.rawValue
+        }
+        @inline(__always) @inlinable public static func <= (lhs: Demand, rhs: Demand) -> Bool {
+            if lhs == .unlimited { return rhs == .unlimited }
+            if rhs == .unlimited { return true }
+            return lhs.rawValue <= rhs.rawValue
+        }
+        @inline(__always) @inlinable public static func >= (lhs: Demand, rhs: Demand) -> Bool {
+            if lhs == .unlimited { return true }
+            if rhs == .unlimited { return false }
+            return lhs.rawValue >= rhs.rawValue
+        }
+        @inline(__always) @inlinable public static func > (lhs: Demand, rhs: Demand) -> Bool {
+            if lhs == .unlimited { return rhs != .unlimited }
+            if rhs == .unlimited { return false }
+            return lhs.rawValue > rhs.rawValue
+        }
+        @inline(__always) @inlinable public static func == (lhs: Demand, rhs: Int) -> Bool {
+            if lhs == .unlimited { return false }
+            return Int(lhs.rawValue) == rhs
+        }
+        @inline(__always) @inlinable public static func != (lhs: Demand, rhs: Int) -> Bool { return !(lhs == rhs) }
+        @inline(__always) @inlinable public static func == (lhs: Int, rhs: Demand) -> Bool {
+            if rhs == .unlimited { return false }
+            return rhs.rawValue == UInt(lhs)
+        }
+        @inline(__always) @inlinable public static func != (lhs: Int, rhs: Demand) -> Bool { return !(lhs == rhs) }
+        public static func == (a: Demand, b: Demand) -> Bool { return a.rawValue == b.rawValue }
+        public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+        public var hashValue: Int { return rawValue.hashValue }
+        public init(from decoder: Decoder) throws {
+            let v = try decoder.singleValueContainer().decode(UInt.self)
+            self.init(rawValue: v)
+        }
+        public func encode(to encoder: Encoder) throws {
+            var c = encoder.singleValueContainer()
+            try c.encode(rawValue)
         }
     }
-    public enum Completion<Failure: Error> {
+    @frozen public enum Completion<Failure: Error> {
         case finished
         case failure(Failure)
     }
+
+    /// Apple-ABI `Subscribers.Sink` (final class, CustomStringConvertible...).
+    public final class Sink<Input, Failure: Error>: Subscriber, Cancellable, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible {
+        private let _receiveValue: (Input) -> Void
+        private let _receiveCompletion: (Subscribers.Completion<Failure>) -> Void
+        public final var receiveValue: (Input) -> Void { return _receiveValue }
+        public final var receiveCompletion: (Subscribers.Completion<Failure>) -> Void { return _receiveCompletion }
+        private var subscription: Subscription?
+        public init(receiveCompletion: @escaping (Subscribers.Completion<Failure>) -> Void, receiveValue: @escaping (Input) -> Void) {
+            self._receiveCompletion = receiveCompletion
+            self._receiveValue = receiveValue
+        }
+        public final func receive(subscription: Subscription) {
+            self.subscription = subscription
+            subscription.request(.unlimited)
+        }
+        public final func receive(_ value: Input) -> Subscribers.Demand {
+            _receiveValue(value)
+            return .none
+        }
+        public final func receive(completion: Subscribers.Completion<Failure>) {
+            subscription = nil
+            _receiveCompletion(completion)
+        }
+        public final func cancel() {
+            subscription?.cancel()
+            subscription = nil
+        }
+        public func store(in set: inout Set<AnyCancellable>) {
+            set.insert(AnyCancellable(self))
+        }
+        public final var description: String { return "Sink" }
+        public final var customMirror: Mirror { return Mirror(self, children: EmptyCollection<(label: String?, value: Any)>()) }
+        public final var playgroundDescription: Any { return description }
+    }
+
+    /// Apple-ABI `Subscribers.Assign` (final class).
+    public final class Assign<Root, Input>: Subscriber, Cancellable, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible {
+        public typealias Failure = Never
+        private let _object: Root?
+        private let _keyPath: ReferenceWritableKeyPath<Root, Input>
+        public final var object: Root? { return _object }
+        public final let keyPath: ReferenceWritableKeyPath<Root, Input>
+        private var subscription: Subscription?
+        public init(object: Root, keyPath: ReferenceWritableKeyPath<Root, Input>) {
+            self._object = object
+            self._keyPath = keyPath
+            self.keyPath = keyPath
+        }
+        public final func receive(subscription: Subscription) {
+            self.subscription = subscription
+            subscription.request(.unlimited)
+        }
+        public final func receive(_ value: Input) -> Subscribers.Demand {
+            if let o = _object { o[keyPath: _keyPath] = value }
+            return .none
+        }
+        public final func receive(completion: Subscribers.Completion<Never>) {
+            subscription = nil
+        }
+        public final func cancel() {
+            subscription?.cancel()
+            subscription = nil
+        }
+        public func store(in set: inout Set<AnyCancellable>) {
+            set.insert(AnyCancellable(self))
+        }
+        public final var description: String { return "Assign" }
+        public final var customMirror: Mirror { return Mirror(self, children: EmptyCollection<(label: String?, value: Any)>()) }
+        public final var playgroundDescription: Any { return description }
+    }
 }
 
-public protocol Subscriber: AnyObject {
+extension Subscribers.Completion: Equatable where Failure: Equatable {
+    public static func == (a: Subscribers.Completion<Failure>, b: Subscribers.Completion<Failure>) -> Bool {
+        switch (a, b) {
+        case (.finished, .finished): return true
+        case (.failure(let x), .failure(let y)): return x == y
+        default: return false
+        }
+    }
+}
+extension Subscribers.Completion: Hashable where Failure: Hashable {
+    public func hash(into hasher: inout Hasher) {
+        switch self {
+        case .finished: hasher.combine(0)
+        case .failure(let e): hasher.combine(1); hasher.combine(e)
+        }
+    }
+    public var hashValue: Int { var h = Hasher(); hash(into: &h); return h.finalize() }
+}
+extension Subscribers.Completion: Encodable where Failure: Encodable {
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        switch self {
+        case .finished: try c.encode(true)
+        case .failure(let e): try c.encode(e)
+        }
+    }
+}
+extension Subscribers.Completion: Decodable where Failure: Decodable {
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if let b = try? c.decode(Bool.self), b { self = .finished }
+        else { self = .failure(try c.decode(Failure.self)) }
+    }
+}
+
+extension Subscriber where Input == () {
+    public func receive() -> Subscribers.Demand { return receive(()) }
+}
+
+public protocol Subscriber<Input, Failure>: CustomCombineIdentifierConvertible {
     associatedtype Input
     associatedtype Failure: Error
     func receive(subscription: Subscription)
@@ -69,13 +322,14 @@ public protocol Subscriber: AnyObject {
     func receive(completion: Subscribers.Completion<Failure>)
 }
 
-public protocol Publisher {
+public protocol Publisher<Output, Failure> {
     associatedtype Output
     associatedtype Failure: Error
     func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure
 }
 
 public final class AnySubscriber<Input, Failure: Error>: Subscriber {
+    public let combineIdentifier = CombineIdentifier()
     private let receiveSubscriptionBody: (Subscription) -> Void
     private let receiveValueBody: (Input) -> Subscribers.Demand
     private let receiveCompletionBody: (Subscribers.Completion<Failure>) -> Void
@@ -146,9 +400,14 @@ final class _SinkBox {
     var finished = false
 }
 
-public protocol Subject: AnyObject, Publisher {
+public protocol Subject<Output, Failure>: AnyObject, Publisher {
     func send(_ value: Output)
     func send(completion: Subscribers.Completion<Failure>)
+    func send(subscription: Subscription)
+}
+
+extension Subject where Output == () {
+    public func send() { send(()) }
 }
 
 public final class PassthroughSubject<Output, Failure: Error>: Subject {
@@ -171,6 +430,9 @@ public final class PassthroughSubject<Output, Failure: Error>: Subject {
         let snapshot = subscribers
         subscribers = []
         for s in snapshot { s.receive(completion: completion) }
+    }
+    public final func send(subscription: Subscription) {
+        subscription.request(.unlimited)
     }
     public func subscriberCount() -> Int { return subscribers.count }
 }
@@ -202,6 +464,9 @@ public final class CurrentValueSubject<Output, Failure: Error>: Subject {
         let snapshot = subscribers
         subscribers = []
         for s in snapshot { s.receive(completion: completion) }
+    }
+    public final func send(subscription: Subscription) {
+        subscription.request(.unlimited)
     }
 }
 
@@ -554,7 +819,7 @@ public struct Published<Value> {
         init(_ v: Value) { value = v }
     }
     private let box: Box
-    public init(wrappedValue: Value) { box = Box(wrappedValue) }
+    @_alwaysEmitIntoClient public init(wrappedValue: Value) { self.init(initialValue: wrappedValue) }
     public init(initialValue: Value) { box = Box(initialValue) }
     public var wrappedValue: Value {
         get { return box.value }
@@ -589,7 +854,7 @@ public extension Sequence {
     var publisher: SequencePublisher<Element> { return SequencePublisher(self) }
 }
 public extension Collection {
-    var publisher: SequencePublisher<Element> { return SequencePublisher(self) }
+    var publisher: Publishers.Sequence<Self, Never> { return Publishers.Sequence(sequence: self) }
 }
 
 // Apple ABI: sink(receiveValue:) lives in a Failure == Never constrained extension.

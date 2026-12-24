@@ -1,21 +1,1883 @@
 {
+ "AppKit": {
+  "NSAlert": [
+   "@MainActor class NSAlert",
+   "class NSAlert"
+  ],
+  "NSAlert.alertStyle": [
+   "var alertStyle: NSAlert.Style",
+   "var alertStyle: Int"
+  ],
+  "NSAlert.beginSheetModal(for:completionHandler:)": [
+   "func beginSheetModal(sheetWindow: NSWindow, completionHandler handler: ((NSApplication.ModalResponse) -> Void)?)",
+   "func beginSheetModal(window: NSWindow?, completionHandler handler: ((Int) -> Void)?)"
+  ],
+  "NSAlert.buttons": [
+   "var buttons: [NSButton]",
+   "var buttons: [String]"
+  ],
+  "NSAlert.runModal()": [
+   "func runModal() -> NSApplication.ModalResponse",
+   "func runModal() -> Int"
+  ],
+  "NSApplication.delegate": [
+   "weak var delegate: (any NSApplicationDelegate)?",
+   "var delegate: AnyObject?"
+  ],
+  "NSApplication.hide(_:)": [
+   "func hide(sender: Any?)",
+   "func hide(sender: AnyObject?)"
+  ],
+  "NSApplication.keyWindow": [
+   "weak var keyWindow: NSWindow?",
+   "var keyWindow: NSWindow?"
+  ],
+  "NSApplication.mainWindow": [
+   "weak var mainWindow: NSWindow?",
+   "var mainWindow: NSWindow?"
+  ],
+  "NSApplication.orderFrontStandardAboutPanel(_:)": [
+   "func orderFrontStandardAboutPanel(sender: Any?)",
+   "func orderFrontStandardAboutPanel(sender: AnyObject?)"
+  ],
+  "NSApplication.sendAction(_:to:from:)": [
+   "func sendAction(action: Selector, to target: Any?, from sender: Any?) -> Bool",
+   "@discardableResult func sendAction(action: String?, to target: AnyObject?, from sender: AnyObject?) -> Bool"
+  ],
+  "NSApplication.sendEvent(_:)": [
+   "func sendEvent(event: NSEvent)",
+   "func sendEvent(e: NSEvent)"
+  ],
+  "NSApplication.setActivationPolicy(_:)": [
+   "func setActivationPolicy(activationPolicy: NSApplication.ActivationPolicy) -> Bool",
+   "func setActivationPolicy(p: Int) -> Int32"
+  ],
+  "NSApplication.terminate(_:)": [
+   "func terminate(sender: Any?)",
+   "func terminate(sender: AnyObject?)"
+  ],
+  "NSApplication.unhide(_:)": [
+   "func unhide(sender: Any?)",
+   "func unhide(sender: AnyObject?)"
+  ],
+  "NSApplicationDelegate": [
+   "protocol NSApplicationDelegate : NSObjectProtocol",
+   "protocol NSApplicationDelegate : AnyObject"
+  ],
+  "NSApplicationDelegate.applicationDidBecomeActive(_:)": [
+   "@MainActor optional func applicationDidBecomeActive(notification: Notification)",
+   "func applicationDidBecomeActive(notification: NSNotification)"
+  ],
+  "NSApplicationDelegate.applicationDidFinishLaunching(_:)": [
+   "@MainActor optional func applicationDidFinishLaunching(notification: Notification)",
+   "func applicationDidFinishLaunching(notification: NSNotification)"
+  ],
+  "NSApplicationDelegate.applicationDidHide(_:)": [
+   "@MainActor optional func applicationDidHide(notification: Notification)",
+   "func applicationDidHide(notification: NSNotification)"
+  ],
+  "NSApplicationDelegate.applicationDidResignActive(_:)": [
+   "@MainActor optional func applicationDidResignActive(notification: Notification)",
+   "func applicationDidResignActive(notification: NSNotification)"
+  ],
+  "NSApplicationDelegate.applicationShouldTerminate(_:)": [
+   "@MainActor optional func applicationShouldTerminate(sender: NSApplication) -> NSApplication.TerminateReply",
+   "func applicationShouldTerminate(sender: NSApplication) -> Int"
+  ],
+  "NSApplicationDelegate.applicationShouldTerminateAfterLastWindowClosed(_:)": [
+   "@MainActor optional func applicationShouldTerminateAfterLastWindowClosed(sender: NSApplication) -> Bool",
+   "func applicationShouldTerminateAfterLastWindowClosed(sender: NSApplication) -> Bool"
+  ],
+  "NSApplicationDelegate.applicationWillFinishLaunching(_:)": [
+   "@MainActor optional func applicationWillFinishLaunching(notification: Notification)",
+   "func applicationWillFinishLaunching(notification: NSNotification)"
+  ],
+  "NSApplicationDelegate.applicationWillHide(_:)": [
+   "@MainActor optional func applicationWillHide(notification: Notification)",
+   "func applicationWillHide(notification: NSNotification)"
+  ],
+  "NSApplicationDelegate.applicationWillTerminate(_:)": [
+   "@MainActor optional func applicationWillTerminate(notification: Notification)",
+   "func applicationWillTerminate(notification: NSNotification)"
+  ],
+  "NSBezierPath.appendOval(in:)": [
+   "func appendOval(rect: NSRect)",
+   "func appendOval(r: CGRect)"
+  ],
+  "NSBezierPath.appendRect(_:)": [
+   "func appendRect(rect: NSRect)",
+   "func appendRect(r: CGRect)"
+  ],
+  "NSBezierPath.appendRoundedRect(_:xRadius:yRadius:)": [
+   "func appendRoundedRect(rect: NSRect, xRadius: CGFloat, yRadius: CGFloat)",
+   "func appendRoundedRect(r: CGRect, xRadius: CGFloat, yRadius: CGFloat)"
+  ],
+  "NSBezierPath.currentPoint": [
+   "var currentPoint: NSPoint",
+   "var currentPoint: CGPoint"
+  ],
+  "NSBezierPath.curve(to:controlPoint1:controlPoint2:)": [
+   "func curve(endPoint: NSPoint, controlPoint1: NSPoint, controlPoint2: NSPoint)",
+   "func curve(p: CGPoint, controlPoint1 c1: CGPoint, controlPoint2 c2: CGPoint)"
+  ],
+  "NSBezierPath.line(to:)": [
+   "func line(point: NSPoint)",
+   "func line(p: CGPoint)"
+  ],
+  "NSBezierPath.move(to:)": [
+   "func move(point: NSPoint)",
+   "func move(p: CGPoint)"
+  ],
+  "NSBitmapImageRep.bitmapData": [
+   "var bitmapData: UnsafeMutablePointer<UInt8>?",
+   "var bitmapData: Data"
+  ],
+  "NSBitmapImageRep.init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:)": [
+   "init?(planes: UnsafeMutablePointer<UnsafeMutablePointer<UInt8>?>?, pixelsWide width: Int, pixelsHigh height: Int, bitsPerSample bps: Int, samplesPerPixel spp: Int, hasAlpha alpha: Bool, isPlanar: Bool, colorSpaceName: NSColorSpaceName, bytesPerRow rBytes: Int, bitsPerPixel pBits: Int)",
+   "init(planes: [UnsafeMutablePointer<UInt8>?]?, pixelsWide width: Int, pixelsHigh height: Int, bitsPerSample bps: Int, samplesPerPixel spp: Int, hasAlpha: Bool, isPlanar: Bool, colorSpaceName: String, bytesPerRow rowBytes: Int, bitsPerPixel bpp: Int)"
+  ],
+  "NSBitmapImageRep.representation(using:properties:)": [
+   "func representation(storageType: NSBitmapImageRep.FileType, properties: [NSBitmapImageRep.PropertyKey : Any]) -> Data?",
+   "func representation(storageType: Int, properties: [String : Any]) -> Data?"
+  ],
+  "NSBitmapImageRep.setProperty(_:withValue:)": [
+   "func setProperty(property: NSBitmapImageRep.PropertyKey, withValue value: Any?)",
+   "func setProperty(property: Int, withValue value: Any?) -> Bool"
+  ],
+  "NSButton.bezelStyle": [
+   "var bezelStyle: NSButton.BezelStyle",
+   "var bezelStyle: Int"
+  ],
+  "NSButton.imagePosition": [
+   "var imagePosition: NSControl.ImagePosition",
+   "var imagePosition: Int"
+  ],
+  "NSButton.setButtonType(_:)": [
+   "func setButtonType(type: NSButton.ButtonType)",
+   "func setButtonType(t: String)"
+  ],
+  "NSButton.state": [
+   "var state: NSControl.StateValue",
+   "var state: Int"
+  ],
+  "NSCollectionView": [
+   "@MainActor class NSCollectionView",
+   "class NSCollectionView"
+  ],
+  "NSCollectionView.backgroundColors": [
+   "var backgroundColors: [NSColor]!",
+   "var backgroundColors: [NSColor]?"
+  ],
+  "NSCollectionView.collectionViewLayout": [
+   "var collectionViewLayout: NSCollectionViewLayout?",
+   "var collectionViewLayout: AnyObject?"
+  ],
+  "NSCollectionView.dataSource": [
+   "weak var dataSource: (any NSCollectionViewDataSource)?",
+   "weak var dataSource: AnyObject?"
+  ],
+  "NSCollectionView.delegate": [
+   "weak var delegate: (any NSCollectionViewDelegate)?",
+   "weak var delegate: AnyObject?"
+  ],
+  "NSCollectionView.register(_:forItemWithIdentifier:)": [
+   "func register(nib: NSNib?, forItemWithIdentifier identifier: NSUserInterfaceItemIdentifier)",
+   "func register(itemClass: AnyClass?, forItemWithIdentifier identifier: String)"
+  ],
+  "NSCollectionView.selectItems(at:scrollPosition:)": [
+   "func selectItems(indexPaths: Set<IndexPath>, scrollPosition: NSCollectionView.ScrollPosition)",
+   "func selectItems(indexPaths: Set<IndexPath>, scrollPosition: Int)"
+  ],
+  "NSCollectionViewDataSource": [
+   "protocol NSCollectionViewDataSource : NSObjectProtocol",
+   "protocol NSCollectionViewDataSource : AnyObject"
+  ],
+  "NSCollectionViewDataSource.collectionView(_:itemForRepresentedObjectAt:)": [
+   "@MainActor func collectionView(collectionView: NSCollectionView, itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem",
+   "func collectionView(collectionView: NSCollectionView, itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem"
+  ],
+  "NSCollectionViewDataSource.collectionView(_:numberOfItemsInSection:)": [
+   "@MainActor func collectionView(collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int",
+   "func collectionView(collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int"
+  ],
+  "NSCollectionViewDataSource.collectionView(_:viewForSupplementaryElementOfKind:at:)": [
+   "@MainActor optional func collectionView(collectionView: NSCollectionView, viewForSupplementaryElementOfKind kind: NSCollectionView.SupplementaryElementKind, at indexPath: IndexPath) -> NSView",
+   "func collectionView(collectionView: NSCollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> NSView"
+  ],
+  "NSCollectionViewDataSource.numberOfSections(in:)": [
+   "@MainActor optional func numberOfSections(collectionView: NSCollectionView) -> Int",
+   "func numberOfSections(collectionView: NSCollectionView) -> Int"
+  ],
+  "NSCollectionViewDelegate": [
+   "protocol NSCollectionViewDelegate : NSObjectProtocol",
+   "protocol NSCollectionViewDelegate : AnyObject"
+  ],
+  "NSCollectionViewDelegate.collectionView(_:didDeselectItemsAt:)": [
+   "@MainActor optional func collectionView(collectionView: NSCollectionView, didDeselectItemsAt indexPaths: Set<IndexPath>)",
+   "func collectionView(collectionView: NSCollectionView, didDeselectItemsAt indexPaths: Set<IndexPath>)"
+  ],
+  "NSCollectionViewDelegate.collectionView(_:didSelectItemsAt:)": [
+   "@MainActor optional func collectionView(collectionView: NSCollectionView, didSelectItemsAt indexPaths: Set<IndexPath>)",
+   "func collectionView(collectionView: NSCollectionView, didSelectItemsAt indexPaths: Set<IndexPath>)"
+  ],
+  "NSCollectionViewItem.imageView": [
+   "@IBOutlet weak var imageView: NSImageView?",
+   "var imageView: NSImageView?"
+  ],
+  "NSCollectionViewItem.textField": [
+   "@IBOutlet weak var textField: NSTextField?",
+   "var textField: NSTextField?"
+  ],
+  "NSColor.black": [
+   "class var black: NSColor",
+   "static var black: NSColor"
+  ],
+  "NSColor.blended(withFraction:of:)": [
+   "func blended(fraction: CGFloat, of color: NSColor) -> NSColor?",
+   "func blended(fraction: CGFloat, of color: NSColor) -> NSColor"
+  ],
+  "NSColor.blue": [
+   "class var blue: NSColor",
+   "static var blue: NSColor"
+  ],
+  "NSColor.brown": [
+   "class var brown: NSColor",
+   "static var brown: NSColor"
+  ],
+  "NSColor.clear": [
+   "class var clear: NSColor",
+   "static var clear: NSColor"
+  ],
+  "NSColor.colorSpaceName": [
+   "var colorSpaceName: NSColorSpaceName",
+   "var colorSpaceName: String"
+  ],
+  "NSColor.controlAccentColor": [
+   "class var controlAccentColor: NSColor",
+   "static var controlAccentColor: NSColor"
+  ],
+  "NSColor.controlBackgroundColor": [
+   "class var controlBackgroundColor: NSColor",
+   "static var controlBackgroundColor: NSColor"
+  ],
+  "NSColor.darkGray": [
+   "class var darkGray: NSColor",
+   "static var darkGray: NSColor"
+  ],
+  "NSColor.getHue(_:saturation:brightness:alpha:)": [
+   "func getHue(hue: UnsafeMutablePointer<CGFloat>?, saturation: UnsafeMutablePointer<CGFloat>?, brightness: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?)",
+   "func getHue(h: UnsafeMutablePointer<CGFloat>?, saturation s: UnsafeMutablePointer<CGFloat>?, brightness v: UnsafeMutablePointer<CGFloat>?, alpha a: UnsafeMutablePointer<CGFloat>?)"
+  ],
+  "NSColor.getRed(_:green:blue:alpha:)": [
+   "func getRed(red: UnsafeMutablePointer<CGFloat>?, green: UnsafeMutablePointer<CGFloat>?, blue: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?)",
+   "func getRed(r: UnsafeMutablePointer<CGFloat>?, green g: UnsafeMutablePointer<CGFloat>?, blue b: UnsafeMutablePointer<CGFloat>?, alpha a: UnsafeMutablePointer<CGFloat>?) -> Bool"
+  ],
+  "NSColor.gray": [
+   "class var gray: NSColor",
+   "static var gray: NSColor"
+  ],
+  "NSColor.green": [
+   "class var green: NSColor",
+   "static var green: NSColor"
+  ],
+  "NSColor.highlight(withLevel:)": [
+   "func highlight(val: CGFloat) -> NSColor?",
+   "func highlight(val: CGFloat) -> NSColor"
+  ],
+  "NSColor.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSColor.labelColor": [
+   "class var labelColor: NSColor",
+   "static var labelColor: NSColor"
+  ],
+  "NSColor.lightGray": [
+   "class var lightGray: NSColor",
+   "static var lightGray: NSColor"
+  ],
+  "NSColor.orange": [
+   "class var orange: NSColor",
+   "static var orange: NSColor"
+  ],
+  "NSColor.purple": [
+   "class var purple: NSColor",
+   "static var purple: NSColor"
+  ],
+  "NSColor.quaternaryLabelColor": [
+   "class var quaternaryLabelColor: NSColor",
+   "static var quaternaryLabelColor: NSColor"
+  ],
+  "NSColor.red": [
+   "class var red: NSColor",
+   "static var red: NSColor"
+  ],
+  "NSColor.secondaryLabelColor": [
+   "class var secondaryLabelColor: NSColor",
+   "static var secondaryLabelColor: NSColor"
+  ],
+  "NSColor.selectedContentBackgroundColor": [
+   "class var selectedContentBackgroundColor: NSColor",
+   "static var selectedContentBackgroundColor: NSColor"
+  ],
+  "NSColor.selectedTextBackgroundColor": [
+   "class var selectedTextBackgroundColor: NSColor",
+   "static var selectedTextBackgroundColor: NSColor"
+  ],
+  "NSColor.selectedTextColor": [
+   "class var selectedTextColor: NSColor",
+   "static var selectedTextColor: NSColor"
+  ],
+  "NSColor.separatorColor": [
+   "class var separatorColor: NSColor",
+   "static var separatorColor: NSColor"
+  ],
+  "NSColor.shadow(withLevel:)": [
+   "func shadow(val: CGFloat) -> NSColor?",
+   "func shadow(val: CGFloat) -> NSColor"
+  ],
+  "NSColor.systemBlue": [
+   "class var systemBlue: NSColor",
+   "static var systemBlue: NSColor"
+  ],
+  "NSColor.systemBrown": [
+   "class var systemBrown: NSColor",
+   "static var systemBrown: NSColor"
+  ],
+  "NSColor.systemCyan": [
+   "class var systemCyan: NSColor",
+   "static var systemCyan: NSColor"
+  ],
+  "NSColor.systemGreen": [
+   "class var systemGreen: NSColor",
+   "static var systemGreen: NSColor"
+  ],
+  "NSColor.systemIndigo": [
+   "class var systemIndigo: NSColor",
+   "static var systemIndigo: NSColor"
+  ],
+  "NSColor.systemMint": [
+   "class var systemMint: NSColor",
+   "static var systemMint: NSColor"
+  ],
+  "NSColor.systemOrange": [
+   "class var systemOrange: NSColor",
+   "static var systemOrange: NSColor"
+  ],
+  "NSColor.systemPink": [
+   "class var systemPink: NSColor",
+   "static var systemPink: NSColor"
+  ],
+  "NSColor.systemPurple": [
+   "class var systemPurple: NSColor",
+   "static var systemPurple: NSColor"
+  ],
+  "NSColor.systemRed": [
+   "class var systemRed: NSColor",
+   "static var systemRed: NSColor"
+  ],
+  "NSColor.systemTeal": [
+   "class var systemTeal: NSColor",
+   "static var systemTeal: NSColor"
+  ],
+  "NSColor.systemYellow": [
+   "class var systemYellow: NSColor",
+   "static var systemYellow: NSColor"
+  ],
+  "NSColor.tertiaryLabelColor": [
+   "class var tertiaryLabelColor: NSColor",
+   "static var tertiaryLabelColor: NSColor"
+  ],
+  "NSColor.textBackgroundColor": [
+   "class var textBackgroundColor: NSColor",
+   "static var textBackgroundColor: NSColor"
+  ],
+  "NSColor.white": [
+   "class var white: NSColor",
+   "static var white: NSColor"
+  ],
+  "NSColor.windowBackgroundColor": [
+   "class var windowBackgroundColor: NSColor",
+   "static var windowBackgroundColor: NSColor"
+  ],
+  "NSColor.withAlphaComponent(_:)": [
+   "func withAlphaComponent(alpha: CGFloat) -> NSColor",
+   "func withAlphaComponent(a: CGFloat) -> NSColor"
+  ],
+  "NSColor.yellow": [
+   "class var yellow: NSColor",
+   "static var yellow: NSColor"
+  ],
+  "NSControl.action": [
+   "var action: Selector?",
+   "var action: String?"
+  ],
+  "NSControl.alignment": [
+   "var alignment: NSTextAlignment",
+   "var alignment: Int"
+  ],
+  "NSControl.mouseDown(with:)": [
+   "func mouseDown(event: NSEvent)",
+   "override func mouseDown(event: NSEvent)"
+  ],
+  "NSControl.performClick(_:)": [
+   "func performClick(sender: Any?)",
+   "func performClick(sender: AnyObject?)"
+  ],
+  "NSControl.sendAction(_:to:)": [
+   "func sendAction(action: Selector?, to target: Any?) -> Bool",
+   "func sendAction(action: String?, to target: AnyObject?) -> Bool"
+  ],
+  "NSControl.target": [
+   "weak var target: AnyObject?",
+   "var target: AnyObject?"
+  ],
+  "NSCursor.arrow": [
+   "class var arrow: NSCursor",
+   "static var arrow: NSCursor"
+  ],
+  "NSCursor.closedHand": [
+   "class var closedHand: NSCursor",
+   "static var closedHand: NSCursor"
+  ],
+  "NSCursor.crosshair": [
+   "class var crosshair: NSCursor",
+   "static var crosshair: NSCursor"
+  ],
+  "NSCursor.hide()": [
+   "class func hide()",
+   "static func hide()"
+  ],
+  "NSCursor.hotSpot": [
+   "var hotSpot: NSPoint",
+   "let hotSpot: CGPoint"
+  ],
+  "NSCursor.iBeam": [
+   "class var iBeam: NSCursor",
+   "static var iBeam: NSCursor"
+  ],
+  "NSCursor.openHand": [
+   "class var openHand: NSCursor",
+   "static var openHand: NSCursor"
+  ],
+  "NSCursor.pointingHand": [
+   "class var pointingHand: NSCursor",
+   "static var pointingHand: NSCursor"
+  ],
+  "NSCursor.pop()": [
+   "func pop()",
+   "class func pop()"
+  ],
+  "NSCursor.resizeLeftRight": [
+   "class var resizeLeftRight: NSCursor",
+   "static var resizeLeftRight: NSCursor"
+  ],
+  "NSCursor.resizeUpDown": [
+   "class var resizeUpDown: NSCursor",
+   "static var resizeUpDown: NSCursor"
+  ],
+  "NSCursor.setHiddenUntilMouseMoves(_:)": [
+   "class func setHiddenUntilMouseMoves(flag: Bool)",
+   "static func setHiddenUntilMouseMoves(flag: Bool)"
+  ],
+  "NSCursor.unhide()": [
+   "class func unhide()",
+   "static func unhide()"
+  ],
+  "NSDocument": [
+   "@MainActor class NSDocument",
+   "class NSDocument"
+  ],
+  "NSDocument.addWindowController(_:)": [
+   "func addWindowController(windowController: NSWindowController)",
+   "func addWindowController(wc: NSWindowController)"
+  ],
+  "NSDocument.displayName": [
+   "var displayName: String!",
+   "var displayName: String"
+  ],
+  "NSDocument.fileModificationDate": [
+   "nonisolated var fileModificationDate: Date?",
+   "var fileModificationDate: Date?"
+  ],
+  "NSDocument.fileType": [
+   "nonisolated var fileType: String?",
+   "var fileType: String?"
+  ],
+  "NSDocument.fileURL": [
+   "nonisolated var fileURL: URL?",
+   "var fileURL: URL?"
+  ],
+  "NSDocument.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSDocument.read(from:ofType:)": [
+   "nonisolated func read(data: Data, ofType typeName: String) throws",
+   "func read(url: URL, ofType typeName: String) throws"
+  ],
+  "NSDocument.removeWindowController(_:)": [
+   "func removeWindowController(windowController: NSWindowController)",
+   "func removeWindowController(wc: NSWindowController)"
+  ],
+  "NSDocument.undoManager": [
+   "var undoManager: UndoManager?",
+   "var undoManager: NSUndoManager"
+  ],
+  "NSDocument.updateChangeCount(_:)": [
+   "func updateChangeCount(change: NSDocument.ChangeType)",
+   "func updateChangeCount(change: Int)"
+  ],
+  "NSDocument.write(to:ofType:)": [
+   "nonisolated func write(url: URL, ofType typeName: String) throws",
+   "func write(url: URL, ofType typeName: String) throws"
+  ],
+  "NSDocumentController": [
+   "@MainActor class NSDocumentController",
+   "class NSDocumentController"
+  ],
+  "NSDocumentController.addDocument(_:)": [
+   "func addDocument(document: NSDocument)",
+   "func addDocument(d: NSDocument)"
+  ],
+  "NSDocumentController.clearRecentDocuments(_:)": [
+   "@IBAction func clearRecentDocuments(sender: Any?)",
+   "func clearRecentDocuments(sender: AnyObject?)"
+  ],
+  "NSDocumentController.document(for:)": [
+   "func document(window: NSWindow) -> NSDocument?",
+   "func document(url: URL) -> NSDocument?"
+  ],
+  "NSDocumentController.newDocument(_:)": [
+   "@IBAction func newDocument(sender: Any?)",
+   "func newDocument(sender: AnyObject?) -> NSDocument?"
+  ],
+  "NSDocumentController.openDocument(_:)": [
+   "@IBAction func openDocument(sender: Any?)",
+   "func openDocument(sender: AnyObject?)"
+  ],
+  "NSDocumentController.removeDocument(_:)": [
+   "func removeDocument(document: NSDocument)",
+   "func removeDocument(d: NSDocument)"
+  ],
+  "NSDraggingDestination": [
+   "protocol NSDraggingDestination : NSObjectProtocol",
+   "protocol NSDraggingDestination : AnyObject"
+  ],
+  "NSDraggingDestination.concludeDragOperation(_:)": [
+   "@MainActor optional func concludeDragOperation(sender: (any NSDraggingInfo)?)",
+   "func concludeDragOperation(sender: NSDraggingInfo?)"
+  ],
+  "NSDraggingDestination.draggingEnded(_:)": [
+   "@MainActor optional func draggingEnded(sender: any NSDraggingInfo)",
+   "func draggingEnded(sender: NSDraggingInfo)"
+  ],
+  "NSDraggingDestination.draggingEntered(_:)": [
+   "@MainActor optional func draggingEntered(sender: any NSDraggingInfo) -> NSDragOperation",
+   "func draggingEntered(sender: NSDraggingInfo) -> Int"
+  ],
+  "NSDraggingDestination.draggingExited(_:)": [
+   "@MainActor optional func draggingExited(sender: (any NSDraggingInfo)?)",
+   "func draggingExited(sender: NSDraggingInfo?)"
+  ],
+  "NSDraggingDestination.draggingUpdated(_:)": [
+   "@MainActor optional func draggingUpdated(sender: any NSDraggingInfo) -> NSDragOperation",
+   "func draggingUpdated(sender: NSDraggingInfo) -> Int"
+  ],
+  "NSDraggingDestination.performDragOperation(_:)": [
+   "@MainActor optional func performDragOperation(sender: any NSDraggingInfo) -> Bool",
+   "func performDragOperation(sender: NSDraggingInfo) -> Bool"
+  ],
+  "NSDraggingDestination.prepareForDragOperation(_:)": [
+   "@MainActor optional func prepareForDragOperation(sender: any NSDraggingInfo) -> Bool",
+   "func prepareForDragOperation(sender: NSDraggingInfo) -> Bool"
+  ],
+  "NSDraggingInfo": [
+   "protocol NSDraggingInfo : NSObjectProtocol",
+   "class NSDraggingInfo"
+  ],
+  "NSDraggingInfo.animatesToDestination": [
+   "@MainActor var animatesToDestination: Bool",
+   "var animatesToDestination: Bool"
+  ],
+  "NSDraggingInfo.draggingFormation": [
+   "@MainActor var draggingFormation: NSDraggingFormation",
+   "var draggingFormation: Int"
+  ],
+  "NSDraggingInfo.draggingLocation": [
+   "@MainActor var draggingLocation: NSPoint",
+   "let draggingLocation: CGPoint"
+  ],
+  "NSDraggingInfo.draggingPasteboard": [
+   "@MainActor var draggingPasteboard: NSPasteboard",
+   "let draggingPasteboard: NSPasteboard"
+  ],
+  "NSDraggingInfo.draggingSequenceNumber": [
+   "@MainActor var draggingSequenceNumber: Int",
+   "let draggingSequenceNumber: Int"
+  ],
+  "NSDraggingInfo.draggingSource": [
+   "@MainActor var draggingSource: Any?",
+   "weak var draggingSource: AnyObject?"
+  ],
+  "NSDraggingInfo.draggingSourceOperationMask": [
+   "@MainActor var draggingSourceOperationMask: NSDragOperation",
+   "let draggingSourceOperationMask: Int"
+  ],
+  "NSDraggingInfo.enumerateDraggingItems(options:for:classes:searchOptions:using:)": [
+   "@MainActor func enumerateDraggingItems(enumOpts: NSDraggingItemEnumerationOptions, for view: NSView?, classes classArray: [AnyClass], searchOptions: [NSPasteboard.ReadingOptionKey : Any], using block: @escaping (NSDraggingItem, Int, UnsafeMutablePointer<ObjCBool>) -> Void)",
+   "func enumerateDraggingItems(options: [String : Any], for view: NSView?, classes: [AnyClass], searchOptions: [String : Any], using block: (NSDraggingItem, Int, UnsafeMutablePointer<Int32>) -> Void)"
+  ],
+  "NSDraggingInfo.numberOfValidItemsForDrop": [
+   "@MainActor var numberOfValidItemsForDrop: Int",
+   "let numberOfValidItemsForDrop: Int"
+  ],
+  "NSDraggingItem.draggingFrame": [
+   "var draggingFrame: NSRect",
+   "var draggingFrame: CGRect"
+  ],
+  "NSDraggingItem.imageComponentsProvider": [
+   "var imageComponentsProvider: (() -> [NSDraggingImageComponent])?",
+   "var imageComponentsProvider: (() -> [Any])?"
+  ],
+  "NSDraggingItem.init(pasteboardWriter:)": [
+   "init(pasteboardWriter: any NSPasteboardWriting)",
+   "init(pasteboardWriter: AnyObject?)"
+  ],
+  "NSDraggingItem.item": [
+   "var item: Any",
+   "var item: Any?"
+  ],
+  "NSDraggingItem.setDraggingFrame(_:contents:)": [
+   "func setDraggingFrame(frame: NSRect, contents: Any?)",
+   "func setDraggingFrame(frame: CGRect, contents: Any?)"
+  ],
+  "NSDraggingSession.draggingFormation": [
+   "var draggingFormation: NSDraggingFormation",
+   "var draggingFormation: Int"
+  ],
+  "NSDraggingSession.draggingLocation": [
+   "var draggingLocation: NSPoint",
+   "var draggingLocation: CGPoint"
+  ],
+  "NSDraggingSource": [
+   "protocol NSDraggingSource : NSObjectProtocol",
+   "protocol NSDraggingSource : AnyObject"
+  ],
+  "NSDraggingSource.draggingSession(_:endedAt:operation:)": [
+   "@MainActor optional func draggingSession(session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation)",
+   "func draggingSession(session: NSDraggingSession, endedAt screenPoint: CGPoint, operation: Int)"
+  ],
+  "NSDraggingSource.draggingSession(_:sourceOperationMaskFor:)": [
+   "@MainActor func draggingSession(session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation",
+   "func draggingSession(session: NSDraggingSession, sourceOperationMaskFor context: Int) -> Int"
+  ],
+  "NSEvent.characters": [
+   "var characters: String?",
+   "var characters: String"
+  ],
+  "NSEvent.charactersIgnoringModifiers": [
+   "var charactersIgnoringModifiers: String?",
+   "var charactersIgnoringModifiers: String"
+  ],
+  "NSEvent.keyEvent(with:location:modifierFlags:timestamp:windowNumber:context:characters:charactersIgnoringModifiers:isARepeat:keyCode:)": [
+   "class func keyEvent(type: NSEvent.EventType, location: NSPoint, modifierFlags flags: NSEvent.ModifierFlags, timestamp time: Double, windowNumber wNum: Int, context unusedPassNil: NSGraphicsContext?, characters keys: String, charactersIgnoringModifiers ukeys: String, isARepeat flag: Bool, keyCode code: UInt16) -> NSEvent?",
+   "class func keyEvent(type: NSEvent.EventType, location: CGPoint, modifierFlags flags: NSEvent.ModifierFlags, timestamp time: Double, windowNumber wNum: Int, context: Any?, characters: String, charactersIgnoringModifiers: String, isARepeat: Bool, keyCode: UInt16) -> NSEvent?"
+  ],
+  "NSEvent.modifierFlags": [
+   "class var modifierFlags: NSEvent.ModifierFlags",
+   "var modifierFlags: NSEvent.ModifierFlags"
+  ],
+  "NSEvent.mouseEvent(with:location:modifierFlags:timestamp:windowNumber:context:eventNumber:clickCount:pressure:)": [
+   "class func mouseEvent(type: NSEvent.EventType, location: NSPoint, modifierFlags flags: NSEvent.ModifierFlags, timestamp time: Double, windowNumber wNum: Int, context unusedPassNil: NSGraphicsContext?, eventNumber eNum: Int, clickCount cNum: Int, pressure: Float) -> NSEvent?",
+   "class func mouseEvent(type: NSEvent.EventType, location: CGPoint, modifierFlags flags: NSEvent.ModifierFlags, timestamp time: Double, windowNumber wNum: Int, context: Any?, eventNumber eNum: Int, clickCount cNum: Int, pressure: Float) -> NSEvent?"
+  ],
+  "NSEvent.otherEvent(with:location:modifierFlags:timestamp:windowNumber:context:subtype:data1:data2:)": [
+   "class func otherEvent(type: NSEvent.EventType, location: NSPoint, modifierFlags flags: NSEvent.ModifierFlags, timestamp time: Double, windowNumber wNum: Int, context unusedPassNil: NSGraphicsContext?, subtype: Int16, data1 d1: Int, data2 d2: Int) -> NSEvent?",
+   "class func otherEvent(type: NSEvent.EventType, location: CGPoint, modifierFlags flags: NSEvent.ModifierFlags, timestamp time: Double, windowNumber wNum: Int, context: Any?, subtype: Int16, data1: Int, data2: Int) -> NSEvent?"
+  ],
+  "NSEvent.window": [
+   "weak var window: NSWindow?",
+   "var window: NSWindow?"
+  ],
+  "NSFont.boundingRectForFont": [
+   "var boundingRectForFont: NSRect",
+   "var boundingRectForFont: CGRect"
+  ],
+  "NSFont.maximumAdvancement": [
+   "var maximumAdvancement: NSSize",
+   "var maximumAdvancement: CGSize"
+  ],
+  "NSFont.monospacedSystemFont(ofSize:weight:)": [
+   "class func monospacedSystemFont(fontSize: CGFloat, weight: NSFont.Weight) -> NSFont",
+   "class func monospacedSystemFont(size: CGFloat, weight: Int) -> NSFont"
+  ],
+  "NSFont.smallSystemFontSize": [
+   "class var smallSystemFontSize: CGFloat",
+   "static var smallSystemFontSize: CGFloat"
+  ],
+  "NSFont.systemFontSize": [
+   "class var systemFontSize: CGFloat",
+   "static var systemFontSize: CGFloat"
+  ],
+  "NSGraphicsContext.init(bitmapImageRep:)": [
+   "init?(bitmapRep: NSBitmapImageRep)",
+   "init?(rep: NSBitmapImageRep?)"
+  ],
+  "NSImage.draw(in:)": [
+   "func draw(rect: NSRect)",
+   "func draw(rect: CGRect)"
+  ],
+  "NSImage.init(contentsOfFile:)": [
+   "init?(fileName: String)",
+   "init?(path: String)"
+  ],
+  "NSImage.init(named:)": [
+   "init?(name: NSImage.Name)",
+   "init?(name: String)"
+  ],
+  "NSImage.init(size:)": [
+   "init(size: NSSize)",
+   "init(size: CGSize)"
+  ],
+  "NSImage.size": [
+   "var size: NSSize",
+   "var size: CGSize"
+  ],
+  "NSImageRep.colorSpaceName": [
+   "var colorSpaceName: NSColorSpaceName",
+   "var colorSpaceName: String"
+  ],
+  "NSImageRep.draw()": [
+   "func draw() -> Bool",
+   "func draw()"
+  ],
+  "NSImageRep.draw(at:)": [
+   "func draw(point: NSPoint) -> Bool",
+   "func draw(point: CGPoint)"
+  ],
+  "NSImageRep.draw(in:)": [
+   "func draw(rect: NSRect) -> Bool",
+   "func draw(rect: CGRect)"
+  ],
+  "NSImageRep.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSImageRep.size": [
+   "var size: NSSize",
+   "var size: CGSize"
+  ],
+  "NSImageView.imageScaling": [
+   "var imageScaling: NSImageScaling",
+   "var imageScaling: Int"
+  ],
+  "NSLayoutConstraint.Priority": [
+   "struct Priority",
+   "enum Priority"
+  ],
+  "NSLayoutConstraint.Priority.defaultHigh": [
+   "static var defaultHigh: NSLayoutConstraint.Priority",
+   "static var defaultHigh: Float"
+  ],
+  "NSLayoutConstraint.Priority.defaultLow": [
+   "static var defaultLow: NSLayoutConstraint.Priority",
+   "static var defaultLow: Float"
+  ],
+  "NSLayoutConstraint.Priority.required": [
+   "static var required: NSLayoutConstraint.Priority",
+   "static var required: Float"
+  ],
+  "NSLayoutConstraint.firstItem": [
+   "unowned(unsafe) var firstItem: AnyObject?",
+   "weak var firstItem: AnyObject?"
+  ],
+  "NSLayoutConstraint.identifier": [
+   "var identifier: String?",
+   "var identifier: String"
+  ],
+  "NSLayoutConstraint.init(item:attribute:relatedBy:toItem:attribute:multiplier:constant:)": [
+   "init(view1: Any, attribute attr1: NSLayoutConstraint.Attribute, relatedBy relation: NSLayoutConstraint.Relation, toItem view2: Any?, attribute attr2: NSLayoutConstraint.Attribute, multiplier: CGFloat, constant c: CGFloat)",
+   "init(item: Any, attribute: NSLayoutConstraint.Attribute, relatedBy: NSLayoutConstraint.Relation, toItem: Any?, attribute secondAttribute: NSLayoutConstraint.Attribute, multiplier: CGFloat, constant: CGFloat)"
+  ],
+  "NSLayoutConstraint.priority": [
+   "var priority: NSLayoutConstraint.Priority",
+   "var priority: Float"
+  ],
+  "NSLayoutConstraint.secondItem": [
+   "unowned(unsafe) var secondItem: AnyObject?",
+   "weak var secondItem: AnyObject?"
+  ],
+  "NSMenu.addItem(_:)": [
+   "func addItem(newItem: NSMenuItem)",
+   "func addItem(item: NSMenuItem)"
+  ],
+  "NSMenu.delegate": [
+   "weak var delegate: (any NSMenuDelegate)?",
+   "var delegate: AnyObject?"
+  ],
+  "NSMenu.insertItem(_:at:)": [
+   "func insertItem(newItem: NSMenuItem, at index: Int)",
+   "func insertItem(item: NSMenuItem, at index: Int)"
+  ],
+  "NSMenuItem.action": [
+   "var action: Selector?",
+   "var action: String?"
+  ],
+  "NSMenuItem.init(title:action:keyEquivalent:)": [
+   "init(string: String, action selector: Selector?, keyEquivalent charCode: String)",
+   "init(title: String, action: String?, keyEquivalent: String)"
+  ],
+  "NSMenuItem.representedObject": [
+   "var representedObject: Any?",
+   "var representedObject: AnyObject?"
+  ],
+  "NSMenuItem.state": [
+   "var state: NSControl.StateValue",
+   "var state: Int"
+  ],
+  "NSMenuItem.target": [
+   "weak var target: AnyObject?",
+   "var target: AnyObject?"
+  ],
+  "NSOutlineViewDataSource": [
+   "protocol NSOutlineViewDataSource : NSObjectProtocol",
+   "protocol NSOutlineViewDataSource : AnyObject"
+  ],
+  "NSOutlineViewDataSource.outlineView(_:child:ofItem:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, child index: Int, ofItem item: Any?) -> Any",
+   "func outlineView(outlineView: NSOutlineView, child index: Int, ofItem item: Any?) -> Any"
+  ],
+  "NSOutlineViewDataSource.outlineView(_:isItemExpandable:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, isItemExpandable item: Any) -> Bool",
+   "func outlineView(outlineView: NSOutlineView, isItemExpandable item: Any) -> Bool"
+  ],
+  "NSOutlineViewDataSource.outlineView(_:numberOfChildrenOfItem:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, numberOfChildrenOfItem item: Any?) -> Int",
+   "func outlineView(outlineView: NSOutlineView, numberOfChildrenOfItem item: Any?) -> Int"
+  ],
+  "NSOutlineViewDataSource.outlineView(_:objectValueFor:byItem:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, objectValueFor tableColumn: NSTableColumn?, byItem item: Any?) -> Any?",
+   "func outlineView(outlineView: NSOutlineView, objectValueFor tableColumn: NSTableColumn?, byItem item: Any?) -> Any?"
+  ],
+  "NSOutlineViewDataSource.outlineView(_:setObjectValue:for:byItem:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, byItem item: Any?)",
+   "func outlineView(outlineView: NSOutlineView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, byItem item: Any?)"
+  ],
+  "NSOutlineViewDelegate": [
+   "protocol NSOutlineViewDelegate : NSControlTextEditingDelegate",
+   "protocol NSOutlineViewDelegate : AnyObject"
+  ],
+  "NSOutlineViewDelegate.outlineView(_:heightOfRowByItem:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, heightOfRowByItem item: Any) -> CGFloat",
+   "func outlineView(outlineView: NSOutlineView, heightOfRowByItem item: Any) -> CGFloat"
+  ],
+  "NSOutlineViewDelegate.outlineView(_:isGroupItem:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, isGroupItem item: Any) -> Bool",
+   "func outlineView(outlineView: NSOutlineView, isGroupItem item: Any) -> Bool"
+  ],
+  "NSOutlineViewDelegate.outlineView(_:shouldSelectItem:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool",
+   "func outlineView(outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool"
+  ],
+  "NSOutlineViewDelegate.outlineView(_:viewFor:item:)": [
+   "@MainActor optional func outlineView(outlineView: NSOutlineView, viewFor tableColumn: NSTableColumn?, item: Any) -> NSView?",
+   "func outlineView(outlineView: NSOutlineView, viewFor tableColumn: NSTableColumn?, item: Any) -> NSView?"
+  ],
+  "NSOutlineViewDelegate.outlineViewSelectionDidChange(_:)": [
+   "@MainActor optional func outlineViewSelectionDidChange(notification: Notification)",
+   "func outlineViewSelectionDidChange(notification: NSNotification)"
+  ],
+  "NSPasteboard.addTypes(_:owner:)": [
+   "func addTypes(newTypes: [NSPasteboard.PasteboardType], owner newOwner: Any?) -> Int",
+   "func addTypes(newTypes: [NSPasteboardType], owner: AnyObject?) -> Int"
+  ],
+  "NSPasteboard.canReadObject(forClasses:options:)": [
+   "func canReadObject(classArray: [AnyClass], options: [NSPasteboard.ReadingOptionKey : Any]?) -> Bool",
+   "func canReadObject(classes: [AnyClass], options: [String : Any]?) -> Bool"
+  ],
+  "NSPasteboard.clearContents()": [
+   "func clearContents() -> Int",
+   "@discardableResult func clearContents() -> Int"
+  ],
+  "NSPasteboard.data(forType:)": [
+   "func data(dataType: NSPasteboard.PasteboardType) -> Data?",
+   "func data(dataType: NSPasteboardType) -> Data?"
+  ],
+  "NSPasteboard.declareTypes(_:owner:)": [
+   "func declareTypes(newTypes: [NSPasteboard.PasteboardType], owner newOwner: Any?) -> Int",
+   "@discardableResult func declareTypes(newTypes: [NSPasteboardType], owner: AnyObject?) -> Int"
+  ],
+  "NSPasteboard.general": [
+   "class var general: NSPasteboard",
+   "static var general: NSPasteboard"
+  ],
+  "NSPasteboard.init(name:)": [
+   "init(name: NSPasteboard.Name)",
+   "init(name: String)"
+  ],
+  "NSPasteboard.name": [
+   "var name: NSPasteboard.Name",
+   "let name: String"
+  ],
+  "NSPasteboard.propertyList(forType:)": [
+   "func propertyList(dataType: NSPasteboard.PasteboardType) -> Any?",
+   "func propertyList(dataType: NSPasteboardType) -> Any?"
+  ],
+  "NSPasteboard.readObjects(forClasses:options:)": [
+   "func readObjects(classArray: [AnyClass], options: [NSPasteboard.ReadingOptionKey : Any]?) -> [Any]?",
+   "func readObjects(classes: [AnyClass], options: [String : Any]?) -> [Any]"
+  ],
+  "NSPasteboard.setData(_:forType:)": [
+   "func setData(data: Data?, forType dataType: NSPasteboard.PasteboardType) -> Bool",
+   "@discardableResult func setData(data: Data, forType dataType: NSPasteboardType) -> Bool"
+  ],
+  "NSPasteboard.setPropertyList(_:forType:)": [
+   "func setPropertyList(plist: Any, forType dataType: NSPasteboard.PasteboardType) -> Bool",
+   "@discardableResult func setPropertyList(plist: Any, forType dataType: NSPasteboardType) -> Bool"
+  ],
+  "NSPasteboard.setString(_:forType:)": [
+   "func setString(string: String, forType dataType: NSPasteboard.PasteboardType) -> Bool",
+   "@discardableResult func setString(string: String, forType dataType: NSPasteboardType) -> Bool"
+  ],
+  "NSPasteboard.string(forType:)": [
+   "func string(dataType: NSPasteboard.PasteboardType) -> String?",
+   "func string(dataType: NSPasteboardType) -> String?"
+  ],
+  "NSPasteboard.types": [
+   "var types: [NSPasteboard.PasteboardType]?",
+   "var types: [NSPasteboardType]"
+  ],
+  "NSPasteboard.writeObjects(_:)": [
+   "func writeObjects(objects: [any NSPasteboardWriting]) -> Bool",
+   "func writeObjects(objects: [AnyObject]) -> Bool"
+  ],
+  "NSPasteboardItem.data(forType:)": [
+   "func data(type: NSPasteboard.PasteboardType) -> Data?",
+   "func data(type: NSPasteboardType) -> Data?"
+  ],
+  "NSPasteboardItem.setData(_:forType:)": [
+   "func setData(data: Data, forType type: NSPasteboard.PasteboardType) -> Bool",
+   "func setData(data: Data, forType type: NSPasteboardType) -> Bool"
+  ],
+  "NSPasteboardItem.setString(_:forType:)": [
+   "func setString(string: String, forType type: NSPasteboard.PasteboardType) -> Bool",
+   "func setString(string: String, forType type: NSPasteboardType) -> Bool"
+  ],
+  "NSPasteboardItem.string(forType:)": [
+   "func string(type: NSPasteboard.PasteboardType) -> String?",
+   "func string(type: NSPasteboardType) -> String?"
+  ],
+  "NSPasteboardReading": [
+   "protocol NSPasteboardReading : NSObjectProtocol",
+   "protocol NSPasteboardReading"
+  ],
+  "NSPasteboardWriting": [
+   "protocol NSPasteboardWriting : NSObjectProtocol",
+   "protocol NSPasteboardWriting"
+  ],
+  "NSPopUpButton.addItems(withTitles:)": [
+   "func addItems(itemTitles: [String])",
+   "func addItems(titles: [String])"
+  ],
+  "NSPopUpButton.init(frame:pullsDown:)": [
+   "init(buttonFrame: NSRect, pullsDown flag: Bool)",
+   "init(frame: CGRect, pullsDown flag: Bool)"
+  ],
+  "NSPopUpButton.itemTitle(at:)": [
+   "func itemTitle(index: Int) -> String",
+   "func itemTitle(index: Int) -> String?"
+  ],
+  "NSProgressIndicator.controlSize": [
+   "var controlSize: NSControl.ControlSize",
+   "var controlSize: Int"
+  ],
+  "NSProgressIndicator.startAnimation(_:)": [
+   "func startAnimation(sender: Any?)",
+   "func startAnimation(sender: AnyObject?)"
+  ],
+  "NSProgressIndicator.stopAnimation(_:)": [
+   "func stopAnimation(sender: Any?)",
+   "func stopAnimation(sender: AnyObject?)"
+  ],
+  "NSResponder": [
+   "@MainActor class NSResponder",
+   "class NSResponder"
+  ],
+  "NSResponder.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSResponder.nextResponder": [
+   "unowned(unsafe) var nextResponder: NSResponder?",
+   "var nextResponder: NSResponder?"
+  ],
+  "NSResponder.noResponder(for:)": [
+   "func noResponder(eventSelector: Selector)",
+   "func noResponder(event: NSEvent)"
+  ],
+  "NSResponder.tryToPerform(_:with:)": [
+   "func tryToPerform(action: Selector, with object: Any?) -> Bool",
+   "func tryToPerform(action: String, with object: Any?) -> Bool"
+  ],
+  "NSRunningApplication.activate(options:)": [
+   "func activate(options: NSApplication.ActivationOptions) -> Bool",
+   "@discardableResult func activate(options: Int) -> Bool"
+  ],
+  "NSRunningApplication.activationPolicy": [
+   "var activationPolicy: NSApplication.ActivationPolicy",
+   "var activationPolicy: Int"
+  ],
+  "NSRunningApplication.forceTerminate()": [
+   "func forceTerminate() -> Bool",
+   "@discardableResult func forceTerminate() -> Bool"
+  ],
+  "NSRunningApplication.hide()": [
+   "func hide() -> Bool",
+   "@discardableResult func hide() -> Bool"
+  ],
+  "NSRunningApplication.processIdentifier": [
+   "var processIdentifier: pid_t",
+   "var processIdentifier: Int32"
+  ],
+  "NSRunningApplication.terminate()": [
+   "func terminate() -> Bool",
+   "@discardableResult func terminate() -> Bool"
+  ],
+  "NSRunningApplication.unhide()": [
+   "func unhide() -> Bool",
+   "@discardableResult func unhide() -> Bool"
+  ],
+  "NSSavePanel": [
+   "@MainActor class NSSavePanel",
+   "class NSSavePanel"
+  ],
+  "NSSavePanel.allowedContentTypes": [
+   "var allowedContentTypes: [UTType]",
+   "var allowedContentTypes: [String]?"
+  ],
+  "NSSavePanel.beginSheetModal(for:completionHandler:)": [
+   "func beginSheetModal(window: NSWindow, completionHandler handler: @escaping (NSApplication.ModalResponse) -> Void)",
+   "func beginSheetModal(window: NSWindow?, completionHandler handler: @escaping (Int) -> Void)"
+  ],
+  "NSSavePanel.cancel(_:)": [
+   "@IBAction func cancel(sender: Any?)",
+   "func cancel(sender: AnyObject?)"
+  ],
+  "NSSavePanel.message": [
+   "var message: String!",
+   "var message: String"
+  ],
+  "NSSavePanel.ok(_:)": [
+   "@IBAction func ok(sender: Any?)",
+   "func ok(sender: AnyObject?)"
+  ],
+  "NSSavePanel.runModal()": [
+   "func runModal() -> NSApplication.ModalResponse",
+   "func runModal() -> Int"
+  ],
+  "NSSavePanel.title": [
+   "var title: String!",
+   "var title: String"
+  ],
+  "NSScreen.deviceDescription": [
+   "var deviceDescription: [NSDeviceDescriptionKey : Any]",
+   "var deviceDescription: [String : Any]"
+  ],
+  "NSScreen.frame": [
+   "var frame: NSRect",
+   "var frame: CGRect"
+  ],
+  "NSScreen.screens": [
+   "class var screens: [NSScreen]",
+   "static var screens: [NSScreen]"
+  ],
+  "NSScreen.visibleFrame": [
+   "var visibleFrame: NSRect",
+   "var visibleFrame: CGRect"
+  ],
+  "NSScrollView.borderType": [
+   "var borderType: NSBorderType",
+   "var borderType: Int"
+  ],
+  "NSSplitView.addArrangedSubview(_:)": [
+   "func addArrangedSubview(view: NSView)",
+   "func addArrangedSubview(v: NSView)"
+  ],
+  "NSSplitView.dividerStyle": [
+   "var dividerStyle: NSSplitView.DividerStyle",
+   "var dividerStyle: Int"
+  ],
+  "NSSplitViewController.addSplitViewItem(_:)": [
+   "func addSplitViewItem(splitViewItem: NSSplitViewItem)",
+   "func addSplitViewItem(item: NSSplitViewItem)"
+  ],
+  "NSSplitViewController.removeSplitViewItem(_:)": [
+   "func removeSplitViewItem(splitViewItem: NSSplitViewItem)",
+   "func removeSplitViewItem(item: NSSplitViewItem)"
+  ],
+  "NSSplitViewItem.holdingPriority": [
+   "var holdingPriority: NSLayoutConstraint.Priority",
+   "var holdingPriority: Float"
+  ],
+  "NSSplitViewItem.viewController": [
+   "var viewController: NSViewController",
+   "var viewController: NSViewController?"
+  ],
+  "NSStackView.addArrangedSubview(_:)": [
+   "func addArrangedSubview(view: NSView)",
+   "func addArrangedSubview(v: NSView)"
+  ],
+  "NSStackView.alignment": [
+   "var alignment: NSLayoutConstraint.Attribute",
+   "var alignment: Int"
+  ],
+  "NSStackView.distribution": [
+   "var distribution: NSStackView.Distribution",
+   "var distribution: Int"
+  ],
+  "NSStackView.edgeInsets": [
+   "var edgeInsets: NSEdgeInsets",
+   "var edgeInsets: EdgeInsets"
+  ],
+  "NSStackView.insertArrangedSubview(_:at:)": [
+   "func insertArrangedSubview(view: NSView, at index: Int)",
+   "func insertArrangedSubview(v: NSView, at index: Int)"
+  ],
+  "NSStackView.orientation": [
+   "var orientation: NSUserInterfaceLayoutOrientation",
+   "var orientation: Int"
+  ],
+  "NSStackView.removeArrangedSubview(_:)": [
+   "func removeArrangedSubview(view: NSView)",
+   "func removeArrangedSubview(v: NSView)"
+  ],
+  "NSStatusItem.action": [
+   "var action: Selector?",
+   "var action: String?"
+  ],
+  "NSStatusItem.doubleAction": [
+   "var doubleAction: Selector?",
+   "var doubleAction: String?"
+  ],
+  "NSStatusItem.sendAction(on:)": [
+   "func sendAction(mask: NSEvent.EventTypeMask) -> Int",
+   "func sendAction(mask: Int) -> Int"
+  ],
+  "NSStatusItem.target": [
+   "weak var target: AnyObject?",
+   "var target: AnyObject?"
+  ],
+  "NSSwitch.state": [
+   "var state: NSControl.StateValue",
+   "var state: Int"
+  ],
+  "NSTabViewController.addTabViewItem(_:)": [
+   "func addTabViewItem(tabViewItem: NSTabViewItem)",
+   "func addTabViewItem(item: NSTabViewItem)"
+  ],
+  "NSTabViewController.removeTabViewItem(_:)": [
+   "func removeTabViewItem(tabViewItem: NSTabViewItem)",
+   "func removeTabViewItem(item: NSTabViewItem)"
+  ],
+  "NSTabViewController.tabStyle": [
+   "var tabStyle: NSTabViewController.TabStyle",
+   "var tabStyle: Int"
+  ],
+  "NSTabViewController.viewDidLoad()": [
+   "func viewDidLoad()",
+   "override func viewDidLoad()"
+  ],
+  "NSTabViewItem.color": [
+   "var color: NSColor",
+   "var color: NSColor?"
+  ],
+  "NSTabViewItem.identifier": [
+   "var identifier: Any?",
+   "var identifier: String"
+  ],
+  "NSTableCellView.imageView": [
+   "@IBOutlet unowned(unsafe) var imageView: NSImageView?",
+   "var imageView: NSImageView?"
+  ],
+  "NSTableCellView.textField": [
+   "@IBOutlet unowned(unsafe) var textField: NSTextField?",
+   "var textField: NSTextField?"
+  ],
+  "NSTableColumn.headerCell": [
+   "var headerCell: NSTableHeaderCell",
+   "var headerCell: AnyObject?"
+  ],
+  "NSTableColumn.identifier": [
+   "var identifier: NSUserInterfaceItemIdentifier",
+   "var identifier: String"
+  ],
+  "NSTableColumn.init(identifier:)": [
+   "init(identifier: NSUserInterfaceItemIdentifier)",
+   "init(identifier: String)"
+  ],
+  "NSTableColumn.resizingMask": [
+   "var resizingMask: NSTableColumn.ResizingOptions",
+   "var resizingMask: Int"
+  ],
+  "NSTableView.addTableColumn(_:)": [
+   "func addTableColumn(tableColumn: NSTableColumn)",
+   "func addTableColumn(c: NSTableColumn)"
+  ],
+  "NSTableView.column(withIdentifier:)": [
+   "func column(identifier: NSUserInterfaceItemIdentifier) -> Int",
+   "func column(id: String) -> Int"
+  ],
+  "NSTableView.columnAutoresizingStyle": [
+   "var columnAutoresizingStyle: NSTableView.ColumnAutoresizingStyle",
+   "var columnAutoresizingStyle: Int"
+  ],
+  "NSTableView.dataSource": [
+   "weak var dataSource: (any NSTableViewDataSource)?",
+   "weak var dataSource: AnyObject?"
+  ],
+  "NSTableView.delegate": [
+   "weak var delegate: (any NSTableViewDelegate)?",
+   "weak var delegate: AnyObject?"
+  ],
+  "NSTableView.deselectAll(_:)": [
+   "func deselectAll(sender: Any?)",
+   "func deselectAll(sender: AnyObject?)"
+  ],
+  "NSTableView.doubleAction": [
+   "var doubleAction: Selector?",
+   "var doubleAction: String?"
+  ],
+  "NSTableView.gridStyleMask": [
+   "var gridStyleMask: NSTableView.GridLineStyle",
+   "var gridStyleMask: Int"
+  ],
+  "NSTableView.init(frame:)": [
+   "init(frameRect: NSRect)",
+   "override init(frame: CGRect)"
+  ],
+  "NSTableView.insertRows(at:withAnimation:)": [
+   "func insertRows(indexes: IndexSet, withAnimation animationOptions: NSTableView.AnimationOptions)",
+   "func insertRows(indexes: IndexSet, withAnimation animation: Int)"
+  ],
+  "NSTableView.intercellSpacing": [
+   "var intercellSpacing: NSSize",
+   "var intercellSpacing: CGSize"
+  ],
+  "NSTableView.makeView(withIdentifier:owner:)": [
+   "func makeView(identifier: NSUserInterfaceItemIdentifier, owner: Any?) -> NSView?",
+   "func makeView(id: String, owner: AnyObject?) -> NSView?"
+  ],
+  "NSTableView.rect(ofColumn:)": [
+   "func rect(column: Int) -> NSRect",
+   "func rect(column: Int) -> CGRect"
+  ],
+  "NSTableView.rect(ofRow:)": [
+   "func rect(row: Int) -> NSRect",
+   "func rect(row: Int) -> CGRect"
+  ],
+  "NSTableView.removeRows(at:withAnimation:)": [
+   "func removeRows(indexes: IndexSet, withAnimation animationOptions: NSTableView.AnimationOptions)",
+   "func removeRows(indexes: IndexSet, withAnimation animation: Int)"
+  ],
+  "NSTableView.removeTableColumn(_:)": [
+   "func removeTableColumn(tableColumn: NSTableColumn)",
+   "func removeTableColumn(c: NSTableColumn)"
+  ],
+  "NSTableView.setIndicatorImage(_:in:)": [
+   "func setIndicatorImage(image: NSImage?, in tableColumn: NSTableColumn)",
+   "func setIndicatorImage(image: NSImage?, in tableColumn: NSTableColumn?)"
+  ],
+  "NSTableView.style": [
+   "var style: NSTableView.Style",
+   "var style: Int"
+  ],
+  "NSTableView.tableColumn(withIdentifier:)": [
+   "func tableColumn(identifier: NSUserInterfaceItemIdentifier) -> NSTableColumn?",
+   "func tableColumn(id: String) -> NSTableColumn?"
+  ],
+  "NSTableViewDataSource": [
+   "protocol NSTableViewDataSource : NSObjectProtocol",
+   "protocol NSTableViewDataSource : AnyObject"
+  ],
+  "NSTableViewDataSource.numberOfRows(in:)": [
+   "@MainActor optional func numberOfRows(tableView: NSTableView) -> Int",
+   "func numberOfRows(tableView: NSTableView) -> Int"
+  ],
+  "NSTableViewDataSource.tableView(_:objectValueFor:row:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any?",
+   "func tableView(tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any?"
+  ],
+  "NSTableViewDataSource.tableView(_:setObjectValue:for:row:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, row: Int)",
+   "func tableView(tableView: NSTableView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, row: Int)"
+  ],
+  "NSTableViewDataSource.tableView(_:sortDescriptorsDidChange:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, sortDescriptorsDidChange oldDescriptors: [NSSortDescriptor])",
+   "func tableView(tableView: NSTableView, sortDescriptorsDidChange oldDescriptors: [NSSortDescriptor])"
+  ],
+  "NSTableViewDelegate": [
+   "protocol NSTableViewDelegate : NSControlTextEditingDelegate",
+   "protocol NSTableViewDelegate : AnyObject"
+  ],
+  "NSTableViewDelegate.tableView(_:didAdd:forRow:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, didAdd rowView: NSTableRowView, forRow row: Int)",
+   "func tableView(tableView: NSTableView, didAdd rowView: NSTableRowView, forRow row: Int)"
+  ],
+  "NSTableViewDelegate.tableView(_:heightOfRow:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, heightOfRow row: Int) -> CGFloat",
+   "func tableView(tableView: NSTableView, heightOfRow row: Int) -> CGFloat"
+  ],
+  "NSTableViewDelegate.tableView(_:shouldSelectRow:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, shouldSelectRow row: Int) -> Bool",
+   "func tableView(tableView: NSTableView, shouldSelectRow row: Int) -> Bool"
+  ],
+  "NSTableViewDelegate.tableView(_:viewFor:row:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView?",
+   "func tableView(tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView?"
+  ],
+  "NSTableViewDelegate.tableView(_:willDisplayCell:for:row:)": [
+   "@MainActor optional func tableView(tableView: NSTableView, willDisplayCell cell: Any, for tableColumn: NSTableColumn?, row: Int)",
+   "func tableView(tableView: NSTableView, willDisplayCell cell: Any, for tableColumn: NSTableColumn?, row: Int)"
+  ],
+  "NSTableViewDelegate.tableViewSelectionDidChange(_:)": [
+   "@MainActor optional func tableViewSelectionDidChange(notification: Notification)",
+   "func tableViewSelectionDidChange(notification: NSNotification)"
+  ],
+  "NSTextView.init(frame:textContainer:)": [
+   "init(frameRect: NSRect, textContainer container: NSTextContainer?)",
+   "init(frame: CGRect, textContainer: Any?)"
+  ],
+  "NSTextView.insertText(_:)": [
+   "func insertText(insertString: Any)",
+   "override func insertText(string: Any)"
+  ],
+  "NSToolbar": [
+   "@MainActor class NSToolbar",
+   "class NSToolbar"
+  ],
+  "NSToolbar.delegate": [
+   "weak var delegate: (any NSToolbarDelegate)?",
+   "var delegate: AnyObject?"
+  ],
+  "NSToolbar.displayMode": [
+   "var displayMode: NSToolbar.DisplayMode",
+   "var displayMode: Int"
+  ],
+  "NSToolbar.identifier": [
+   "var identifier: NSToolbar.Identifier",
+   "var identifier: String"
+  ],
+  "NSToolbar.init()": [
+   "init()",
+   "override init()"
+  ],
+  "NSToolbar.init(identifier:)": [
+   "init(identifier: NSToolbar.Identifier)",
+   "init(identifier: String)"
+  ],
+  "NSToolbar.insertItem(withItemIdentifier:at:)": [
+   "func insertItem(itemIdentifier: NSToolbarItem.Identifier, at index: Int)",
+   "func insertItem(itemIdentifier: String, at index: Int)"
+  ],
+  "NSToolbar.runCustomizationPalette(_:)": [
+   "func runCustomizationPalette(sender: Any?)",
+   "func runCustomizationPalette(sender: AnyObject?)"
+  ],
+  "NSToolbarItem": [
+   "@MainActor class NSToolbarItem",
+   "class NSToolbarItem"
+  ],
+  "NSToolbarItem.action": [
+   "var action: Selector?",
+   "var action: String?"
+  ],
+  "NSToolbarItem.init(itemIdentifier:)": [
+   "init(itemIdentifier: NSToolbarItem.Identifier)",
+   "init(itemIdentifier: String)"
+  ],
+  "NSToolbarItem.itemIdentifier": [
+   "var itemIdentifier: NSToolbarItem.Identifier",
+   "var itemIdentifier: String"
+  ],
+  "NSToolbarItem.target": [
+   "weak var target: AnyObject?",
+   "var target: AnyObject?"
+  ],
+  "NSToolbarItemGroup.selectionMode": [
+   "var selectionMode: NSToolbarItemGroup.SelectionMode",
+   "var selectionMode: Int"
+  ],
+  "NSTrackingArea.init(rect:options:owner:userInfo:)": [
+   "init(rect: NSRect, options: NSTrackingArea.Options, owner: Any?, userInfo: [AnyHashable : Any]?)",
+   "init(rect: CGRect, options: NSTrackingAreaOptions, owner: AnyObject?, userInfo: [String : Any]?)"
+  ],
+  "NSTrackingArea.options": [
+   "var options: NSTrackingArea.Options",
+   "var options: NSTrackingAreaOptions"
+  ],
+  "NSTrackingArea.owner": [
+   "weak var owner: AnyObject?",
+   "var owner: AnyObject?"
+  ],
+  "NSTrackingArea.rect": [
+   "var rect: NSRect",
+   "var rect: CGRect"
+  ],
+  "NSTrackingArea.userInfo": [
+   "var userInfo: [AnyHashable : Any]?",
+   "var userInfo: [String : Any]?"
+  ],
+  "NSView": [
+   "@MainActor class NSView",
+   "class NSView"
+  ],
+  "NSView.addConstraint(_:)": [
+   "func addConstraint(constraint: NSLayoutConstraint)",
+   "func addConstraint(c: NSLayoutConstraint)"
+  ],
+  "NSView.addConstraints(_:)": [
+   "func addConstraints(constraints: [NSLayoutConstraint])",
+   "func addConstraints(cs: [NSLayoutConstraint])"
+  ],
+  "NSView.addSubview(_:)": [
+   "func addSubview(view: NSView)",
+   "func addSubview(v: NSView)"
+  ],
+  "NSView.addTrackingArea(_:)": [
+   "func addTrackingArea(trackingArea: NSTrackingArea)",
+   "func addTrackingArea(area: NSTrackingArea)"
+  ],
+  "NSView.autoresizingMask": [
+   "var autoresizingMask: NSView.AutoresizingMask",
+   "var autoresizingMask: Int"
+  ],
+  "NSView.beginDraggingSession(with:event:source:)": [
+   "func beginDraggingSession(items: [NSDraggingItem], event: NSEvent, source: any NSDraggingSource) -> NSDraggingSession",
+   "func beginDraggingSession(items: [NSDraggingItem], event: NSEvent, source: AnyObject?) -> NSDraggingSession"
+  ],
+  "NSView.bottomAnchor": [
+   "var bottomAnchor: NSLayoutYAxisAnchor",
+   "var bottomAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.bounds": [
+   "var bounds: NSRect",
+   "var bounds: CGRect"
+  ],
+  "NSView.centerXAnchor": [
+   "var centerXAnchor: NSLayoutXAxisAnchor",
+   "var centerXAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.centerYAnchor": [
+   "var centerYAnchor: NSLayoutYAxisAnchor",
+   "var centerYAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.draw(_:)": [
+   "func draw(dirtyRect: NSRect)",
+   "func draw(dirtyRect: CGRect)"
+  ],
+  "NSView.fittingSize": [
+   "var fittingSize: NSSize",
+   "var fittingSize: CGSize"
+  ],
+  "NSView.frame": [
+   "var frame: NSRect",
+   "var frame: CGRect"
+  ],
+  "NSView.hitTest(_:)": [
+   "func hitTest(point: NSPoint) -> NSView?",
+   "func hitTest(p: CGPoint) -> NSView?"
+  ],
+  "NSView.init(frame:)": [
+   "init(frameRect: NSRect)",
+   "init(frame: CGRect)"
+  ],
+  "NSView.intrinsicContentSize": [
+   "var intrinsicContentSize: NSSize",
+   "var intrinsicContentSize: CGSize"
+  ],
+  "NSView.leadingAnchor": [
+   "var leadingAnchor: NSLayoutXAxisAnchor",
+   "var leadingAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.leftAnchor": [
+   "var leftAnchor: NSLayoutXAxisAnchor",
+   "var leftAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.nextKeyView": [
+   "unowned(unsafe) var nextKeyView: NSView?",
+   "var nextKeyView: NSView?"
+  ],
+  "NSView.performKeyEquivalent(with:)": [
+   "func performKeyEquivalent(event: NSEvent) -> Bool",
+   "override func performKeyEquivalent(event: NSEvent) -> Bool"
+  ],
+  "NSView.previousKeyView": [
+   "unowned(unsafe) var previousKeyView: NSView?",
+   "var previousKeyView: NSView?"
+  ],
+  "NSView.registerForDraggedTypes(_:)": [
+   "func registerForDraggedTypes(newTypes: [NSPasteboard.PasteboardType])",
+   "func registerForDraggedTypes(newTypes: [NSPasteboardType])"
+  ],
+  "NSView.registeredDraggedTypes": [
+   "var registeredDraggedTypes: [NSPasteboard.PasteboardType]",
+   "var registeredDraggedTypes: [NSPasteboardType]"
+  ],
+  "NSView.removeConstraint(_:)": [
+   "func removeConstraint(constraint: NSLayoutConstraint)",
+   "func removeConstraint(c: NSLayoutConstraint)"
+  ],
+  "NSView.removeConstraints(_:)": [
+   "func removeConstraints(constraints: [NSLayoutConstraint])",
+   "func removeConstraints(cs: [NSLayoutConstraint])"
+  ],
+  "NSView.removeTrackingArea(_:)": [
+   "func removeTrackingArea(trackingArea: NSTrackingArea)",
+   "func removeTrackingArea(area: NSTrackingArea)"
+  ],
+  "NSView.rightAnchor": [
+   "var rightAnchor: NSLayoutXAxisAnchor",
+   "var rightAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.setContentCompressionResistancePriority(_:for:)": [
+   "func setContentCompressionResistancePriority(priority: NSLayoutConstraint.Priority, for orientation: NSLayoutConstraint.Orientation)",
+   "func setContentCompressionResistancePriority(p: Float, for axis: Int)"
+  ],
+  "NSView.setContentHuggingPriority(_:for:)": [
+   "func setContentHuggingPriority(priority: NSLayoutConstraint.Priority, for orientation: NSLayoutConstraint.Orientation)",
+   "func setContentHuggingPriority(p: Float, for axis: Int)"
+  ],
+  "NSView.setFrameOrigin(_:)": [
+   "func setFrameOrigin(newOrigin: NSPoint)",
+   "func setFrameOrigin(p: CGPoint)"
+  ],
+  "NSView.setFrameSize(_:)": [
+   "func setFrameSize(newSize: NSSize)",
+   "func setFrameSize(s: CGSize)"
+  ],
+  "NSView.setKeyboardFocusRingNeedsDisplay(_:)": [
+   "func setKeyboardFocusRingNeedsDisplay(rect: NSRect)",
+   "func setKeyboardFocusRingNeedsDisplay(rect: CGRect)"
+  ],
+  "NSView.setNeedsDisplay(_:)": [
+   "func setNeedsDisplay(invalidRect: NSRect)",
+   "func setNeedsDisplay(flag: Int32)"
+  ],
+  "NSView.superview": [
+   "unowned(unsafe) var superview: NSView?",
+   "var superview: NSView?"
+  ],
+  "NSView.topAnchor": [
+   "var topAnchor: NSLayoutYAxisAnchor",
+   "var topAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.trailingAnchor": [
+   "var trailingAnchor: NSLayoutXAxisAnchor",
+   "var trailingAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>>"
+  ],
+  "NSView.window": [
+   "unowned(unsafe) var window: NSWindow?",
+   "weak var window: NSWindow?"
+  ],
+  "NSViewController.addChild(_:)": [
+   "func addChild(childViewController: NSViewController)",
+   "func addChild(child: NSViewController)"
+  ],
+  "NSViewController.dismiss(_:)": [
+   "@IBAction func dismiss(sender: Any?)",
+   "func dismiss(vc: NSViewController)"
+  ],
+  "NSViewController.init(coder:)": [
+   "init?(coder: NSCoder)",
+   "init?(coder: AnyObject?)"
+  ],
+  "NSViewController.init(nibName:bundle:)": [
+   "init(nibNameOrNil: NSNib.Name?, bundle nibBundleOrNil: Bundle?)",
+   "init(nibName: String?, bundle: NSBundle?)"
+  ],
+  "NSViewController.preferredContentSize": [
+   "var preferredContentSize: NSSize",
+   "var preferredContentSize: CGSize"
+  ],
+  "NSViewController.presentAsModalWindow(_:)": [
+   "func presentAsModalWindow(viewController: NSViewController)",
+   "func presentAsModalWindow(vc: NSViewController)"
+  ],
+  "NSViewController.presentAsSheet(_:)": [
+   "func presentAsSheet(viewController: NSViewController)",
+   "func presentAsSheet(vc: NSViewController)"
+  ],
+  "NSViewController.presentedViewControllers": [
+   "var presentedViewControllers: [NSViewController]?",
+   "var presentedViewControllers: [NSViewController]"
+  ],
+  "NSViewController.representedObject": [
+   "var representedObject: Any?",
+   "var representedObject: AnyObject?"
+  ],
+  "NSViewController.title": [
+   "var title: String?",
+   "var title: String"
+  ],
+  "NSViewController.view": [
+   "@IBOutlet var view: NSView",
+   "var view: NSView"
+  ],
+  "NSWindow": [
+   "@MainActor class NSWindow",
+   "class NSWindow"
+  ],
+  "NSWindow.backgroundColor": [
+   "var backgroundColor: NSColor!",
+   "var backgroundColor: NSColor"
+  ],
+  "NSWindow.beginSheet(_:completionHandler:)": [
+   "func beginSheet(sheetWindow: NSWindow, completionHandler handler: ((NSApplication.ModalResponse) -> Void)?)",
+   "func beginSheet(view: NSView, completionHandler handler: ((Int) -> Void)?)"
+  ],
+  "NSWindow.contentMaxSize": [
+   "var contentMaxSize: NSSize",
+   "var contentMaxSize: CGSize"
+  ],
+  "NSWindow.contentMinSize": [
+   "var contentMinSize: NSSize",
+   "var contentMinSize: CGSize"
+  ],
+  "NSWindow.contentView": [
+   "var contentView: NSView?",
+   "var contentView: NSView"
+  ],
+  "NSWindow.delegate": [
+   "weak var delegate: (any NSWindowDelegate)?",
+   "var delegate: AnyObject?"
+  ],
+  "NSWindow.deminiaturize(_:)": [
+   "func deminiaturize(sender: Any?)",
+   "func deminiaturize(sender: AnyObject?)"
+  ],
+  "NSWindow.endSheet(_:returnCode:)": [
+   "func endSheet(sheetWindow: NSWindow, returnCode: NSApplication.ModalResponse)",
+   "func endSheet(sheetWindow: NSWindow, returnCode: Int)"
+  ],
+  "NSWindow.fieldEditor(_:for:)": [
+   "func fieldEditor(createFlag: Bool, for object: Any?) -> NSText?",
+   "func fieldEditor(create: Bool, for object: Any?) -> Any?"
+  ],
+  "NSWindow.firstResponder": [
+   "weak var firstResponder: NSResponder?",
+   "var firstResponder: NSResponder?"
+  ],
+  "NSWindow.frame": [
+   "var frame: NSRect",
+   "var frame: CGRect"
+  ],
+  "NSWindow.init(contentRect:styleMask:backing:defer:)": [
+   "init(contentRect: NSRect, styleMask style: NSWindow.StyleMask, backing backingStoreType: NSWindow.BackingStoreType, defer flag: Bool)",
+   "init(contentRect: CGRect, styleMask: Int, backing: Int, defer flag: Bool)"
+  ],
+  "NSWindow.level": [
+   "var level: NSWindow.Level",
+   "var level: Int"
+  ],
+  "NSWindow.makeFirstResponder(_:)": [
+   "func makeFirstResponder(responder: NSResponder?) -> Bool",
+   "func makeFirstResponder(r: NSResponder?) -> Bool"
+  ],
+  "NSWindow.makeKeyAndOrderFront(_:)": [
+   "func makeKeyAndOrderFront(sender: Any?)",
+   "func makeKeyAndOrderFront(sender: AnyObject?)"
+  ],
+  "NSWindow.maxSize": [
+   "var maxSize: NSSize",
+   "var maxSize: CGSize"
+  ],
+  "NSWindow.minSize": [
+   "var minSize: NSSize",
+   "var minSize: CGSize"
+  ],
+  "NSWindow.miniaturize(_:)": [
+   "func miniaturize(sender: Any?)",
+   "func miniaturize(sender: AnyObject?)"
+  ],
+  "NSWindow.orderFront(_:)": [
+   "func orderFront(sender: Any?)",
+   "func orderFront(sender: AnyObject?)"
+  ],
+  "NSWindow.orderOut(_:)": [
+   "func orderOut(sender: Any?)",
+   "func orderOut(sender: AnyObject?)"
+  ],
+  "NSWindow.performZoom(_:)": [
+   "func performZoom(sender: Any?)",
+   "func performZoom(sender: AnyObject?)"
+  ],
+  "NSWindow.saveFrame(usingName:)": [
+   "func saveFrame(name: NSWindow.FrameAutosaveName)",
+   "func saveFrame(name: String)"
+  ],
+  "NSWindow.selectNextKeyView(_:)": [
+   "func selectNextKeyView(sender: Any?)",
+   "func selectNextKeyView(sender: AnyObject?)"
+  ],
+  "NSWindow.selectPreviousKeyView(_:)": [
+   "func selectPreviousKeyView(sender: Any?)",
+   "func selectPreviousKeyView(sender: AnyObject?)"
+  ],
+  "NSWindow.setFrame(_:display:)": [
+   "func setFrame(frameRect: NSRect, display flag: Bool)",
+   "func setFrame(r: CGRect, display flag: Int32)"
+  ],
+  "NSWindow.setFrameAutosaveName(_:)": [
+   "func setFrameAutosaveName(name: NSWindow.FrameAutosaveName) -> Bool",
+   "func setFrameAutosaveName(n: String) -> Bool"
+  ],
+  "NSWindow.setFrameOrigin(_:)": [
+   "func setFrameOrigin(point: NSPoint)",
+   "func setFrameOrigin(p: CGPoint)"
+  ],
+  "NSWindow.setFrameTopLeftPoint(_:)": [
+   "func setFrameTopLeftPoint(point: NSPoint)",
+   "func setFrameTopLeftPoint(p: CGPoint)"
+  ],
+  "NSWindow.setFrameUsingName(_:)": [
+   "func setFrameUsingName(name: NSWindow.FrameAutosaveName) -> Bool",
+   "func setFrameUsingName(name: String) -> Bool"
+  ],
+  "NSWindow.standardWindowButton(_:)": [
+   "func standardWindowButton(b: NSWindow.ButtonType) -> NSButton?",
+   "func standardWindowButton(kind: NSWindow.ButtonKind) -> NSButton?"
+  ],
+  "NSWindow.styleMask": [
+   "var styleMask: NSWindow.StyleMask",
+   "var styleMask: Int"
+  ],
+  "NSWindow.titleVisibility": [
+   "var titleVisibility: NSWindow.TitleVisibility",
+   "var titleVisibility: Int"
+  ],
+  "NSWindow.titlebarSeparatorStyle": [
+   "var titlebarSeparatorStyle: NSTitlebarSeparatorStyle",
+   "var titlebarSeparatorStyle: Int"
+  ],
+  "NSWindow.toggleFullScreen(_:)": [
+   "func toggleFullScreen(sender: Any?)",
+   "func toggleFullScreen(sender: AnyObject?)"
+  ],
+  "NSWindow.toolbarStyle": [
+   "var toolbarStyle: NSWindow.ToolbarStyle",
+   "var toolbarStyle: Int"
+  ],
+  "NSWindow.zoom(_:)": [
+   "func zoom(sender: Any?)",
+   "func zoom(sender: AnyObject?)"
+  ],
+  "NSWindowController.document": [
+   "unowned(unsafe) var document: AnyObject?",
+   "var document: AnyObject?"
+  ],
+  "NSWindowController.init(windowNibName:)": [
+   "init(windowNibName: NSNib.Name)",
+   "init(windowNibName: String)"
+  ],
+  "NSWindowController.showWindow(_:)": [
+   "@IBAction func showWindow(sender: Any?)",
+   "func showWindow(sender: AnyObject?)"
+  ],
+  "NSWindowDelegate": [
+   "protocol NSWindowDelegate : NSObjectProtocol",
+   "protocol NSWindowDelegate : AnyObject"
+  ],
+  "NSWindowDelegate.windowDidBecomeKey(_:)": [
+   "@MainActor optional func windowDidBecomeKey(notification: Notification)",
+   "func windowDidBecomeKey(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidBecomeMain(_:)": [
+   "@MainActor optional func windowDidBecomeMain(notification: Notification)",
+   "func windowDidBecomeMain(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidDeminiaturize(_:)": [
+   "@MainActor optional func windowDidDeminiaturize(notification: Notification)",
+   "func windowDidDeminiaturize(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidMiniaturize(_:)": [
+   "@MainActor optional func windowDidMiniaturize(notification: Notification)",
+   "func windowDidMiniaturize(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidMove(_:)": [
+   "@MainActor optional func windowDidMove(notification: Notification)",
+   "func windowDidMove(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidResignKey(_:)": [
+   "@MainActor optional func windowDidResignKey(notification: Notification)",
+   "func windowDidResignKey(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidResignMain(_:)": [
+   "@MainActor optional func windowDidResignMain(notification: Notification)",
+   "func windowDidResignMain(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidResize(_:)": [
+   "@MainActor optional func windowDidResize(notification: Notification)",
+   "func windowDidResize(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowDidUpdate(_:)": [
+   "@MainActor optional func windowDidUpdate(notification: Notification)",
+   "func windowDidUpdate(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowShouldClose(_:)": [
+   "@MainActor optional func windowShouldClose(sender: NSWindow) -> Bool",
+   "func windowShouldClose(sender: NSWindow) -> Bool"
+  ],
+  "NSWindowDelegate.windowWillClose(_:)": [
+   "@MainActor optional func windowWillClose(notification: Notification)",
+   "func windowWillClose(notification: NSNotification)"
+  ],
+  "NSWindowDelegate.windowWillMiniaturize(_:)": [
+   "@MainActor optional func windowWillMiniaturize(notification: Notification)",
+   "func windowWillMiniaturize(notification: NSNotification)"
+  ],
+  "NSWorkspace.activateFileViewerSelecting(_:)": [
+   "func activateFileViewerSelecting(fileURLs: [URL])",
+   "@discardableResult func activateFileViewerSelecting(fileURLs: [URL]) -> Bool"
+  ],
+  "NSWorkspace.launchApplication(_:)": [
+   "func launchApplication(appName: String) -> Bool",
+   "func launchApplication(app: NSRunningApplication) -> Bool"
+  ],
+  "NSWorkspace.launchApplication(at:options:configuration:)": [
+   "func launchApplication(url: URL, options: NSWorkspace.LaunchOptions, configuration: [NSWorkspace.LaunchConfigurationKey : Any]) throws -> NSRunningApplication",
+   "@discardableResult func launchApplication(url: URL, options: Int, configuration: NSWorkspaceOpenConfiguration?) -> NSRunningApplication?"
+  ],
+  "NSWorkspace.notificationCenter": [
+   "var notificationCenter: NotificationCenter",
+   "var notificationCenter: NSNotificationCenter"
+  ],
+  "NSWorkspace.open(_:)": [
+   "func open(url: URL) -> Bool",
+   "@discardableResult func open(url: URL) -> Bool"
+  ],
+  "NSWorkspace.openApplication(at:configuration:completionHandler:)": [
+   "func openApplication(applicationURL: URL, configuration: NSWorkspace.OpenConfiguration, completionHandler: ((NSRunningApplication?, (any Error)?) -> Void)?)",
+   "func openApplication(url: URL, configuration: NSWorkspaceOpenConfiguration, completionHandler: ((NSRunningApplication?, (any Error)?) -> Void)?)"
+  ],
+  "NSWorkspace.openFile(_:)": [
+   "func openFile(fullPath: String) -> Bool",
+   "@discardableResult func openFile(fullPath: String) -> Bool"
+  ],
+  "NSWorkspace.openFile(_:withApplication:)": [
+   "func openFile(fullPath: String, withApplication appName: String?) -> Bool",
+   "@discardableResult func openFile(fullPath: String, withApplication appName: String) -> Bool"
+  ],
+  "NSWorkspace.recycle(_:)": [
+   "func recycle(URLs: [URL]) async throws -> [URL : URL]",
+   "@discardableResult func recycle(urls: [URL]) -> Bool"
+  ],
+  "NSWorkspace.selectFile(_:inFileViewerRootedAtPath:)": [
+   "func selectFile(fullPath: String?, inFileViewerRootedAtPath rootFullPath: String) -> Bool",
+   "@discardableResult func selectFile(fullPath: String?, inFileViewerRootedAtPath rootFullPath: String) -> Bool"
+  ]
+ },
  "Combine": {
-  "AnyCancellable.==(_:_:)": [
-   "static func, rhs: AnyCancellable) -> Bool",
-   "static func, b: AnyCancellable) -> Bool"
-  ],
-  "AnyCancellable.cancel()": [
-   "final func cancel()",
-   "func cancel()"
-  ],
-  "AnyCancellable.hash(into:)": [
-   "final func hash(hasher: inout Hasher)",
-   "func hash(hasher: inout Hasher)"
-  ],
-  "AnyCancellable.store(in:)": [
-   "final func store(set: inout Set<AnyCancellable>)",
-   "func store<C>(collection: inout C)"
-  ],
   "AnyPublisher": [
    "@frozen struct AnyPublisher<Output, Failure>",
    "struct AnyPublisher<Output, Failure>"
@@ -2276,10 +4138,6 @@
    "var projectedValue: Published<Value>.Publisher { mutating get set }",
    "var projectedValue: Published<Value>.Publisher"
   ],
-  "Publisher": [
-   "protocol Publisher<Output, Failure>",
-   "protocol Publisher"
-  ],
   "Publisher.allSatisfy(_:)": [
    "func allSatisfy(predicate: @escaping (Publisher.Output) -> Bool) -> Publishers.AllSatisfy<Publisher>",
    "func allSatisfy(predicate: @escaping (Publisher.Output) -> Bool) -> AnyPublisher<Bool, Publisher.Failure>"
@@ -3820,6 +5678,230 @@
    "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
    "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
   ],
+  "Publishers.Sequence.allSatisfy(_:)": [
+   "func allSatisfy(predicate: (Publishers.Sequence<Elements, Failure>.Output) -> Bool) -> Result<Bool, Failure>.Publisher",
+   "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.append(_:)": [
+   "func append(publisher: Publishers.Sequence<Elements, Failure>) -> Publishers.Sequence<Elements, Failure>",
+   "func append(elements: Publishers.Output...) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.buffer(size:prefetch:whenFull:)": [
+   "func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Publishers.Failure>) -> Publishers.Buffer<Publishers>",
+   "func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Publishers.Failure>) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.catch(_:)": [
+   "func `catch`<P>(handler: @escaping (Publishers.Failure) -> P) -> Publishers.Catch<Publishers, P>",
+   "func `catch`<P>(handler: @escaping (Publishers.Failure) -> P) -> AnyPublisher<Publishers.Output, P.Failure>"
+  ],
+  "Publishers.Sequence.collect()": [
+   "func collect() -> Result<[Publishers.Sequence<Elements, Failure>.Output], Failure>.Publisher",
+   "func collect() -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Sequence.collect(_:)": [
+   "func collect(count: Int) -> Publishers.CollectByCount<Publishers>",
+   "func collect(count: Int) -> AnyPublisher<[Publishers.Output], Publishers.Failure>"
+  ],
+  "Publishers.Sequence.combineLatest(_:)": [
+   "func combineLatest<P>(other: P) -> Publishers.CombineLatest<Publishers, P>",
+   "func combineLatest<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
+  "Publishers.Sequence.compactMap(_:)": [
+   "func compactMap<T>(transform: (Publishers.Sequence<Elements, Failure>.Output) -> T?) -> Publishers.Sequence<[T], Failure>",
+   "func compactMap<T>(transform: @escaping (Publishers.Output) -> T?) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.contains(_:)": [
+   "func contains(output: Elements.Element) -> Result<Bool, Failure>.Publisher",
+   "func contains(output: Publishers.Output) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.contains(where:)": [
+   "func contains(predicate: (Publishers.Sequence<Elements, Failure>.Output) -> Bool) -> Result<Bool, Failure>.Publisher",
+   "func contains(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.count()": [
+   "func count() -> Result<Int, Failure>.Publisher",
+   "func count() -> AnyPublisher<Int, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.drop(while:)": [
+   "func drop(predicate: (Elements.Element) -> Bool) -> Publishers.Sequence<DropWhileSequence<Elements>, Failure>",
+   "func drop(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.dropFirst(_:)": [
+   "func dropFirst(count: Int) -> Publishers.Sequence<DropFirstSequence<Elements>, Failure>",
+   "func dropFirst(count: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.filter(_:)": [
+   "func filter(isIncluded: (Publishers.Sequence<Elements, Failure>.Output) -> Bool) -> Publishers.Sequence<[Publishers.Sequence<Elements, Failure>.Output], Failure>",
+   "func filter(isIncluded: @escaping (Publishers.Output) -> Bool) -> Publishers.Filter<Publishers>"
+  ],
+  "Publishers.Sequence.first()": [
+   "func first() -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func first() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.first(where:)": [
+   "func first(predicate: (Publishers.Sequence<Elements, Failure>.Output) -> Bool) -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func first(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)": [
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Publishers>",
+   "func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Publishers.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Publishers.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.ignoreOutput()": [
+   "func ignoreOutput() -> Empty<Publishers.Sequence<Elements, Failure>.Output, Failure>",
+   "func ignoreOutput() -> AnyPublisher<Never, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.last()": [
+   "func last() -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func last() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.last(where:)": [
+   "func last(predicate: (Publishers.Sequence<Elements, Failure>.Output) -> Bool) -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func last(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.map(_:)": [
+   "func map<T>(transform: (Elements.Element) -> T) -> Publishers.Sequence<[T], Failure>",
+   "func map<T>(transform: @escaping (Publishers.Output) -> T) -> Publishers.Map<Publishers, T>"
+  ],
+  "Publishers.Sequence.mapError(_:)": [
+   "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> Publishers.MapError<Publishers, E>",
+   "func mapError<E>(transform: @escaping (Publishers.Failure) -> E) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Sequence.max()": [
+   "func max() -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func max() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.max(by:)": [
+   "func max(areInIncreasingOrder: (Publishers.Sequence<Elements, Failure>.Output, Publishers.Sequence<Elements, Failure>.Output) -> Bool) -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func max(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.merge(with:)": [
+   "func merge(other: Publishers) -> Publishers.MergeMany<Publishers>",
+   "func merge<P>(other: P) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.min()": [
+   "func min() -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func min() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.min(by:)": [
+   "func min(areInIncreasingOrder: (Publishers.Sequence<Elements, Failure>.Output, Publishers.Sequence<Elements, Failure>.Output) -> Bool) -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func min(areInIncreasingOrder: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.output(at:)": [
+   "func output(index: Elements.Index) -> Optional<Publishers.Sequence<Elements, Failure>.Output>.Publisher",
+   "func output(index: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.output(in:)": [
+   "func output(range: Range<Elements.Index>) -> Publishers.Sequence<[Publishers.Sequence<Elements, Failure>.Output], Failure>",
+   "func output(range: Range<Int>) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.prefix(_:)": [
+   "func prefix(maxLength: Int) -> Publishers.Sequence<PrefixSequence<Elements>, Failure>",
+   "func prefix(maxLength: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.prefix(while:)": [
+   "func prefix(predicate: (Elements.Element) -> Bool) -> Publishers.Sequence<[Elements.Element], Failure>",
+   "func prefix(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.prepend(_:)": [
+   "func prepend(publisher: Publishers.Sequence<Elements, Failure>) -> Publishers.Sequence<Elements, Failure>",
+   "func prepend(elements: Publishers.Output...) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.reduce(_:_:)": [
+   "func reduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Sequence<Elements, Failure>.Output) -> T) -> Result<T, Failure>.Publisher",
+   "func reduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.removeDuplicates()": [
+   "func removeDuplicates() -> Publishers.Sequence<[Publishers.Sequence<Elements, Failure>.Output], Failure>",
+   "func removeDuplicates() -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.removeDuplicates(by:)": [
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> Publishers.RemoveDuplicates<Publishers>",
+   "func removeDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) -> Bool) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.replaceEmpty(with:)": [
+   "func replaceEmpty(output: Publishers.Output) -> Publishers.ReplaceEmpty<Publishers>",
+   "func replaceEmpty(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.replaceError(with:)": [
+   "func replaceError(output: Publishers.Output) -> Publishers.ReplaceError<Publishers>",
+   "func replaceError(output: Publishers.Output) -> AnyPublisher<Publishers.Output, Never>"
+  ],
+  "Publishers.Sequence.replaceNil(with:)": [
+   "func replaceNil<T>(output: T) -> Publishers.Sequence<[Publishers.Sequence<Elements, Failure>.Output], Failure>",
+   "func replaceNil<T>(output: T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.retry(_:)": [
+   "func retry(retries: Int) -> Publishers.Retry<Publishers>",
+   "func retry(retries: Int) -> AnyPublisher<Publishers.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.scan(_:_:)": [
+   "func scan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Sequence<Elements, Failure>.Output) -> T) -> Publishers.Sequence<[T], Failure>",
+   "func scan<T>(initial: T, _ next: @escaping (T, Publishers.Output) -> T) -> AnyPublisher<T, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.setFailureType(to:)": [
+   "func setFailureType<E>(error: E.Type) -> Publishers.Sequence<Elements, E>",
+   "func setFailureType<E>(failureType: E.Type) -> AnyPublisher<Publishers.Output, E>"
+  ],
+  "Publishers.Sequence.switchToLatest()": [
+   "func switchToLatest() -> Publishers.SwitchToLatest<Publishers.Output, Publishers.SetFailureType<Publishers, Publishers.Output.Failure>>",
+   "func switchToLatest() -> AnyPublisher<Publishers.Output.Output, Publishers.Failure>"
+  ],
+  "Publishers.Sequence.tryAllSatisfy(_:)": [
+   "func tryAllSatisfy(predicate: (Publishers.Sequence<Elements, Failure>.Output) throws -> Bool) -> Result<Bool, any Error>.Publisher",
+   "func tryAllSatisfy(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Bool, any Error>"
+  ],
+  "Publishers.Sequence.tryCatch(_:)": [
+   "func tryCatch<P>(handler: @escaping (Publishers.Failure) throws -> P) -> Publishers.TryCatch<Publishers, P>",
+   "func tryCatch<P>(handler: @escaping (Publishers.Failure) throws -> P) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Sequence.tryCompactMap(_:)": [
+   "func tryCompactMap<T>(transform: @escaping (Publishers.Output) throws -> T?) -> Publishers.TryCompactMap<Publishers, T>",
+   "func tryCompactMap<T>(transform: @escaping (Publishers.Output) throws -> T?) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Sequence.tryContains(where:)": [
+   "func tryContains(predicate: (Publishers.Sequence<Elements, Failure>.Output) throws -> Bool) -> Result<Bool, any Error>.Publisher",
+   "func tryContains(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Bool, any Error>"
+  ],
+  "Publishers.Sequence.tryDrop(while:)": [
+   "func tryDrop(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryDropWhile<Publishers>",
+   "func tryDrop(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Sequence.tryFilter(_:)": [
+   "func tryFilter(isIncluded: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryFilter<Publishers>",
+   "func tryFilter(isIncluded: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Sequence.tryFirst(where:)": [
+   "func tryFirst(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryFirstWhere<Publishers>",
+   "func tryFirst(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Sequence.tryLast(where:)": [
+   "func tryLast(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryLastWhere<Publishers>",
+   "func tryLast(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Sequence.tryMap(_:)": [
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> Publishers.TryMap<Publishers, T>",
+   "func tryMap<T>(transform: @escaping (Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Sequence.tryPrefix(while:)": [
+   "func tryPrefix(predicate: @escaping (Publishers.Output) throws -> Bool) -> Publishers.TryPrefixWhile<Publishers>",
+   "func tryPrefix(predicate: @escaping (Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Sequence.tryReduce(_:_:)": [
+   "func tryReduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Sequence<Elements, Failure>.Output) throws -> T) -> Result<T, any Error>.Publisher",
+   "func tryReduce<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Sequence.tryRemoveDuplicates(by:)": [
+   "func tryRemoveDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) throws -> Bool) -> Publishers.TryRemoveDuplicates<Publishers>",
+   "func tryRemoveDuplicates(predicate: @escaping (Publishers.Output, Publishers.Output) throws -> Bool) -> AnyPublisher<Publishers.Output, any Error>"
+  ],
+  "Publishers.Sequence.tryScan(_:_:)": [
+   "func tryScan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> Publishers.TryScan<Publishers, T>",
+   "func tryScan<T>(initialResult: T, _ nextPartialResult: @escaping (T, Publishers.Output) throws -> T) -> AnyPublisher<T, any Error>"
+  ],
+  "Publishers.Sequence.zip(_:)": [
+   "func zip<P>(other: P) -> Publishers.Zip<Publishers, P>",
+   "func zip<P>(other: P) -> AnyPublisher<(Publishers.Output, P.Output), Publishers.Failure>"
+  ],
   "Publishers.Share.allSatisfy(_:)": [
    "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> Publishers.AllSatisfy<Publishers>",
    "func allSatisfy(predicate: @escaping (Publishers.Output) -> Bool) -> AnyPublisher<Bool, Publishers.Failure>"
@@ -4719,65 +6801,9 @@
   "Scheduler": [
    "protocol Scheduler<SchedulerTimeType>",
    "protocol Scheduler"
-  ],
-  "Subject": [
-   "protocol Subject<Output, Failure> : AnyObject, Publisher",
-   "protocol Subject : AnyObject, Publisher"
-  ],
-  "Subscriber": [
-   "protocol Subscriber<Input, Failure> : CustomCombineIdentifierConvertible",
-   "protocol Subscriber : AnyObject"
-  ],
-  "Subscribers.Completion": [
-   "@frozen enum Completion<Failure>",
-   "enum Completion<Failure>"
-  ],
-  "Subscribers.Demand": [
-   "@frozen struct Demand",
-   "struct Demand"
-  ],
-  "Subscribers.Demand.!=(_:_:)": [
-   "static func !, rhs: Subscribers.Demand) -> Bool",
-   "static func !, rhs: Subscribers) -> Bool"
-  ],
-  "Subscribers.Demand.+(_:_:)": [
-   "static func + (lhs: Subscribers.Demand, rhs: Int) -> Subscribers.Demand",
-   "static func + (a: Subscribers.Demand, b: Subscribers.Demand) -> Subscribers.Demand"
-  ],
-  "Subscribers.Demand.-(_:_:)": [
-   "static func - (lhs: Subscribers.Demand, rhs: Int) -> Subscribers.Demand",
-   "static func - (a: Subscribers.Demand, b: Subscribers.Demand) -> Subscribers.Demand"
-  ],
-  "Subscribers.Demand.<(_:_:)": [
-   "static func < (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Bool",
-   "static func < (a: Subscribers.Demand, b: Subscribers.Demand) -> Bool"
-  ],
-  "Subscribers.Demand.<=(_:_:)": [
-   "static func <, rhs: Subscribers.Demand) -> Bool",
-   "static func <, rhs: Subscribers) -> Bool"
-  ],
-  "Subscribers.Demand.>(_:_:)": [
-   "static func > (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Bool",
-   "static func > (lhs: Subscribers, rhs: Subscribers) -> Bool"
-  ],
-  "Subscribers.Demand.>=(_:_:)": [
-   "static func >, rhs: Subscribers.Demand) -> Bool",
-   "static func >, rhs: Subscribers) -> Bool"
-  ],
-  "Subscribers.Demand.max": [
-   "var max: Int?",
-   "let max: Int?"
-  ],
-  "Subscription": [
-   "protocol Subscription : Cancellable, CustomCombineIdentifierConvertible",
-   "protocol Subscription : Cancellable"
   ]
  },
  "CoreGraphics": {
-  "CGColor": [
-   "class CGColor",
-   "@objc(CGColor) class CGColor"
-  ],
   "CGColor.black": [
    "class var black: CGColor",
    "static var black: CGColor"
@@ -4813,10 +6839,6 @@
   "CGColorSpace.sRGB": [
    "class var sRGB: CFString",
    "static var sRGB: CGColorSpace"
-  ],
-  "CGContext": [
-   "class CGContext",
-   "@objc(CGContext) class CGContext"
   ],
   "CGContext.addArc(tangent1End:tangent2End:radius:)": [
    "func addArc(tangent1End: CGPoint, tangent2End: CGPoint, radius: CGFloat)",
@@ -4941,10 +6963,6 @@
   "CGGradient.init(colorsSpace:colors:locations:)": [
    "init?(space: CGColorSpace?, colors: CFArray, locations: UnsafePointer<CGFloat>?)",
    "init?(colorsSpace: CGColorSpace?, colors: [CGColor], locations: [CGFloat]?)"
-  ],
-  "CGImage": [
-   "class CGImage",
-   "@objc(CGImage) class CGImage"
   ],
   "CGMainDisplayID()": [
    "func CGMainDisplayID() -> CGDirectDisplayID",
@@ -5138,10 +7156,6 @@
    "mutating func append<SourceType>(buffer: UnsafeBufferPointer<SourceType>)",
    "mutating func append(other: Data)"
   ],
-  "Data.append(contentsOf:)": [
-   "mutating func append<S>(elements: S)",
-   "mutating func append(bytes: [UInt8])"
-  ],
   "Data.base64EncodedString(options:)": [
    "func base64EncodedString(options: Data.Base64EncodingOptions) -> String",
    "func base64EncodedString(options: Int) -> String"
@@ -5154,29 +7168,9 @@
    "var indices: Range<Int>",
    "var indices: Range<Data.Index>"
   ],
-  "Data.init(_:)": [
-   "init<S>(elements: S)",
-   "init(bytes: [UInt8])"
-  ],
   "Data.init(base64Encoded:options:)": [
    "init?(base64Data: Data, options: Data.Base64DecodingOptions)",
    "init?(string: String, options: Int)"
-  ],
-  "Data.init(repeating:count:)": [
-   "init(repeatedValue: UInt8, count: Int)",
-   "init(repeatedValue: Data.Element, count: Int)"
-  ],
-  "Data.makeIterator()": [
-   "func makeIterator() -> Data.Iterator",
-   "func makeIterator() -> IndexingIterator<Data>"
-  ],
-  "Data.publisher": [
-   "var publisher: Publishers.Sequence<Data, Never>",
-   "var publisher: SequencePublisher<Data.Element>"
-  ],
-  "Data.replaceSubrange(_:with:)": [
-   "mutating func replaceSubrange<ByteCollection>(subrange: Range<Data.Index>, with newElements: ByteCollection)",
-   "mutating func replaceSubrange<C>(subrange: Range<Int>, with newElements: C)"
   ],
   "Data.reserveCapacity(_:)": [
    "mutating func reserveCapacity(minimumCapacity: Int)",
@@ -5238,25 +7232,9 @@
    "func format(value: Date) -> String",
    "func format(d: Date) -> String"
   ],
-  "Date.addTimeInterval(_:)": [
-   "mutating func addTimeInterval(timeInterval: Double)",
-   "mutating func addTimeInterval(t: Double)"
-  ],
-  "Date.addingTimeInterval(_:)": [
-   "func addingTimeInterval(timeInterval: Double) -> Date",
-   "func addingTimeInterval(t: Double) -> Date"
-  ],
   "Date.formatted(_:)": [
    "func formatted<F>(format: F) -> F.FormatOutput",
    "func formatted(style: ISO8601DateFormatter) -> String"
-  ],
-  "Date.init(timeIntervalSinceReferenceDate:)": [
-   "init(ti: Double)",
-   "init(timeIntervalSinceReferenceDate: Double)"
-  ],
-  "Date.timeIntervalSince(_:)": [
-   "func timeIntervalSince(date: Date) -> TimeInterval",
-   "func timeIntervalSince(d: Date) -> Double"
   ],
   "DateComponents": [
    "struct DateComponents",
@@ -5306,10 +7284,6 @@
    "func precision(p: FloatingPointFormatStyle<Value>.Configuration.Precision) -> FloatingPointFormatStyle<Value>",
    "func precision(p: FloatingPointFormatStyle.Configuration.Precision) -> FloatingPointFormatStyle"
   ],
-  "ISO8601DateFormatter": [
-   "class ISO8601DateFormatter",
-   "@objc(ISO8601DateFormatter) class ISO8601DateFormatter"
-  ],
   "ISO8601DateFormatter.date(from:)": [
    "func date(string: String) -> Date?",
    "func date(string: NSString) -> Date?"
@@ -5318,9 +7292,9 @@
    "init()",
    "override init()"
   ],
-  "IndexPath.publisher": [
-   "var publisher: Publishers.Sequence<IndexPath, Never>",
-   "var publisher: SequencePublisher<IndexPath.Element>"
+  "IndexSet.init(integersIn:)": [
+   "init?(indices: RangeSet<Int>)",
+   "init<R>(range: R)"
   ],
   "IntegerFormatStyle": [
    "struct IntegerFormatStyle<Value>",
@@ -5362,10 +7336,6 @@
    "func setEventHandler(handler: Any, andSelector handleEventSelector: Selector, forEventClass eventClass: AEEventClass, andEventID eventID: AEEventID)",
    "func setEventHandler(handler: NSObject, andSelector handleSelector: String, forEventClass eventClass: AEEventClass, andEventID eventID: AEEventID)"
   ],
-  "NSAppleScript": [
-   "class NSAppleScript",
-   "@objc(NSAppleScript) class NSAppleScript"
-  ],
   "NSAppleScript.executeAndReturnError(_:)": [
    "func executeAndReturnError(errorInfo: AutoreleasingUnsafeMutablePointer<NSDictionary?>?) -> NSAppleEventDescriptor",
    "func executeAndReturnError(error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSAppleEventDescriptor"
@@ -5373,10 +7343,6 @@
   "NSAppleScript.source": [
    "var source: String?",
    "let source: String"
-  ],
-  "NSArray": [
-   "class NSArray",
-   "@objc(NSArray) class NSArray"
   ],
   "NSArray.init()": [
    "init()",
@@ -5394,10 +7360,6 @@
    "func reverseObjectEnumerator() -> NSEnumerator",
    "@objc func reverseObjectEnumerator() -> NSEnumerator"
   ],
-  "NSAttributedString": [
-   "class NSAttributedString",
-   "@objc(NSAttributedString) class NSAttributedString"
-  ],
   "NSAttributedString.attribute(_:at:effectiveRange:)": [
    "func attribute(attrName: NSAttributedString.Key, at location: Int, effectiveRange range: NSRangePointer?) -> Any?",
    "func attribute(name: NSString, at i: Int, effectiveRange range: UnsafeMutablePointer<NSRange>?) -> NSObject?"
@@ -5413,10 +7375,6 @@
   "NSAttributedString.init(string:attributes:)": [
    "init(str: String, attributes attrs: [NSAttributedString.Key : Any]?)",
    "init(string: String, attributes: NSDictionary?)"
-  ],
-  "NSCalendar": [
-   "class NSCalendar",
-   "@objc(NSCalendar) class NSCalendar"
   ],
   "NSCalendar.components(_:from:)": [
    "func components(unitFlags: NSCalendar.Unit, from date: Date) -> DateComponents",
@@ -5434,21 +7392,9 @@
    "func isDate(date1: Date, inSameDayAs date2: Date) -> Bool",
    "@objc func isDate(a: NSDate, inSameDayAs b: NSDate) -> Int32"
   ],
-  "NSCharacterSet": [
-   "class NSCharacterSet",
-   "@objc(NSCharacterSet) class NSCharacterSet"
-  ],
-  "NSComparisonPredicate": [
-   "class NSComparisonPredicate",
-   "@objc(NSComparisonPredicate) class NSComparisonPredicate"
-  ],
   "NSComparisonPredicate.options": [
    "var options: NSComparisonPredicate.Options",
    "var options: Int"
-  ],
-  "NSCompoundPredicate": [
-   "class NSCompoundPredicate",
-   "@objc(NSCompoundPredicate) class NSCompoundPredicate"
   ],
   "NSCompoundPredicate.init(type:subpredicates:)": [
    "init(type: NSCompoundPredicate.LogicalType, subpredicates: [NSPredicate])",
@@ -5457,10 +7403,6 @@
   "NSCompoundPredicate.subpredicates": [
    "var subpredicates: [Any]",
    "var subpredicates: [NSPredicate]"
-  ],
-  "NSCondition": [
-   "class NSCondition",
-   "@objc(NSCondition) class NSCondition"
   ],
   "NSCondition.broadcast()": [
    "func broadcast()",
@@ -5474,21 +7416,13 @@
    "func wait()",
    "@objc func wait() -> Int32"
   ],
-  "NSData": [
-   "class NSData",
-   "@objc(NSData) class NSData"
-  ],
   "NSData.init(base64EncodedString:options:)": [
    "init?(base64String: String, options: NSData.Base64DecodingOptions)",
-   "@objc(initWithBase64EncodedString:options:) init?(s: NSString, options: Int)"
+   "init?(s: NSString, options: Int)"
   ],
   "NSData.init(contentsOfFile:)": [
    "init?(path: String)",
-   "@objc(initWithContentsOfFile:) init?(path: UnsafePointer<CChar>?)"
-  ],
-  "NSDate": [
-   "class NSDate",
-   "@objc(NSDate) class NSDate"
+   "init?(path: UnsafePointer<CChar>?)"
   ],
   "NSDate.compare(_:)": [
    "func compare(other: Date) -> ComparisonResult",
@@ -5509,10 +7443,6 @@
   "NSDate.laterDate(_:)": [
    "func laterDate(anotherDate: Date) -> Date",
    "@objc func laterDate(other: NSDate) -> NSDate"
-  ],
-  "NSDateComponents": [
-   "class NSDateComponents",
-   "@objc(NSDateComponents) class NSDateComponents"
   ],
   "NSDateComponents.day": [
    "var day: Int",
@@ -5546,14 +7476,6 @@
    "var year: Int",
    "var year: Int?"
   ],
-  "NSDecimalNumber": [
-   "class NSDecimalNumber",
-   "@objc(NSDecimalNumber) class NSDecimalNumber"
-  ],
-  "NSDictionary": [
-   "class NSDictionary",
-   "@objc(NSDictionary) class NSDictionary"
-  ],
   "NSDictionary.init()": [
    "init()",
    "override init()"
@@ -5566,37 +7488,17 @@
    "func object(aKey: Any) -> Any?",
    "func object(key: NSString!) -> NSObject!"
   ],
-  "NSEnumerator": [
-   "class NSEnumerator",
-   "@objc(NSEnumerator) class NSEnumerator"
-  ],
   "NSEnumerator.nextObject()": [
    "func nextObject() -> Any?",
    "@objc func nextObject() -> NSObject?"
-  ],
-  "NSError": [
-   "class NSError",
-   "@objc(NSError) class NSError"
   ],
   "NSError.init(domain:code:userInfo:)": [
    "init(domain: String, code: Int, userInfo dict: [String : Any]?)",
    "@objc init(domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?)"
   ],
-  "NSException": [
-   "class NSException",
-   "@objc(NSException) class NSException"
-  ],
-  "NSExpression": [
-   "class NSExpression",
-   "@objc(NSExpression) class NSExpression"
-  ],
   "NSExpression.expressionType": [
    "var expressionType: NSExpression.ExpressionType",
    "var expressionType: NSExpressionType"
-  ],
-  "NSFileCoordinator": [
-   "class NSFileCoordinator",
-   "@objc(NSFileCoordinator) class NSFileCoordinator"
   ],
   "NSFileCoordinator.cancel()": [
    "func cancel()",
@@ -5614,17 +7516,9 @@
    "var presentedItemURL: URL?",
    "var presentedItemURL: NSURL?"
   ],
-  "NSIndexPath": [
-   "class NSIndexPath",
-   "@objc(NSIndexPath) class NSIndexPath"
-  ],
   "NSIndexPath.init(index:)": [
    "init(index: Int)",
    "init!(i: Int)"
-  ],
-  "NSIndexSet": [
-   "class NSIndexSet",
-   "@objc(NSIndexSet) class NSIndexSet"
   ],
   "NSIndexSet.contains(_:)": [
    "func contains(indexSet: IndexSet) -> Bool",
@@ -5633,10 +7527,6 @@
   "NSIndexSet.init(index:)": [
    "init(value: Int)",
    "init!(i: Int)"
-  ],
-  "NSItemProvider": [
-   "class NSItemProvider",
-   "@objc(NSItemProvider) class NSItemProvider"
   ],
   "NSItemProvider.canLoadObject(ofClass:)": [
    "func canLoadObject(aClass: any NSItemProviderReading.Type) -> Bool",
@@ -5657,10 +7547,6 @@
   "NSItemProvider.loadObject(ofClass:completionHandler:)": [
    "func loadObject(aClass: any NSItemProviderReading.Type, completionHandler: @escaping ((any NSItemProviderReading)?, (any Error)?) -> Void) -> Progress",
    "func loadObject<T>(cls: T.Type, completionHandler: @escaping (T?, (any Error)?) -> Void)"
-  ],
-  "NSKeyedArchiver": [
-   "class NSKeyedArchiver",
-   "@objc(NSKeyedArchiver) class NSKeyedArchiver"
   ],
   "NSKeyedArchiver.archivedData(withRootObject:)": [
    "class func archivedData(rootObject: Any) -> Data",
@@ -5684,7 +7570,7 @@
   ],
   "NSKeyedArchiver.init(forWritingWith:)": [
    "init(data: NSMutableData)",
-   "@objc(initForWritingWithMutableData:) init(data: NSData?)"
+   "init(data: NSData?)"
   ],
   "NSKeyedArchiver.requiresSecureCoding": [
    "var requiresSecureCoding: Bool",
@@ -5710,10 +7596,6 @@
    "optional func archiverWillFinish(archiver: NSKeyedArchiver)",
    "func archiverWillFinish(archiver: NSKeyedArchiver)"
   ],
-  "NSKeyedUnarchiver": [
-   "class NSKeyedUnarchiver",
-   "@objc(NSKeyedUnarchiver) class NSKeyedUnarchiver"
-  ],
   "NSKeyedUnarchiver.containsValue(forKey:)": [
    "func containsValue(key: String) -> Bool",
    "func containsValue(key: NSString) -> Int32"
@@ -5724,7 +7606,7 @@
   ],
   "NSKeyedUnarchiver.init(forReadingWith:)": [
    "init(data: Data)",
-   "@objc(initForReadingWithData:) init(data: NSData)"
+   "init(data: NSData)"
   ],
   "NSKeyedUnarchiver.init(forReadingWithData:)": [
    "init(data: Data)",
@@ -5758,10 +7640,6 @@
    "optional func unarchiverDidFinish(unarchiver: NSKeyedUnarchiver)",
    "func unarchiverDidFinish(unarchiver: NSKeyedUnarchiver)"
   ],
-  "NSLocale": [
-   "class NSLocale",
-   "@objc(NSLocale) class NSLocale"
-  ],
   "NSLocale.displayName(forKey:value:)": [
    "func displayName(key: NSLocale.Key, value: Any) -> String?",
    "@objc func displayName(key: NSString, value: NSString) -> NSString?"
@@ -5770,21 +7648,9 @@
    "init(string: String)",
    "init!(id: UnsafePointer<CChar>!)"
   ],
-  "NSLock": [
-   "class NSLock",
-   "@objc(NSLock) class NSLock"
-  ],
   "NSLog(_:_:)": [
    "func NSLog(format: String, _ args: any CVarArg...)",
    "func NSLog(format: String, _ args: Any...)"
-  ],
-  "NSMachPort": [
-   "class NSMachPort",
-   "@objc(NSMachPort) class NSMachPort"
-  ],
-  "NSMeasurement": [
-   "class NSMeasurement",
-   "@objc(NSMeasurement) class NSMeasurement"
   ],
   "NSMeasurement.adding(_:)": [
    "func adding(measurement: Measurement<Unit>) -> Measurement<Unit>",
@@ -5810,10 +7676,6 @@
    "var unit: Unit",
    "let unit: NSUnit"
   ],
-  "NSMutableArray": [
-   "class NSMutableArray",
-   "@objc(NSMutableArray) class NSMutableArray"
-  ],
   "NSMutableArray.init()": [
    "init()",
    "override init()"
@@ -5829,10 +7691,6 @@
   "NSMutableArray.setArray(_:)": [
    "func setArray(otherArray: [Any])",
    "@objc func setArray(a: NSArray)"
-  ],
-  "NSMutableAttributedString": [
-   "class NSMutableAttributedString",
-   "@objc(NSMutableAttributedString) class NSMutableAttributedString"
   ],
   "NSMutableAttributedString.addAttribute(_:value:range:)": [
    "func addAttribute(name: NSAttributedString.Key, value: Any, range: NSRange)",
@@ -5858,17 +7716,9 @@
    "func setAttributes(attrs: [NSAttributedString.Key : Any]?, range: NSRange)",
    "func setAttributes(attrs: NSDictionary?, range: NSRange)"
   ],
-  "NSMutableData": [
-   "class NSMutableData",
-   "@objc(NSMutableData) class NSMutableData"
-  ],
   "NSMutableData.setData(_:)": [
    "func setData(data: Data)",
    "@objc func setData(other: NSData)"
-  ],
-  "NSMutableDictionary": [
-   "class NSMutableDictionary",
-   "@objc(NSMutableDictionary) class NSMutableDictionary"
   ],
   "NSMutableDictionary.init()": [
    "init()",
@@ -5882,10 +7732,6 @@
    "func setDictionary(otherDictionary: [AnyHashable : Any])",
    "@objc func setDictionary(other: NSDictionary)"
   ],
-  "NSMutableIndexSet": [
-   "class NSMutableIndexSet",
-   "@objc(NSMutableIndexSet) class NSMutableIndexSet"
-  ],
   "NSMutableIndexSet.add(_:)": [
    "func add(value: Int)",
    "func add(i: Int)"
@@ -5897,10 +7743,6 @@
   "NSMutableIndexSet.removeAllIndexes()": [
    "func removeAllIndexes()",
    "@objc func removeAllIndexes()"
-  ],
-  "NSMutableOrderedSet": [
-   "class NSMutableOrderedSet",
-   "@objc(NSMutableOrderedSet) class NSMutableOrderedSet"
   ],
   "NSMutableOrderedSet.add(_:)": [
    "func add(object: Any)",
@@ -5922,10 +7764,6 @@
    "func removeAllObjects()",
    "@objc func removeAllObjects()"
   ],
-  "NSMutableSet": [
-   "class NSMutableSet",
-   "@objc(NSMutableSet) class NSMutableSet"
-  ],
   "NSMutableSet.init()": [
    "init()",
    "override init()"
@@ -5938,10 +7776,6 @@
    "func setSet(otherSet: Set<AnyHashable>)",
    "@objc func setSet(other: NSSet)"
   ],
-  "NSMutableString": [
-   "class NSMutableString",
-   "@objc(NSMutableString) class NSMutableString"
-  ],
   "NSMutableString.append(_:)": [
    "func append(aString: String)",
    "func append(other: NSString!)"
@@ -5950,29 +7784,13 @@
    "func setString(aString: String)",
    "@objc func setString(s: NSString)"
   ],
-  "NSMutableURLRequest": [
-   "class NSMutableURLRequest",
-   "@objc(NSMutableURLRequest) class NSMutableURLRequest"
-  ],
   "NSNotFound": [
    "var NSNotFound: Int",
    "let NSNotFound: Int"
   ],
-  "NSNotification": [
-   "class NSNotification",
-   "@objc(NSNotification) class NSNotification"
-  ],
   "NSNotification.init(name:object:userInfo:)": [
    "init(name: NSNotification.Name, object: Any?, userInfo: [AnyHashable : Any]?)",
    "@objc init(name: NSString, object: NSObject?, userInfo: NSDictionary?)"
-  ],
-  "NSNull": [
-   "class NSNull",
-   "@objc(NSNull) class NSNull"
-  ],
-  "NSNumber": [
-   "class NSNumber",
-   "@objc(NSNumber) class NSNumber"
   ],
   "NSNumber.compare(_:)": [
    "func compare(otherNumber: NSNumber) -> ComparisonResult",
@@ -5985,10 +7803,6 @@
   "NSNumber.init(double:)": [
    "init(value: Double)",
    "@objc init(value: Double)"
-  ],
-  "NSOrderedSet": [
-   "class NSOrderedSet",
-   "@objc(NSOrderedSet) class NSOrderedSet"
   ],
   "NSOrderedSet.contains(_:)": [
    "func contains(object: Any) -> Bool",
@@ -6010,10 +7824,6 @@
    "func object(idx: Int) -> Any",
    "func object(i: Int) -> NSObject!"
   ],
-  "NSPredicate": [
-   "class NSPredicate",
-   "@objc(NSPredicate) class NSPredicate"
-  ],
   "NSPredicate.evaluate(with:)": [
    "func evaluate(object: Any?) -> Bool",
    "func evaluate(o: NSObject!) -> Bool"
@@ -6021,14 +7831,6 @@
   "NSRange": [
    "typealias NSRange",
    "struct NSRange"
-  ],
-  "NSRecursiveLock": [
-   "class NSRecursiveLock",
-   "@objc(NSRecursiveLock) class NSRecursiveLock"
-  ],
-  "NSRegularExpression": [
-   "class NSRegularExpression",
-   "@objc(NSRegularExpression) class NSRegularExpression"
   ],
   "NSRegularExpression.escapedPattern(for:)": [
    "class func escapedPattern(string: String) -> String",
@@ -6062,10 +7864,6 @@
    "func stringByReplacingMatches(string: String, options: NSRegularExpression.MatchingOptions, range: NSRange, withTemplate templ: String) -> String",
    "func stringByReplacingMatches(s: NSString, options: UInt, range: NSRange, withTemplate template: NSString) -> NSString"
   ],
-  "NSSet": [
-   "class NSSet",
-   "@objc(NSSet) class NSSet"
-  ],
   "NSSet.anyObject()": [
    "func anyObject() -> Any?",
    "@objc func anyObject() -> NSObject?"
@@ -6086,17 +7884,9 @@
    "func objectEnumerator() -> NSEnumerator",
    "@objc func objectEnumerator() -> NSEnumerator"
   ],
-  "NSSortDescriptor": [
-   "class NSSortDescriptor",
-   "@objc(NSSortDescriptor) class NSSortDescriptor"
-  ],
   "NSSortDescriptor.init(key:ascending:)": [
    "init(key: String?, ascending: Bool)",
-   "@objc(initWithKey:ascending:) init(key: NSString, ascending: Bool)"
-  ],
-  "NSString": [
-   "class NSString",
-   "@objc(NSString) class NSString"
+   "init(key: NSString, ascending: Bool)"
   ],
   "NSString.caseInsensitiveCompare(_:)": [
    "func caseInsensitiveCompare(string: String) -> ComparisonResult",
@@ -6108,7 +7898,7 @@
   ],
   "NSString.compare(_:options:)": [
    "func compare(string: String, options mask: NSString.CompareOptions) -> ComparisonResult",
-   "@objc(compare:options:) func compare(other: NSString, options: Int) -> Int32"
+   "func compare(other: NSString, options: Int) -> Int32"
   ],
   "NSString.hasPrefix(_:)": [
    "func hasPrefix(str: String) -> Bool",
@@ -6128,7 +7918,7 @@
   ],
   "NSString.init(data:encoding:)": [
    "init?(data: Data, encoding: UInt)",
-   "@objc(initWithData:encoding:) init?(data: NSData, encoding: Int)"
+   "init?(data: NSData, encoding: Int)"
   ],
   "NSString.init(format:_:)": [
    "init(format: NSString, _ args: any CVarArg...)",
@@ -6136,7 +7926,7 @@
   ],
   "NSString.init(utf8String:)": [
    "init?(nullTerminatedCString: UnsafePointer<CChar>)",
-   "@objc(initWithUTF8String:) init(utf8String: UnsafePointer<CChar>?)"
+   "init(utf8String: UnsafePointer<CChar>?)"
   ],
   "NSString.localizedCaseInsensitiveCompare(_:)": [
    "func localizedCaseInsensitiveCompare(string: String) -> ComparisonResult",
@@ -6150,21 +7940,13 @@
    "func replacingOccurrences(target: String, with replacement: String) -> String",
    "@objc func replacingOccurrences(target: NSString, with replacement: NSString) -> NSString"
   ],
-  "NSTextCheckingResult": [
-   "class NSTextCheckingResult",
-   "@objc(NSTextCheckingResult) class NSTextCheckingResult"
-  ],
   "NSTextCheckingResult.range(at:)": [
    "func range(idx: Int) -> NSRange",
    "func range(i: Int) -> NSRange"
   ],
-  "NSTimeZone": [
-   "class NSTimeZone",
-   "@objc(NSTimeZone) class NSTimeZone"
-  ],
   "NSTimeZone.abbreviation(for:)": [
    "func abbreviation(aDate: Date) -> String?",
-   "@objc(abbreviationForDate:) func abbreviation(date: NSDate) -> NSString"
+   "func abbreviation(date: NSDate) -> NSString"
   ],
   "NSTimeZone.init(name:)": [
    "init?(tzName: String)",
@@ -6172,11 +7954,7 @@
   ],
   "NSTimeZone.secondsFromGMT(for:)": [
    "func secondsFromGMT(aDate: Date) -> Int",
-   "@objc(secondsFromGMTForDate:) func secondsFromGMT(date: NSDate) -> Int"
-  ],
-  "NSURL": [
-   "class NSURL",
-   "@objc(NSURL) class NSURL"
+   "func secondsFromGMT(date: NSDate) -> Int"
   ],
   "NSURL.appendingPathComponent(_:)": [
    "func appendingPathComponent(pathComponent: String) -> URL?",
@@ -6198,25 +7976,17 @@
    "init(name: String, value: String?)",
    "init!(name: NSString!, value: NSString!)"
   ],
-  "NSURLRequest": [
-   "class NSURLRequest",
-   "@objc(NSURLRequest) class NSURLRequest"
-  ],
   "NSURLRequest.init(URL:)": [
    "init(URL: URL)",
    "init!(url: NSURL!)"
   ],
   "NSURLRequest.init(url:)": [
    "init(URL: URL)",
-   "@objc(initWithURL:) init(url: NSURL?)"
+   "init(url: NSURL?)"
   ],
   "NSURLRequest.init(url:cachePolicy:timeoutInterval:)": [
    "init(URL: URL, cachePolicy: NSURLRequest.CachePolicy, timeoutInterval: Double)",
-   "@objc(initWithURL:cachePolicy:timeoutInterval:) init(url: NSURL?, cachePolicy: Int, timeoutInterval: Double)"
-  ],
-  "NSUUID": [
-   "class NSUUID",
-   "@objc(NSUUID) class NSUUID"
+   "init(url: NSURL?, cachePolicy: Int, timeoutInterval: Double)"
   ],
   "NSUUID.getBytes(_:)": [
    "func getBytes(uuid: UnsafeMutablePointer<UInt8>)",
@@ -6232,11 +8002,7 @@
   ],
   "NSUUID.init(uuidString:)": [
    "init?(string: String)",
-   "@objc(initWithUUIDString:) init?(s: NSString?)"
-  ],
-  "NSUserActivity": [
-   "class NSUserActivity",
-   "@objc(NSUserActivity) class NSUserActivity"
+   "init?(s: NSString?)"
   ],
   "NSUserActivity.activityType": [
    "var activityType: String",
@@ -6257,10 +8023,6 @@
   "NSUserActivity.userInfo": [
    "var userInfo: [AnyHashable : Any]?",
    "var userInfo: [String : Any]"
-  ],
-  "NSValue": [
-   "class NSValue",
-   "@objc(NSValue) class NSValue"
   ],
   "Process": [
    "class Process",
@@ -6346,29 +8108,9 @@
    "static func, rhs: URL) -> Bool",
    "static func, b: URL) -> Bool"
   ],
-  "URL.appendingPathComponent(_:)": [
-   "func appendingPathComponent(pathComponent: String) -> URL",
-   "func appendingPathComponent(c: String) -> URL"
-  ],
-  "URL.appendingPathComponent(_:isDirectory:)": [
-   "func appendingPathComponent(pathComponent: String, isDirectory: Bool) -> URL",
-   "func appendingPathComponent(c: String, isDirectory: Bool) -> URL"
-  ],
-  "URL.appendingPathExtension(_:)": [
-   "func appendingPathExtension(pathExtension: String) -> URL",
-   "func appendingPathExtension(ext: String) -> URL"
-  ],
   "URL.init(_:)": [
    "init?(path: FilePath)",
    "init(ns: NSURL)"
-  ],
-  "URL.init(string:relativeTo:)": [
-   "init?(string: String, relativeTo url: URL?)",
-   "init?(string: String, relativeTo base: URL?)"
-  ],
-  "URL.standardized": [
-   "var standardized: URL",
-   "var standardized: URL?"
   ],
   "UUID.==(_:_:)": [
    "static func, rhs: UUID) -> Bool",
@@ -6774,16 +8516,7 @@
   ]
  },
  "OSLog": {},
- "Observation": {
-  "Observable": [
-   "protocol Observable",
-   "protocol Observable : AnyObject"
-  ],
-  "ObservationIgnored()": [
-   "@attached(accessor) macro ObservationIgnored()",
-   "@attached(accessor, names: named(willSet)) macro ObservationIgnored()"
-  ]
- },
+ "Observation": {},
  "QuartzCore": {
   "CAAction.run(forKey:object:arguments:)": [
    "func run(event: String, object anObject: Any, arguments dict: [AnyHashable : Any]?)",
@@ -6809,10 +8542,6 @@
    "var animations: [CAAnimation]?",
    "var animations: [CAAnimation]"
   ],
-  "CADisplayLink": [
-   "class CADisplayLink",
-   "@objc(CADisplayLink) class CADisplayLink"
-  ],
   "CADisplayLink.duration": [
    "var duration: CFTimeInterval",
    "var duration: Double"
@@ -6825,10 +8554,6 @@
    "var timestamp: CFTimeInterval",
    "var timestamp: Double"
   ],
-  "CAEmitterCell": [
-   "class CAEmitterCell",
-   "@objc(CAEmitterCell) class CAEmitterCell"
-  ],
   "CAEmitterCell.contents": [
    "var contents: Any?",
    "var contents: CGImage?"
@@ -6836,10 +8561,6 @@
   "CAEmitterCell.name": [
    "var name: String?",
    "var name: String"
-  ],
-  "CAEmitterLayer": [
-   "class CAEmitterLayer",
-   "@objc(CAEmitterLayer) class CAEmitterLayer"
   ],
   "CAEmitterLayer.emitterMode": [
    "var emitterMode: CAEmitterLayerEmitterMode",
@@ -6852,10 +8573,6 @@
   "CAEmitterLayer.renderMode": [
    "var renderMode: CAEmitterLayerRenderMode",
    "var renderMode: String"
-  ],
-  "CAGradientLayer": [
-   "class CAGradientLayer",
-   "@objc(CAGradientLayer) class CAGradientLayer"
   ],
   "CAGradientLayer.colors": [
    "var colors: [Any]?",
@@ -6949,10 +8666,6 @@
    "static var linear: CAMediaTimingFunctionName",
    "case linear"
   ],
-  "CAMetalLayer": [
-   "class CAMetalLayer",
-   "@objc(CAMetalLayer) class CAMetalLayer"
-  ],
   "CAMetalLayer.device": [
    "var device: (any MTLDevice)?",
    "var device: AnyObject?"
@@ -6965,17 +8678,9 @@
    "var pixelFormat: MTLPixelFormat",
    "var pixelFormat: Int"
   ],
-  "CAReplicatorLayer": [
-   "class CAReplicatorLayer",
-   "@objc(CAReplicatorLayer) class CAReplicatorLayer"
-  ],
   "CAReplicatorLayer.instanceDelay": [
    "var instanceDelay: CFTimeInterval",
    "var instanceDelay: Double"
-  ],
-  "CAShapeLayer": [
-   "class CAShapeLayer",
-   "@objc(CAShapeLayer) class CAShapeLayer"
   ],
   "CAShapeLayer.fillRule": [
    "var fillRule: CAShapeLayerFillRule",
@@ -6993,10 +8698,6 @@
    "var settlingDuration: CFTimeInterval",
    "var settlingDuration: Double"
   ],
-  "CATextLayer": [
-   "class CATextLayer",
-   "@objc(CATextLayer) class CATextLayer"
-  ],
   "CATextLayer.alignmentMode": [
    "var alignmentMode: CATextLayerAlignmentMode",
    "var alignmentMode: String"
@@ -7008,10 +8709,6 @@
   "CATextLayer.truncationMode": [
    "var truncationMode: CATextLayerTruncationMode",
    "var truncationMode: String"
-  ],
-  "CATransaction": [
-   "class CATransaction",
-   "@objc(CATransaction) class CATransaction"
   ],
   "CATransaction.setAnimationDuration(_:)": [
    "class func setAnimationDuration(dur: CFTimeInterval)",

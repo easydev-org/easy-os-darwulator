@@ -22636,6 +22636,14 @@
     "stringForKey(_:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)Dimension": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class Dimension",
+   "title": [
+    "Dimension"
+   ]
+  },
   "c:@M@Foundation@objc(cs)ISO8601DateFormatter": {
    "access": "public",
    "kind": "swift.class",
@@ -30228,6 +30236,54 @@
     "Timer"
    ]
   },
+  "c:@M@Foundation@objc(cs)Unit": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class Unit",
+   "title": [
+    "Unit"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)UnitArea": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class UnitArea",
+   "title": [
+    "UnitArea"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)UnitLength": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class UnitLength",
+   "title": [
+    "UnitLength"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)UnitMass": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class UnitMass",
+   "title": [
+    "UnitMass"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)UnitTemperature": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class UnitTemperature",
+   "title": [
+    "UnitTemperature"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)UnitVolume": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class UnitVolume",
+   "title": [
+    "UnitVolume"
+   ]
+  },
   "c:@M@Foundation@objc(pl)NSFilePresenter": {
    "access": "public",
    "kind": "swift.protocol",
@@ -33788,6 +33844,589 @@
     "Protocol"
    ]
   },
+  "s:10Foundation10CocoaErrorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CocoaError",
+   "title": [
+    "CocoaError"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV10helpAnchorSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var helpAnchor: String? { get }",
+   "title": [
+    "CocoaError",
+    "helpAnchor"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV10underlyings0C0_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underlying: (any Error)? { get }",
+   "title": [
+    "CocoaError",
+    "underlying"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV11errorDomainSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var errorDomain: String { get }",
+   "title": [
+    "CocoaError",
+    "errorDomain"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV13errorUserInfoSDySSypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var errorUserInfo: [String : Any] { get }",
+   "title": [
+    "CocoaError",
+    "errorUserInfo"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV13failureReasonSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var failureReason: String? { get }",
+   "title": [
+    "CocoaError",
+    "failureReason"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV14stringEncodingSSAAE0E0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stringEncoding: String.Encoding? { get }",
+   "title": [
+    "CocoaError",
+    "stringEncoding"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV16errorDescriptionSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var errorDescription: String? { get }",
+   "title": [
+    "CocoaError",
+    "errorDescription"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV16underlyingErrorsSays0C0_pGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underlyingErrors: [any Error] { get }",
+   "title": [
+    "CocoaError",
+    "underlyingErrors"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV18recoverySuggestionSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var recoverySuggestion: String? { get }",
+   "title": [
+    "CocoaError",
+    "recoverySuggestion"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV3urlAA3URLVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var url: URL? { get }",
+   "title": [
+    "CocoaError",
+    "url"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Code",
+   "title": [
+    "CocoaError",
+    "Code"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV10formattingAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let formatting: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "formatting"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV13userCancelledAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let userCancelled: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "userCancelled"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV14fileNoSuchFileAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileNoSuchFile: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileNoSuchFile"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV15fileReadUnknownAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileReadUnknown: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileReadUnknown"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV16coderReadCorruptAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let coderReadCorrupt: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "coderReadCorrupt"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV16fileWriteUnknownAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteUnknown: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteUnknown"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV17coderInvalidValueAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let coderInvalidValue: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "coderInvalidValue"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV17fileLockingFailedAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileLockingFailed: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileLockingFailed"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV18coderValueNotFoundAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let coderValueNotFound: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "coderValueNotFound"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV18featureUnsupportedAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let featureUnsupported: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "featureUnsupported"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV18fileReadNoSuchFileAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileReadNoSuchFile: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileReadNoSuchFile"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV19fileReadCorruptFileAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileReadCorruptFile: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileReadCorruptFile"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV19fileWriteFileExistsAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteFileExists: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteFileExists"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV19fileWriteOutOfSpaceAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteOutOfSpace: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteOutOfSpace"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV19ubiquityUnavailableAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let ubiquityUnavailable: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "ubiquityUnavailable"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV20fileReadNoPermissionAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileReadNoPermission: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileReadNoPermission"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV20xpcConnectionInvalidAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let xpcConnectionInvalid: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "xpcConnectionInvalid"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV21executableNotLoadableAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let executableNotLoadable: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "executableNotLoadable"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV21fileCoordinatorFailedAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileCoordinatorFailed: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileCoordinatorFailed"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV21fileWriteNoPermissionAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteNoPermission: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteNoPermission"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV21validationInvalidDateAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let validationInvalidDate: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "validationInvalidDate"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV22fileManagerUnmountBusyAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileManagerUnmountBusy: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileManagerUnmountBusy"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV22propertyListReadStreamAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let propertyListReadStream: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "propertyListReadStream"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV23fileReadInvalidFileNameAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileReadInvalidFileName: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileReadInvalidFileName"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV23fileWriteVolumeReadOnlyAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteVolumeReadOnly: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteVolumeReadOnly"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV23propertyListReadCorruptAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let propertyListReadCorrupt: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "propertyListReadCorrupt"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV23propertyListWriteStreamAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let propertyListWriteStream: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "propertyListWriteStream"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV24fileWriteInvalidFileNameAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteInvalidFileName: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteInvalidFileName"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV24persistentStoreOperationAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let persistentStoreOperation: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "persistentStoreOperation"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV24propertyListWriteInvalidAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let propertyListWriteInvalid: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "propertyListWriteInvalid"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV24xpcConnectionInterruptedAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let xpcConnectionInterrupted: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "xpcConnectionInterrupted"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV25executableRuntimeMismatchAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let executableRuntimeMismatch: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "executableRuntimeMismatch"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV25fileManagerUnmountUnknownAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileManagerUnmountUnknown: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileManagerUnmountUnknown"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV25fileReadUnsupportedSchemeAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileReadUnsupportedScheme: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileReadUnsupportedScheme"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV26fileWriteUnsupportedSchemeAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteUnsupportedScheme: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteUnsupportedScheme"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV30executableArchitectureMismatchAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let executableArchitectureMismatch: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "executableArchitectureMismatch"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV30propertyListReadUnknownVersionAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let propertyListReadUnknownVersion: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "propertyListReadUnknownVersion"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV33persistentStoreIncompatibleSchemaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let persistentStoreIncompatibleSchema: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "persistentStoreIncompatibleSchema"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV34fileReadInapplicableStringEncodingAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileReadInapplicableStringEncoding: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileReadInapplicableStringEncoding"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV34validationMissingMandatoryPropertyAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let validationMissingMandatoryProperty: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "validationMissingMandatoryProperty"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV35fileWriteInapplicableStringEncodingAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static let fileWriteInapplicableStringEncoding: CocoaError.Code",
+   "title": [
+    "CocoaError",
+    "Code",
+    "fileWriteInapplicableStringEncoding"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "CocoaError",
+    "Code",
+    "RawValue"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV8rawValueAESi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int)",
+   "title": [
+    "CocoaError",
+    "Code",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4CodeV8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: Int",
+   "title": [
+    "CocoaError",
+    "Code",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV5error_8userInfo3urls0C0_pAC4CodeV_SDys11AnyHashableVypGSgAA3URLVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func error(_ code: CocoaError.Code, userInfo: [AnyHashable : Any]? = nil, url: URL? = nil) -> any Error",
+   "title": [
+    "CocoaError",
+    "error(_:userInfo:url:)"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV8filePathSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var filePath: String? { get }",
+   "title": [
+    "CocoaError",
+    "filePath"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV9errorCodeSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var errorCode: Int { get }",
+   "title": [
+    "CocoaError",
+    "errorCode"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CocoaError",
+    "hashValue"
+   ]
+  },
   "s:10Foundation10NSCalendarC10identifierACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -34245,6 +34884,240 @@
     "NSUserName()"
    ]
   },
+  "s:10Foundation10UnitLengthC10decametersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var decameters: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "decameters"
+   ]
+  },
+  "s:10Foundation10UnitLengthC10decimetersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var decimeters: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "decimeters"
+   ]
+  },
+  "s:10Foundation10UnitLengthC10kilometersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var kilometers: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "kilometers"
+   ]
+  },
+  "s:10Foundation10UnitLengthC10lightyearsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var lightyears: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "lightyears"
+   ]
+  },
+  "s:10Foundation10UnitLengthC10megametersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var megameters: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "megameters"
+   ]
+  },
+  "s:10Foundation10UnitLengthC10nanometersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var nanometers: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "nanometers"
+   ]
+  },
+  "s:10Foundation10UnitLengthC10picometersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var picometers: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "picometers"
+   ]
+  },
+  "s:10Foundation10UnitLengthC11centimetersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var centimeters: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "centimeters"
+   ]
+  },
+  "s:10Foundation10UnitLengthC11hectometersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var hectometers: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "hectometers"
+   ]
+  },
+  "s:10Foundation10UnitLengthC11micrometersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var micrometers: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "micrometers"
+   ]
+  },
+  "s:10Foundation10UnitLengthC11millimetersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var millimeters: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "millimeters"
+   ]
+  },
+  "s:10Foundation10UnitLengthC13nauticalMilesACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var nauticalMiles: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "nauticalMiles"
+   ]
+  },
+  "s:10Foundation10UnitLengthC17astronomicalUnitsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var astronomicalUnits: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "astronomicalUnits"
+   ]
+  },
+  "s:10Foundation10UnitLengthC4feetACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var feet: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "feet"
+   ]
+  },
+  "s:10Foundation10UnitLengthC5milesACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var miles: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "miles"
+   ]
+  },
+  "s:10Foundation10UnitLengthC5yardsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var yards: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "yards"
+   ]
+  },
+  "s:10Foundation10UnitLengthC6inchesACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var inches: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "inches"
+   ]
+  },
+  "s:10Foundation10UnitLengthC6metersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var meters: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "meters"
+   ]
+  },
+  "s:10Foundation10UnitLengthC6symbolACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(symbol: String)",
+   "title": [
+    "UnitLength",
+    "init(symbol:)"
+   ]
+  },
+  "s:10Foundation10UnitLengthC7fathomsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var fathoms: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "fathoms"
+   ]
+  },
+  "s:10Foundation10UnitLengthC7parsecsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var parsecs: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "parsecs"
+   ]
+  },
+  "s:10Foundation10UnitLengthC8furlongsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var furlongs: UnitLength { get }",
+   "title": [
+    "UnitLength",
+    "furlongs"
+   ]
+  },
+  "s:10Foundation10UnitVolumeC11millilitersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var milliliters: UnitVolume { get }",
+   "title": [
+    "UnitVolume",
+    "milliliters"
+   ]
+  },
+  "s:10Foundation10UnitVolumeC6litersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var liters: UnitVolume { get }",
+   "title": [
+    "UnitVolume",
+    "liters"
+   ]
+  },
+  "s:10Foundation10UnitVolumeC6symbolACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(symbol: String)",
+   "title": [
+    "UnitVolume",
+    "init(symbol:)"
+   ]
+  },
+  "s:10Foundation10UnitVolumeC7gallonsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var gallons: UnitVolume { get }",
+   "title": [
+    "UnitVolume",
+    "gallons"
+   ]
+  },
   "s:10Foundation11JSONDecoderC": {
    "access": "public",
    "kind": "swift.class",
@@ -34353,6 +35226,176 @@
    "title": [
     "JSONEncoder",
     "init()"
+   ]
+  },
+  "s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Measurement<UnitType> where UnitType : Unit",
+   "title": [
+    "Measurement"
+   ]
+  },
+  "s:10Foundation11MeasurementV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "Measurement",
+    "description"
+   ]
+  },
+  "s:10Foundation11MeasurementV12customMirrors0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customMirror: Mirror { get }",
+   "title": [
+    "Measurement",
+    "customMirror"
+   ]
+  },
+  "s:10Foundation11MeasurementV16debugDescriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var debugDescription: String { get }",
+   "title": [
+    "Measurement",
+    "debugDescription"
+   ]
+  },
+  "s:10Foundation11MeasurementV1doiyACyxGAE_SdtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func / (lhs: Measurement<UnitType>, rhs: Double) -> Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "/(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV1doiyACyxGSd_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func / (lhs: Double, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "/(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV1loiySbACyqd__G_ACyqd_0_GtAA4UnitCRbd__AHRbd_0_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < <LeftHandSideType, RightHandSideType>(lhs: Measurement<LeftHandSideType>, rhs: Measurement<RightHandSideType>) -> Bool where LeftHandSideType : Unit, RightHandSideType : Unit",
+   "title": [
+    "Measurement",
+    "<(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV1moiyACyxGAE_SdtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func * (lhs: Measurement<UnitType>, rhs: Double) -> Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "*(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV1moiyACyxGSd_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func * (lhs: Double, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "*(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV1poiyACyxGAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "+(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV1soiyACyxGAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func - (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "-(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV2eeoiySbACyqd__G_ACyqd_0_GtAA4UnitCRbd__AHRbd_0_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == <LeftHandSideType, RightHandSideType>(lhs: Measurement<LeftHandSideType>, rhs: Measurement<RightHandSideType>) -> Bool where LeftHandSideType : Unit, RightHandSideType : Unit",
+   "title": [
+    "Measurement",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Measurement",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV4unitxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let unit: UnitType",
+   "title": [
+    "Measurement",
+    "unit"
+   ]
+  },
+  "s:10Foundation11MeasurementV5value4unitACyxGSd_xtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(value: Double, unit: UnitType)",
+   "title": [
+    "Measurement",
+    "init(value:unit:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV5valueSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: Double",
+   "title": [
+    "Measurement",
+    "value"
+   ]
+  },
+  "s:10Foundation11MeasurementV7convert2toyx_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func convert(to otherUnit: UnitType)",
+   "title": [
+    "Measurement",
+    "convert(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV9converted2toACyxGx_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func converted(to otherUnit: UnitType) -> Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "converted(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Measurement",
+    "hashValue"
    ]
   },
   "s:10Foundation11NSDimensionC6symbolACSS_tcfc": {
@@ -35726,6 +36769,32 @@
     "init()"
    ]
   },
+  "s:10Foundation13UnitConverterC": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class UnitConverter",
+   "title": [
+    "UnitConverter"
+   ]
+  },
+  "s:10Foundation13UnitConverterC6factorACSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(factor: Double = 1.0)",
+   "title": [
+    "UnitConverter",
+    "init(factor:)"
+   ]
+  },
+  "s:10Foundation13UnitConverterC6factorSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var factor: Double",
+   "title": [
+    "UnitConverter",
+    "factor"
+   ]
+  },
   "s:10Foundation13class_getNameySPys4Int8VGSgSVSgF": {
    "access": "public",
    "kind": "swift.func",
@@ -36132,6 +37201,42 @@
    "title": [
     "NSURLCredential",
     "password"
+   ]
+  },
+  "s:10Foundation15UnitTemperatureC10fahrenheitACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var fahrenheit: UnitTemperature { get }",
+   "title": [
+    "UnitTemperature",
+    "fahrenheit"
+   ]
+  },
+  "s:10Foundation15UnitTemperatureC6kelvinACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var kelvin: UnitTemperature { get }",
+   "title": [
+    "UnitTemperature",
+    "kelvin"
+   ]
+  },
+  "s:10Foundation15UnitTemperatureC6symbolACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(symbol: String)",
+   "title": [
+    "UnitTemperature",
+    "init(symbol:)"
+   ]
+  },
+  "s:10Foundation15UnitTemperatureC7celsiusACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var celsius: UnitTemperature { get }",
+   "title": [
+    "UnitTemperature",
+    "celsius"
    ]
   },
   "s:10Foundation15class_addMethodySbSVSg_A2CSPys4Int8VGSgtF": {
@@ -39495,10 +40600,10 @@
     "relativePath"
    ]
   },
-  "s:10Foundation3URLV12standardizedACSgvp": {
+  "s:10Foundation3URLV12standardizedACvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var standardized: URL? { get }",
+   "sig": "var standardized: URL { get }",
    "title": [
     "URL",
     "standardized"
@@ -39588,7 +40693,7 @@
   "s:10Foundation3URLV22appendingPathComponent_11isDirectoryACSS_SbtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func appendingPathComponent(_ c: String, isDirectory: Bool) -> URL",
+   "sig": "func appendingPathComponent(_ pathComponent: String, isDirectory: Bool) -> URL",
    "title": [
     "URL",
     "appendingPathComponent(_:isDirectory:)"
@@ -39597,7 +40702,7 @@
   "s:10Foundation3URLV22appendingPathComponentyACSSF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func appendingPathComponent(_ c: String) -> URL",
+   "sig": "func appendingPathComponent(_ pathComponent: String) -> URL",
    "title": [
     "URL",
     "appendingPathComponent(_:)"
@@ -39606,7 +40711,7 @@
   "s:10Foundation3URLV22appendingPathExtensionyACSSF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func appendingPathExtension(_ ext: String) -> URL",
+   "sig": "func appendingPathExtension(_ pathExtension: String) -> URL",
    "title": [
     "URL",
     "appendingPathExtension(_:)"
@@ -39741,7 +40846,7 @@
   "s:10Foundation3URLV6string10relativeToACSgSSh_AFtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init?(string: String, relativeTo base: URL?)",
+   "sig": "init?(string: String, relativeTo url: URL?)",
    "title": [
     "URL",
     "init(string:relativeTo:)"
@@ -39839,7 +40944,7 @@
   "s:10Foundation4DataV15replaceSubrange_4withySnySiG_xtSlRzs5UInt8V7ElementRtzlF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func replaceSubrange<C>(_ subrange: Range<Int>, with newElements: C) where C : Collection, C.Element == UInt8",
+   "sig": "mutating func replaceSubrange<ByteCollection>(_ subrange: Range<Data.Index>, with newElements: ByteCollection) where ByteCollection : Collection, ByteCollection.Element == UInt8",
    "title": [
     "Data",
     "replaceSubrange(_:with:)"
@@ -39948,6 +41053,15 @@
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func append(contentsOf bytes: [UInt8])",
+   "title": [
+    "Data",
+    "append(contentsOf:)"
+   ]
+  },
+  "s:10Foundation4DataV6append10contentsOfyx_tSTRzs5UInt8V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func append<S>(contentsOf elements: S) where S : Sequence, S.Element == UInt8",
    "title": [
     "Data",
     "append(contentsOf:)"
@@ -40092,7 +41206,7 @@
   "s:10Foundation4DateV026timeIntervalSinceReferenceB0ACSd_tcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(timeIntervalSinceReferenceDate: Double)",
+   "sig": "init(timeIntervalSinceReferenceDate ti: TimeInterval)",
    "title": [
     "Date",
     "init(timeIntervalSinceReferenceDate:)"
@@ -40357,7 +41471,7 @@
   "s:10Foundation4DateV15addTimeIntervalyySdF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func addTimeInterval(_ t: Double)",
+   "sig": "mutating func addTimeInterval(_ timeInterval: TimeInterval)",
    "title": [
     "Date",
     "addTimeInterval(_:)"
@@ -40366,7 +41480,7 @@
   "s:10Foundation4DateV17timeIntervalSinceySdACF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func timeIntervalSince(_ d: Date) -> Double",
+   "sig": "func timeIntervalSince(_ date: Date) -> TimeInterval",
    "title": [
     "Date",
     "timeIntervalSince(_:)"
@@ -40375,7 +41489,7 @@
   "s:10Foundation4DateV18addingTimeIntervalyACSdF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func addingTimeInterval(_ t: Double) -> Date",
+   "sig": "func addingTimeInterval(_ timeInterval: TimeInterval) -> Date",
    "title": [
     "Date",
     "addingTimeInterval(_:)"
@@ -40621,6 +41735,24 @@
    "title": [
     "UUID",
     "init()"
+   ]
+  },
+  "s:10Foundation4UnitC6symbolACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(symbol: String)",
+   "title": [
+    "Unit",
+    "init(symbol:)"
+   ]
+  },
+  "s:10Foundation4UnitC6symbolSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var symbol: String",
+   "title": [
+    "Unit",
+    "symbol"
    ]
   },
   "s:10Foundation5Classa": {
@@ -42638,6 +43770,769 @@
     "gregorian"
    ]
   },
+  "s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct IndexSet",
+   "title": [
+    "IndexSet"
+   ]
+  },
+  "s:10Foundation8IndexSetV03endB0AC0B0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var endIndex: IndexSet.Index { get }",
+   "title": [
+    "IndexSet",
+    "endIndex"
+   ]
+  },
+  "s:10Foundation8IndexSetV05startB0AC0B0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var startIndex: IndexSet.Index { get }",
+   "title": [
+    "IndexSet",
+    "startIndex"
+   ]
+  },
+  "s:10Foundation8IndexSetV08filteredbC014includeIntegerACSbSiKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filteredIndexSet(includeInteger: (IndexSet.Element) throws -> Bool) rethrows -> IndexSet",
+   "title": [
+    "IndexSet",
+    "filteredIndexSet(includeInteger:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV08filteredbC02in14includeIntegerACSNySiG_SbSiKXEtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filteredIndexSet(in range: ClosedRange<IndexSet.Element>, includeInteger: (IndexSet.Element) throws -> Bool) rethrows -> IndexSet",
+   "title": [
+    "IndexSet",
+    "filteredIndexSet(in:includeInteger:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV08filteredbC02in14includeIntegerACSnySiG_SbSiKXEtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filteredIndexSet(in range: Range<IndexSet.Element>, includeInteger: (IndexSet.Element) throws -> Bool) rethrows -> IndexSet",
+   "title": [
+    "IndexSet",
+    "filteredIndexSet(in:includeInteger:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Index",
+   "title": [
+    "IndexSet",
+    "Index"
+   ]
+  },
+  "s:10Foundation8IndexSetV0B0V11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "IndexSet",
+    "Index",
+    "description"
+   ]
+  },
+  "s:10Foundation8IndexSetV0B0V1loiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool",
+   "title": [
+    "IndexSet",
+    "Index",
+    "<(_:_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV0B0V5valueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: Int",
+   "title": [
+    "IndexSet",
+    "Index",
+    "value"
+   ]
+  },
+  "s:10Foundation8IndexSetV10indexRange2inSnyAC0B0VGSnySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indexRange(in range: Range<IndexSet.Element>) -> Range<IndexSet.Index>",
+   "title": [
+    "IndexSet",
+    "indexRange(in:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV10indexRange2inSnyAC0B0VGx_tSXRzSi5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indexRange<R>(in range: R) -> Range<IndexSet.Index> where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "IndexSet",
+    "indexRange(in:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV10integersInACSnySiG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(integersIn range: Range<IndexSet.Element>)",
+   "title": [
+    "IndexSet",
+    "init(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV10integersInACx_tcSXRzSi5BoundRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<R>(integersIn range: R) where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "IndexSet",
+    "init(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV10intersects10integersInSbSnySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersects(integersIn range: Range<IndexSet.Element>) -> Bool",
+   "title": [
+    "IndexSet",
+    "intersects(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV10intersects10integersInSbx_tSXRzSi5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersects<R>(integersIn range: R) -> Bool where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "IndexSet",
+    "intersects(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "IndexSet",
+    "description"
+   ]
+  },
+  "s:10Foundation8IndexSetV12arrayLiteralACSid_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: IndexSet.Element...)",
+   "title": [
+    "IndexSet",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV12customMirrors0E0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customMirror: Mirror { get }",
+   "title": [
+    "IndexSet",
+    "customMirror"
+   ]
+  },
+  "s:10Foundation8IndexSetV12intersectionyA2CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersection(_ other: IndexSet) -> IndexSet",
+   "title": [
+    "IndexSet",
+    "intersection(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV12makeIterators08IndexingE0VyACGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> IndexingIterator<IndexSet>",
+   "title": [
+    "IndexSet",
+    "makeIterator()"
+   ]
+  },
+  "s:10Foundation8IndexSetV13ReferenceTypea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ReferenceType = NSIndexSet",
+   "title": [
+    "IndexSet",
+    "ReferenceType"
+   ]
+  },
+  "s:10Foundation8IndexSetV15integerLessThanySiSgSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func integerLessThan(_ integer: IndexSet.Element) -> IndexSet.Element?",
+   "title": [
+    "IndexSet",
+    "integerLessThan(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV16debugDescriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var debugDescription: String { get }",
+   "title": [
+    "IndexSet",
+    "debugDescription"
+   ]
+  },
+  "s:10Foundation8IndexSetV16formIntersectionyyACF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: IndexSet)",
+   "title": [
+    "IndexSet",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV18integerGreaterThanySiSgSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func integerGreaterThan(_ integer: IndexSet.Element) -> IndexSet.Element?",
+   "title": [
+    "IndexSet",
+    "integerGreaterThan(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV19symmetricDifferenceyA2CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func symmetricDifference(_ other: IndexSet) -> IndexSet",
+   "title": [
+    "IndexSet",
+    "symmetricDifference(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV23formSymmetricDifferenceyyACF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: IndexSet)",
+   "title": [
+    "IndexSet",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV24integerLessThanOrEqualToySiSgSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func integerLessThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element?",
+   "title": [
+    "IndexSet",
+    "integerLessThanOrEqualTo(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV27integerGreaterThanOrEqualToySiSgSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func integerGreaterThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element?",
+   "title": [
+    "IndexSet",
+    "integerGreaterThanOrEqualTo(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: IndexSet, rhs: IndexSet) -> Bool",
+   "title": [
+    "IndexSet",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV2nsAcA07NSIndexC0C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(ns: NSIndexSet)",
+   "title": [
+    "IndexSet",
+    "init(ns:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "IndexSet",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV4lastSiSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var last: IndexSet.Element? { get }",
+   "title": [
+    "IndexSet",
+    "last"
+   ]
+  },
+  "s:10Foundation8IndexSetV5count2inSiSnySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count(in range: Range<IndexSet.Element>) -> Int",
+   "title": [
+    "IndexSet",
+    "count(in:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV5count2inSix_tSXRzSi5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count<R>(in range: R) -> Int where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "IndexSet",
+    "count(in:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV5countSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var count: Int { get }",
+   "title": [
+    "IndexSet",
+    "count"
+   ]
+  },
+  "s:10Foundation8IndexSetV5firstSiSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var first: IndexSet.Element? { get }",
+   "title": [
+    "IndexSet",
+    "first"
+   ]
+  },
+  "s:10Foundation8IndexSetV5index5afterAC0B0VAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(after i: IndexSet.Index) -> IndexSet.Index",
+   "title": [
+    "IndexSet",
+    "index(after:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV5index6beforeAC0B0VAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(before i: IndexSet.Index) -> IndexSet.Index",
+   "title": [
+    "IndexSet",
+    "index(before:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV5shift10startingAt2byySi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func shift(startingAt integer: IndexSet.Element, by delta: Int)",
+   "title": [
+    "IndexSet",
+    "shift(startingAt:by:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV5unionyA2CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func union(_ other: IndexSet) -> IndexSet",
+   "title": [
+    "IndexSet",
+    "union(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6insert10integersInySnySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func insert(integersIn range: Range<IndexSet.Element>)",
+   "title": [
+    "IndexSet",
+    "insert(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6insert10integersInyx_tSXRzSi5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func insert<R>(integersIn range: R) where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "IndexSet",
+    "insert(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6insertySb8inserted_Si17memberAfterInserttSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ integer: IndexSet.Element) -> (inserted: Bool, memberAfterInsert: IndexSet.Element)",
+   "title": [
+    "IndexSet",
+    "insert(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6remove10integersInySNySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func remove(integersIn range: ClosedRange<IndexSet.Element>)",
+   "title": [
+    "IndexSet",
+    "remove(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6remove10integersInySnySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func remove(integersIn range: Range<IndexSet.Element>)",
+   "title": [
+    "IndexSet",
+    "remove(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6removeySiSgSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ integer: IndexSet.Element) -> IndexSet.Element?",
+   "title": [
+    "IndexSet",
+    "remove(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6update4withSiSgSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with integer: IndexSet.Element) -> IndexSet.Element?",
+   "title": [
+    "IndexSet",
+    "update(with:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Int",
+   "title": [
+    "IndexSet",
+    "Element"
+   ]
+  },
+  "s:10Foundation8IndexSetV7indexesACSaySiG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(indexes: [Int])",
+   "title": [
+    "IndexSet",
+    "init(indexes:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV7indexesSaySiGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var indexes: [Int]",
+   "title": [
+    "IndexSet",
+    "indexes"
+   ]
+  },
+  "s:10Foundation8IndexSetV7integerACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(integer: IndexSet.Element)",
+   "title": [
+    "IndexSet",
+    "init(integer:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV7isEmptySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "IndexSet",
+    "isEmpty"
+   ]
+  },
+  "s:10Foundation8IndexSetV8contains10integersInSbAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(integersIn indexSet: IndexSet) -> Bool",
+   "title": [
+    "IndexSet",
+    "contains(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV8contains10integersInSbSnySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(integersIn range: Range<IndexSet.Element>) -> Bool",
+   "title": [
+    "IndexSet",
+    "contains(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV8contains10integersInSbx_tSXRzSi5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains<R>(integersIn range: R) -> Bool where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "IndexSet",
+    "contains(integersIn:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV8containsySbSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ integer: IndexSet.Element) -> Bool",
+   "title": [
+    "IndexSet",
+    "contains(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct RangeView",
+   "title": [
+    "IndexSet",
+    "RangeView"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV03endB0Sivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let endIndex: IndexSet.RangeView.Index",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "endIndex"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV05startB0Sivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let startIndex: IndexSet.RangeView.Index",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "startIndex"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV0B0a": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Index = Int",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "Index"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<IndexSet.RangeView>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "SubSequence"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV12makeIterators08IndexingG0VyAEGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> IndexingIterator<IndexSet.RangeView>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "makeIterator()"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV5index5afterS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(after i: IndexSet.RangeView.Index) -> IndexSet.RangeView.Index",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "index(after:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV5index6beforeS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(before i: IndexSet.RangeView.Index) -> IndexSet.RangeView.Index",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "index(before:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV6rangesAESaySnySiGG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(ranges: [Range<Int>])",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "init(ranges:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV6rangesSaySnySiGGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let ranges: [Range<Int>]",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "ranges"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Range<Int>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "Element"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = DefaultIndices<IndexSet.RangeView>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "Indices"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<IndexSet.RangeView>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "Iterator"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewVySnySiGSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: IndexSet.RangeView.Index) -> Range<Int> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "subscript(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewVys5SliceVyAEGSnySiGcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<IndexSet.RangeView.Index>) -> Slice<IndexSet.RangeView> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "subscript(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9formUnionyyACF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: IndexSet)",
+   "title": [
+    "IndexSet",
+    "formUnion(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "IndexSet",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation8IndexSetV9rangeView2ofAC05RangeE0VSnySiG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rangeView(of range: Range<IndexSet.Element>) -> IndexSet.RangeView",
+   "title": [
+    "IndexSet",
+    "rangeView(of:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9rangeView2ofAC05RangeE0Vx_tSXRzSi5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rangeView<R>(of range: R) -> IndexSet.RangeView where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "IndexSet",
+    "rangeView(of:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV9rangeViewAC05RangeE0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rangeView: IndexSet.RangeView { get }",
+   "title": [
+    "IndexSet",
+    "rangeView"
+   ]
+  },
+  "s:10Foundation8IndexSetV9removeAllyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeAll()",
+   "title": [
+    "IndexSet",
+    "removeAll()"
+   ]
+  },
+  "s:10Foundation8IndexSetVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "IndexSet",
+    "init()"
+   ]
+  },
+  "s:10Foundation8IndexSetVyACxcSTRzSi7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == Int",
+   "title": [
+    "IndexSet",
+    "init(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetVySiAC0B0Vcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: IndexSet.Index) -> IndexSet.Element { get }",
+   "title": [
+    "IndexSet",
+    "subscript(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetVys5SliceVyACGSnyAC0B0VGcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<IndexSet.Index>) -> Slice<IndexSet> { get }",
+   "title": [
+    "IndexSet",
+    "subscript(_:)"
+   ]
+  },
   "s:10Foundation8NSLocaleC10identifierACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -42772,6 +44667,177 @@
     "current"
    ]
   },
+  "s:10Foundation8UnitAreaC12squareMetersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var squareMeters: UnitArea { get }",
+   "title": [
+    "UnitArea",
+    "squareMeters"
+   ]
+  },
+  "s:10Foundation8UnitAreaC16squareKilometersACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var squareKilometers: UnitArea { get }",
+   "title": [
+    "UnitArea",
+    "squareKilometers"
+   ]
+  },
+  "s:10Foundation8UnitAreaC5acresACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var acres: UnitArea { get }",
+   "title": [
+    "UnitArea",
+    "acres"
+   ]
+  },
+  "s:10Foundation8UnitAreaC6symbolACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(symbol: String)",
+   "title": [
+    "UnitArea",
+    "init(symbol:)"
+   ]
+  },
+  "s:10Foundation8UnitAreaC8hectaresACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var hectares: UnitArea { get }",
+   "title": [
+    "UnitArea",
+    "hectares"
+   ]
+  },
+  "s:10Foundation8UnitMassC10metricTonsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var metricTons: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "metricTons"
+   ]
+  },
+  "s:10Foundation8UnitMassC10microgramsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var micrograms: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "micrograms"
+   ]
+  },
+  "s:10Foundation8UnitMassC10milligramsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var milligrams: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "milligrams"
+   ]
+  },
+  "s:10Foundation8UnitMassC10ouncesTroyACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var ouncesTroy: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "ouncesTroy"
+   ]
+  },
+  "s:10Foundation8UnitMassC5gramsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var grams: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "grams"
+   ]
+  },
+  "s:10Foundation8UnitMassC5slugsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var slugs: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "slugs"
+   ]
+  },
+  "s:10Foundation8UnitMassC6caratsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var carats: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "carats"
+   ]
+  },
+  "s:10Foundation8UnitMassC6ouncesACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var ounces: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "ounces"
+   ]
+  },
+  "s:10Foundation8UnitMassC6poundsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var pounds: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "pounds"
+   ]
+  },
+  "s:10Foundation8UnitMassC6stonesACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var stones: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "stones"
+   ]
+  },
+  "s:10Foundation8UnitMassC6symbolACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(symbol: String)",
+   "title": [
+    "UnitMass",
+    "init(symbol:)"
+   ]
+  },
+  "s:10Foundation8UnitMassC9kilogramsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var kilograms: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "kilograms"
+   ]
+  },
+  "s:10Foundation8UnitMassC9nanogramsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var nanograms: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "nanograms"
+   ]
+  },
+  "s:10Foundation8UnitMassC9shortTonsACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var shortTons: UnitMass { get }",
+   "title": [
+    "UnitMass",
+    "shortTons"
+   ]
+  },
   "s:10Foundation9AEEventIDV": {
    "access": "public",
    "kind": "swift.struct",
@@ -42875,6 +44941,33 @@
    "title": [
     "CFRunLoop",
     "init()"
+   ]
+  },
+  "s:10Foundation9DimensionC6symbol9converterACSS_AA13UnitConverterCtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(symbol: String, converter: UnitConverter)",
+   "title": [
+    "Dimension",
+    "init(symbol:converter:)"
+   ]
+  },
+  "s:10Foundation9DimensionC8baseUnitACvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var baseUnit: Dimension { get }",
+   "title": [
+    "Dimension",
+    "baseUnit"
+   ]
+  },
+  "s:10Foundation9DimensionC9converterAA13UnitConverterCvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var converter: UnitConverter",
+   "title": [
+    "Dimension",
+    "converter"
    ]
   },
   "s:10Foundation9IndexPathV": {
@@ -43272,6 +45365,15 @@
     "firstRange(of:)"
    ]
   },
+  "s:SK17_StringProcessingSL7ElementRpzrlE10firstRange2ofSny5IndexQzGSgqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<C>(of other: C) -> Range<Self.Index>? where C : Collection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "firstRange(of:)"
+   ]
+  },
   "s:SK17_StringProcessingSL7ElementRpzrlE10firstRange2ofSny5IndexQzGSgqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -43317,6 +45419,25 @@
     "difference(from:by:)"
    ]
   },
+  "s:SKsE10difference4from2bys20CollectionDifferenceVy7ElementQzGqd___SbAG_AGtXEtSKRd__AFQyd__AGRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "difference(from:by:)"
+   ]
+  },
+  "s:SKsE10difference4from2bys20CollectionDifferenceVy7ElementQzGqd___SbAG_AGtXEtSKRd__AFQyd__AGRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "difference(from:by:)"
+   ]
+  },
   "s:SKsE10difference4from2bys20CollectionDifferenceVy7ElementQzGqd___SbAG_AGtXEtSKRd__AFQyd__AGRSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -43332,6 +45453,25 @@
    "sig": "func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
    "title": [
     "Data",
+    "last(where:)"
+   ]
+  },
+  "s:SKsE4last5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "last(where:)"
+   ]
+  },
+  "s:SKsE4last5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "last(where:)"
    ]
   },
@@ -43353,6 +45493,16 @@
     "last"
    ]
   },
+  "s:SKsE4last7ElementQzSgvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var last: Self.Element? { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "last"
+   ]
+  },
   "s:SKsE4last7ElementQzSgvp::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.property",
@@ -43360,6 +45510,44 @@
    "title": [
     "IndexPath",
     "last"
+   ]
+  },
+  "s:SKsE5index_8offsetBy07limitedC05IndexQzSgAE_SiAEtF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "index(_:offsetBy:limitedBy:)"
+   ]
+  },
+  "s:SKsE5index_8offsetBy07limitedC05IndexQzSgAE_SiAEtF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "index(_:offsetBy:limitedBy:)"
+   ]
+  },
+  "s:SKsE5index_8offsetBy5IndexQzAD_SitF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(_ i: Self.Index, offsetBy distance: Int) -> Self.Index",
+   "title": [
+    "IndexSet",
+    "index(_:offsetBy:)"
+   ]
+  },
+  "s:SKsE5index_8offsetBy5IndexQzAD_SitF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(_ i: Self.Index, offsetBy distance: Int) -> Self.Index",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "index(_:offsetBy:)"
    ]
   },
   "s:SKsE5index_8offsetBy5IndexQzAD_SitF::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -43380,6 +45568,25 @@
     "suffix(_:)"
    ]
   },
+  "s:SKsE6suffixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(_ maxLength: Int) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "suffix(_:)"
+   ]
+  },
+  "s:SKsE6suffixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(_ maxLength: Int) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "suffix(_:)"
+   ]
+  },
   "s:SKsE6suffixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -43387,6 +45594,25 @@
    "title": [
     "IndexPath",
     "suffix(_:)"
+   ]
+  },
+  "s:SKsE8distance4from2toSi5IndexQz_AEtF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func distance(from start: Self.Index, to end: Self.Index) -> Int",
+   "title": [
+    "IndexSet",
+    "distance(from:to:)"
+   ]
+  },
+  "s:SKsE8distance4from2toSi5IndexQz_AEtF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func distance(from start: Self.Index, to end: Self.Index) -> Int",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "distance(from:to:)"
    ]
   },
   "s:SKsE8distance4from2toSi5IndexQz_AEtF::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -43404,6 +45630,25 @@
    "sig": "func dropLast(_ k: Int) -> Self.SubSequence",
    "title": [
     "Data",
+    "dropLast(_:)"
+   ]
+  },
+  "s:SKsE8dropLasty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropLast(_ k: Int) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "dropLast(_:)"
+   ]
+  },
+  "s:SKsE8dropLasty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropLast(_ k: Int) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "dropLast(_:)"
    ]
   },
@@ -43425,6 +45670,25 @@
     "reversed()"
    ]
   },
+  "s:SKsE8reverseds18ReversedCollectionVyxGyF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reversed() -> ReversedCollection<Self>",
+   "title": [
+    "IndexSet",
+    "reversed()"
+   ]
+  },
+  "s:SKsE8reverseds18ReversedCollectionVyxGyF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reversed() -> ReversedCollection<Self>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "reversed()"
+   ]
+  },
   "s:SKsE8reverseds18ReversedCollectionVyxGyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -43440,6 +45704,25 @@
    "sig": "func formIndex(before i: inout Self.Index)",
    "title": [
     "Data",
+    "formIndex(before:)"
+   ]
+  },
+  "s:SKsE9formIndex6beforey0B0Qzz_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(before i: inout Self.Index)",
+   "title": [
+    "IndexSet",
+    "formIndex(before:)"
+   ]
+  },
+  "s:SKsE9formIndex6beforey0B0Qzz_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(before i: inout Self.Index)",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "formIndex(before:)"
    ]
   },
@@ -43461,6 +45744,25 @@
     "lastIndex(where:)"
    ]
   },
+  "s:SKsE9lastIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "lastIndex(where:)"
+   ]
+  },
+  "s:SKsE9lastIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "lastIndex(where:)"
+   ]
+  },
   "s:SKsE9lastIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -43476,6 +45778,25 @@
    "sig": "func difference<C>(from other: C) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element",
    "title": [
     "Data",
+    "difference(from:)"
+   ]
+  },
+  "s:SKsSQ7ElementRpzrlE10difference4froms20CollectionDifferenceVyABGqd___tSKRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "difference(from:)"
+   ]
+  },
+  "s:SKsSQ7ElementRpzrlE10difference4froms20CollectionDifferenceVyABGqd___tSKRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "difference(from:)"
    ]
   },
@@ -43497,6 +45818,25 @@
     "lastIndex(of:)"
    ]
   },
+  "s:SKsSQ7ElementRpzrlE9lastIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(of element: Self.Element) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "lastIndex(of:)"
+   ]
+  },
+  "s:SKsSQ7ElementRpzrlE9lastIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(of element: Self.Element) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "lastIndex(of:)"
+   ]
+  },
   "s:SKsSQ7ElementRpzrlE9lastIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -43504,6 +45844,15 @@
    "title": [
     "IndexPath",
     "lastIndex(of:)"
+   ]
+  },
+  "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    ">(_:_:)"
    ]
   },
   "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43545,6 +45894,16 @@
     ">(_:_:)"
    ]
   },
+  "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "Index",
+    ">(_:_:)"
+   ]
+  },
   "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -43552,6 +45911,15 @@
    "title": [
     "IndexPath",
     ">(_:_:)"
+   ]
+  },
+  "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    ">=(_:_:)"
    ]
   },
   "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43593,6 +45961,16 @@
     ">=(_:_:)"
    ]
   },
+  "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "Index",
+    ">=(_:_:)"
+   ]
+  },
   "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -43600,6 +45978,15 @@
    "title": [
     "IndexPath",
     ">=(_:_:)"
+   ]
+  },
+  "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    "<=(_:_:)"
    ]
   },
   "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43641,6 +46028,16 @@
     "<=(_:_:)"
    ]
   },
+  "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "Index",
+    "<=(_:_:)"
+   ]
+  },
   "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -43648,6 +46045,15 @@
    "title": [
     "IndexPath",
     "<=(_:_:)"
+   ]
+  },
+  "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
+   "title": [
+    "Measurement",
+    "..<(_:_:)"
    ]
   },
   "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43689,6 +46095,16 @@
     "..<(_:_:)"
    ]
   },
+  "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
+   "title": [
+    "IndexSet",
+    "Index",
+    "..<(_:_:)"
+   ]
+  },
   "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -43696,6 +46112,15 @@
    "title": [
     "IndexPath",
     "..<(_:_:)"
+   ]
+  },
+  "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Self) -> PartialRangeUpTo<Self>",
+   "title": [
+    "Measurement",
+    "..<(_:)"
    ]
   },
   "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43737,6 +46162,16 @@
     "..<(_:)"
    ]
   },
+  "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Self) -> PartialRangeUpTo<Self>",
+   "title": [
+    "IndexSet",
+    "Index",
+    "..<(_:)"
+   ]
+  },
   "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -43744,6 +46179,15 @@
    "title": [
     "IndexPath",
     "..<(_:)"
+   ]
+  },
+  "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
+   "title": [
+    "Measurement",
+    "...(_:)"
    ]
   },
   "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43785,6 +46229,16 @@
     "...(_:)"
    ]
   },
+  "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
+   "title": [
+    "IndexSet",
+    "Index",
+    "...(_:)"
+   ]
+  },
   "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -43792,6 +46246,15 @@
    "title": [
     "IndexPath",
     "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self, maximum: Self) -> ClosedRange<Self>",
+   "title": [
+    "Measurement",
+    "...(_:_:)"
    ]
   },
   "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43833,6 +46296,16 @@
     "...(_:_:)"
    ]
   },
+  "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self, maximum: Self) -> ClosedRange<Self>",
+   "title": [
+    "IndexSet",
+    "Index",
+    "...(_:_:)"
+   ]
+  },
   "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -43840,6 +46313,15 @@
    "title": [
     "IndexPath",
     "...(_:_:)"
+   ]
+  },
+  "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
+   "title": [
+    "Measurement",
+    "...(_:)"
    ]
   },
   "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:10Foundation12DateIntervalV": {
@@ -43878,6 +46360,16 @@
     "RunLoop",
     "SchedulerTimeType",
     "Stride",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
+   "title": [
+    "IndexSet",
+    "Index",
     "...(_:)"
    ]
   },
@@ -44115,6 +46607,16 @@
     "removeSubranges(_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation10CocoaErrorV4CodeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CocoaError",
+    "Code",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -44122,6 +46624,15 @@
    "title": [
     "JSONEncoder",
     "OutputFormatting",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
     "!=(_:_:)"
    ]
   },
@@ -44392,6 +46903,35 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV0B0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "Index",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation8TimeZoneV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -44437,6 +46977,25 @@
     "allSatisfy(_:)"
    ]
   },
+  "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "IndexSet",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "allSatisfy(_:)"
+   ]
+  },
   "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44452,6 +47011,25 @@
    "sig": "func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
    "title": [
     "Data",
+    "compactMap(_:)"
+   ]
+  },
+  "s:STsE10compactMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "IndexSet",
+    "compactMap(_:)"
+   ]
+  },
+  "s:STsE10compactMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "compactMap(_:)"
    ]
   },
@@ -44473,6 +47051,25 @@
     "enumerated()"
    ]
   },
+  "s:STsE10enumerateds18EnumeratedSequenceVyxGyF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerated() -> EnumeratedSequence<Self>",
+   "title": [
+    "IndexSet",
+    "enumerated()"
+   ]
+  },
+  "s:STsE10enumerateds18EnumeratedSequenceVyxGyF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerated() -> EnumeratedSequence<Self>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "enumerated()"
+   ]
+  },
   "s:STsE10enumerateds18EnumeratedSequenceVyxGyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44488,6 +47085,25 @@
    "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence",
    "title": [
     "Data",
+    "elementsEqual(_:by:)"
+   ]
+  },
+  "s:STsE13elementsEqual_2bySbqd___Sb7ElementQz_ACQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence",
+   "title": [
+    "IndexSet",
+    "elementsEqual(_:by:)"
+   ]
+  },
+  "s:STsE13elementsEqual_2bySbqd___Sb7ElementQz_ACQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "elementsEqual(_:by:)"
    ]
   },
@@ -44509,6 +47125,25 @@
     "lexicographicallyPrecedes(_:by:)"
    ]
   },
+  "s:STsE25lexicographicallyPrecedes_2bySbqd___Sb7ElementQz_ADtKXEtKSTRd__ACQyd__ADRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
+    "lexicographicallyPrecedes(_:by:)"
+   ]
+  },
+  "s:STsE25lexicographicallyPrecedes_2bySbqd___Sb7ElementQz_ADtKXEtKSTRd__ACQyd__ADRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "lexicographicallyPrecedes(_:by:)"
+   ]
+  },
   "s:STsE25lexicographicallyPrecedes_2bySbqd___Sb7ElementQz_ADtKXEtKSTRd__ACQyd__ADRSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44524,6 +47159,25 @@
    "sig": "func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R?",
    "title": [
     "Data",
+    "withContiguousStorageIfAvailable(_:)"
+   ]
+  },
+  "s:STsE32withContiguousStorageIfAvailableyqd__Sgqd__SRy7ElementQzGKXEKlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R?",
+   "title": [
+    "IndexSet",
+    "withContiguousStorageIfAvailable(_:)"
+   ]
+  },
+  "s:STsE32withContiguousStorageIfAvailableyqd__Sgqd__SRy7ElementQzGKXEKlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R?",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "withContiguousStorageIfAvailable(_:)"
    ]
   },
@@ -44545,6 +47199,25 @@
     "map(_:)"
    ]
   },
+  "s:STsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "IndexSet",
+    "map(_:)"
+   ]
+  },
+  "s:STsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "map(_:)"
+   ]
+  },
   "s:STsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44560,6 +47233,25 @@
    "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
    "title": [
     "Data",
+    "max(by:)"
+   ]
+  },
+  "s:STsE3max2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "max(by:)"
+   ]
+  },
+  "s:STsE3max2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "max(by:)"
    ]
   },
@@ -44581,6 +47273,25 @@
     "min(by:)"
    ]
   },
+  "s:STsE3min2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "min(by:)"
+   ]
+  },
+  "s:STsE3min2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "min(by:)"
+   ]
+  },
   "s:STsE3min2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44596,6 +47307,25 @@
    "sig": "var lazy: LazySequence<Self> { get }",
    "title": [
     "Data",
+    "lazy"
+   ]
+  },
+  "s:STsE4lazys12LazySequenceVyxGvp::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lazy: LazySequence<Self> { get }",
+   "title": [
+    "IndexSet",
+    "lazy"
+   ]
+  },
+  "s:STsE4lazys12LazySequenceVyxGvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lazy: LazySequence<Self> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "lazy"
    ]
   },
@@ -44617,6 +47347,25 @@
     "count(where:)"
    ]
   },
+  "s:STsE5count5whereSiSb7ElementQzqd__YKXE_tqd__YKs5ErrorRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error",
+   "title": [
+    "IndexSet",
+    "count(where:)"
+   ]
+  },
+  "s:STsE5count5whereSiSb7ElementQzqd__YKXE_tqd__YKs5ErrorRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "count(where:)"
+   ]
+  },
   "s:STsE5count5whereSiSb7ElementQzqd__YKXE_tqd__YKs5ErrorRd__lF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44635,6 +47384,25 @@
     "first(where:)"
    ]
   },
+  "s:STsE5first5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "first(where:)"
+   ]
+  },
+  "s:STsE5first5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "first(where:)"
+   ]
+  },
   "s:STsE5first5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44642,6 +47410,25 @@
    "title": [
     "IndexPath",
     "first(where:)"
+   ]
+  },
+  "s:STsE6filterySay7ElementQzGSbACKXEKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "filter(_:)"
+   ]
+  },
+  "s:STsE6filterySay7ElementQzGSbACKXEKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "filter(_:)"
    ]
   },
   "s:STsE6filterySay7ElementQzGSbACKXEKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -44659,6 +47446,25 @@
    "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result",
    "title": [
     "Data",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:STsE6reduce4into_qd__qd__n_yqd__z_7ElementQztKXEtKlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result",
+   "title": [
+    "IndexSet",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:STsE6reduce4into_qd__qd__n_yqd__z_7ElementQztKXEtKlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "reduce(into:_:)"
    ]
   },
@@ -44680,6 +47486,25 @@
     "reduce(_:_:)"
    ]
   },
+  "s:STsE6reduceyqd__qd___qd__qd___7ElementQztKXEtKlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result",
+   "title": [
+    "IndexSet",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:STsE6reduceyqd__qd___qd__qd___7ElementQztKXEtKlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "reduce(_:_:)"
+   ]
+  },
   "s:STsE6reduceyqd__qd___qd__qd___7ElementQztKXEtKlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44695,6 +47520,25 @@
    "sig": "func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element]",
    "title": [
     "Data",
+    "sorted(by:)"
+   ]
+  },
+  "s:STsE6sorted2bySay7ElementQzGSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "sorted(by:)"
+   ]
+  },
+  "s:STsE6sorted2bySay7ElementQzGSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "sorted(by:)"
    ]
   },
@@ -44716,6 +47560,25 @@
     "starts(with:by:)"
    ]
   },
+  "s:STsE6starts4with2bySbqd___Sb7ElementQz_ADQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence",
+   "title": [
+    "IndexSet",
+    "starts(with:by:)"
+   ]
+  },
+  "s:STsE6starts4with2bySbqd___Sb7ElementQz_ADQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "starts(with:by:)"
+   ]
+  },
   "s:STsE6starts4with2bySbqd___Sb7ElementQz_ADQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44731,6 +47594,25 @@
    "sig": "func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence",
    "title": [
     "Data",
+    "flatMap(_:)"
+   ]
+  },
+  "s:STsE7flatMapySay7ElementQyd__Gqd__ABQzKXEKSTRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence",
+   "title": [
+    "IndexSet",
+    "flatMap(_:)"
+   ]
+  },
+  "s:STsE7flatMapySay7ElementQyd__Gqd__ABQzKXEKSTRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "flatMap(_:)"
    ]
   },
@@ -44752,6 +47634,25 @@
     "flatMap(_:)"
    ]
   },
+  "s:STsE7flatMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "IndexSet",
+    "flatMap(_:)"
+   ]
+  },
+  "s:STsE7flatMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "flatMap(_:)"
+   ]
+  },
   "s:STsE7flatMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44767,6 +47668,25 @@
    "sig": "func forEach(_ body: (Self.Element) throws -> Void) rethrows",
    "title": [
     "Data",
+    "forEach(_:)"
+   ]
+  },
+  "s:STsE7forEachyyy7ElementQzKXEKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func forEach(_ body: (Self.Element) throws -> Void) rethrows",
+   "title": [
+    "IndexSet",
+    "forEach(_:)"
+   ]
+  },
+  "s:STsE7forEachyyy7ElementQzKXEKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func forEach(_ body: (Self.Element) throws -> Void) rethrows",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "forEach(_:)"
    ]
   },
@@ -44788,6 +47708,25 @@
     "contains(where:)"
    ]
   },
+  "s:STsE8contains5whereS2b7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "IndexSet",
+    "contains(where:)"
+   ]
+  },
+  "s:STsE8contains5whereS2b7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "contains(where:)"
+   ]
+  },
   "s:STsE8contains5whereS2b7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44803,6 +47742,25 @@
    "sig": "func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator",
    "title": [
     "Data",
+    "shuffled(using:)"
+   ]
+  },
+  "s:STsE8shuffled5usingSay7ElementQzGqd__z_tSGRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator",
+   "title": [
+    "IndexSet",
+    "shuffled(using:)"
+   ]
+  },
+  "s:STsE8shuffled5usingSay7ElementQzGqd__z_tSGRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "shuffled(using:)"
    ]
   },
@@ -44824,6 +47782,25 @@
     "shuffled()"
    ]
   },
+  "s:STsE8shuffledSay7ElementQzGyF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled() -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "shuffled()"
+   ]
+  },
+  "s:STsE8shuffledSay7ElementQzGyF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled() -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "shuffled()"
+   ]
+  },
   "s:STsE8shuffledSay7ElementQzGyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44839,6 +47816,15 @@
    "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
    "title": [
     "Data",
+    "lexicographicallyPrecedes(_:)"
+   ]
+  },
+  "s:STsSL7ElementRpzrlE25lexicographicallyPrecedesySbqd__STRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
     "lexicographicallyPrecedes(_:)"
    ]
   },
@@ -44860,6 +47846,15 @@
     "max()"
    ]
   },
+  "s:STsSL7ElementRpzrlE3maxABSgyF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "max()"
+   ]
+  },
   "s:STsSL7ElementRpzrlE3maxABSgyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44875,6 +47870,15 @@
    "sig": "@warn_unqualified_access func min() -> Self.Element?",
    "title": [
     "Data",
+    "min()"
+   ]
+  },
+  "s:STsSL7ElementRpzrlE3minABSgyF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() -> Self.Element?",
+   "title": [
+    "IndexSet",
     "min()"
    ]
   },
@@ -44896,6 +47900,15 @@
     "sorted()"
    ]
   },
+  "s:STsSL7ElementRpzrlE6sortedSayABGyF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted() -> [Self.Element]",
+   "title": [
+    "IndexSet",
+    "sorted()"
+   ]
+  },
   "s:STsSL7ElementRpzrlE6sortedSayABGyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44911,6 +47924,25 @@
    "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
    "title": [
     "Data",
+    "elementsEqual(_:)"
+   ]
+  },
+  "s:STsSQ7ElementRpzrlE13elementsEqualySbqd__STRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
+    "elementsEqual(_:)"
+   ]
+  },
+  "s:STsSQ7ElementRpzrlE13elementsEqualySbqd__STRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "elementsEqual(_:)"
    ]
   },
@@ -44932,6 +47964,25 @@
     "starts(with:)"
    ]
   },
+  "s:STsSQ7ElementRpzrlE6starts4withSbqd___tSTRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix : Sequence, Self.Element == PossiblePrefix.Element",
+   "title": [
+    "IndexSet",
+    "starts(with:)"
+   ]
+  },
+  "s:STsSQ7ElementRpzrlE6starts4withSbqd___tSTRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix : Sequence, Self.Element == PossiblePrefix.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "starts(with:)"
+   ]
+  },
   "s:STsSQ7ElementRpzrlE6starts4withSbqd___tSTRd__AAQyd__ABRSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44950,6 +48001,16 @@
     "contains(_:)"
    ]
   },
+  "s:STsSQ7ElementRpzrlE8containsySbABF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ element: Self.Element) -> Bool",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "contains(_:)"
+   ]
+  },
   "s:STsSQ7ElementRpzrlE8containsySbABF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -44959,6 +48020,26 @@
     "contains(_:)"
    ]
   },
+  "s:STsST7ElementRpzrlE6joined9separators14JoinedSequenceVyxGqd___tSTRd__AA_AAQZAARtd__lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func joined<Separator>(separator: Separator) -> JoinedSequence<Self> where Separator : Sequence, Separator.Element == Self.Element.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "joined(separator:)"
+   ]
+  },
+  "s:STsST7ElementRpzrlE6joineds15FlattenSequenceVyxGyF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func joined() -> FlattenSequence<Self>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "joined()"
+   ]
+  },
   "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:10Foundation16ComparisonResultO": {
    "access": "public",
    "kind": "swift.method",
@@ -44966,6 +48047,16 @@
    "title": [
     "ComparisonResult",
     "encode(to:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation10CocoaErrorV4CodeV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CocoaError",
+    "Code",
+    "hashValue"
    ]
   },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation12AEEventClassV": {
@@ -45062,6 +48153,16 @@
    "title": [
     "AEKeyword",
     "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation10CocoaErrorV4CodeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CocoaError",
+    "Code",
+    "hash(into:)"
    ]
   },
   "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation12AEEventClassV": {
@@ -45259,6 +48360,25 @@
     "trimmingPrefix(while:)"
    ]
   },
+  "s:Sl17_StringProcessingE14trimmingPrefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "trimmingPrefix(while:)"
+   ]
+  },
+  "s:Sl17_StringProcessingE14trimmingPrefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "trimmingPrefix(while:)"
+   ]
+  },
   "s:Sl17_StringProcessingE14trimmingPrefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45274,6 +48394,25 @@
    "sig": "func firstRange<C>(of other: C) -> Range<Self.Index>? where C : Collection, Self.Element == C.Element",
    "title": [
     "Data",
+    "firstRange(of:)"
+   ]
+  },
+  "s:Sl17_StringProcessingSQ7ElementRpzrlE10firstRange2ofSny5IndexQzGSgqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<C>(of other: C) -> Range<Self.Index>? where C : Collection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "firstRange(of:)"
+   ]
+  },
+  "s:Sl17_StringProcessingSQ7ElementRpzrlE10firstRange2ofSny5IndexQzGSgqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<C>(of other: C) -> Range<Self.Index>? where C : Collection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "firstRange(of:)"
    ]
   },
@@ -45295,6 +48434,25 @@
     "trimmingPrefix(_:)"
    ]
   },
+  "s:Sl17_StringProcessingSQ7ElementRpzrlE14trimmingPrefixy11SubSequenceQzqd__STRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix<Prefix>(_ prefix: Prefix) -> Self.SubSequence where Prefix : Sequence, Self.Element == Prefix.Element",
+   "title": [
+    "IndexSet",
+    "trimmingPrefix(_:)"
+   ]
+  },
+  "s:Sl17_StringProcessingSQ7ElementRpzrlE14trimmingPrefixy11SubSequenceQzqd__STRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix<Prefix>(_ prefix: Prefix) -> Self.SubSequence where Prefix : Sequence, Self.Element == Prefix.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "trimmingPrefix(_:)"
+   ]
+  },
   "s:Sl17_StringProcessingSQ7ElementRpzrlE14trimmingPrefixy11SubSequenceQzqd__STRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45313,6 +48471,25 @@
     "ranges(of:)"
    ]
   },
+  "s:Sl17_StringProcessingSQ7ElementRpzrlE6ranges2ofSaySny5IndexQzGGqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ranges<C>(of other: C) -> [Range<Self.Index>] where C : Collection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "ranges(of:)"
+   ]
+  },
+  "s:Sl17_StringProcessingSQ7ElementRpzrlE6ranges2ofSaySny5IndexQzGGqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ranges<C>(of other: C) -> [Range<Self.Index>] where C : Collection, Self.Element == C.Element",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "ranges(of:)"
+   ]
+  },
   "s:Sl17_StringProcessingSQ7ElementRpzrlE6ranges2ofSaySny5IndexQzGGqd___tSlRd__ABQyd__ACRSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45322,19 +48499,38 @@
     "ranges(of:)"
    ]
   },
-  "s:Sl7CombineE9publisherAA17SequencePublisherVy7ElementQzGvp::SYNTHESIZED::s:10Foundation4DataV": {
+  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var publisher: SequencePublisher<Self.Element> { get }",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
    "title": [
     "Data",
     "publisher"
    ]
   },
-  "s:Sl7CombineE9publisherAA17SequencePublisherVy7ElementQzGvp::SYNTHESIZED::s:10Foundation9IndexPathV": {
+  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation8IndexSetV": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var publisher: SequencePublisher<Self.Element> { get }",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
+   "title": [
+    "IndexSet",
+    "publisher"
+   ]
+  },
+  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "publisher"
+   ]
+  },
+  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation9IndexPathV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
    "title": [
     "IndexPath",
     "publisher"
@@ -45376,6 +48572,25 @@
     "firstIndex(where:)"
    ]
   },
+  "s:SlsE10firstIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "firstIndex(where:)"
+   ]
+  },
+  "s:SlsE10firstIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "firstIndex(where:)"
+   ]
+  },
   "s:SlsE10firstIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45391,6 +48606,25 @@
    "sig": "func randomElement() -> Self.Element?",
    "title": [
     "Data",
+    "randomElement()"
+   ]
+  },
+  "s:SlsE13randomElement0B0QzSgyF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement() -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "randomElement()"
+   ]
+  },
+  "s:SlsE13randomElement0B0QzSgyF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement() -> Self.Element?",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "randomElement()"
    ]
   },
@@ -45412,6 +48646,25 @@
     "randomElement(using:)"
    ]
   },
+  "s:SlsE13randomElement5using0B0QzSgqd__z_tSGRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator",
+   "title": [
+    "IndexSet",
+    "randomElement(using:)"
+   ]
+  },
+  "s:SlsE13randomElement5using0B0QzSgqd__z_tSGRd__lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "randomElement(using:)"
+   ]
+  },
   "s:SlsE13randomElement5using0B0QzSgqd__z_tSGRd__lF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45427,6 +48680,25 @@
    "sig": "func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self>",
    "title": [
     "Data",
+    "removingSubranges(_:)"
+   ]
+  },
+  "s:SlsE17removingSubrangesys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self>",
+   "title": [
+    "IndexSet",
+    "removingSubranges(_:)"
+   ]
+  },
+  "s:SlsE17removingSubrangesys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self>",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "removingSubranges(_:)"
    ]
   },
@@ -45448,6 +48720,25 @@
     "underestimatedCount"
    ]
   },
+  "s:SlsE19underestimatedCountSivp::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underestimatedCount: Int { get }",
+   "title": [
+    "IndexSet",
+    "underestimatedCount"
+   ]
+  },
+  "s:SlsE19underestimatedCountSivp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underestimatedCount: Int { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "underestimatedCount"
+   ]
+  },
   "s:SlsE19underestimatedCountSivp::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.property",
@@ -45463,6 +48754,25 @@
    "sig": "func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
    "title": [
     "Data",
+    "map(_:)"
+   ]
+  },
+  "s:SlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "IndexSet",
+    "map(_:)"
+   ]
+  },
+  "s:SlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "map(_:)"
    ]
   },
@@ -45484,6 +48794,25 @@
     "drop(while:)"
    ]
   },
+  "s:SlsE4drop5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "drop(while:)"
+   ]
+  },
+  "s:SlsE4drop5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "drop(while:)"
+   ]
+  },
   "s:SlsE4drop5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45493,12 +48822,32 @@
     "drop(while:)"
    ]
   },
+  "s:SlsE5countSivp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var count: Int { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "count"
+   ]
+  },
   "s:SlsE5first7ElementQzSgvp::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var first: Self.Element? { get }",
    "title": [
     "Data",
+    "first"
+   ]
+  },
+  "s:SlsE5first7ElementQzSgvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var first: Self.Element? { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "first"
    ]
   },
@@ -45520,6 +48869,25 @@
     "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
    ]
   },
+  "s:SlsE5split9maxSplits25omittingEmptySubsequences14whereSeparatorSay11SubSequenceQzGSi_S2b7ElementQzKXEtKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence]",
+   "title": [
+    "IndexSet",
+    "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
+   ]
+  },
+  "s:SlsE5split9maxSplits25omittingEmptySubsequences14whereSeparatorSay11SubSequenceQzGSi_S2b7ElementQzKXEtKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence]",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
+   ]
+  },
   "s:SlsE5split9maxSplits25omittingEmptySubsequences14whereSeparatorSay11SubSequenceQzGSi_S2b7ElementQzKXEtKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45535,6 +48903,25 @@
    "sig": "func prefix(upTo end: Self.Index) -> Self.SubSequence",
    "title": [
     "Data",
+    "prefix(upTo:)"
+   ]
+  },
+  "s:SlsE6prefix4upTo11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(upTo end: Self.Index) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "prefix(upTo:)"
+   ]
+  },
+  "s:SlsE6prefix4upTo11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(upTo end: Self.Index) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "prefix(upTo:)"
    ]
   },
@@ -45556,6 +48943,25 @@
     "prefix(while:)"
    ]
   },
+  "s:SlsE6prefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "prefix(while:)"
+   ]
+  },
+  "s:SlsE6prefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "prefix(while:)"
+   ]
+  },
   "s:SlsE6prefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45571,6 +48977,25 @@
    "sig": "func prefix(through position: Self.Index) -> Self.SubSequence",
    "title": [
     "Data",
+    "prefix(through:)"
+   ]
+  },
+  "s:SlsE6prefix7through11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(through position: Self.Index) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "prefix(through:)"
+   ]
+  },
+  "s:SlsE6prefix7through11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(through position: Self.Index) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "prefix(through:)"
    ]
   },
@@ -45592,6 +49017,25 @@
     "prefix(_:)"
    ]
   },
+  "s:SlsE6prefixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ maxLength: Int) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "prefix(_:)"
+   ]
+  },
+  "s:SlsE6prefixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ maxLength: Int) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "prefix(_:)"
+   ]
+  },
   "s:SlsE6prefixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45607,6 +49051,25 @@
    "sig": "func suffix(from start: Self.Index) -> Self.SubSequence",
    "title": [
     "Data",
+    "suffix(from:)"
+   ]
+  },
+  "s:SlsE6suffix4from11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(from start: Self.Index) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "suffix(from:)"
+   ]
+  },
+  "s:SlsE6suffix4from11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(from start: Self.Index) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "suffix(from:)"
    ]
   },
@@ -45628,6 +49091,25 @@
     "indices(where:)"
    ]
   },
+  "s:SlsE7indices5wheres8RangeSetVy5IndexQzGSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index>",
+   "title": [
+    "IndexSet",
+    "indices(where:)"
+   ]
+  },
+  "s:SlsE7indices5wheres8RangeSetVy5IndexQzGSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "indices(where:)"
+   ]
+  },
   "s:SlsE7indices5wheres8RangeSetVy5IndexQzGSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45643,6 +49125,16 @@
    "sig": "var isEmpty: Bool { get }",
    "title": [
     "Data",
+    "isEmpty"
+   ]
+  },
+  "s:SlsE7isEmptySbvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "isEmpty"
    ]
   },
@@ -45664,6 +49156,25 @@
     "dropFirst(_:)"
    ]
   },
+  "s:SlsE9dropFirsty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ k: Int = 1) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:SlsE9dropFirsty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ k: Int = 1) -> Self.SubSequence",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "dropFirst(_:)"
+   ]
+  },
   "s:SlsE9dropFirsty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45679,6 +49190,25 @@
    "sig": "func formIndex(after i: inout Self.Index)",
    "title": [
     "Data",
+    "formIndex(after:)"
+   ]
+  },
+  "s:SlsE9formIndex5aftery0B0Qzz_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(after i: inout Self.Index)",
+   "title": [
+    "IndexSet",
+    "formIndex(after:)"
+   ]
+  },
+  "s:SlsE9formIndex5aftery0B0Qzz_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(after i: inout Self.Index)",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "formIndex(after:)"
    ]
   },
@@ -45700,6 +49230,25 @@
     "formIndex(_:offsetBy:limitedBy:)"
    ]
   },
+  "s:SlsE9formIndex_8offsetBy07limitedD0Sb0B0Qzz_SiAEtF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool",
+   "title": [
+    "IndexSet",
+    "formIndex(_:offsetBy:limitedBy:)"
+   ]
+  },
+  "s:SlsE9formIndex_8offsetBy07limitedD0Sb0B0Qzz_SiAEtF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "formIndex(_:offsetBy:limitedBy:)"
+   ]
+  },
   "s:SlsE9formIndex_8offsetBy07limitedD0Sb0B0Qzz_SiAEtF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45718,6 +49267,25 @@
     "formIndex(_:offsetBy:)"
    ]
   },
+  "s:SlsE9formIndex_8offsetByy0B0Qzz_SitF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int)",
+   "title": [
+    "IndexSet",
+    "formIndex(_:offsetBy:)"
+   ]
+  },
+  "s:SlsE9formIndex_8offsetByy0B0Qzz_SitF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int)",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "formIndex(_:offsetBy:)"
+   ]
+  },
   "s:SlsE9formIndex_8offsetByy0B0Qzz_SitF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45727,12 +49295,50 @@
     "formIndex(_:offsetBy:)"
    ]
   },
+  "s:SlsEy11SubSequenceQzqd__cSXRd__5BoundQyd__5IndexRtzluip::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<R>(r: R) -> Self.SubSequence where R : RangeExpression, Self.Index == R.Bound { get }",
+   "title": [
+    "IndexSet",
+    "subscript(_:)"
+   ]
+  },
+  "s:SlsEy11SubSequenceQzqd__cSXRd__5BoundQyd__5IndexRtzluip::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<R>(r: R) -> Self.SubSequence where R : RangeExpression, Self.Index == R.Bound { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "subscript(_:)"
+   ]
+  },
   "s:SlsEy11SubSequenceQzqd__cSXRd__5BoundQyd__5IndexRtzluip::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.subscript",
    "sig": "subscript<R>(r: R) -> Self.SubSequence where R : RangeExpression, Self.Index == R.Bound { get }",
    "title": [
     "IndexPath",
+    "subscript(_:)"
+   ]
+  },
+  "s:SlsEy11SubSequenceQzys15UnboundedRange_OXEcip::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(x: (UnboundedRange_) -> ()) -> Self.SubSequence { get }",
+   "title": [
+    "IndexSet",
+    "subscript(_:)"
+   ]
+  },
+  "s:SlsEy11SubSequenceQzys15UnboundedRange_OXEcip::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(x: (UnboundedRange_) -> ()) -> Self.SubSequence { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "subscript(_:)"
    ]
   },
@@ -45745,6 +49351,25 @@
     "subscript(_:)"
    ]
   },
+  "s:SlsEys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGcip::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { get }",
+   "title": [
+    "IndexSet",
+    "subscript(_:)"
+   ]
+  },
+  "s:SlsEys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGcip::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "subscript(_:)"
+   ]
+  },
   "s:SlsEys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGcip::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.subscript",
@@ -45752,6 +49377,25 @@
    "title": [
     "IndexPath",
     "subscript(_:)"
+   ]
+  },
+  "s:SlsSIyxG7IndicesRtzrlE7indicesAAvp::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var indices: DefaultIndices<Self> { get }",
+   "title": [
+    "IndexSet",
+    "indices"
+   ]
+  },
+  "s:SlsSIyxG7IndicesRtzrlE7indicesAAvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var indices: DefaultIndices<Self> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "indices"
    ]
   },
   "s:SlsSIyxG7IndicesRtzrlE7indicesAAvp::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -45769,6 +49413,25 @@
    "sig": "func firstIndex(of element: Self.Element) -> Self.Index?",
    "title": [
     "Data",
+    "firstIndex(of:)"
+   ]
+  },
+  "s:SlsSQ7ElementRpzrlE10firstIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(of element: Self.Element) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "firstIndex(of:)"
+   ]
+  },
+  "s:SlsSQ7ElementRpzrlE10firstIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(of element: Self.Element) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "firstIndex(of:)"
    ]
   },
@@ -45790,6 +49453,25 @@
     "index(of:)"
    ]
   },
+  "s:SlsSQ7ElementRpzrlE5index2of5IndexQzSgAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(of element: Self.Element) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "index(of:)"
+   ]
+  },
+  "s:SlsSQ7ElementRpzrlE5index2of5IndexQzSgAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(of element: Self.Element) -> Self.Index?",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "index(of:)"
+   ]
+  },
   "s:SlsSQ7ElementRpzrlE5index2of5IndexQzSgAB_tF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45805,6 +49487,25 @@
    "sig": "func split(separator: Self.Element, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [Self.SubSequence]",
    "title": [
     "Data",
+    "split(separator:maxSplits:omittingEmptySubsequences:)"
+   ]
+  },
+  "s:SlsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSay11SubSequenceQzGAB_SiSbtF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(separator: Self.Element, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [Self.SubSequence]",
+   "title": [
+    "IndexSet",
+    "split(separator:maxSplits:omittingEmptySubsequences:)"
+   ]
+  },
+  "s:SlsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSay11SubSequenceQzGAB_SiSbtF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(separator: Self.Element, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [Self.SubSequence]",
+   "title": [
+    "IndexSet",
+    "RangeView",
     "split(separator:maxSplits:omittingEmptySubsequences:)"
    ]
   },
@@ -45826,6 +49527,25 @@
     "indices(of:)"
    ]
   },
+  "s:SlsSQ7ElementRpzrlE7indices2ofs8RangeSetVy5IndexQzGAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(of element: Self.Element) -> RangeSet<Self.Index>",
+   "title": [
+    "IndexSet",
+    "indices(of:)"
+   ]
+  },
+  "s:SlsSQ7ElementRpzrlE7indices2ofs8RangeSetVy5IndexQzGAB_tF::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(of element: Self.Element) -> RangeSet<Self.Index>",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "indices(of:)"
+   ]
+  },
   "s:SlsSQ7ElementRpzrlE7indices2ofs8RangeSetVy5IndexQzGAB_tF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -45833,6 +49553,25 @@
    "title": [
     "IndexPath",
     "indices(of:)"
+   ]
+  },
+  "s:Slss5SliceVyxG11SubSequenceRtzrlEyACSny5IndexQzGcip::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<Self.Index>) -> Slice<Self> { get }",
+   "title": [
+    "IndexSet",
+    "subscript(_:)"
+   ]
+  },
+  "s:Slss5SliceVyxG11SubSequenceRtzrlEyACSny5IndexQzGcip::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<Self.Index>) -> Slice<Self> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "subscript(_:)"
    ]
   },
   "s:Sm17_StringProcessingE10trimPrefix5whileySb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
@@ -46271,6 +50010,15 @@
     "init(arrayLiteral:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "IndexSet",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.method",
@@ -46288,6 +50036,15 @@
    "title": [
     "NSISO8601DateFormatter",
     "Options",
+    "isDisjoint(with:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isDisjoint(with other: Self) -> Bool",
+   "title": [
+    "IndexSet",
     "isDisjoint(with:)"
    ]
   },
@@ -46311,6 +50068,15 @@
     "isSuperset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSuperset(of other: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "isSuperset(of:)"
+   ]
+  },
   "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.method",
@@ -46328,6 +50094,15 @@
    "title": [
     "NSISO8601DateFormatter",
     "Options",
+    "subtracting(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func subtracting(_ other: Self) -> Self",
+   "title": [
+    "IndexSet",
     "subtracting(_:)"
    ]
   },
@@ -46351,6 +50126,15 @@
     "isStrictSubset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE14isStrictSubset2ofSbx_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSubset(of other: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "isStrictSubset(of:)"
+   ]
+  },
   "s:s10SetAlgebraPsE16isStrictSuperset2ofSbx_tF::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.method",
@@ -46368,6 +50152,15 @@
    "title": [
     "NSISO8601DateFormatter",
     "Options",
+    "isStrictSuperset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE16isStrictSuperset2ofSbx_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSuperset(of other: Self) -> Bool",
+   "title": [
+    "IndexSet",
     "isStrictSuperset(of:)"
    ]
   },
@@ -46411,6 +50204,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE8isSubset2ofSbx_tF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSubset(of other: Self) -> Bool",
+   "title": [
+    "IndexSet",
+    "isSubset(of:)"
+   ]
+  },
   "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.method",
@@ -46431,6 +50233,15 @@
     "subtract(_:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "IndexSet",
+    "subtract(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.init",
@@ -46448,6 +50259,15 @@
    "title": [
     "NSISO8601DateFormatter",
     "Options",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "IndexSet",
     "init(_:)"
    ]
   },
@@ -189574,10 +193394,10 @@
     "trimmingPrefix(while:)"
    ]
   },
-  "s:Sl7CombineE9publisherAA17SequencePublisherVy7ElementQzGvp::SYNTHESIZED::s:7SwiftUI14LayoutSubviewsV": {
+  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:7SwiftUI14LayoutSubviewsV": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var publisher: SequencePublisher<Self.Element> { get }",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
    "title": [
     "LayoutSubviews",
     "publisher"
