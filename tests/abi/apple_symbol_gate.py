@@ -28,6 +28,7 @@ LIBM = {
     "SwiftUI": os.path.join(ROOT, "swift", "SwiftUI", "libSwiftUI.dylib"),
     "Combine": os.path.join(ROOT, "swift", "Combine", "libCombine.dylib"),
     "Observation": os.path.join(ROOT, "swift", "Observation", "libObservation.dylib"),
+    "Foundation": os.path.join(ROOT, "swift", "Foundation", "libFoundation.dylib"),
 }
 LIB = LIBM["SwiftUI"]
 
@@ -73,7 +74,7 @@ def main():
         if und is None:
             print("CLIENT COMPILE FAIL", name, err)
             return 1
-        ui = [s for s in und if "7SwiftUI" in s or "7Combine" in s or "11Observation" in s]
+        ui = [s for s in und if "7SwiftUI" in s or "7Combine" in s or "11Observation" in s or "10Foundation" in s]
         missing = sorted(s for s in ui if s not in ours)
         resolved = sorted(s for s in ui if s in ours)
         clients[name] = {"undefined": len(ui), "resolved": len(resolved),

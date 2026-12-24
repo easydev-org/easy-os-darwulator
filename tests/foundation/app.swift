@@ -201,7 +201,7 @@ struct App {
         let vd2 = vd1.addingTimeInterval(2.5)
         print("date=\(vd2.timeIntervalSince1970) \(vd2.timeIntervalSince(vd1)) \(vd1 < vd2) \(vd2.nsDate.timeIntervalSince1970() == 1002.5)")
         let uu = UUID()
-        print("uuidv=\(uu.uuid.count) \(uu.uuidString.count == 36)")
+        print("uuidv=\(withUnsafeBytes(of: uu.uuid) { $0.count }) \(uu.uuidString.count == 36)")
         var dv = Data([1, 2, 3])
         dv.append(Data([4, 5]))
         print("datav=\(dv.count) \(dv.bytes) \(dv == Data([1, 2, 3, 4, 5]))")

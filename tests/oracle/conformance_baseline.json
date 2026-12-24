@@ -5118,10 +5118,6 @@
    "func dateInterval(component: Calendar.Component, for date: Date) -> DateInterval?",
    "func dateInterval(comps: Set<Calendar.Component>, for date: Date) -> (start: Date, duration: Double)?"
   ],
-  "Calendar.identifier": [
-   "var identifier: Calendar.Identifier",
-   "var identifier: String"
-  ],
   "Calendar.init(identifier:)": [
    "init(identifier: Calendar.Identifier)",
    "init(identifier: String)"
@@ -5154,6 +5150,10 @@
    "var endIndex: Data.Index",
    "var endIndex: Int"
   ],
+  "Data.indices": [
+   "var indices: Range<Int>",
+   "var indices: Range<Data.Index>"
+  ],
   "Data.init(_:)": [
    "init<S>(elements: S)",
    "init(bytes: [UInt8])"
@@ -5161,6 +5161,26 @@
   "Data.init(base64Encoded:options:)": [
    "init?(base64Data: Data, options: Data.Base64DecodingOptions)",
    "init?(string: String, options: Int)"
+  ],
+  "Data.init(repeating:count:)": [
+   "init(repeatedValue: UInt8, count: Int)",
+   "init(repeatedValue: Data.Element, count: Int)"
+  ],
+  "Data.makeIterator()": [
+   "func makeIterator() -> Data.Iterator",
+   "func makeIterator() -> IndexingIterator<Data>"
+  ],
+  "Data.publisher": [
+   "var publisher: Publishers.Sequence<Data, Never>",
+   "var publisher: SequencePublisher<Data.Element>"
+  ],
+  "Data.replaceSubrange(_:with:)": [
+   "mutating func replaceSubrange<ByteCollection>(subrange: Range<Data.Index>, with newElements: ByteCollection)",
+   "mutating func replaceSubrange<C>(subrange: Range<Int>, with newElements: C)"
+  ],
+  "Data.reserveCapacity(_:)": [
+   "mutating func reserveCapacity(minimumCapacity: Int)",
+   "mutating func reserveCapacity(n: Int)"
   ],
   "Data.startIndex": [
    "var startIndex: Data.Index",
@@ -5172,7 +5192,11 @@
   ],
   "Data.subscript(_:)": [
    "subscript<R>(rangeExpression: R) -> Data",
-   "subscript(index: Int) -> UInt8"
+   "subscript(position: Int) -> UInt8"
+  ],
+  "Data.withContiguousStorageIfAvailable(_:)": [
+   "func withContiguousStorageIfAvailable<ResultType>(body: (UnsafeBufferPointer<UInt8>) throws -> ResultType) rethrows -> ResultType?",
+   "func withContiguousStorageIfAvailable<R>(body: (UnsafeBufferPointer<Data.Element>) throws -> R) rethrows -> R?"
   ],
   "Data.withUnsafeBytes(_:)": [
    "func withUnsafeBytes<ResultType>(body: (UnsafeRawBufferPointer) throws -> ResultType) rethrows -> ResultType",
@@ -6349,10 +6373,6 @@
   "UUID.==(_:_:)": [
    "static func, rhs: UUID) -> Bool",
    "static func, b: UUID) -> Bool"
-  ],
-  "UUID.uuid": [
-   "var uuid: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)",
-   "var uuid: [UInt8]"
   ]
  },
  "Metal": {

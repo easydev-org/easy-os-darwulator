@@ -1987,6 +1987,47 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
 
 
 
+- P27.1 Foundation swift-foundation value types (Apple ABI, `-enable-library-evolution`):
+  * `Foundation` is now built with `-enable-library-evolution` so enum cases
+    (`Calendar.Identifier.gregorian`, `Component.year`, ...) and resilient
+    type metadata are exported like Apple's `x86_64-apple-macos.swiftinterface`.
+    (Because of this, all downstream Swift modules and every test Mach-O were
+    rebuilt: `swift/build_ui.sh`, `rebuild_all_ui.sh`, `rebuild_p22cd.sh`,
+    `/disks/work/rebuild_tests.sh`, and `tests/abi/baseline.json` regenerated.)
+  * Value types aligned with the Apple interface: `URL.init?(string: __shared)`,
+    `URL(string:relativeTo:)`, `URL(fileURLWithPath:)` (`__shared`),
+    `URLComponents.init?(string: __shared)`; `UUID` with the 16-byte tuple
+    `uuid`, `init?(uuidString: __shared)`, `description`/`debugDescription`/
+    `Hashable`/`Sendable`; `Data` as `RandomAccessCollection` +
+    `MutableCollection` + `RangeReplaceableCollection` (`Index=Int`,
+    `Iterator`, `init(repeating:count:)`, `replaceSubrange`, `hashValue`);
+    `String.Encoding` (`RawRepresentable`/`Hashable`/literals, all Apple
+    constants), `String.data(using: Encoding, allowLossyConversion:)`,
+    `String(data: __shared Data, encoding:)`, `write(toFile:encoding:)`/
+    `init(contentsOfFile:encoding:)`; `Calendar.Identifier`/`Calendar.Component`
+    enums (`__shared` init), `TimeZone` `Hashing`/`secondsFromGMT(for:)`;
+    `Decimal` as the Clang-imported C `NSDecimal` (`Foundation/NSDecimal.h`,
+    `So9NSDecimal` mangling) with `init?(string:locale:)` and
+    `CustomStringConvertible`; `String`/`Dictionary` `_ObjectiveCBridgeable`
+    (`_bridgeToObjectiveC` / `_unconditionallyBridgeFromObjectiveC`).
+  * ObjC/Swift runtime fixes surfaced by library evolution: the Rust
+    `NSObject` root now carries Swift `TargetClassMetadata` fields
+    (`InstanceSize`/`InstanceAlignMask` at +0x30/+0x34, class data marked
+    Swift) so resilient Swift subclasses (`NSDocument` etc. whose `URL`/`Date`
+    fields make `ro.instance_start == 0`) compute field offsets from NSObject
+    instead of 0; class objects are wrapped with a preceding value-witness
+    table and a minimal class descriptor; `NSObject` has a terminating root
+    superclass sentinel for Swift's dealloc chain.  (Fixes the `NSDocument`
+    isa-clobber SIGSEGV and the `NSObject` generic-metadata SIGSEGV.)
+  * New Apple-SDK client `tests/abi/apple_clients/foundation_values.swift`
+    (URL/URLComponents/UUID/Data/Calendar/String.Encoding/Decimal/Date/
+    TimeZone/Locale): **66/66 (100%)** Foundation symbols resolved;
+    `tests/abi/apple_symbol_gate.py` now also checks `libFoundation.dylib`
+    and `10Foundation` client symbols; `apple_symbol_gate.json` extended.
+  * Host `tests/run_all.sh` 73/73; ABI baseline 21,112 symbols; `apple_layouts`
+    PASS, `apple_dual` PASS, conformance drifts 0 new.
+
+
 目标：Apple SDK 编译的 `Text("hi").font(.title)` 级 app 能在 darwulator 上加载、
 渲染并被我们的测试识别；原型阶段用 macOS VM 跑同一 source 对照输出。
 

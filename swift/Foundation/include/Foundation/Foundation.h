@@ -28,6 +28,7 @@
 #import <Foundation/NSUUID.h>
 #import <Foundation/NSIndexPath.h>
 #import <Foundation/NSNull.h>
+#import <Foundation/NSDecimal.h>
 
 #import <Foundation/NSLock.h>
 #import <Foundation/NSURLComponents.h>

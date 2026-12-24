@@ -24,15 +24,27 @@ use core::ffi::c_void;
 
 #[repr(C)]
 pub struct Class {
-    pub isa: *const Class,
-    pub superclass: *const Class,
-    pub cache: *mut u8,
-    pub vtable: *mut u8,
+    pub isa: *const Class,       // +0x00
+    pub superclass: *const Class,// +0x08
+    pub cache: *mut u8,          // +0x10
+    pub vtable: *mut u8,         // +0x18
     /// For ObjC classes: class_ro_t pointer (low 3 bits may be set, 0x2 =
     /// Swift class). For Swift class metadata (objc_class-shaped header):
     /// `data` is not a class_ro_t; Swift's TargetClassMetadata layout puts
     /// the class name at +0x20 and the Swift metadata bits at +0x28.
-    pub data: *const u8,
+    pub data: *const u8,         // +0x20
+    /// Swift TargetClassMetadata tail (Apple Swift ABI offsets):
+    /// flags +0x28, instanceAddressPoint +0x2c, instanceSize +0x30,
+    /// instanceAlignMask +0x34, runtimeReserved +0x36, classObjectSize +0x38,
+    /// classObjectAlignMask +0x3c, description/descriptor +0x40.
+    pub flags: u32,
+    pub instance_address_point: u32,
+    pub instance_size: u32,
+    pub instance_align_mask: u16,
+    pub runtime_reserved: u16,
+    pub class_object_size: u32,
+    pub class_object_align_mask: u32,
+    pub class_type: *const u8,
 }
 
 unsafe impl Sync for Class {}
@@ -112,8 +124,8 @@ struct NSObjectStorage {
 }
 
 static mut NS: NSObjectStorage = NSObjectStorage {
-    class: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
-    meta: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
+    class: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null() },
+    meta: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null() },
     ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
     meta_ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
     method_list: [0u8; NS_LIST_SIZE],
@@ -135,17 +147,36 @@ unsafe fn set_method_count(list: &mut [u8; NS_LIST_SIZE], n: u32) {
     list[4..8].copy_from_slice(&n.to_le_bytes());
 }
 
+/// Terminating root superclass metadata for NSObject (Swift dealloc walks up
+/// the superclass chain and dereferences each class's isa word).
+#[no_mangle]
+pub static mut NSObjectRootSentinel: Class = Class {
+    isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
+    vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null(),
+};
+
+/// A class object preceded by its Swift value-witness-table slot (class-8).
+#[repr(C)]
+pub struct ClassBox {
+    /// Minimal Swift context descriptor (TargetClassDescriptor) backing the
+    /// class metadata's Description slot (+0x40) for the Swift runtime.
+    pub desc: [u64; 8],
+    /// Value witness table pointer, immediately before `class` (class-8).
+    pub vwt: *const ValueWitnessTable,
+    pub class: Class,
+}
+
 /// Exported class objects (bound by the loader to `_OBJC_CLASS_$_NSObject`).
 #[no_mangle]
-pub static mut OBJC_CLASS_NSOBJECT: Class = Class {
+pub static mut NSObjectClassBox: ClassBox = ClassBox { desc: [0; 8], vwt: core::ptr::null(), class: Class {
     isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
-    vtable: core::ptr::null_mut(), data: core::ptr::null(),
-};
+    vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null(),
+} };
 #[no_mangle]
-pub static mut OBJC_METACLASS_NSOBJECT: Class = Class {
+pub static mut NSObjectMetaClassBox: ClassBox = ClassBox { desc: [0; 8], vwt: core::ptr::null(), class: Class {
     isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
-    vtable: core::ptr::null_mut(), data: core::ptr::null(),
-};
+    vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null(),
+} };
 
 /// Native NSBundle class (declared in the Foundation Clang module, implemented
 /// by Swift extensions as categories). Foundation (Apple and our overlay) is a
@@ -160,23 +191,23 @@ struct NSBundleStorage {
 }
 
 static mut NSB: NSBundleStorage = NSBundleStorage {
-    class: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
-    meta: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null() },
+    class: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null() },
+    meta: Class { isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(), vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null() },
     ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
     meta_ro: ClassRO { flags: 0, instance_start: 0, instance_size: 0, reserved: 0, ivar_layout: core::ptr::null(), name: core::ptr::null(), base_methods: core::ptr::null(), base_protocols: core::ptr::null(), ivars: core::ptr::null(), weak_ivar_layout: core::ptr::null(), base_properties: core::ptr::null() },
     name: [0u8; 16],
 };
 
 #[no_mangle]
-pub static mut OBJC_CLASS_NSBUNDLE: Class = Class {
+pub static mut NSBundleClassBox: ClassBox = ClassBox { desc: [0; 8], vwt: core::ptr::null(), class: Class {
     isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
-    vtable: core::ptr::null_mut(), data: core::ptr::null(),
-};
+    vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null(),
+} };
 #[no_mangle]
-pub static mut OBJC_METACLASS_NSBUNDLE: Class = Class {
+pub static mut NSBundleMetaClassBox: ClassBox = ClassBox { desc: [0; 8], vwt: core::ptr::null(), class: Class {
     isa: core::ptr::null(), superclass: core::ptr::null(), cache: core::ptr::null_mut(),
-    vtable: core::ptr::null_mut(), data: core::ptr::null(),
-};
+    vtable: core::ptr::null_mut(), data: core::ptr::null(), flags: 0, instance_address_point: 0, instance_size: 0, instance_align_mask: 0, runtime_reserved: 0, class_object_size: 0, class_object_align_mask: 0, class_type: core::ptr::null(),
+} };
 
 #[no_mangle]
 pub static mut __objc_empty_cache: [u64; 2] = [0, 0];
@@ -289,19 +320,38 @@ pub fn objc_init() {
         (*cls).isa = meta;
         (*cls).superclass = core::ptr::null();
         (*cls).cache = &raw mut __objc_empty_cache as *mut u8;
-        (*cls).data = &(*ns).ro as *const ClassRO as *const u8;
+        (*cls).data = (&(*ns).ro as *const ClassRO as usize | 2) as *const u8;
+        (*cls).flags = 0;
+        (*cls).instance_address_point = 8;
+        (*cls).instance_size = 8;
+        (*cls).instance_align_mask = 7;
+        (*cls).class_object_size = 40;
+        (*cls).class_object_align_mask = 7;
         (*meta).isa = meta;
         (*meta).superclass = cls; // root metaclass's superclass is the root class
         (*meta).cache = &raw mut __objc_empty_cache as *mut u8;
         (*meta).data = &(*ns).meta_ro as *const ClassRO as *const u8;
+        (*meta).instance_address_point = 40;
+        (*meta).instance_size = 40;
+        (*meta).instance_align_mask = 7;
+        (*meta).class_object_size = 40;
+        (*meta).class_object_align_mask = 7;
 
-        OBJC_CLASS_NSOBJECT = (*cls).clone();
-        OBJC_METACLASS_NSOBJECT = (*meta).clone();
-        OBJC_CLASS_NSOBJECT.isa = meta;
-        OBJC_CLASS_NSOBJECT.data = (*cls).data;
-        OBJC_METACLASS_NSOBJECT.isa = meta;
-        OBJC_METACLASS_NSOBJECT.superclass = cls;
-        OBJC_METACLASS_NSOBJECT.data = (*meta).data;
+        NSObjectClassBox.vwt = &raw const BOWV;
+        NSObjectMetaClassBox.vwt = &raw const BOWV;
+        NSObjectClassBox.desc[0] = 0x10; // ContextDescriptorKind::Class
+        NSObjectMetaClassBox.desc[0] = 0x10;
+        NSObjectClassBox.class = (*cls).clone();
+        NSObjectMetaClassBox.class = (*meta).clone();
+        NSObjectClassBox.class.class_type = NSObjectClassBox.desc.as_ptr() as *const u8;
+        NSObjectMetaClassBox.class.class_type = NSObjectMetaClassBox.desc.as_ptr() as *const u8;
+        NSObjectClassBox.class.isa = &raw const NSObjectMetaClassBox.class as *const Class;
+        NSObjectClassBox.class.data = (*cls).data;
+        NSObjectMetaClassBox.class.isa = &raw const NSObjectMetaClassBox.class as *const Class;
+        NSObjectMetaClassBox.class.superclass = &raw const NSObjectClassBox.class as *const Class;
+        NSObjectClassBox.class.superclass = &raw const NSObjectRootSentinel as *const Class;
+        NSObjectMetaClassBox.class.data = (*meta).data;
+        (*cls).superclass = &raw const NSObjectClassBox.class as *const Class;
 
         // NSBundle: subclass of NSObject, instance size 8, no native methods
         // (all methods come from Foundation.swift extensions / categories).
@@ -318,18 +368,25 @@ pub fn objc_init() {
         let ncls = &mut (*nb).class as *mut Class;
         let nmeta = &mut (*nb).meta as *mut Class;
         (*ncls).isa = nmeta;
-        (*ncls).superclass = &raw const OBJC_CLASS_NSOBJECT;
+        (*ncls).superclass = &raw const NSObjectClassBox.class as *const Class;
         (*ncls).cache = &raw mut __objc_empty_cache as *mut u8;
         (*ncls).data = &(*nb).ro as *const ClassRO as *const u8;
-        (*nmeta).isa = OBJC_CLASS_NSOBJECT.isa; // NSObject's metaclass
-        (*nmeta).superclass = OBJC_CLASS_NSOBJECT.isa; // root meta inherits root class methods
+        (*nmeta).isa = &raw const NSObjectMetaClassBox.class as *const Class;
+        (*nmeta).superclass = &raw const NSObjectMetaClassBox.class as *const Class;
         (*nmeta).cache = &raw mut __objc_empty_cache as *mut u8;
         (*nmeta).data = &(*nb).meta_ro as *const ClassRO as *const u8;
-        OBJC_CLASS_NSBUNDLE = (*ncls).clone();
-        OBJC_METACLASS_NSBUNDLE = (*nmeta).clone();
-        OBJC_CLASS_NSBUNDLE.isa = nmeta;
-        OBJC_METACLASS_NSBUNDLE.isa = OBJC_CLASS_NSOBJECT.isa;
-        OBJC_METACLASS_NSBUNDLE.superclass = OBJC_CLASS_NSOBJECT.isa;
+        NSBundleClassBox.vwt = &raw const BOWV;
+        NSBundleMetaClassBox.vwt = &raw const BOWV;
+        NSBundleClassBox.desc[0] = 0x10;
+        NSBundleMetaClassBox.desc[0] = 0x10;
+        NSBundleClassBox.class = (*ncls).clone();
+        NSBundleMetaClassBox.class = (*nmeta).clone();
+        NSBundleClassBox.class.class_type = NSBundleClassBox.desc.as_ptr() as *const u8;
+        NSBundleMetaClassBox.class.class_type = NSBundleMetaClassBox.desc.as_ptr() as *const u8;
+        NSBundleClassBox.class.isa = &raw const NSBundleMetaClassBox.class as *const Class;
+        NSBundleClassBox.class.superclass = &raw const NSObjectClassBox.class as *const Class;
+        NSBundleMetaClassBox.class.isa = &raw const NSObjectMetaClassBox.class as *const Class;
+        NSBundleMetaClassBox.class.superclass = &raw const NSObjectMetaClassBox.class as *const Class;
     }
     unwind::init_constant_string();
 }
@@ -337,7 +394,7 @@ pub fn objc_init() {
 
 impl Clone for Class {
     fn clone(&self) -> Self {
-        Class { isa: self.isa, superclass: self.superclass, cache: self.cache, vtable: self.vtable, data: self.data }
+        Class { isa: self.isa, superclass: self.superclass, cache: self.cache, vtable: self.vtable, data: self.data, flags: self.flags, instance_address_point: self.instance_address_point, instance_size: self.instance_size, instance_align_mask: self.instance_align_mask, runtime_reserved: self.runtime_reserved, class_object_size: self.class_object_size, class_object_align_mask: self.class_object_align_mask, class_type: self.class_type }
     }
 }
 
@@ -476,7 +533,7 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
         let is_swift = ((*cls).data as usize & 2) != 0;
         let mut size = if is_swift {
             // Swift class metadata: InstanceSize at class + 0x48
-            *(cls as *const u8).add(0x48).cast::<u32>() as usize
+            *(cls as *const u8).add(0x30).cast::<u32>() as usize
         } else if !data.is_null() { (*data).instance_size as usize } else { 8 };
         if size == 0 && !data.is_null() { size = (*data).instance_size as usize; }
         if is_swift {
@@ -818,8 +875,8 @@ pub extern "C" fn objc_getClass(name: *const u8) -> *const Class {
     unsafe {
         let ns = &raw const NS as *const NSObjectStorage;
         let cname = (*ns).name.as_ptr();
-        if cstr_eq(name, cname) { return &raw const OBJC_CLASS_NSOBJECT; }
-        if cstr_eq(name, b"NSBundle\0".as_ptr()) { return &raw const OBJC_CLASS_NSBUNDLE; }
+        if cstr_eq(name, cname) { return &raw const NSObjectClassBox.class; }
+        if cstr_eq(name, b"NSBundle\0".as_ptr()) { return &raw const NSBundleClassBox.class; }
         for i in 0..CLASS_COUNT {
             if cstr_eq(CLASS_NAMES[i], name) { return CLASS_PTRS[i]; }
         }
@@ -1202,7 +1259,7 @@ fn class_ro(c: *const Class) -> *const ClassRO {
         let data = (*c).data as usize;
         if data & 2 != 0 {
             // Swift class metadata: InstanceSize at +0x48.
-            let v = *(c as *const u8).add(0x48).cast::<u32>() as usize;
+            let v = *(c as *const u8).add(0x30).cast::<u32>() as usize;
             if v != 0 { return v; }
         }
         let ro = (data & !7) as *const ClassRO;
@@ -1236,7 +1293,7 @@ fn class_ro(c: *const Class) -> *const ClassRO {
     unsafe {
         let c2 = class_ptr(c);
         let data = (*c2).data as usize;
-        let size = if data & 2 != 0 { *(c2 as *const u8).add(0x48).cast::<u32>() as usize }
+        let size = if data & 2 != 0 { *(c2 as *const u8).add(0x30).cast::<u32>() as usize }
                    else { let ro = (data & !7) as *const ClassRO; if ro.is_null() { 8 } else { (*ro).instance_size as usize } };
         let np = calloc(1, size + extra + 8);
         if np.is_null() { return p; }
@@ -1530,10 +1587,10 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_objc_msg3", dw_objc_msg3 as *const () as usize),
         ("dw_objc_msg4", dw_objc_msg4 as *const () as usize),
         ("dw_objc_register_category", dw_objc_register_category as *const () as usize),
-        ("_OBJC_CLASS_$_NSObject", &raw const OBJC_CLASS_NSOBJECT as *const () as usize),
-        ("_OBJC_METACLASS_$_NSObject", &raw const OBJC_METACLASS_NSOBJECT as *const () as usize),
-        ("_OBJC_CLASS_$_NSBundle", &raw const OBJC_CLASS_NSBUNDLE as *const () as usize),
-        ("_OBJC_METACLASS_$_NSBundle", &raw const OBJC_METACLASS_NSBUNDLE as *const () as usize),
+        ("_OBJC_CLASS_$_NSObject", unsafe { &NSObjectClassBox.class as *const Class as usize }),
+        ("_OBJC_METACLASS_$_NSObject", unsafe { &NSObjectMetaClassBox.class as *const Class as usize }),
+        ("_OBJC_CLASS_$_NSBundle", unsafe { &NSBundleClassBox.class as *const Class as usize }),
+        ("_OBJC_METACLASS_$_NSBundle", unsafe { &NSBundleMetaClassBox.class as *const Class as usize }),
         ("__objc_empty_cache", &raw mut __objc_empty_cache as *const () as usize),
         ("_swift_isaMask", &raw mut swift_isaMask as *const () as usize),
         ("swift_isaMask", &raw mut swift_isaMask as *const () as usize),

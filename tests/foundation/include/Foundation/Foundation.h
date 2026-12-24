@@ -28,6 +28,7 @@
 #import <Foundation/NSUUID.h>
 #import <Foundation/NSIndexPath.h>
 #import <Foundation/NSNull.h>
+#import <Foundation/NSDecimal.h>
 
 /* Darwin Foundation C-ABI bridge symbols exported by the Rust runtime
  * (libsystem + corefoundation crates). Declared for C/ObjC callers. */

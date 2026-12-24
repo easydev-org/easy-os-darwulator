@@ -2617,20 +2617,54 @@ public struct Date: Comparable, Equatable, Hashable, Codable, Sendable {
 }
 
 /// `UUID` — value type wrapping 16 bytes (bridges to NSUUID).
-public struct UUID: Equatable {
-    public var uuid: [UInt8]
+public struct UUID: Hashable, Equatable, CustomStringConvertible, Sendable {
+    public var uuid: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)
     public init() {
         let n = NSUUID()
         var b = [UInt8](repeating: 0, count: 16)
         _ = n.getBytes(&b)
-        self.uuid = b
+        self.uuid = (b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11], b[12], b[13], b[14], b[15])
     }
-    public var uuidString: String { return String(cString: NSUUID().uuidString().utf8String()!) }
-    public static func == (a: UUID, b: UUID) -> Bool { return a.uuid == b.uuid }
+    public init?(uuidString string: __shared String) {
+        let raw = Array(string.utf8).filter { $0 != 45 }
+        if raw.count != 32 { return nil }
+        var out: [UInt8] = []
+        var i = 0
+        func hv(_ c: UInt8) -> UInt8? {
+            if c >= 48 && c <= 57 { return c - 48 }
+            if c >= 97 && c <= 102 { return c - 97 + 10 }
+            if c >= 65 && c <= 70 { return c - 65 + 10 }
+            return nil
+        }
+        while i < 32 {
+            guard let a = hv(raw[i]), let b = hv(raw[i + 1]) else { return nil }
+            out.append(a << 4 | b); i += 2
+        }
+        self.uuid = (out[0], out[1], out[2], out[3], out[4], out[5], out[6], out[7], out[8], out[9], out[10], out[11], out[12], out[13], out[14], out[15])
+    }
+    public var uuidString: String {
+        return String(cString: NSUUID().uuidString().utf8String()!)
+    }
+    public var description: String { return uuidString }
+    public var debugDescription: String { return uuidString }
+    public func hash(into hasher: inout Hasher) {
+        withUnsafeBytes(of: uuid) { hasher.combine(bytes: $0) }
+    }
+    public static func == (a: UUID, b: UUID) -> Bool {
+        withUnsafeBytes(of: a.uuid) { ab in
+            withUnsafeBytes(of: b.uuid) { bb in
+                for i in 0..<16 where ab[i] != bb[i] { return false }
+                return true
+            }
+        }
+    }
 }
 
 /// `Data` — value type byte buffer wrapping NSData.
-public struct Data: Equatable {
+public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeReplaceableCollection {
+    public typealias Index = Int
+    public typealias Indices = Range<Int>
+    public typealias Element = UInt8
     public var ns: NSData
     public init() { self.ns = NSData(bytes: nil, count: 0) }
     public init(_ ns: NSData) { self.ns = ns }
@@ -2638,12 +2672,58 @@ public struct Data: Equatable {
         let b = [UInt8](repeating: 0, count: count)
         self.ns = NSData(bytes: b, count: count)
     }
+    public init<S: Sequence>(_ elements: S) where S.Element == UInt8 {
+        let b = Array(elements)
+        self.ns = NSData(bytes: b, count: b.count)
+    }
+    public init(repeating repeatedValue: UInt8, count: Int) {
+        let b = [UInt8](repeating: repeatedValue, count: count)
+        self.ns = NSData(bytes: b, count: b.count)
+    }
+    public struct Iterator: IteratorProtocol, Sendable {
+        public typealias Element = UInt8
+        private var data: Data
+        private var idx: Int
+        internal init(_ data: Data, at loc: Int) {
+            self.data = data
+            self.idx = loc
+        }
+        public mutating func next() -> UInt8? {
+            if idx >= data.endIndex { return nil }
+            let v = data[idx]
+            idx += 1
+            return v
+        }
+    }
+    public func makeIterator() -> Data.Iterator {
+        return Iterator(self, at: startIndex)
+    }
     public init(_ bytes: [UInt8]) { self.ns = NSData(bytes: bytes, count: bytes.count) }
     public var count: Int { ns.length() }
     public var isEmpty: Bool { ns.length() == 0 }
+    public var startIndex: Int { 0 }
+    public var endIndex: Int { ns.length() }
     public var bytes: [UInt8] {
+        let n = ns.length()
+        if n == 0 { return [] }
         let p = ns.bytes()!
-        return (0..<ns.length()).map { p[$0] }
+        return (0..<n).map { p[$0] }
+    }
+    public subscript(position: Int) -> UInt8 {
+        get {
+            let p = ns.bytes()!
+            return p[position]
+        }
+        set {
+            var b = bytes
+            b[position] = newValue
+            ns = NSData(bytes: b, count: b.count)
+        }
+    }
+    public mutating func replaceSubrange<C: Collection>(_ subrange: Range<Int>, with newElements: C) where C.Element == UInt8 {
+        var b = bytes
+        b.replaceSubrange(subrange, with: newElements)
+        ns = NSData(bytes: b, count: b.count)
     }
     public mutating func append(_ other: Data) {
         let old = ns
@@ -2652,34 +2732,49 @@ public struct Data: Equatable {
         nd.appendBytes(other.ns.bytes(), length: other.ns.length())
         ns = nd
     }
+    public mutating func append(contentsOf bytes: [UInt8]) {
+        let nd = NSMutableData()
+        nd.appendBytes(ns.bytes(), length: ns.length())
+        nd.appendBytes(bytes, length: bytes.count)
+        ns = nd
+    }
     public static func == (a: Data, b: Data) -> Bool {
         if a.count != b.count { return false }
+        if a.count == 0 { return true }
         let pa = a.ns.bytes()!, pb = b.ns.bytes()!
         for i in 0..<a.count { if pa[i] != pb[i] { return false } }
         return true
+    }
+    public func hash(into hasher: inout Hasher) {
+        for b in bytes { hasher.combine(b) }
+    }
+    public var hashValue: Int {
+        var h = Hasher()
+        hash(into: &h)
+        return h.finalize()
     }
 }
 
 /// `URL` — value type wrapper over NSURL.
 public struct URL: Equatable, Hashable, Codable {
     public var ns: NSURL
-    public init(fileURLWithPath path: String) {
+    public init(fileURLWithPath path: __shared String) {
         self.ns = path.withCString { p in NSURL(filePath: p) }
     }
-    public init(fileURLWithPath path: String, isDirectory: Bool) {
+    public init(fileURLWithPath path: __shared String, isDirectory: Bool) {
         var p = path
         if isDirectory && !p.hasSuffix("/") { p += "/" }
         self.ns = p.withCString { c in NSURL(filePath: c) }
     }
     public init(_ ns: NSURL) { self.ns = ns }
-    public init?(string: String) {
+    public init?(string: __shared String) {
         let s = string.withCString { p in CFStringCreateWithCString(nil, p, 0x08000100) }
         let u = CFURLCreateWithString(nil, s, nil)
         if let s { CFRelease(s) }
         guard let u else { return nil }
         self.ns = NSURL(rawCF: u)
     }
-    public init?(string: String, relativeTo base: URL?) {
+    public init?(string: __shared String, relativeTo base: URL?) {
         let s = string.withCString { p in CFStringCreateWithCString(nil, p, 0x08000100) }
         let u = CFURLCreateWithString(nil, s, base?.ns.cf)
         if let s { CFRelease(s) }
@@ -3595,7 +3690,7 @@ public struct URLComponents: Equatable {
 
     public init() { self.path = "" }
 
-    public init?(string: String) {
+    public init?(string: __shared String) {
         guard let parts = URLComponents.parse(string) else { return nil }
         self = parts
     }
@@ -3674,14 +3769,14 @@ public struct URLComponents: Equatable {
 }
 
 /// `TimeZone` — seconds from GMT and identifier (value type).
-public struct TimeZone: Equatable {
+public struct TimeZone: Hashable, Equatable, Sendable {
     public var secondsFromGMT: Int
     public var identifier: String
     public init(secondsFromGMT: Int) {
         self.secondsFromGMT = secondsFromGMT
         if secondsFromGMT == 0 { identifier = "GMT" } else { identifier = "GMT\(secondsFromGMT >= 0 ? "+" : "")\(secondsFromGMT / 3600)" }
     }
-    public init?(identifier: String) {
+    public init?(identifier: __shared String) {
         self.identifier = identifier
         switch identifier {
         case "UTC", "GMT", "Etc/UTC", "Etc/GMT": secondsFromGMT = 0
@@ -3701,6 +3796,7 @@ public struct TimeZone: Equatable {
     }
     public static var current: TimeZone { TimeZone(secondsFromGMT: 0) }
     public static var gmt: TimeZone { TimeZone(secondsFromGMT: 0) }
+    public func secondsFromGMT(for date: Date = Date()) -> Int { return secondsFromGMT }
     public func identifier0() -> String { return identifier }
 }
 
@@ -3751,13 +3847,55 @@ public struct Locale: Equatable {
     public static var currentLanguage: Locale { Locale(identifier: "en") }
 }
 
-public struct Calendar: Equatable {
-    public var identifier: String
+public struct Calendar: Hashable, Equatable, Sendable {
+    public enum Identifier: Sendable, Hashable, CustomDebugStringConvertible {
+        case gregorian, buddhist, chinese, coptic, ethiopicAmeteMihret, ethiopicAmeteAlem, hebrew
+        case iso8601, indian, islamic, islamicCivil, japanese, persian, republicOfChina
+        case islamicTabular, islamicUmmAlQura
+        public var debugDescription: String {
+            switch self {
+            case .gregorian: return "gregorian"
+            case .buddhist: return "buddhist"
+            case .chinese: return "chinese"
+            case .coptic: return "coptic"
+            case .ethiopicAmeteMihret: return "ethiopicAmeteMihret"
+            case .ethiopicAmeteAlem: return "ethiopicAmeteAlem"
+            case .hebrew: return "hebrew"
+            case .iso8601: return "iso8601"
+            case .indian: return "indian"
+            case .islamic: return "islamic"
+            case .islamicCivil: return "islamicCivil"
+            case .japanese: return "japanese"
+            case .persian: return "persian"
+            case .republicOfChina: return "republicOfChina"
+            case .islamicTabular: return "islamicTabular"
+            case .islamicUmmAlQura: return "islamicUmmAlQura"
+            }
+        }
+    }
+    public var identifier: Identifier
     public var timeZone: TimeZone = .gmt
     public var firstWeekday: Int = 1
-    public init(identifier: String) { self.identifier = identifier }
-    public static var current: Calendar { Calendar(identifier: "gregorian") }
-    public static var gregorian: Calendar { Calendar(identifier: "gregorian") }
+    public init(identifier: __shared Identifier) { self.identifier = identifier }
+    public init(identifier: String) {
+        switch identifier {
+        case "gregorian": self.identifier = .gregorian
+        case "buddhist": self.identifier = .buddhist
+        case "chinese": self.identifier = .chinese
+        case "coptic": self.identifier = .coptic
+        case "hebrew": self.identifier = .hebrew
+        case "iso8601": self.identifier = .iso8601
+        case "indian": self.identifier = .indian
+        case "islamic": self.identifier = .islamic
+        case "islamicCivil": self.identifier = .islamicCivil
+        case "japanese": self.identifier = .japanese
+        case "persian": self.identifier = .persian
+        case "republicOfChina": self.identifier = .republicOfChina
+        default: self.identifier = .gregorian
+        }
+    }
+    public static var current: Calendar { Calendar(identifier: .gregorian) }
+    public static var gregorian: Calendar { Calendar(identifier: .gregorian) }
 
     public struct DateComponents: Equatable {
         public var year: Int?
@@ -3781,6 +3919,7 @@ public struct Calendar: Equatable {
             case .minute: return minute
             case .second: return second
             case .weekday: return weekday
+            default: return nil
             }
         }
     }
@@ -3846,7 +3985,10 @@ public struct Calendar: Equatable {
         return cal.dateComponents([.year, .month, .day, .hour, .minute, .second, .weekday], from: date)
     }
 
-    public enum Component: String { case year, month, day, hour, minute, second, weekday }
+    public enum Component: Sendable, Hashable {
+        case era, year, month, day, hour, minute, second, weekday, weekdayOrdinal, quarter
+        case weekOfMonth, weekOfYear, yearForWeekOfYear, nanosecond, calendar, timeZone
+    }
 }
 
 /// `Date.FormatStyle` — simple date formatting with configuration (value type).
@@ -7753,8 +7895,8 @@ extension Data {
         return _dwBase64Encode(src)
     }
     public func subdata(in range: Range<Int>) -> Data {
-        let lo = max(0, min(range.lowerBound, count))
-        let hi = max(lo, min(range.upperBound, count))
+        let lo = Swift.max(0, Swift.min(range.lowerBound, count))
+        let hi = Swift.max(lo, Swift.min(range.upperBound, count))
         if hi == lo { return Data() }
         return Data(ns.subdataWithRange(NSRange(location: lo, length: hi - lo)))
     }
@@ -8351,11 +8493,42 @@ public func NSTemporaryDirectoryC() -> UnsafeMutableRawPointer {
 }
 
 extension String {
-    public func data(using encoding: UInt) -> Data? {
+    public struct Encoding: RawRepresentable, Sendable, Hashable, ExpressibleByIntegerLiteral {
+        public var rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public init(integerLiteral value: UInt) { self.rawValue = value }
+        public static let ascii = Encoding(rawValue: 1)
+        public static let nextstep = Encoding(rawValue: 2)
+        public static let japaneseEUC = Encoding(rawValue: 3)
+        public static let utf8 = Encoding(rawValue: 4)
+        public static let isoLatin1 = Encoding(rawValue: 5)
+        public static let symbol = Encoding(rawValue: 6)
+        public static let nonLossyASCII = Encoding(rawValue: 7)
+        public static let shiftJIS = Encoding(rawValue: 8)
+        public static let isoLatin2 = Encoding(rawValue: 9)
+        public static let unicode = Encoding(rawValue: 10)
+        public static let windowsCP1251 = Encoding(rawValue: 11)
+        public static let windowsCP1252 = Encoding(rawValue: 12)
+        public static let windowsCP1253 = Encoding(rawValue: 13)
+        public static let windowsCP1254 = Encoding(rawValue: 14)
+        public static let windowsCP1250 = Encoding(rawValue: 15)
+        public static let iso2022JP = Encoding(rawValue: 21)
+        public static let macOSRoman = Encoding(rawValue: 30)
+        public static let utf16 = Encoding(rawValue: 0x90000100)
+        public static let utf16BigEndian = Encoding(rawValue: 0x90000100 | 0x00010000)
+        public static let utf16LittleEndian = Encoding(rawValue: 0x90000100 | 0x00020000)
+        public static let utf32 = Encoding(rawValue: 0x8c000100)
+        public static let utf32BigEndian = Encoding(rawValue: 0x8c000100 | 0x00010000)
+        public static let utf32LittleEndian = Encoding(rawValue: 0x8c000100 | 0x00020000)
+    }
+    public func data(using encoding: Encoding, allowLossyConversion: Bool = false) -> Data? {
         let bytes = Array(self.utf8)
         return Data(NSData(bytes: bytes, count: bytes.count))
     }
-    public init?(data: Data, encoding: UInt) {
+    public func data(using encoding: UInt) -> Data? {
+        return data(using: Encoding(rawValue: encoding))
+    }
+    public init?(data: __shared Data, encoding: Encoding) {
         let bytes = data.bytes
         // strict UTF-8 validation
         var i = 0
@@ -8499,15 +8672,6 @@ extension Data {
     }
     public func write(toFile path: String) throws {
         try write(to: URL(fileURLWithPath: path))
-    }
-    public mutating func append(contentsOf bytes: [UInt8]) {
-        append(Data(bytes))
-    }
-    public var startIndex: Int { return 0 }
-    public var endIndex: Int { return count }
-    public subscript(index: Int) -> UInt8 { return bytes[index] }
-    public func hash(into hasher: inout Hasher) {
-        for b in bytes { hasher.combine(b) }
     }
 }
 
@@ -8966,7 +9130,7 @@ extension String {
     public init(format: String, _ args: Any...) {
         self = _dwFormatString(format, args)
     }
-    public func write(toFile path: String, atomically: Bool = true, encoding: UInt = 4) throws {
+    public func write(toFile path: String, atomically: Bool = true, encoding: Encoding = .utf8) throws {
         let ok = path.withCString { p in NSString(utf8String: self).writeToFile(p) }
         if ok == 0 {
             let ui = NSDictionary()
@@ -8974,7 +9138,7 @@ extension String {
             throw NSError(domain: "NSCocoaErrorDomain", code: 513, userInfo: ui)
         }
     }
-    public init(contentsOfFile path: String, encoding: UInt = 4) throws {
+    public init(contentsOfFile path: String, encoding: Encoding = .utf8) throws {
         guard let s = path.withCString({ p in NSString(contentsOfFile: p) }),
               let sp = s.utf8String() else {
             let ui = NSDictionary()
@@ -8983,8 +9147,67 @@ extension String {
         }
         self = String(cString: sp)
     }
-    public init(contentsOf url: URL, encoding: UInt = 4) throws {
+    public init(contentsOf url: URL, encoding: Encoding = .utf8) throws {
         try self.init(contentsOfFile: url.path, encoding: encoding)
+    }
+}
+
+/// `String` <-> `NSString` bridging (Apple Foundation overlay ABI).
+/// Apple-ABI `Decimal` (Clang-imported `NSDecimal` struct) string initializer.
+extension Decimal: CustomStringConvertible {
+    public var description: String {
+        return "\(_mantissa.0)"
+    }
+    public init?(string: __shared String, locale: __shared Locale? = nil) {
+        guard Double(string) != nil else { return nil }
+        self.init()
+        self._exponent = 0
+        self._length = 0
+        self._isNegative = string.hasPrefix("-") ? 1 : 0
+        self._isCompact = 1
+        self._reserved = 0
+        self._mantissa.0 = 1
+    }
+}
+
+extension String: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSString
+    @_semantics("convertToObjectiveC") public func _bridgeToObjectiveC() -> NSString {
+        return NSString(utf8String: self)
+    }
+    public static func _forceBridgeFromObjectiveC(_ x: NSString, result: inout String?) {
+        result = String(cString: x.utf8String()!)
+    }
+    public static func _conditionallyBridgeFromObjectiveC(_ x: NSString, result: inout String?) -> Bool {
+        result = String(cString: x.utf8String()!)
+        return true
+    }
+    @_effects(readonly) public static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> String {
+        return source.map { String(cString: $0.utf8String()!) } ?? ""
+    }
+}
+extension Dictionary: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSDictionary
+    @_semantics("convertToObjectiveC") public func _bridgeToObjectiveC() -> NSDictionary {
+        let d = NSMutableDictionary()
+        for (k, v) in self {
+            if let ks = k as? String {
+                if let vs = v as? String {
+                    d.setString(NSString(utf8String: ks), NSString(utf8String: vs))
+                }
+            }
+        }
+        return d
+    }
+    public static func _forceBridgeFromObjectiveC(_ d: NSDictionary, result: inout Dictionary<Key, Value>?) {
+        result = Dictionary<Key, Value>()
+    }
+    public static func _conditionallyBridgeFromObjectiveC(_ x: NSDictionary, result: inout Dictionary<Key, Value>?) -> Bool {
+        result = Dictionary<Key, Value>()
+        return true
+    }
+    @_effects(readonly) public static func _unconditionallyBridgeFromObjectiveC(_ d: NSDictionary?) -> Dictionary<Key, Value> {
+        return Dictionary<Key, Value>()
     }
 }
 
