@@ -1,0 +1,2837 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "CoreTransferable",
+    "printedName": "CoreTransferable",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "CoreTransferable",
+        "declAttributes": [
+          "Exported",
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UniformTypeIdentifiers",
+        "printedName": "UniformTypeIdentifiers",
+        "declKind": "Import",
+        "moduleName": "CoreTransferable",
+        "declAttributes": [
+          "Exported"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TransferRepresentationVisibility",
+        "printedName": "TransferRepresentationVisibility",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "all",
+            "printedName": "all",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoreTransferable.TransferRepresentationVisibility.Type) -> CoreTransferable.TransferRepresentationVisibility",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TransferRepresentationVisibility",
+                    "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                    "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoreTransferable.TransferRepresentationVisibility.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TransferRepresentationVisibility",
+                        "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                        "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO3allyA2CmF",
+            "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO3allyA2CmF",
+            "moduleName": "CoreTransferable"
+          },
+          {
+            "kind": "Var",
+            "name": "ownProcess",
+            "printedName": "ownProcess",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoreTransferable.TransferRepresentationVisibility.Type) -> CoreTransferable.TransferRepresentationVisibility",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TransferRepresentationVisibility",
+                    "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                    "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoreTransferable.TransferRepresentationVisibility.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TransferRepresentationVisibility",
+                        "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                        "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO10ownProcessyA2CmF",
+            "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO10ownProcessyA2CmF",
+            "moduleName": "CoreTransferable"
+          },
+          {
+            "kind": "Var",
+            "name": "team",
+            "printedName": "team",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TransferRepresentationVisibility",
+                "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO4teamACvpZ",
+            "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO4teamACvpZ",
+            "moduleName": "CoreTransferable",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TransferRepresentationVisibility",
+                    "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                    "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO4teamACvgZ",
+                "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO4teamACvgZ",
+                "moduleName": "CoreTransferable",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "group",
+            "printedName": "group",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TransferRepresentationVisibility",
+                "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO5groupACvpZ",
+            "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO5groupACvpZ",
+            "moduleName": "CoreTransferable",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TransferRepresentationVisibility",
+                    "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                    "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO5groupACvgZ",
+                "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO5groupACvgZ",
+                "moduleName": "CoreTransferable",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO9hashValueSivp",
+            "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO9hashValueSivp",
+            "moduleName": "CoreTransferable",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO9hashValueSivg",
+                "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO9hashValueSivg",
+                "moduleName": "CoreTransferable",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO4hash4intoys6HasherVz_tF",
+            "moduleName": "CoreTransferable",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TransferRepresentationVisibility",
+                "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TransferRepresentationVisibility",
+                "printedName": "CoreTransferable.TransferRepresentationVisibility",
+                "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO2eeoiySbAC_ACtFZ",
+            "moduleName": "CoreTransferable",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:16CoreTransferable32TransferRepresentationVisibilityO",
+        "mangledName": "$s16CoreTransferable32TransferRepresentationVisibilityO",
+        "moduleName": "CoreTransferable",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TransferRepresentation",
+        "printedName": "TransferRepresentation",
+        "children": [
+          {
+            "kind": "AssociatedType",
+            "name": "Item",
+            "printedName": "Item",
+            "declKind": "AssociatedType",
+            "usr": "s:16CoreTransferable22TransferRepresentationP4ItemQa",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP4ItemQa",
+            "moduleName": "CoreTransferable",
+            "protocolReq": true
+          },
+          {
+            "kind": "AssociatedType",
+            "name": "Body",
+            "printedName": "Body",
+            "declKind": "AssociatedType",
+            "usr": "s:16CoreTransferable22TransferRepresentationP4BodyQa",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP4BodyQa",
+            "moduleName": "CoreTransferable",
+            "protocolReq": true
+          },
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.Body"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable22TransferRepresentationP4body4BodyQzvp",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP4body4BodyQzvp",
+            "moduleName": "CoreTransferable",
+            "protocolReq": true,
+            "declAttributes": [
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Body"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable22TransferRepresentationP4body4BodyQzvg",
+                "mangledName": "$s16CoreTransferable22TransferRepresentationP4body4BodyQzvg",
+                "moduleName": "CoreTransferable",
+                "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.TransferRepresentation>",
+                "sugared_genericSig": "<Self where Self : CoreTransferable.TransferRepresentation>",
+                "protocolReq": true,
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:16CoreTransferable22TransferRepresentationP",
+        "mangledName": "$s16CoreTransferable22TransferRepresentationP",
+        "moduleName": "CoreTransferable",
+        "genericSig": "<τ_0_0 : Swift.Sendable, τ_0_0.Body : CoreTransferable.TransferRepresentation, τ_0_0.Item : CoreTransferable.Transferable>",
+        "sugared_genericSig": "<Self : Swift.Sendable, Self.Body : CoreTransferable.TransferRepresentation, Self.Item : CoreTransferable.Transferable>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Transferable",
+        "printedName": "Transferable",
+        "children": [
+          {
+            "kind": "AssociatedType",
+            "name": "Representation",
+            "printedName": "Representation",
+            "declKind": "AssociatedType",
+            "usr": "s:16CoreTransferable0B0P14RepresentationQa",
+            "mangledName": "$s16CoreTransferable0B0P14RepresentationQa",
+            "moduleName": "CoreTransferable",
+            "protocolReq": true
+          },
+          {
+            "kind": "Var",
+            "name": "transferRepresentation",
+            "printedName": "transferRepresentation",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.Representation"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable0B0P22transferRepresentation0D0QzvpZ",
+            "mangledName": "$s16CoreTransferable0B0P22transferRepresentation0D0QzvpZ",
+            "moduleName": "CoreTransferable",
+            "static": true,
+            "protocolReq": true,
+            "declAttributes": [
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Representation"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable0B0P22transferRepresentation0D0QzvgZ",
+                "mangledName": "$s16CoreTransferable0B0P22transferRepresentation0D0QzvgZ",
+                "moduleName": "CoreTransferable",
+                "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+                "sugared_genericSig": "<Self where Self : CoreTransferable.Transferable>",
+                "static": true,
+                "protocolReq": true,
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:16CoreTransferable0B0P",
+        "mangledName": "$s16CoreTransferable0B0P",
+        "moduleName": "CoreTransferable",
+        "genericSig": "<τ_0_0.Representation : CoreTransferable.TransferRepresentation>",
+        "sugared_genericSig": "<Self.Representation : CoreTransferable.TransferRepresentation>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TransferRepresentationBuilder",
+        "printedName": "TransferRepresentationBuilder",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "buildBlock",
+            "printedName": "buildBlock(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoreTransferable29TransferRepresentationBuilderV10buildBlockyqd__qd__4ItemQyd__RszAA0cD0Rd__lFZ",
+            "mangledName": "$s16CoreTransferable29TransferRepresentationBuilderV10buildBlockyqd__qd__4ItemQyd__RszAA0cD0Rd__lFZ",
+            "moduleName": "CoreTransferable",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 == τ_1_0.Item, τ_1_0 : CoreTransferable.TransferRepresentation>",
+            "sugared_genericSig": "<Item, Content where Item == Content.Item, Content : CoreTransferable.TransferRepresentation>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "buildBlock",
+            "printedName": "buildBlock()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Never",
+                "printedName": "Swift.Never",
+                "usr": "s:s5NeverO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoreTransferable29TransferRepresentationBuilderV10buildBlocks5NeverOyFZ",
+            "mangledName": "$s16CoreTransferable29TransferRepresentationBuilderV10buildBlocks5NeverOyFZ",
+            "moduleName": "CoreTransferable",
+            "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+            "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable29TransferRepresentationBuilderV",
+        "mangledName": "$s16CoreTransferable29TransferRepresentationBuilderV",
+        "moduleName": "CoreTransferable",
+        "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+        "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+        "declAttributes": [
+          "AccessControl",
+          "ResultBuilder"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ProxyRepresentation",
+        "printedName": "ProxyRepresentation",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProxyRepresentation",
+                "printedName": "CoreTransferable.ProxyRepresentation<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:16CoreTransferable19ProxyRepresentationV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable19ProxyRepresentationV4bodyACyxq_Gvp",
+            "mangledName": "$s16CoreTransferable19ProxyRepresentationV4bodyACyxq_Gvp",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProxyRepresentation",
+                    "printedName": "CoreTransferable.ProxyRepresentation<τ_0_0, τ_0_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable19ProxyRepresentationV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable19ProxyRepresentationV4bodyACyxq_Gvg",
+                "mangledName": "$s16CoreTransferable19ProxyRepresentationV4bodyACyxq_Gvg",
+                "moduleName": "CoreTransferable",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : CoreTransferable.Transferable, τ_0_1 : CoreTransferable.Transferable>",
+                "sugared_genericSig": "<Item, Proxy where Item : CoreTransferable.Transferable, Proxy : CoreTransferable.Transferable>",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(exporting:importing:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProxyRepresentation",
+                "printedName": "CoreTransferable.ProxyRepresentation<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:16CoreTransferable19ProxyRepresentationV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_0_0) throws -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_0_1) throws -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable19ProxyRepresentationV9exporting9importingACyxq_Gq_xKc_xq_Kctcfc",
+            "mangledName": "$s16CoreTransferable19ProxyRepresentationV9exporting9importingACyxq_Gq_xKc_xq_Kctcfc",
+            "moduleName": "CoreTransferable",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : CoreTransferable.Transferable, τ_0_1 : CoreTransferable.Transferable>",
+            "sugared_genericSig": "<Item, Proxy where Item : CoreTransferable.Transferable, Proxy : CoreTransferable.Transferable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable19ProxyRepresentationV",
+        "mangledName": "$s16CoreTransferable19ProxyRepresentationV",
+        "moduleName": "CoreTransferable",
+        "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : CoreTransferable.Transferable, τ_0_1 : CoreTransferable.Transferable>",
+        "sugared_genericSig": "<Item, Proxy where Item : CoreTransferable.Transferable, Proxy : CoreTransferable.Transferable>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "TransferRepresentation",
+            "printedName": "TransferRepresentation",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Item",
+                "printedName": "Item",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProxyRepresentation",
+                    "printedName": "CoreTransferable.ProxyRepresentation<τ_0_0, τ_0_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable19ProxyRepresentationV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable22TransferRepresentationP",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "StringTransfer",
+        "printedName": "StringTransfer",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "StringTransfer",
+                "printedName": "CoreTransferable.StringTransfer",
+                "usr": "s:16CoreTransferable14StringTransferV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable14StringTransferV4bodyACvp",
+            "mangledName": "$s16CoreTransferable14StringTransferV4bodyACvp",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StringTransfer",
+                    "printedName": "CoreTransferable.StringTransfer",
+                    "usr": "s:16CoreTransferable14StringTransferV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable14StringTransferV4bodyACvg",
+                "mangledName": "$s16CoreTransferable14StringTransferV4bodyACvg",
+                "moduleName": "CoreTransferable",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "StringTransfer",
+                "printedName": "CoreTransferable.StringTransfer",
+                "usr": "s:16CoreTransferable14StringTransferV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable14StringTransferVACycfc",
+            "mangledName": "$s16CoreTransferable14StringTransferVACycfc",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable14StringTransferV",
+        "mangledName": "$s16CoreTransferable14StringTransferV",
+        "moduleName": "CoreTransferable",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "TransferRepresentation",
+            "printedName": "TransferRepresentation",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Item",
+                "printedName": "Item",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StringTransfer",
+                    "printedName": "CoreTransferable.StringTransfer",
+                    "usr": "s:16CoreTransferable14StringTransferV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable22TransferRepresentationP",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "CodableRepresentation",
+        "printedName": "CodableRepresentation",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CodableRepresentation",
+                "printedName": "CoreTransferable.CodableRepresentation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:16CoreTransferable21CodableRepresentationV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable21CodableRepresentationV4bodyACyxGvp",
+            "mangledName": "$s16CoreTransferable21CodableRepresentationV4bodyACyxGvp",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CodableRepresentation",
+                    "printedName": "CoreTransferable.CodableRepresentation<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable21CodableRepresentationV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable21CodableRepresentationV4bodyACyxGvg",
+                "mangledName": "$s16CoreTransferable21CodableRepresentationV4bodyACyxGvg",
+                "moduleName": "CoreTransferable",
+                "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable, τ_0_0 : Swift.Decodable, τ_0_0 : Swift.Encodable>",
+                "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable, Item : Swift.Decodable, Item : Swift.Encodable>",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentType:encoder:decoder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CodableRepresentation",
+                "printedName": "CoreTransferable.CodableRepresentation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:16CoreTransferable21CodableRepresentationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UTType",
+                "printedName": "UniformTypeIdentifiers.UTType",
+                "usr": "s:22UniformTypeIdentifiers6UTTypeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "JSONEncoder",
+                "printedName": "Foundation.JSONEncoder",
+                "usr": "s:10Foundation11JSONEncoderC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "JSONDecoder",
+                "printedName": "Foundation.JSONDecoder",
+                "usr": "s:10Foundation11JSONDecoderC"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable21CodableRepresentationV11contentType7encoder7decoderACyxG07UniformF11Identifiers6UTTypeV_10Foundation11JSONEncoderCAK11JSONDecoderCtcfc",
+            "mangledName": "$s16CoreTransferable21CodableRepresentationV11contentType7encoder7decoderACyxG07UniformF11Identifiers6UTTypeV_10Foundation11JSONEncoderCAK11JSONDecoderCtcfc",
+            "moduleName": "CoreTransferable",
+            "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable, τ_0_0 : Swift.Decodable, τ_0_0 : Swift.Encodable>",
+            "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable, Item : Swift.Decodable, Item : Swift.Encodable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable21CodableRepresentationV",
+        "mangledName": "$s16CoreTransferable21CodableRepresentationV",
+        "moduleName": "CoreTransferable",
+        "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable, τ_0_0 : Swift.Decodable, τ_0_0 : Swift.Encodable>",
+        "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable, Item : Swift.Decodable, Item : Swift.Encodable>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "TransferRepresentation",
+            "printedName": "TransferRepresentation",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Item",
+                "printedName": "Item",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CodableRepresentation",
+                    "printedName": "CoreTransferable.CodableRepresentation<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable21CodableRepresentationV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable22TransferRepresentationP",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "DataRepresentation",
+        "printedName": "DataRepresentation",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DataRepresentation",
+                "printedName": "CoreTransferable.DataRepresentation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:16CoreTransferable18DataRepresentationV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable18DataRepresentationV4bodyACyxGvp",
+            "mangledName": "$s16CoreTransferable18DataRepresentationV4bodyACyxGvp",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DataRepresentation",
+                    "printedName": "CoreTransferable.DataRepresentation<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable18DataRepresentationV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable18DataRepresentationV4bodyACyxGvg",
+                "mangledName": "$s16CoreTransferable18DataRepresentationV4bodyACyxGvg",
+                "moduleName": "CoreTransferable",
+                "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+                "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(exporting:importing:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DataRepresentation",
+                "printedName": "CoreTransferable.DataRepresentation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:16CoreTransferable18DataRepresentationV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_0_0) async throws -> Foundation.Data",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.Data) async throws -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable18DataRepresentationV9exporting9importingACyxG10Foundation0C0VxYaKc_xAIYaKctcfc",
+            "mangledName": "$s16CoreTransferable18DataRepresentationV9exporting9importingACyxG10Foundation0C0VxYaKc_xAIYaKctcfc",
+            "moduleName": "CoreTransferable",
+            "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+            "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable18DataRepresentationV",
+        "mangledName": "$s16CoreTransferable18DataRepresentationV",
+        "moduleName": "CoreTransferable",
+        "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+        "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "TransferRepresentation",
+            "printedName": "TransferRepresentation",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Item",
+                "printedName": "Item",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DataRepresentation",
+                    "printedName": "CoreTransferable.DataRepresentation<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable18DataRepresentationV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable22TransferRepresentationP",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FileRepresentation",
+        "printedName": "FileRepresentation",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileRepresentation",
+                "printedName": "CoreTransferable.FileRepresentation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:16CoreTransferable18FileRepresentationV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable18FileRepresentationV4bodyACyxGvp",
+            "mangledName": "$s16CoreTransferable18FileRepresentationV4bodyACyxGvp",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FileRepresentation",
+                    "printedName": "CoreTransferable.FileRepresentation<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable18FileRepresentationV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable18FileRepresentationV4bodyACyxGvg",
+                "mangledName": "$s16CoreTransferable18FileRepresentationV4bodyACyxGvg",
+                "moduleName": "CoreTransferable",
+                "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+                "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(exporting:importing:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileRepresentation",
+                "printedName": "CoreTransferable.FileRepresentation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:16CoreTransferable18FileRepresentationV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_0_0) async throws -> CoreTransferable.FileRepresentationSentTransferredFile",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FileRepresentationSentTransferredFile",
+                    "printedName": "CoreTransferable.FileRepresentationSentTransferredFile",
+                    "usr": "s:16CoreTransferable033FileRepresentationSentTransferredC0V"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoreTransferable.FileRepresentationReceivedTransferredFile) async throws -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FileRepresentationReceivedTransferredFile",
+                    "printedName": "CoreTransferable.FileRepresentationReceivedTransferredFile",
+                    "usr": "s:16CoreTransferable037FileRepresentationReceivedTransferredC0V"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable18FileRepresentationV9exporting9importingACyxGAA0cd15SentTransferredC0VxYaKc_xAA0cd8ReceivedhC0VYaKctcfc",
+            "mangledName": "$s16CoreTransferable18FileRepresentationV9exporting9importingACyxGAA0cd15SentTransferredC0VxYaKc_xAA0cd8ReceivedhC0VYaKctcfc",
+            "moduleName": "CoreTransferable",
+            "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+            "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentType:exporting:importing:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileRepresentation",
+                "printedName": "CoreTransferable.FileRepresentation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:16CoreTransferable18FileRepresentationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UTType",
+                "printedName": "UniformTypeIdentifiers.UTType",
+                "usr": "s:22UniformTypeIdentifiers6UTTypeV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(τ_0_0) async throws -> CoreTransferable.FileRepresentationSentTransferredFile",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FileRepresentationSentTransferredFile",
+                    "printedName": "CoreTransferable.FileRepresentationSentTransferredFile",
+                    "usr": "s:16CoreTransferable033FileRepresentationSentTransferredC0V"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoreTransferable.FileRepresentationReceivedTransferredFile) async throws -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FileRepresentationReceivedTransferredFile",
+                    "printedName": "CoreTransferable.FileRepresentationReceivedTransferredFile",
+                    "usr": "s:16CoreTransferable037FileRepresentationReceivedTransferredC0V"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable18FileRepresentationV11contentType9exporting9importingACyxG07UniformF11Identifiers6UTTypeV_AA0cd15SentTransferredC0VxYaKcxAA0cd8ReceivedmC0VYaKctcfc",
+            "mangledName": "$s16CoreTransferable18FileRepresentationV11contentType9exporting9importingACyxG07UniformF11Identifiers6UTTypeV_AA0cd15SentTransferredC0VxYaKcxAA0cd8ReceivedmC0VYaKctcfc",
+            "moduleName": "CoreTransferable",
+            "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+            "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable18FileRepresentationV",
+        "mangledName": "$s16CoreTransferable18FileRepresentationV",
+        "moduleName": "CoreTransferable",
+        "genericSig": "<τ_0_0 where τ_0_0 : CoreTransferable.Transferable>",
+        "sugared_genericSig": "<Item where Item : CoreTransferable.Transferable>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "TransferRepresentation",
+            "printedName": "TransferRepresentation",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Item",
+                "printedName": "Item",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FileRepresentation",
+                    "printedName": "CoreTransferable.FileRepresentation<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:16CoreTransferable18FileRepresentationV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable22TransferRepresentationP",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FileRepresentationSentTransferredFile",
+        "printedName": "FileRepresentationSentTransferredFile",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:allowAccessingOriginalFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileRepresentationSentTransferredFile",
+                "printedName": "CoreTransferable.FileRepresentationSentTransferredFile",
+                "usr": "s:16CoreTransferable033FileRepresentationSentTransferredC0V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable033FileRepresentationSentTransferredC0V_022allowAccessingOriginalC0AC10Foundation3URLV_Sbtcfc",
+            "mangledName": "$s16CoreTransferable033FileRepresentationSentTransferredC0V_022allowAccessingOriginalC0AC10Foundation3URLV_Sbtcfc",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable033FileRepresentationSentTransferredC0V",
+        "mangledName": "$s16CoreTransferable033FileRepresentationSentTransferredC0V",
+        "moduleName": "CoreTransferable",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FileRepresentationReceivedTransferredFile",
+        "printedName": "FileRepresentationReceivedTransferredFile",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:isOriginalFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FileRepresentationReceivedTransferredFile",
+                "printedName": "CoreTransferable.FileRepresentationReceivedTransferredFile",
+                "usr": "s:16CoreTransferable037FileRepresentationReceivedTransferredC0V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable037FileRepresentationReceivedTransferredC0V_010isOriginalC0AC10Foundation3URLV_Sbtcfc",
+            "mangledName": "$s16CoreTransferable037FileRepresentationReceivedTransferredC0V_010isOriginalC0AC10Foundation3URLV_Sbtcfc",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable037FileRepresentationReceivedTransferredC0V",
+        "mangledName": "$s16CoreTransferable037FileRepresentationReceivedTransferredC0V",
+        "moduleName": "CoreTransferable",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NeverTransfer",
+        "printedName": "NeverTransfer",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NeverTransfer",
+                "printedName": "CoreTransferable.NeverTransfer",
+                "usr": "s:16CoreTransferable13NeverTransferV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoreTransferable13NeverTransferV4bodyACvp",
+            "mangledName": "$s16CoreTransferable13NeverTransferV4bodyACvp",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NeverTransfer",
+                    "printedName": "CoreTransferable.NeverTransfer",
+                    "usr": "s:16CoreTransferable13NeverTransferV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoreTransferable13NeverTransferV4bodyACvg",
+                "mangledName": "$s16CoreTransferable13NeverTransferV4bodyACvg",
+                "moduleName": "CoreTransferable",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NeverTransfer",
+                "printedName": "CoreTransferable.NeverTransfer",
+                "usr": "s:16CoreTransferable13NeverTransferV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16CoreTransferable13NeverTransferVACycfc",
+            "mangledName": "$s16CoreTransferable13NeverTransferVACycfc",
+            "moduleName": "CoreTransferable",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoreTransferable13NeverTransferV",
+        "mangledName": "$s16CoreTransferable13NeverTransferV",
+        "moduleName": "CoreTransferable",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "TransferRepresentation",
+            "printedName": "TransferRepresentation",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Item",
+                "printedName": "Item",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Never",
+                    "printedName": "Swift.Never",
+                    "usr": "s:s5NeverO"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NeverTransfer",
+                    "printedName": "CoreTransferable.NeverTransfer",
+                    "usr": "s:16CoreTransferable13NeverTransferV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable22TransferRepresentationP",
+            "mangledName": "$s16CoreTransferable22TransferRepresentationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "String",
+        "printedName": "String",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "transferRepresentation",
+            "printedName": "transferRepresentation",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaqueTypeArchetype",
+                "printedName": "some CoreTransferable.TransferRepresentation",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TransferRepresentation",
+                    "printedName": "CoreTransferable.TransferRepresentation",
+                    "usr": "s:16CoreTransferable22TransferRepresentationP"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:SS16CoreTransferableE22transferRepresentationQrvpZ",
+            "mangledName": "$sSS16CoreTransferableE22transferRepresentationQrvpZ",
+            "moduleName": "CoreTransferable",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some CoreTransferable.TransferRepresentation",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TransferRepresentation",
+                        "printedName": "CoreTransferable.TransferRepresentation",
+                        "usr": "s:16CoreTransferable22TransferRepresentationP"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:SS16CoreTransferableE22transferRepresentationQrvgZ",
+                "mangledName": "$sSS16CoreTransferableE22transferRepresentationQrvgZ",
+                "moduleName": "CoreTransferable",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:SS",
+        "mangledName": "$sSS",
+        "moduleName": "Swift",
+        "declAttributes": [
+          "EagerMove",
+          "Frozen"
+        ],
+        "isExternal": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Transferable",
+            "printedName": "Transferable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Representation",
+                "printedName": "Representation",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some CoreTransferable.TransferRepresentation",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TransferRepresentation",
+                        "printedName": "CoreTransferable.TransferRepresentation",
+                        "usr": "s:16CoreTransferable22TransferRepresentationP"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable0B0P",
+            "mangledName": "$s16CoreTransferable0B0P"
+          },
+          {
+            "kind": "Conformance",
+            "name": "BidirectionalCollection",
+            "printedName": "BidirectionalCollection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Character",
+                    "printedName": "Swift.Character",
+                    "usr": "s:SJ"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Substring",
+                    "printedName": "Swift.Substring",
+                    "usr": "s:Ss"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Indices",
+                "printedName": "Indices",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DefaultIndices",
+                    "printedName": "Swift.DefaultIndices<Swift.String>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:SI"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SK",
+            "mangledName": "$sSK"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CodingKeyRepresentable",
+            "printedName": "CodingKeyRepresentable",
+            "usr": "s:s22CodingKeyRepresentableP",
+            "mangledName": "$ss22CodingKeyRepresentableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Collection",
+            "printedName": "Collection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Character",
+                    "printedName": "Swift.Character",
+                    "usr": "s:SJ"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Iterator",
+                "printedName": "Iterator",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Iterator",
+                    "printedName": "Swift.String.Iterator",
+                    "usr": "s:SS8IteratorV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Substring",
+                    "printedName": "Swift.Substring",
+                    "usr": "s:Ss"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Indices",
+                "printedName": "Indices",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DefaultIndices",
+                    "printedName": "Swift.DefaultIndices<Swift.String>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:SI"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sl",
+            "mangledName": "$sSl"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Comparable",
+            "printedName": "Comparable",
+            "usr": "s:SL",
+            "mangledName": "$sSL"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomReflectable",
+            "printedName": "CustomReflectable",
+            "usr": "s:s17CustomReflectableP",
+            "mangledName": "$ss17CustomReflectableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ExpressibleByExtendedGraphemeClusterLiteral",
+            "printedName": "ExpressibleByExtendedGraphemeClusterLiteral",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "ExtendedGraphemeClusterLiteralType",
+                "printedName": "ExtendedGraphemeClusterLiteralType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s43ExpressibleByExtendedGraphemeClusterLiteralP",
+            "mangledName": "$ss43ExpressibleByExtendedGraphemeClusterLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ExpressibleByStringInterpolation",
+            "printedName": "ExpressibleByStringInterpolation",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "StringInterpolation",
+                "printedName": "StringInterpolation",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DefaultStringInterpolation",
+                    "printedName": "Swift.DefaultStringInterpolation",
+                    "usr": "s:s26DefaultStringInterpolationV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s32ExpressibleByStringInterpolationP",
+            "mangledName": "$ss32ExpressibleByStringInterpolationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ExpressibleByStringLiteral",
+            "printedName": "ExpressibleByStringLiteral",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "StringLiteralType",
+                "printedName": "StringLiteralType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s26ExpressibleByStringLiteralP",
+            "mangledName": "$ss26ExpressibleByStringLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ExpressibleByUnicodeScalarLiteral",
+            "printedName": "ExpressibleByUnicodeScalarLiteral",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "UnicodeScalarLiteralType",
+                "printedName": "UnicodeScalarLiteralType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s33ExpressibleByUnicodeScalarLiteralP",
+            "mangledName": "$ss33ExpressibleByUnicodeScalarLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LosslessStringConvertible",
+            "printedName": "LosslessStringConvertible",
+            "usr": "s:s25LosslessStringConvertibleP",
+            "mangledName": "$ss25LosslessStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "MirrorPath",
+            "printedName": "MirrorPath",
+            "usr": "s:s10MirrorPathP",
+            "mangledName": "$ss10MirrorPathP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RangeReplaceableCollection",
+            "printedName": "RangeReplaceableCollection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Substring",
+                    "printedName": "Swift.Substring",
+                    "usr": "s:Ss"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sm",
+            "mangledName": "$sSm"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sequence",
+            "printedName": "Sequence",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Character",
+                    "printedName": "Swift.Character",
+                    "usr": "s:SJ"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Iterator",
+                "printedName": "Iterator",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Iterator",
+                    "printedName": "Swift.String.Iterator",
+                    "usr": "s:SS8IteratorV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:ST",
+            "mangledName": "$sST"
+          },
+          {
+            "kind": "Conformance",
+            "name": "StringProtocol",
+            "printedName": "StringProtocol",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "UTF8View",
+                "printedName": "UTF8View",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UTF8View",
+                    "printedName": "Swift.String.UTF8View",
+                    "usr": "s:SS8UTF8ViewV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "UTF16View",
+                "printedName": "UTF16View",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UTF16View",
+                    "printedName": "Swift.String.UTF16View",
+                    "usr": "s:SS9UTF16ViewV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "UnicodeScalarView",
+                "printedName": "UnicodeScalarView",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnicodeScalarView",
+                    "printedName": "Swift.String.UnicodeScalarView",
+                    "usr": "s:SS17UnicodeScalarViewV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Substring",
+                    "printedName": "Swift.Substring",
+                    "usr": "s:Ss"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sy",
+            "mangledName": "$sSy"
+          },
+          {
+            "kind": "Conformance",
+            "name": "TextOutputStream",
+            "printedName": "TextOutputStream",
+            "usr": "s:s16TextOutputStreamP",
+            "mangledName": "$ss16TextOutputStreamP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "TextOutputStreamable",
+            "printedName": "TextOutputStreamable",
+            "usr": "s:s20TextOutputStreamableP",
+            "mangledName": "$ss20TextOutputStreamableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_CustomPlaygroundQuickLookable",
+            "printedName": "_CustomPlaygroundQuickLookable",
+            "usr": "s:s30_CustomPlaygroundQuickLookableP",
+            "mangledName": "$ss30_CustomPlaygroundQuickLookableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ExpressibleByBuiltinExtendedGraphemeClusterLiteral",
+            "printedName": "_ExpressibleByBuiltinExtendedGraphemeClusterLiteral",
+            "usr": "s:s51_ExpressibleByBuiltinExtendedGraphemeClusterLiteralP",
+            "mangledName": "$ss51_ExpressibleByBuiltinExtendedGraphemeClusterLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ExpressibleByBuiltinStringLiteral",
+            "printedName": "_ExpressibleByBuiltinStringLiteral",
+            "usr": "s:s34_ExpressibleByBuiltinStringLiteralP",
+            "mangledName": "$ss34_ExpressibleByBuiltinStringLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ExpressibleByBuiltinUnicodeScalarLiteral",
+            "printedName": "_ExpressibleByBuiltinUnicodeScalarLiteral",
+            "usr": "s:s41_ExpressibleByBuiltinUnicodeScalarLiteralP",
+            "mangledName": "$ss41_ExpressibleByBuiltinUnicodeScalarLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_HasContiguousBytes",
+            "printedName": "_HasContiguousBytes",
+            "usr": "s:s19_HasContiguousBytesP",
+            "mangledName": "$ss19_HasContiguousBytesP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_ObjectiveCType",
+                "printedName": "_ObjectiveCType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSString",
+                    "printedName": "Foundation.NSString",
+                    "usr": "c:@M@Foundation@objc(cs)NSString"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Never",
+        "printedName": "Never",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "transferRepresentation",
+            "printedName": "transferRepresentation",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NeverTransfer",
+                "printedName": "CoreTransferable.NeverTransfer",
+                "usr": "s:16CoreTransferable13NeverTransferV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:s5NeverO16CoreTransferableE22transferRepresentationAC0A8TransferVvpZ",
+            "mangledName": "$ss5NeverO16CoreTransferableE22transferRepresentationAC0A8TransferVvpZ",
+            "moduleName": "CoreTransferable",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NeverTransfer",
+                    "printedName": "CoreTransferable.NeverTransfer",
+                    "usr": "s:16CoreTransferable13NeverTransferV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:s5NeverO16CoreTransferableE22transferRepresentationAC0A8TransferVvgZ",
+                "mangledName": "$ss5NeverO16CoreTransferableE22transferRepresentationAC0A8TransferVvgZ",
+                "moduleName": "CoreTransferable",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:s5NeverO",
+        "mangledName": "$ss5NeverO",
+        "moduleName": "Swift",
+        "declAttributes": [
+          "Frozen"
+        ],
+        "isExternal": true,
+        "isEnumExhaustive": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Transferable",
+            "printedName": "Transferable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Representation",
+                "printedName": "Representation",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NeverTransfer",
+                    "printedName": "CoreTransferable.NeverTransfer",
+                    "usr": "s:16CoreTransferable13NeverTransferV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:16CoreTransferable0B0P",
+            "mangledName": "$s16CoreTransferable0B0P"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SortComparator",
+            "printedName": "SortComparator",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Compared",
+                "printedName": "Compared",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Never",
+                    "printedName": "Swift.Never",
+                    "usr": "s:s5NeverO"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:10Foundation14SortComparatorP",
+            "mangledName": "$s10Foundation14SortComparatorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "BitwiseCopyable",
+            "printedName": "BitwiseCopyable",
+            "usr": "s:s15BitwiseCopyableP",
+            "mangledName": "$ss15BitwiseCopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Comparable",
+            "printedName": "Comparable",
+            "usr": "s:SL",
+            "mangledName": "$sSL"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Identifiable",
+            "printedName": "Identifiable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "ID",
+                "printedName": "ID",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Never",
+                    "printedName": "Swift.Never",
+                    "usr": "s:s5NeverO"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s12IdentifiableP",
+            "mangledName": "$ss12IdentifiableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/CoreTransferable\/CoreTransferable.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3304,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/CoreTransferable\/CoreTransferable.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3436,
+      "length": 5,
+      "value": "false"
+    }
+  ]
+}

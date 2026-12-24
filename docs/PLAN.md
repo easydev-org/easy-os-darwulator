@@ -2890,3 +2890,23 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：`swiftui_types` 842/846（99.5%，剩 4 个：`Data._bridgeToObjectiveC`、`FileDocument` method descriptors、`Image: Transferable`）；
   `swiftui_p273z` 203/204（只剩 `Color.cgColor` 的 `__C.CGColorRef` 类名）；`swiftui_surface` 300/300；
   conformance SwiftUI 0 / SwiftUICore 0；ABI 12,755 符号；host 74/74、oracle 12/12、全部门禁 PASS。
+
+## P27.3z+4 — Apple-SDK 客户端 100% resolved + 最小 CoreTransferable 模块 + Clang 桥接类型 ABI 别名
+
+- **所有 12 个 Apple-SDK 客户端（846+300+204+142+97+78+78+66+60+42+15+10 未解析符号）均 100% resolved、missing=0**：
+  `swiftui_types` 846/846、`swiftui_p273z` 204/204、`swiftui_surface` 300/300、`swiftui_conformances` 142/142 等。
+- 新增最小 `swift/CoreTransferable` 模块（`Transferable`/`TransferRepresentation`/`TransferRepresentationBuilder`/
+  `StringTransfer`/`ProxyRepresentation`/`CodableRepresentation`/`DataRepresentation`/`FileRepresentation`/
+  `Never: Transferable`），`CoreTransferable.o` 链接进 `libSwiftUI.dylib`；SwiftUI `@_exported import CoreTransferable`，
+  删除本地 `Transferable`/`TransferRepresentation` stub；`Image: CoreTransferable.Transferable` 一致性
+  （`transferRepresentation`），mangle `$s7SwiftUI5ImageV16CoreTransferable0E0AAMc` 与 Apple 一致。
+- Clang 桥接类型 ABI 名称别名（汇编别名，`.text` 指针相等）：
+  - Foundation `swift/Foundation/abi_aliases.s`：`Data._bridgeToObjectiveC() -> So6NSDataC`（`Data._bridgeToObjectiveCSo6NSDataCyF`）。
+  - SwiftUI `swift/SwiftUI/abi_aliases.s`：`FileDocument.fileWrapper(configuration:)` / `FileDocument.init(configuration:)`
+    方法描述符（`So06NSFileF0C`、`ReadConfiguration`）与 `Color.cgColor` 的 `So10CGColorRefaSgvg`/`vpMV`。
+  - `swift/build_ui.sh` 与 `swift/Foundation/build.sh` 组装并链接别名对象与 `CoreTransferable.o`。
+- 构建/测试脚本增加 `-I swift/CoreTransferable`：`build_ui.sh`、`tests/abi/{gen_symbolgraphs.sh,run.sh,build.sh,
+  apple_symbol_gate.py,dual_run_gate.py,apple_layout_gate.py,run_dual_our.sh}`、`tests/corpus/run.sh`（pod 侧
+  `rebuild_all_ui.sh`/`rebuild_p22cd.sh`/`rebuild_tests.sh` 同步）。
+- 门禁：host `tests/run_all.sh` 74/74；oracle 12/12；conformance SwiftUI 0 / SwiftUICore 0；ABI baseline 12,751 符号；
+  `apple_symbol_gate` 全 12 客户端 missing=0；dual-run / dual3 / layout gate PASS。

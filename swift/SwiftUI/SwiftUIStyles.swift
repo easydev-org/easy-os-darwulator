@@ -3409,13 +3409,6 @@ public struct Selector: Hashable, Sendable {
     public init(_ name: String = "") { self.name = name }
 }
 @_exported import UniformTypeIdentifiers
-public protocol Transferable {
-    associatedtype Representation
-    static var transferRepresentation: Representation { get }
-}
-public struct TransferRepresentation: Sendable {
-    public init() {}
-}
 public struct Predicate<Input> {
     public var format: String
     public init(_ format: String = "") { self.format = format }

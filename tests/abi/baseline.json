@@ -67129,32 +67129,6 @@
     "init(_:_:content:)"
    ]
   },
-  "s:7SwiftUI12TransferableP": {
-   "access": "public",
-   "kind": "swift.protocol",
-   "sig": "protocol Transferable",
-   "title": [
-    "Transferable"
-   ]
-  },
-  "s:7SwiftUI12TransferableP14RepresentationQa": {
-   "access": "public",
-   "kind": "swift.associatedtype",
-   "sig": "associatedtype Representation",
-   "title": [
-    "Transferable",
-    "Representation"
-   ]
-  },
-  "s:7SwiftUI12TransferableP22transferRepresentation0E0QzvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var transferRepresentation: Self.Representation { get }",
-   "title": [
-    "Transferable",
-    "transferRepresentation"
-   ]
-  },
   "s:7SwiftUI12UserDefaultsa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -88475,23 +88449,6 @@
     "title"
    ]
   },
-  "s:7SwiftUI22TransferRepresentationV": {
-   "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct TransferRepresentation",
-   "title": [
-    "TransferRepresentation"
-   ]
-  },
-  "s:7SwiftUI22TransferRepresentationVACycfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init()",
-   "title": [
-    "TransferRepresentation",
-    "init()"
-   ]
-  },
   "s:7SwiftUI22UnevenRoundedRectangleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -102603,7 +102560,7 @@
     "datePickerStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE15dropDestination3for6action10isTargetedQrqd__m_SbSayqd__G_So7CGPointVtcySbctAA12TransferableRd__lF": {
+  "s:7SwiftUI4ViewPAAE15dropDestination3for6action10isTargetedQrqd__m_SbSayqd__G_So7CGPointVtcySbct16CoreTransferable0L0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func dropDestination<T>(for payloadType: T.Type = T.self, action: @escaping ([T], CGPoint) -> Bool, isTargeted: @escaping (Bool) -> Void = { _ in }) -> some View where T : Transferable\n",
@@ -102954,7 +102911,7 @@
     "onGeometryChange(for:of:action:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE16pasteDestination3for6actionQrqd__m_ySayqd__GctAA12TransferableRd__lF": {
+  "s:7SwiftUI4ViewPAAE16pasteDestination3for6actionQrqd__m_ySayqd__Gct16CoreTransferable0I0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func pasteDestination<T>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void) -> some View where T : Transferable\n",
@@ -103917,7 +103874,7 @@
     "disclosureGroupStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20exportableToServicesyQrqd__yXAAA12TransferableRd__lF": {
+  "s:7SwiftUI4ViewPAAE20exportableToServicesyQrqd__yXA16CoreTransferable0H0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func exportableToServices<T>(_ payload: @autoclosure @escaping () -> T) -> some View where T : Transferable\n",
@@ -104286,7 +104243,7 @@
     "containerRelativeFrame(_:alignment:_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE22importableFromServices3for6actionQrqd__m_SbSayqd__GctAA12TransferableRd__lF": {
+  "s:7SwiftUI4ViewPAAE22importableFromServices3for6actionQrqd__m_SbSayqd__Gct16CoreTransferable0J0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func importableFromServices<T>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Bool) -> some View where T : Transferable\n",
@@ -105627,7 +105584,7 @@
     "contrast(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE8copyableyQrqd__yXAAA12TransferableRd__lF": {
+  "s:7SwiftUI4ViewPAAE8copyableyQrqd__yXA16CoreTransferable0F0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func copyable<T>(_ payload: @autoclosure @escaping () -> T) -> some View where T : Transferable\n",
@@ -105636,7 +105593,7 @@
     "copyable(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE8cuttable3for6actionQrqd__m_ySayqd__GctAA12TransferableRd__lF": {
+  "s:7SwiftUI4ViewPAAE8cuttable3for6actionQrqd__m_ySayqd__Gct16CoreTransferable0H0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func cuttable<T>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void = { _ in }) -> some View where T : Transferable\n",
@@ -105843,7 +105800,7 @@
     "clipShape(_:style:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE9draggableyQrqd__yXAAA12TransferableRd__lF": {
+  "s:7SwiftUI4ViewPAAE9draggableyQrqd__yXA16CoreTransferable0F0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func draggable<T>(_ payload: @autoclosure @escaping () -> T) -> some View where T : Transferable\n",
@@ -107657,6 +107614,15 @@
     "Image",
     "TemplateRenderingMode",
     "template"
+   ]
+  },
+  "s:7SwiftUI5ImageV22transferRepresentationQrvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var transferRepresentation: some TransferRepresentation { get }",
+   "title": [
+    "Image",
+    "transferRepresentation"
    ]
   },
   "s:7SwiftUI5ImageV2eeoiySbAC_ACtFZ": {

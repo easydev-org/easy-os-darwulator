@@ -1,4 +1,5 @@
 import Foundation
+@_exported import CoreTransferable
 @_exported import AppleBridgeC
 @_exported import Foundation
 @_exported import CoreGraphics

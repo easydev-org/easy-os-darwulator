@@ -58,6 +58,7 @@ def main():
         "-I", os.path.join(ROOT, "swift", "Combine"),
         "-I", os.path.join(ROOT, "swift", "Dispatch"),
         "-I", os.path.join(ROOT, "swift", "UniformTypeIdentifiers"),
+        "-I", os.path.join(ROOT, "swift", "CoreTransferable"),
         "-I", os.path.join(ROOT, "swift", "UserNotifications"),
         "-I", os.path.join(ROOT, "swift", "OSLog"),
     ]

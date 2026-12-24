@@ -44,7 +44,7 @@ build_mod() {
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
     -parse-as-library -whole-module-optimization $EVO -Xfrontend -disable-stack-protector \
     -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \
-    -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" -I "$ROOT/swift/Combine" -I "$ROOT/swift/OSLog" -I "$ROOT/swift/UniformTypeIdentifiers" -I "$ROOT/swift/UserNotifications" -I "$ROOT/swift/Dispatch" "$@" \
+    -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" -I "$ROOT/swift/Combine" -I "$ROOT/swift/OSLog" -I "$ROOT/swift/UniformTypeIdentifiers" -I "$ROOT/swift/UserNotifications" -I "$ROOT/swift/Dispatch" -I "$ROOT/swift/CoreTransferable" "$@" \
     -emit-object -emit-module -emit-module-path "$dir/$name.swiftmodule" \
     -module-name "$name" -o "$OUT/$name.o" "$dir"/*.swift
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
@@ -72,8 +72,19 @@ build_mod AppKit "$ROOT/swift/AppKit"
 LINK_EXTRA=""
 build_mod CoreText "$ROOT/swift/CoreText"
 LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib -needed_library $ROOT/swift/Combine/libCombine.dylib -needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/AppKit/libAppKit.dylib"
+# P27.3z+4: minimal CoreTransferable module (object linked into libSwiftUI)
+CT_DIR="$ROOT/swift/CoreTransferable"
+EVO_CT="-enable-library-evolution"
+"$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
+  -parse-as-library -whole-module-optimization $EVO_CT -Xfrontend -disable-stack-protector \
+  -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/UniformTypeIdentifiers" \
+  -emit-object -emit-module -emit-module-path "$CT_DIR/CoreTransferable.swiftmodule" \
+  -module-name CoreTransferable -o "$OUT/CoreTransferable.o" "$CT_DIR/CoreTransferable.swift"
 build_mod SwiftUI "$ROOT/swift/SwiftUI"
-/usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name "$(install_name_for SwiftUI)" -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -needed_library "$ROOT/swift/Combine/libCombine.dylib" -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib" -needed_library "$ROOT/swift/UniformTypeIdentifiers/libUniformTypeIdentifiers.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
+# P27.3z+4: assemble Apple-ABI alias symbols for Clang-bridged types
+CLANG="${CLANG:-/usr/bin/clang}"
+"$CLANG" -target x86_64-apple-macosx26.0 -c "$ROOT/swift/SwiftUI/abi_aliases.s" -o "$OUT/SwiftUIAliases.o"
+/usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name "$(install_name_for SwiftUI)" -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" "$OUT/SwiftUIAliases.o" "$OUT/CoreTransferable.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -needed_library "$ROOT/swift/Combine/libCombine.dylib" -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib" -needed_library "$ROOT/swift/UniformTypeIdentifiers/libUniformTypeIdentifiers.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
 LINK_EXTRA=""
 build_mod Metal "$ROOT/swift/Metal"
 echo "[ui] built"

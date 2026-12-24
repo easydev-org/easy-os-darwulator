@@ -1,0 +1,13 @@
+// P27.3z+4: Apple-ABI name aliases for Clang-bridged types.
+//  * FileDocument requirement descriptors name Foundation.FileWrapper and the
+//    ReadConfiguration typealias as Apple's interface does.
+//  * Color.cgColor returns __C.CGColorRef? in Apple's Clang-imported CoreGraphics.
+.text
+.globl _$s7SwiftUI12FileDocumentP11fileWrapper13configurationSo06NSFileF0CAA0cD18WriteConfigurationV_tKFTq
+_$s7SwiftUI12FileDocumentP11fileWrapper13configurationSo06NSFileF0CAA0cD18WriteConfigurationV_tKFTq = _$s7SwiftUI12FileDocumentP11fileWrapper13configuration10Foundation0cF0C20WritingConfigurationQz_tKFTq
+.globl _$s7SwiftUI12FileDocumentP13configurationxAA0cD17ReadConfigurationV_tKcfCTq
+_$s7SwiftUI12FileDocumentP13configurationxAA0cD17ReadConfigurationV_tKcfCTq = _$s7SwiftUI12FileDocumentP13configurationx20ReadingConfigurationQz_tKcfCTq
+.globl _$s7SwiftUI5ColorV02cgC0So10CGColorRefaSgvg
+_$s7SwiftUI5ColorV02cgC0So10CGColorRefaSgvg = _$s7SwiftUI5ColorV02cgC012CoreGraphics7CGColorCSgvg
+.globl _$s7SwiftUI5ColorV02cgC0So10CGColorRefaSgvpMV
+_$s7SwiftUI5ColorV02cgC0So10CGColorRefaSgvpMV = _$s7SwiftUI5ColorV02cgC012CoreGraphics7CGColorCSgvpMV

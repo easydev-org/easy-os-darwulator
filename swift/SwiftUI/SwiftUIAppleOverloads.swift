@@ -165,6 +165,10 @@ public struct DefaultShareLinkLabel: View {
     public init() {}
     public var body: some View { return Text("Share") }
 }
+extension Image: Transferable {
+    public static var transferRepresentation: some TransferRepresentation { return StringTransfer() }
+}
+
 public struct DefaultTabLabel: View, _SwiftUIViewNode {
     public init() {}
     public var body: Never { fatalError() }

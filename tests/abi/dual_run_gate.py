@@ -48,7 +48,8 @@ KEEP = ("7SwiftUI", "So8NSBundle", "10Foundation", "12CoreGraphics", "QuartzCore
 
 def inc_flags():
     return [x for d in MODS for x in ("-I", os.path.join(ROOT, "swift", d))] + \
-           ["-I", os.path.join(ROOT, "swift", "Foundation", "include")]
+           ["-I", os.path.join(ROOT, "swift", "Foundation", "include"),
+            "-I", os.path.join(ROOT, "swift", "CoreTransferable")]
 
 
 def links(apple):

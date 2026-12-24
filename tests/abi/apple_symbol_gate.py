@@ -49,6 +49,7 @@ def client_undefined(src, tmp):
     obj = os.path.join(tmp, os.path.basename(src) + ".o")
     r = subprocess.run([SWIFTC, "-target", "x86_64-apple-macosx26.0", "-sdk", SDK,
                         "-resource-dir", RES, "-parse-as-library", "-emit-object",
+                        "-I", os.path.join(ROOT, "swift", "CoreTransferable"),
                         "-o", obj, src], capture_output=True, text=True)
     if r.returncode != 0:
         return None, r.stderr[-400:]
