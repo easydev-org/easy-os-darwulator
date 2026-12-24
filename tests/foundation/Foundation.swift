@@ -9156,17 +9156,109 @@ extension String {
 /// Apple-ABI `Decimal` (Clang-imported `NSDecimal` struct) string initializer.
 extension Decimal: CustomStringConvertible {
     public var description: String {
-        return "\(_mantissa.0)"
+        if self._length == 0 { return self._isNegative != 0 ? "NaN" : "0" }
+        var limbs = [UInt16](repeating: 0, count: 8)
+        withUnsafeBytes(of: self._mantissa) { raw in
+            for i in 0..<8 { limbs[i] = raw.load(fromByteOffset: i * 2, as: UInt16.self) }
+        }
+        // Convert base-65536 limbs to a decimal digit string.
+        var digits: [UInt8] = []
+        var work = limbs
+        while work.contains(where: { $0 != 0 }) {
+            var rem: UInt32 = 0
+            for i in stride(from: 7, through: 0, by: -1) {
+                let cur = (rem << 16) | UInt32(work[i])
+                work[i] = UInt16(cur / 10)
+                rem = cur % 10
+            }
+            digits.append(UInt8(rem) + 48)
+        }
+        if digits.isEmpty { digits = [48] }
+        digits.reverse()
+        var out = String(decoding: digits, as: UTF8.self)
+        let exp = Int(self._exponent)
+        if exp < 0 {
+            let frac = -exp
+            if frac >= out.count {
+                out = "0." + String(repeating: "0", count: frac - out.count) + out
+            } else {
+                out.insert(".", at: out.index(out.startIndex, offsetBy: out.count - frac))
+            }
+        } else if exp > 0 {
+            out += String(repeating: "0", count: exp)
+        }
+        return self._isNegative != 0 ? "-" + out : out
     }
     public init?(string: __shared String, locale: __shared Locale? = nil) {
-        guard Double(string) != nil else { return nil }
+        // Parse a plain decimal string (sign, digits, optional fraction and
+        // decimal exponent) directly into the NSDecimal bit fields.
+        let bytes = Array(string.utf8)
+        if bytes.isEmpty { return nil }
+        var i = 0
+        var neg = false
+        if bytes[i] == 45 || bytes[i] == 43 { neg = bytes[i] == 45; i += 1 }
+        var digits: [UInt8] = []
+        var fracDigits = 0
+        var seenDot = false
+        var seenDigit = false
+        while i < bytes.count {
+            let c = bytes[i]
+            if c == 46 && !seenDot { seenDot = true; i += 1; continue }
+            if c >= 48 && c <= 57 {
+                digits.append(c - 48)
+                if seenDot { fracDigits += 1 }
+                seenDigit = true
+                i += 1
+                continue
+            }
+            break
+        }
+        if !seenDigit { return nil }
+        var explicitExp = 0
+        if i < bytes.count && (bytes[i] == 101 || bytes[i] == 69) {
+            i += 1
+            var eneg = false
+            if i < bytes.count && (bytes[i] == 45 || bytes[i] == 43) { eneg = bytes[i] == 45; i += 1 }
+            var ev = 0
+            var any = false
+            while i < bytes.count && bytes[i] >= 48 && bytes[i] <= 57 {
+                ev = ev * 10 + Int(bytes[i] - 48); any = true; i += 1
+            }
+            if !any { return nil }
+            explicitExp = eneg ? -ev : ev
+        }
+        if i != bytes.count { return nil }
+        // Strip leading zeros.
+        var start = 0
+        while start < digits.count - 1 && digits[start] == 0 { start += 1 }
+        let sig = Array(digits[start...])
+        // 128-bit integer as 8 base-65536 limbs.
+        var limbs = [UInt16](repeating: 0, count: 8)
+        var overflow = false
+        for d in sig {
+            var carry = UInt32(d)
+            for j in 0..<8 {
+                let cur = UInt32(limbs[j]) * 10 + carry
+                limbs[j] = UInt16(cur & 0xffff)
+                carry = cur >> 16
+            }
+            if carry != 0 { overflow = true }
+        }
+        if overflow { return nil }
+        var length = 8
+        while length > 0 && limbs[length - 1] == 0 { length -= 1 }
+        var exp = explicitExp - fracDigits
+        if exp < -128 { exp = -128 }
+        if exp > 127 { exp = 127 }
         self.init()
-        self._exponent = 0
-        self._length = 0
-        self._isNegative = string.hasPrefix("-") ? 1 : 0
+        self._exponent = Int32(exp)
+        self._length = UInt32(min(length, 8))
+        self._isNegative = neg ? 1 : 0
         self._isCompact = 1
         self._reserved = 0
-        self._mantissa.0 = 1
+        withUnsafeMutableBytes(of: &self._mantissa) { raw in
+            for j in 0..<8 { raw.storeBytes(of: limbs[j], toByteOffset: j * 2, as: UInt16.self) }
+        }
     }
 }
 

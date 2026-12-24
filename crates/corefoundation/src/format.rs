@@ -200,6 +200,17 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
     if style != 0 { return std::ptr::null_mut(); }
     match url_of(url) {
         Some(u) if u.is_file => str_obj(path_only(&u.bytes).to_vec()),
+        Some(u) => {
+            // Non-file URLs: Apple returns the URL path component (without
+            // scheme/authority/query/fragment).
+            let b = path_only(&u.bytes);
+            let rest = if let Some(i) = find_sub(b, b"://") { &b[i + 3..] } else { b };
+            let path = match rest.iter().position(|&c| c == b'/') {
+                Some(i) => rest[i..].to_vec(),
+                None => Vec::new(),
+            };
+            str_obj(path)
+        }
         _ => std::ptr::null_mut(),
     }
 }
@@ -263,9 +274,12 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
     let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
     let Some(c) = str_bytes(comp) else { return std::ptr::null_mut(); };
     let mut v = u.bytes.clone();
+    let suffix_start = v.iter().position(|&ch| ch == b'?' || ch == b'#').unwrap_or(v.len());
+    let mut tail = v.split_off(suffix_start);
     if !v.ends_with(b"/") { v.push(b'/'); }
     v.extend_from_slice(&c);
     if is_dir != 0 && !v.ends_with(b"/") { v.push(b'/'); }
+    v.append(&mut tail);
     url_obj(v, u.is_file, is_dir != 0)
 }
 

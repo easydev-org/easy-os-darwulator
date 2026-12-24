@@ -2026,6 +2026,12 @@ Apple 的二进制定向契约**；`View` witness table、`@frozen` 布局、`@i
     and `10Foundation` client symbols; `apple_symbol_gate.json` extended.
   * Host `tests/run_all.sh` 73/73; ABI baseline 21,112 symbols; `apple_layouts`
     PASS, `apple_dual` PASS, conformance drifts 0 new.
+  * P27.1b runtime semantics for the new client: non-file `URL.path` returns the
+    URL path component (`CFURLCopyFileSystemPath`), `URL.appendingPathComponent`
+    keeps `?query`/`#fragment` at the end, and `Decimal` parses/describes plain
+    decimal strings from the `NSDecimal` mantissa/exponent fields.  The
+    `foundation_values.swift` source now also compiles and runs on darwulator
+    (our-SDK build prints `foundation_values_ok=true`).
 
 
 目标：Apple SDK 编译的 `Text("hi").font(.title)` 级 app 能在 darwulator 上加载、
