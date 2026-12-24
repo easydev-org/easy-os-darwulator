@@ -3109,3 +3109,41 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：**SwiftUI 覆盖率 75.0% → 93.8%**（common 44,774 → 55,965），**SwiftUICore 85.0% → 92.5%**（common 8,425 → 9,166）；
   Apple `View` 扩展函数 616 个中仅剩 43 个（32 个 `_` 内部修饰符 + 6 个 internal + 5 个多行解析误报）；
   conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 13,987 符号。
+
+## P27.3z+14 — Shape/ShapeStyle/ShapeView 扩展、剩余 16 个 View 重载、Gesture/TableRowContent 扩展、hash 成员（SwiftUI 93.8% → 96.6%，SwiftUICore 92.5% → 96.8%）
+
+- 新增 `swift/SwiftUI/SwiftUIMembers3P27.swift`：
+  - `Shape` 几何：`trim(from:to:)`、`size(_:)`/`size(_:anchor:)`/`size(width:height:)`/`size(width:height:anchor:)`、
+    `intersection/union/subtracting/symmetricDifference/lineIntersection/lineSubtraction(_:eoFill:)`（配 `_SizedShape`/`_TrimmedShape`/
+    `_ShapeIntersection`/`_ShapeUnion`/`_ShapeSubtracting`/`_ShapeSymmetricDifference`/`_ShapeLineIntersection`/`_ShapeLineSubtraction`）、
+    `stroke(_:style:)`/`stroke(_:lineWidth:)`；`InsettableShape.strokeBorder(_:style:antialiased:)`/`(_:lineWidth:antialiased:)`/
+    `(lineWidth:antialiased:)`/`(style:antialiased:)`。
+  - `ShapeView` 扩展：`fill(_:style:)`/`stroke(_:style:antialiased:)`/`stroke(_:lineWidth:antialiased:)` 及 `where Content: InsettableShape`
+    的 `strokeBorder` 两版（`FillShapeView`/`StrokeBorderShapeView` 补 `ShapeView` 一致性）。
+  - `ShapeStyle`：`blendMode(_:)`/`shadow(_:)`/`materialActiveAppearance(_:)`（`_BlendModeShapeStyle`/`_ShadowShapeStyle`/
+    `_MaterialActiveAppearanceShapeStyle`）、`AnyShapeStyle` 静态 `blendMode`/`shadow`/`opacity`；`ShapeStyle where Self: View, Body == _ShapeView<Rectangle, Self>`
+    的 `body`。
+  - 剩余 View 重载 16 个：`contextMenu(menuItems:preview:)`、`alert` 4 参数两版、`confirmationDialog(_, ..., message:)`、
+    `dismissalConfirmationDialog(_, shouldPresent, actions:message:)` 三版、`draggable(_:preview:)`、`exportableToServices(_:onEdit:)`、
+    `exportsItemProviders(_:onExport:onEdit:)`、`fileImporter(..., onCancellation:)`、`fileMover(file/files, ..., onCancellation:)`、
+    `onDrag(_:preview:)`、`pasteDestination(for:action:validator:)`、`popover(item:attachmentAnchor:content:)`、`transaction(_:body:)`、
+    `dropDestination(for:action:)`。
+  - `TableRowContent` 扩展：`selectionDisabled`、`draggable`、`dropDestination`、`onHover(perform:)`、`itemProvider(_:)`、
+    `contextMenu(menuItems:)`/`(menuItems:preview:)`（`_ModifiedTableRowContent` 包装）。
+  - `Gesture` 扩展：`sequenced(before:)`、`simultaneously(with:)`、`exclusively(before:)`、`map(_:)`、`modifiers(_:)`
+    （`_MapGesture`、`_ModifiersGesture`）。
+  - `AnyLayout`/`HStackLayout`/`VStackLayout`/`ZStackLayout` 的 `callAsFunction(_:)`（`_LayoutCallView`）。
+  - 杂项：`Transition.opacity`、`AnyTransition.offset(_:)`/`offset(x:y:)`、`Anchor.Source.center`/`point(_:)`、
+    `AngularGradient.init(colors/stops:center:angle:)`、`ShaderFunction.init(library:name:)`、`ShaderLibrary.init(data:/url:)`、
+    `TimeDataSource.currentDate/dateRange(endingAt/startingAt:)/durationOffset(to:)`、`TypesettingLanguage.explicit(_:)`、
+    `TextSelectability.disabled`、`TimelineSchedule.explicit(_:)`、`Transaction.animation/disablesAnimations/isContinuous/scrollTargetAnchor/
+    tracksVelocity/init(animation:)`、`StrokeStyle.AnimatableData/animatableData`、`ScrollPosition.scrollTo(x:)`、`UnitPoint.init()`、
+    `VerticalAlignment.init(_:)/combineExplicit(_:)`、`ViewModifier.animation/transaction/concat`、`VisualEffect.blendMode(_:)`、
+    `SystemFormatStyle.*` 的 `Codable`/`input(before/after:)`/`DateOffset.offset(to:...)`/`Timer.init(countingUpIn/countingDownIn:...)`、
+    `Text.customAttribute(_:)`/`textVariant(_:)`。
+- 新增 `swift/SwiftUI/SwiftUIHashP27.swift`：为 52 个 SwiftUI/SwiftUICore 值类型补显式 `hash(into:)` 与 `hashValue`，并补
+  `SimultaneousGesture.Value` 条件 Hashable、`Text`/`Image` 的 `!=`。
+- 结果：**SwiftUI 覆盖率 93.8% → 96.6%**（common 55,965 → 57,651），**SwiftUICore 92.5% → 96.8%**（common 9,166 → 9,587）；
+  SwiftUICore 过滤合成成员后的实际缺口 **0**；SwiftUI 剩余实际缺口 82 项（72 项 `NSHostingView`/`NSHostingController` AppKit override、
+  5 项 `$` 投影、5 项 `TableRowBody` opaque 别名）；conformance 0/0（基线 1,833）；12 个客户端 100%；host 74/74、oracle 12/12、
+  ABI 基线 14,203 符号。

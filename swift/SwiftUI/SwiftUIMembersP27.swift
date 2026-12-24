@@ -330,9 +330,6 @@ extension UnevenRoundedRectangle {
     public typealias InsetShape = UnevenRoundedRectangle
     public typealias AnimatableData = RectangleCornerRadii.AnimatableData
 }
-extension StrokeStyle {
-    public typealias AnimatableData = AnimatablePair<CGFloat, AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>>>
-}
 extension EmptyVisualEffect {
     public typealias AnimatableData = EmptyAnimatableData
 }
