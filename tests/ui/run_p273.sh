@@ -9,7 +9,7 @@ cargo build --release -q 2>/dev/null
 out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/p273.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
-effects=texts=Base,Blur,Gray,Rot,Scale,Z,Track,Hit,Fix,Overlay
+effects=texts=Base,Blur,Gray,Rot,Scale,Track,Hit,Fix,Overlay,Z
 effects=blur=[6.0] gray=["grayscale"] hidden=1 hit=1
 effects=z=[3.0] prio=[2.0] kern=[1.5] track=[2.0] line=[3.0] base=[1.0]
 effects=shapes=1 ops=71

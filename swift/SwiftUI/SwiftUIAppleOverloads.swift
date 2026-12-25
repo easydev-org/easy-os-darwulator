@@ -254,10 +254,6 @@ extension View {
     public func toolbar<Content: ToolbarContent>(content: () -> Content) -> some View {
         return _ModifiedView(self, _Mod(name: "toolbar", args: ["count": "1"]))
     }
-    public func overlay<Overlay: View>(alignment: Alignment = .center, @ViewBuilder content: () -> Overlay) -> some View {
-        let n = _renderAny(content())
-        return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
-    }
     public func border<S: ShapeStyle>(_ style: S, width: CGFloat = 1) -> some View {
         var m = _Mod(name: "border", args: ["w": "\(width)"])
         if let c = style as? Color { m.color = c }

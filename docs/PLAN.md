@@ -3334,3 +3334,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS。
 - `rem_gap.py` 仍列出的 15 项均为编译器合成成员：属性包装器投影 `$selection/$isExpanded/$document/$isOn`、
   `TableRowBody` 5 项、`WindowDragGesture.Body` 与 4 个 Shape 的 `Body`（由 `body` 推导，conformance `_augment_synthesized` 覆盖）。
+
+
+## P27.3z+21 — overlay/background 对齐、zIndex 绘制排序、aspectRatio/scaledToFit、Color alpha 修复
+
+- `SwiftUI.swift` 渲染器：
+  - `_dwParseAlign` 解析 `overlay(alignment:)` / `background(alignment:)` 的 `"h/v"` 对齐参数并在绘制中使用（此前固定 center）；
+  - `_dwZIndex` + `overlay/background` 透传 0：`VStack`/`HStack`/`ZStack` 按 zIndex 稳定排序绘制（高 zIndex 后画、在上层）；
+  - `aspectRatio(_:contentMode:)`、`scaledToFit()`、`scaledToFill()` 的真实测量与绘制（fit 取 min 比例、fill 取 max 比例并裁剪到原 bounds）；
+  - `Color` 视图节点记录 `alpha` 并在绘制时应用（此前 `Color.clear` 被当作不透明黑色绘制）。
+  - 移除 `SwiftUIAppleOverloads.swift` 中重复的 `overlay(alignment:content:)`，统一为 Apple 形状的 `overlay(alignment:content:)` + `overlay(_:alignment:)`。
+- 测试：
+  - `tests/ui/p273b.swift` 新增 `AlignProbe`/`BgAlignProbe`/`ZOrderProbe`/`AspectProbe`，像素级断言 overlay topLeading、background bottomTrailing、zIndex 叠放、aspectRatio/scaledToFit；
+  - `tests/ui/run_p273.sh` golden 的 texts 顺序更新为真实 zIndex 排序（`Z` 最后绘制）；`tests/ui/run_p273b.sh` golden 增加 align/aspect 行与修正 `mask out=true`。
+- 门禁：host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；
+  13 个 Apple-SDK 客户端 100%（`swiftui_full_surface` 189/189）；ABI 基线 15,580 符号。

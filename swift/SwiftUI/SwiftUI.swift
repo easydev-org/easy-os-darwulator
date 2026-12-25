@@ -2296,7 +2296,7 @@ public struct ColorView: View, _SwiftUIViewNode {
     public init(_ c: Color) { self.color = c }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "Color", props: ["hex": color.hexString])
+        let n = _VNode(kind: "Color", props: ["hex": color.hexString, "alpha": "\(color.a)"])
         n.colors = [color._cg]
         return n
     }
@@ -2307,7 +2307,7 @@ extension Color: View {
 }
 extension Color: _SwiftUIViewNode {
     func _makeNode() -> _VNode {
-        let n = _VNode(kind: "Color", props: ["hex": hexString])
+        let n = _VNode(kind: "Color", props: ["hex": hexString, "alpha": "\(self.a)"])
         n.colors = [_cg]
         return n
     }
@@ -3882,8 +3882,8 @@ extension View {
     public func border(_ color: Color, width: CGFloat = 1) -> some View {
         return _ModifiedView(self, _Mod(name: "border", args: ["w": "\(width)"], color: color))
     }
-    public func overlay<Overlay: View>(alignment: Alignment = .center, @ViewBuilder _ overlay: () -> Overlay) -> some View {
-        let n = _renderAny(overlay())
+    public func overlay<Overlay: View>(alignment: Alignment = .center, @ViewBuilder content: () -> Overlay) -> some View {
+        let n = _renderAny(content())
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n }))
     }
     @_disfavoredOverload @inlinable public func opacity(_ opacity: Double) -> some View {
@@ -4377,6 +4377,26 @@ func _swTruncateText(_ text: String, fontSize: CGFloat, width: CGFloat, mode: In
     return ell
 }
 
+/// Parse an `"h/v"` alignment argument produced by overlay/background.
+func _dwParseAlign(_ s: String?) -> Alignment {
+    guard let a = s else { return Alignment.center }
+    let parts = a.split(separator: "/")
+    if parts.count == 2 {
+        return Alignment(horizontal: HorizontalAlignment(raw: String(parts[0])), vertical: VerticalAlignment(raw: String(parts[1])))
+    }
+    return Alignment.center
+}
+
+/// Effective zIndex of a node (unwraps a `zIndex` modifier chain).
+func _dwZIndex(_ n: _VNode) -> Double {
+    if n.kind == "Modified", let m = n.mod {
+        if m.name == "zIndex" { return m.zIndexValue }
+        if m.name == "background.view" || m.name == "overlay.view" { return 0 }
+        if let c = n.children.first { return _dwZIndex(c) }
+    }
+    return 0
+}
+
 func _flatten(_ nodes: [_VNode]) -> [_VNode] {
     var out: [_VNode] = []
     for n in nodes {
@@ -4868,8 +4888,41 @@ public final class _SwiftUIRenderer {
                 return _measure(kc(child), proposed: proposed, env: env)
             }
             return _measure(child, proposed: proposed, env: env)
-        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "underline", "aspectRatio", "layoutPriority", "rowInsets", "rowSeparator", "scaledToFit", "scaledToFill", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
+        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "underline", "layoutPriority", "rowInsets", "rowSeparator", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
             return _measure(child, proposed: proposed, env: cenv)
+        case "aspectRatio":
+            let aspect: CGFloat? = m.args["r"] == "nil" ? nil : CGFloat(_swDouble(m.args["r"] ?? "nil"))
+            let w = proposed.width, h = proposed.height
+            let b = aspect ?? (_measure(child, proposed: proposed, env: env).width / max(1, _measure(child, proposed: proposed, env: env).height))
+            let modeFill = m.args["mode"] == "fill"
+            var size: CGSize
+            if w >= 0 && h >= 0 {
+                if modeFill {
+                    let bw = h * b
+                    size = bw >= w ? CGSize(width: bw, height: h) : CGSize(width: w, height: w / b)
+                } else {
+                    let bw = h * b
+                    size = bw <= w ? CGSize(width: bw, height: h) : CGSize(width: w, height: w / b)
+                }
+            } else if w >= 0 {
+                size = CGSize(width: w, height: w / b)
+            } else if h >= 0 {
+                size = CGSize(width: h * b, height: h)
+            } else {
+                let cs = _measure(child, proposed: proposed, env: env)
+                if aspect != nil { size = CGSize(width: cs.width, height: cs.width / b) }
+                else { size = cs }
+            }
+            _ = _measure(child, proposed: size, env: env)
+            return size
+        case "scaledToFit", "scaledToFill":
+            let cs = _measure(child, proposed: CGSize(width: -1, height: -1), env: env)
+            if proposed.width >= 0 && proposed.height >= 0 && cs.width > 0 && cs.height > 0 {
+                let sx = proposed.width / cs.width, sy = proposed.height / cs.height
+                let s = m.name == "scaledToFit" ? min(sx, sy) : max(sx, sy)
+                return CGSize(width: cs.width * s, height: cs.height * s)
+            }
+            return cs
         case "background.view", "overlay.view":
             let cs = _measure(child, proposed: proposed, env: env)
             return cs
@@ -5152,7 +5205,12 @@ public final class _SwiftUIRenderer {
             }
             return
         case "Color":
-            ctx.setFillColor(_swCGColor(n.props["hex"] ?? env.foreground.hexString))
+            let base = _swCGColor(n.props["hex"] ?? env.foreground.hexString)
+            let al = CGFloat(_swDouble(n.props["alpha"] ?? "1", 1))
+            if al <= 0 { return }
+            let comps = base.components
+            let col = comps.count >= 4 ? CGColor(red: comps[0], green: comps[1], blue: comps[2], alpha: al) : base
+            ctx.setFillColor(col)
             ctx.fill(rect)
             return
         case "Shape":
@@ -5200,14 +5258,18 @@ public final class _SwiftUIRenderer {
         case "ZStack":
             let kids = _flatten(n.children)
             var rects: [CGRect] = []
+            let align = Alignment(horizontal: HorizontalAlignment(raw: n.props["alignment"]?.split(separator: "/").first.map(String.init) ?? "center"),
+                                  vertical: VerticalAlignment(raw: n.props["alignment"]?.split(separator: "/").last.map(String.init) ?? "center"))
             for c in kids {
                 let cs = _measure(c, proposed: CGSize(width: rect.width, height: rect.height), env: env)
-                let r = CGRect(origin: _alignOrigin(Alignment(horizontal: HorizontalAlignment(raw: n.props["alignment"]?.split(separator: "/").first.map(String.init) ?? "center"),
-                                                                vertical: VerticalAlignment(raw: n.props["alignment"]?.split(separator: "/").last.map(String.init) ?? "center")), child: cs, in: rect), size: cs)
-                rects.append(r)
-                _draw(c, rect: r, env: env, ctx: ctx)
+                rects.append(CGRect(origin: _alignOrigin(align, child: cs, in: rect), size: cs))
             }
             n.childRects = rects
+            let order = (0..<kids.count).sorted { a, b in
+                let za = _dwZIndex(kids[a]), zb = _dwZIndex(kids[b])
+                return za == zb ? a < b : za < zb
+            }
+            for i in order { _draw(kids[i], rect: rects[i], env: env, ctx: ctx) }
             return
         case "List", "Form", "GroupBox", "Section":
             if n.kind == "GroupBox" {
@@ -5575,12 +5637,15 @@ public final class _SwiftUIRenderer {
             var x = rect.minX
             if align == .center { x = rect.minX + (rect.width - s.width) / 2 }
             else if align == .trailing { x = rect.minX + rect.width - s.width }
-            let r = CGRect(x: x, y: y, width: s.width, height: s.height)
-            rects.append(r)
-            _draw(c, rect: r, env: env, ctx: ctx)
+            rects.append(CGRect(x: x, y: y, width: s.width, height: s.height))
             y += s.height + spacing
         }
         n.childRects = rects
+        let order = (0..<kids.count).sorted { a, b in
+            let za = _dwZIndex(kids[a]), zb = _dwZIndex(kids[b])
+            return za == zb ? a < b : za < zb
+        }
+        for i in order { _draw(kids[i], rect: rects[i], env: env, ctx: ctx) }
     }
 
     private func _drawHStack(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext, spacing: CGFloat) {
@@ -5614,12 +5679,15 @@ public final class _SwiftUIRenderer {
             var y = rect.minY
             if align == .center { y = rect.minY + (rect.height - s.height) / 2 }
             else if align == .bottom { y = rect.minY + rect.height - s.height }
-            let r = CGRect(x: x, y: y, width: s.width, height: s.height)
-            rects.append(r)
-            _draw(c, rect: r, env: env, ctx: ctx)
+            rects.append(CGRect(x: x, y: y, width: s.width, height: s.height))
             x += s.width + spacing
         }
         n.childRects = rects
+        let order = (0..<kids.count).sorted { a, b in
+            let za = _dwZIndex(kids[a]), zb = _dwZIndex(kids[b])
+            return za == zb ? a < b : za < zb
+        }
+        for i in order { _draw(kids[i], rect: rects[i], env: env, ctx: ctx) }
     }
 
     private func _drawGrid(_ n: _VNode, rect: CGRect, env: _Env, ctx: CGContext) {
@@ -5925,6 +5993,53 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
+        case "aspectRatio":
+            let aspect: CGFloat? = m.args["r"] == "nil" ? nil : CGFloat(_swDouble(m.args["r"] ?? "nil"))
+            let modeFill = m.args["mode"] == "fill"
+            let b: CGFloat
+            if let a = aspect { b = a }
+            else {
+                let nat = _measure(child, proposed: CGSize(width: -1, height: -1), env: env)
+                b = nat.width / max(1, nat.height)
+            }
+            var size: CGSize
+            if modeFill {
+                let bw = rect.height * b
+                size = bw >= rect.width ? CGSize(width: bw, height: rect.height) : CGSize(width: rect.width, height: rect.width / b)
+            } else {
+                let bw = rect.height * b
+                size = bw <= rect.width ? CGSize(width: bw, height: rect.height) : CGSize(width: rect.width, height: rect.width / b)
+            }
+            let cr = CGRect(origin: _alignOrigin(Alignment.center, child: size, in: rect), size: size)
+            n.childRects = [cr]
+            if modeFill {
+                ctx.saveGState()
+                ctx.clip(to: rect)
+                _draw(child, rect: cr, env: env, ctx: ctx)
+                ctx.restoreGState()
+            } else {
+                _draw(child, rect: cr, env: env, ctx: ctx)
+            }
+            return
+        case "scaledToFit", "scaledToFill":
+            let nat = _measure(child, proposed: CGSize(width: -1, height: -1), env: env)
+            var size = rect.size
+            if nat.width > 0 && nat.height > 0 {
+                let sx = rect.width / nat.width, sy = rect.height / nat.height
+                let sc = m.name == "scaledToFit" ? min(sx, sy) : max(sx, sy)
+                size = CGSize(width: nat.width * sc, height: nat.height * sc)
+            }
+            let cr = CGRect(origin: _alignOrigin(Alignment.center, child: size, in: rect), size: size)
+            n.childRects = [cr]
+            if m.name == "scaledToFill" {
+                ctx.saveGState()
+                ctx.clip(to: rect)
+                _draw(child, rect: cr, env: env, ctx: ctx)
+                ctx.restoreGState()
+            } else {
+                _draw(child, rect: cr, env: env, ctx: ctx)
+            }
+            return
         case "background.view":
             let bgNode = m.builder?() ?? _VNode(kind: "Empty")
             let br = CGRect(origin: rect.origin, size: rect.size)
@@ -5933,7 +6048,8 @@ public final class _SwiftUIRenderer {
             // view's bounds; other backgrounds are laid out at their measured size.
             let bgSize = _measure(bgNode, proposed: CGSize(width: -1, height: -1), env: env)
             let bgFlexible = _isWidthFlexible(bgNode) || _isHeightFlexible(bgNode)
-            let bgRect = bgFlexible ? br : CGRect(origin: _alignOrigin(Alignment.center, child: bgSize, in: br), size: bgSize)
+            let bgAlign = _dwParseAlign(m.args["align"])
+            let bgRect = bgFlexible ? br : CGRect(origin: _alignOrigin(bgAlign, child: bgSize, in: br), size: bgSize)
             _draw(bgNode, rect: bgRect, env: env, ctx: ctx)
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
@@ -5942,7 +6058,7 @@ public final class _SwiftUIRenderer {
             _draw(child, rect: rect, env: env, ctx: ctx)
             let ov = m.builder?() ?? _VNode(kind: "Empty")
             let os = _measure(ov, proposed: rect.size, env: env)
-            let align = Alignment.center
+            let align = _dwParseAlign(m.args["align"])
             let cr = CGRect(origin: _alignOrigin(align, child: os, in: rect), size: os)
             _draw(ov, rect: cr, env: env, ctx: ctx)
             return

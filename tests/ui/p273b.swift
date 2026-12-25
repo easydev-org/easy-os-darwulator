@@ -47,6 +47,41 @@ struct ContainerProbe: View {
     }
 }
 
+
+struct AlignProbe: View {
+    var body: some View {
+        Color.red.frame(width: 20, height: 20)
+            .overlay(alignment: .topLeading) { Color.blue.frame(width: 5, height: 5) }
+            .frame(width: 20, height: 20)
+    }
+}
+
+struct BgAlignProbe: View {
+    var body: some View {
+        Color.clear.frame(width: 20, height: 20)
+            .background(alignment: .bottomTrailing) { Color.green.frame(width: 5, height: 5) }
+            .frame(width: 20, height: 20)
+    }
+}
+
+struct ZOrderProbe: View {
+    var body: some View {
+        ZStack {
+            Color.red.frame(width: 10, height: 10).zIndex(2)
+            Color.blue.frame(width: 10, height: 10).zIndex(0)
+        }.frame(width: 10, height: 10)
+    }
+}
+
+struct AspectProbe: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            Color.red.frame(width: 10, height: 10).aspectRatio(2.0, contentMode: .fit).frame(width: 40, height: 40)
+            Color.green.frame(width: 20, height: 10).scaledToFit().frame(width: 40, height: 40)
+        }.frame(width: 40, height: 80)
+    }
+}
+
 @main
 struct Main {
     static func main() {
@@ -129,6 +164,19 @@ struct Main {
             pxOk = cg.pixels[i] > 200 && cg.pixels[i + 1] < 40
         }
         print("imgrender=\(img.cgImage?.width ?? 0)x\(img.cgImage?.height ?? 0) px=\(pxOk)")
+
+        // 9) overlay/background alignment, zIndex order, aspectRatio/scaledToFit.
+        let aov = px(AlignProbe(), 20, 20, 2, 2)
+        let ared = px(AlignProbe(), 20, 20, 15, 15)
+        let bgr = px(BgAlignProbe(), 20, 20, 17, 17)
+        let bgclear = px(BgAlignProbe(), 20, 20, 2, 2)
+        let zpx = px(ZOrderProbe(), 10, 10, 5, 5)
+        let aspIn = px(AspectProbe(), 40, 80, 20, 20)
+        let aspOut = px(AspectProbe(), 40, 80, 20, 5)
+        let fitIn = px(AspectProbe(), 40, 80, 20, 60)
+        let fitOut = px(AspectProbe(), 40, 80, 20, 45)
+        print("align=overlay=\(aov.b > 200 && aov.r < 5) red=\(ared.r > 200 && ared.b < 5) bg=\(bgr.g > 200 && bgr.r < 5) bgclear=\(bgclear.a == 0) z=\(zpx.r > 200 && zpx.b < 5)")
+        print("aspect=fit=\(aspIn.r > 200 && aspOut.a == 0) scaled=\(fitIn.g > 200 && fitOut.a == 0)")
         print("P273B_TEST_DONE")
     }
 }

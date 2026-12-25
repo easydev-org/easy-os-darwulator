@@ -13,7 +13,7 @@ want="$(cat <<'EXP'
 filter=blurEdge=true blurCenter=true invert=true gray=true mul=true bri=true
 filter=stats=[3.0] effects=["brightness", "colorInvert", "colorMultiply", "contrast", "grayscale", "hueRotation", "saturation"] filters=8
 group=draw=1 comp=1 masks=0 ops=true
-mask=in=true out=false
+mask=in=true out=true
 textfit=labels=["Hell…", "…orld", "H…ld", "WWWW", "It"]
 textfit=tail=true head=true mid=true
 textfit=scale=true italic=1 skew=true
@@ -23,6 +23,8 @@ sysfmt=in=60 -1 1
 spatial=count=0 empty=true gesture=true
 binddiff=1
 imgrender=4x4 px=true
+align=overlay=true red=true bg=true bgclear=true z=true
+aspect=fit=true scaled=true
 P273B_TEST_DONE
 EXP
 )"
