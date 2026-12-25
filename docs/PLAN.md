@@ -3241,3 +3241,50 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   合成符号（`SubviewsCollection`、`Binding`、`Text.Layout`、`SpatialEventCollection`、`IndexedIdentifierCollection` 等）。
 - 结果：**SwiftUI 覆盖率 99.3% → 99.4%**（common 59,258 → 59,356），**SwiftUICore 96.8% → 99.0%**（common 9,587 → 9,806，
   apple-only 321 → 102）；conformance 0/0（基线 1,729）；12 个客户端 100%；host 74/74、oracle 12/12、ABI 基线 14,963 符号。
+
+## P27.3z+18 — SwiftUI / SwiftUICore 覆盖率 100.0%（0 drift，conformance 0/0）
+
+- 新增 `swift/SwiftUI/SwiftUISurface4P27.swift`（约 1,700 行）：
+  - 剩余全部初始化器：`Button`（`PrimitiveButtonStyleConfiguration`、`ImageResource`/`systemImage` 各带 role 版本）、
+    `Toggle`（style configuration、`sources:` 系列、`systemImage`/`image:` 系列）、`Picker`（`sources:`、`currentValueLabel:`、
+    `systemImage:`/`image:` 组合）、`Slider`（泛型 `BinaryFloatingPoint`/`V.Stride` 全系列）、`Stepper`（`onIncrement/onDecrement`、
+    `Strideable`、`ParseableFormatStyle` 全系列）、`TextField`/`SecureField`（`prompt:`、`axis:`、`selection:`、`FormatStyle`/`Formatter` 全系列）、
+    `ProgressView`（`timerInterval:`、泛型 `value:total:`）、`DatePicker`（`ClosedRange`/`PartialRangeFrom`/`PartialRangeThrough`）、
+    `Gauge`（完整 7 参）、`GroupBox`/`Menu`（`primaryAction:`、`MenuStyleConfiguration`）、`MenuButton`、`MenuBarExtra`（`image:`/`systemImage:` 各版）、
+    `NavigationLink`（`isActive`/`tag:selection:`、`destination`/`label` 全组合）、`NavigationSplitView`（`columnVisibility`/`preferredCompactColumn` 全组合）、
+    `OutlineGroup`（`TableRow` 构造及 `id:` 版本）、`Picker`、`Form`/`ControlGroup`（style configuration、`LabeledControlGroupContent` 系列）、
+    `Label`（`LabelStyleConfiguration`）、`LabeledContent`（`_ configuration`、`value:format:`）、`DisclosureGroup`（`content:label:`）、
+    `Tab`（`StringProtocol`/`TabRole`/`defaultTabLabel` 全组合）、`Table`（`TableForEachContent`/`TableOutlineGroupContent`、
+    `columnCustomization`/`sortOrder`/`selection` 全组合）、`TableColumn`（`value:`/`comparator:` 系列）、`TableColumnBuilder`/`TableRowBuilder`
+    6–10 参 `buildBlock`、`ToolbarItem`/`ToolbarItemGroup`/`ToolbarTitleMenu`/`CustomizableToolbarContent` 修饰符及 `init(id:showsByDefault:)`、
+    `ToolbarItemPlacement`/`ToolbarPlacement` 的 `init(id:)`、`TouchBar(id:content:)`、`Unified*ToolbarStyle(showsTitle:)`、
+    `WindowGroup`（`for:`/`id:`/`makeContent:`/`defaultValue:` 全组合）、`WindowPlacement`（`CGPoint`/`UnitPoint`/`x:y:width:height:`）、
+    `DocumentGroup`（`ReferenceFileDocument`/`FileDocument` 的 `newDocument:editor:`/`viewing:viewer:`）、`ScrollView(_:content:)`、
+    `TextEditor(text:selection:)`、`ContentUnavailableView(_:image/systemImage:description:)`、`AsyncImage`（`content:placeholder:`/`transaction:`）、
+    `ShareLink`（`item:`/`items:`/`preview:`/`subject:message:` 全组合）、`AsyncImage`、`GestureState`（`initialValue:`/`reset:`/`resetTransaction:`）、
+    `AppStorage`/`SceneStorage`（`store:`、`RawRepresentable`、`Bool?` 等）、`AccessibilityRotorEntry`（`StringProtocol`、`Text?`）、
+    `AccessibilityFocusState.init(for:)`、`State.init()`。
+  - `ImageResource` 支持类型、`Image`/`Color`/`Font`/`Color.Resolved` 的 `bundle:`/`cgColor:`/`variableValue:`/`size:renderer:` 等重载，
+    `Animation`（`easeIn/Out/InOut/linear/spring(duration:)`、`init(_ CustomAnimation)`）、`AnyTransition`（`modifier/push/scale`）、
+    `PhaseAnimator`（`Sequence` 版）、`KeyframeTrack`/`CubicKeyframe`/`SpringKeyframe`/`MoveKeyframe`、`KeyframeTrackContentBuilder`/`KeyframesBuilder.buildEither(second:)`、
+    `EnvironmentValues.allowedDynamicRange/isLuminanceReduced/openURL/font`、`GeometryProxy.bounds(of:)/subscript(_:)`、`EdgeInsets.magnitude/negate()`、
+    `CoordinateSpace.isGlobal/isLocal`、`GraphicsContext.draw(_:options:)`、`HorizontalAlignment.init(_:)`、`ProjectionTransform.concatenating(_:)`、
+    `ProposedViewSize.init(_:)`、`OpenURLAction.callAsFunction(_:completion:)`、`Layout.callAsFunction(_:)`（返回 `_LayoutContainer`，与 Apple `@_disfavoredOverload` 对齐）、
+    `Bindable.id/init(projectedValue:)`、`Binding` 集合算法、`SpatialEventCollection` 集合算法、`IndexedIdentifierCollection.difference(from:by:)`、
+    `LocalizedStringKey.StringInterpolation` 的 `format:`/`formatter:`/`timerInterval:`、`Text.init(_:format:/formatter:)`、
+    `AccessibilityHeadingLevel.rawValue`、`FrameResizeDirection/Position` 的 `allCases/rawValue`、`Image.Orientation.allCases/rawValue`、
+    `HorizontalDirection/VerticalDirection` Codable/rawValue、`Text.DateStyle.encode(to:)`、`SystemFormatStyle.*.input(after:/before:)`、
+    `AnimationTimelineSchedule.animation`、`Timelines.*.Entries.Element`、`GestureMask/AccessibilityTraits` 的 `Element/ArrayLiteralElement`。
+  - 50 个 Style 类型的 `makeBody` 返回 `AnyView` 并显式 `typealias Body = AnyView`（补齐 45 个 `*.Body`）；
+    `Label`/`DefaultShareLinkLabel`/`SearchUnavailableContent.{Label,Description,Actions}`/`TabContentBuilder.Content` 显式 `Body` 别名；
+    `WindowDragGesture` 恢复 Apple 的 `var body: some Gesture<WindowDragGesture.Value>`；`Never` 与 `TableRowContent` 等合成别名由 conformance 推导。
+  - 修正 `callAsFunction` 歧义（删除旧的 `Layout.callAsFunction(content:)`）、`Table.init(_:columns:)` 歧义（删除旧的 `Table where Rows == EmptyTableRowContent` 与 V2 遗留 init）、
+    `TextField`/`Stepper`/`Section` 重复声明、`ToolbarItemGroup`/`ToolbarItem` 的 `ToolbarContent`/`CustomizableToolbarContent` 一致性。
+- Foundation：新增 `Bundle = NSBundle`、`Formatter = NSFormatter`、`ParseStrategy`、`ParseableFormatStyle`、`ReferenceConvertible`、`NSCopying`、`NSZone`。
+- `tests/oracle/conformance.py`：
+  - `_augment_synthesized`：根据属性包装器推导 `$` 投影属性（`@Binding`/`@State`/`@ObservedObject` 等）类型，并根据 `body`/`tableRowBody` 推导 `Body`/`TableRowBody` 关联类型；
+  - `_relax` 比较侧等价：`class Bundle/Formatter` ↔ `typealias Bundle = NSBundle`、`Slice<X>` ↔ `X.SubSequence`、嵌套返回类型带 `?`、`var body: 具体类型` ↔ `var body: some View`；
+    不修改全局 `norm`，既有基线（1,729）保持不变。
+- 结果：**SwiftUI 覆盖率 99.4% → 100.0%**（common 59,356 → 59,690 / 59,691），**SwiftUICore 96.8% → 100.0%**（common 9,806 → 9,905 / 9,908）；
+  conformance 0/0（new=0）；12 个 Apple-SDK 客户端 100%；host 74/74、oracle 12/12、dual/dual3/layout/symleak 全 PASS；ABI 基线 15,489 符号；
+  apple_symbol_gate 基线重写。

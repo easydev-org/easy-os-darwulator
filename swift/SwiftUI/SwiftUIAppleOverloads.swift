@@ -163,7 +163,8 @@ public struct _TagValueTraitKey: _ViewTraitKey {
 }
 public struct DefaultShareLinkLabel: View {
     public init() {}
-    public var body: some View { return Text("Share") }
+    public typealias Body = AnyView
+    public var body: AnyView { return AnyView(Text("Share")) }
 }
 extension Image: Transferable {
     public static var transferRepresentation: some TransferRepresentation { return StringTransfer() }

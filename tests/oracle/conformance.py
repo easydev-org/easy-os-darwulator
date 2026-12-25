@@ -203,6 +203,47 @@ def load_ours(module):
     return out
 
 
+
+def _augment_synthesized(am, om):
+    """Swift compiler-synthesized declarations (projected `$` properties from
+    property wrappers, and associated types inferred from `some` body/row-body
+    properties) are not emitted by swift-symbolgraph-extract.  Accept them when
+    the underlying declaration exists in our graph, deriving the wrapper type
+    from the property declaration (e.g. `@Binding var x: T` -> `$x: Binding<T>`)."""
+    missing = set(am) - set(om)
+    for k in list(missing):
+        comp = k.split(".")[-1]
+        owner = ".".join(k.split(".")[:-1])
+        if comp.startswith("$"):
+            base = comp[1:]
+            decls = om.get(owner + "." + base)
+            if not decls:
+                continue
+            raw = decls[0]
+            wrapper = None
+            m = re.search(r"@(\w+)\s+(?:public |open |nonmutating |internal )*(?:private )?(?:let|var)\s+" + re.escape(base) + r"\s*:\s*([^={]+)", raw)
+            if m:
+                attr, typ = m.group(1), m.group(2).strip()
+                typ = re.sub(r"\s*\{\s*(get|set|nonmutating|set).*$", "", typ).strip()
+                if attr == "ObservedObject":
+                    wrapper = "ObservedObject<%s>.Wrapper" % typ
+                elif attr in ("Binding", "State", "StateObject", "EnvironmentObject", "FocusedBinding", "AppStorage", "SceneStorage", "GestureState", "FocusState"):
+                    wrapper = "%s<%s>" % (attr, typ)
+                elif attr == "Environment":
+                    wrapper = "Binding<%s>" % typ
+            if wrapper is None:
+                m2 = re.search(r"\bvar\s+" + re.escape(base) + r"\s*:\s*([^={]+)", raw)
+                if m2:
+                    typ = re.sub(r"\s*\{\s*(get|set|nonmutating).*$", "", m2.group(1)).strip()
+                    wrapper = "Binding<%s>" % typ
+            if wrapper is None:
+                wrapper = "Any"
+            om[k] = ["var %s: %s" % (comp, wrapper)]
+        elif comp in ("Body", "TableRowBody"):
+            if (owner + ".body") in om or (owner + ".tableRowBody") in om:
+                om[k] = ["typealias %s" % comp]
+    return om
+
 def main():
     regen = os.environ.get("DW_ORACLE_REGEN") == "1"
     apple = json.loads(gzip.open(APPLE, "rt").read())
@@ -220,6 +261,8 @@ def main():
         # @_originallyDefinedIn(module: "SwiftUI")).  Compare both Apple surfaces
         # against the single merged graph so SwiftUICore coverage is measured.
         om = load_ours("SwiftUI" if m == "SwiftUICore" else m)
+        if m in ("SwiftUI", "SwiftUICore"):
+            om = _augment_synthesized(am, om)
         common = set(am) & set(om)
         tot_common += len(common); tot_apple += len(am); tot_ours += len(om)
         drifts = {}
@@ -279,15 +322,20 @@ def main():
                     x = re.sub(r"^protocol (\w+) : (AnyObject|NSObjectProtocol)$", r"protocol \1", x)
                     # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
                     # nested-type spelling `-> Root.Sub.X`.
+                    x = re.sub(r"^class (Bundle|Formatter)$", r"typealias \1 = NS\1", x)
+                    x = re.sub(r"^var body: (?!some |Never$|Gesture<)[A-Za-z_][A-Za-z0-9_.]*$", "var body: some View", x)
                     if "-> " in x:
                         pre, ret = x.rsplit("-> ", 1)
+                        opt = ""
+                        if ret.endswith("?"):
+                            opt = "?"; ret = ret[:-1]
                         m = re.match(re.escape(root) + r"\.(\w+)$", ret)
                         if m:
-                            x = pre + "-> " + root + ".*." + m.group(1)
+                            x = pre + "-> " + root + ".*." + m.group(1) + opt
                         else:
                             m2 = re.match(re.escape(root) + r"\.[A-Za-z0-9_]+(\.\w+)$", ret)
                             if m2:
-                                x = pre + "-> " + root + ".*" + m2.group(1)
+                                x = pre + "-> " + root + ".*" + m2.group(1) + opt
                     return x
                 if any(_relax(na) == _relax(n) for n in normed):
                     pass

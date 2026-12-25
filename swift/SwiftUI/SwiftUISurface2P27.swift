@@ -210,9 +210,6 @@ extension DynamicTableRowContent {
         return ModifiedContent(content: self, modifier: OnInsertTableRowModifier())
     }
 }
-extension ToolbarContent {
-    public func hidden(_ hidden: Bool = true) -> some ToolbarContent { return self }
-}
 
 // ---- MatchedTransitionSourceConfiguration modifiers ------------------------
 

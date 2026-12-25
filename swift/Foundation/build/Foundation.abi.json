@@ -65500,6 +65500,519 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "ParseStrategy",
+        "printedName": "ParseStrategy",
+        "children": [
+          {
+            "kind": "AssociatedType",
+            "name": "ParseInput",
+            "printedName": "ParseInput",
+            "declKind": "AssociatedType",
+            "usr": "s:10Foundation13ParseStrategyP0B5InputQa",
+            "mangledName": "$s10Foundation13ParseStrategyP0B5InputQa",
+            "moduleName": "Foundation",
+            "protocolReq": true
+          },
+          {
+            "kind": "AssociatedType",
+            "name": "ParseOutput",
+            "printedName": "ParseOutput",
+            "declKind": "AssociatedType",
+            "usr": "s:10Foundation13ParseStrategyP0B6OutputQa",
+            "mangledName": "$s10Foundation13ParseStrategyP0B6OutputQa",
+            "moduleName": "Foundation",
+            "protocolReq": true
+          },
+          {
+            "kind": "Function",
+            "name": "parse",
+            "printedName": "parse(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.ParseOutput"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.ParseInput"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13ParseStrategyP5parsey0B6OutputQz0B5InputQzKF",
+            "mangledName": "$s10Foundation13ParseStrategyP5parsey0B6OutputQz0B5InputQzKF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ParseStrategy>",
+            "sugared_genericSig": "<Self where Self : Foundation.ParseStrategy>",
+            "protocolReq": true,
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:10Foundation13ParseStrategyP",
+        "mangledName": "$s10Foundation13ParseStrategyP",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0 : Swift.Decodable, τ_0_0 : Swift.Encodable, τ_0_0 : Swift.Hashable>",
+        "sugared_genericSig": "<Self : Swift.Decodable, Self : Swift.Encodable, Self : Swift.Hashable>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ParseableFormatStyle",
+        "printedName": "ParseableFormatStyle",
+        "children": [
+          {
+            "kind": "AssociatedType",
+            "name": "Strategy",
+            "printedName": "Strategy",
+            "declKind": "AssociatedType",
+            "usr": "s:10Foundation20ParseableFormatStyleP8StrategyQa",
+            "mangledName": "$s10Foundation20ParseableFormatStyleP8StrategyQa",
+            "moduleName": "Foundation",
+            "protocolReq": true
+          },
+          {
+            "kind": "Var",
+            "name": "parseStrategy",
+            "printedName": "parseStrategy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.Strategy"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation20ParseableFormatStyleP13parseStrategy0F0Qzvp",
+            "mangledName": "$s10Foundation20ParseableFormatStyleP13parseStrategy0F0Qzvp",
+            "moduleName": "Foundation",
+            "protocolReq": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Strategy"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation20ParseableFormatStyleP13parseStrategy0F0Qzvg",
+                "mangledName": "$s10Foundation20ParseableFormatStyleP13parseStrategy0F0Qzvg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ParseableFormatStyle>",
+                "sugared_genericSig": "<Self where Self : Foundation.ParseableFormatStyle>",
+                "protocolReq": true,
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:10Foundation20ParseableFormatStyleP",
+        "mangledName": "$s10Foundation20ParseableFormatStyleP",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == τ_0_0.Strategy.ParseOutput, τ_0_0.FormatOutput == τ_0_0.Strategy.ParseInput, τ_0_0.Strategy : Foundation.ParseStrategy>",
+        "sugared_genericSig": "<Self : Foundation.FormatStyle, Self.FormatInput == Self.Strategy.ParseOutput, Self.FormatOutput == Self.Strategy.ParseInput, Self.Strategy : Foundation.ParseStrategy>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FormatStyle",
+            "printedName": "FormatStyle",
+            "usr": "s:10Foundation11FormatStyleP",
+            "mangledName": "$s10Foundation11FormatStyleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NSCopying",
+        "printedName": "NSCopying",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "copy",
+            "printedName": "copy(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation9NSCopyingP4copy4withyps13OpaquePointerVSg_tF",
+            "mangledName": "$s10Foundation9NSCopyingP4copy4withyps13OpaquePointerVSg_tF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.NSCopying>",
+            "sugared_genericSig": "<Self where Self : Foundation.NSCopying>",
+            "protocolReq": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:10Foundation9NSCopyingP",
+        "mangledName": "$s10Foundation9NSCopyingP",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ReferenceConvertible",
+        "printedName": "ReferenceConvertible",
+        "children": [
+          {
+            "kind": "AssociatedType",
+            "name": "ReferenceType",
+            "printedName": "ReferenceType",
+            "declKind": "AssociatedType",
+            "usr": "s:10Foundation20ReferenceConvertibleP0B4TypeQa",
+            "mangledName": "$s10Foundation20ReferenceConvertibleP0B4TypeQa",
+            "moduleName": "Foundation",
+            "protocolReq": true
+          },
+          {
+            "kind": "Function",
+            "name": "_bridgeToObjectiveC",
+            "printedName": "_bridgeToObjectiveC()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.ReferenceType"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20ReferenceConvertiblePAAE19_bridgeToObjectiveC0B4TypeQzyF",
+            "mangledName": "$s10Foundation20ReferenceConvertiblePAAE19_bridgeToObjectiveC0B4TypeQzyF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ReferenceConvertible>",
+            "sugared_genericSig": "<Self where Self : Foundation.ReferenceConvertible>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_forceBridgeFromObjectiveC",
+            "printedName": "_forceBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.ReferenceType"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_0_0?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20ReferenceConvertiblePAAE26_forceBridgeFromObjectiveC_6resulty0B4TypeQz_xSgztFZ",
+            "mangledName": "$s10Foundation20ReferenceConvertiblePAAE26_forceBridgeFromObjectiveC_6resulty0B4TypeQz_xSgztFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ReferenceConvertible>",
+            "sugared_genericSig": "<Self where Self : Foundation.ReferenceConvertible>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_conditionallyBridgeFromObjectiveC",
+            "printedName": "_conditionallyBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.ReferenceType"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_0_0?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20ReferenceConvertiblePAAE34_conditionallyBridgeFromObjectiveC_6resultSb0B4TypeQz_xSgztFZ",
+            "mangledName": "$s10Foundation20ReferenceConvertiblePAAE34_conditionallyBridgeFromObjectiveC_6resultSb0B4TypeQz_xSgztFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ReferenceConvertible>",
+            "sugared_genericSig": "<Self where Self : Foundation.ReferenceConvertible>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_unconditionallyBridgeFromObjectiveC",
+            "printedName": "_unconditionallyBridgeFromObjectiveC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_0_0.ReferenceType?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.ReferenceType"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20ReferenceConvertiblePAAE36_unconditionallyBridgeFromObjectiveCyx0B4TypeQzSgFZ",
+            "mangledName": "$s10Foundation20ReferenceConvertiblePAAE36_unconditionallyBridgeFromObjectiveCyx0B4TypeQzSgFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ReferenceConvertible>",
+            "sugared_genericSig": "<Self where Self : Foundation.ReferenceConvertible>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:10Foundation20ReferenceConvertibleP",
+        "mangledName": "$s10Foundation20ReferenceConvertibleP",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0 : Swift.CustomDebugStringConvertible, τ_0_0 : Swift.CustomStringConvertible, τ_0_0 : Swift.Hashable, τ_0_0 : Swift._ObjectiveCBridgeable, τ_0_0.ReferenceType : Foundation.NSObject, τ_0_0.ReferenceType : Foundation.NSCopying>",
+        "sugared_genericSig": "<Self : Swift.CustomDebugStringConvertible, Self : Swift.CustomStringConvertible, Self : Swift.Hashable, Self : Swift._ObjectiveCBridgeable, Self.ReferenceType : Foundation.NSObject, Self.ReferenceType : Foundation.NSCopying>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "NSDistributedNotificationCenter",
         "printedName": "NSDistributedNotificationCenter",
         "children": [

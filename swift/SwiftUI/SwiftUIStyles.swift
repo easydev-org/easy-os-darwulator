@@ -153,19 +153,23 @@ extension ToggleStyle where Self == CheckboxToggleStyle {
 }
 public struct DefaultToggleStyle: ToggleStyle {
     public init() {}
-    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ToggleStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct SwitchToggleStyle: ToggleStyle {
     public init() {}
-    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ToggleStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct ButtonToggleStyle: ToggleStyle {
     public init() {}
-    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ToggleStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct CheckboxToggleStyle: ToggleStyle {
     public init() {}
-    public func makeBody(configuration: ToggleStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ToggleStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct AnyToggleStyle: ToggleStyle {
     private let _make: (ToggleStyleConfiguration) -> AnyView
@@ -211,19 +215,23 @@ extension LabelStyle where Self == TitleAndIconLabelStyle {
 }
 public struct DefaultLabelStyle: LabelStyle {
     public init() {}
-    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return HStack(spacing: 4) { configuration.icon; configuration.title } }
+    public typealias Body = AnyView
+    public func makeBody(configuration: LabelStyleConfiguration) -> AnyView { return AnyView(HStack(spacing: 4) { configuration.icon; configuration.title }) }
 }
 public struct IconOnlyLabelStyle: LabelStyle {
     public init() {}
-    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return configuration.icon }
+    public typealias Body = AnyView
+    public func makeBody(configuration: LabelStyleConfiguration) -> AnyView { return AnyView(configuration.icon) }
 }
 public struct TitleOnlyLabelStyle: LabelStyle {
     public init() {}
-    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return configuration.title }
+    public typealias Body = AnyView
+    public func makeBody(configuration: LabelStyleConfiguration) -> AnyView { return AnyView(configuration.title) }
 }
 public struct TitleAndIconLabelStyle: LabelStyle {
     public init() {}
-    public func makeBody(configuration: LabelStyleConfiguration) -> some View { return HStack(spacing: 4) { configuration.icon; configuration.title } }
+    public typealias Body = AnyView
+    public func makeBody(configuration: LabelStyleConfiguration) -> AnyView { return AnyView(HStack(spacing: 4) { configuration.icon; configuration.title }) }
 }
 public struct AnyLabelStyle: LabelStyle {
     private let _make: (LabelStyleConfiguration) -> AnyView
@@ -266,15 +274,18 @@ extension ProgressViewStyle where Self == CircularProgressViewStyle {
 }
 public struct DefaultProgressViewStyle: ProgressViewStyle {
     public init() {}
-    public func makeBody(configuration: ProgressViewStyleConfiguration) -> some View { return configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView()) }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ProgressViewStyleConfiguration) -> AnyView { return AnyView(configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView())) }
 }
 public struct LinearProgressViewStyle: ProgressViewStyle {
     public init() {}
-    public func makeBody(configuration: ProgressViewStyleConfiguration) -> some View { return configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView()) }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ProgressViewStyleConfiguration) -> AnyView { return AnyView(configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView())) }
 }
 public struct CircularProgressViewStyle: ProgressViewStyle {
     public init() {}
-    public func makeBody(configuration: ProgressViewStyleConfiguration) -> some View { return configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView()) }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ProgressViewStyleConfiguration) -> AnyView { return AnyView(configuration.label != nil ? AnyView(configuration.label!) : AnyView(EmptyView())) }
 }
 public struct AnyProgressViewStyle: ProgressViewStyle {
     private let _make: (ProgressViewStyleConfiguration) -> AnyView
@@ -391,19 +402,23 @@ extension MenuStyle where Self == PullDownMenuButtonStyle {
 }
 public struct DefaultMenuStyle: MenuStyle {
     public init() {}
-    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: MenuStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct ButtonMenuStyle: MenuStyle {
     public init() {}
-    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: MenuStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct BorderedButtonMenuStyle: MenuStyle {
     public init() {}
-    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: MenuStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct BorderlessButtonMenuStyle: MenuStyle {
     public init() {}
-    public func makeBody(configuration: MenuStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: MenuStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct BorderlessPullDownMenuButtonStyle: MenuStyle {
     public init() {}
@@ -597,15 +612,18 @@ public struct FormStyleConfiguration {
 }
 public struct AutomaticFormStyle: FormStyle {
     public init() {}
-    public func makeBody(configuration: FormStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: FormStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 public struct ColumnsFormStyle: FormStyle {
     public init() {}
-    public func makeBody(configuration: FormStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: FormStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 public struct GroupedFormStyle: FormStyle {
     public init() {}
-    public func makeBody(configuration: FormStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: FormStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 
 public protocol GroupBoxStyle {
@@ -637,8 +655,9 @@ public struct GroupBoxStyleConfiguration {
 }
 public struct DefaultGroupBoxStyle: GroupBoxStyle {
     public init() {}
-    public func makeBody(configuration: GroupBoxStyleConfiguration) -> some View {
-        return VStack(alignment: .leading) { configuration.label; configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: GroupBoxStyleConfiguration) -> AnyView {
+        return AnyView(VStack(alignment: .leading) { configuration.label; configuration.content })
     }
 }
 
@@ -678,8 +697,9 @@ public struct DisclosureGroupStyleConfiguration {
 }
 public struct AutomaticDisclosureGroupStyle: DisclosureGroupStyle {
     public init() {}
-    public func makeBody(configuration: DisclosureGroupStyleConfiguration) -> some View {
-        return VStack(alignment: .leading) { configuration.label; configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: DisclosureGroupStyleConfiguration) -> AnyView {
+        return AnyView(VStack(alignment: .leading) { configuration.label; configuration.content })
     }
 }
 
@@ -724,23 +744,28 @@ public struct ControlGroupStyleConfiguration {
 }
 public struct AutomaticControlGroupStyle: ControlGroupStyle {
     public init() {}
-    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 public struct NavigationControlGroupStyle: ControlGroupStyle {
     public init() {}
-    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 public struct MenuControlGroupStyle: ControlGroupStyle {
     public init() {}
-    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 public struct CompactMenuControlGroupStyle: ControlGroupStyle {
     public init() {}
-    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 public struct PaletteControlGroupStyle: ControlGroupStyle {
     public init() {}
-    public func makeBody(configuration: ControlGroupStyleConfiguration) -> some View { return configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: ControlGroupStyleConfiguration) -> AnyView { return AnyView(configuration.content) }
 }
 
 public protocol GaugeStyle {
@@ -814,27 +839,33 @@ public struct GaugeStyleConfiguration {
 }
 public struct DefaultGaugeStyle: GaugeStyle {
     public init() {}
-    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: GaugeStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct AccessoryCircularGaugeStyle: GaugeStyle {
     public init() {}
-    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: GaugeStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct AccessoryCircularCapacityGaugeStyle: GaugeStyle {
     public init() {}
-    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: GaugeStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct AccessoryLinearGaugeStyle: GaugeStyle {
     public init() {}
-    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: GaugeStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct AccessoryLinearCapacityGaugeStyle: GaugeStyle {
     public init() {}
-    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: GaugeStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct LinearCapacityGaugeStyle: GaugeStyle {
     public init() {}
-    public func makeBody(configuration: GaugeStyleConfiguration) -> some View { return configuration.label }
+    public typealias Body = AnyView
+    public func makeBody(configuration: GaugeStyleConfiguration) -> AnyView { return AnyView(configuration.label) }
 }
 public struct CircularGaugeStyle: GaugeStyle {
     public init() {}
@@ -883,23 +914,28 @@ extension DatePickerStyle where Self == StepperFieldDatePickerStyle {
 }
 public struct DefaultDatePickerStyle: DatePickerStyle {
     public init() {}
-    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct CompactDatePickerStyle: DatePickerStyle {
     public init() {}
-    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct FieldDatePickerStyle: DatePickerStyle {
     public init() {}
-    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct GraphicalDatePickerStyle: DatePickerStyle {
     public init() {}
-    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct StepperFieldDatePickerStyle: DatePickerStyle {
     public init() {}
-    public func makeBody(configuration: DatePickerStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: DatePickerStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 
 public protocol TableStyle {
@@ -920,15 +956,18 @@ extension TableStyle where Self == BorderedTableStyle {
 public struct TableStyleConfiguration { public init() {} }
 public struct AutomaticTableStyle: TableStyle {
     public init() {}
-    public func makeBody(configuration: TableStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: TableStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct InsetTableStyle: TableStyle {
     public init() {}
-    public func makeBody(configuration: TableStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: TableStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct BorderedTableStyle: TableStyle {
     public init() {}
-    public func makeBody(configuration: TableStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: TableStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 
 public struct TextEditorStyleConfiguration { public init() {} }
@@ -995,8 +1034,9 @@ extension LabeledContentStyle where Self == AutomaticLabeledContentStyle {
 }
 public struct AutomaticLabeledContentStyle: LabeledContentStyle {
     public init() {}
-    public func makeBody(configuration: LabeledContentStyleConfiguration) -> some View {
-        return HStack { configuration.label; Spacer(); configuration.content }
+    public typealias Body = AnyView
+    public func makeBody(configuration: LabeledContentStyleConfiguration) -> AnyView {
+        return AnyView(HStack { configuration.label; Spacer(); configuration.content })
     }
 }
 
@@ -1166,15 +1206,18 @@ public protocol NavigationSplitViewStyle {
 }
 public struct AutomaticNavigationSplitViewStyle: NavigationSplitViewStyle {
     public init() {}
-    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct BalancedNavigationSplitViewStyle: NavigationSplitViewStyle {
     public init() {}
-    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 public struct ProminentDetailNavigationSplitViewStyle: NavigationSplitViewStyle {
     public init() {}
-    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> some View { return EmptyView() }
+    public typealias Body = AnyView
+    public func makeBody(configuration: NavigationSplitViewStyleConfiguration) -> AnyView { return AnyView(EmptyView()) }
 }
 extension NavigationSplitViewStyle where Self == AutomaticNavigationSplitViewStyle {
     public static var automatic: AutomaticNavigationSplitViewStyle { return AutomaticNavigationSplitViewStyle() }
@@ -1731,12 +1774,12 @@ public protocol NavigationTransition {
     @ViewBuilder var body: Self.Body { get }
 }
 public struct AutomaticNavigationTransition: NavigationTransition {
-    public var body: some View { return EmptyView() }
+    public var body: EmptyView { return EmptyView() }
     public init() {}
 }
 public struct ZoomNavigationTransition: NavigationTransition {
     public var id: AnyHashable
-    public var body: some View { return EmptyView() }
+    public var body: EmptyView { return EmptyView() }
     public init(id: AnyHashable) { self.id = id }
 }
 public protocol MatchedTransitionSourceConfiguration: Sendable {}
@@ -2268,6 +2311,7 @@ public struct TabSection<Header: View, Content: TabContent, Footer: View, Select
     public struct Content<C: TabContent>: View {
         public let content: C
         public init(_ content: C) { self.content = content }
+        public typealias Body = Never
         public var body: Never { fatalError() }
         public func _makeNode() -> _VNode { return _tabContentViewNode(content) }
     }
@@ -2694,6 +2738,7 @@ public struct ForEachSectionCollection<Content: View>: RandomAccessCollection {
     public subscript(index: Int) -> SectionConfiguration { return elements[index] }
     public subscript(bounds: Range<Int>) -> Slice<ForEachSectionCollection<Content>> { return Slice(base: self, bounds: bounds) }
 }
+extension IndexedIdentifierCollection: RandomAccessCollection {}
 public struct IndexedIdentifierCollection<Base: Collection, ID: Hashable>: Collection where Base.Index == Int {
     public struct Element {
         public var element: Base.Element
@@ -2780,9 +2825,9 @@ public struct SceneStorage<Value>: DynamicProperty {
     public var projectedValue: Binding<Value> { return Binding(get: { self.box.value }, set: { self.box.value = $0 }) }
 }
 public struct SearchUnavailableContent {
-    public struct Label: View { public init() {}; public var body: some View { return EmptyView() } }
-    public struct Description: View { public init() {}; public var body: some View { return EmptyView() } }
-    public struct Actions: View { public init() {}; public var body: some View { return EmptyView() } }
+    public struct Label: View { public init() {}; public typealias Body = EmptyView; public var body: EmptyView { return EmptyView() } }
+    public struct Description: View { public init() {}; public typealias Body = EmptyView; public var body: EmptyView { return EmptyView() } }
+    public struct Actions: View { public init() {}; public typealias Body = EmptyView; public var body: EmptyView { return EmptyView() } }
 }
 public struct SearchPresentationToolbarBehavior: Hashable, Sendable {
     var rawValue: Int
@@ -3563,10 +3608,6 @@ extension Animation {
     public static func spring(response: Double = 0.55, dampingFraction: Double = 0.825, blendDuration: Double = 0) -> Animation { return .spring }
 }
 
-extension Toggle where Label == Text {
-    public init(_ titleKey: LocalizedStringKey, isOn: Binding<Bool>) { self.init(titleKey.key, isOn: isOn) }
-}
-
 
 public protocol Transition {
     associatedtype Body: View
@@ -3702,7 +3743,6 @@ extension DatePickerComponents { public static let hourMinuteAndSecond = DatePic
 extension HoverEffectGroup { public var behavior: Behavior { return .activatesGroup } }
 extension KeyframeTrackContentBuilder { public static func buildArray(_ components: [some KeyframeTrackContent<Value>]) -> _ArrayKeyframeTrackContent<Value> { return _ArrayKeyframeTrackContent() } }
 extension NSHostingMenu { public var rootView: Content { return content } }
-extension NavigationSplitViewVisibility { public func encode(to encoder: Encoder) throws {} }
 extension PaletteSelectionEffect { public static func symbolVariant(_ variant: SymbolVariants) -> PaletteSelectionEffect { return .custom } }
 extension PeriodicTimelineSchedule { public func entries(from startDate: Date, mode: TimelineScheduleMode) -> [Date] { return [] } }
 extension ScrollTargetBehaviorContext { public var originalTarget: ScrollTarget { return ScrollTarget(rect: .zero) } }

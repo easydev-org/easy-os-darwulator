@@ -10033,3 +10033,32 @@ extension Sequence {
         return style.format(self)
     }
 }
+
+// ---- ABI names + format protocols used by SwiftUI ----
+public typealias Bundle = NSBundle
+public typealias Formatter = NSFormatter
+
+public protocol ParseStrategy: Decodable, Encodable, Hashable {
+    associatedtype ParseInput
+    associatedtype ParseOutput
+    func parse(_ value: Self.ParseInput) throws -> Self.ParseOutput
+}
+
+public protocol ParseableFormatStyle: FormatStyle {
+    associatedtype Strategy: ParseStrategy where Self.FormatInput == Self.Strategy.ParseOutput, Self.FormatOutput == Self.Strategy.ParseInput
+    var parseStrategy: Self.Strategy { get }
+}
+
+public typealias NSZone = OpaquePointer
+public protocol NSCopying {
+    func copy(with zone: NSZone?) -> Any
+}
+public protocol ReferenceConvertible: CustomDebugStringConvertible, CustomStringConvertible, Hashable, _ObjectiveCBridgeable {
+    associatedtype ReferenceType: NSObject, NSCopying
+}
+extension ReferenceConvertible {
+    public func _bridgeToObjectiveC() -> Self.ReferenceType { fatalError() }
+    public static func _forceBridgeFromObjectiveC(_ source: Self.ReferenceType, result: inout Self?) { result = nil }
+    public static func _conditionallyBridgeFromObjectiveC(_ source: Self.ReferenceType, result: inout Self?) -> Bool { return false }
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: Self.ReferenceType?) -> Self { fatalError() }
+}

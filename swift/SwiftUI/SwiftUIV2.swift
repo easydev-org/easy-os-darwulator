@@ -797,6 +797,11 @@ extension OutlineGroup: _SwiftUIViewNode where Parent: View, Leaf: View, Subgrou
         return n
     }
 }
+extension OutlineGroup where Parent: View, Parent == Leaf, Subgroup == DisclosureGroup<Parent, OutlineSubgroupChildren> {
+    public init<DataElement>(_ data: Data, id: KeyPath<DataElement, ID>, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where DataElement == Data.Element {
+        self.data = data; self.children = children; self.content = content
+    }
+}
 extension OutlineGroup where ID == Data.Element.ID, Parent: View, Parent == Leaf, Subgroup == DisclosureGroup<Parent, OutlineSubgroupChildren>, Data.Element: Identifiable {
     public init<DataElement>(_ root: DataElement, children: KeyPath<DataElement, Data?>, @ViewBuilder content: @escaping (DataElement) -> Leaf) where ID == DataElement.ID, DataElement : Identifiable, DataElement == Data.Element, Data == [DataElement] {
         self.data = [root]; self.children = children; self.content = content
@@ -862,17 +867,6 @@ public struct EmptyTableRowContent<Value: Identifiable>: TableRowContent {
 public struct Table<Value: Identifiable, Rows: TableRowContent, Columns: TableColumnContent>: View, _SwiftUIViewNode where Rows.TableRowValue == Value, Columns.TableRowValue == Value {
     public var rows: [Value]
     public var columns: Columns
-    public init<Data: RandomAccessCollection>(_ data: Data, @TableColumnBuilder<Value, Never> columns: () -> Columns) where Data.Element == Value {
-        self.rows = Array(data); self.columns = columns()
-    }
-    public init(of valueType: Value.Type = Value.self, @TableColumnBuilder<Value, Never> columns: () -> Columns, @TableRowBuilder<Value> rows: () -> Rows) {
-        self.rows = []; self.columns = columns()
-        _ = rows()
-    }
-    public init(_ rows: [Value], @TableColumnBuilder<Value, Never> columns: () -> Columns, @TableRowBuilder<Value> rows2: () -> Rows) {
-        self.rows = rows; self.columns = columns()
-        _ = rows2()
-    }
     public init(columns: () -> Columns, rows: () -> Rows) {
         self.columns = columns(); self.rows = []
         _ = rows()
@@ -927,9 +921,6 @@ extension TableColumn where Sort == Never, Label == Text {
     public init(_ text: Text, value: KeyPath<RowValue, String>) where Content == Text {
         self.title = _textString(text); self.content = { Text($0[keyPath: value]) }; self.label = text; self.sort = nil
     }
-}
-extension Table where Rows == EmptyTableRowContent<Value> {
-    public init<C: TableColumnContent>(_ rows: [Value], @TableColumnBuilder<Value, Never> columns: () -> C) where Columns == C { self.rows = rows; self.columns = columns() }
 }
 
 // ---- AsyncImage / TimelineView / PhaseAnimator / KeyframeAnimator --------

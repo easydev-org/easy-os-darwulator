@@ -1096,9 +1096,11 @@ public struct EnvironmentValues {
     public var lineSpacing: CGFloat = 0
     public var accessibilityReduceMotion: Bool = false
     public var controlSize: ControlSize = .regular
-    @usableFromInline var font: Font? = nil
+    @usableFromInline var _font: Font? = nil
     @usableFromInline var foregroundColor: Color? = nil
     public var openWindowHandler: ((String, Any?) -> Void)? = nil
+    public var allowedDynamicRange: Image.DynamicRange? = nil
+    public var isLuminanceReduced: Bool = false
     public var openURLHandler: ((String) -> Bool)? = nil
     public var dismissHandler: (() -> Void)? = nil
     public var preferredColorScheme: ColorScheme? = nil
@@ -2700,9 +2702,6 @@ public extension Layout {
     func explicitAlignment(of guide: HorizontalAlignment, in bounds: CGRect, proposal: ProposedViewSize, subviews: Self.Subviews, cache: inout Self.Cache) -> CGFloat? { return nil }
     func explicitAlignment(of guide: VerticalAlignment, in bounds: CGRect, proposal: ProposedViewSize, subviews: Self.Subviews, cache: inout Self.Cache) -> CGFloat? { return nil }
     static func _makeLayoutView(root: _GraphValue<Self>, inputs: _ViewInputs, body: (_Graph, _ViewInputs) -> _ViewListOutputs) -> _ViewOutputs { return _ViewOutputs() }
-    func callAsFunction<Content: View>(@ViewBuilder content: () -> Content) -> _LayoutContainer<Self, Content> {
-        return _LayoutContainer(self, content: content)
-    }
     static func _makeAnimatable(value: inout _GraphValue<Self>, inputs: _GraphInputs) {}
     var animatableData: EmptyAnimatableData {
         get { return EmptyAnimatableData() }
@@ -3069,18 +3068,6 @@ extension Stepper where Label == Text {
     public init(_ title: String, value: Binding<Int>, in bounds: ClosedRange<Int>) {
         self.value = value; self.label = Text(title); self.bounds = bounds; self.step = 1
     }
-    public init<V: Strideable>(_ titleKey: LocalizedStringKey, value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
-        self.value = Binding.constant(0); self.label = Text(titleKey); self.bounds = nil; self.step = 1
-    }
-    @_disfavoredOverload public init<S: StringProtocol, V: Strideable>(_ title: S, value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
-        self.value = Binding.constant(0); self.label = Text(String(title)); self.bounds = nil; self.step = 1
-    }
-    public init<V: Strideable>(_ titleKey: LocalizedStringKey, value: Binding<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
-        self.value = Binding.constant(0); self.label = Text(titleKey); self.bounds = nil; self.step = 1
-    }
-    @_disfavoredOverload public init<S: StringProtocol, V: Strideable>(_ title: S, value: Binding<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
-        self.value = Binding.constant(0); self.label = Text(String(title)); self.bounds = nil; self.step = 1
-    }
 }
 
 @frozen public struct TextField<Label: View>: View, _SwiftUIViewNode {
@@ -3103,15 +3090,8 @@ extension TextField {
     }
 }
 extension TextField where Label == Text {
-    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text? = nil) {
-        self.init(label: { Text(titleKey.key) }, text: text, prompt: prompt)
-    }
     public init(_ title: String, text: Binding<String>, prompt: Text? = nil) {
         self.init(label: { Text(title) }, text: text, prompt: prompt)
-    }
-    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, onEditingChanged: @escaping (Bool) -> Void = { _ in }, onCommit: @escaping () -> Void = {}) {
-        self.init(label: { Text(titleKey.key) }, text: text)
-        self.onEditingChanged = onEditingChanged; self.onCommit = onCommit
     }
     public init(_ titleKey: LocalizedStringKey, text: Binding<String>, axis: Axis) {
         self.init(label: { Text(titleKey.key) }, text: text)
@@ -3122,18 +3102,12 @@ extension TextField where Label == Text {
     public init(_ title: String, text: Binding<String>, axis: Axis) {
         self.init(label: { Text(title) }, text: text)
     }
-    public init<S: StringProtocol>(_ title: S, text: Binding<String>, onEditingChanged: @escaping (Bool) -> Void = { _ in }, onCommit: @escaping () -> Void = {}) {
-        self.init(label: { Text(String(title)) }, text: text)
-    }
     public init(_ titleKey: LocalizedStringKey, text: Binding<String>, axis: Axis, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
         self.init(label: { Text(titleKey.key) }, text: text)
         self.onEditingChanged = onEditingChanged
     }
 }
 extension TextField where Label == Text {
-    public init<S: StringProtocol>(_ title: S, text: Binding<String>, prompt: Text? = nil) {
-        self.init(label: { Text(String(title)) }, text: text, prompt: prompt)
-    }
 }
 
 public struct SecureField<Label: View>: View, _SwiftUIViewNode {
@@ -3151,12 +3125,6 @@ public struct SecureField<Label: View>: View, _SwiftUIViewNode {
     }
 }
 extension SecureField where Label == Text {
-    public init(_ titleKey: LocalizedStringKey, text: Binding<String>, onCommit: @escaping () -> Void = {}) {
-        self.text = text; self.label = Text(titleKey); self.onCommit = onCommit
-    }
-    @_disfavoredOverload public init<S: StringProtocol>(_ title: S, text: Binding<String>, onCommit: @escaping () -> Void = {}) {
-        self.text = text; self.label = Text(title); self.onCommit = onCommit
-    }
 }
 
 public struct ProgressView<Label: View, CurrentValueLabel: View>: View, _SwiftUIViewNode {
@@ -3234,6 +3202,7 @@ extension Picker where Label == Text {
 public struct Label<Title: View, Icon: View>: View, _SwiftUIViewNode {
     public var title: Title
     public var icon: Icon
+    public typealias Body = Never
     public init(@ViewBuilder title: () -> Title, @ViewBuilder icon: () -> Icon) {
         self.title = title(); self.icon = icon()
     }
@@ -3680,7 +3649,7 @@ extension _EnvironmentKeyWritingModifier: _SwiftUIModifierNode {
             node.add(content())
             return node
         }
-        if Value.self == Font?.self, let kp = keyPath as? WritableKeyPath<EnvironmentValues, Font?>, kp == \EnvironmentValues.font {
+        if Value.self == Font?.self, let kp = keyPath as? WritableKeyPath<EnvironmentValues, Font?>, kp == \EnvironmentValues._font {
             let ff: Font = ((value as Any) as? Font) ?? .body
             let node = _VNode(kind: "Modified", props: ["mod": "font"])
             node.mod = _Mod(name: "font", args: ["size": "\(ff.size)", "weight": ff.weight.rawValue, "mono": ff.isMonospaced ? "1" : "0", "italic": ff.isItalic ? "1" : "0"])
@@ -3865,7 +3834,7 @@ extension View {
         return modifier(_EnvironmentKeyWritingModifier(keyPath: keyPath, value: value))
     }
     @inlinable public func font(_ font: Font?) -> some View {
-        return environment(\.font, font)
+        return environment(\._font, font)
     }
     @_alwaysEmitIntoClient public func foregroundStyle<S: ShapeStyle>(_ style: S) -> some View {
         return modifier(_ForegroundStyleModifier(style: style))
