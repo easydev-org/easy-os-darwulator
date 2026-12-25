@@ -3724,3 +3724,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 82.0%（13,416/16,367，apple-only 2,951，ours-only 1,997，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.2%；host 82/82；
   ABI 基线 42,905 符号；oracle/dual/dual3/layout/symleak/symgate/conformance 全 PASS。
+
+## P27.7i — 泛型 FormatStyle 家族（Integer/FloatingPoint/Measurement/FormatStyle 嵌套类型，Foundation 82.4%）
+
+- `FoundationSurfaceP28.swift` 新增 `IntegerFormatStyle.Currency/Percent/Attributed`、
+  `FloatingPointFormatStyle.Currency/Percent/Attributed`、`Measurement.FormatStyle.ByteCount`、
+  `Measurement.AttributedStyle.ByteCount` 等嵌套类型及成员（共 +64 符号）；`fix_types` 把 Apple 的
+  `IntegerFormatStyle<Value>`/`FloatingPointFormatStyle<Value>`/`Measurement<UnitType>.FormatStyle`
+  归一化为我方非泛型拼写。
+- `conformance.py` 增加 `FormatStyle.number` 返回类型泛型参数归一化。
+- Conformance：**Foundation 82.4%（13,480/16,367，apple-only 2,887，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.3%；host 82/82；
+  ABI 基线 42,981 符号；全部门禁 PASS。

@@ -401,6 +401,8 @@ def main():
                     # Foundation typealias-to-ObjC bridge equivalences: optionality of
                     # NSTask properties and the ObjC Bool/Int32 and NSString/String
                     # return spellings on NSBundle/NSTask.
+                    if root in ("FloatingPointFormatStyle", "IntegerFormatStyle", "FormatStyle"):
+                        x = re.sub(r"^(?:static )?var number: (FloatingPointFormatStyle|IntegerFormatStyle)(?:<[^>]*>)?$", r"static var number: \1", x)
                     if root in ("Process", "Bundle"):
                         x = re.sub(r"^var arguments: \[String\]$", "var arguments: [String]?", x)
                         x = re.sub(r"^var currentDirectoryPath: String\?$", "var currentDirectoryPath: String", x)

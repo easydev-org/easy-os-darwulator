@@ -3622,6 +3622,46 @@ public extension FileWrapper {
 
 }
 
+public extension FloatingPointFormatStyle {
+    public struct Attributed: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct Currency: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct Percent: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+
+
+}
+
+public extension FloatingPointFormatStyle.Currency {
+    public typealias Configuration = CurrencyFormatStyleConfiguration
+
+
+
+}
+
+public extension FloatingPointFormatStyle.Percent {
+    public typealias Configuration = NumberFormatStyleConfiguration
+
+
+
+}
+
+public extension FloatingPointFormatStyle.Currency {
+}
+
+public extension FloatingPointFormatStyle.Percent {
+}
+
 public extension FloatingPointParseStrategy {
     public typealias ParseInput = String
 
@@ -3664,6 +3704,48 @@ public extension ISO8601DateFormatter {
 public extension IndexPath {
     public typealias ReferenceType = NSIndexPath
 
+}
+
+public extension IntegerFormatStyle {
+    public struct Attributed: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias Configuration = NumberFormatStyleConfiguration
+
+    public struct Currency: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct Percent: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+
+
+}
+
+public extension IntegerFormatStyle.Currency {
+    public typealias Configuration = CurrencyFormatStyleConfiguration
+
+
+
+}
+
+public extension IntegerFormatStyle.Percent {
+    public typealias Configuration = NumberFormatStyleConfiguration
+
+
+
+}
+
+public extension IntegerFormatStyle.Currency {
+}
+
+public extension IntegerFormatStyle.Percent {
 }
 
 public extension IntegerParseStrategy {
@@ -7110,7 +7192,6 @@ public extension Date.FormatStyle {
     public func parse(_ value: String) throws -> Date { fatalError() }
     public var parseStrategy: Date.FormatStyle { get { fatalError() } }
     public func quarter(_ format: Date.FormatStyle.Symbol.Quarter) -> Date.FormatStyle { fatalError() }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public func second(_ format: Date.FormatStyle.Symbol.Second) -> Date.FormatStyle { fatalError() }
     public func secondFraction(_ format: Date.FormatStyle.Symbol.SecondFraction) -> Date.FormatStyle { fatalError() }
     public func week(_ format: Date.FormatStyle.Symbol.Week) -> Date.FormatStyle { fatalError() }
@@ -7354,7 +7435,6 @@ public extension Date.ISO8601FormatStyle {
     public func month() -> Date.ISO8601FormatStyle { fatalError() }
     public func parse(_ value: String) throws -> Date { fatalError() }
     public var parseStrategy: Date.ISO8601FormatStyle { get { fatalError() } }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public func time(includingFractionalSeconds: Bool) -> Date.ISO8601FormatStyle { fatalError() }
     public var timeSeparator: Date.ISO8601FormatStyle.TimeSeparator { get { fatalError() } }
     public func timeSeparator(_ separator: Date.ISO8601FormatStyle.TimeSeparator) -> Date.ISO8601FormatStyle { fatalError() }
@@ -7397,7 +7477,6 @@ public extension Date.ParseStrategy {
     public var isLenient: Bool { fatalError() }
     public var locale: Locale? { fatalError() }
     public func parse(_ value: String) throws -> Date { fatalError() }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public var timeZone: TimeZone { fatalError() }
     public var twoDigitStartDate: Date { fatalError() }
 }
@@ -7449,7 +7528,6 @@ public extension Date.VerbatimFormatStyle {
     public func input(before input: Date) -> Date? { fatalError() }
     public var locale: Locale? { fatalError() }
     public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle { fatalError() }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public var timeZone: TimeZone { fatalError() }
     public static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle { fatalError() }
 }
@@ -7582,7 +7660,6 @@ public extension Decimal.FormatStyle {
     public func notation(_ notation: Decimal.FormatStyle.Configuration.Notation) -> Decimal.FormatStyle { fatalError() }
     public static var number: Decimal.FormatStyle { fatalError() }
     public func precision(_ p: Decimal.FormatStyle.Configuration.Precision) -> Decimal.FormatStyle { fatalError() }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public func rounded(rule: Decimal.FormatStyle.Configuration.RoundingRule, increment: Int?) -> Decimal.FormatStyle { fatalError() }
     public func scale(_ multiplicand: Double) -> Decimal.FormatStyle { fatalError() }
     public func sign(strategy: Decimal.FormatStyle.Configuration.SignDisplayStrategy) -> Decimal.FormatStyle { fatalError() }
@@ -7612,7 +7689,6 @@ public extension Decimal.FormatStyle.Currency {
     public func notation(_ notation: Decimal.FormatStyle.Currency.Configuration.Notation) -> Decimal.FormatStyle.Currency { fatalError() }
     public func precision(_ p: Decimal.FormatStyle.Currency.Configuration.Precision) -> Decimal.FormatStyle.Currency { fatalError() }
     public func presentation(_ p: Decimal.FormatStyle.Currency.Configuration.Presentation) -> Decimal.FormatStyle.Currency { fatalError() }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public func rounded(rule: Decimal.FormatStyle.Currency.Configuration.RoundingRule, increment: Int?) -> Decimal.FormatStyle.Currency { fatalError() }
     public func scale(_ multiplicand: Double) -> Decimal.FormatStyle.Currency { fatalError() }
     public func sign(strategy: Decimal.FormatStyle.Currency.Configuration.SignDisplayStrategy) -> Decimal.FormatStyle.Currency { fatalError() }
@@ -7632,7 +7708,6 @@ public extension Decimal.FormatStyle.Percent {
     public func notation(_ notation: Decimal.FormatStyle.Percent.Configuration.Notation) -> Decimal.FormatStyle.Percent { fatalError() }
     public static var percent: Decimal.FormatStyle.Percent { fatalError() }
     public func precision(_ p: Decimal.FormatStyle.Percent.Configuration.Precision) -> Decimal.FormatStyle.Percent { fatalError() }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public func rounded(rule: Decimal.FormatStyle.Percent.Configuration.RoundingRule, increment: Int?) -> Decimal.FormatStyle.Percent { fatalError() }
     public func scale(_ multiplicand: Double) -> Decimal.FormatStyle.Percent { fatalError() }
     public func sign(strategy: Decimal.FormatStyle.Percent.Configuration.SignDisplayStrategy) -> Decimal.FormatStyle.Percent { fatalError() }
@@ -7927,12 +8002,54 @@ public extension FileWrapper.WritingOptions {
     public static var withNameUpdating: FileWrapper.WritingOptions { fatalError() }
 }
 
+public extension FloatingPointFormatStyle {
+    public static func localizedDouble(locale: Locale) -> Self { fatalError() }
+    public static var number: FloatingPointFormatStyle { fatalError() }
+}
+
+public extension FloatingPointFormatStyle.Attributed {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
+
+public extension FloatingPointFormatStyle.Currency {
+    public var currencyCode: String { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(code: String, locale: Locale) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var locale: Locale { fatalError() }
+}
+
+public extension FloatingPointFormatStyle.Percent {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(locale: Locale) { fatalError() }
+    public var locale: Locale { fatalError() }
+    public static func localizedDoublePercentage(locale: Locale) -> Self { fatalError() }
+    public static var percent: FloatingPointFormatStyle.Percent { fatalError() }
+}
+
 public extension FloatingPointParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var formatStyle: Format { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var lenient: Bool { fatalError() }
     public func parse(_ value: String) throws -> Format.FormatInput { fatalError() }
+}
+
+public extension FormatStyle {
+    public static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
+    public static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self { fatalError() }
+    public static var dateTime: Date.FormatStyle { fatalError() }
+    public static var interval: Date.IntervalFormatStyle { fatalError() }
+    public static var iso8601: Date.ISO8601FormatStyle { fatalError() }
+    public static func name(style: PersonNameComponents.FormatStyle.Style) -> Self { fatalError() }
+    public static var number: FloatingPointFormatStyle { fatalError() }
+    public static var percent: FloatingPointFormatStyle.Percent { fatalError() }
+    public static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self { fatalError() }
+    public static var timeDuration: Date.ComponentsFormatStyle { fatalError() }
+    public static var url: URL.FormatStyle { fatalError() }
+    public static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle { fatalError() }
 }
 
 public extension FormatStyleCapitalizationContext {
@@ -8071,6 +8188,34 @@ public extension InputStream {
     public convenience init?(fileAtPath path: String) { fatalError() }
     public convenience init?(url: URL) { fatalError() }
     public func read(_ buffer: UnsafeMutablePointer<UInt8>, maxLength len: Int) -> Int { fatalError() }
+}
+
+public extension IntegerFormatStyle {
+    public static func localizedInteger(locale: Locale) -> Self { fatalError() }
+    public static var number: IntegerFormatStyle { fatalError() }
+}
+
+public extension IntegerFormatStyle.Attributed {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
+
+public extension IntegerFormatStyle.Currency {
+    public var currencyCode: String { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(code: String, locale: Locale) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var locale: Locale { fatalError() }
+    public static func localizedIntegerCurrency(code: Locale.Currency, locale: Locale) -> Self { fatalError() }
+}
+
+public extension IntegerFormatStyle.Percent {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(locale: Locale) { fatalError() }
+    public var locale: Locale { fatalError() }
+    public static func localizedIntegerPercentage(locale: Locale) -> Self { fatalError() }
+    public static var percent: IntegerFormatStyle.Percent { fatalError() }
 }
 
 public extension IntegerParseStrategy {
@@ -12383,7 +12528,6 @@ public extension URL.ParseStrategy {
     public func path(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
     public func port(_ strategy: URL.ParseStrategy.ComponentParseStrategy<Int>) -> URL.ParseStrategy { fatalError() }
     public func query(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
-    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
     public func scheme(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
     public static var url: URL.ParseStrategy { fatalError() }
     public static func url(scheme: URL.ParseStrategy.ComponentParseStrategy<String>, user: URL.ParseStrategy.ComponentParseStrategy<String>, password: URL.ParseStrategy.ComponentParseStrategy<String>, host: URL.ParseStrategy.ComponentParseStrategy<String>, port: URL.ParseStrategy.ComponentParseStrategy<Int>, path: URL.ParseStrategy.ComponentParseStrategy<String>, query: URL.ParseStrategy.ComponentParseStrategy<String>, fragment: URL.ParseStrategy.ComponentParseStrategy<String>) -> Self { fatalError() }
