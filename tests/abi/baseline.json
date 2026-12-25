@@ -169948,6 +169948,24 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation10ExpressionV8variableAA20PredicateExpressionsO8VariableVy_xGxQp_tvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var variable: (repeat PredicateExpressions.Variable<each Input>) { get }",
+   "title": [
+    "Expression",
+    "variable"
+   ]
+  },
+  "s:10Foundation10ExpressionVyACyxxQp_QPq_GAA017StandardPredicateB0_pq_6OutputAA0dB0PRts_XPAA0D11ExpressionsO8VariableVy_xGxQpXEcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ builder: (repeat PredicateExpressions.Variable<each Input>) -> any StandardPredicateExpression<Output>)",
+   "title": [
+    "Expression",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation10FileHandleC011readToEndOfB21InBackgroundAndNotify8forModesySayAA7RunLoopC4ModeVGSg_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -213406,6 +213424,33 @@
     "PredicateBindings"
    ]
   },
+  "s:10Foundation17PredicateBindingsV7binding_2toAcA0B11ExpressionsO8VariableVy_xG_xtlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func binding<T>(_ variable: PredicateExpressions.Variable<T>, to value: T) -> PredicateBindings",
+   "title": [
+    "PredicateBindings",
+    "binding(_:to:)"
+   ]
+  },
+  "s:10Foundation17PredicateBindingsVyAcA0B11ExpressionsO8VariableVy_xG_xtxQpcRvzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<each T>(_ value: repeat (PredicateExpressions.Variable<each T>, each T))",
+   "title": [
+    "PredicateBindings",
+    "init(_:)"
+   ]
+  },
+  "s:10Foundation17PredicateBindingsVyxSgAA0B11ExpressionsO8VariableVy_xGcluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(variable: PredicateExpressions.Variable<T>) -> T? { get set }",
+   "title": [
+    "PredicateBindings",
+    "subscript(_:)"
+   ]
+  },
   "s:10Foundation17ProgressReportingP": {
    "access": "public",
    "kind": "swift.protocol",
@@ -226222,6 +226267,1841 @@
    "title": [
     "PersonNameComponents",
     "init(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum PredicateExpressions",
+   "title": [
+    "PredicateExpressions"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CollectionContainsCollection<Base, Other>",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V4basexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var base: Base { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "base"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V5otherq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var other: Other { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "other"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B5RegexV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct PredicateRegex",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B5RegexV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = AnyRegexOutput",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex",
+    "RegexOutput"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B5RegexV20stringRepresentationSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stringRepresentation: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex",
+    "stringRepresentation"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B5RegexV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B5RegexV5regex17_StringProcessing0D0VyAG03AnyD6OutputVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<AnyRegexOutput> { get }",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex",
+    "regex"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct PredicateEvaluate<Condition, each Input>",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV4fromAEy_xq_q_Qp_QPGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV9predicatexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var predicate: Condition { get }",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "predicate"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Arithmetic<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV2opAC0D8OperatorOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var op: PredicateExpressions.ArithmeticOperator { get }",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "op"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Comparison<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "Comparison"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV2opAC0D8OperatorOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var op: PredicateExpressions.ComparisonOperator { get }",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "op"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10NilLiteralV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NilLiteral<Wrapped>",
+   "title": [
+    "PredicateExpressions",
+    "NilLiteral"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10NilLiteralV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "NilLiteral",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct UnaryMinus<Wrapped>",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusV7wrappedxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: Wrapped { get }",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus",
+    "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10VariableIDV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct VariableID",
+   "title": [
+    "PredicateExpressions",
+    "VariableID"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10VariableIDV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: PredicateExpressions.VariableID, rhs: PredicateExpressions.VariableID) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "VariableID",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10VariableIDV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "VariableID",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10VariableIDV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "PredicateExpressions",
+    "VariableID",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ClosedRange<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV5lowerxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lower: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "lower"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV5upperq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var upper: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "upper"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Conditional<Test, If, Else>",
+   "title": [
+    "PredicateExpressions",
+    "Conditional"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV10trueBranchq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var trueBranch: If { get }",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "trueBranch"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV11falseBranchq0_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var falseBranch: Else { get }",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "falseBranch"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV4fromAEy_xq_q0_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV4testxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var test: Test { get }",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "test"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Conjunction<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Disjunction<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct IntDivision<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NilCoalesce<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ForcedUnwrap<Inner, Wrapped>",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV5innerxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var inner: Inner { get }",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap",
+    "inner"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct IntRemainder<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct FloatDivision<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ConditionalCast<Input, Desired>",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastV5inputxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var input: Input { get }",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast",
+    "input"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct OptionalFlatMap<LHS, Wrapped, RHS, Result>",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV4fromAEy_xq_q0_q1_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV7wrappedxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV8variableAC8VariableVy_q_Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var variable: PredicateExpressions.Variable<Wrapped> { get }",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "variable"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV9transformq0_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var transform: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "transform"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SequenceMaximum<Elements>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV8elementsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var elements: Elements { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum",
+    "elements"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SequenceMinimum<Elements>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV8elementsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var elements: Elements { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum",
+    "elements"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SequenceContains<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV7elementq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var element: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "element"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV8sequencexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sequence: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "sequence"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum ArithmeticOperator",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO3addyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case add",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "add"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO8multiplyyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case multiply",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "multiply"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO8subtractyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case subtract",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "subtract"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum ComparisonOperator",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO11greaterThanyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case greaterThan",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "greaterThan"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO15lessThanOrEqualyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case lessThanOrEqual",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "lessThanOrEqual"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO18greaterThanOrEqualyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case greaterThanOrEqual",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "greaterThanOrEqual"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO8lessThanyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case lessThan",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "lessThan"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ExpressionEvaluate<Transformation, each Input, Output>",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV10expressionxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var expression: Transformation { get }",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate",
+    "expression"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV4fromAEy_xq_q_Qp_QPq0_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SequenceAllSatisfy<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV4testq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var test: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "test"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV8sequencexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sequence: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "sequence"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SequenceStartsWith<Base, Prefix>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV4basexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var base: Base { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith",
+    "base"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV6prefixq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var prefix: Prefix { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith",
+    "prefix"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO19StringContainsRegexV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct StringContainsRegex<Subject, Regex>",
+   "title": [
+    "PredicateExpressions",
+    "StringContainsRegex"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO19StringContainsRegexV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringContainsRegex",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO19StringContainsRegexV5regexq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringContainsRegex",
+    "regex"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SequenceContainsWhere<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV4testq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var test: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "test"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV8sequencexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sequence: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "sequence"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct DictionaryKeySubscript<Wrapped, Key, Value>",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV3keyq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var key: Key { get }",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "key"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV4fromAEy_xq_q0_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV7wrappedxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: Wrapped { get }",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct StringLocalizedCompare<Root, Other>",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV4rootxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var root: Root { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "root"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV5otherq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var other: Other { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "other"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct RangeExpressionContains<RangeExpression, Element>",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV5rangexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var range: RangeExpression { get }",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "range"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV7elementq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var element: Element { get }",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "element"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CollectionIndexSubscript<Wrapped, Index>",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV5indexq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var index: Index { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "index"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV7wrappedxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: Wrapped { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CollectionRangeSubscript<Wrapped, Range>",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV5rangeq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var range: Range { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "range"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV7wrappedxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: Wrapped { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct StringCaseInsensitiveCompare<Root, Other>",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV4rootxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var root: Root { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "root"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV5otherq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var other: Other { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "other"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct StringLocalizedStandardContains<Root, Other>",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV4rootxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var root: Root { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "root"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV5otherq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var other: Other { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "other"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default>",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV3keyq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var key: Key { get }",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "key"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV4fromAEy_xq_q0_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV7defaultq0_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var `default`: Default { get }",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "default"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV7wrappedxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: Wrapped { get }",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5EqualV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Equal<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "Equal"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5EqualV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5EqualV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5EqualV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5RangeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Range<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "Range"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5RangeV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5RangeV5lowerxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lower: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "lower"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5RangeV5upperq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var upper: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "upper"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5ValueV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Value<Output>",
+   "title": [
+    "PredicateExpressions",
+    "Value"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5ValueV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Value",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5ValueV5valuexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: Output { get }",
+   "title": [
+    "PredicateExpressions",
+    "Value",
+    "value"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Filter<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "Filter"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV6filterq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var filter: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "filter"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV8sequencexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sequence: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "sequence"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct KeyPath<Root, Output>",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CommonKeyPathKind",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO15collectionCountyAGy_xq__GAImr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case collectionCount",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
+    "collectionCount"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO15collectionFirstyAGy_xq__GAImr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case collectionFirst",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
+    "collectionFirst"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO17collectionIsEmptyyAGy_xq__GAImr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case collectionIsEmpty",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
+    "collectionIsEmpty"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO27bidirectionalCollectionLastyAGy_xq__GAImr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bidirectionalCollectionLast",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
+    "bidirectionalCollectionLast"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV4kindAE06CommondE4KindOy_xq__GSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var kind: PredicateExpressions.KeyPath<Root, Output>.CommonKeyPathKind? { get }",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "kind"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV4rootxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var root: Root { get }",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "root"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NegationV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Negation<Wrapped>",
+   "title": [
+    "PredicateExpressions",
+    "Negation"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NegationV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Negation",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NegationV7wrappedxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrapped: Wrapped { get }",
+   "title": [
+    "PredicateExpressions",
+    "Negation",
+    "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct NotEqual<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV3lhsxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lhs: LHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "lhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV3rhsq_vp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rhs: RHS { get }",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "rhs"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8VariableV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Variable<Output>",
+   "title": [
+    "PredicateExpressions",
+    "Variable"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8VariableV3keyAC0D2IDVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var key: PredicateExpressions.VariableID { get }",
+   "title": [
+    "PredicateExpressions",
+    "Variable",
+    "key"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8VariableV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Variable",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9ForceCastV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ForceCast<Input, Desired>",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9ForceCastV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9ForceCastV5inputxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var input: Input { get }",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast",
+    "input"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9TypeCheckV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct TypeCheck<Input, Desired>",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9TypeCheckV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9TypeCheckV5inputxvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var input: Input { get }",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck",
+    "input"
    ]
   },
   "s:10Foundation20ReferenceConvertibleP": {
@@ -278023,6 +279903,24 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation9PredicateV8variableAA0B11ExpressionsO8VariableVy_xGxQp_tvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var variable: (repeat PredicateExpressions.Variable<each Input>) { get }",
+   "title": [
+    "Predicate",
+    "variable"
+   ]
+  },
+  "s:10Foundation9PredicateVyACyxxQp_QPGAA08StandardB10Expression_pSb6OutputAA0bD0PRts_XPAA0B11ExpressionsO8VariableVy_xGxQpXEcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ builder: (repeat PredicateExpressions.Variable<each Input>) -> any StandardPredicateExpression<Bool>)",
+   "title": [
+    "Predicate",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation9Publisheda": {
    "access": "public",
    "kind": "swift.typealias",
@@ -285277,6 +287175,47 @@
    "title": [
     "PersonNameComponents",
     "AttributedStyle",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation20PredicateExpressionsO10VariableIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "VariableID",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation20PredicateExpressionsO18ComparisonOperatorO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
     "!=(_:_:)"
    ]
   },

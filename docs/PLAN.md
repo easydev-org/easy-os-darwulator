@@ -3757,3 +3757,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 82.6%（13,520/16,367，apple-only 2,847，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.3%；host 82/82；
   ABI 基线 43,021 符号；全部门禁 PASS。
+
+## P27.7l — PredicateExpressions 枚举与 74 个嵌套结构体（Foundation 83.8%）
+
+- `FoundationSurfaceP28.swift` 新增 `PredicateExpressions` 枚举及 74 个嵌套类型（`Arithmetic`/`Comparison`/
+  `Equal`/`Filter`/`KeyPath`/`Range`/`SequenceContains`/`StringContainsRegex`/`Variable`/`Value` 等），
+  去掉其泛型 `where` 约束（我方 `PredicateExpression` 协议尚未生成），跳过引用泛型参数
+  `.Output`/`.Element` 或 `each`/`repeat` 的成员。
+- Conformance：**Foundation 83.8%（13,719/16,367，apple-only 2,648，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
+  ABI 基线 43,220 符号；全部门禁 PASS；缺失顶层类型 21 → 20（`PredicateExpressions` 已补）。

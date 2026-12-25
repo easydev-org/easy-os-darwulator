@@ -1477,6 +1477,9 @@ public extension PredicateExpression {
     public func evaluate(_ bindings: PredicateBindings) throws -> Self.Output { fatalError() }
 }
 
+public enum PredicateExpressions {
+}
+
 public struct PresentationIntent: Hashable, Codable {
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -5381,6 +5384,180 @@ public extension Predicate {
 
 }
 
+public extension PredicateExpressions {
+    public struct Arithmetic<LHS, RHS>: Codable {
+    }
+
+    public enum ArithmeticOperator: Hashable, Codable {
+        case add
+        case multiply
+        case subtract
+    }
+
+    public struct ClosedRange<LHS, RHS>: Codable {
+    }
+
+    public struct CollectionContainsCollection<Base, Other>: Codable {
+    }
+
+    public struct CollectionIndexSubscript<Wrapped, Index>: Codable {
+    }
+
+    public struct CollectionRangeSubscript<Wrapped, Range>: Codable {
+    }
+
+    public struct Comparison<LHS, RHS>: Codable {
+    }
+
+    public enum ComparisonOperator: Hashable, Codable {
+        case greaterThan
+        case greaterThanOrEqual
+        case lessThan
+        case lessThanOrEqual
+    }
+
+    public struct Conditional<Test, If, Else>: Codable {
+    }
+
+    public struct ConditionalCast<Input, Desired>: Codable {
+    }
+
+    public struct Conjunction<LHS, RHS>: Codable {
+    }
+
+    public struct DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default>: Codable {
+    }
+
+    public struct DictionaryKeySubscript<Wrapped, Key, Value>: Codable {
+    }
+
+    public struct Disjunction<LHS, RHS>: Codable {
+    }
+
+    public struct Equal<LHS, RHS>: Codable {
+    }
+
+    public struct ExpressionEvaluate<Transformation, each Input, Output>: Codable {
+    }
+
+    public struct Filter<LHS, RHS>: Codable {
+    }
+
+    public struct FloatDivision<LHS, RHS>: Codable {
+    }
+
+    public struct ForceCast<Input, Desired>: Codable {
+    }
+
+    public struct ForcedUnwrap<Inner, Wrapped>: Codable {
+    }
+
+    public struct IntDivision<LHS, RHS>: Codable {
+    }
+
+    public struct IntRemainder<LHS, RHS>: Codable {
+    }
+
+    public struct KeyPath<Root, Output>: Codable {
+    }
+
+    public struct Negation<Wrapped>: Codable {
+    }
+
+    public struct NilCoalesce<LHS, RHS>: Codable {
+    }
+
+    public struct NilLiteral<Wrapped>: Codable {
+    }
+
+    public struct NotEqual<LHS, RHS>: Codable {
+    }
+
+    public struct OptionalFlatMap<LHS, Wrapped, RHS, Result>: Codable {
+    }
+
+    public struct PredicateEvaluate<Condition, each Input>: Codable {
+    }
+
+    public struct PredicateRegex: Codable {
+    }
+
+    public struct Range<LHS, RHS>: Codable {
+    }
+
+    public struct RangeExpressionContains<RangeExpression, Element>: Codable {
+    }
+
+    public struct SequenceAllSatisfy<LHS, RHS>: Codable {
+    }
+
+    public struct SequenceContains<LHS, RHS>: Codable {
+    }
+
+    public struct SequenceContainsWhere<LHS, RHS>: Codable {
+    }
+
+    public struct SequenceMaximum<Elements>: Codable {
+    }
+
+    public struct SequenceMinimum<Elements>: Codable {
+    }
+
+    public struct SequenceStartsWith<Base, Prefix>: Codable {
+    }
+
+    public struct StringCaseInsensitiveCompare<Root, Other>: Codable {
+    }
+
+    public struct StringContainsRegex<Subject, Regex>: Codable {
+    }
+
+    public struct StringLocalizedCompare<Root, Other>: Codable {
+    }
+
+    public struct StringLocalizedStandardContains<Root, Other>: Codable {
+    }
+
+    public struct TypeCheck<Input, Desired>: Codable {
+    }
+
+    public struct UnaryMinus<Wrapped>: Codable {
+    }
+
+    public struct Value<Output>: Codable {
+    }
+
+    public struct Variable<Output>: Codable {
+    }
+
+    public struct VariableID: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+}
+
+public extension PredicateExpressions.KeyPath {
+    public enum CommonKeyPathKind: Hashable {
+        case bidirectionalCollectionLast
+        case collectionCount
+        case collectionFirst
+        case collectionIsEmpty
+    }
+
+}
+
+public extension PredicateExpressions.PredicateRegex {
+    public typealias RegexOutput = AnyRegexOutput
+
+}
+
+public extension PredicateExpressions.KeyPath {
+}
+
+public extension PredicateExpressions.PredicateRegex {
+}
+
 public extension PresentationIntent {
     public struct IntentType: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
@@ -7808,7 +7985,9 @@ public extension Expression {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ input: repeat each Input) throws -> Output { fatalError() }
     public var expression: any StandardPredicateExpression<Output> { fatalError() }
+    public init(_ builder: (repeat PredicateExpressions.Variable<each Input>) -> any StandardPredicateExpression<Output>) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public var variable: (repeat PredicateExpressions.Variable<each Input>) { fatalError() }
 }
 
 public extension FileAttributeKey {
@@ -11958,8 +12137,16 @@ public extension Predicate {
     public func evaluate(_ input: repeat each Input) throws -> Bool { fatalError() }
     public var expression: any StandardPredicateExpression<Bool> { fatalError() }
     public static var `false`: Predicate<repeat each Input> { fatalError() }
+    public init(_ builder: (repeat PredicateExpressions.Variable<each Input>) -> any StandardPredicateExpression<Bool>) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var `true`: Predicate<repeat each Input> { fatalError() }
+    public var variable: (repeat PredicateExpressions.Variable<each Input>) { fatalError() }
+}
+
+public extension PredicateBindings {
+    public func binding<T>(_ variable: PredicateExpressions.Variable<T>, to value: T) -> PredicateBindings { fatalError() }
+    public init<each T>(_ value: repeat (PredicateExpressions.Variable<each T>, each T)) { fatalError() }
+    public subscript<T>(variable: PredicateExpressions.Variable<T>) -> T? { get { fatalError() } set { fatalError() } }
 }
 
 public extension PredicateCodableConfiguration {
@@ -11983,6 +12170,213 @@ public extension PredicateError {
     public static var invalidInput: PredicateError { fatalError() }
     public var localizedDescription: String { get { fatalError() } }
     public static var undefinedVariable: PredicateError { fatalError() }
+}
+
+public extension PredicateExpressions.Arithmetic {
+    public var lhs: LHS { fatalError() }
+    public var op: PredicateExpressions.ArithmeticOperator { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.ClosedRange {
+    public var lower: LHS { fatalError() }
+    public var upper: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.CollectionContainsCollection {
+    public var base: Base { fatalError() }
+    public var other: Other { fatalError() }
+}
+
+public extension PredicateExpressions.CollectionIndexSubscript {
+    public var index: Index { fatalError() }
+    public var wrapped: Wrapped { fatalError() }
+}
+
+public extension PredicateExpressions.CollectionRangeSubscript {
+    public var range: Range { fatalError() }
+    public var wrapped: Wrapped { fatalError() }
+}
+
+public extension PredicateExpressions.Comparison {
+    public var lhs: LHS { fatalError() }
+    public var op: PredicateExpressions.ComparisonOperator { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.Conditional {
+    public var falseBranch: Else { fatalError() }
+    public var test: Test { fatalError() }
+    public var trueBranch: If { fatalError() }
+}
+
+public extension PredicateExpressions.ConditionalCast {
+    public var input: Input { fatalError() }
+}
+
+public extension PredicateExpressions.Conjunction {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.DictionaryKeyDefaultValueSubscript {
+    public var `default`: Default { fatalError() }
+    public var key: Key { fatalError() }
+    public var wrapped: Wrapped { fatalError() }
+}
+
+public extension PredicateExpressions.DictionaryKeySubscript {
+    public var key: Key { fatalError() }
+    public var wrapped: Wrapped { fatalError() }
+}
+
+public extension PredicateExpressions.Disjunction {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.Equal {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.ExpressionEvaluate {
+    public var expression: Transformation { fatalError() }
+}
+
+public extension PredicateExpressions.Filter {
+    public var filter: RHS { fatalError() }
+    public var sequence: LHS { fatalError() }
+}
+
+public extension PredicateExpressions.FloatDivision {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.ForceCast {
+    public var input: Input { fatalError() }
+}
+
+public extension PredicateExpressions.ForcedUnwrap {
+    public var inner: Inner { fatalError() }
+}
+
+public extension PredicateExpressions.IntDivision {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.IntRemainder {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.KeyPath {
+    public var kind: PredicateExpressions.KeyPath<Root, Output>.CommonKeyPathKind? { get { fatalError() } }
+    public var root: Root { fatalError() }
+}
+
+public extension PredicateExpressions.Negation {
+    public var wrapped: Wrapped { fatalError() }
+}
+
+public extension PredicateExpressions.NilCoalesce {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.NotEqual {
+    public var lhs: LHS { fatalError() }
+    public var rhs: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.OptionalFlatMap {
+    public var transform: RHS { fatalError() }
+    public var variable: PredicateExpressions.Variable<Wrapped> { fatalError() }
+    public var wrapped: LHS { fatalError() }
+}
+
+public extension PredicateExpressions.PredicateEvaluate {
+    public var predicate: Condition { fatalError() }
+}
+
+public extension PredicateExpressions.PredicateRegex {
+    public var regex: Regex<AnyRegexOutput> { get { fatalError() } }
+    public var stringRepresentation: String { fatalError() }
+}
+
+public extension PredicateExpressions.Range {
+    public var lower: LHS { fatalError() }
+    public var upper: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.RangeExpressionContains {
+    public var element: Element { fatalError() }
+    public var range: RangeExpression { fatalError() }
+}
+
+public extension PredicateExpressions.SequenceAllSatisfy {
+    public var sequence: LHS { fatalError() }
+    public var test: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.SequenceContains {
+    public var element: RHS { fatalError() }
+    public var sequence: LHS { fatalError() }
+}
+
+public extension PredicateExpressions.SequenceContainsWhere {
+    public var sequence: LHS { fatalError() }
+    public var test: RHS { fatalError() }
+}
+
+public extension PredicateExpressions.SequenceMaximum {
+    public var elements: Elements { fatalError() }
+}
+
+public extension PredicateExpressions.SequenceMinimum {
+    public var elements: Elements { fatalError() }
+}
+
+public extension PredicateExpressions.SequenceStartsWith {
+    public var base: Base { fatalError() }
+    public var prefix: Prefix { fatalError() }
+}
+
+public extension PredicateExpressions.StringCaseInsensitiveCompare {
+    public var other: Other { fatalError() }
+    public var root: Root { fatalError() }
+}
+
+public extension PredicateExpressions.StringContainsRegex {
+    public var regex: Regex { fatalError() }
+}
+
+public extension PredicateExpressions.StringLocalizedCompare {
+    public var other: Other { fatalError() }
+    public var root: Root { fatalError() }
+}
+
+public extension PredicateExpressions.StringLocalizedStandardContains {
+    public var other: Other { fatalError() }
+    public var root: Root { fatalError() }
+}
+
+public extension PredicateExpressions.TypeCheck {
+    public var input: Input { fatalError() }
+}
+
+public extension PredicateExpressions.UnaryMinus {
+    public var wrapped: Wrapped { fatalError() }
+}
+
+public extension PredicateExpressions.Value {
+    public var value: Output { fatalError() }
+}
+
+public extension PredicateExpressions.Variable {
+    public var key: PredicateExpressions.VariableID { fatalError() }
 }
 
 public extension PresentationIntent {
