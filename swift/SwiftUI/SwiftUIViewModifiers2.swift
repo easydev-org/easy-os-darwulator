@@ -125,8 +125,8 @@ extension View {
     @_disfavoredOverload public func indexViewStyle(_ style: IndexViewStyle) -> some View { return _ModifiedView(self, _Mod(name: "indexViewStyle")) }
     @_disfavoredOverload public func copyable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "copyable")) }
     @_disfavoredOverload public func cuttable<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "cuttable")) }
-    @_disfavoredOverload public func draggable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "draggable")) }
-    @_disfavoredOverload public func dropDestination<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T], CGPoint) -> Bool, isTargeted: @escaping (Bool) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "dropDestination")) }
+    @_disfavoredOverload public func draggable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "draggable", args: ["type": "\(T.self)"])) }
+    @_disfavoredOverload public func dropDestination<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T], CGPoint) -> Bool, isTargeted: @escaping (Bool) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "dropDestination", args: ["type": "\(T.self)"])) }
     @_disfavoredOverload public func itemProvider(_ action: (() -> NSItemProvider?)?) -> some View { return _ModifiedView(self, _Mod(name: "itemProvider")) }
     @_disfavoredOverload public func onCopyCommand(perform payloadAction: @escaping () -> [NSItemProvider]) -> some View { return _ModifiedView(self, _Mod(name: "onCopyCommand")) }
     @_disfavoredOverload public func onCutCommand(perform payloadAction: @escaping () -> [NSItemProvider]) -> some View { return _ModifiedView(self, _Mod(name: "onCutCommand")) }
@@ -290,13 +290,13 @@ extension ModifiedContent where Modifier == AccessibilityAttachmentModifier {
 // P27.3h: final View modifiers (focus/keyboard/scroll geometry/preferences).
 extension View {
     @_disfavoredOverload public func anchorPreference<A, K: PreferenceKey>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (Anchor<A>) -> K.Value) -> some View {
-        return _ModifiedView(self, _Mod(name: "anchorPreference"))
+        return _ModifiedView(self, _Mod(name: "anchorPreference", args: ["key": "\(K.self)"]))
     }
     @_disfavoredOverload public func transformAnchorPreference<A, K: PreferenceKey>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (inout K.Value, Anchor<A>) -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "transformAnchorPreference"))
     }
     @_disfavoredOverload public func transformPreference<K: PreferenceKey>(_ key: K.Type = K.self, _ callback: @escaping (inout K.Value) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "transformPreference"))
+        return _ModifiedView(self, _Mod(name: "transformPreference", args: ["key": "\(K.self)"]))
     }
     @_disfavoredOverload public func layoutValue<K: LayoutValueKey>(key: K.Type, value: K.Value) -> some View {
         return _ModifiedView(self, _Mod(name: "layoutValue"))

@@ -452,6 +452,7 @@ extension View {
     public func dynamicTypeSize(_ size: CGFloat) -> some View {
         return _ModifiedView(self, _Mod(name: "dynamicTypeSize", args: ["size": "\(size)"]))
     }
+    public func redacted(reason: RedactionReasons) -> some View { return _ModifiedView(self, _Mod(name: "redacted", args: ["reason": reason.rawValue == 0 ? "0" : "1"])) }
     public func redacted(reason: Int) -> some View { return _ModifiedView(self, _Mod(name: "redacted", args: ["reason": "\(reason)"])) }
     public func privacySensitive(_ sensitive: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "privacySensitive", args: ["s": sensitive ? "1" : "0"])) }
     public func inspector<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: () -> Content) -> some View {

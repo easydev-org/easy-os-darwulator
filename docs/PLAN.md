@@ -3409,3 +3409,35 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   客户端数 14 → 15，全部 100%。
 - 门禁：host 76/76、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，
   SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,601 符号（SwiftUI 8,471）。
+
+
+## P27.3z+24 — 第二批透传修饰符真实行为、p273d E2E、swiftui_modifiers_extra 客户端 100%
+
+- 渲染器 `SwiftUI.swift` / `SwiftUIViewModifiers*.swift` / `SwiftUIViewOverloadsP27.swift` / `SwiftUIMembers3P27.swift`：
+  - `scrollTransition`：调用 transition 闭包（identity phase）并记录 `scrollTransitions`（含 axis）；
+  - `alignmentGuide`：用 `ViewDimensions` 调用 computeValue 闭包，记录 `alignmentGuides`（`h:leading=<v>`）并写入节点 props；
+  - `tag` / `id`：记录 `tagValues` / `elementIDs` 并写入节点 props（供 Picker/Tab 选择）；
+  - `draggable` / `dropDestination`：记录 `dragPayloads` / `dropDestinations`（类型名）；
+  - `fullScreenCover`：真实呈现全屏覆盖（白底 + 绘制 builder 内容）并记录 `fullScreenCovers`，文本进入 `stats.texts`；
+  - `transformEnvironment`：调用闭包修改环境；`transformPreference`/`anchorPreference` 记录 `envTransforms`；
+  - `labelsHidden`/`labelsVisibility`：写入 `env.labelsHidden`，`Toggle` 与 `Label` 真实隐藏标签（`labelsHiddenCount`）；
+  - `monospaced`：记录 `monospacedCount`；`imageScale`：记录 `imageScales`；
+  - `unredacted`：清除 `env.redacted`/`privacySensitive`，被 redacted 的文本恢复真实绘制；
+  - `accentColor`/`tint`：写入 `env.accent`，`Toggle` 开启态使用该颜色（`accentColors`）；
+  - `containerShape`：记录 `containerShapes`；`containerValue`/`layoutValue` 写入节点 props；
+  - `onChange`（两种重载）：首次出现/`initial` 时调用闭包并记录 `onChangeCalls`；`onDisappear` 记录 `disappearCount`。
+  - `_Mod` 新增 `alignmentGuideClosure`/`scrollTransitionClosure`/`transformEnvClosure`/`onChangeAction`/`onChangeInitial`/`fullScreenBuilder`；
+    `_Env` 新增 `labelsHidden`/`accent`；`_RenderStats` 新增 15 个可观测字段。
+- Apple ABI 形状补齐：`View.containerShape<T: InsettableShape>(_:)`、`View.redacted(reason: RedactionReasons)`（保留 `Int` 重载）、
+  `PreferenceKey._includesRemovedValues/_isReadableByHost`；新增辅助类型 `_ContainerShapeModifier`、`_AlignmentWritingModifier`、
+  `_PreferenceTransformModifier`、`_ValueActionModifier`、`IDView`、`_LayoutTrait`（均带 ViewModifier/View 一致性与渲染节点）。
+- 新增真实行为 E2E `tests/ui/p273d.swift` + `tests/ui/run_p273d.sh`（接入 `tests/run_all.sh`，总数 76 → 77）：
+  覆盖 scrollTransition、alignmentGuide、tag/id、draggable/dropDestination、fullScreenCover（含覆盖内容文本）、
+  transformEnvironment、labelsHidden（Toggle 标签隐藏）、monospaced、imageScale、unredacted、accent/tint、
+  containerShape、onChange、onDisappear 的统计与渲染断言。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_modifiers_extra.swift`（204 个未定义符号，**100.0%** 解析）：
+  覆盖上述修饰符及 transformPreference、labelsVisibility、redacted/privacySensitive、blendMode、clipShape、mask、
+  textFieldStyle、labelStyle、controlSize、badge、scrollDisabled、scrollIndicators、scrollClipDisabled 等组合。
+  客户端数 15 → 16，全部 100%。
+- 门禁：host 77/77、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，
+  SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,601 符号。

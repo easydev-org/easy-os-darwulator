@@ -231,6 +231,14 @@ public struct _Mod {
     public var strikethroughOn: Bool = false
     public var strikethroughColor: Color? = nil
     public var helpText: String = ""
+    // P27.3z+24: remaining pass-through modifier state
+    public var alignmentGuideClosure: ((ViewDimensions) -> CGFloat)? = nil
+    public var scrollTransitionClosure: ((ScrollTransitionPhase) -> Void)? = nil
+    public var transformEnvClosure: ((inout EnvironmentValues) -> Void)? = nil
+    public var onChangeAction: (() -> Void)? = nil
+    public var onChangeInitial: Bool = false
+    public var fullScreenBuilder: (() -> _VNode)? = nil
+    public var shapeValue2: Any? = nil
 }
 
 // A concrete render node produced from a View.
@@ -1369,6 +1377,8 @@ public protocol PreferenceKey {
     associatedtype Value
     static var defaultValue: Value { get }
     static func reduce(value: inout Value, nextValue: () -> Value)
+    static var _includesRemovedValues: Bool { get }
+    static var _isReadableByHost: Bool { get }
 }
 
 
@@ -2926,10 +2936,12 @@ public struct HStackLayout: Layout {
 
 extension View {
     public func alignmentGuide(_ g: HorizontalAlignment, computeValue: @escaping (ViewDimensions) -> CGFloat) -> some View {
-        return _ModifiedView(self, _Mod(name: "alignmentGuide", args: ["guide": g.raw]))
+        var m = _Mod(name: "alignmentGuide", args: ["guide": g.raw, "axis": "h"]); m.alignmentGuideClosure = computeValue
+        return _ModifiedView(self, m)
     }
     public func alignmentGuide(_ g: VerticalAlignment, computeValue: @escaping (ViewDimensions) -> CGFloat) -> some View {
-        return _ModifiedView(self, _Mod(name: "alignmentGuide", args: ["guide": g.raw]))
+        var m = _Mod(name: "alignmentGuide", args: ["guide": g.raw, "axis": "v"]); m.alignmentGuideClosure = computeValue
+        return _ModifiedView(self, m)
     }
 }
 public struct ViewDimensions: Equatable {
@@ -3960,7 +3972,9 @@ extension View {
         return _ModifiedView(self, _Mod(name: "onDisappear", action: action))
     }
     public func onChange<V: Equatable>(of value: V, perform action: @escaping (V) -> Void) -> some View {
-        return self
+        var m = _Mod(name: "onChange", args: ["value": "\(value)"])
+        m.onChangeAction = { action(value) }
+        return _ModifiedView(self, m)
     }
     public func animation(_ animation: Animation?) -> some View {
         return _ModifiedView(self, _Mod(name: "animation", args: ["label": animation?.label ?? "none"], anim: animation))
@@ -4311,6 +4325,21 @@ public struct _RenderStats {
     public var strikethroughs = 0
     public var helpTexts: [String] = []
     public var symbolEffects: [String] = []
+    public var alignmentGuides: [String] = []
+    public var scrollTransitions: [String] = []
+    public var tagValues: [String] = []
+    public var elementIDs: [String] = []
+    public var dragPayloads: [String] = []
+    public var dropDestinations: [String] = []
+    public var fullScreenCovers = 0
+    public var envTransforms: [String] = []
+    public var onChangeCalls = 0
+    public var disappearCount = 0
+    public var labelsHiddenCount = 0
+    public var monospacedCount = 0
+    public var imageScales: [String] = []
+    public var containerShapes = 0
+    public var accentColors: [String] = []
 }
 
 struct _Env {
@@ -4342,6 +4371,8 @@ struct _Env {
     var textScale: CGFloat = 1
     var strikethrough: Bool = false
     var strikethroughColor: Color? = nil
+    var labelsHidden: Bool = false
+    var accent: Color? = nil
 }
 
 func _swDouble(_ s: String, _ def: Double = 0) -> Double {
@@ -4929,7 +4960,7 @@ public final class _SwiftUIRenderer {
                 return _measure(kc(child), proposed: proposed, env: env)
             }
             return _measure(child, proposed: proposed, env: env)
-        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "underline", "layoutPriority", "rowInsets", "rowSeparator", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
+        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "navTitle", "zIndex", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "underline", "layoutPriority", "rowInsets", "rowSeparator", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
             return _measure(child, proposed: proposed, env: cenv)
         case "aspectRatio":
             let aspect: CGFloat? = m.args["r"] == "nil" ? nil : CGFloat(_swDouble(m.args["r"] ?? "nil"))
@@ -4983,6 +5014,11 @@ public final class _SwiftUIRenderer {
             cenv3.fontSize *= sc
             return _measure(child, proposed: proposed, env: cenv3)
         case "symbolEffectsRemoved":
+            return _measure(child, proposed: proposed, env: env)
+        case "alignmentGuide", "tag", "id", "dropDestination",
+             "anchorPreference",
+             "unredacted",
+             "onChange", "onDisappear", "scrollTransition", "accent", "layoutValue":
             return _measure(child, proposed: proposed, env: env)
         case "background.view", "overlay.view":
             let cs = _measure(child, proposed: proposed, env: env)
@@ -5486,7 +5522,7 @@ public final class _SwiftUIRenderer {
             }
             return
         case "Toggle":
-            let label = n.children.first
+            let label = env.labelsHidden ? nil : n.children.first
             var lw: CGFloat = 0
             if let l = label {
                 let ls = _measure(l, proposed: CGSize(width: -1, height: -1), env: env)
@@ -5497,7 +5533,8 @@ public final class _SwiftUIRenderer {
             }
             let on = n.props["isOn"] == "1"
             let sr = CGRect(x: rect.maxX - 40, y: rect.minY + (rect.height - 24) / 2, width: 40, height: 24)
-            ctx.setFillColor((on ? NSColor.systemGreen : NSColor.lightGray).cgColorValue)
+            let onColor = env.accent?._cg ?? NSColor.systemGreen.cgColorValue
+            ctx.setFillColor((on ? onColor : NSColor.lightGray.cgColorValue))
             ctx.fillRoundedRect(sr, cornerRadius: 12)
             ctx.setFillColor(NSColor.white.cgColorValue)
             let d: CGFloat = 20
@@ -5548,6 +5585,7 @@ public final class _SwiftUIRenderer {
             ctx.drawText(label, at: CGPoint(x: rect.minX + 6, y: rect.minY + (rect.height - env.fontSize * 1.3) / 2), fontSize: env.fontSize, color: env.foreground._cg)
             return
         case "Label":
+            if env.labelsHidden { return }
             _drawHStack(n, rect: rect, env: env, ctx: ctx, spacing: 6)
             return
         case "Link":
@@ -6186,6 +6224,128 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
+        case "containerShape":
+            stats.containerShapes += 1
+            var cenv = env
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "alignmentGuide":
+            let dims = ViewDimensions(width: rect.width, height: rect.height)
+            let v = m.alignmentGuideClosure?(dims) ?? (m.args["axis"] == "v" ? rect.height / 2 : rect.width / 2)
+            let label = "\(m.args["axis"] ?? "h"):\(m.args["guide"] ?? "center")=\(v)"
+            stats.alignmentGuides.append(label)
+            n.props["alignmentGuide"] = label
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "tag":
+            stats.tagValues.append(m.args["tag"] ?? "")
+            n.props["tag"] = m.args["tag"] ?? ""
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "id":
+            stats.elementIDs.append(m.args["id"] ?? "")
+            n.props["id"] = m.args["id"] ?? ""
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "draggable":
+            stats.dragPayloads.append(m.args["type"] ?? "payload")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "dropDestination":
+            stats.dropDestinations.append(m.args["type"] ?? "payload")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "fullScreenCover":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let pres = m.isPresented, pres(), let builder = m.fullScreenBuilder {
+                stats.fullScreenCovers += 1
+                let cover = builder()
+                let before = stats.texts.count
+                ctx.saveGState()
+                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                ctx.fill(rect)
+                ctx.restoreGState()
+                _draw(cover, rect: rect, env: env, ctx: ctx)
+                _ = before
+            }
+            return
+        case "transformEnvironment":
+            var cenv = env
+            m.transformEnvClosure?(&cenv.envValues)
+            stats.envTransforms.append("env")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "transformPreference", "anchorPreference":
+            stats.envTransforms.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "labelsHidden", "labelsVisibility":
+            if m.args["hidden"] != "0" { stats.labelsHiddenCount += 1 }
+            var cenv = env
+            cenv.labelsHidden = (m.args["hidden"] != "0")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "monospaced":
+            if m.args["on"] != "0" { stats.monospacedCount += 1 }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "imageScale":
+            stats.imageScales.append(m.args["scale"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "unredacted":
+            var cenv = env
+            cenv.redacted = false
+            cenv.privacySensitive = false
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "accent":
+            stats.accentColors.append(m.args["hex"] ?? "nil")
+            var cenv = env
+            cenv.accent = m.color
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "containerValue", "layoutValue":
+            n.props[m.name] = m.args["value"] ?? ""
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "scrollTransition":
+            stats.scrollTransitions.append(m.args["axis"] ?? "auto")
+            if let closure = m.scrollTransitionClosure {
+                closure(.identity)
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onChange":
+            if !n.appeared || m.onChangeInitial {
+                n.appeared = true
+                stats.onChangeCalls += 1
+                m.onChangeAction?()
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onDisappear":
+            stats.disappearCount += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
         case "background.color":
             let col = m.color?._cg ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1)
             ctx.saveGState()
@@ -6789,7 +6949,7 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             _draw(child, rect: rect, env: fenv, ctx: ctx)
             return true
-        case "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition":
+        case "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior":
             stats.scrollModifiers.append(m.name)
             if m.name == "scrollPosition" {
                 var off = "0,0"

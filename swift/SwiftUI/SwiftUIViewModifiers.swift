@@ -42,8 +42,8 @@ extension View {
     public func colorMultiply(_ color: Color) -> some View { var m = _Mod(name: "colorMultiply", color: color); return _ModifiedView(self, m) }
     public func colorScheme(_ colorScheme: ColorScheme) -> some View {return _ModifiedView(self, _Mod(name: "colorScheme", args: ["scheme": "\(colorScheme.rawValue)"]))}
     public func containerBackground<S>(_ style: S, for container: ContainerBackgroundPlacement) -> some View { var m = _Mod(name: "containerBackground", args: ["placement": "\(container.rawValue)"]); if let c = style as? Color { m.color = c }; return _ModifiedView(self, m) }
-    public func containerShape<T>(_ shape: T) -> some View {return _ModifiedView(self, _Mod(name: "containerShape"))}
-    public func containerValue<V>(_ keyPath: WritableKeyPath<ContainerValues, V>, _ value: V) -> some View {return _ModifiedView(self, _Mod(name: "containerValue"))}
+    public func containerShape<T: InsettableShape>(_ shape: T) -> some View { var m = _Mod(name: "containerShape"); m.shapeValue = shape; return _ModifiedView(self, m) }
+    public func containerValue<V>(_ keyPath: WritableKeyPath<ContainerValues, V>, _ value: V) -> some View {return _ModifiedView(self, _Mod(name: "containerValue", args: ["value": "\(value)"]))}
     public func contentMargins(_ edges: Edge.Set = .all, _ insets: EdgeInsets, for placement: ContentMarginPlacement = .automatic) -> some View { return _ModifiedView(self, _Mod(name: "contentMargins", args: ["top": "\(insets.top)", "leading": "\(insets.leading)", "bottom": "\(insets.bottom)", "trailing": "\(insets.trailing)", "edges": "\(edges.rawValue)"])) }
     public func contentTransition(_ transition: ContentTransition) -> some View {return _ModifiedView(self, _Mod(name: "contentTransition"))}
     public func contrast(_ amount: Double) -> some View { var m = _Mod(name: "contrast", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
@@ -146,8 +146,8 @@ extension View {
         }
         return _ModifiedView(self, m)
     }
-    public func labelsHidden() -> some View {return _ModifiedView(self, _Mod(name: "labelsHidden"))}
-    public func labelsVisibility(_ visibility: Visibility) -> some View {return _ModifiedView(self, _Mod(name: "labelsVisibility"))}
+    public func labelsHidden() -> some View {return _ModifiedView(self, _Mod(name: "labelsHidden", args: ["hidden": "1"]))}
+    public func labelsVisibility(_ visibility: Visibility) -> some View {return _ModifiedView(self, _Mod(name: "labelsVisibility", args: ["hidden": visibility == .hidden ? "1" : "0"]))}
     public func layerEffect(_ shader: Shader, maxSampleOffset: CGSize, isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "layerEffect"))}
     public func layoutDirectionBehavior(_ behavior: LayoutDirectionBehavior) -> some View {return _ModifiedView(self, _Mod(name: "layoutDirectionBehavior"))}
     public func listItemTint(_ tint: ListItemTint?) -> some View {return _ModifiedView(self, _Mod(name: "listItemTint"))}
@@ -169,7 +169,7 @@ extension View {
     public func menuIndicator(_ visibility: Visibility) -> some View {return _ModifiedView(self, _Mod(name: "menuIndicator"))}
     public func menuOrder(_ order: MenuOrder) -> some View {return _ModifiedView(self, _Mod(name: "menuOrder"))}
     public func modifierKeyAlternate<V>(_ modifiers: EventModifiers, @ViewBuilder _ alternate: () -> V) -> some View {return _ModifiedView(self, _Mod(name: "modifierKeyAlternate"))}
-    public func monospaced(_ isActive: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "monospaced"))}
+    public func monospaced(_ isActive: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "monospaced", args: ["on": isActive ? "1" : "0"]))}
     public func moveDisabled(_ isDisabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "moveDisabled"))}
     public func navigationBarBackButtonHidden(_ hidesBackButton: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "navigationBarBackButtonHidden"))}
     public func navigationBarHidden(_ hidden: Bool) -> some View {return _ModifiedView(self, _Mod(name: "navigationBarHidden"))}
@@ -224,7 +224,7 @@ extension View {
     public func scrollIndicators(_ visibility: ScrollIndicatorVisibility, axes: Axis.Set = [.vertical, .horizontal]) -> some View {return _ModifiedView(self, _Mod(name: "scrollIndicators"))}
     public func scrollIndicatorsFlash(trigger value: some Equatable) -> some View {return _ModifiedView(self, _Mod(name: "scrollIndicatorsFlash"))}
     public func scrollInputBehavior(_ behavior: ScrollInputBehavior, for input: ScrollInputKind) -> some View {return _ModifiedView(self, _Mod(name: "scrollInputBehavior"))}
-    public func scrollTransition(_ configuration: ScrollTransitionConfiguration = .identity, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View {return _ModifiedView(self, _Mod(name: "scrollTransition"))}
+    public func scrollTransition(_ configuration: ScrollTransitionConfiguration = .identity, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View { var m = _Mod(name: "scrollTransition", args: ["axis": axis == nil ? "auto" : "\(axis!.rawValue)"]); m.scrollTransitionClosure = { phase in _ = transition(EmptyVisualEffect(), phase) }; return _ModifiedView(self, m) }
     public func searchCompletion(_ completion: String) -> some View {return _ModifiedView(self, _Mod(name: "searchCompletion"))}
     public func searchDictationBehavior(_ dictationBehavior: TextInputDictationBehavior) -> some View {return _ModifiedView(self, _Mod(name: "searchDictationBehavior"))}
     public func searchFocused(_ binding: FocusState<Bool>.Binding) -> some View {return _ModifiedView(self, _Mod(name: "searchFocused"))}
@@ -266,9 +266,9 @@ extension View {
     public func touchBarItemPrincipal(_ principal: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "touchBarItemPrincipal"))}
     public func transaction(_ transform: @escaping (inout Transaction) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "transaction"))}
     public func transformEffect(_ transform: CGAffineTransform) -> some View { var m = _Mod(name: "transformEffect"); m.affineTransform = transform; return _ModifiedView(self, m) }
-    public func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "transformEnvironment"))}
+    public func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { var m = _Mod(name: "transformEnvironment"); m.transformEnvClosure = { env in transform(&env[keyPath: keyPath]) }; return _ModifiedView(self, m) }
     public func typeSelectEquivalent(_ text: Text?) -> some View {return _ModifiedView(self, _Mod(name: "typeSelectEquivalent"))}
-    public func unredacted() -> some View {return _ModifiedView(self, _Mod(name: "unredacted"))}
+    public func unredacted() -> some View {return _ModifiedView(self, _Mod(name: "unredacted", args: ["reason": "0"]))}
     public func userActivity(_ activityType: String, isActive: Bool = true, _ update: @escaping (NSUserActivity) -> ()) -> some View {return _ModifiedView(self, _Mod(name: "userActivity"))}
     public func windowDismissBehavior(_ behavior: WindowInteractionBehavior) -> some View {return _ModifiedView(self, _Mod(name: "windowDismissBehavior"))}
     public func windowFullScreenBehavior(_ behavior: WindowInteractionBehavior) -> some View {return _ModifiedView(self, _Mod(name: "windowFullScreenBehavior"))}

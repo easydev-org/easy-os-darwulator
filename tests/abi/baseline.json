@@ -124246,10 +124246,10 @@
     "baselineOffset(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE14containerShapeyQrqd__lF": {
+  "s:7SwiftUI4ViewPAAE14containerShapeyQrqd__AA010InsettableE0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func containerShape<T>(_ shape: T) -> some View\n",
+   "sig": "func containerShape<T>(_ shape: T) -> some View where T : InsettableShape\n",
    "title": [
     "View",
     "containerShape(_:)"
@@ -128438,6 +128438,15 @@
    "title": [
     "View",
     "position(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8redacted6reasonQrAA16RedactionReasonsV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func redacted(reason: RedactionReasons) -> some View\n",
+   "title": [
+    "View",
+    "redacted(reason:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE8redacted6reasonQrSi_tF": {
@@ -133187,6 +133196,32 @@
    "title": [
     "HStack",
     "init(alignment:spacing:content:)"
+   ]
+  },
+  "s:7SwiftUI6IDViewV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "@frozen struct IDView<Content, ID> where Content : View, ID : Hashable",
+   "title": [
+    "IDView"
+   ]
+  },
+  "s:7SwiftUI6IDViewV4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = Never",
+   "title": [
+    "IDView",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI6IDViewV4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "IDView",
+    "body"
    ]
   },
   "s:7SwiftUI6LayoutP": {

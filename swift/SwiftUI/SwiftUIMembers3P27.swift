@@ -197,7 +197,7 @@ extension View {
         return _ModifiedView(self, _Mod(name: "dismissalConfirmationDialog"))
     }
     public func draggable<V: View, T: Transferable>(_ payload: @autoclosure @escaping () -> T, @ViewBuilder preview: () -> V) -> some View {
-        return _ModifiedView(self, _Mod(name: "draggable"))
+        return _ModifiedView(self, _Mod(name: "draggable", args: ["type": "\(T.self)"]))
     }
     public func exportableToServices<T: Transferable>(_ payload: @autoclosure @escaping () -> [T], onEdit: @escaping ([T]) -> Bool) -> some View {
         return _ModifiedView(self, _Mod(name: "exportableToServices"))
@@ -227,7 +227,7 @@ extension View {
         return _ModifiedView(self, _Mod(name: "transaction"))
     }
     public func dropDestination<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "dropDestination"))
+        return _ModifiedView(self, _Mod(name: "dropDestination", args: ["type": "\(T.self)"]))
     }
 }
 

@@ -127,7 +127,7 @@ extension View {
     public func navigationDestination<D: Hashable, C: View>(item: Binding<D?>, @ViewBuilder destination: @escaping (D) -> C) -> some View { return _ModifiedView(self, _Mod(name: "navigationDestination", isPresented: { item.wrappedValue != nil })) }
     public func navigationDocument<D: Transferable, I1: Transferable, I2: Transferable>(_ document: D, preview: SharePreview<I1, I2>) -> some View { return _ModifiedView(self, _Mod(name: "navigationDocument")) }
     public func navigationSplitViewColumnWidth(min: CGFloat? = nil, ideal: CGFloat, max: CGFloat? = nil) -> some View { return _ModifiedView(self, _Mod(name: "navigationSplitViewColumnWidth")) }
-    public func onChange<V: Equatable>(of value: V, initial: Bool = false, _ action: @escaping (_ oldValue: V, _ newValue: V) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onChange")) }
+    public func onChange<V: Equatable>(of value: V, initial: Bool = false, _ action: @escaping (_ oldValue: V, _ newValue: V) -> Void) -> some View { var m = _Mod(name: "onChange", args: ["value": "\(value)", "initial": initial ? "1" : "0"]); m.onChangeAction = { action(value, value) }; m.onChangeInitial = initial; return _ModifiedView(self, m) }
     public func onDrop(of supportedContentTypes: [UTType], delegate: any DropDelegate) -> some View { return _ModifiedView(self, _Mod(name: "onDrop")) }
     public func onKeyPress(_ key: KeyEquivalent, phases: KeyPress.Phases, action: @escaping (KeyPress) -> KeyPress.Result) -> some View { return _ModifiedView(self, _Mod(name: "onKeyPress")) }
     public func onKeyPress(keys: Set<KeyEquivalent>, phases: KeyPress.Phases = [.down, .repeat], action: @escaping (KeyPress) -> KeyPress.Result) -> some View { return _ModifiedView(self, _Mod(name: "onKeyPress")) }
@@ -137,7 +137,7 @@ extension View {
     @_disfavoredOverload public func onTapGesture(count: Int = 1, coordinateSpace: CoordinateSpace = .local, perform action: @escaping (CGPoint) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onTap")) }
     public func scrollIndicatorsFlash(onAppear: Bool) -> some View { return _ModifiedView(self, _Mod(name: "scrollIndicatorsFlash")) }
     public func scrollPosition(id: Binding<(some Hashable)?>, anchor: UnitPoint? = nil) -> some View { return _ModifiedView(self, _Mod(name: "scrollPosition")) }
-    public func scrollTransition(topLeading: ScrollTransitionConfiguration, bottomTrailing: ScrollTransitionConfiguration, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View { return _ModifiedView(self, _Mod(name: "scrollTransition", args: ["axis": axis == nil ? "auto" : "\(axis!.rawValue)"])) }
+    public func scrollTransition(topLeading: ScrollTransitionConfiguration, bottomTrailing: ScrollTransitionConfiguration, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View { var m = _Mod(name: "scrollTransition", args: ["axis": axis == nil ? "auto" : "\(axis!.rawValue)"]); m.scrollTransitionClosure = { phase in _ = transition(EmptyVisualEffect(), phase) }; return _ModifiedView(self, m) }
     public func searchScopes<V: Hashable, S: View>(_ scope: Binding<V>, activation: SearchScopeActivation, @ViewBuilder _ scopes: () -> S) -> some View { return _ModifiedView(self, _Mod(name: "searchScopes")) }
     public func searchSuggestions(_ visibility: Visibility, for placements: SearchSuggestionsPlacement.Set) -> some View { return _ModifiedView(self, _Mod(name: "searchSuggestions")) }
 
@@ -166,8 +166,8 @@ extension View {
     public func transaction(value: some Equatable, _ transform: @escaping (inout Transaction) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "transaction")) }
     public func userActivity<P>(_ activityType: String, element: P?, _ update: @escaping (P, NSUserActivity) -> ()) -> some View { return _ModifiedView(self, _Mod(name: "userActivity")) }
     public func animation<V: View>(_ animation: Animation?, @ViewBuilder body: (PlaceholderContentView<Self>) -> V) -> some View { return _ModifiedView(self, _Mod(name: "animation", anim: animation)) }
-    public func fullScreenCover<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View { return _ModifiedView(self, _Mod(name: "fullScreenCover", isPresented: { isPresented.wrappedValue })) }
-    public func fullScreenCover<Item: Identifiable, Content: View>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content) -> some View { return _ModifiedView(self, _Mod(name: "fullScreenCover", isPresented: { item.wrappedValue != nil })) }
+    public func fullScreenCover<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View { var m = _Mod(name: "fullScreenCover", isPresented: { isPresented.wrappedValue }); m.fullScreenBuilder = { _renderAny(content()) }; return _ModifiedView(self, m) }
+    public func fullScreenCover<Item: Identifiable, Content: View>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content) -> some View { var m = _Mod(name: "fullScreenCover", isPresented: { item.wrappedValue != nil }); m.fullScreenBuilder = { if let it = item.wrappedValue { return _renderAny(content(it)) }; return _VNode(kind: "Empty") }; return _ModifiedView(self, m) }
 }
 
 extension Text {

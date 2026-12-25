@@ -219,7 +219,7 @@ extension View {
         return _ModifiedView(self, _Mod(name: "drawingGroup"))
     }
     public func imageScale(_ scale: Image.Scale) -> some View {
-        return _ModifiedView(self, _Mod(name: "imageScale"))
+        return _ModifiedView(self, _Mod(name: "imageScale", args: ["scale": "\(scale)"]))
     }
     public func onKeyPress(_ key: KeyEquivalent, action: @escaping () -> KeyPress.Result) -> some View {
         return _ModifiedView(self, _Mod(name: "onKeyPress"))

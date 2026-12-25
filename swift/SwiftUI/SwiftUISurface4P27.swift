@@ -1949,6 +1949,92 @@ extension _IndefiniteSymbolEffectModifier: _SwiftUIModifierNode {
     }
 }
 
+// ---- P27.3z+24: Apple ABI helper types for id/tag/alignment/containerShape ---
+
+@frozen public struct _ContainerShapeModifier<Shape: InsettableShape>: ViewModifier {
+    public var shape: Shape
+    @inlinable public init(shape: Shape) { self.shape = shape }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _ContainerShapeModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "containerShape"])
+        var m = _Mod(name: "containerShape"); m.shapeValue = shape
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct _AlignmentWritingModifier: ViewModifier {
+    public let key: AlignmentKey
+    @usableFromInline let computeValue: (ViewDimensions) -> CGFloat
+    @inlinable init(key: AlignmentKey, computeValue: @escaping (ViewDimensions) -> CGFloat) {
+        self.key = key; self.computeValue = computeValue
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _AlignmentWritingModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "alignmentGuide"])
+        var m = _Mod(name: "alignmentGuide", args: ["guide": "\(key.id)"])
+        m.alignmentGuideClosure = computeValue
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct _PreferenceTransformModifier<Key: PreferenceKey>: ViewModifier {
+    public var transform: (inout Key.Value) -> Void
+    @inlinable public init(key: Key.Type = Key.self, transform: @escaping (inout Key.Value) -> Void) {
+        self.transform = transform
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _PreferenceTransformModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "transformPreference"])
+        node.mod = _Mod(name: "transformPreference"); node.add(content()); return node
+    }
+}
+
+@frozen public struct _ValueActionModifier<Value>: ViewModifier {
+    public var value: Value
+    public var action: (Value) -> Void
+    @inlinable public init(value: Value, action: @escaping (Value) -> Void) {
+        self.value = value; self.action = action
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _ValueActionModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "onChange"])
+        var m = _Mod(name: "onChange"); m.onChangeAction = { self.action(self.value) }
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct IDView<Content, ID>: View where Content: View, ID: Hashable {
+    @usableFromInline var content: Content
+    @usableFromInline var id: ID
+    @inlinable init(_ content: Content, id: ID) { self.content = content; self.id = id }
+    public var body: Never { fatalError() }
+    public typealias Body = Never
+}
+extension IDView: _SwiftUIViewNode {
+    func _makeNode() -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "id"])
+        node.mod = _Mod(name: "id", args: ["id": "\(id)"])
+        node.add(_renderAny(content)); return node
+    }
+}
+
+public struct _LayoutTrait<K: LayoutValueKey>: _ViewTraitKey {
+    public static var defaultValue: K.Value { return K.defaultValue }
+    public typealias Value = K.Value
+}
+
 // ---- P27.3z+20: Apple ABI modifier helper types ---------------------------
 
 @frozen public struct _MaskAlignmentEffect<Mask: View>: ViewModifier {
