@@ -159880,6 +159880,14 @@
     "NSScriptWhoseTest"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSSecureUnarchiveFromDataTransformer": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class NSSecureUnarchiveFromDataTransformer",
+   "title": [
+    "NSSecureUnarchiveFromDataTransformer"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSSet": {
    "access": "public",
    "kind": "swift.class",
@@ -232526,6 +232534,179 @@
     "calendar"
    ]
   },
+  "s:10Foundation23LocalizedStringResourceV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct LocalizedStringResource",
+   "title": [
+    "LocalizedStringResource"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV09localizedcD0ACvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var localizedStringResource: LocalizedStringResource { get }",
+   "title": [
+    "LocalizedStringResource",
+    "localizedStringResource"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV0C11LiteralTypea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias StringLiteralType = String",
+   "title": [
+    "LocalizedStringResource",
+    "StringLiteralType"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV13stringLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringLiteral value: String)",
+   "title": [
+    "LocalizedStringResource",
+    "init(stringLiteral:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV17BundleDescriptionO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum BundleDescription",
+   "title": [
+    "LocalizedStringResource",
+    "BundleDescription"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV17BundleDescriptionO4mainyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case main",
+   "title": [
+    "LocalizedStringResource",
+    "BundleDescription",
+    "main"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV17BundleDescriptionO5atURLyAeA0H0VcAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case atURL(URL)",
+   "title": [
+    "LocalizedStringResource",
+    "BundleDescription",
+    "atURL(_:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV17BundleDescriptionO8forClassyAEyXlXpcAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case forClass(AnyClass)",
+   "title": [
+    "LocalizedStringResource",
+    "BundleDescription",
+    "forClass(_:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV20unicodeScalarLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: LocalizedStringResource.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "LocalizedStringResource",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV24UnicodeScalarLiteralTypea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias UnicodeScalarLiteralType = String",
+   "title": [
+    "LocalizedStringResource",
+    "UnicodeScalarLiteralType"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: LocalizedStringResource, rhs: LocalizedStringResource) -> Bool",
+   "title": [
+    "LocalizedStringResource",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV30extendedGraphemeClusterLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: LocalizedStringResource.StringLiteralType)",
+   "title": [
+    "LocalizedStringResource",
+    "init(extendedGraphemeClusterLiteral:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV34ExtendedGraphemeClusterLiteralTypea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ExtendedGraphemeClusterLiteralType = String",
+   "title": [
+    "LocalizedStringResource",
+    "ExtendedGraphemeClusterLiteralType"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV3keySSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var key: String { get }",
+   "title": [
+    "LocalizedStringResource",
+    "key"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "LocalizedStringResource",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV5tableSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var table: String? { get }",
+   "title": [
+    "LocalizedStringResource",
+    "table"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV6bundleAC17BundleDescriptionOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bundle: LocalizedStringResource.BundleDescription { get }",
+   "title": [
+    "LocalizedStringResource",
+    "bundle"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "LocalizedStringResource",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale { get }",
+   "title": [
+    "LocalizedStringResource",
+    "locale"
+   ]
+  },
   "s:10Foundation23NSAffineTransformStructV": {
    "access": "public",
    "kind": "swift.struct",
@@ -245484,6 +245665,15 @@
     "NSNonRetainedObjectMapValueCallBacks"
    ]
   },
+  "s:10Foundation36NSSecureUnarchiveFromDataTransformerC22allowedTopLevelClassesSayyXlXpGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var allowedTopLevelClasses: [AnyClass] { get }",
+   "title": [
+    "NSSecureUnarchiveFromDataTransformer",
+    "allowedTopLevelClasses"
+   ]
+  },
   "s:10Foundation36NSURLAuthenticationMethodServerTrustSSvp": {
    "access": "public",
    "kind": "swift.var",
@@ -247655,6 +247845,24 @@
    "sig": "protocol CustomLocalizedStringResourceConvertible",
    "title": [
     "CustomLocalizedStringResourceConvertible"
+   ]
+  },
+  "s:10Foundation40CustomLocalizedStringResourceConvertibleP09localizeddE0AA0cdE0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var localizedStringResource: LocalizedStringResource { get }",
+   "title": [
+    "CustomLocalizedStringResourceConvertible",
+    "localizedStringResource"
+   ]
+  },
+  "s:10Foundation40CustomLocalizedStringResourceConvertiblePAAE09localizeddE0AA0cdE0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var localizedStringResource: LocalizedStringResource { get }",
+   "title": [
+    "CustomLocalizedStringResourceConvertible",
+    "localizedStringResource"
    ]
   },
   "s:10Foundation40NSMetadataItemContentModificationDateKeySSvp": {
@@ -286485,6 +286693,15 @@
    "title": [
     "DateComponentsFormatter",
     "ZeroFormattingBehavior",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation23LocalizedStringResourceV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "LocalizedStringResource",
     "!=(_:_:)"
    ]
   },

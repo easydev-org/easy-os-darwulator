@@ -3794,3 +3794,12 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 84.1%（13,769/16,367，apple-only 2,598，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
   ABI 基线 43,124 符号；全部门禁 PASS。
+
+## P27.7o — LocalizedStringResource / NSSecureUnarchiveFromDataTransformer（Foundation 84.3%，缺失顶层类型 10）
+
+- `FoundationSurfaceP28.swift` 新增 `LocalizedStringResource`（含 `BundleDescription` 枚举与
+  `key`/`table`/`locale`/`bundle`/`localizedStringResource` 等成员，跳过 `String.LocalizationValue`
+  相关的插值初始化）与 `NSSecureUnarchiveFromDataTransformer` 类。
+- Conformance：**Foundation 84.3%（13,792/16,367，apple-only 2,575，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
+  ABI 基线 43,148 符号；全部门禁 PASS；缺失顶层类型 12 → 10。

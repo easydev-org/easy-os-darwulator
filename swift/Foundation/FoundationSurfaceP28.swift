@@ -260,6 +260,10 @@ public enum CurrencyFormatStyleConfiguration {
 }
 
 public protocol CustomLocalizedStringResourceConvertible {
+    var localizedStringResource: LocalizedStringResource { get }
+}
+public extension CustomLocalizedStringResourceConvertible {
+    public var localizedStringResource: LocalizedStringResource { get { fatalError() } }
 }
 
 public protocol CustomNSError: Error {
@@ -488,6 +492,10 @@ public struct ListFormatStyle<Style, Base>: Hashable, Codable where Style : Form
 }
 
 open class ListFormatter: NSObject {
+}
+
+public struct LocalizedStringResource: Equatable, Codable {
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
 
 public struct MachError: Hashable {
@@ -1146,6 +1154,9 @@ public protocol NSSecureCoding: NSCoding {
 }
 public extension NSSecureCoding {
     public static var supportsSecureCoding: Bool { fatalError() }
+}
+
+open class NSSecureUnarchiveFromDataTransformer: NSObject {
 }
 
 open class NSSetCommand: NSObject {
@@ -4132,6 +4143,21 @@ public extension Locale.Subdivision {
 }
 
 public extension Locale.Variant {
+}
+
+public extension LocalizedStringResource {
+    public enum BundleDescription {
+        case atURL(URL)
+        case forClass(AnyClass)
+        case main
+    }
+
+    public typealias ExtendedGraphemeClusterLiteralType = String
+
+    public typealias StringLiteralType = String
+
+    public typealias UnicodeScalarLiteralType = String
+
 }
 
 public extension MachError {
@@ -9195,6 +9221,19 @@ public extension Locale.Variant {
     public static var posix: Locale.Variant { fatalError() }
 }
 
+public extension LocalizedStringResource {
+    public var bundle: LocalizedStringResource.BundleDescription { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
+    public var key: String { fatalError() }
+    public var locale: Locale { fatalError() }
+    public var localizedStringResource: LocalizedStringResource { get { fatalError() } }
+    public var table: String? { fatalError() }
+}
+
 public extension MachError {
     public static var aborted: MachError.Code { fatalError() }
     public static var alreadyInSet: MachError.Code { fatalError() }
@@ -11007,6 +11046,10 @@ public extension NSScriptSuiteRegistry {
 public extension NSScriptWhoseTest {
     public convenience init?(coder inCoder: NSCoder) { fatalError() }
     public func isTrue() -> Bool { fatalError() }
+}
+
+public extension NSSecureUnarchiveFromDataTransformer {
+    public class var allowedTopLevelClasses: [AnyClass] { fatalError() }
 }
 
 public extension NSSet {
