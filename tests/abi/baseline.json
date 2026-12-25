@@ -185758,6 +185758,60 @@
     "NSHashRemove(_:_:)"
    ]
   },
+  "s:10Foundation12NSMutableSetC10addObjects4fromySayypG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObjects(from array: [Any])",
+   "title": [
+    "NSMutableSet",
+    "addObjects(from:)"
+   ]
+  },
+  "s:10Foundation12NSMutableSetC3addyyypF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ object: Any)",
+   "title": [
+    "NSMutableSet",
+    "add(_:)"
+   ]
+  },
+  "s:10Foundation12NSMutableSetC5minusyyShys11AnyHashableVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func minus(_ otherSet: Set<AnyHashable>)",
+   "title": [
+    "NSMutableSet",
+    "minus(_:)"
+   ]
+  },
+  "s:10Foundation12NSMutableSetC5unionyyShys11AnyHashableVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func union(_ otherSet: Set<AnyHashable>)",
+   "title": [
+    "NSMutableSet",
+    "union(_:)"
+   ]
+  },
+  "s:10Foundation12NSMutableSetC6removeyyypF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(_ object: Any)",
+   "title": [
+    "NSMutableSet",
+    "remove(_:)"
+   ]
+  },
+  "s:10Foundation12NSMutableSetC9intersectyyShys11AnyHashableVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersect(_ otherSet: Set<AnyHashable>)",
+   "title": [
+    "NSMutableSet",
+    "intersect(_:)"
+   ]
+  },
   "s:10Foundation12NSOffsetRectySo6CGRectVAD_S2dtF": {
    "access": "public",
    "kind": "swift.func",
@@ -189420,6 +189474,87 @@
     "setReceiversSpecifier(_:)"
    ]
   },
+  "s:10Foundation13NSMutableDataC10decompress5usingyAA6NSDataC20CompressionAlgorithmO_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decompress(using algorithm: NSData.CompressionAlgorithm) throws",
+   "title": [
+    "NSMutableData",
+    "decompress(using:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC10resetBytes2inyAA7NSRangeV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func resetBytes(in range: NSRange)",
+   "title": [
+    "NSMutableData",
+    "resetBytes(in:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC12mutableBytesSvvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var mutableBytes: UnsafeMutableRawPointer { get }",
+   "title": [
+    "NSMutableData",
+    "mutableBytes"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC12replaceBytes2in04withE06lengthyAA7NSRangeV_SVSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceBytes(in range: NSRange, withBytes replacementBytes: UnsafeRawPointer?, length replacementLength: Int)",
+   "title": [
+    "NSMutableData",
+    "replaceBytes(in:withBytes:length:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC12replaceBytes2in04withE0yAA7NSRangeV_SVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceBytes(in range: NSRange, withBytes bytes: UnsafeRawPointer)",
+   "title": [
+    "NSMutableData",
+    "replaceBytes(in:withBytes:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC14increaseLength2byySi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func increaseLength(by extraLength: Int)",
+   "title": [
+    "NSMutableData",
+    "increaseLength(by:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC6append_6lengthySV_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func append(_ bytes: UnsafeRawPointer, length: Int)",
+   "title": [
+    "NSMutableData",
+    "append(_:length:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC6appendyyAA0C0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func append(_ other: Data)",
+   "title": [
+    "NSMutableData",
+    "append(_:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC8compress5usingyAA6NSDataC20CompressionAlgorithmO_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compress(using algorithm: NSData.CompressionAlgorithm) throws",
+   "title": [
+    "NSMutableData",
+    "compress(using:)"
+   ]
+  },
   "s:10Foundation13NSOrthographyC10allScriptsSaySSGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -191796,6 +191931,168 @@
    "title": [
     "NSMetadataItem",
     "values(forAttributes:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC10addObjects4fromySayypG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObjects(from otherArray: [Any])",
+   "title": [
+    "NSMutableArray",
+    "addObjects(from:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC12removeObject11identicalTo2inyyp_AA7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObject(identicalTo anObject: Any, in range: NSRange)",
+   "title": [
+    "NSMutableArray",
+    "removeObject(identicalTo:in:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC12removeObject11identicalToyyp_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObject(identicalTo anObject: Any)",
+   "title": [
+    "NSMutableArray",
+    "removeObject(identicalTo:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC12removeObject2atySi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObject(at index: Int)",
+   "title": [
+    "NSMutableArray",
+    "removeObject(at:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC13removeObjects2atyAA8IndexSetV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObjects(at indexes: IndexSet)",
+   "title": [
+    "NSMutableArray",
+    "removeObjects(at:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC13removeObjects2inyAA7NSRangeV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObjects(in range: NSRange)",
+   "title": [
+    "NSMutableArray",
+    "removeObjects(in:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC13replaceObject2at4withySi_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceObject(at index: Int, with anObject: Any)",
+   "title": [
+    "NSMutableArray",
+    "replaceObject(at:with:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC14exchangeObject2at04withE2AtySi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func exchangeObject(at idx1: Int, withObjectAt idx2: Int)",
+   "title": [
+    "NSMutableArray",
+    "exchangeObject(at:withObjectAt:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC14replaceObjects2at4withyAA8IndexSetV_SayypGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceObjects(at indexes: IndexSet, with objects: [Any])",
+   "title": [
+    "NSMutableArray",
+    "replaceObjects(at:with:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC14replaceObjects2in04withE4From5rangeyAA7NSRangeV_SayypGAItF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceObjects(in range: NSRange, withObjectsFrom otherArray: [Any], range otherRange: NSRange)",
+   "title": [
+    "NSMutableArray",
+    "replaceObjects(in:withObjectsFrom:range:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC14replaceObjects2in04withE4FromyAA7NSRangeV_SayypGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceObjects(in range: NSRange, withObjectsFrom otherArray: [Any])",
+   "title": [
+    "NSMutableArray",
+    "replaceObjects(in:withObjectsFrom:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC3addyyypF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ anObject: Any)",
+   "title": [
+    "NSMutableArray",
+    "add(_:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC4sort10comparatoryAA16ComparisonResultOyp_yptXE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sort(comparator cmptr: (Any, Any) -> ComparisonResult)",
+   "title": [
+    "NSMutableArray",
+    "sort(comparator:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC4sort7options15usingComparatoryAA13NSSortOptionsV_AA16ComparisonResultOyp_yptXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sort(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult)",
+   "title": [
+    "NSMutableArray",
+    "sort(options:usingComparator:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC4sort_7contextySiyp_ypSvSgtXE_AFtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sort(_ compare: (Any, Any, UnsafeMutableRawPointer?) -> Int, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSMutableArray",
+    "sort(_:context:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC6insert_2atySayypG_AA8IndexSetVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insert(_ objects: [Any], at indexes: IndexSet)",
+   "title": [
+    "NSMutableArray",
+    "insert(_:at:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC6remove_2inyyp_AA7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(_ anObject: Any, in range: NSRange)",
+   "title": [
+    "NSMutableArray",
+    "remove(_:in:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC6removeyyypF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(_ anObject: Any)",
+   "title": [
+    "NSMutableArray",
+    "remove(_:)"
    ]
   },
   "s:10Foundation14NSNotificationC4NameV": {
@@ -201176,6 +201473,33 @@
     "predicate"
    ]
   },
+  "s:10Foundation15NSMutableStringC12appendFormatyyAA8NSStringC_s7CVarArg_pdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func appendFormat(_ format: NSString, _ args: any CVarArg...)",
+   "title": [
+    "NSMutableString",
+    "appendFormat(_:_:)"
+   ]
+  },
+  "s:10Foundation15NSMutableStringC16deleteCharacters2inyAA7NSRangeV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func deleteCharacters(in range: NSRange)",
+   "title": [
+    "NSMutableString",
+    "deleteCharacters(in:)"
+   ]
+  },
+  "s:10Foundation15NSMutableStringC17replaceCharacters2in4withyAA7NSRangeV_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceCharacters(in range: NSRange, with aString: String)",
+   "title": [
+    "NSMutableString",
+    "replaceCharacters(in:with:)"
+   ]
+  },
   "s:10Foundation15NSMutableStringC27deleteCharactersInRangeObjCyyAA7NSRangeVF": {
    "access": "public",
    "kind": "swift.method",
@@ -201192,6 +201516,15 @@
    "title": [
     "NSMutableString",
     "replaceCharactersInRangeObjC(_:with:)"
+   ]
+  },
+  "s:10Foundation15NSMutableStringC6insert_2atySS_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insert(_ aString: String, at loc: Int)",
+   "title": [
+    "NSMutableString",
+    "insert(_:at:)"
    ]
   },
   "s:10Foundation15NSNameSpecifierC25containerClassDescription0dC03key4nameAcA08NSScripteF0C_AA0i6ObjectC0CSgS2Stcfc": {
@@ -213699,6 +214032,33 @@
     "removeIndexesInRange(_:)"
    ]
   },
+  "s:10Foundation17NSMutableIndexSetC20shiftIndexesStarting2at2byySi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shiftIndexesStarting(at index: Int, by delta: Int)",
+   "title": [
+    "NSMutableIndexSet",
+    "shiftIndexesStarting(at:by:)"
+   ]
+  },
+  "s:10Foundation17NSMutableIndexSetC3add2inyAA7NSRangeV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(in range: NSRange)",
+   "title": [
+    "NSMutableIndexSet",
+    "add(in:)"
+   ]
+  },
+  "s:10Foundation17NSMutableIndexSetC6remove2inyAA7NSRangeV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(in range: NSRange)",
+   "title": [
+    "NSMutableIndexSet",
+    "remove(in:)"
+   ]
+  },
   "s:10Foundation17NSNumberFormatterC11maxFractionSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -222380,6 +222740,240 @@
     "NSMapInsertIfAbsent(_:_:_:)"
    ]
   },
+  "s:10Foundation19NSMutableDictionaryC10addEntries4fromySDys11AnyHashableVypG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addEntries(from otherDictionary: [AnyHashable : Any])",
+   "title": [
+    "NSMutableDictionary",
+    "addEntries(from:)"
+   ]
+  },
+  "s:10Foundation19NSMutableDictionaryC12removeObject6forKeyyyp_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObject(forKey aKey: Any)",
+   "title": [
+    "NSMutableDictionary",
+    "removeObject(forKey:)"
+   ]
+  },
+  "s:10Foundation19NSMutableDictionaryC13removeObjects7forKeysySayypG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObjects(forKeys keyArray: [Any])",
+   "title": [
+    "NSMutableDictionary",
+    "removeObjects(forKeys:)"
+   ]
+  },
+  "s:10Foundation19NSMutableDictionaryC8setValue_6forKeyyypSg_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setValue(_ value: Any?, forKey key: String)",
+   "title": [
+    "NSMutableDictionary",
+    "setValue(_:forKey:)"
+   ]
+  },
+  "s:10Foundation19NSMutableDictionaryC9setObject_6forKeyyyp_AA9NSCopying_ptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setObject(_ anObject: Any, forKey aKey: any NSCopying)",
+   "title": [
+    "NSMutableDictionary",
+    "setObject(_:forKey:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC05minusD0yyShys11AnyHashableVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func minusSet(_ other: Set<AnyHashable>)",
+   "title": [
+    "NSMutableOrderedSet",
+    "minusSet(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC05unionD0yyShys11AnyHashableVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func unionSet(_ other: Set<AnyHashable>)",
+   "title": [
+    "NSMutableOrderedSet",
+    "unionSet(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC09intersectD0yyShys11AnyHashableVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersectSet(_ other: Set<AnyHashable>)",
+   "title": [
+    "NSMutableOrderedSet",
+    "intersectSet(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC10addObjects4fromySayypG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObjects(from array: [Any])",
+   "title": [
+    "NSMutableOrderedSet",
+    "addObjects(from:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC11moveObjects2at2toyAA05IndexD0V_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func moveObjects(at indexes: IndexSet, to idx: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "moveObjects(at:to:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC12removeObject2atySi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObject(at idx: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "removeObject(at:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC13removeObjects2atyAA05IndexD0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObjects(at indexes: IndexSet)",
+   "title": [
+    "NSMutableOrderedSet",
+    "removeObjects(at:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC13removeObjects2inySayypG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObjects(in array: [Any])",
+   "title": [
+    "NSMutableOrderedSet",
+    "removeObjects(in:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC13replaceObject2at4withySi_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceObject(at idx: Int, with object: Any)",
+   "title": [
+    "NSMutableOrderedSet",
+    "replaceObject(at:with:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC14exchangeObject2at04withF2AtySi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func exchangeObject(at idx1: Int, withObjectAt idx2: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "exchangeObject(at:withObjectAt:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC14replaceObjects2at4withyAA05IndexD0V_SayypGtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceObjects(at indexes: IndexSet, with objects: [Any])",
+   "title": [
+    "NSMutableOrderedSet",
+    "replaceObjects(at:with:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC14replaceObjects2in4with5countyAA7NSRangeV_SPyyXlGSgSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceObjects(in range: NSRange, with objects: UnsafePointer<AnyObject>?, count: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "replaceObjects(in:with:count:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC3add_5countySPyyXlGSg_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ objects: UnsafePointer<AnyObject>?, count: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "add(_:count:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC4sort10comparatoryAA16ComparisonResultOyp_yptXE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sort(comparator cmptr: (Any, Any) -> ComparisonResult)",
+   "title": [
+    "NSMutableOrderedSet",
+    "sort(comparator:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC4sort5usingySayAA16NSSortDescriptorCG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sort(using sortDescriptors: [NSSortDescriptor])",
+   "title": [
+    "NSMutableOrderedSet",
+    "sort(using:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC4sort7options15usingComparatoryAA13NSSortOptionsV_AA16ComparisonResultOyp_yptXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sort(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult)",
+   "title": [
+    "NSMutableOrderedSet",
+    "sort(options:usingComparator:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC5minusyyAA09NSOrderedD0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func minus(_ other: NSOrderedSet)",
+   "title": [
+    "NSMutableOrderedSet",
+    "minus(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC5unionyyAA09NSOrderedD0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func union(_ other: NSOrderedSet)",
+   "title": [
+    "NSMutableOrderedSet",
+    "union(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC9intersectyyAA09NSOrderedD0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersect(_ other: NSOrderedSet)",
+   "title": [
+    "NSMutableOrderedSet",
+    "intersect(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC9setObject_2atyyp_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setObject(_ obj: Any, at idx: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "setObject(_:at:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC9sortRange_7options15usingComparatoryAA7NSRangeV_AA13NSSortOptionsVAA16ComparisonResultOyp_yptXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sortRange(_ range: NSRange, options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult)",
+   "title": [
+    "NSMutableOrderedSet",
+    "sortRange(_:options:usingComparator:)"
+   ]
+  },
   "s:10Foundation19NSNotificationQueueC18notificationCenterAcA0bE0C_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -230712,6 +231306,222 @@
    "sig": "let NSMetadataItemPathKey: String",
    "title": [
     "NSMetadataItemPathKey"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC10whitespaceACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func whitespace() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "whitespace()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC11punctuationACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func punctuation() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "punctuation()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC12alphanumericACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func alphanumeric() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "alphanumeric()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC12charactersInACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(charactersIn aString: String)",
+   "title": [
+    "NSMutableCharacterSet",
+    "init(charactersIn:)"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC12decimalDigitACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func decimalDigit() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "decimalDigit()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC12decomposableACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func decomposable() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "decomposable()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC13addCharacters2inySS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addCharacters(in aString: String)",
+   "title": [
+    "NSMutableCharacterSet",
+    "addCharacters(in:)"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC14contentsOfFileACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfFile fName: String)",
+   "title": [
+    "NSMutableCharacterSet",
+    "init(contentsOfFile:)"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC15lowercaseLetterACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func lowercaseLetter() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "lowercaseLetter()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC15uppercaseLetterACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func uppercaseLetter() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "uppercaseLetter()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC16formIntersection4withyAA0cD0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIntersection(with otherSet: CharacterSet)",
+   "title": [
+    "NSMutableCharacterSet",
+    "formIntersection(with:)"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC16removeCharacters2inySS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeCharacters(in aString: String)",
+   "title": [
+    "NSMutableCharacterSet",
+    "removeCharacters(in:)"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC17capitalizedLetterACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func capitalizedLetter() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "capitalizedLetter()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC20bitmapRepresentationAcA4DataV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(bitmapRepresentation data: Data)",
+   "title": [
+    "NSMutableCharacterSet",
+    "init(bitmapRepresentation:)"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC20whitespaceAndNewlineACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func whitespaceAndNewline() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "whitespaceAndNewline()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC5rangeAcA7NSRangeV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(range aRange: NSRange)",
+   "title": [
+    "NSMutableCharacterSet",
+    "init(range:)"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC6invertyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func invert()",
+   "title": [
+    "NSMutableCharacterSet",
+    "invert()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC6letterACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func letter() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "letter()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC6symbolACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func symbol() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "symbol()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC7controlACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func control() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "control()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC7illegalACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func illegal() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "illegal()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC7newlineACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func newline() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "newline()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC7nonBaseACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func nonBase() -> NSMutableCharacterSet",
+   "title": [
+    "NSMutableCharacterSet",
+    "nonBase()"
+   ]
+  },
+  "s:10Foundation21NSMutableCharacterSetC9formUnion4withyAA0cD0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formUnion(with otherSet: CharacterSet)",
+   "title": [
+    "NSMutableCharacterSet",
+    "formUnion(with:)"
    ]
   },
   "s:10Foundation21NSOSF1OperatingSystemSivp": {
@@ -239166,6 +239976,33 @@
     "NSMetadataItemProjectsKey"
    ]
   },
+  "s:10Foundation25NSMutableAttributedStringC03setcD0yyAA012NSAttributedD0CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setAttributedString(_ attrString: NSAttributedString)",
+   "title": [
+    "NSMutableAttributedString",
+    "setAttributedString(_:)"
+   ]
+  },
+  "s:10Foundation25NSMutableAttributedStringC07mutableD0AA0bD0Cvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var mutableString: NSMutableString { get }",
+   "title": [
+    "NSMutableAttributedString",
+    "mutableString"
+   ]
+  },
+  "s:10Foundation25NSMutableAttributedStringC10endEditingyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func endEditing()",
+   "title": [
+    "NSMutableAttributedString",
+    "endEditing()"
+   ]
+  },
   "s:10Foundation25NSMutableAttributedStringC12addAttribute_5value5rangeyAA8NSStringC_So8NSObjectCAA7NSRangeVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -239173,6 +240010,15 @@
    "title": [
     "NSMutableAttributedString",
     "addAttribute(_:value:range:)"
+   ]
+  },
+  "s:10Foundation25NSMutableAttributedStringC12beginEditingyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginEditing()",
+   "title": [
+    "NSMutableAttributedString",
+    "beginEditing()"
    ]
   },
   "s:10Foundation25NSMutableAttributedStringC13addAttributes_5rangeyAA12NSDictionaryC_AA7NSRangeVtF": {
@@ -239218,6 +240064,15 @@
    "title": [
     "NSMutableAttributedString",
     "replaceCharacters(in:with:)"
+   ]
+  },
+  "s:10Foundation25NSMutableAttributedStringC6insert_2atyAA012NSAttributedD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insert(_ attrString: NSAttributedString, at loc: Int)",
+   "title": [
+    "NSMutableAttributedString",
+    "insert(_:at:)"
    ]
   },
   "s:10Foundation25NSMutableAttributedStringC6string10attributesACSS_AA12NSDictionaryCSgtcfc": {

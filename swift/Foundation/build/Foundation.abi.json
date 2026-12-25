@@ -30268,6 +30268,140 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "appendFormat",
+            "printedName": "appendFormat(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[any Swift.CVarArg]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CVarArg",
+                    "printedName": "any Swift.CVarArg",
+                    "usr": "s:s7CVarArgP"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation15NSMutableStringC12appendFormatyyAA8NSStringC_s7CVarArg_pdtF",
+            "mangledName": "$s10Foundation15NSMutableStringC12appendFormatyyAA8NSStringC_s7CVarArg_pdtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "deleteCharacters",
+            "printedName": "deleteCharacters(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation15NSMutableStringC16deleteCharacters2inyAA7NSRangeV_tF",
+            "mangledName": "$s10Foundation15NSMutableStringC16deleteCharacters2inyAA7NSRangeV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "insert",
+            "printedName": "insert(_:at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation15NSMutableStringC6insert_2atySS_SitF",
+            "mangledName": "$s10Foundation15NSMutableStringC6insert_2atySS_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceCharacters",
+            "printedName": "replaceCharacters(in:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation15NSMutableStringC17replaceCharacters2in4withyAA7NSRangeV_SStF",
+            "mangledName": "$s10Foundation15NSMutableStringC17replaceCharacters2in4withyAA7NSRangeV_SStF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -40222,6 +40356,690 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "add",
+            "printedName": "add(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC3addyyypF",
+            "mangledName": "$s10Foundation14NSMutableArrayC3addyyypF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addObjects",
+            "printedName": "addObjects(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC10addObjects4fromySayypG_tF",
+            "mangledName": "$s10Foundation14NSMutableArrayC10addObjects4fromySayypG_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "exchangeObject",
+            "printedName": "exchangeObject(at:withObjectAt:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC14exchangeObject2at04withE2AtySi_SitF",
+            "mangledName": "$s10Foundation14NSMutableArrayC14exchangeObject2at04withE2AtySi_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "insert",
+            "printedName": "insert(_:at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC6insert_2atySayypG_AA8IndexSetVtF",
+            "mangledName": "$s10Foundation14NSMutableArrayC6insert_2atySayypG_AA8IndexSetVtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "remove",
+            "printedName": "remove(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC6removeyyypF",
+            "mangledName": "$s10Foundation14NSMutableArrayC6removeyyypF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "remove",
+            "printedName": "remove(_:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC6remove_2inyyp_AA7NSRangeVtF",
+            "mangledName": "$s10Foundation14NSMutableArrayC6remove_2inyyp_AA7NSRangeVtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObject",
+            "printedName": "removeObject(at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC12removeObject2atySi_tF",
+            "mangledName": "$s10Foundation14NSMutableArrayC12removeObject2atySi_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObject",
+            "printedName": "removeObject(identicalTo:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC12removeObject11identicalToyyp_tF",
+            "mangledName": "$s10Foundation14NSMutableArrayC12removeObject11identicalToyyp_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObject",
+            "printedName": "removeObject(identicalTo:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC12removeObject11identicalTo2inyyp_AA7NSRangeVtF",
+            "mangledName": "$s10Foundation14NSMutableArrayC12removeObject11identicalTo2inyyp_AA7NSRangeVtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObjects",
+            "printedName": "removeObjects(at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC13removeObjects2atyAA8IndexSetV_tF",
+            "mangledName": "$s10Foundation14NSMutableArrayC13removeObjects2atyAA8IndexSetV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObjects",
+            "printedName": "removeObjects(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC13removeObjects2inyAA7NSRangeV_tF",
+            "mangledName": "$s10Foundation14NSMutableArrayC13removeObjects2inyAA7NSRangeV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceObject",
+            "printedName": "replaceObject(at:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC13replaceObject2at4withySi_yptF",
+            "mangledName": "$s10Foundation14NSMutableArrayC13replaceObject2at4withySi_yptF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceObjects",
+            "printedName": "replaceObjects(at:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC14replaceObjects2at4withyAA8IndexSetV_SayypGtF",
+            "mangledName": "$s10Foundation14NSMutableArrayC14replaceObjects2at4withyAA8IndexSetV_SayypGtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceObjects",
+            "printedName": "replaceObjects(in:withObjectsFrom:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC14replaceObjects2in04withE4FromyAA7NSRangeV_SayypGtF",
+            "mangledName": "$s10Foundation14NSMutableArrayC14replaceObjects2in04withE4FromyAA7NSRangeV_SayypGtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceObjects",
+            "printedName": "replaceObjects(in:withObjectsFrom:range:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC14replaceObjects2in04withE4From5rangeyAA7NSRangeV_SayypGAItF",
+            "mangledName": "$s10Foundation14NSMutableArrayC14replaceObjects2in04withE4From5rangeyAA7NSRangeV_SayypGAItF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sort",
+            "printedName": "sort(_:context:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Any, Any, Swift.UnsafeMutableRawPointer?) -> Swift.Int",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Any, Any, Swift.UnsafeMutableRawPointer?)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "Swift.UnsafeMutableRawPointer?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UnsafeMutableRawPointer",
+                            "printedName": "Swift.UnsafeMutableRawPointer",
+                            "usr": "s:Sv"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeMutableRawPointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutableRawPointer",
+                    "printedName": "Swift.UnsafeMutableRawPointer",
+                    "usr": "s:Sv"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC4sort_7contextySiyp_ypSvSgtXE_AFtF",
+            "mangledName": "$s10Foundation14NSMutableArrayC4sort_7contextySiyp_ypSvSgtXE_AFtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sort",
+            "printedName": "sort(comparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Any, Any) -> Foundation.ComparisonResult",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComparisonResult",
+                    "printedName": "Foundation.ComparisonResult",
+                    "usr": "s:10Foundation16ComparisonResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Any, Any)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC4sort10comparatoryAA16ComparisonResultOyp_yptXE_tF",
+            "mangledName": "$s10Foundation14NSMutableArrayC4sort10comparatoryAA16ComparisonResultOyp_yptXE_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sort",
+            "printedName": "sort(options:usingComparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSSortOptions",
+                "printedName": "Foundation.NSSortOptions",
+                "usr": "s:10Foundation13NSSortOptionsV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Any, Any) -> Foundation.ComparisonResult",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComparisonResult",
+                    "printedName": "Foundation.ComparisonResult",
+                    "usr": "s:10Foundation16ComparisonResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Any, Any)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC4sort7options15usingComparatoryAA13NSSortOptionsV_AA16ComparisonResultOyp_yptXEtF",
+            "mangledName": "$s10Foundation14NSMutableArrayC4sort7options15usingComparatoryAA13NSSortOptionsV_AA16ComparisonResultOyp_yptXEtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -40688,6 +41506,178 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addEntries",
+            "printedName": "addEntries(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.AnyHashable : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableDictionaryC10addEntries4fromySDys11AnyHashableVypG_tF",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC10addEntries4fromySDys11AnyHashableVypG_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObject",
+            "printedName": "removeObject(forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableDictionaryC12removeObject6forKeyyyp_tF",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC12removeObject6forKeyyyp_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObjects",
+            "printedName": "removeObjects(forKeys:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableDictionaryC13removeObjects7forKeysySayypG_tF",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC13removeObjects7forKeysySayypG_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setObject",
+            "printedName": "setObject(_:forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCopying",
+                "printedName": "any Foundation.NSCopying",
+                "usr": "s:10Foundation9NSCopyingP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableDictionaryC9setObject_6forKeyyyp_AA9NSCopying_ptF",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC9setObject_6forKeyyyp_AA9NSCopying_ptF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setValue",
+            "printedName": "setValue(_:forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Any?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableDictionaryC8setValue_6forKeyyypSg_SStF",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC8setValue_6forKeyyypSg_SStF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -41081,6 +42071,298 @@
               "Dynamic",
               "AccessControl",
               "ObjC"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "append",
+            "printedName": "append(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC6appendyyAA0C0VF",
+            "mangledName": "$s10Foundation13NSMutableDataC6appendyyAA0C0VF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "append",
+            "printedName": "append(_:length:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeRawPointer",
+                "printedName": "Swift.UnsafeRawPointer",
+                "usr": "s:SV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC6append_6lengthySV_SitF",
+            "mangledName": "$s10Foundation13NSMutableDataC6append_6lengthySV_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "compress",
+            "printedName": "compress(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CompressionAlgorithm",
+                "printedName": "Foundation.NSData.CompressionAlgorithm",
+                "usr": "s:10Foundation6NSDataC20CompressionAlgorithmO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC8compress5usingyAA6NSDataC20CompressionAlgorithmO_tKF",
+            "mangledName": "$s10Foundation13NSMutableDataC8compress5usingyAA6NSDataC20CompressionAlgorithmO_tKF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "decompress",
+            "printedName": "decompress(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CompressionAlgorithm",
+                "printedName": "Foundation.NSData.CompressionAlgorithm",
+                "usr": "s:10Foundation6NSDataC20CompressionAlgorithmO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC10decompress5usingyAA6NSDataC20CompressionAlgorithmO_tKF",
+            "mangledName": "$s10Foundation13NSMutableDataC10decompress5usingyAA6NSDataC20CompressionAlgorithmO_tKF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "increaseLength",
+            "printedName": "increaseLength(by:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC14increaseLength2byySi_tF",
+            "mangledName": "$s10Foundation13NSMutableDataC14increaseLength2byySi_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "mutableBytes",
+            "printedName": "mutableBytes",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13NSMutableDataC12mutableBytesSvvp",
+            "mangledName": "$s10Foundation13NSMutableDataC12mutableBytesSvvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutableRawPointer",
+                    "printedName": "Swift.UnsafeMutableRawPointer",
+                    "usr": "s:Sv"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13NSMutableDataC12mutableBytesSvvg",
+                "mangledName": "$s10Foundation13NSMutableDataC12mutableBytesSvvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "replaceBytes",
+            "printedName": "replaceBytes(in:withBytes:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeRawPointer",
+                "printedName": "Swift.UnsafeRawPointer",
+                "usr": "s:SV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC12replaceBytes2in04withE0yAA7NSRangeV_SVtF",
+            "mangledName": "$s10Foundation13NSMutableDataC12replaceBytes2in04withE0yAA7NSRangeV_SVtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceBytes",
+            "printedName": "replaceBytes(in:withBytes:length:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeRawPointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeRawPointer",
+                    "printedName": "Swift.UnsafeRawPointer",
+                    "usr": "s:SV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC12replaceBytes2in04withE06lengthyAA7NSRangeV_SVSgSitF",
+            "mangledName": "$s10Foundation13NSMutableDataC12replaceBytes2in04withE06lengthyAA7NSRangeV_SVSgSitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "resetBytes",
+            "printedName": "resetBytes(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSMutableDataC10resetBytes2inyAA7NSRangeV_tF",
+            "mangledName": "$s10Foundation13NSMutableDataC10resetBytes2inyAA7NSRangeV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
@@ -42959,6 +44241,197 @@
               "Dynamic",
               "AccessControl",
               "ObjC"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "add",
+            "printedName": "add(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NSMutableSetC3addyyypF",
+            "mangledName": "$s10Foundation12NSMutableSetC3addyyypF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addObjects",
+            "printedName": "addObjects(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NSMutableSetC10addObjects4fromySayypG_tF",
+            "mangledName": "$s10Foundation12NSMutableSetC10addObjects4fromySayypG_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "intersect",
+            "printedName": "intersect(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NSMutableSetC9intersectyyShys11AnyHashableVGF",
+            "mangledName": "$s10Foundation12NSMutableSetC9intersectyyShys11AnyHashableVGF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "minus",
+            "printedName": "minus(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NSMutableSetC5minusyyShys11AnyHashableVGF",
+            "mangledName": "$s10Foundation12NSMutableSetC5minusyyShys11AnyHashableVGF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "remove",
+            "printedName": "remove(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NSMutableSetC6removeyyypF",
+            "mangledName": "$s10Foundation12NSMutableSetC6removeyyypF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "union",
+            "printedName": "union(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NSMutableSetC5unionyyShys11AnyHashableVGF",
+            "mangledName": "$s10Foundation12NSMutableSetC5unionyyShys11AnyHashableVGF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
@@ -157689,6 +159162,93 @@
               "Override"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "add",
+            "printedName": "add(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation17NSMutableIndexSetC3add2inyAA7NSRangeV_tF",
+            "mangledName": "$s10Foundation17NSMutableIndexSetC3add2inyAA7NSRangeV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "remove",
+            "printedName": "remove(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation17NSMutableIndexSetC6remove2inyAA7NSRangeV_tF",
+            "mangledName": "$s10Foundation17NSMutableIndexSetC6remove2inyAA7NSRangeV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "shiftIndexesStarting",
+            "printedName": "shiftIndexesStarting(at:by:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation17NSMutableIndexSetC20shiftIndexesStarting2at2byySi_SitF",
+            "mangledName": "$s10Foundation17NSMutableIndexSetC20shiftIndexesStarting2at2byySi_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -162541,6 +164101,150 @@
               "ObjC"
             ],
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "beginEditing",
+            "printedName": "beginEditing()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation25NSMutableAttributedStringC12beginEditingyyF",
+            "mangledName": "$s10Foundation25NSMutableAttributedStringC12beginEditingyyF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "endEditing",
+            "printedName": "endEditing()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation25NSMutableAttributedStringC10endEditingyyF",
+            "mangledName": "$s10Foundation25NSMutableAttributedStringC10endEditingyyF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "insert",
+            "printedName": "insert(_:at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation25NSMutableAttributedStringC6insert_2atyAA012NSAttributedD0C_SitF",
+            "mangledName": "$s10Foundation25NSMutableAttributedStringC6insert_2atyAA012NSAttributedD0C_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "mutableString",
+            "printedName": "mutableString",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableString",
+                "printedName": "Foundation.NSMutableString",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableString"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation25NSMutableAttributedStringC07mutableD0AA0bD0Cvp",
+            "mangledName": "$s10Foundation25NSMutableAttributedStringC07mutableD0AA0bD0Cvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSMutableString",
+                    "printedName": "Foundation.NSMutableString",
+                    "usr": "c:@M@Foundation@objc(cs)NSMutableString"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation25NSMutableAttributedStringC07mutableD0AA0bD0Cvg",
+                "mangledName": "$s10Foundation25NSMutableAttributedStringC07mutableD0AA0bD0Cvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "setAttributedString",
+            "printedName": "setAttributedString(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation25NSMutableAttributedStringC03setcD0yyAA012NSAttributedD0CF",
+            "mangledName": "$s10Foundation25NSMutableAttributedStringC03setcD0yyAA012NSAttributedD0CF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -164821,6 +166525,801 @@
               "Override"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "add",
+            "printedName": "add(_:count:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafePointer<AnyObject>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafePointer",
+                    "printedName": "Swift.UnsafePointer<AnyObject>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "AnyObject"
+                      }
+                    ],
+                    "usr": "s:SP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC3add_5countySPyyXlGSg_SitF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC3add_5countySPyyXlGSg_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addObjects",
+            "printedName": "addObjects(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC10addObjects4fromySayypG_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC10addObjects4fromySayypG_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "exchangeObject",
+            "printedName": "exchangeObject(at:withObjectAt:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC14exchangeObject2at04withF2AtySi_SitF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC14exchangeObject2at04withF2AtySi_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "intersect",
+            "printedName": "intersect(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC9intersectyyAA09NSOrderedD0CF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC9intersectyyAA09NSOrderedD0CF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "intersectSet",
+            "printedName": "intersectSet(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC09intersectD0yyShys11AnyHashableVGF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC09intersectD0yyShys11AnyHashableVGF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "minus",
+            "printedName": "minus(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC5minusyyAA09NSOrderedD0CF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC5minusyyAA09NSOrderedD0CF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "minusSet",
+            "printedName": "minusSet(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC05minusD0yyShys11AnyHashableVGF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC05minusD0yyShys11AnyHashableVGF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "moveObjects",
+            "printedName": "moveObjects(at:to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC11moveObjects2at2toyAA05IndexD0V_SitF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC11moveObjects2at2toyAA05IndexD0V_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObject",
+            "printedName": "removeObject(at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC12removeObject2atySi_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC12removeObject2atySi_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObjects",
+            "printedName": "removeObjects(at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC13removeObjects2atyAA05IndexD0V_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC13removeObjects2atyAA05IndexD0V_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObjects",
+            "printedName": "removeObjects(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC13removeObjects2inySayypG_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC13removeObjects2inySayypG_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceObject",
+            "printedName": "replaceObject(at:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC13replaceObject2at4withySi_yptF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC13replaceObject2at4withySi_yptF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceObjects",
+            "printedName": "replaceObjects(at:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC14replaceObjects2at4withyAA05IndexD0V_SayypGtF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC14replaceObjects2at4withyAA05IndexD0V_SayypGtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "replaceObjects",
+            "printedName": "replaceObjects(in:with:count:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafePointer<AnyObject>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafePointer",
+                    "printedName": "Swift.UnsafePointer<AnyObject>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "AnyObject"
+                      }
+                    ],
+                    "usr": "s:SP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC14replaceObjects2in4with5countyAA7NSRangeV_SPyyXlGSgSitF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC14replaceObjects2in4with5countyAA7NSRangeV_SPyyXlGSgSitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setObject",
+            "printedName": "setObject(_:at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC9setObject_2atyyp_SitF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC9setObject_2atyyp_SitF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sort",
+            "printedName": "sort(comparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Any, Any) -> Foundation.ComparisonResult",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComparisonResult",
+                    "printedName": "Foundation.ComparisonResult",
+                    "usr": "s:10Foundation16ComparisonResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Any, Any)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC4sort10comparatoryAA16ComparisonResultOyp_yptXE_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC4sort10comparatoryAA16ComparisonResultOyp_yptXE_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sort",
+            "printedName": "sort(options:usingComparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSSortOptions",
+                "printedName": "Foundation.NSSortOptions",
+                "usr": "s:10Foundation13NSSortOptionsV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Any, Any) -> Foundation.ComparisonResult",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComparisonResult",
+                    "printedName": "Foundation.ComparisonResult",
+                    "usr": "s:10Foundation16ComparisonResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Any, Any)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC4sort7options15usingComparatoryAA13NSSortOptionsV_AA16ComparisonResultOyp_yptXEtF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC4sort7options15usingComparatoryAA13NSSortOptionsV_AA16ComparisonResultOyp_yptXEtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sort",
+            "printedName": "sort(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Foundation.NSSortDescriptor]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSSortDescriptor",
+                    "printedName": "Foundation.NSSortDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSSortDescriptor"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC4sort5usingySayAA16NSSortDescriptorCG_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC4sort5usingySayAA16NSSortDescriptorCG_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sortRange",
+            "printedName": "sortRange(_:options:usingComparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSSortOptions",
+                "printedName": "Foundation.NSSortOptions",
+                "usr": "s:10Foundation13NSSortOptionsV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Any, Any) -> Foundation.ComparisonResult",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComparisonResult",
+                    "printedName": "Foundation.ComparisonResult",
+                    "usr": "s:10Foundation16ComparisonResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Any, Any)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC9sortRange_7options15usingComparatoryAA7NSRangeV_AA13NSSortOptionsVAA16ComparisonResultOyp_yptXEtF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC9sortRange_7options15usingComparatoryAA7NSRangeV_AA13NSSortOptionsVAA16ComparisonResultOyp_yptXEtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "union",
+            "printedName": "union(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC5unionyyAA09NSOrderedD0CF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC5unionyyAA09NSOrderedD0CF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "unionSet",
+            "printedName": "unionSet(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC05unionD0yyShys11AnyHashableVGF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC05unionD0yyShys11AnyHashableVGF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -435911,6 +438410,604 @@
               "Override"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "addCharacters",
+            "printedName": "addCharacters(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC13addCharacters2inySS_tF",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC13addCharacters2inySS_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "alphanumeric",
+            "printedName": "alphanumeric()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC12alphanumericACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC12alphanumericACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "capitalizedLetter",
+            "printedName": "capitalizedLetter()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC17capitalizedLetterACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC17capitalizedLetterACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "control",
+            "printedName": "control()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC7controlACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC7controlACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "decimalDigit",
+            "printedName": "decimalDigit()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC12decimalDigitACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC12decimalDigitACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "decomposable",
+            "printedName": "decomposable()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC12decomposableACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC12decomposableACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "formIntersection",
+            "printedName": "formIntersection(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CharacterSet",
+                "printedName": "Foundation.CharacterSet",
+                "usr": "s:10Foundation12CharacterSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC16formIntersection4withyAA0cD0V_tF",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC16formIntersection4withyAA0cD0V_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "formUnion",
+            "printedName": "formUnion(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CharacterSet",
+                "printedName": "Foundation.CharacterSet",
+                "usr": "s:10Foundation12CharacterSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC9formUnion4withyAA0cD0V_tF",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC9formUnion4withyAA0cD0V_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "illegal",
+            "printedName": "illegal()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC7illegalACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC7illegalACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bitmapRepresentation:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation21NSMutableCharacterSetC20bitmapRepresentationAcA4DataV_tcfc",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC20bitmapRepresentationAcA4DataV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(charactersIn:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation21NSMutableCharacterSetC12charactersInACSS_tcfc",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC12charactersInACSS_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSMutableCharacterSet?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSMutableCharacterSet",
+                    "printedName": "Foundation.NSMutableCharacterSet",
+                    "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation21NSMutableCharacterSetC14contentsOfFileACSgSS_tcfc",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC14contentsOfFileACSgSS_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(range:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation21NSMutableCharacterSetC5rangeAcA7NSRangeV_tcfc",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC5rangeAcA7NSRangeV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "invert",
+            "printedName": "invert()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC6invertyyF",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC6invertyyF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "letter",
+            "printedName": "letter()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC6letterACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC6letterACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lowercaseLetter",
+            "printedName": "lowercaseLetter()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC15lowercaseLetterACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC15lowercaseLetterACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "newline",
+            "printedName": "newline()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC7newlineACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC7newlineACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "nonBase",
+            "printedName": "nonBase()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC7nonBaseACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC7nonBaseACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "punctuation",
+            "printedName": "punctuation()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC11punctuationACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC11punctuationACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeCharacters",
+            "printedName": "removeCharacters(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC16removeCharacters2inySS_tF",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC16removeCharacters2inySS_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "symbol",
+            "printedName": "symbol()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC6symbolACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC6symbolACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "uppercaseLetter",
+            "printedName": "uppercaseLetter()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC15uppercaseLetterACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC15uppercaseLetterACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "whitespace",
+            "printedName": "whitespace()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC10whitespaceACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC10whitespaceACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "whitespaceAndNewline",
+            "printedName": "whitespaceAndNewline()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableCharacterSet",
+                "printedName": "Foundation.NSMutableCharacterSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableCharacterSet"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation21NSMutableCharacterSetC20whitespaceAndNewlineACyFZ",
+            "mangledName": "$s10Foundation21NSMutableCharacterSetC20whitespaceAndNewlineACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",

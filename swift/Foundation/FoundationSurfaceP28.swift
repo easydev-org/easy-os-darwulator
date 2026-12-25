@@ -11216,6 +11216,128 @@ public extension NSMoveCommand {
     public func setReceiversSpecifier(_ receiversRef: NSScriptObjectSpecifier?) { fatalError() }
 }
 
+public extension NSMutableArray {
+    public func add(_ anObject: Any) { fatalError() }
+    public func addObjects(from otherArray: [Any]) { fatalError() }
+    public func exchangeObject(at idx1: Int, withObjectAt idx2: Int) { fatalError() }
+    public func insert(_ objects: [Any], at indexes: IndexSet) { fatalError() }
+    public func remove(_ anObject: Any) { fatalError() }
+    public func remove(_ anObject: Any, in range: NSRange) { fatalError() }
+    public func removeObject(at index: Int) { fatalError() }
+    public func removeObject(identicalTo anObject: Any) { fatalError() }
+    public func removeObject(identicalTo anObject: Any, in range: NSRange) { fatalError() }
+    public func removeObjects(at indexes: IndexSet) { fatalError() }
+    public func removeObjects(in range: NSRange) { fatalError() }
+    public func replaceObject(at index: Int, with anObject: Any) { fatalError() }
+    public func replaceObjects(at indexes: IndexSet, with objects: [Any]) { fatalError() }
+    public func replaceObjects(in range: NSRange, withObjectsFrom otherArray: [Any]) { fatalError() }
+    public func replaceObjects(in range: NSRange, withObjectsFrom otherArray: [Any], range otherRange: NSRange) { fatalError() }
+    public func sort(_ compare: (Any, Any, UnsafeMutableRawPointer?) -> Int, context: UnsafeMutableRawPointer?) { fatalError() }
+    public func sort(comparator cmptr: (Any, Any) -> ComparisonResult) { fatalError() }
+    public func sort(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) { fatalError() }
+}
+
+public extension NSMutableAttributedString {
+    public func beginEditing() { fatalError() }
+    public func endEditing() { fatalError() }
+    public func insert(_ attrString: NSAttributedString, at loc: Int) { fatalError() }
+    public var mutableString: NSMutableString { get { fatalError() } }
+    public func setAttributedString(_ attrString: NSAttributedString) { fatalError() }
+}
+
+public extension NSMutableCharacterSet {
+    public func addCharacters(in aString: String) { fatalError() }
+    public class func alphanumeric() -> NSMutableCharacterSet { fatalError() }
+    public class func capitalizedLetter() -> NSMutableCharacterSet { fatalError() }
+    public class func control() -> NSMutableCharacterSet { fatalError() }
+    public class func decimalDigit() -> NSMutableCharacterSet { fatalError() }
+    public class func decomposable() -> NSMutableCharacterSet { fatalError() }
+    public func formIntersection(with otherSet: CharacterSet) { fatalError() }
+    public func formUnion(with otherSet: CharacterSet) { fatalError() }
+    public class func illegal() -> NSMutableCharacterSet { fatalError() }
+    public convenience init(bitmapRepresentation data: Data) { fatalError() }
+    public convenience init(charactersIn aString: String) { fatalError() }
+    public convenience init?(contentsOfFile fName: String) { fatalError() }
+    public convenience init(range aRange: NSRange) { fatalError() }
+    public func invert() { fatalError() }
+    public class func letter() -> NSMutableCharacterSet { fatalError() }
+    public class func lowercaseLetter() -> NSMutableCharacterSet { fatalError() }
+    public class func newline() -> NSMutableCharacterSet { fatalError() }
+    public class func nonBase() -> NSMutableCharacterSet { fatalError() }
+    public class func punctuation() -> NSMutableCharacterSet { fatalError() }
+    public func removeCharacters(in aString: String) { fatalError() }
+    public class func symbol() -> NSMutableCharacterSet { fatalError() }
+    public class func uppercaseLetter() -> NSMutableCharacterSet { fatalError() }
+    public class func whitespace() -> NSMutableCharacterSet { fatalError() }
+    public class func whitespaceAndNewline() -> NSMutableCharacterSet { fatalError() }
+}
+
+public extension NSMutableData {
+    public func append(_ other: Data) { fatalError() }
+    public func append(_ bytes: UnsafeRawPointer, length: Int) { fatalError() }
+    public func compress(using algorithm: NSData.CompressionAlgorithm) throws { fatalError() }
+    public func decompress(using algorithm: NSData.CompressionAlgorithm) throws { fatalError() }
+    public func increaseLength(by extraLength: Int) { fatalError() }
+    public var mutableBytes: UnsafeMutableRawPointer { get { fatalError() } }
+    public func replaceBytes(in range: NSRange, withBytes bytes: UnsafeRawPointer) { fatalError() }
+    public func replaceBytes(in range: NSRange, withBytes replacementBytes: UnsafeRawPointer?, length replacementLength: Int) { fatalError() }
+    public func resetBytes(in range: NSRange) { fatalError() }
+}
+
+public extension NSMutableDictionary {
+    public func addEntries(from otherDictionary: [AnyHashable : Any]) { fatalError() }
+    public func removeObject(forKey aKey: Any) { fatalError() }
+    public func removeObjects(forKeys keyArray: [Any]) { fatalError() }
+    public func setObject(_ anObject: Any, forKey aKey: NSCopying) { fatalError() }
+    public func setValue(_ value: Any?, forKey key: String) { fatalError() }
+}
+
+public extension NSMutableIndexSet {
+    public func add(in range: NSRange) { fatalError() }
+    public func remove(in range: NSRange) { fatalError() }
+    public func shiftIndexesStarting(at index: Int, by delta: Int) { fatalError() }
+}
+
+public extension NSMutableOrderedSet {
+    public func add(_ objects: UnsafePointer<AnyObject>?, count: Int) { fatalError() }
+    public func addObjects(from array: [Any]) { fatalError() }
+    public func exchangeObject(at idx1: Int, withObjectAt idx2: Int) { fatalError() }
+    public func intersect(_ other: NSOrderedSet) { fatalError() }
+    public func intersectSet(_ other: Set<AnyHashable>) { fatalError() }
+    public func minus(_ other: NSOrderedSet) { fatalError() }
+    public func minusSet(_ other: Set<AnyHashable>) { fatalError() }
+    public func moveObjects(at indexes: IndexSet, to idx: Int) { fatalError() }
+    public func removeObject(at idx: Int) { fatalError() }
+    public func removeObjects(at indexes: IndexSet) { fatalError() }
+    public func removeObjects(in array: [Any]) { fatalError() }
+    public func replaceObject(at idx: Int, with object: Any) { fatalError() }
+    public func replaceObjects(at indexes: IndexSet, with objects: [Any]) { fatalError() }
+    public func replaceObjects(in range: NSRange, with objects: UnsafePointer<AnyObject>?, count: Int) { fatalError() }
+    public func setObject(_ obj: Any, at idx: Int) { fatalError() }
+    public func sort(comparator cmptr: (Any, Any) -> ComparisonResult) { fatalError() }
+    public func sort(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) { fatalError() }
+    public func sort(using sortDescriptors: [NSSortDescriptor]) { fatalError() }
+    public func sortRange(_ range: NSRange, options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) { fatalError() }
+    public func union(_ other: NSOrderedSet) { fatalError() }
+    public func unionSet(_ other: Set<AnyHashable>) { fatalError() }
+}
+
+public extension NSMutableSet {
+    public func add(_ object: Any) { fatalError() }
+    public func addObjects(from array: [Any]) { fatalError() }
+    public func intersect(_ otherSet: Set<AnyHashable>) { fatalError() }
+    public func minus(_ otherSet: Set<AnyHashable>) { fatalError() }
+    public func remove(_ object: Any) { fatalError() }
+    public func union(_ otherSet: Set<AnyHashable>) { fatalError() }
+}
+
+public extension NSMutableString {
+    public func appendFormat(_ format: NSString, _ args: any CVarArg...) { fatalError() }
+    public func deleteCharacters(in range: NSRange) { fatalError() }
+    public func insert(_ aString: String, at loc: Int) { fatalError() }
+    public func replaceCharacters(in range: NSRange, with aString: String) { fatalError() }
+}
+
 public extension NSNameSpecifier {
     public convenience init?(coder inCoder: NSCoder) { fatalError() }
     public convenience init(containerClassDescription classDesc: NSScriptClassDescription, containerSpecifier container: NSScriptObjectSpecifier?, key property: String, name: String) { fatalError() }

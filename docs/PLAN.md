@@ -3833,3 +3833,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 85.6%（14,010/16,367，apple-only 2,357，ours-only 2,003，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.7%；host 82/82；
   ABI 基线 43,364 符号；全部门禁 PASS。
+
+## P27.7s — 可变桥接子类成员（NSMutableArray/NSMutableOrderedSet/...，Foundation 86.2%）
+
+- `FoundationSurfaceP28.swift`：解除对 `NSMutableString`/`NSMutableData`/`NSMutableArray`/`NSMutableDictionary`/
+  `NSMutableSet`/`NSMutableOrderedSet`/`NSMutableIndexSet`/`NSMutableAttributedString`/`NSMutableCharacterSet`
+  的整类跳过，补回这些可变子类的 Apple 成员（`add(_:)`/`addObjects(from:)`/`insert(_:at:)`/`remove(_:)`/
+  `replace(_:with:)`/`sort(using:)`/`addCharacters(in:)`/`formUnion(with:)`/`append(_:)`/`replaceBytes(in:withBytes:)` 等约 150 项）；
+  `NSMutableURLRequest` 仍保持跳过（其属性与 `NSURLRequest` 冲突且 extension 无法 override）。
+- Conformance：**Foundation 86.2%（14,105/16,367，apple-only 2,262，ours-only 2,003，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.7%；host 82/82；
+  ABI 基线 43,459 符号；全部门禁 PASS。
