@@ -1802,6 +1802,153 @@ extension ModifiedContent: ViewModifier where Content: ViewModifier, Modifier: V
     }
 }
 
+// ---- P27.3z+23: Apple ABI effect modifier helper types ---------------------
+
+extension View {
+    public func containerBackground<S: ShapeStyle>(_ style: S, for container: ContainerBackgroundPlacement) -> some View {
+        var m = _Mod(name: "containerBackground", args: ["placement": "\(container.rawValue)"])
+        if let c = style as? Color { m.color = c }
+        return _ModifiedView(self, m)
+    }
+}
+
+@frozen public struct _TransformEffect: GeometryEffect, Equatable {
+    public var transform: CGAffineTransform
+    @inlinable public init(transform: CGAffineTransform) { self.transform = transform }
+    public func effectValue(size: CGSize) -> ProjectionTransform { return ProjectionTransform(transform) }
+    public static func == (a: _TransformEffect, b: _TransformEffect) -> Bool {
+        return a.transform.a == b.transform.a && a.transform.b == b.transform.b && a.transform.c == b.transform.c
+            && a.transform.d == b.transform.d && a.transform.tx == b.transform.tx && a.transform.ty == b.transform.ty
+    }
+    public typealias AnimatableData = EmptyAnimatableData
+    public typealias Body = Never
+}
+extension _TransformEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "transformEffect"])
+        var m = _Mod(name: "transformEffect"); m.affineTransform = transform
+        node.mod = m; node.add(content()); return node
+    }
+}
+@frozen public struct _ProjectionEffect: GeometryEffect, Equatable {
+    public var transform: ProjectionTransform
+    @inlinable public init(transform: ProjectionTransform) { self.transform = transform }
+    public func effectValue(size: CGSize) -> ProjectionTransform { return transform }
+    public static func == (a: _ProjectionEffect, b: _ProjectionEffect) -> Bool { return a.transform == b.transform }
+    public typealias AnimatableData = EmptyAnimatableData
+    public typealias Body = Never
+}
+extension _ProjectionEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "projectionEffect"])
+        var m = _Mod(name: "projectionEffect"); m.projection = transform
+        node.mod = m; node.add(content()); return node
+    }
+}
+@frozen public struct _Rotation3DEffect: GeometryEffect, Equatable {
+    public var angle: Angle
+    public var axis: (x: CGFloat, y: CGFloat, z: CGFloat)
+    public var anchor: UnitPoint
+    public var anchorZ: CGFloat
+    public var perspective: CGFloat
+    @inlinable public init(angle: Angle, axis: (x: CGFloat, y: CGFloat, z: CGFloat), anchor: UnitPoint = .center, anchorZ: CGFloat = 0, perspective: CGFloat = 1) {
+        self.angle = angle; self.axis = axis; self.anchor = anchor; self.anchorZ = anchorZ; self.perspective = perspective
+    }
+    public func effectValue(size: CGSize) -> ProjectionTransform { return ProjectionTransform() }
+    public typealias AnimatableData = AnimatablePair<Angle.AnimatableData, AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>>>
+    public var animatableData: AnimatableData {
+        get { AnimatablePair(angle.animatableData, AnimatablePair(anchor.x, AnimatablePair(anchor.y, perspective))) }
+        set { angle.animatableData = newValue.first; anchor.x = newValue.second.first; anchor.y = newValue.second.second.first; perspective = newValue.second.second.second }
+    }
+    public static func == (lhs: _Rotation3DEffect, rhs: _Rotation3DEffect) -> Bool {
+        return lhs.angle == rhs.angle && lhs.axis.x == rhs.axis.x && lhs.axis.y == rhs.axis.y && lhs.axis.z == rhs.axis.z
+            && lhs.anchor == rhs.anchor && lhs.anchorZ == rhs.anchorZ && lhs.perspective == rhs.perspective
+    }
+    public typealias Body = Never
+}
+extension _Rotation3DEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "rotation3DEffect"])
+        var m = _Mod(name: "rotation3DEffect"); m.rotation3DAngle = angle.degrees; m.rotation3DAxis = axis; m.rotationAnchor = anchor
+        node.mod = m; node.add(content()); return node
+    }
+}
+@frozen public struct _SafeAreaIgnoringLayout: ViewModifier {
+    public var edges: Edge.Set
+    @inlinable public init(edges: Edge.Set = .all) { self.edges = edges }
+    public typealias AnimatableData = EmptyAnimatableData
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _SafeAreaIgnoringLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "edgesIgnoringSafeArea"])
+        node.mod = _Mod(name: "edgesIgnoringSafeArea", args: ["edges": "\(edges.rawValue)"])
+        node.add(content()); return node
+    }
+}
+@frozen public struct _ForegroundStyleModifier2<S1: ShapeStyle, S2: ShapeStyle>: ViewModifier {
+    public var primary: S1
+    public var secondary: S2
+    @inlinable public init(primary: S1, secondary: S2) { self.primary = primary; self.secondary = secondary }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _ForegroundStyleModifier2: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "foregroundStyle"])
+        var m = _Mod(name: "foregroundStyle"); if let c = primary as? Color { m.color = c }
+        node.mod = m; node.add(content()); return node
+    }
+}
+@frozen public struct _ForegroundStyleModifier3<S1: ShapeStyle, S2: ShapeStyle, S3: ShapeStyle>: ViewModifier {
+    public var primary: S1
+    public var secondary: S2
+    public var tertiary: S3
+    @inlinable public init(primary: S1, secondary: S2, tertiary: S3) {
+        self.primary = primary; self.secondary = secondary; self.tertiary = tertiary
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _ForegroundStyleModifier3: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "foregroundStyle"])
+        var m = _Mod(name: "foregroundStyle"); if let c = primary as? Color { m.color = c }
+        node.mod = m; node.add(content()); return node
+    }
+}
+@frozen public struct _SymbolEffectsRemovedModifier: ViewModifier {
+    @usableFromInline var isEnabled: Bool
+    @_alwaysEmitIntoClient init(isEnabled: Bool) { self.isEnabled = isEnabled }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _SymbolEffectsRemovedModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "symbolEffectsRemoved"])
+        node.mod = _Mod(name: "symbolEffectsRemoved", args: ["removed": isEnabled ? "1" : "0"])
+        node.add(content()); return node
+    }
+}
+@frozen public struct _IndefiniteSymbolEffectModifier: ViewModifier {
+    @usableFromInline var config: Any
+    @usableFromInline var options: SymbolEffectOptions
+    @usableFromInline var isActive: Bool
+    @_alwaysEmitIntoClient init<T: IndefiniteSymbolEffect & SymbolEffect>(effect: T, options: SymbolEffectOptions, isActive: Bool) {
+        self.config = effect; self.options = options; self.isActive = isActive
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _IndefiniteSymbolEffectModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "symbolEffect"])
+        node.mod = _Mod(name: "symbolEffect", args: ["effect": "\(config)", "active": isActive ? "1" : "0"])
+        node.add(content()); return node
+    }
+}
+
 // ---- P27.3z+20: Apple ABI modifier helper types ---------------------------
 
 @frozen public struct _MaskAlignmentEffect<Mask: View>: ViewModifier {

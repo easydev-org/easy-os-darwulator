@@ -56,14 +56,14 @@ extension View {
     @_disfavoredOverload public func overlayPreferenceValue<K: PreferenceKey, V: View>(_v0: Void = (), _ key: K.Type, alignment: Alignment, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View { return _ModifiedView(self, _Mod(name: "overlayPreferenceValue")) }
 
     // ---- containers / layout ----------------------------------------------
-    public func containerBackground<V: View>(for container: ContainerBackgroundPlacement, alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View { return _ModifiedView(self, _Mod(name: "containerBackground")) }
+    public func containerBackground<V: View>(for container: ContainerBackgroundPlacement, alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View { let n = _renderAny(content()); return _ModifiedView(self, _Mod(name: "containerBackground", args: ["placement": "\(container.rawValue)", "align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { n })) }
     public func containerRelativeFrame(_ axes: Axis.Set, alignment: Alignment = .center) -> some View { return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes.rawValue)", "align": "\(alignment.h.raw)/\(alignment.v.raw)"])) }
     public func containerRelativeFrame(_ axes: Axis.Set, count: Int, span: Int = 1, spacing: CGFloat, alignment: Alignment = .center) -> some View { return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes.rawValue)", "count": "\(count)", "span": "\(span)", "align": "\(alignment.h.raw)/\(alignment.v.raw)"])) }
-    public func contentMargins(_ length: CGFloat, for placement: ContentMarginPlacement = .automatic) -> some View { return _ModifiedView(self, _Mod(name: "contentMargins", args: ["l": "\(length)"])) }
+    public func contentMargins(_ length: CGFloat, for placement: ContentMarginPlacement = .automatic) -> some View { return _ModifiedView(self, _Mod(name: "contentMargins", args: ["top": "\(length)", "leading": "\(length)", "bottom": "\(length)", "trailing": "\(length)", "edges": "15"])) }
     public func contentShape<S: Shape>(_ kind: ContentShapeKinds, _ shape: S, eoFill: Bool = false) -> some View { return _ModifiedView(self, _Mod(name: "contentShape")) }
     public func contextMenu<MenuItems: View>(_ contextMenu: ContextMenu<MenuItems>?) -> some View { return _ModifiedView(self, _Mod(name: "contextMenu")) }
     public func defaultScrollAnchor(_ anchor: UnitPoint?, for role: ScrollAnchorRole) -> some View { return _ModifiedView(self, _Mod(name: "defaultScrollAnchor")) }
-    public func scenePadding(_ padding: ScenePadding, edges: Edge.Set = .all) -> some View { return _ModifiedView(self, _Mod(name: "scenePadding")) }
+    public func scenePadding(_ padding: ScenePadding, edges: Edge.Set = .all) -> some View { return _ModifiedView(self, _Mod(name: "scenePadding", args: ["edges": "\(edges.rawValue)", "length": padding == .standard ? "16" : "8"])) }
     public func safeAreaPadding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["edges": "\(edges.rawValue)", "length": "\(length ?? 8)"])) }
     public func inspectorColumnWidth(_ width: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "inspectorColumnWidth")) }
     public func presentationBackground<V: View>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View { return _ModifiedView(self, _Mod(name: "presentationBackground")) }
@@ -99,7 +99,7 @@ extension View {
     public func searchFocused<V: Hashable>(_ binding: FocusState<V>.Binding, equals value: V) -> some View { return _ModifiedView(self, _Mod(name: "searchFocused")) }
 
     // ---- styles / gestures ------------------------------------------------
-    public func foregroundStyle<S1: ShapeStyle, S2: ShapeStyle>(_ primary: S1, _ secondary: S2) -> some View { var m = _Mod(name: "foregroundStyle"); m.shapeStyleValue = primary; return _ModifiedView(self, m) }
+    public func foregroundStyle<S1: ShapeStyle, S2: ShapeStyle>(_ primary: S1, _ secondary: S2) -> some View { var m = _Mod(name: "foregroundStyle"); m.shapeStyleValue = primary; if let c = primary as? Color { m.color = c }; return _ModifiedView(self, m) }
     public func foregroundStyle<S1: ShapeStyle, S2: ShapeStyle, S3: ShapeStyle>(_ primary: S1, _ secondary: S2, _ tertiary: S3) -> some View { var m = _Mod(name: "foregroundStyle"); m.shapeStyleValue = primary; return _ModifiedView(self, m) }
     public func gesture<T: Gesture>(_ gesture: T, isEnabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "gesture", args: ["enabled": isEnabled ? "1" : "0"])) }
     public func gesture<T: Gesture>(_ gesture: T, name: String, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "gesture", args: ["name": name, "enabled": isEnabled ? "1" : "0"])) }
@@ -137,7 +137,7 @@ extension View {
     @_disfavoredOverload public func onTapGesture(count: Int = 1, coordinateSpace: CoordinateSpace = .local, perform action: @escaping (CGPoint) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onTap")) }
     public func scrollIndicatorsFlash(onAppear: Bool) -> some View { return _ModifiedView(self, _Mod(name: "scrollIndicatorsFlash")) }
     public func scrollPosition(id: Binding<(some Hashable)?>, anchor: UnitPoint? = nil) -> some View { return _ModifiedView(self, _Mod(name: "scrollPosition")) }
-    public func scrollTransition(topLeading: ScrollTransitionConfiguration, bottomTrailing: ScrollTransitionConfiguration, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View { return _ModifiedView(self, _Mod(name: "scrollTransition")) }
+    public func scrollTransition(topLeading: ScrollTransitionConfiguration, bottomTrailing: ScrollTransitionConfiguration, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View { return _ModifiedView(self, _Mod(name: "scrollTransition", args: ["axis": axis == nil ? "auto" : "\(axis!.rawValue)"])) }
     public func searchScopes<V: Hashable, S: View>(_ scope: Binding<V>, activation: SearchScopeActivation, @ViewBuilder _ scopes: () -> S) -> some View { return _ModifiedView(self, _Mod(name: "searchScopes")) }
     public func searchSuggestions(_ visibility: Visibility, for placements: SearchSuggestionsPlacement.Set) -> some View { return _ModifiedView(self, _Mod(name: "searchSuggestions")) }
 

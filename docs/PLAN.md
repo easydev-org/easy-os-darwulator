@@ -3379,3 +3379,33 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   - `Keyframes._resolve(into:initialValue:initialVelocity:)` 协议要求及 `KeyframeTrack._resolve` 的 `Value` 签名。
 - 结果：SwiftUI **100.0%（59,691/59,691，apple-only 0）**，SwiftUICore **100.0%（9,908/9,908，apple-only 0）**；
   conformance 0/0；14 个 Apple-SDK 客户端全部 100%；host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS。
+
+
+## P27.3z+23 — 透传修饰符真实行为（视觉特效/变换/容器/配色/文本）、p273c E2E、swiftui_effects 客户端 100%
+
+- 渲染器 `SwiftUI.swift` / `SwiftUIViewModifiers*.swift` / `SwiftUIViewOverloadsP27.swift`：
+  - `containerBackground(_:for:)`：真实绘制容器背景色（或 builder 视图）并统计 `containerBackgrounds`；
+  - `contentMargins(_:for:)` / `scenePadding(_:edges:)`：真实测量与内缩绘制；
+  - `colorScheme`：写入 `envValues.colorScheme`；
+  - `textScale`：真实缩放字号（`_textScaleFactor`：default=1.15、secondary=0.85）并统计 `textScales`；
+  - `strikethrough`：绘制删除线并统计 `strikethroughs`；`Text` 内联删除线同样处理；
+  - `transformEffect` / `projectionEffect`：应用真实仿射/投影矩阵；`rotation3DEffect`：按主轴旋转或透视压缩；
+  - `visualEffect`：调用闭包并统计 `visualEffectCalls`（新增 Apple 形状 `visualEffect((EmptyVisualEffect, GeometryProxy) -> some VisualEffect)`）；
+  - `help` 记录 `helpTexts`；`symbolEffect`/`symbolEffectsRemoved` 记录 `symbolEffects`；
+  - `containerBackground<S: ShapeStyle>(_:for:)` 改为 Apple 形状（`where S : ShapeStyle`）。
+  - 新增 Apple ABI 辅助修饰符类型：`_TransformEffect`、`_ProjectionEffect`、`_Rotation3DEffect`、
+    `_SafeAreaIgnoringLayout`、`_ForegroundStyleModifier2/3`、`_SymbolEffectsRemovedModifier`、
+    `_IndefiniteSymbolEffectModifier`（均带 `ViewModifier`/`GeometryEffect` 一致性与渲染节点）。
+  - `_Mod` 新增 `affineTransform`/`projection`/`rotation3D*`/`visualEffectClosure`/`strikethrough*`/`helpText`；
+    `_Env` 新增 `textScale`/`strikethrough`/`strikethroughColor`；`_RenderStats` 新增 6 个可观测字段。
+- 新增真实行为 E2E `tests/ui/p273c.swift` + `tests/ui/run_p273c.sh`（接入 `tests/run_all.sh`，总数 75 → 76）：
+  像素级校验 containerBackground、contentMargins/scenePadding 帧布局、textScale 字号、strikethrough 绘制、
+  transform/projection 位移、rotation3DEffect 旋转 op、visualEffect/help/symbolEffect 统计。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_effects.swift`（177 个未定义符号，**100.0%** 解析）：
+  覆盖 containerBackground、contentMargins、scenePadding、colorScheme、textScale、strikethrough、
+  多参数 foregroundStyle、transformEffect、projectionEffect、rotation3DEffect、visualEffect、help、
+  symbolEffect(.bounce/.pulse/.variableColor)、symbolEffectsRemoved、edgesIgnoringSafeArea、safeAreaPadding、
+  containerRelativeFrame、zIndex、overlay/background 对齐、aspectRatio/scaledToFit、drawingGroup/compositingGroup 组合。
+  客户端数 14 → 15，全部 100%。
+- 门禁：host 76/76、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，
+  SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,601 符号（SwiftUI 8,471）。

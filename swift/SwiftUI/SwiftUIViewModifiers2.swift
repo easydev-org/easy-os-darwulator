@@ -103,11 +103,11 @@ extension View {
         }
         return _ModifiedView(self, m)
     }
-    @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, isActive: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
+    @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, isActive: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect", args: ["effect": "\(T.self)", "active": isActive ? "1" : "0"])) }
     @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
     @_disfavoredOverload public func symbolEffect<T: DiscreteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Int) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
     @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Bool) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
-    @_disfavoredOverload public func textScale(_ scale: Text.Scale = .default, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "textScale")) }
+    @_disfavoredOverload public func textScale(_ scale: Text.Scale = .default, isEnabled: Bool = true) -> some View { let name: String = isEnabled ? (scale == .secondary ? "secondary" : "default") : "default"; return _ModifiedView(self, _Mod(name: "textScale", args: ["scale": name])) }
     @_disfavoredOverload public func navigationDocument<D: FileDocument>(_ document: D) -> some View { return _ModifiedView(self, _Mod(name: "navigationDocument")) }
     @_disfavoredOverload public func previewLayout(_ value: PreviewLayout) -> some View { return _ModifiedView(self, _Mod(name: "previewLayout")) }
     @_disfavoredOverload public func previewContext<C>(_ value: C) -> some View {return _ModifiedView(self, _Mod(name: "previewContext"))}
@@ -253,7 +253,7 @@ extension View {
     @_disfavoredOverload public func truncationMode(_ mode: Text.TruncationMode) -> some View { return _ModifiedView(self, _Mod(name: "truncationMode", args: ["mode": "\(mode)"])) }
     @_disfavoredOverload public func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": titleKey.key])) }
     @_disfavoredOverload public func navigationTitle(_ title: Text) -> some View { return _ModifiedView(self, _Mod(name: "navTitle", args: ["title": String(describing: title)])) }
-    @_disfavoredOverload public func help(_ textKey: LocalizedStringKey) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": textKey.key])) }
+    @_disfavoredOverload public func help(_ textKey: LocalizedStringKey) -> some View { var m = _Mod(name: "help", args: ["text": textKey.key]); m.helpText = textKey.key; return _ModifiedView(self, m) }
     public func accessibilityLabel(_ label: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: label.key)) }
     public func accessibilityLabel(_ label: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: _textString(label))) }
     @_disfavoredOverload public func accessibilityLabel(_ label: LocalizedStringKey, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: label.key)) }

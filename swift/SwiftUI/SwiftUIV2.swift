@@ -406,7 +406,10 @@ extension View {
         return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes)"]))
     }
     public func visualEffect(_ effect: @escaping (Any, CGSize) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "visualEffect"))
+        var m = _Mod(name: "visualEffect"); m.visualEffectClosure = effect; return _ModifiedView(self, m)
+    }
+    public func visualEffect(_ effect: @escaping @Sendable (EmptyVisualEffect, GeometryProxy) -> some VisualEffect) -> some View {
+        var m = _Mod(name: "visualEffect"); m.visualEffectClosure = { _, size in _ = effect(EmptyVisualEffect(), GeometryProxy(size: size)) }; return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func blendMode(_ mode: Int) -> some View {
         return _ModifiedView(self, _Mod(name: "blendMode", args: ["mode": "\(mode)"]))
@@ -434,7 +437,7 @@ extension View {
     @inlinable public func clipped(antialiased: Bool = false) -> some View {
         return clipShape(Rectangle(), style: FillStyle(antialiased: antialiased))
     }
-    public func help(_ text: String) -> some View { return _ModifiedView(self, _Mod(name: "help", args: ["text": text])) }
+    public func help(_ text: String) -> some View { var m = _Mod(name: "help", args: ["text": text]); m.helpText = text; return _ModifiedView(self, m) }
     @_disfavoredOverload public func accessibilityLabel(_ label: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(label: label)) }
     @_disfavoredOverload public func accessibilityIdentifier(_ id: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(identifier: id)) }
     public func accessibilityHint(_ hint: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(hint: hint)) }
@@ -498,7 +501,7 @@ extension View {
     public func navigationSplitViewStyle(_ style: Int) -> some View { return self }
     public func tabViewStyle(_ style: Int) -> some View { return self }
     public func tableStyle(_ style: Int) -> some View { return self }
-    public func scenePadding(_ edges: Edge.Set = .all) -> some View { return self }
+    public func scenePadding(_ edges: Edge.Set = .all) -> some View { return _ModifiedView(self, _Mod(name: "scenePadding", args: ["edges": "\(edges.rawValue)", "length": "8"])) }
     
     public func minimumScaleFactor(_ factor: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "minimumScaleFactor", args: ["f": "\(factor)"])) }
     public func monospacedDigit() -> some View { return _ModifiedView(self, _Mod(name: "monospacedDigit")) }

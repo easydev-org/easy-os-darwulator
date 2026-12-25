@@ -40,11 +40,11 @@ extension View {
     public func colorEffect(_ shader: Shader, isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "colorEffect"))}
     public func colorInvert() -> some View { var m = _Mod(name: "colorInvert", args: ["amount": "1"]); return _ModifiedView(self, m) }
     public func colorMultiply(_ color: Color) -> some View { var m = _Mod(name: "colorMultiply", color: color); return _ModifiedView(self, m) }
-    public func colorScheme(_ colorScheme: ColorScheme) -> some View {return _ModifiedView(self, _Mod(name: "colorScheme"))}
-    public func containerBackground<S>(_ style: S, for container: ContainerBackgroundPlacement) -> some View {return _ModifiedView(self, _Mod(name: "containerBackground"))}
+    public func colorScheme(_ colorScheme: ColorScheme) -> some View {return _ModifiedView(self, _Mod(name: "colorScheme", args: ["scheme": "\(colorScheme.rawValue)"]))}
+    public func containerBackground<S>(_ style: S, for container: ContainerBackgroundPlacement) -> some View { var m = _Mod(name: "containerBackground", args: ["placement": "\(container.rawValue)"]); if let c = style as? Color { m.color = c }; return _ModifiedView(self, m) }
     public func containerShape<T>(_ shape: T) -> some View {return _ModifiedView(self, _Mod(name: "containerShape"))}
     public func containerValue<V>(_ keyPath: WritableKeyPath<ContainerValues, V>, _ value: V) -> some View {return _ModifiedView(self, _Mod(name: "containerValue"))}
-    public func contentMargins(_ edges: Edge.Set = .all, _ insets: EdgeInsets, for placement: ContentMarginPlacement = .automatic) -> some View {return _ModifiedView(self, _Mod(name: "contentMargins"))}
+    public func contentMargins(_ edges: Edge.Set = .all, _ insets: EdgeInsets, for placement: ContentMarginPlacement = .automatic) -> some View { return _ModifiedView(self, _Mod(name: "contentMargins", args: ["top": "\(insets.top)", "leading": "\(insets.leading)", "bottom": "\(insets.bottom)", "trailing": "\(insets.trailing)", "edges": "\(edges.rawValue)"])) }
     public func contentTransition(_ transition: ContentTransition) -> some View {return _ModifiedView(self, _Mod(name: "contentTransition"))}
     public func contrast(_ amount: Double) -> some View { var m = _Mod(name: "contrast", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func controlGroupStyle<S>(_ style: S) -> some View {
@@ -90,7 +90,7 @@ extension View {
     }
     public func dismissalConfirmationDialog<A>(_ titleKey: LocalizedStringKey, shouldPresent: Bool, @ViewBuilder actions: () -> A) -> some View {return _ModifiedView(self, _Mod(name: "dismissalConfirmationDialog"))}
     public func distortionEffect(_ shader: Shader, maxSampleOffset: CGSize, isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "distortionEffect"))}
-    public func edgesIgnoringSafeArea(_ edges: Edge.Set) -> some View {return _ModifiedView(self, _Mod(name: "edgesIgnoringSafeArea"))}
+    public func edgesIgnoringSafeArea(_ edges: Edge.Set) -> some View { return _ModifiedView(self, _Mod(name: "edgesIgnoringSafeArea", args: ["edges": "\(edges.rawValue)"])) }
     public func equatable() -> some View {return _ModifiedView(self, _Mod(name: "equatable"))}
     public func fileDialogBrowserOptions(_ options: FileDialogBrowserOptions) -> some View {return _ModifiedView(self, _Mod(name: "fileDialogBrowserOptions"))}
     public func fileDialogConfirmationLabel<S>(_ label: S) -> some View {return _ModifiedView(self, _Mod(name: "fileDialogConfirmationLabel"))}
@@ -208,10 +208,10 @@ extension View {
     public func previewDevice(_ value: PreviewDevice?) -> some View {return _ModifiedView(self, _Mod(name: "previewDevice"))}
     public func previewDisplayName(_ value: String?) -> some View {return _ModifiedView(self, _Mod(name: "previewDisplayName"))}
     public func previewInterfaceOrientation(_ value: InterfaceOrientation) -> some View {return _ModifiedView(self, _Mod(name: "previewInterfaceOrientation"))}
-    public func projectionEffect(_ transform: ProjectionTransform) -> some View {return _ModifiedView(self, _Mod(name: "projectionEffect"))}
+    public func projectionEffect(_ transform: ProjectionTransform) -> some View { var m = _Mod(name: "projectionEffect"); m.projection = transform; return _ModifiedView(self, m) }
     public func renameAction(_ isFocused: FocusState<Bool>.Binding) -> some View {return _ModifiedView(self, _Mod(name: "renameAction"))}
     public func replaceDisabled(_ isDisabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "replaceDisabled"))}
-    public func rotation3DEffect(_ angle: Angle, axis: (x: CGFloat, y: CGFloat, z: CGFloat), anchor: UnitPoint = .center, anchorZ: CGFloat = 0, perspective: CGFloat = 1) -> some View {return _ModifiedView(self, _Mod(name: "rotation3DEffect"))}
+    public func rotation3DEffect(_ angle: Angle, axis: (x: CGFloat, y: CGFloat, z: CGFloat), anchor: UnitPoint = .center, anchorZ: CGFloat = 0, perspective: CGFloat = 1) -> some View { var m = _Mod(name: "rotation3DEffect"); m.rotation3DAngle = angle.degrees; m.rotation3DAxis = axis; m.rotationAnchor = anchor; return _ModifiedView(self, m) }
     public func rotationEffect(_ angle: Angle, anchor: UnitPoint = .center) -> some View { var m = _Mod(name: "rotationEffect"); m.rotationDegrees = angle.degrees; m.rotationAnchor = anchor; return _ModifiedView(self, m) }
     public func saturation(_ amount: Double) -> some View { var m = _Mod(name: "saturation", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func scaleEffect(_ scale: CGSize, anchor: UnitPoint = .center) -> some View { var m = _Mod(name: "scaleEffect"); m.scaleX = scale.width; m.scaleY = scale.height; m.scaleAnchor = anchor; return _ModifiedView(self, m) }
@@ -243,7 +243,7 @@ extension View {
     public func submitScope(_ isBlocking: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "submitScope"))}
     public func supportedVolumeViewpoints(_ viewpoints: SquareAzimuth.Set) -> some View {return _ModifiedView(self, _Mod(name: "supportedVolumeViewpoints"))}
     public func swipeActions<T>(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, @ViewBuilder content: () -> T) -> some View {return _ModifiedView(self, _Mod(name: "swipeActions"))}
-    public func symbolEffectsRemoved(_ isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "symbolEffectsRemoved"))}
+    public func symbolEffectsRemoved(_ isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "symbolEffectsRemoved", args: ["removed": isEnabled ? "1" : "0"]))}
     public func symbolVariant(_ variant: SymbolVariants) -> some View {return _ModifiedView(self, _Mod(name: "symbolVariant"))}
     public func tabViewCustomization(_ customization: Binding<TabViewCustomization>?) -> some View {return _ModifiedView(self, _Mod(name: "tabViewCustomization"))}
     public func tabViewSidebarBottomBar<Content>(@ViewBuilder content: () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "tabViewSidebarBottomBar"))}
@@ -265,7 +265,7 @@ extension View {
     public func touchBarItemPresence(_ presence: TouchBarItemPresence) -> some View {return _ModifiedView(self, _Mod(name: "touchBarItemPresence"))}
     public func touchBarItemPrincipal(_ principal: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "touchBarItemPrincipal"))}
     public func transaction(_ transform: @escaping (inout Transaction) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "transaction"))}
-    public func transformEffect(_ transform: CGAffineTransform) -> some View {return _ModifiedView(self, _Mod(name: "transformEffect"))}
+    public func transformEffect(_ transform: CGAffineTransform) -> some View { var m = _Mod(name: "transformEffect"); m.affineTransform = transform; return _ModifiedView(self, m) }
     public func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "transformEnvironment"))}
     public func typeSelectEquivalent(_ text: Text?) -> some View {return _ModifiedView(self, _Mod(name: "typeSelectEquivalent"))}
     public func unredacted() -> some View {return _ModifiedView(self, _Mod(name: "unredacted"))}

@@ -123904,6 +123904,15 @@
     "userActivity(_:isActive:_:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE12visualEffectyQrqd__AA011EmptyVisualE0V_AA13GeometryProxyVtYbcAA0gE0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func visualEffect(_ effect: @escaping @Sendable (EmptyVisualEffect, GeometryProxy) -> some VisualEffect) -> some View\n",
+   "title": [
+    "View",
+    "visualEffect(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE12visualEffectyQryyp_So6CGSizeVtcF": {
    "access": "public",
    "kind": "swift.method",
@@ -125783,6 +125792,15 @@
    "title": [
     "View",
     "containerBackground(for:alignment:content:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE19containerBackground_3forQrqd___AA09ContainerE9PlacementVtAA10ShapeStyleRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func containerBackground<S>(_ style: S, for container: ContainerBackgroundPlacement) -> some View where S : ShapeStyle\n",
+   "title": [
+    "View",
+    "containerBackground(_:for:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE19containerBackground_3forQrqd___AA09ContainerE9PlacementVtlF": {

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# P27.3z+23: real behaviour for containerBackground, contentMargins, scenePadding,
+# colorScheme, textScale, strikethrough, transformEffect, projectionEffect,
+# rotation3DEffect, visualEffect, help, symbolEffect.
+set -eu
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+cd "$ROOT"
+cargo build --release -q 2>/dev/null
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/p273c.swift.macho" 2>/dev/null)"
+printf '%s\n' "$out"
+want="$(cat <<'EXP'
+cbg=red=true count=1 bgs=1
+margins=frames=M:32,1,14,22|S:34,50,10,22
+textfx=bigger=true scales=["default"] strike=1 stroke=true
+transform=shifted=true origin=true
+projection=shifted=true origin=true
+rot3d=rotate=true ops=1
+visual=effect=1 help=["hint"] sym=["effect"]
+P273C_TEST_DONE
+EXP
+)"
+if [ "$out" = "$want" ]; then echo "PHASE27_SWIFTUI_EFFECTS_PASS"; else echo "PHASE27_SWIFTUI_EFFECTS_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

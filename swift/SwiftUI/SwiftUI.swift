@@ -221,6 +221,16 @@ public struct _Mod {
     public var phaseCount: Int = 0
     public var keyframeContent: ((_VNode) -> _VNode)? = nil
     public var keyframeValue: String = ""
+    // P27.3z+23: real state for visual effects / transforms / container chrome
+    public var affineTransform: CGAffineTransform? = nil
+    public var projection: ProjectionTransform? = nil
+    public var rotation3DAngle: Double = 0
+    public var rotation3DAxis: (x: CGFloat, y: CGFloat, z: CGFloat) = (0, 0, 1)
+    public var visualEffectClosure: ((Any, CGSize) -> Void)? = nil
+    public var textScaleValue: String = ""
+    public var strikethroughOn: Bool = false
+    public var strikethroughColor: Color? = nil
+    public var helpText: String = ""
 }
 
 // A concrete render node produced from a View.
@@ -4294,6 +4304,13 @@ public struct _RenderStats {
     public var drawingGroups = 0
     public var compositingGroups = 0
     public var measuredSizes: [String] = []
+    public var visualEffectCalls = 0
+    public var containerBackgrounds = 0
+    public var transformOps = 0
+    public var textScales: [String] = []
+    public var strikethroughs = 0
+    public var helpTexts: [String] = []
+    public var symbolEffects: [String] = []
 }
 
 struct _Env {
@@ -4322,6 +4339,9 @@ struct _Env {
     var truncation: Int = 0
     var minScale: CGFloat = 1
     var italic: Bool = false
+    var textScale: CGFloat = 1
+    var strikethrough: Bool = false
+    var strikethroughColor: Color? = nil
 }
 
 func _swDouble(_ s: String, _ def: Double = 0) -> Double {
@@ -4362,6 +4382,17 @@ func _dwObservationIsTrackingPublic() -> Bool { return _dwObservationIsTrackingR
 
 func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
     return CGTextWidth(text, fontSize)
+}
+
+/// Map Text.Scale cases to a relative font-size factor.
+func _textScaleFactor(_ name: String?) -> CGFloat {
+    switch name ?? "default" {
+    case "small": return 0.8
+    case "medium", "large": return 1.0
+    case "default": return 1.15
+    case "secondary": return 0.85
+    default: return 1.0
+    }
 }
 
 /// Truncate text to `width` using an ellipsis (0 tail, 1 head, 2 middle).
@@ -4898,7 +4929,7 @@ public final class _SwiftUIRenderer {
                 return _measure(kc(child), proposed: proposed, env: env)
             }
             return _measure(child, proposed: proposed, env: env)
-        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "underline", "layoutPriority", "rowInsets", "rowSeparator", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
+        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "underline", "layoutPriority", "rowInsets", "rowSeparator", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
             return _measure(child, proposed: proposed, env: cenv)
         case "aspectRatio":
             let aspect: CGFloat? = m.args["r"] == "nil" ? nil : CGFloat(_swDouble(m.args["r"] ?? "nil"))
@@ -4933,6 +4964,26 @@ public final class _SwiftUIRenderer {
                 return CGSize(width: cs.width * s, height: cs.height * s)
             }
             return cs
+        case "scenePadding":
+            let (t, l, b, r) = _modInsets(m)
+            let inner = CGSize(width: proposed.width >= 0 ? max(0, proposed.width - l - r) : -1,
+                               height: proposed.height >= 0 ? max(0, proposed.height - t - b) : -1)
+            let cs = _measure(child, proposed: inner, env: env)
+            return CGSize(width: cs.width + l + r, height: cs.height + t + b)
+        case "contentMargins":
+            let t = CGFloat(_swDouble(m.args["top"] ?? "0")), l = CGFloat(_swDouble(m.args["leading"] ?? "0"))
+            let b = CGFloat(_swDouble(m.args["bottom"] ?? "0")), r = CGFloat(_swDouble(m.args["trailing"] ?? "0"))
+            let inner = CGSize(width: proposed.width >= 0 ? max(0, proposed.width - l - r) : -1,
+                               height: proposed.height >= 0 ? max(0, proposed.height - t - b) : -1)
+            let cs = _measure(child, proposed: inner, env: env)
+            return CGSize(width: cs.width + l + r, height: cs.height + t + b)
+        case "textScale":
+            let sc = _textScaleFactor(m.args["scale"])
+            var cenv3 = env
+            cenv3.fontSize *= sc
+            return _measure(child, proposed: proposed, env: cenv3)
+        case "symbolEffectsRemoved":
+            return _measure(child, proposed: proposed, env: env)
         case "background.view", "overlay.view":
             let cs = _measure(child, proposed: proposed, env: env)
             return cs
@@ -5198,6 +5249,13 @@ public final class _SwiftUIRenderer {
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
                 // Faux bold: draw the glyphs once more shifted right by 1px.
                 ctx.drawTextAligned(drawT, in: drawRect.offsetBy(dx: 1, dy: 0), fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign)
+            }
+            if env.strikethrough && !drawT.isEmpty {
+                stats.strikethroughs += 1
+                ctx.setStrokeColor((env.strikethroughColor ?? env.foreground)._cg)
+                ctx.setLineWidth(1)
+                let sy = drawRect.minY + drawRect.height * 0.55
+                ctx.stroke(CGRect(x: drawRect.minX, y: sy, width: drawRect.width, height: 0.5))
             }
             return
         case "Image", "Image.symbol":
@@ -5989,6 +6047,144 @@ public final class _SwiftUIRenderer {
             if let set = m.keyPathSet { set(&cenv.envValues) }
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "containerBackground":
+            stats.containerBackgrounds += 1
+            // Fill the container's bounds behind the content (style colour or builder view)
+            var cenv = env
+            if let c = m.color {
+                ctx.saveGState()
+                ctx.setFillColor(c._cg)
+                ctx.fill(rect)
+                ctx.restoreGState()
+                stats.backgrounds += 1
+            } else if let b = m.builder {
+                let bg = b()
+                let br = CGRect(origin: rect.origin, size: rect.size)
+                _draw(bg, rect: br, env: env, ctx: ctx)
+                stats.backgrounds += 1
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "contentMargins":
+            let t = CGFloat(_swDouble(m.args["top"] ?? "0")), l = CGFloat(_swDouble(m.args["leading"] ?? "0"))
+            let b = CGFloat(_swDouble(m.args["bottom"] ?? "0")), r = CGFloat(_swDouble(m.args["trailing"] ?? "0"))
+            let cr = CGRect(x: rect.minX + l, y: rect.minY + t, width: max(0, rect.width - l - r), height: max(0, rect.height - t - b))
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "scenePadding":
+            let (t, l, b, r) = _modInsets(m)
+            let cr = CGRect(x: rect.minX + l, y: rect.minY + t, width: max(0, rect.width - l - r), height: max(0, rect.height - t - b))
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "colorScheme":
+            var cenv = env
+            if let sc = m.args["scheme"], let cs = ColorScheme(rawValue: sc) {
+                cenv.envValues.colorScheme = cs
+                cenv.envValues.preferredColorScheme = cs
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "textScale":
+            let sc = _textScaleFactor(m.args["scale"])
+            stats.textScales.append(m.args["scale"] ?? "default")
+            var cenv = env
+            cenv.fontSize *= sc
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "strikethrough":
+            if m.strikethroughOn || m.args["on"] == "1" {
+                stats.strikethroughs += 1
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.setStrokeColor((m.strikethroughColor ?? env.foreground)._cg)
+                ctx.setLineWidth(1)
+                let y = rect.minY + rect.height * 0.55
+                ctx.stroke(CGRect(x: rect.minX, y: y, width: rect.width, height: 0.5))
+                return
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "transformEffect":
+            stats.transformOps += 1
+            if let t = m.affineTransform {
+                ctx.saveGState()
+                ctx.concatenate(t)
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.restoreGState()
+            } else {
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+            }
+            return
+        case "projectionEffect":
+            stats.transformOps += 1
+            if let p = m.projection, p.isAffine {
+                ctx.saveGState()
+                ctx.concatenate(CGAffineTransform(a: p.m11, b: p.m12, c: p.m21, d: p.m22, tx: p.m31, ty: p.m32))
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.restoreGState()
+            } else {
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+            }
+            return
+        case "rotation3DEffect":
+            stats.transformOps += 1
+            // Flatten 3D rotation onto the dominant axis: interpolate a 2D affine
+            let deg = CGFloat(m.rotation3DAngle) * .pi / 180
+            let ax = rect.minX + rect.width * m.rotationAnchor.x
+            let ay = rect.minY + rect.height * m.rotationAnchor.y
+            ctx.saveGState()
+            ctx.translateBy(x: ax, y: ay)
+            if abs(m.rotation3DAxis.z) >= abs(m.rotation3DAxis.x) && abs(m.rotation3DAxis.z) >= abs(m.rotation3DAxis.y) {
+                ctx.rotate(by: deg)
+            } else {
+                // Y/X axis rotation: horizontal/vertical squash via scale to represent foreshortening
+                let c = max(0.05, abs(_swCos(deg)))
+                if abs(m.rotation3DAxis.x) >= abs(m.rotation3DAxis.y) { ctx.scaleBy(x: 1, y: c) }
+                else { ctx.scaleBy(x: c, y: 1) }
+            }
+            ctx.translateBy(x: -ax, y: -ay)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.restoreGState()
+            return
+        case "edgesIgnoringSafeArea":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "visualEffect":
+            stats.visualEffectCalls += 1
+            if let closure = m.visualEffectClosure {
+                // Expose the effect application point (headless): pass a marker value and size
+                closure("visual", rect.size)
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "help":
+            if !m.helpText.isEmpty { stats.helpTexts.append(m.helpText) }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "symbolEffect":
+            stats.symbolEffects.append(m.args["effect"] ?? "effect")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "symbolEffectsRemoved":
+            if m.args["removed"] == "1" { stats.symbolEffects.append("removed") }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
             return
         case "background.color":
             let col = m.color?._cg ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1)
