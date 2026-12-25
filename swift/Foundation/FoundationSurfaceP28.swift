@@ -130,6 +130,11 @@ public struct AttributedSubstring: Hashable {
 open class BlockOperation: NSObject {
 }
 
+public struct ByteCountFormatStyle: Hashable, Codable {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+
 open class ByteCountFormatter: NSObject {
 }
 
@@ -1759,55 +1764,58 @@ public struct URLUbiquitousSharedItemRole: RawRepresentable, Hashable {
 open class UndoManager: NSObject {
 }
 
-open class UnitAcceleration: NSObject {
+public class UnitAcceleration: Unit {
 }
 
-open class UnitAngle: NSObject {
+public class UnitAngle: Unit {
 }
 
-open class UnitConcentrationMass: NSObject {
+public class UnitConcentrationMass: Unit {
 }
 
 open class UnitConverterLinear: NSObject {
 }
 
-open class UnitDispersion: NSObject {
+public class UnitDispersion: Unit {
 }
 
 open class UnitDuration: NSObject {
 }
 
-open class UnitElectricCharge: NSObject {
+public class UnitElectricCharge: Unit {
 }
 
-open class UnitElectricCurrent: NSObject {
+public class UnitElectricCurrent: Unit {
 }
 
-open class UnitElectricPotentialDifference: NSObject {
+public class UnitElectricPotentialDifference: Unit {
 }
 
-open class UnitElectricResistance: NSObject {
+public class UnitElectricResistance: Unit {
 }
 
-open class UnitEnergy: NSObject {
+public class UnitEnergy: Unit {
 }
 
-open class UnitFrequency: NSObject {
+public class UnitFrequency: Unit {
 }
 
 open class UnitFuelEfficiency: NSObject {
 }
 
-open class UnitIlluminance: NSObject {
+public class UnitIlluminance: Unit {
 }
 
-open class UnitPower: NSObject {
+public class UnitInformationStorage: Dimension {
 }
 
-open class UnitPressure: NSObject {
+public class UnitPower: Unit {
 }
 
-open class UnitSpeed: NSObject {
+public class UnitPressure: Unit {
+}
+
+public class UnitSpeed: Unit {
 }
 
 open class UserDefaults: NSObject {
@@ -2351,6 +2359,41 @@ public extension AttributedString.MarkdownParsingOptions {
 }
 
 public extension AttributedString.MarkdownParsingOptions {
+}
+
+public extension ByteCountFormatStyle {
+    public struct Attributed: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public enum Style: Int, Hashable, Codable {
+        case binary
+        case decimal
+        case file
+        case memory
+    }
+
+    public struct Units: OptionSet, Hashable, Codable {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public init(_ rawValue: UInt) { self.rawValue = rawValue }
+        public init() { self.rawValue = 0 }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init(arrayLiteral elements: Self...) { fatalError() }
+        public func union(_ other: Self) -> Self { fatalError() }
+        public func intersection(_ other: Self) -> Self { fatalError() }
+        public func symmetricDifference(_ other: Self) -> Self { fatalError() }
+        public mutating func formUnion(_ other: Self) { fatalError() }
+        public mutating func formIntersection(_ other: Self) { fatalError() }
+        public mutating func formSymmetricDifference(_ other: Self) { fatalError() }
+        public func contains(_ member: Self) -> Bool { fatalError() }
+        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { fatalError() }
+        public mutating func remove(_ member: Self) -> Self? { fatalError() }
+        public mutating func update(with newMember: Self) -> Self? { fatalError() }
+        public var isEmpty: Bool { fatalError() }
+    }
+
 }
 
 public extension ByteCountFormatter {
@@ -5755,58 +5798,47 @@ public extension BlockOperation {
     public convenience init(block: @escaping @Sendable () -> Void) { fatalError() }
 }
 
-public extension Bundle {
-    public class var allBundles: [Bundle] { fatalError() }
-    public class var allFrameworks: [Bundle] { fatalError() }
-    public var appStoreReceiptURL: URL? { get { fatalError() } }
-    public var builtInPlugInsPath: String? { get { fatalError() } }
-    public var builtInPlugInsURL: URL? { get { fatalError() } }
-    public var bundleIdentifier: String? { get { fatalError() } }
-    public var bundlePath: String { get { fatalError() } }
-    public var bundleURL: URL { get { fatalError() } }
-    public func classNamed(_ className: String) -> AnyClass? { fatalError() }
-    public var developmentLocalization: String? { get { fatalError() } }
-    public class var didLoadNotification: NSNotification.Name { fatalError() }
-    public var executableArchitectures: [NSNumber]? { get { fatalError() } }
-    public var executablePath: String? { get { fatalError() } }
-    public var executableURL: URL? { get { fatalError() } }
-    public var infoDictionary: [String : Any]? { get { fatalError() } }
-    public var isLoaded: Bool { get { fatalError() } }
-    public func load() -> Bool { fatalError() }
-    public func loadAndReturnError() throws { fatalError() }
-    public var localizations: [String] { get { fatalError() } }
-    public var localizedInfoDictionary: [String : Any]? { get { fatalError() } }
-    public func localizedString(forKey key: String, value: String?, table tableName: String?) -> String { fatalError() }
-    public class var main: Bundle { fatalError() }
-    public func object(forInfoDictionaryKey key: String) -> Any? { fatalError() }
-    public func path(forAuxiliaryExecutable executableName: String) -> String? { fatalError() }
-    public func path(forResource name: String?, ofType ext: String?) -> String? { fatalError() }
-    public func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?) -> String? { fatalError() }
-    public func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> String? { fatalError() }
-    public func paths(forResourcesOfType ext: String?, inDirectory subpath: String?) -> [String] { fatalError() }
-    public func paths(forResourcesOfType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> [String] { fatalError() }
-    public var preferredLocalizations: [String] { get { fatalError() } }
-    public class func preferredLocalizations(from localizationsArray: [String]) -> [String] { fatalError() }
-    public class func preferredLocalizations(from localizationsArray: [String], forPreferences preferencesArray: [String]?) -> [String] { fatalError() }
-    public func preflight() throws { fatalError() }
-    public var principalClass: AnyClass? { get { fatalError() } }
-    public var privateFrameworksPath: String? { get { fatalError() } }
-    public var privateFrameworksURL: URL? { get { fatalError() } }
-    public var resourcePath: String? { get { fatalError() } }
-    public var resourceURL: URL? { get { fatalError() } }
-    public var sharedFrameworksPath: String? { get { fatalError() } }
-    public var sharedFrameworksURL: URL? { get { fatalError() } }
-    public var sharedSupportPath: String? { get { fatalError() } }
-    public var sharedSupportURL: URL? { get { fatalError() } }
-    public func unload() -> Bool { fatalError() }
-    public func url(forAuxiliaryExecutable executableName: String) -> URL? { fatalError() }
-    public func url(forResource name: String?, withExtension ext: String?) -> URL? { fatalError() }
-    public func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?) -> URL? { fatalError() }
-    public class func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> URL? { fatalError() }
-    public func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> URL? { fatalError() }
-    public func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?) -> [URL]? { fatalError() }
-    public class func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> [URL]? { fatalError() }
-    public func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> [URL]? { fatalError() }
+public extension ByteCountFormatStyle {
+    public var allowedUnits: ByteCountFormatStyle.Units { get { fatalError() } set { fatalError() } }
+    public var attributed: ByteCountFormatStyle.Attributed { fatalError() }
+    public static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Int64) -> String { fatalError() }
+    public var includesActualByteCount: Bool { get { fatalError() } set { fatalError() } }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
+    public var locale: Locale { get { fatalError() } set { fatalError() } }
+    public func locale(_ locale: Locale) -> ByteCountFormatStyle { fatalError() }
+    public var spellsOutZero: Bool { get { fatalError() } set { fatalError() } }
+    public var style: ByteCountFormatStyle.Style { get { fatalError() } set { fatalError() } }
+}
+
+public extension ByteCountFormatStyle.Attributed {
+    public var allowedUnits: ByteCountFormatStyle.Units { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Int64) -> AttributedString { fatalError() }
+    public var includesActualByteCount: Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> ByteCountFormatStyle.Attributed { fatalError() }
+    public var spellsOutZero: Bool { fatalError() }
+    public var style: ByteCountFormatStyle.Style { fatalError() }
+}
+
+public extension ByteCountFormatStyle.Units {
+    public static var all: ByteCountFormatStyle.Units { fatalError() }
+    public static var bytes: ByteCountFormatStyle.Units { fatalError() }
+    public static var `default`: ByteCountFormatStyle.Units { fatalError() }
+    public static var eb: ByteCountFormatStyle.Units { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static var gb: ByteCountFormatStyle.Units { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var kb: ByteCountFormatStyle.Units { fatalError() }
+    public static var mb: ByteCountFormatStyle.Units { fatalError() }
+    public static var pb: ByteCountFormatStyle.Units { fatalError() }
+    public static var tb: ByteCountFormatStyle.Units { fatalError() }
+    public static var ybOrHigher: ByteCountFormatStyle.Units { fatalError() }
+    public static var zb: ByteCountFormatStyle.Units { fatalError() }
 }
 
 public extension ByteCountFormatter {
@@ -5819,6 +5851,8 @@ public extension ByteCountFormatter {
     public var includesUnit: Bool { get { fatalError() } set { fatalError() } }
     public var isAdaptive: Bool { get { fatalError() } set { fatalError() } }
     public func string(for obj: Any?) -> String? { fatalError() }
+    public func string(from measurement: Measurement<UnitInformationStorage>) -> String { fatalError() }
+    public class func string(from measurement: Measurement<UnitInformationStorage>, countStyle: ByteCountFormatter.CountStyle) -> String { fatalError() }
     public func string(fromByteCount byteCount: Int64) -> String { fatalError() }
     public class func string(fromByteCount byteCount: Int64, countStyle: ByteCountFormatter.CountStyle) -> String { fatalError() }
     public var zeroPadsFractionDigits: Bool { get { fatalError() } set { fatalError() } }
@@ -6625,32 +6659,6 @@ public extension Date.VerbatimFormatStyle.Attributed {
     // UNPARSED: subscript<T>(dynamicMember key: WritableKeyPath<Date.VerbatimFormatStyle, T>) -> T { get set }
 }
 
-public extension DateComponents {
-    public var calendar: Calendar? { get { fatalError() } set { fatalError() } }
-    public var date: Date? { get { fatalError() } }
-    public var day: Int? { get { fatalError() } set { fatalError() } }
-    public var dayOfYear: Int? { get { fatalError() } set { fatalError() } }
-    public var era: Int? { get { fatalError() } set { fatalError() } }
-    public var hour: Int? { get { fatalError() } set { fatalError() } }
-    public var isLeapMonth: Bool? { get { fatalError() } set { fatalError() } }
-    public var isValidDate: Bool { get { fatalError() } }
-    public func isValidDate(in calendar: Calendar) -> Bool { fatalError() }
-    public var minute: Int? { get { fatalError() } set { fatalError() } }
-    public var month: Int? { get { fatalError() } set { fatalError() } }
-    public var nanosecond: Int? { get { fatalError() } set { fatalError() } }
-    public var quarter: Int? { get { fatalError() } set { fatalError() } }
-    public var second: Int? { get { fatalError() } set { fatalError() } }
-    public mutating func setValue(_ value: Int?, for component: Calendar.Component) { fatalError() }
-    public var timeZone: TimeZone? { get { fatalError() } set { fatalError() } }
-    public func value(for component: Calendar.Component) -> Int? { fatalError() }
-    public var weekOfMonth: Int? { get { fatalError() } set { fatalError() } }
-    public var weekOfYear: Int? { get { fatalError() } set { fatalError() } }
-    public var weekday: Int? { get { fatalError() } set { fatalError() } }
-    public var weekdayOrdinal: Int? { get { fatalError() } set { fatalError() } }
-    public var year: Int? { get { fatalError() } set { fatalError() } }
-    public var yearForWeekOfYear: Int? { get { fatalError() } set { fatalError() } }
-}
-
 public extension DateComponentsFormatter {
     public var allowedUnits: NSCalendar.Unit { get { fatalError() } set { fatalError() } }
     public var allowsFractionalUnits: Bool { get { fatalError() } set { fatalError() } }
@@ -7101,14 +7109,6 @@ public extension FormatStyleCapitalizationContext {
     public static var middleOfSentence: FormatStyleCapitalizationContext { fatalError() }
     public static var standalone: FormatStyleCapitalizationContext { fatalError() }
     public static var unknown: FormatStyleCapitalizationContext { fatalError() }
-}
-
-public extension Formatter {
-    public func attributedString(for obj: Any, withDefaultAttributes attrs: [NSAttributedString.Key : Any]?) -> NSAttributedString? { fatalError() }
-    public func editingString(for obj: Any) -> String? { fatalError() }
-    public func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool { fatalError() }
-    public func isPartialStringValid(_ partialString: String, newEditingString newString: AutoreleasingUnsafeMutablePointer<NSString?>?, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool { fatalError() }
-    public func string(for obj: Any?) -> String? { fatalError() }
 }
 
 public extension HTTPCookie {
@@ -10936,34 +10936,6 @@ public extension PresentationIntent.TableColumn {
     public init(from decoder: any Decoder) throws { fatalError() }
 }
 
-public extension Process {
-    public var arguments: [String]? { get { fatalError() } set { fatalError() } }
-    public var currentDirectoryPath: String { get { fatalError() } set { fatalError() } }
-    public var currentDirectoryURL: URL? { get { fatalError() } set { fatalError() } }
-    public class var didTerminateNotification: NSNotification.Name { fatalError() }
-    public var environment: [String : String]? { get { fatalError() } set { fatalError() } }
-    public var executableURL: URL? { get { fatalError() } set { fatalError() } }
-    public func interrupt() { fatalError() }
-    public var isRunning: Bool { get { fatalError() } }
-    public func launch() { fatalError() }
-    public var launchPath: String? { get { fatalError() } set { fatalError() } }
-    public var launchRequirementData: Data? { get { fatalError() } set { fatalError() } }
-    public class func launchedProcess(launchPath path: String, arguments: [String]) -> Process { fatalError() }
-    public var processIdentifier: Int32 { get { fatalError() } }
-    public var qualityOfService: QualityOfService { get { fatalError() } set { fatalError() } }
-    public func resume() -> Bool { fatalError() }
-    public func run() throws { fatalError() }
-    public class func run(_ url: URL, arguments: [String], terminationHandler: (@Sendable (Process) -> Void)?) throws -> Process { fatalError() }
-    public var standardError: Any? { get { fatalError() } set { fatalError() } }
-    public var standardInput: Any? { get { fatalError() } set { fatalError() } }
-    public var standardOutput: Any? { get { fatalError() } set { fatalError() } }
-    public func suspend() -> Bool { fatalError() }
-    public func terminate() { fatalError() }
-    public var terminationHandler: (@Sendable (Process) -> Void)? { get { fatalError() } set { fatalError() } }
-    public var terminationStatus: Int32 { get { fatalError() } }
-    public func waitUntilExit() { fatalError() }
-}
-
 public extension ProcessInfo {
     public var activeProcessorCount: Int { get { fatalError() } }
     public var arguments: [String] { get { fatalError() } }
@@ -12506,6 +12478,44 @@ public extension UnitFuelEfficiency {
 
 public extension UnitIlluminance {
     public class var lux: UnitIlluminance { fatalError() }
+}
+
+public extension UnitInformationStorage {
+    public class var bits: UnitInformationStorage { fatalError() }
+    public class var bytes: UnitInformationStorage { fatalError() }
+    public class var exabits: UnitInformationStorage { fatalError() }
+    public class var exabytes: UnitInformationStorage { fatalError() }
+    public class var exbibits: UnitInformationStorage { fatalError() }
+    public class var exbibytes: UnitInformationStorage { fatalError() }
+    public class var gibibits: UnitInformationStorage { fatalError() }
+    public class var gibibytes: UnitInformationStorage { fatalError() }
+    public class var gigabits: UnitInformationStorage { fatalError() }
+    public class var gigabytes: UnitInformationStorage { fatalError() }
+    public class var kibibits: UnitInformationStorage { fatalError() }
+    public class var kibibytes: UnitInformationStorage { fatalError() }
+    public class var kilobits: UnitInformationStorage { fatalError() }
+    public class var kilobytes: UnitInformationStorage { fatalError() }
+    public class var mebibits: UnitInformationStorage { fatalError() }
+    public class var mebibytes: UnitInformationStorage { fatalError() }
+    public class var megabits: UnitInformationStorage { fatalError() }
+    public class var megabytes: UnitInformationStorage { fatalError() }
+    public class var nibbles: UnitInformationStorage { fatalError() }
+    public class var pebibits: UnitInformationStorage { fatalError() }
+    public class var pebibytes: UnitInformationStorage { fatalError() }
+    public class var petabits: UnitInformationStorage { fatalError() }
+    public class var petabytes: UnitInformationStorage { fatalError() }
+    public class var tebibits: UnitInformationStorage { fatalError() }
+    public class var tebibytes: UnitInformationStorage { fatalError() }
+    public class var terabits: UnitInformationStorage { fatalError() }
+    public class var terabytes: UnitInformationStorage { fatalError() }
+    public class var yobibits: UnitInformationStorage { fatalError() }
+    public class var yobibytes: UnitInformationStorage { fatalError() }
+    public class var yottabits: UnitInformationStorage { fatalError() }
+    public class var yottabytes: UnitInformationStorage { fatalError() }
+    public class var zebibits: UnitInformationStorage { fatalError() }
+    public class var zebibytes: UnitInformationStorage { fatalError() }
+    public class var zettabits: UnitInformationStorage { fatalError() }
+    public class var zettabytes: UnitInformationStorage { fatalError() }
 }
 
 public extension UnitLength {
