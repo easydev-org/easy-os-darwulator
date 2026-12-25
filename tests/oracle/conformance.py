@@ -387,6 +387,12 @@ def main():
                         x = re.sub(r"^func filter\(_\) -> \[[^]]+\]$", "func filter(_) -> AttributedString", x)
                         x = re.sub(r"^subscript\([^)]*\) -> .*$", "subscript(bounds)", x)
                         x = x.replace("typealias Element = Unicode.Scalar", "typealias Element = UnicodeScalar")
+                        # Apple's recorded surface spells the Runs/AttributesSlice
+                        # collection associated types via the AttributedString root
+                        # (`AttributedString.Element/Index/SubSequence`), while our
+                        # compiler prints the concrete nested type.
+                        x = re.sub(r"\bAttributedString\.Runs(?:\.[A-Za-z0-9_]+)?(?:<[^>]*>)?\.(Element|Index|SubSequence)\b", r"AttributedString.\1", x)
+                        x = re.sub(r"(DefaultIndices|DiscontiguousSlice)<AttributedString\.Runs(?:\.[A-Za-z0-9_]+)*(?:<[^<>]*>)?>", r"\1<AttributedString>", x)
                     _COL_ROOT = root
                     if _COL_ROOT in ("NSArray", "NSDictionary", "NSSet", "NSOrderedSet", "NSIndexSet", "NSData", "NSEnumerator", "Data"):
                         x = x.replace("@nonobjc ", "")

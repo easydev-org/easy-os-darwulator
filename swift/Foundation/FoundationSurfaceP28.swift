@@ -79,6 +79,22 @@ public extension AttributedStringAttributeMutation {
     public mutating func setAttributes(_ attributes: AttributeContainer) { fatalError() }
 }
 
+public protocol AttributedStringKey {
+    associatedtype Value : Hashable
+    var description: String { get }
+    static var inheritedByAddedText: Bool { get }
+    static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }
+    static var name: String { get }
+    static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }
+}
+public extension AttributedStringKey {
+    public var description: String { get { fatalError() } }
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
 public protocol AttributedStringProtocol: AttributedStringAttributeMutation, CustomStringConvertible, Hashable, Sendable {
     static func ==<RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : AttributedStringProtocol
     var characters: AttributedString.CharacterView { get }
@@ -86,6 +102,7 @@ public protocol AttributedStringProtocol: AttributedStringAttributeMutation, Cus
     var endIndex: AttributedString.Index { get }
     func hash(into hasher: inout Hasher)
     func index(_ i: AttributedString.Index, offsetByCharacters distance: Int) -> AttributedString.Index
+    func index(_ i: AttributedString.Index, offsetByRuns distance: Int) -> AttributedString.Index
     func index(_ i: AttributedString.Index, offsetByUnicodeScalars distance: Int) -> AttributedString.Index
     func index(afterCharacter i: AttributedString.Index) -> AttributedString.Index
     func index(afterRun i: AttributedString.Index) -> AttributedString.Index
@@ -95,10 +112,11 @@ public protocol AttributedStringProtocol: AttributedStringAttributeMutation, Cus
     func index(beforeUnicodeScalar i: AttributedString.Index) -> AttributedString.Index
     func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString
     func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString
+    var runs: AttributedString.Runs { get }
     func settingAttributes(_ attributes: AttributeContainer) -> AttributedString
     var startIndex: AttributedString.Index { get }
-    // UNPARSED: subscript<R>(bounds: R) -> AttributedSubstring where R : RangeExpression, R.Bound == AttributedString.Index { get }
-    // UNPARSED: subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }
+    subscript<R>(bounds: R) -> AttributedSubstring where R : RangeExpression, R.Bound == AttributedString.Index { get }
+    subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }
     var unicodeScalars: AttributedString.UnicodeScalarView { get }
 }
 public extension AttributedStringProtocol {
@@ -108,6 +126,7 @@ public extension AttributedStringProtocol {
     public var endIndex: AttributedString.Index { get { fatalError() } }
     public func hash(into hasher: inout Hasher) { fatalError() }
     public func index(_ i: AttributedString.Index, offsetByCharacters distance: Int) -> AttributedString.Index { fatalError() }
+    public func index(_ i: AttributedString.Index, offsetByRuns distance: Int) -> AttributedString.Index { fatalError() }
     public func index(_ i: AttributedString.Index, offsetByUnicodeScalars distance: Int) -> AttributedString.Index { fatalError() }
     public func index(afterCharacter i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public func index(afterRun i: AttributedString.Index) -> AttributedString.Index { fatalError() }
@@ -117,10 +136,11 @@ public extension AttributedStringProtocol {
     public func index(beforeUnicodeScalar i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString { fatalError() }
     public func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString { fatalError() }
+    public var runs: AttributedString.Runs { get { fatalError() } }
     public func settingAttributes(_ attributes: AttributeContainer) -> AttributedString { fatalError() }
     public var startIndex: AttributedString.Index { get { fatalError() } }
-    // UNPARSED: subscript<R>(bounds: R) -> AttributedSubstring where R : RangeExpression, R.Bound == AttributedString.Index { get }
-    // UNPARSED: subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }
+    public subscript<R>(bounds: R) -> AttributedSubstring where R : RangeExpression, R.Bound == AttributedString.Index { get { fatalError() } }
+    public subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get { fatalError() } set { fatalError() } }
     public var unicodeScalars: AttributedString.UnicodeScalarView { get { fatalError() } }
 }
 
@@ -159,6 +179,8 @@ public struct CharacterSet: OptionSet, Hashable, Codable {
     public mutating func update(with newMember: Self) -> Self? { fatalError() }
     public var isEmpty: Bool { fatalError() }
 }
+
+public typealias CodableAttributedStringKey = DecodableAttributedStringKey & EncodableAttributedStringKey
 
 public struct ComparableComparator<Compared>: Hashable where Compared : Comparable {
     public func hash(into hasher: inout Hasher) { fatalError() }
@@ -200,6 +222,13 @@ open class DateFormatter: NSObject {
 open class DateIntervalFormatter: NSObject {
 }
 
+public protocol DecodableAttributedStringKey: AttributedStringKey {
+    static func decode(from decoder: any Decoder) throws -> Self.Value
+}
+public extension DecodableAttributedStringKey {
+    public static func decode(from decoder: any Decoder) throws -> Self.Value { fatalError() }
+}
+
 public protocol DecodingConfigurationProviding {
     associatedtype DecodingConfiguration
     static var decodingConfiguration: Self.DecodingConfiguration { get }
@@ -212,6 +241,13 @@ public enum DescriptiveNumberFormatConfiguration {
 }
 
 open class DistributedNotificationCenter: NSObject {
+}
+
+public protocol EncodableAttributedStringKey: AttributedStringKey {
+    static func encode(_ value: Self.Value, to encoder: any Encoder) throws
+}
+public extension EncodableAttributedStringKey {
+    public static func encode(_ value: Self.Value, to encoder: any Encoder) throws { fatalError() }
 }
 
 public protocol EncodingConfigurationProviding {
@@ -389,6 +425,15 @@ open class ListFormatter: NSObject {
 public struct MachError: Hashable {
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+
+public protocol MarkdownDecodableAttributedStringKey: AttributedStringKey {
+    static func decodeMarkdown(from decoder: any Decoder) throws -> Self.Value
+    static var markdownName: String { get }
+}
+public extension MarkdownDecodableAttributedStringKey {
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> Self.Value { fatalError() }
+    public static var markdownName: String { fatalError() }
 }
 
 open class MassFormatter: NSObject {
@@ -1336,6 +1381,16 @@ open class NotificationQueue: NSObject {
 open class NumberFormatter: NSObject {
 }
 
+public protocol ObjectiveCConvertibleAttributedStringKey: AttributedStringKey {
+    associatedtype ObjectiveCValue : NSObject
+    static func objectiveCValue(for value: Self.Value) throws -> Self.ObjectiveCValue
+    static func value(for object: Self.ObjectiveCValue) throws -> Self.Value
+}
+public extension ObjectiveCConvertibleAttributedStringKey {
+    public static func objectiveCValue(for value: Self.Value) throws -> Self.ObjectiveCValue { fatalError() }
+    public static func value(for object: Self.ObjectiveCValue) throws -> Self.Value { fatalError() }
+}
+
 public struct OperatingSystemVersion {
 }
 
@@ -1901,6 +1956,9 @@ public extension AffineTransform {
 }
 
 public extension AttributeContainer {
+    public struct Builder<T> where T : AttributedStringKey {
+    }
+
     public typealias DecodingConfiguration = AttributeScopeCodableConfiguration
 
     public typealias EncodingConfiguration = AttributeScopeCodableConfiguration
@@ -2341,6 +2399,13 @@ public extension AttributedString {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public struct Runs: Equatable {
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct SingleAttributeTransformer<T> where T : AttributedStringKey, T.Value : Sendable {
+    }
+
     public typealias StringLiteralType = String
 
     public typealias UnicodeScalarLiteralType = String
@@ -2364,7 +2429,229 @@ public extension AttributedString.MarkdownParsingOptions {
 
 }
 
+public extension AttributedString.Runs {
+    public struct AttributesSlice1<T> where T : AttributedStringKey, T.Value : Sendable {
+    }
+
+    public struct AttributesSlice2<T, U> where T : AttributedStringKey, U : AttributedStringKey, T.Value : Sendable, U.Value : Sendable {
+    }
+
+    public struct AttributesSlice3<T, U, V> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable {
+    }
+
+    public struct AttributesSlice4<T, U, V, W> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, W : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable, W.Value : Sendable {
+    }
+
+    public struct AttributesSlice5<T, U, V, W, X> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, W : AttributedStringKey, X : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable, W.Value : Sendable, X.Value : Sendable {
+    }
+
+    public typealias Element = AttributedString.Runs.Run
+
+    public struct Index: Comparable, Hashable {
+        public var offset: Int
+        public init(_ offset: Int) { self.offset = offset }
+        public static func < (lhs: Self, rhs: Self) -> Bool { lhs.offset < rhs.offset }
+        public static func == (lhs: Self, rhs: Self) -> Bool { lhs.offset == rhs.offset }
+        public func hash(into hasher: inout Hasher) { hasher.combine(offset) }
+    }
+
+    public typealias Indices = DefaultIndices<AttributedString.Runs>
+
+    public typealias Iterator = IndexingIterator<AttributedString.Runs>
+
+    public struct Run: Equatable {
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias SubSequence = Slice<AttributedString.Runs>
+
+}
+
+public extension AttributedString.Runs.AttributesSlice1 {
+    public typealias Element = (T.Value?, Range<AttributedString.Index>)
+
+    public typealias Index = AttributedString.Index
+
+    public typealias Indices = DefaultIndices<AttributedString.Runs.AttributesSlice1<T>>
+
+    public struct Iterator {
+    }
+
+    public typealias SubSequence = Slice<AttributedString.Runs.AttributesSlice1<T>>
+
+}
+
+public extension AttributedString.Runs.AttributesSlice1.Iterator {
+    public typealias Element = AttributedString.Runs.AttributesSlice1<T>.Element
+
+}
+
+public extension AttributedString.Runs.AttributesSlice2 {
+    public typealias Element = (T.Value?, U.Value?, Range<AttributedString.Index>)
+
+    public typealias Index = AttributedString.Index
+
+    public typealias Indices = DefaultIndices<AttributedString.Runs.AttributesSlice2<T, U>>
+
+    public struct Iterator {
+    }
+
+    public typealias SubSequence = Slice<AttributedString.Runs.AttributesSlice2<T, U>>
+
+}
+
+public extension AttributedString.Runs.AttributesSlice2.Iterator {
+    public typealias Element = AttributedString.Runs.AttributesSlice2<T, U>.Element
+
+}
+
+public extension AttributedString.Runs.AttributesSlice3 {
+    public typealias Element = (T.Value?, U.Value?, V.Value?, Range<AttributedString.Index>)
+
+    public typealias Index = AttributedString.Index
+
+    public typealias Indices = DefaultIndices<AttributedString.Runs.AttributesSlice3<T, U, V>>
+
+    public struct Iterator {
+    }
+
+    public typealias SubSequence = Slice<AttributedString.Runs.AttributesSlice3<T, U, V>>
+
+}
+
+public extension AttributedString.Runs.AttributesSlice3.Iterator {
+    public typealias Element = AttributedString.Runs.AttributesSlice3<T, U, V>.Element
+
+}
+
+public extension AttributedString.Runs.AttributesSlice4 {
+    public typealias Element = (T.Value?, U.Value?, V.Value?, W.Value?, Range<AttributedString.Index>)
+
+    public typealias Index = AttributedString.Index
+
+    public typealias Indices = DefaultIndices<AttributedString.Runs.AttributesSlice4<T, U, V, W>>
+
+    public struct Iterator {
+    }
+
+    public typealias SubSequence = Slice<AttributedString.Runs.AttributesSlice4<T, U, V, W>>
+
+}
+
+public extension AttributedString.Runs.AttributesSlice4.Iterator {
+    public typealias Element = AttributedString.Runs.AttributesSlice4<T, U, V, W>.Element
+
+}
+
+public extension AttributedString.Runs.AttributesSlice5 {
+    public typealias Element = (T.Value?, U.Value?, V.Value?, W.Value?, X.Value?, Range<AttributedString.Index>)
+
+    public typealias Index = AttributedString.Index
+
+    public typealias Indices = DefaultIndices<AttributedString.Runs.AttributesSlice5<T, U, V, W, X>>
+
+    public struct Iterator {
+    }
+
+    public typealias SubSequence = Slice<AttributedString.Runs.AttributesSlice5<T, U, V, W, X>>
+
+}
+
+public extension AttributedString.Runs.AttributesSlice5.Iterator {
+    public typealias Element = AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Element
+
+}
+
+public extension AttributedString.Runs.Index {
+    public typealias Stride = Int
+
+}
+
 public extension AttributedString.MarkdownParsingOptions {
+}
+
+public extension AttributedString.Runs {
+}
+
+public extension AttributedString.Runs.AttributesSlice1 {
+}
+
+public extension AttributedString.Runs.AttributesSlice1.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice2 {
+}
+
+public extension AttributedString.Runs.AttributesSlice2.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice3 {
+}
+
+public extension AttributedString.Runs.AttributesSlice3.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice4 {
+}
+
+public extension AttributedString.Runs.AttributesSlice4.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice5 {
+}
+
+public extension AttributedString.Runs.AttributesSlice5.Iterator {
+}
+
+public extension AttributedString.Runs.Index {
+}
+
+public extension AttributedString.Runs.AttributesSlice1 {
+}
+
+public extension AttributedString.Runs.AttributesSlice1.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice1.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice2 {
+}
+
+public extension AttributedString.Runs.AttributesSlice2.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice2.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice3 {
+}
+
+public extension AttributedString.Runs.AttributesSlice3.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice3.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice4 {
+}
+
+public extension AttributedString.Runs.AttributesSlice4.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice4.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice5 {
+}
+
+public extension AttributedString.Runs.AttributesSlice5.Iterator {
+}
+
+public extension AttributedString.Runs.AttributesSlice5.Iterator {
+}
+
+public extension AttributedString.Runs.Index {
 }
 
 public extension ByteCountFormatStyle {
@@ -5641,6 +5928,7 @@ public extension AttributeContainer {
     public init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
     public mutating func merge(_ other: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) { fatalError() }
     public func merging(_ other: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributeContainer { fatalError() }
+    public subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> AttributeContainer.Builder<K> where K : AttributedStringKey { get { fatalError() } }
 }
 
 public extension AttributeScopes.FoundationAttributes {
@@ -5702,6 +5990,7 @@ public extension AttributedString {
     public var characters: AttributedString.CharacterView { get { fatalError() } set { fatalError() } }
     public var endIndex: AttributedString.Index { get { fatalError() } }
     public func index(_ i: AttributedString.Index, offsetByCharacters distance: Int) -> AttributedString.Index { fatalError() }
+    public func index(_ i: AttributedString.Index, offsetByRuns distance: Int) -> AttributedString.Index { fatalError() }
     public func index(_ i: AttributedString.Index, offsetByUnicodeScalars distance: Int) -> AttributedString.Index { fatalError() }
     public func index(afterCharacter i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public func index(afterRun i: AttributedString.Index) -> AttributedString.Index { fatalError() }
@@ -5718,15 +6007,17 @@ public extension AttributedString {
     public mutating func replaceAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) { fatalError() }
     public mutating func replaceSubrange(_ range: RangeExpression<AttributedString.Index>, with s: AttributedStringProtocol) { fatalError() }
     public func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString { fatalError() }
+    public var runs: AttributedString.Runs { get { fatalError() } }
     public mutating func setAttributes(_ attributes: AttributeContainer) { fatalError() }
     public func settingAttributes(_ attributes: AttributeContainer) -> AttributedString { fatalError() }
     public var startIndex: AttributedString.Index { get { fatalError() } }
-    // UNPARSED: subscript(bounds: RangeExpression<AttributedString.Index>) -> AttributedSubstring { get set }
-    // UNPARSED: subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }
+    public subscript(bounds: RangeExpression<AttributedString.Index>) -> AttributedSubstring { get { fatalError() } set { fatalError() } }
+    public subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get { fatalError() } set { fatalError() } }
     public var unicodeScalars: AttributedString.UnicodeScalarView { get { fatalError() } set { fatalError() } }
 }
 
 public extension AttributedString.AttributeInvalidationCondition {
+    public static func attributeChanged<T>(_ key: KeyPath<AttributeDynamicLookup, T>) -> AttributedString.AttributeInvalidationCondition where T : AttributedStringKey { fatalError() }
     public static var textChanged: AttributedString.AttributeInvalidationCondition { fatalError() }
 }
 
@@ -5774,12 +6065,430 @@ public extension AttributedString.MarkdownSourcePosition {
     public var startLine: Int { fatalError() }
 }
 
+public extension AttributedString.Runs {
+    public func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(_ element: Self.Element) -> Bool { fatalError() }
+    public func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public var count: Int { get { fatalError() } }
+    public func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public var description: String { get { fatalError() } }
+    public func difference<C>(from other: C) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element { fatalError() }
+    public func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element { fatalError() }
+    public func distance(from start: AttributedString.Runs.Index, to end: AttributedString.Runs.Index) -> Int { fatalError() }
+    public func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func dropFirst(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func dropLast(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
+    public var endIndex: AttributedString.Runs.Index { get { fatalError() } }
+    public func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public var first: Self.Element? { get { fatalError() } }
+    public func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func firstIndex(of element: Self.Element) -> Self.Index? { fatalError() }
+    public func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func firstRange<C>(of other: C) -> Range<Self.Index>? where C : Collection, Self.Element == C.Element { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Self.Element) throws -> Void) rethrows { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int) { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool { fatalError() }
+    public func formIndex(after i: inout Self.Index) { fatalError() }
+    public func formIndex(before i: inout Self.Index) { fatalError() }
+    public func formatted<S>(_ style: S) -> S.FormatOutput where Self == S.FormatInput, S : FormatStyle { fatalError() }
+    public func index(_ i: AttributedString.Runs.Index, offsetBy distance: Int) -> AttributedString.Runs.Index { fatalError() }
+    public func index(_ i: AttributedString.Runs.Index, offsetBy distance: Int, limitedBy limit: AttributedString.Runs.Index) -> AttributedString.Runs.Index? { fatalError() }
+    public func index(after i: AttributedString.Runs.Index) -> AttributedString.Runs.Index { fatalError() }
+    public func index(before i: AttributedString.Runs.Index) -> AttributedString.Runs.Index { fatalError() }
+    public func index(of element: Self.Element) -> Self.Index? { fatalError() }
+    public var indices: DefaultIndices<Self> { get { fatalError() } }
+    public func indices(of element: Self.Element) -> RangeSet<Self.Index> { fatalError() }
+    public func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index> { fatalError() }
+    public var isEmpty: Bool { get { fatalError() } }
+    public var last: Self.Element? { get { fatalError() } }
+    public func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func lastIndex(of element: Self.Element) -> Self.Index? { fatalError() }
+    public func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element { fatalError() }
+    public func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func prefix(through position: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(upTo end: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func randomElement() -> Self.Element? { fatalError() }
+    public func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator { fatalError() }
+    public func ranges<C>(of other: C) -> [Range<Self.Index>] where C : Collection, Self.Element == C.Element { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result { fatalError() }
+    public func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { fatalError() }
+    public func shuffled() -> [Self.Element] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public func sorted<S, Comparator>(using comparators: S) -> [Self.Element] where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence] { fatalError() }
+    public func split(separator: Self.Element, maxSplits: Int, omittingEmptySubsequences: Bool) -> [Self.SubSequence] { fatalError() }
+    public var startIndex: AttributedString.Runs.Index { get { fatalError() } }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix : Sequence, Self.Element == PossiblePrefix.Element { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public subscript(position: AttributedString.Index) -> AttributedString.Runs.Run { get { fatalError() } }
+    public func suffix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func suffix(from start: Self.Index) -> Self.SubSequence { fatalError() }
+    public func trimmingPrefix<Prefix>(_ prefix: Prefix) -> Self.SubSequence where Prefix : Sequence, Self.Element == Prefix.Element { fatalError() }
+    public func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice1 {
+    public func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public var count: Int { get { fatalError() } }
+    public func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element { fatalError() }
+    public func distance(from start: Self.Index, to end: Self.Index) -> Int { fatalError() }
+    public func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func dropFirst(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func dropLast(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
+    public var endIndex: AttributedString.Runs.AttributesSlice1<T>.Index { get { fatalError() } }
+    public func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public var first: Self.Element? { get { fatalError() } }
+    public func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Self.Element) throws -> Void) rethrows { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int) { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool { fatalError() }
+    public func formIndex(after i: inout Self.Index) { fatalError() }
+    public func formIndex(before i: inout Self.Index) { fatalError() }
+    public func formatted<S>(_ style: S) -> S.FormatOutput where Self == S.FormatInput, S : FormatStyle { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int) -> Self.Index { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index? { fatalError() }
+    public func index(after i: AttributedString.Runs.AttributesSlice1<T>.Index) -> AttributedString.Runs.AttributesSlice1<T>.Index { fatalError() }
+    public func index(before i: AttributedString.Runs.AttributesSlice1<T>.Index) -> AttributedString.Runs.AttributesSlice1<T>.Index { fatalError() }
+    public var indices: DefaultIndices<Self> { get { fatalError() } }
+    public func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index> { fatalError() }
+    public var isEmpty: Bool { get { fatalError() } }
+    public var last: Self.Element? { get { fatalError() } }
+    public func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element { fatalError() }
+    public func makeIterator() -> AttributedString.Runs.AttributesSlice1<T>.Iterator { fatalError() }
+    public func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func prefix(through position: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(upTo end: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func randomElement() -> Self.Element? { fatalError() }
+    public func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result { fatalError() }
+    public func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { fatalError() }
+    public func shuffled() -> [Self.Element] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public func sorted<S, Comparator>(using comparators: S) -> [Self.Element] where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence] { fatalError() }
+    public var startIndex: AttributedString.Runs.AttributesSlice1<T>.Index { get { fatalError() } }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public subscript(position: AttributedString.Index) -> AttributedString.Runs.AttributesSlice1<T>.Element { get { fatalError() } }
+    public func suffix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func suffix(from start: Self.Index) -> Self.SubSequence { fatalError() }
+    public func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice1.Iterator {
+    public mutating func next() -> AttributedString.Runs.AttributesSlice1<T>.Iterator.Element? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice2 {
+    public func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public var count: Int { get { fatalError() } }
+    public func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element { fatalError() }
+    public func distance(from start: Self.Index, to end: Self.Index) -> Int { fatalError() }
+    public func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func dropFirst(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func dropLast(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
+    public var endIndex: AttributedString.Runs.AttributesSlice2<T, U>.Index { get { fatalError() } }
+    public func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public var first: Self.Element? { get { fatalError() } }
+    public func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Self.Element) throws -> Void) rethrows { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int) { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool { fatalError() }
+    public func formIndex(after i: inout Self.Index) { fatalError() }
+    public func formIndex(before i: inout Self.Index) { fatalError() }
+    public func formatted<S>(_ style: S) -> S.FormatOutput where Self == S.FormatInput, S : FormatStyle { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int) -> Self.Index { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index? { fatalError() }
+    public func index(after i: AttributedString.Runs.AttributesSlice2<T, U>.Index) -> AttributedString.Runs.AttributesSlice2<T, U>.Index { fatalError() }
+    public func index(before i: AttributedString.Runs.AttributesSlice2<T, U>.Index) -> AttributedString.Runs.AttributesSlice2<T, U>.Index { fatalError() }
+    public var indices: DefaultIndices<Self> { get { fatalError() } }
+    public func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index> { fatalError() }
+    public var isEmpty: Bool { get { fatalError() } }
+    public var last: Self.Element? { get { fatalError() } }
+    public func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element { fatalError() }
+    public func makeIterator() -> AttributedString.Runs.AttributesSlice2<T, U>.Iterator { fatalError() }
+    public func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func prefix(through position: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(upTo end: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func randomElement() -> Self.Element? { fatalError() }
+    public func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result { fatalError() }
+    public func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { fatalError() }
+    public func shuffled() -> [Self.Element] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public func sorted<S, Comparator>(using comparators: S) -> [Self.Element] where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence] { fatalError() }
+    public var startIndex: AttributedString.Runs.AttributesSlice2<T, U>.Index { get { fatalError() } }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public subscript(position: AttributedString.Index) -> AttributedString.Runs.AttributesSlice2<T, U>.Element { get { fatalError() } }
+    public func suffix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func suffix(from start: Self.Index) -> Self.SubSequence { fatalError() }
+    public func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice2.Iterator {
+    public mutating func next() -> AttributedString.Runs.AttributesSlice2<T, U>.Iterator.Element? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice3 {
+    public func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public var count: Int { get { fatalError() } }
+    public func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element { fatalError() }
+    public func distance(from start: Self.Index, to end: Self.Index) -> Int { fatalError() }
+    public func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func dropFirst(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func dropLast(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
+    public var endIndex: AttributedString.Runs.AttributesSlice3<T, U, V>.Index { get { fatalError() } }
+    public func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public var first: Self.Element? { get { fatalError() } }
+    public func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Self.Element) throws -> Void) rethrows { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int) { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool { fatalError() }
+    public func formIndex(after i: inout Self.Index) { fatalError() }
+    public func formIndex(before i: inout Self.Index) { fatalError() }
+    public func formatted<S>(_ style: S) -> S.FormatOutput where Self == S.FormatInput, S : FormatStyle { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int) -> Self.Index { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index? { fatalError() }
+    public func index(after i: AttributedString.Runs.AttributesSlice3<T, U, V>.Index) -> AttributedString.Runs.AttributesSlice3<T, U, V>.Index { fatalError() }
+    public func index(before i: AttributedString.Runs.AttributesSlice3<T, U, V>.Index) -> AttributedString.Runs.AttributesSlice3<T, U, V>.Index { fatalError() }
+    public var indices: DefaultIndices<Self> { get { fatalError() } }
+    public func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index> { fatalError() }
+    public var isEmpty: Bool { get { fatalError() } }
+    public var last: Self.Element? { get { fatalError() } }
+    public func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element { fatalError() }
+    public func makeIterator() -> AttributedString.Runs.AttributesSlice3<T, U, V>.Iterator { fatalError() }
+    public func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func prefix(through position: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(upTo end: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func randomElement() -> Self.Element? { fatalError() }
+    public func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result { fatalError() }
+    public func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { fatalError() }
+    public func shuffled() -> [Self.Element] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public func sorted<S, Comparator>(using comparators: S) -> [Self.Element] where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence] { fatalError() }
+    public var startIndex: AttributedString.Runs.AttributesSlice3<T, U, V>.Index { get { fatalError() } }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public subscript(position: AttributedString.Index) -> AttributedString.Runs.AttributesSlice3<T, U, V>.Element { get { fatalError() } }
+    public func suffix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func suffix(from start: Self.Index) -> Self.SubSequence { fatalError() }
+    public func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice3.Iterator {
+    public mutating func next() -> AttributedString.Runs.AttributesSlice3<T, U, V>.Iterator.Element? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice4 {
+    public func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public var count: Int { get { fatalError() } }
+    public func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element { fatalError() }
+    public func distance(from start: Self.Index, to end: Self.Index) -> Int { fatalError() }
+    public func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func dropFirst(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func dropLast(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
+    public var endIndex: AttributedString.Runs.AttributesSlice4<T, U, V, W>.Index { get { fatalError() } }
+    public func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public var first: Self.Element? { get { fatalError() } }
+    public func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Self.Element) throws -> Void) rethrows { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int) { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool { fatalError() }
+    public func formIndex(after i: inout Self.Index) { fatalError() }
+    public func formIndex(before i: inout Self.Index) { fatalError() }
+    public func formatted<S>(_ style: S) -> S.FormatOutput where Self == S.FormatInput, S : FormatStyle { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int) -> Self.Index { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index? { fatalError() }
+    public func index(after i: AttributedString.Runs.AttributesSlice4<T, U, V, W>.Index) -> AttributedString.Runs.AttributesSlice4<T, U, V, W>.Index { fatalError() }
+    public func index(before i: AttributedString.Runs.AttributesSlice4<T, U, V, W>.Index) -> AttributedString.Runs.AttributesSlice4<T, U, V, W>.Index { fatalError() }
+    public var indices: DefaultIndices<Self> { get { fatalError() } }
+    public func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index> { fatalError() }
+    public var isEmpty: Bool { get { fatalError() } }
+    public var last: Self.Element? { get { fatalError() } }
+    public func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element { fatalError() }
+    public func makeIterator() -> AttributedString.Runs.AttributesSlice4<T, U, V, W>.Iterator { fatalError() }
+    public func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func prefix(through position: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(upTo end: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func randomElement() -> Self.Element? { fatalError() }
+    public func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result { fatalError() }
+    public func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { fatalError() }
+    public func shuffled() -> [Self.Element] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public func sorted<S, Comparator>(using comparators: S) -> [Self.Element] where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence] { fatalError() }
+    public var startIndex: AttributedString.Runs.AttributesSlice4<T, U, V, W>.Index { get { fatalError() } }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public subscript(position: AttributedString.Index) -> AttributedString.Runs.AttributesSlice4<T, U, V, W>.Element { get { fatalError() } }
+    public func suffix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func suffix(from start: Self.Index) -> Self.SubSequence { fatalError() }
+    public func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice4.Iterator {
+    public mutating func next() -> AttributedString.Runs.AttributesSlice4<T, U, V, W>.Iterator.Element? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice5 {
+    public func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool { fatalError() }
+    public var count: Int { get { fatalError() } }
+    public func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func difference<C>(from other: C, by areEquivalent: (C.Element, Self.Element) -> Bool) -> CollectionDifference<Self.Element> where C : BidirectionalCollection, Self.Element == C.Element { fatalError() }
+    public func distance(from start: Self.Index, to end: Self.Index) -> Int { fatalError() }
+    public func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func dropFirst(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func dropLast(_ k: Int) -> Self.SubSequence { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
+    public var endIndex: AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Index { get { fatalError() } }
+    public func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public var first: Self.Element? { get { fatalError() } }
+    public func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Self.Element) throws -> Void) rethrows { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int) { fatalError() }
+    public func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool { fatalError() }
+    public func formIndex(after i: inout Self.Index) { fatalError() }
+    public func formIndex(before i: inout Self.Index) { fatalError() }
+    public func formatted<S>(_ style: S) -> S.FormatOutput where Self == S.FormatInput, S : FormatStyle { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int) -> Self.Index { fatalError() }
+    public func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index? { fatalError() }
+    public func index(after i: AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Index) -> AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Index { fatalError() }
+    public func index(before i: AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Index) -> AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Index { fatalError() }
+    public var indices: DefaultIndices<Self> { get { fatalError() } }
+    public func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index> { fatalError() }
+    public var isEmpty: Bool { get { fatalError() } }
+    public var last: Self.Element? { get { fatalError() } }
+    public func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element? { fatalError() }
+    public func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index? { fatalError() }
+    public func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element { fatalError() }
+    public func makeIterator() -> AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Iterator { fatalError() }
+    public func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func prefix(through position: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(upTo end: Self.Index) -> Self.SubSequence { fatalError() }
+    public func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public func randomElement() -> Self.Element? { fatalError() }
+    public func randomElement<T>(using generator: inout T) -> Self.Element? where T : RandomNumberGenerator { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result { fatalError() }
+    public func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { fatalError() }
+    public func shuffled() -> [Self.Element] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element] { fatalError() }
+    public func sorted<S, Comparator>(using comparators: S) -> [Self.Element] where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence] { fatalError() }
+    public var startIndex: AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Index { get { fatalError() } }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public subscript(position: AttributedString.Index) -> AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Element { get { fatalError() } }
+    public func suffix(_ maxLength: Int) -> Self.SubSequence { fatalError() }
+    public func suffix(from start: Self.Index) -> Self.SubSequence { fatalError() }
+    public func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R? { fatalError() }
+}
+
+public extension AttributedString.Runs.AttributesSlice5.Iterator {
+    public mutating func next() -> AttributedString.Runs.AttributesSlice5<T, U, V, W, X>.Iterator.Element? { fatalError() }
+}
+
+public extension AttributedString.Runs.Index {
+    public static prefix func ...(minimum: Self) -> PartialRangeFrom<Self> { fatalError() }
+    public static func ...(minimum: Self, maximum: Self) -> ClosedRange<Self> { fatalError() }
+    public static prefix func ..<(maximum: Self) -> PartialRangeUpTo<Self> { fatalError() }
+    public func advanced(by n: Int) -> AttributedString.Runs.Index { fatalError() }
+    public func distance(to other: AttributedString.Runs.Index) -> Int { fatalError() }
+}
+
+public extension AttributedString.Runs.Run {
+    public var attributes: AttributeContainer { get { fatalError() } }
+    public var description: String { get { fatalError() } }
+    public var range: Range<AttributedString.Index> { get { fatalError() } }
+    public subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get { fatalError() } }
+}
+
+public extension AttributedString.SingleAttributeTransformer {
+    public var range: Range<AttributedString.Index> { fatalError() }
+}
+
 public extension AttributedSubstring {
     public var base: AttributedString { get { fatalError() } }
     public var characters: AttributedString.CharacterView { get { fatalError() } }
     public var description: String { get { fatalError() } }
     public var endIndex: AttributedString.Index { get { fatalError() } }
     public func index(_ i: AttributedString.Index, offsetByCharacters distance: Int) -> AttributedString.Index { fatalError() }
+    public func index(_ i: AttributedString.Index, offsetByRuns distance: Int) -> AttributedString.Index { fatalError() }
     public func index(_ i: AttributedString.Index, offsetByUnicodeScalars distance: Int) -> AttributedString.Index { fatalError() }
     public func index(afterCharacter i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public func index(afterRun i: AttributedString.Index) -> AttributedString.Index { fatalError() }
@@ -5791,10 +6500,11 @@ public extension AttributedSubstring {
     public func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString { fatalError() }
     public mutating func replaceAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) { fatalError() }
     public func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString { fatalError() }
+    public var runs: AttributedString.Runs { get { fatalError() } }
     public mutating func setAttributes(_ attributes: AttributeContainer) { fatalError() }
     public func settingAttributes(_ attributes: AttributeContainer) -> AttributedString { fatalError() }
     public var startIndex: AttributedString.Index { get { fatalError() } }
-    // UNPARSED: subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }
+    public subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get { fatalError() } set { fatalError() } }
     public var unicodeScalars: AttributedString.UnicodeScalarView { get { fatalError() } }
 }
 
@@ -6379,7 +7089,7 @@ public extension Date.FormatStyle.Attributed {
     public func quarter(_ format: Date.FormatStyle.Symbol.Quarter) -> Date.FormatStyle.Attributed { fatalError() }
     public func second(_ format: Date.FormatStyle.Symbol.Second) -> Date.FormatStyle.Attributed { fatalError() }
     public func secondFraction(_ format: Date.FormatStyle.Symbol.SecondFraction) -> Date.FormatStyle.Attributed { fatalError() }
-    // UNPARSED: subscript<T>(dynamicMember key: WritableKeyPath<Date.FormatStyle, T>) -> T { get set }
+    public subscript<T>(dynamicMember key: WritableKeyPath<Date.FormatStyle, T>) -> T { get { fatalError() } set { fatalError() } }
     public func timeZone(_ format: Date.FormatStyle.Symbol.TimeZone) -> Date.FormatStyle.Attributed { fatalError() }
     public func week(_ format: Date.FormatStyle.Symbol.Week) -> Date.FormatStyle.Attributed { fatalError() }
     public func weekday(_ format: Date.FormatStyle.Symbol.Weekday) -> Date.FormatStyle.Attributed { fatalError() }
@@ -6706,7 +7416,7 @@ public extension Date.VerbatimFormatStyle.Attributed {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle.Attributed { fatalError() }
-    // UNPARSED: subscript<T>(dynamicMember key: WritableKeyPath<Date.VerbatimFormatStyle, T>) -> T { get set }
+    public subscript<T>(dynamicMember key: WritableKeyPath<Date.VerbatimFormatStyle, T>) -> T { get { fatalError() } set { fatalError() } }
 }
 
 public extension DateComponents {

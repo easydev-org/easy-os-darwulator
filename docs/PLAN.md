@@ -3696,3 +3696,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   接入 `tests/run_all.sh` 与 `/root/rebuild_all_ui.sh`，host **82/82 PASS**。
 - 门禁：host 82/82、oracle 12/12、dual/dual3/layout/symleak/symgate/conformance 全 PASS；
   ABI 基线 42,175 符号；`baseline-drifts=1729 new=0 fixed=1354`。
+
+## P27.7g — AttributedString.Runs / AttributesSlice1..5 集合一致性（Foundation 80.8%）
+
+- `FoundationSurfaceP28.swift` 新增 `AttributedString.Runs`、`Run`、`Index`、`AttributesSlice1..5` 及其
+  `Element`/`Index`/`Indices`/`Iterator`/`SubSequence` 类型别名与 12 个 `subscript` 重载
+  （含泛型 `subscript(t:u:...)` 属性切片）；`render_type_decl` 不再丢弃 Runs 命名空间的 typealias；
+  `gen_member` 新增 `subscript` 解析支持（协议中输出 `{ get }`/`{ get set }`，扩展中输出 stub 实现）。
+- `FoundationCollectionsP28.swift` 增加 `AttributedString.Runs: RandomAccessCollection` 与
+  `AttributesSlice1..5: RandomAccessCollection`、`Iterator: IteratorProtocol` 一致性。
+- `conformance.py` 增加 Runs/AttributesSlice 关联类型归一化（`AttributedString.Element/Index/SubSequence`、
+  `DefaultIndices<AttributedString>`、`DiscontiguousSlice<AttributedString>`）。
+- Conformance：**Foundation 80.8%（13,225/16,367，apple-only 3,142，ours-only 1,997，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.1%；host 82/82；
+  ABI 基线 42,827 符号；oracle/dual/dual3/layout/symleak/symgate/conformance 全 PASS。

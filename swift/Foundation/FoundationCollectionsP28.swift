@@ -92,3 +92,18 @@ extension Calendar {
     public static func _conditionallyBridgeFromObjectiveC(_ source: NSCalendar, result: inout Calendar?) -> Bool { result = source.calendar; return true }
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSCalendar?) -> Calendar { return source?.calendar ?? Calendar(identifier: .gregorian) }
 }
+
+extension AttributedString.Runs: RandomAccessCollection {
+    public subscript(position: AttributedString.Runs.Index) -> AttributedString.Runs.Run { fatalError() }
+    public subscript(bounds: Range<AttributedString.Runs.Index>) -> Slice<AttributedString.Runs> { fatalError() }
+}
+extension AttributedString.Runs.AttributesSlice1.Iterator: IteratorProtocol {}
+extension AttributedString.Runs.AttributesSlice2.Iterator: IteratorProtocol {}
+extension AttributedString.Runs.AttributesSlice3.Iterator: IteratorProtocol {}
+extension AttributedString.Runs.AttributesSlice4.Iterator: IteratorProtocol {}
+extension AttributedString.Runs.AttributesSlice5.Iterator: IteratorProtocol {}
+extension AttributedString.Runs.AttributesSlice1: RandomAccessCollection {}
+extension AttributedString.Runs.AttributesSlice2: RandomAccessCollection {}
+extension AttributedString.Runs.AttributesSlice3: RandomAccessCollection {}
+extension AttributedString.Runs.AttributesSlice4: RandomAccessCollection {}
+extension AttributedString.Runs.AttributesSlice5: RandomAccessCollection {}
