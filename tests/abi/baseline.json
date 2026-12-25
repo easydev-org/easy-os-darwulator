@@ -169381,6 +169381,16 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation10MorphologyV11PronounTypeO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "PronounType",
+    "rawValue"
+   ]
+  },
   "s:10Foundation10MorphologyV11PronounTypeO9reflexiveyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -169437,6 +169447,16 @@
     "Morphology",
     "Definiteness",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation10MorphologyV12DefinitenessO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "Definiteness",
+    "rawValue"
    ]
   },
   "s:10Foundation10MorphologyV12PartOfSpeechO": {
@@ -169586,6 +169606,16 @@
     "Morphology",
     "PartOfSpeech",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation10MorphologyV12PartOfSpeechO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "PartOfSpeech",
+    "rawValue"
    ]
   },
   "s:10Foundation10MorphologyV12PartOfSpeechO9adjectiveyA2EmF": {
@@ -169762,6 +169792,16 @@
     "Morphology",
     "Determination",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation10MorphologyV13DeterminationO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "Determination",
+    "rawValue"
    ]
   },
   "s:10Foundation10MorphologyV13DeterminationO9dependentyA2EmF": {
@@ -169960,6 +170000,16 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation10MorphologyV15GrammaticalCaseO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "GrammaticalCase",
+    "rawValue"
+   ]
+  },
   "s:10Foundation10MorphologyV15grammaticalCaseAC011GrammaticalD0OSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170015,6 +170065,16 @@
     "Morphology",
     "GrammaticalGender",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation10MorphologyV17GrammaticalGenderO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "GrammaticalGender",
+    "rawValue"
    ]
   },
   "s:10Foundation10MorphologyV17GrammaticalGenderO9masculineyA2EmF": {
@@ -170074,6 +170134,16 @@
     "Morphology",
     "GrammaticalNumber",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation10MorphologyV17GrammaticalNumberO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "GrammaticalNumber",
+    "rawValue"
    ]
   },
   "s:10Foundation10MorphologyV17GrammaticalNumberO8singularyA2EmF": {
@@ -170153,6 +170223,16 @@
     "Morphology",
     "GrammaticalPerson",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation10MorphologyV17GrammaticalPersonO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Morphology",
+    "GrammaticalPerson",
+    "rawValue"
    ]
   },
   "s:10Foundation10MorphologyV17grammaticalGenderAC011GrammaticalD0OSgvp": {
@@ -180742,6 +180822,16 @@
     "convertFromSnakeCase"
    ]
   },
+  "s:10Foundation11JSONDecoderC19KeyDecodingStrategyO6customyAEs06CodingC0_pSaysAG_pGYbccAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case custom(@Sendable ([any CodingKey]) -> any CodingKey)",
+   "title": [
+    "JSONDecoder",
+    "KeyDecodingStrategy",
+    "custom(_:)"
+   ]
+  },
   "s:10Foundation11JSONDecoderC19keyDecodingStrategyAC03KeydE0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -180778,6 +180868,16 @@
     "JSONDecoder",
     "DataDecodingStrategy",
     "base64"
+   ]
+  },
+  "s:10Foundation11JSONDecoderC20DataDecodingStrategyO6customyAeA0C0Vs7Decoder_pYbKccAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case custom(@Sendable (any Decoder) throws -> Data)",
+   "title": [
+    "JSONDecoder",
+    "DataDecodingStrategy",
+    "custom(_:)"
    ]
   },
   "s:10Foundation11JSONDecoderC20DateDecodingStrategyO": {
@@ -180817,6 +180917,16 @@
     "JSONDecoder",
     "DateDecodingStrategy",
     "millisecondsSince1970"
+   ]
+  },
+  "s:10Foundation11JSONDecoderC20DateDecodingStrategyO6customyAeA0C0Vs7Decoder_pYbKccAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case custom(@Sendable (any Decoder) throws -> Date)",
+   "title": [
+    "JSONDecoder",
+    "DateDecodingStrategy",
+    "custom(_:)"
    ]
   },
   "s:10Foundation11JSONDecoderC20DateDecodingStrategyO7iso8601yA2EmF": {
@@ -181036,6 +181146,16 @@
     "convertToSnakeCase"
    ]
   },
+  "s:10Foundation11JSONEncoderC19KeyEncodingStrategyO6customyAEs06CodingC0_pSaysAG_pGYbccAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case custom(@Sendable ([any CodingKey]) -> any CodingKey)",
+   "title": [
+    "JSONEncoder",
+    "KeyEncodingStrategy",
+    "custom(_:)"
+   ]
+  },
   "s:10Foundation11JSONEncoderC19keyEncodingStrategyAC03KeydE0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -181072,6 +181192,16 @@
     "JSONEncoder",
     "DataEncodingStrategy",
     "base64"
+   ]
+  },
+  "s:10Foundation11JSONEncoderC20DataEncodingStrategyO6customyAEyAA0C0V_s7Encoder_ptYbKccAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case custom(@Sendable (Data, any Encoder) throws -> Void)",
+   "title": [
+    "JSONEncoder",
+    "DataEncodingStrategy",
+    "custom(_:)"
    ]
   },
   "s:10Foundation11JSONEncoderC20DateEncodingStrategyO": {
@@ -181111,6 +181241,16 @@
     "JSONEncoder",
     "DateEncodingStrategy",
     "millisecondsSince1970"
+   ]
+  },
+  "s:10Foundation11JSONEncoderC20DateEncodingStrategyO6customyAEyAA0C0V_s7Encoder_ptYbKccAEmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case custom(@Sendable (Date, any Encoder) throws -> Void)",
+   "title": [
+    "JSONEncoder",
+    "DateEncodingStrategy",
+    "custom(_:)"
    ]
   },
   "s:10Foundation11JSONEncoderC20DateEncodingStrategyO7iso8601yA2EmF": {
@@ -185952,6 +186092,16 @@
     "useProtocolCachePolicy"
    ]
   },
+  "s:10Foundation12NSURLRequestC11CachePolicyO014reloadIgnoringC4DataAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var reloadIgnoringCacheData: NSURLRequest.CachePolicy { get }",
+   "title": [
+    "NSURLRequest",
+    "CachePolicy",
+    "reloadIgnoringCacheData"
+   ]
+  },
   "s:10Foundation12NSURLRequestC11CachePolicyO018reloadRevalidatingC4DatayA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -190689,6 +190839,15 @@
     "InflectionRule"
    ]
   },
+  "s:10Foundation14InflectionRuleO10canInflect8languageSbSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func canInflect(language: String) -> Bool",
+   "title": [
+    "InflectionRule",
+    "canInflect(language:)"
+   ]
+  },
   "s:10Foundation14InflectionRuleO2eeoiySbAC_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -190696,6 +190855,15 @@
    "title": [
     "InflectionRule",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation14InflectionRuleO31canInflectPreferredLocalizationSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var canInflectPreferredLocalization: Bool { get }",
+   "title": [
+    "InflectionRule",
+    "canInflectPreferredLocalization"
    ]
   },
   "s:10Foundation14InflectionRuleO4fromACs7Decoder_p_tKcfc": {
@@ -195258,6 +195426,61 @@
     "MorphologyAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O13runBoundariesAA16AttributedStringV0b3RunG0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -195392,6 +195615,18 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V9ComponentO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MeasurementAttribute",
+    "Component",
+    "rawValue"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V": {
    "access": "public",
    "kind": "swift.struct",
@@ -195503,6 +195738,67 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O0G0O8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "Symbol",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -195575,6 +195871,67 @@
     "NumberPartAttribute",
     "NumberPart",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O0eG0O8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "NumberPart",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O5Valuea": {
@@ -195784,6 +196141,62 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O0F0O8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "Field",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -195803,6 +196216,61 @@
     "AttributeScopes",
     "FoundationAttributes",
     "InflectionRuleAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O5Valuea": {
@@ -195826,6 +196294,61 @@
     "ReferentConceptAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -195845,6 +196368,61 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AgreementConceptAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O5Valuea": {
@@ -195868,6 +196446,50 @@
     "ReplacementIndexAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -195887,6 +196509,61 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AgreementArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O5Valuea": {
@@ -195910,6 +196587,61 @@
     "LanguageIdentifierAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -195929,6 +196661,50 @@
     "AttributeScopes",
     "FoundationAttributes",
     "PresentationIntentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O5Valuea": {
@@ -196047,6 +196823,18 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "Component",
+    "rawValue"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O9delimiteryA2ImF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -196059,6 +196847,17 @@
     "delimiter"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "runBoundaries"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O15ObjectiveCValuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196068,6 +196867,39 @@
     "FoundationAttributes",
     "PersonNameComponentAttribute",
     "ObjectiveCValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O5Valuea": {
@@ -196091,6 +196923,50 @@
     "AlternateDescriptionAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196112,6 +196988,39 @@
     "InflectionAlternativeAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O14decodeMarkdown4fromAA16AttributedStringVs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributedString",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "decodeMarkdown(from:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O15ObjectiveCValuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196121,6 +197030,50 @@
     "FoundationAttributes",
     "InflectionAlternativeAttribute",
     "ObjectiveCValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O15objectiveCValue3forSo8NSObjectCAA16AttributedStringV_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func objectiveCValue(for value: AttributedString) throws -> NSObject",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "objectiveCValue(for:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O5Valuea": {
@@ -196134,6 +197087,17 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O5value3forAA16AttributedStringVSo8NSObjectC_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func value(for object: NSObject) throws -> AttributedString",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "value(for:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -196142,6 +197106,61 @@
     "AttributeScopes",
     "FoundationAttributes",
     "LocalizedNumberFormatAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O12markdownNameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var markdownName: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "markdownName"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV": {
@@ -196213,6 +197232,50 @@
     "MarkdownSourcePositionAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196278,6 +197341,54 @@
     "LocalizedURLArgumentAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O13runBoundariesAA010AttributedF0V0b3RunJ0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O22invalidationConditionsShyAA010AttributedF0V0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196299,6 +197410,54 @@
     "FoundationAttributes",
     "LocalizedStringArgumentAttributes",
     "LocalizedDateIntervalArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O13runBoundariesAA010AttributedF0V0b3RunK0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O22invalidationConditionsShyAA010AttributedF0V0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O5Valuea": {
@@ -196324,6 +197483,54 @@
     "LocalizedDateArgumentAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O13runBoundariesAA010AttributedF0V0b3RunJ0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O22invalidationConditionsShyAA010AttributedF0V0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196345,6 +197552,54 @@
     "FoundationAttributes",
     "LocalizedStringArgumentAttributes",
     "LocalizedNumericArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O13runBoundariesAA010AttributedF0V0b3RunJ0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedNumericArgumentAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedNumericArgumentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O22invalidationConditionsShyAA010AttributedF0V0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedNumericArgumentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedNumericArgumentAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O5ValueO": {
@@ -196507,6 +197762,17 @@
     "InlinePresentationIntentAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "runBoundaries"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O15ObjectiveCValuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196516,6 +197782,50 @@
     "FoundationAttributes",
     "InlinePresentationIntentAttribute",
     "ObjectiveCValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O15objectiveCValue3forAA8NSNumberCAA0efG0V_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func objectiveCValue(for value: InlinePresentationIntent) throws -> NSNumber",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "objectiveCValue(for:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O5Valuea": {
@@ -196529,6 +197839,17 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O5value3forAA0efG0VAA8NSNumberC_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func value(for object: NSNumber) throws -> InlinePresentationIntent",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "value(for:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -196537,6 +197858,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "LinkAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O13runBoundariesAA16AttributedStringV0b3RunG0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "runBoundaries"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O15ObjectiveCValuea": {
@@ -196550,6 +197882,50 @@
     "ObjectiveCValue"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O15objectiveCValue3forSo8NSObjectCAA3URLV_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func objectiveCValue(for value: URL) throws -> NSObject",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "objectiveCValue(for:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -196561,6 +197937,17 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O5value3forAA3URLVSo8NSObjectC_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func value(for object: NSObject) throws -> URL",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "value(for:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -196569,6 +197956,39 @@
     "AttributeScopes",
     "FoundationAttributes",
     "ByteCountAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "invalidationConditions"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO": {
@@ -196700,6 +198120,17 @@
     "ByteCountAttribute",
     "Unit",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O5Valuea": {
@@ -197069,6 +198500,50 @@
     "dayOfYear"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "name"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O5Valuea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -197158,6 +198633,50 @@
     "AttributeScopes",
     "FoundationAttributes",
     "ImageURLAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var runBoundaries: AttributedString.AttributeRunBoundaries? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO20inheritedByAddedTextSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var inheritedByAddedText: Bool { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "inheritedByAddedText"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO22invalidationConditionsShyAA16AttributedStringV0B21InvalidationConditionVGSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "invalidationConditions"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO4nameSSvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "name"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO5Valuea": {
@@ -197349,6 +198868,15 @@
     "AttributeScopes",
     "FoundationAttributes",
     "dateField"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO10foundationAC0A10AttributesVmvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var foundation: AttributeScopes.FoundationAttributes.Type { get }",
+   "title": [
+    "AttributeScopes",
+    "foundation"
    ]
   },
   "s:10Foundation15ContiguousBytesP": {
@@ -197789,6 +199317,16 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation15ListFormatStyleV0B4TypeO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "rawValue"
+   ]
+  },
   "s:10Foundation15ListFormatStyleV2eeoiySbACyxq_G_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -197853,6 +199391,16 @@
     "ListFormatStyle",
     "Width",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5WidthO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "rawValue"
    ]
   },
   "s:10Foundation15ListFormatStyleV5WidthO8standardyAEyxq__GAGmAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lF": {
@@ -203099,6 +204647,17 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV13FailurePolicyO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "AttributedString",
+    "MarkdownParsingOptions",
+    "FailurePolicy",
+    "rawValue"
+   ]
+  },
   "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV13failurePolicyAE07FailureH0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -203161,6 +204720,17 @@
     "MarkdownParsingOptions",
     "InterpretedSyntax",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV17InterpretedSyntaxO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "AttributedString",
+    "MarkdownParsingOptions",
+    "InterpretedSyntax",
+    "rawValue"
    ]
   },
   "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV17interpretedSyntaxAE011InterpretedH0Ovp": {
@@ -218967,6 +220537,17 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation18PresentationIntentV11TableColumnV9AlignmentO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "PresentationIntent",
+    "TableColumn",
+    "Alignment",
+    "rawValue"
+   ]
+  },
   "s:10Foundation18PresentationIntentV11TableColumnV9alignmentA2E9AlignmentO_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -222538,6 +224119,16 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV0E0O8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "ByteCountFormatStyle",
+    "Style",
+    "rawValue"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV10AttributedV": {
    "access": "public",
    "kind": "swift.struct",
@@ -225310,6 +226901,17 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV0F0O8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "Style",
+    "rawValue"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV11FormatStyleV10attributedAC010AttributedF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -226550,6 +228152,24 @@
     "PredicateExpressions",
     "SequenceContains",
     "sequence"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16build_NilLiteralAC0eF0Vy_xGylFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_NilLiteral<Wrapped>() -> PredicateExpressions.NilLiteral<Wrapped>",
+   "title": [
+    "PredicateExpressions",
+    "build_NilLiteral()"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxAA0B10ExpressionRzs13SignedNumeric6OutputRpzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_UnaryMinus<T>(_ inner: T) -> PredicateExpressions.UnaryMinus<T> where T : PredicateExpression, T.Output : SignedNumeric",
+   "title": [
+    "PredicateExpressions",
+    "build_UnaryMinus(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO": {
@@ -230111,6 +231731,24 @@
    "sig": "enum AttributeDynamicLookup",
    "title": [
     "AttributeDynamicLookup"
+   ]
+  },
+  "s:10Foundation22AttributeDynamicLookupO13dynamicMemberxs7KeyPathCyAA0B6ScopesO0A10AttributesV023LocalizedStringArgumentJ0VxG_tcAA010AttributedlG0Rzluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(dynamicMember keyPath: KeyPath<AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes, T>) -> T where T : AttributedStringKey { get }",
+   "title": [
+    "AttributeDynamicLookup",
+    "subscript(dynamicMember:)"
+   ]
+  },
+  "s:10Foundation22AttributeDynamicLookupOyxxmcAA19AttributedStringKeyRzluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(_: T.Type) -> T where T : AttributedStringKey { get }",
+   "title": [
+    "AttributeDynamicLookup",
+    "subscript(_:)"
    ]
   },
   "s:10Foundation22HTTPCookieStringPolicyV": {
@@ -247228,6 +248866,17 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV9ComponentO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "Component",
+    "rawValue"
+   ]
+  },
   "s:10Foundation3URLV11standardizeyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -253388,6 +255037,17 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation4DateV18ISO8601FormatStyleV0B13TimeSeparatorO8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "DateTimeSeparator",
+    "rawValue"
+   ]
+  },
   "s:10Foundation4DateV18ISO8601FormatStyleV0B13TimeSeparatorO8standardyA2GmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -253440,6 +255100,17 @@
     "ISO8601FormatStyle",
     "DateSeparator",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV0B9SeparatorO8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "DateSeparator",
+    "rawValue"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV10ParseInputa": {
@@ -253523,6 +255194,17 @@
     "ISO8601FormatStyle",
     "TimeSeparator",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV13TimeSeparatorO8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "TimeSeparator",
+    "rawValue"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV13dateSeparator0f4TimeG004timeG00i4ZoneG026includingFractionalSeconds0iJ0A2E0bG0O_AE0bhG0OAE0hG0OAE0hjG0OSbAA0hJ0Vtcfc": {
@@ -253636,6 +255318,17 @@
     "ISO8601FormatStyle",
     "TimeZoneSeparator",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV17TimeZoneSeparatorO8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "TimeZoneSeparator",
+    "rawValue"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV17dateTimeSeparatorAE0bgH0Ovp": {
@@ -264163,6 +265856,16 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation6LocaleV7WeekdayO8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "Locale",
+    "Weekday",
+    "rawValue"
+   ]
+  },
   "s:10Foundation6LocaleV7WeekdayO8saturdayyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -264921,6 +266624,16 @@
     "Locale",
     "HourCycle",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation6LocaleV9HourCycleO8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String { get }",
+   "title": [
+    "Locale",
+    "HourCycle",
+    "rawValue"
    ]
   },
   "s:10Foundation6LocaleV9collationAC9CollationVvp": {
@@ -272247,6 +273960,17 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation8CalendarV14RecurrenceRuleV9FrequencyO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "Calendar",
+    "RecurrenceRule",
+    "Frequency",
+    "rawValue"
+   ]
+  },
   "s:10Foundation8CalendarV14RecurrenceRuleV9frequencyAE9FrequencyOvp": {
    "access": "public",
    "kind": "swift.property",
@@ -277208,6 +278932,16 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation8URLErrorV24NetworkUnavailableReasonO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "URLError",
+    "NetworkUnavailableReason",
+    "rawValue"
+   ]
+  },
   "s:10Foundation8URLErrorV24NetworkUnavailableReasonO9expensiveyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -277355,6 +279089,16 @@
     "URLError",
     "BackgroundTaskCancelledReason",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation8URLErrorV29BackgroundTaskCancelledReasonO8rawValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: Int { get }",
+   "title": [
+    "URLError",
+    "BackgroundTaskCancelledReason",
+    "rawValue"
    ]
   },
   "s:10Foundation8URLErrorV29backgroundTaskCancelledReasonAC010BackgrounddeF0OSgvp": {
@@ -285583,26 +287327,6 @@
     "!=(_:_:)"
    ]
   },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11JSONDecoderC19KeyDecodingStrategyO": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
-   "title": [
-    "JSONDecoder",
-    "KeyDecodingStrategy",
-    "!=(_:_:)"
-   ]
-  },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11JSONDecoderC20DataDecodingStrategyO": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
-   "title": [
-    "JSONDecoder",
-    "DataDecodingStrategy",
-    "!=(_:_:)"
-   ]
-  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -285610,26 +287334,6 @@
    "title": [
     "JSONEncoder",
     "OutputFormatting",
-    "!=(_:_:)"
-   ]
-  },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11JSONEncoderC19KeyEncodingStrategyO": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
-   "title": [
-    "JSONEncoder",
-    "KeyEncodingStrategy",
-    "!=(_:_:)"
-   ]
-  },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11JSONEncoderC20DataEncodingStrategyO": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
-   "title": [
-    "JSONEncoder",
-    "DataEncodingStrategy",
     "!=(_:_:)"
    ]
   },

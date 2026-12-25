@@ -3823,3 +3823,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 84.6%（13,851/16,367，apple-only 2,516，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
   ABI 基线 43,209 符号；全部门禁 PASS。
+
+## P27.7r — 生成类型 enum 的成员（static let name/runBoundaries/...，Foundation 85.6%）
+
+- `FoundationSurfaceP28.swift`：修复生成器对 `enum` 类型跳过所有成员的问题（原先 `if kind == "enum": continue`），
+  现为 `AttributeScopes.FoundationAttributes.*Attribute` 等枚举生成 `name`/`markdownName`/
+  `inheritedByAddedText`/`invalidationConditions`/`runBoundaries`/`decode(from:)`/`encode(_:to:)`
+  等成员；同时跳过 `case` 与合成 `==`/`init(from:)`/`encode`/`hash` 以避免冲突。
+- Conformance：**Foundation 85.6%（14,010/16,367，apple-only 2,357，ours-only 2,003，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.7%；host 82/82；
+  ABI 基线 43,364 符号；全部门禁 PASS。

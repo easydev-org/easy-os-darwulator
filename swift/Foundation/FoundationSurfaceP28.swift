@@ -4033,10 +4033,12 @@ public extension IntegerParseStrategy {
 public extension JSONDecoder {
     public enum DataDecodingStrategy {
         case base64
+        case custom(@Sendable (any Decoder) throws -> Data)
         case deferredToData
     }
 
     public enum DateDecodingStrategy {
+        case custom(@Sendable (any Decoder) throws -> Date)
         case deferredToDate
         case formatted(DateFormatter)
         case iso8601
@@ -4046,6 +4048,7 @@ public extension JSONDecoder {
 
     public enum KeyDecodingStrategy {
         case convertFromSnakeCase
+        case custom(@Sendable ([any CodingKey]) -> any CodingKey)
         case useDefaultKeys
     }
 
@@ -4059,10 +4062,12 @@ public extension JSONDecoder {
 public extension JSONEncoder {
     public enum DataEncodingStrategy {
         case base64
+        case custom(@Sendable (Data, any Encoder) throws -> Void)
         case deferredToData
     }
 
     public enum DateEncodingStrategy {
+        case custom(@Sendable (Date, any Encoder) throws -> Void)
         case deferredToDate
         case formatted(DateFormatter)
         case iso8601
@@ -4072,6 +4077,7 @@ public extension JSONEncoder {
 
     public enum KeyEncodingStrategy {
         case convertToSnakeCase
+        case custom(@Sendable ([any CodingKey]) -> any CodingKey)
         case useDefaultKeys
     }
 
@@ -6542,6 +6548,15 @@ public extension AttributeContainer {
     public subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> AttributeContainer.Builder<K> where K : AttributedStringKey { get { fatalError() } }
 }
 
+public extension AttributeDynamicLookup {
+    public subscript<T>(_: T.Type) -> T where T : AttributedStringKey { get { fatalError() } }
+    public subscript<T>(dynamicMember keyPath: KeyPath<AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes, T>) -> T where T : AttributedStringKey { get { fatalError() } }
+}
+
+public extension AttributeScopes {
+    public var foundation: AttributeScopes.FoundationAttributes.Type { get { fatalError() } }
+}
+
 public extension AttributeScopes.FoundationAttributes {
     public var agreementArgument: AttributeScopes.FoundationAttributes.AgreementArgumentAttribute { fatalError() }
     public var agreementConcept: AttributeScopes.FoundationAttributes.AgreementConceptAttribute { fatalError() }
@@ -6569,6 +6584,114 @@ public extension AttributeScopes.FoundationAttributes {
     public var replacementIndex: AttributeScopes.FoundationAttributes.ReplacementIndexAttribute { fatalError() }
 }
 
+public extension AttributeScopes.FoundationAttributes.AgreementArgumentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.AgreementConceptAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.ByteCountAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute {
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributedString { fatalError() }
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
+    public static var name: String { fatalError() }
+    public static func objectiveCValue(for value: AttributedString) throws -> NSObject { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+    public static func value(for object: NSObject) throws -> AttributedString { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.InflectionRuleAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static func objectiveCValue(for value: InlinePresentationIntent) throws -> NSNumber { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+    public static func value(for object: NSNumber) throws -> InlinePresentationIntent { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.LinkAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static func objectiveCValue(for value: URL) throws -> NSObject { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+    public static func value(for object: NSObject) throws -> URL { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
 public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -6581,10 +6704,57 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
     public var localizedURLArgument: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute { fatalError() }
 }
 
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
 public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
     public var description: String { get { fatalError() } }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.MeasurementAttribute.Component {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
     public static var name: String { fatalError() }
     public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
 }
@@ -6594,6 +6764,61 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes {
     public static var encodingConfiguration: AttributeScopeCodableConfiguration { fatalError() }
     public var numberPart: AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute { fatalError() }
     public var numberSymbol: AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component {
+    public var rawValue: String { get { fatalError() } }
+}
+
+public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.ReferentConceptAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var markdownName: String { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+}
+
+public extension AttributeScopes.FoundationAttributes.ReplacementIndexAttribute {
+    public static var inheritedByAddedText: Bool { fatalError() }
+    public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
+    public static var name: String { fatalError() }
+    public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
 }
 
 public extension AttributedString {
@@ -6664,6 +6889,14 @@ public extension AttributedString.MarkdownParsingOptions {
     public init(allowsExtendedAttributes: Bool, interpretedSyntax: AttributedString.MarkdownParsingOptions.InterpretedSyntax, failurePolicy: AttributedString.MarkdownParsingOptions.FailurePolicy, languageCode: String?, appliesSourcePositionAttributes: Bool) { fatalError() }
     public var interpretedSyntax: AttributedString.MarkdownParsingOptions.InterpretedSyntax { fatalError() }
     public var languageCode: String? { fatalError() }
+}
+
+public extension AttributedString.MarkdownParsingOptions.FailurePolicy {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension AttributedString.MarkdownParsingOptions.InterpretedSyntax {
+    public var rawValue: Int { get { fatalError() } }
 }
 
 public extension AttributedString.MarkdownSourcePosition {
@@ -7196,6 +7429,10 @@ public extension ByteCountFormatStyle.Attributed {
     public var style: ByteCountFormatStyle.Style { fatalError() }
 }
 
+public extension ByteCountFormatStyle.Style {
+    public var rawValue: Int { get { fatalError() } }
+}
+
 public extension ByteCountFormatStyle.Units {
     public static var all: ByteCountFormatStyle.Units { fatalError() }
     public static var bytes: ByteCountFormatStyle.Units { fatalError() }
@@ -7327,6 +7564,10 @@ public extension Calendar.RecurrenceRule.End {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var never: Calendar.RecurrenceRule.End { fatalError() }
+}
+
+public extension Calendar.RecurrenceRule.Frequency {
+    public var rawValue: Int { get { fatalError() } }
 }
 
 public extension Calendar.RecurrenceRule.Month {
@@ -7926,6 +8167,22 @@ public extension Date.ISO8601FormatStyle {
     public func timeZoneSeparator(_ separator: Date.ISO8601FormatStyle.TimeZoneSeparator) -> Date.ISO8601FormatStyle { fatalError() }
     public func weekOfYear() -> Date.ISO8601FormatStyle { fatalError() }
     public func year() -> Date.ISO8601FormatStyle { fatalError() }
+}
+
+public extension Date.ISO8601FormatStyle.DateSeparator {
+    public var rawValue: String { get { fatalError() } }
+}
+
+public extension Date.ISO8601FormatStyle.DateTimeSeparator {
+    public var rawValue: String { get { fatalError() } }
+}
+
+public extension Date.ISO8601FormatStyle.TimeSeparator {
+    public var rawValue: String { get { fatalError() } }
+}
+
+public extension Date.ISO8601FormatStyle.TimeZoneSeparator {
+    public var rawValue: String { get { fatalError() } }
 }
 
 public extension Date.IntervalFormatStyle {
@@ -8688,6 +8945,11 @@ public extension ISO8601DateFormatter.Options {
     public static var withYear: ISO8601DateFormatter.Options { fatalError() }
 }
 
+public extension InflectionRule {
+    public static func canInflect(language: String) -> Bool { fatalError() }
+    public static var canInflectPreferredLocalization: Bool { fatalError() }
+}
+
 public extension InlinePresentationIntent {
     public static var blockHTML: InlinePresentationIntent { fatalError() }
     public static var code: InlinePresentationIntent { fatalError() }
@@ -8820,6 +9082,14 @@ public extension ListFormatStyle {
     public var width: ListFormatStyle<Style, Base>.Width { fatalError() }
 }
 
+public extension ListFormatStyle.ListType {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension ListFormatStyle.Width {
+    public var rawValue: Int { get { fatalError() } }
+}
+
 public extension ListFormatter {
     public var itemFormatter: Formatter? { get { fatalError() } set { fatalError() } }
     public var locale: Locale! { get { fatalError() } set { fatalError() } }
@@ -8926,6 +9196,10 @@ public extension Locale.Currency {
     public var isISOCurrency: Bool { get { fatalError() } }
     public static var isoCurrencies: [Locale.Currency] { fatalError() }
     public static var unknown: Locale.Currency { fatalError() }
+}
+
+public extension Locale.HourCycle {
+    public var rawValue: String { get { fatalError() } }
 }
 
 public extension Locale.Language {
@@ -9440,6 +9714,10 @@ public extension Locale.Variant {
     public static var posix: Locale.Variant { fatalError() }
 }
 
+public extension Locale.Weekday {
+    public var rawValue: String { get { fatalError() } }
+}
+
 public extension LocalizedStringResource {
     public var bundle: LocalizedStringResource.BundleDescription { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
@@ -9594,6 +9872,34 @@ public extension Morphology.CustomPronoun {
     public var subjectForm: String? { get { fatalError() } set { fatalError() } }
 }
 
+public extension Morphology.Definiteness {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension Morphology.Determination {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension Morphology.GrammaticalCase {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension Morphology.GrammaticalGender {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension Morphology.GrammaticalNumber {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension Morphology.GrammaticalPerson {
+    public var rawValue: Int { get { fatalError() } }
+}
+
+public extension Morphology.PartOfSpeech {
+    public var rawValue: Int { get { fatalError() } }
+}
+
 public extension Morphology.Pronoun {
     public var dependentMorphology: Morphology? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
@@ -9601,6 +9907,10 @@ public extension Morphology.Pronoun {
     public init(pronoun: String, morphology: Morphology, dependentMorphology: Morphology?) { fatalError() }
     public var morphology: Morphology { fatalError() }
     public var pronoun: String { fatalError() }
+}
+
+public extension Morphology.PronounType {
+    public var rawValue: Int { get { fatalError() } }
 }
 
 public extension NSAffineTransform {
@@ -11650,6 +11960,10 @@ public extension NSURLRequest {
     public func value(forHTTPHeaderField field: String) -> String? { fatalError() }
 }
 
+public extension NSURLRequest.CachePolicy {
+    public static var reloadIgnoringCacheData: NSURLRequest.CachePolicy { fatalError() }
+}
+
 public extension NSUUID {
     public func compare(_ otherUUID: UUID) -> ComparisonResult { fatalError() }
 }
@@ -12412,6 +12726,10 @@ public extension PersonNameComponents.FormatStyle {
     public var style: PersonNameComponents.FormatStyle.Style { fatalError() }
 }
 
+public extension PersonNameComponents.FormatStyle.Style {
+    public var rawValue: Int { get { fatalError() } }
+}
+
 public extension PersonNameComponents.ParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -12502,6 +12820,11 @@ public extension PredicateError {
     public static var invalidInput: PredicateError { fatalError() }
     public var localizedDescription: String { get { fatalError() } }
     public static var undefinedVariable: PredicateError { fatalError() }
+}
+
+public extension PredicateExpressions {
+    public static func build_NilLiteral<Wrapped>() -> PredicateExpressions.NilLiteral<Wrapped> { fatalError() }
+    public static func build_UnaryMinus<T>(_ inner: T) -> PredicateExpressions.UnaryMinus<T> where T : PredicateExpression, T.Output : SignedNumeric { fatalError() }
 }
 
 public extension PredicateExpressions.Arithmetic {
@@ -12736,6 +13059,10 @@ public extension PresentationIntent.TableColumn {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(alignment: PresentationIntent.TableColumn.Alignment) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+}
+
+public extension PresentationIntent.TableColumn.Alignment {
+    public var rawValue: Int { get { fatalError() } }
 }
 
 public extension Process {
@@ -13264,6 +13591,10 @@ public extension URL.FormatStyle {
     public func user(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
 }
 
+public extension URL.FormatStyle.Component {
+    public var rawValue: Int { get { fatalError() } }
+}
+
 public extension URL.FormatStyle.ComponentDisplayOption {
     public static var always: URL.FormatStyle.ComponentDisplayOption { fatalError() }
     public var description: String { get { fatalError() } }
@@ -13445,6 +13776,10 @@ public extension URLError {
     public static var zeroByteResource: URLError.Code { fatalError() }
 }
 
+public extension URLError.BackgroundTaskCancelledReason {
+    public var rawValue: Int { get { fatalError() } }
+}
+
 public extension URLError.Code {
     public static var appTransportSecurityRequiresSecureConnection: URLError.Code { fatalError() }
     public static var backgroundSessionInUseByAnotherProcess: URLError.Code { fatalError() }
@@ -13495,6 +13830,10 @@ public extension URLError.Code {
     public static var userCancelledAuthentication: URLError.Code { fatalError() }
     public static var zeroByteResource: URLError.Code { fatalError() }
     // UNPARSED func: static func ~= (match: Self, error: any Error) -> Bool
+}
+
+public extension URLError.NetworkUnavailableReason {
+    public var rawValue: Int { get { fatalError() } }
 }
 
 public extension URLFileProtection {
