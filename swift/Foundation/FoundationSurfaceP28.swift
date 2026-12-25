@@ -12,6 +12,7 @@ public typealias gid_t = UInt32
 public typealias pid_t = Int32
 public typealias au_asid_t = Int32
 extension URLError: Error {}
+extension URLProtectionSpace: Hashable { public static func == (lhs: URLProtectionSpace, rhs: URLProtectionSpace) -> Bool { lhs === rhs }; public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) } }
 public extension NSFormatter { enum Context: Int, Hashable { case beginningOfSentence, dynamic, listItem, middleOfSentence, standalone }; enum UnitStyle: Int, Hashable { case `default`, short, medium, long, full } }
 extension NotificationCenter.Publisher: Combine.Publisher { public typealias Output = Notification; public typealias Failure = Never; public func receive<S: Subscriber>(subscriber: S) where S.Input == Notification, S.Failure == Never {} }
 extension URLSession.DataTaskPublisher: Combine.Publisher { public typealias Output = (data: Data, response: URLResponse); public typealias Failure = URLError; public func receive<S: Subscriber>(subscriber: S) where S.Input == (data: Data, response: URLResponse), S.Failure == URLError {} }
@@ -166,6 +167,9 @@ public extension ContiguousBytes {
     public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { fatalError() }
 }
 
+public enum CurrencyFormatStyleConfiguration {
+}
+
 public protocol CustomLocalizedStringResourceConvertible {
 }
 
@@ -190,12 +194,25 @@ open class DateIntervalFormatter: NSObject {
 }
 
 public protocol DecodingConfigurationProviding {
+    associatedtype DecodingConfiguration
+    static var decodingConfiguration: Self.DecodingConfiguration { get }
+}
+public extension DecodingConfigurationProviding {
+    public static var decodingConfiguration: Self.DecodingConfiguration { fatalError() }
+}
+
+public enum DescriptiveNumberFormatConfiguration {
 }
 
 open class DistributedNotificationCenter: NSObject {
 }
 
 public protocol EncodingConfigurationProviding {
+    associatedtype EncodingConfiguration
+    static var encodingConfiguration: Self.EncodingConfiguration { get }
+}
+public extension EncodingConfigurationProviding {
+    public static var encodingConfiguration: Self.EncodingConfiguration { fatalError() }
 }
 
 open class EnergyFormatter: NSObject {
@@ -267,6 +284,16 @@ public struct FileProtectionType: RawRepresentable, Hashable {
     public init(rawValue: String) { self.rawValue = rawValue }
 }
 
+public struct FloatingPointParseStrategy<Format>: Hashable, Codable where Format : FormatStyle, Format.FormatInput : BinaryFloatingPoint {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+
+public struct FormatStyleCapitalizationContext: Hashable, Codable {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+
 open class HTTPCookie: NSObject {
 }
 
@@ -331,6 +358,11 @@ public struct InlinePresentationIntent: OptionSet, Hashable, Codable {
 }
 
 open class InputStream: NSObject {
+}
+
+public struct IntegerParseStrategy<Format>: Hashable, Codable where Format : FormatStyle, Format.FormatInput : BinaryInteger {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
 
 open class JSONSerialization: NSObject {
@@ -445,6 +477,9 @@ public enum NSCollectionChangeType: Int, Hashable {
 open class NSConditionLock: NSObject {
 }
 
+open class NSCountCommand: NSObject {
+}
+
 open class NSCountedSet: NSObject {
 }
 
@@ -458,10 +493,12 @@ open class NSDateInterval: NSObject {
 }
 
 public protocol NSDecimalNumberBehaviors {
+    func exceptionDuringOperation(_ operation: Selector, error: NSDecimalNumber.CalculationError, leftOperand: NSDecimalNumber, rightOperand: NSDecimalNumber?) -> NSDecimalNumber?
     func roundingMode() -> NSDecimalNumber.RoundingMode
     func scale() -> Int16
 }
 public extension NSDecimalNumberBehaviors {
+    public func exceptionDuringOperation(_ operation: Selector, error: NSDecimalNumber.CalculationError, leftOperand: NSDecimalNumber, rightOperand: NSDecimalNumber?) -> NSDecimalNumber? { fatalError() }
     public func roundingMode() -> NSDecimalNumber.RoundingMode { fatalError() }
     public func scale() -> Int16 { fatalError() }
 }
@@ -521,6 +558,9 @@ public struct NSExceptionName: RawRepresentable, Hashable {
     public init(_ rawValue: String) { self.rawValue = rawValue }
 }
 
+open class NSExistsCommand: NSObject {
+}
+
 open class NSExtensionContext: NSObject {
 }
 
@@ -563,6 +603,9 @@ open class NSFileSecurity: NSObject {
 }
 
 open class NSFileVersion: NSObject {
+}
+
+open class NSGetCommand: NSObject {
 }
 
 public enum NSGrammaticalCase: Int, Hashable {
@@ -850,6 +893,9 @@ public extension NSMetadataQueryDelegate {
 open class NSMetadataQueryResultGroup: NSObject {
 }
 
+open class NSMiddleSpecifier: NSObject {
+}
+
 open class NSMoveCommand: NSObject {
 }
 
@@ -857,6 +903,10 @@ open class NSMutableCharacterSet: NSObject {
 }
 
 public protocol NSMutableCopying {
+    func mutableCopy(with zone: NSZone?) -> Any
+}
+public extension NSMutableCopying {
+    public func mutableCopy(with zone: NSZone?) -> Any { fatalError() }
 }
 
 open class NSNameSpecifier: NSObject {
@@ -888,6 +938,12 @@ public struct NSOrderedCollectionDifferenceCalculationOptions: OptionSet, Equata
     public var isEmpty: Bool { fatalError() }
 }
 
+open class NSOrthography: NSObject {
+}
+
+open class NSPersonNameComponents: NSObject {
+}
+
 open class NSPointerArray: NSObject {
 }
 
@@ -895,6 +951,9 @@ open class NSPointerFunctions: NSObject {
 }
 
 open class NSPositionalSpecifier: NSObject {
+}
+
+open class NSPropertySpecifier: NSObject {
 }
 
 open class NSProtocolChecker: NSObject {
@@ -906,7 +965,13 @@ open class NSPurgeableData: NSObject {
 open class NSQuitCommand: NSObject {
 }
 
+open class NSRandomSpecifier: NSObject {
+}
+
 public typealias NSRangePointer = UnsafeMutablePointer<NSRange>
+
+open class NSRangeSpecifier: NSObject {
+}
 
 public enum NSRectEdge: UInt, Hashable {
     case maxX
@@ -955,6 +1020,9 @@ public extension NSSecureCoding {
     public static var supportsSecureCoding: Bool { fatalError() }
 }
 
+open class NSSetCommand: NSObject {
+}
+
 public struct NSSortOptions: OptionSet, Equatable {
     public let rawValue: UInt
     public init(rawValue: UInt) { self.rawValue = rawValue }
@@ -982,6 +1050,7 @@ open class NSSpellServer: NSObject {
 }
 
 public protocol NSSpellServerDelegate: NSObjectProtocol {
+    func spellServer(_ sender: NSSpellServer, check stringToCheck: String, offset: Int, types checkingTypes: NSTextCheckingTypes, options: [String : Any]?, orthography: NSOrthography?, wordCount: UnsafeMutablePointer<Int>) -> [NSTextCheckingResult]?
     func spellServer(_ sender: NSSpellServer, checkGrammarIn stringToCheck: String, language: String?, details: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> NSRange
     func spellServer(_ sender: NSSpellServer, didForgetWord word: String, inLanguage language: String)
     func spellServer(_ sender: NSSpellServer, didLearnWord word: String, inLanguage language: String)
@@ -991,6 +1060,7 @@ public protocol NSSpellServerDelegate: NSObjectProtocol {
     func spellServer(_ sender: NSSpellServer, suggestGuessesForWord word: String, inLanguage language: String) -> [String]?
 }
 public extension NSSpellServerDelegate {
+    public func spellServer(_ sender: NSSpellServer, check stringToCheck: String, offset: Int, types checkingTypes: NSTextCheckingTypes, options: [String : Any]?, orthography: NSOrthography?, wordCount: UnsafeMutablePointer<Int>) -> [NSTextCheckingResult]? { fatalError() }
     public func spellServer(_ sender: NSSpellServer, checkGrammarIn stringToCheck: String, language: String?, details: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> NSRange { fatalError() }
     public func spellServer(_ sender: NSSpellServer, didForgetWord word: String, inLanguage language: String) { fatalError() }
     public func spellServer(_ sender: NSSpellServer, didLearnWord word: String, inLanguage language: String) { fatalError() }
@@ -1276,6 +1346,11 @@ public struct POSIXError: Hashable {
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
 
+public struct PersonNameComponents: Hashable, Codable {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+
 open class PersonNameComponentsFormatter: NSObject {
 }
 
@@ -1293,6 +1368,32 @@ public extension PortDelegate {
 }
 
 open class PortMessage: NSObject {
+}
+
+public struct PredicateBindings {
+}
+
+public struct PredicateCodableConfiguration {
+}
+
+public protocol PredicateCodableKeyPathProviding {
+    static var predicateCodableKeyPaths: [String : any PartialKeyPath<Self> & Sendable] { get }
+}
+public extension PredicateCodableKeyPathProviding {
+    public static var predicateCodableKeyPaths: [String : any PartialKeyPath<Self> & Sendable] { fatalError() }
+}
+
+public struct PredicateError: Hashable {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+
+public protocol PredicateExpression<Output> {
+    associatedtype Output
+    func evaluate(_ bindings: PredicateBindings) throws -> Self.Output
+}
+public extension PredicateExpression {
+    public func evaluate(_ bindings: PredicateBindings) throws -> Self.Output { fatalError() }
 }
 
 public struct PresentationIntent: Hashable, Codable {
@@ -1361,6 +1462,9 @@ public typealias SocketNativeHandle = Int32
 open class SocketPort: NSObject {
 }
 
+public protocol StandardPredicateExpression<Output>: PredicateExpression, Decodable, Encodable, Sendable {
+}
+
 open class Stream: NSObject {
 }
 
@@ -1394,6 +1498,11 @@ public struct StreamSocketSecurityLevel: RawRepresentable, Hashable {
 public struct StringEncodingDetectionOptionsKey: RawRepresentable, Hashable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
+}
+
+public struct StringStyle: Hashable, Codable {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
 
 public struct StringTransform: RawRepresentable, Hashable {
@@ -1432,6 +1541,9 @@ open class URLCache: NSObject {
 }
 
 open class URLCredential: NSObject {
+}
+
+open class URLCredentialStorage: NSObject {
 }
 
 public struct URLError: Hashable {
@@ -1605,6 +1717,9 @@ public extension URLSessionTaskDelegate {
 open class URLSessionTaskMetrics: NSObject {
 }
 
+open class URLSessionTaskTransactionMetrics: NSObject {
+}
+
 open class URLSessionUploadTask: NSObject {
 }
 
@@ -1674,6 +1789,9 @@ open class UnitElectricPotentialDifference: NSObject {
 open class UnitElectricResistance: NSObject {
 }
 
+open class UnitEnergy: NSObject {
+}
+
 open class UnitFrequency: NSObject {
 }
 
@@ -1684,6 +1802,12 @@ open class UnitIlluminance: NSObject {
 }
 
 open class UnitPower: NSObject {
+}
+
+open class UnitPressure: NSObject {
+}
+
+open class UnitSpeed: NSObject {
 }
 
 open class UserDefaults: NSObject {
@@ -2332,6 +2456,29 @@ public extension CharacterSet {
 
 }
 
+public extension CurrencyFormatStyleConfiguration {
+    public typealias DecimalSeparatorDisplayStrategy = NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy
+
+    public typealias Grouping = NumberFormatStyleConfiguration.Grouping
+
+    public typealias Notation = NumberFormatStyleConfiguration.Notation
+
+    public typealias Precision = NumberFormatStyleConfiguration.Precision
+
+    public struct Presentation: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias RoundingRule = NumberFormatStyleConfiguration.RoundingRule
+
+    public struct SignDisplayStrategy: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+}
+
 public extension Data {
     public typealias Base64DecodingOptions = NSData.Base64DecodingOptions
 
@@ -2356,6 +2503,11 @@ public extension Data {
 }
 
 public extension Date {
+    public struct AnchoredRelativeFormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
     public struct AttributedStyle: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -2366,7 +2518,41 @@ public extension Date {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public struct ISO8601FormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct IntervalFormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct ParseStrategy: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
     public typealias ReferenceType = NSDate
+
+    public struct RelativeFormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct VerbatimFormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+}
+
+public extension Date.AnchoredRelativeFormatStyle {
+    public typealias Field = Date.RelativeFormatStyle.Field
+
+    public typealias Presentation = Date.RelativeFormatStyle.Presentation
+
+    public typealias UnitsStyle = Date.RelativeFormatStyle.UnitsStyle
 
 }
 
@@ -2385,6 +2571,89 @@ public extension Date.FormatString {
 public extension Date.FormatString.StringInterpolation {
     public typealias StringLiteralType = String
 
+}
+
+public extension Date.ISO8601FormatStyle {
+    public enum DateSeparator: String, Hashable, Codable {
+        case dash
+        case omitted
+    }
+
+    public enum DateTimeSeparator: String, Hashable, Codable {
+        case space
+        case standard
+    }
+
+    public typealias ParseInput = String
+
+    public typealias ParseOutput = Date
+
+    public typealias RegexOutput = Date
+
+    public typealias Strategy = Date.ISO8601FormatStyle
+
+    public enum TimeSeparator: String, Hashable, Codable {
+        case colon
+        case omitted
+    }
+
+    public enum TimeZoneSeparator: String, Hashable, Codable {
+        case colon
+        case omitted
+    }
+
+}
+
+public extension Date.IntervalFormatStyle {
+    public typealias DateStyle = Date.FormatStyle.DateStyle
+
+    public typealias Symbol = Date.FormatStyle.Symbol
+
+    public typealias TimeStyle = Date.FormatStyle.TimeStyle
+
+}
+
+public extension Date.ParseStrategy {
+    public typealias DateStyle = Date.FormatStyle.DateStyle
+
+    public typealias ParseInput = String
+
+    public typealias ParseOutput = Date
+
+    public typealias RegexOutput = Date
+
+    public typealias TimeStyle = Date.FormatStyle.TimeStyle
+
+}
+
+public extension Date.RelativeFormatStyle {
+    public typealias Field = Date.ComponentsFormatStyle.Field
+
+    public struct Presentation: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct UnitsStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+}
+
+public extension Date.VerbatimFormatStyle {
+    public struct Attributed: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias RegexOutput = Date
+
+    public typealias Strategy = Date.ParseStrategy
+
+}
+
+public extension Date.AnchoredRelativeFormatStyle {
 }
 
 public extension Date.FormatString {
@@ -2407,6 +2676,8 @@ public extension Date.FormatStyle {
     public typealias ParseOutput = Date
 
     public typealias RegexOutput = Date
+
+    public typealias Strategy = Date.FormatStyle
 
     public struct Symbol: Hashable {
         public func hash(into hasher: inout Hasher) { fatalError() }
@@ -2583,6 +2854,21 @@ public extension Date.FormatStyle.Symbol.TimeZone {
 public extension Date.FormatStyle.Symbol.VerbatimHour {
 }
 
+public extension Date.ISO8601FormatStyle {
+}
+
+public extension Date.IntervalFormatStyle {
+}
+
+public extension Date.ParseStrategy {
+}
+
+public extension Date.RelativeFormatStyle {
+}
+
+public extension Date.VerbatimFormatStyle {
+}
+
 public extension DateComponentsFormatter {
     public enum UnitsStyle: Int, Hashable {
         case abbreviated
@@ -2653,9 +2939,78 @@ public extension Decimal {
 
     public typealias FloatLiteralType = Double
 
+    public struct FormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
     public typealias IntegerLiteralType = Int
 
     public typealias RoundingMode = NSDecimalNumber.RoundingMode
+
+}
+
+public extension Decimal.FormatStyle {
+    public struct Attributed: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias Configuration = NumberFormatStyleConfiguration
+
+    public struct Currency: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct Percent: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias RegexOutput = Decimal
+
+
+}
+
+public extension Decimal.FormatStyle.Currency {
+    public typealias Configuration = CurrencyFormatStyleConfiguration
+
+    public typealias RegexOutput = Decimal
+
+
+}
+
+public extension Decimal.FormatStyle.Percent {
+    public typealias Configuration = NumberFormatStyleConfiguration
+
+    public typealias RegexOutput = Decimal
+
+
+}
+
+public extension Decimal.FormatStyle {
+}
+
+public extension Decimal.FormatStyle.Currency {
+}
+
+public extension Decimal.FormatStyle.Percent {
+}
+
+public extension Decimal.FormatStyle.Currency {
+}
+
+public extension Decimal.FormatStyle.Percent {
+}
+
+public extension DescriptiveNumberFormatConfiguration {
+    public typealias CapitalizationContext = FormatStyleCapitalizationContext
+
+    public struct Presentation: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
 
 }
 
@@ -2905,6 +3260,13 @@ public extension FileWrapper {
 
 }
 
+public extension FloatingPointParseStrategy {
+    public typealias ParseInput = String
+
+    public typealias ParseOutput = Format.FormatInput
+
+}
+
 public extension HTTPCookie {
     public enum AcceptPolicy: UInt, Hashable {
         case always
@@ -2939,6 +3301,13 @@ public extension ISO8601DateFormatter {
 
 public extension IndexPath {
     public typealias ReferenceType = NSIndexPath
+
+}
+
+public extension IntegerParseStrategy {
+    public typealias ParseInput = String
+
+    public typealias ParseOutput = Format.FormatInput
 
 }
 
@@ -3261,24 +3630,8 @@ public extension MassFormatter {
 }
 
 public extension Measurement {
-    public struct AttributedStyle: Hashable, Codable {
-        public func hash(into hasher: inout Hasher) { fatalError() }
-        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-    }
-
     public typealias ReferenceType = NSMeasurement
 
-}
-
-public extension Measurement.AttributedStyle {
-    public struct ByteCount: Hashable, Codable {
-        public func hash(into hasher: inout Hasher) { fatalError() }
-        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-    }
-
-}
-
-public extension Measurement.AttributedStyle {
 }
 
 public extension MeasurementFormatter {
@@ -4372,6 +4725,31 @@ public extension NotificationQueue {
 
 }
 
+public extension NumberFormatStyleConfiguration {
+    public struct DecimalSeparatorDisplayStrategy: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct Grouping: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct Notation: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct Precision: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias RoundingRule = FloatingPointRoundingRule
+
+}
+
 public extension NumberFormatter {
     public enum Behavior: UInt, Hashable {
         case behavior10_0
@@ -4460,6 +4838,51 @@ public extension OperationQueue.SchedulerTimeType.Stride {
 public extension POSIXError {
     public typealias Code = POSIXErrorCode
 
+}
+
+public extension PersonNameComponents {
+    public struct AttributedStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct FormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct ParseStrategy: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias ReferenceType = NSPersonNameComponents
+
+}
+
+public extension PersonNameComponents.FormatStyle {
+    public typealias Strategy = PersonNameComponents.ParseStrategy
+
+    public enum Style: Int, Hashable, Codable {
+        case abbreviated
+        case long
+        case medium
+        case short
+    }
+
+}
+
+public extension PersonNameComponents.ParseStrategy {
+    public typealias ParseInput = String
+
+    public typealias ParseOutput = PersonNameComponents
+
+}
+
+public extension PersonNameComponents.FormatStyle {
+}
+
+public extension PersonNameComponents.ParseStrategy {
 }
 
 public extension PersonNameComponentsFormatter {
@@ -4704,6 +5127,16 @@ public extension URL {
         case notDirectory
     }
 
+    public struct FormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct ParseStrategy: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
     public typealias ReferenceType = NSURL
 
 }
@@ -4714,7 +5147,59 @@ public extension URL.AsyncBytes {
 
 }
 
+public extension URL.FormatStyle {
+    public enum Component: Int, Hashable, Codable {
+        case fragment
+        case host
+        case password
+        case path
+        case port
+        case query
+        case scheme
+        case user
+    }
+
+    public struct ComponentDisplayOption: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct HostDisplayOption: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public typealias Strategy = URL.ParseStrategy
+
+}
+
+public extension URL.ParseStrategy {
+    public enum ComponentParseStrategy<Component>: Hashable, Codable where Component : Decodable, Component : Encodable, Component : Hashable, Component : Sendable {
+        case defaultValue(Component)
+        case optional
+        case required
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public var hashValue: Int { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+        public func encode(to encoder: Encoder) throws { fatalError() }
+        public init(from decoder: Decoder) throws { fatalError() }
+    }
+
+    public typealias ParseInput = String
+
+    public typealias ParseOutput = URL
+
+    public typealias RegexOutput = URL
+
+}
+
 public extension URL.AsyncBytes {
+}
+
+public extension URL.FormatStyle {
+}
+
+public extension URL.ParseStrategy {
 }
 
 public extension URLCache {
@@ -5270,6 +5755,60 @@ public extension BlockOperation {
     public convenience init(block: @escaping @Sendable () -> Void) { fatalError() }
 }
 
+public extension Bundle {
+    public class var allBundles: [Bundle] { fatalError() }
+    public class var allFrameworks: [Bundle] { fatalError() }
+    public var appStoreReceiptURL: URL? { get { fatalError() } }
+    public var builtInPlugInsPath: String? { get { fatalError() } }
+    public var builtInPlugInsURL: URL? { get { fatalError() } }
+    public var bundleIdentifier: String? { get { fatalError() } }
+    public var bundlePath: String { get { fatalError() } }
+    public var bundleURL: URL { get { fatalError() } }
+    public func classNamed(_ className: String) -> AnyClass? { fatalError() }
+    public var developmentLocalization: String? { get { fatalError() } }
+    public class var didLoadNotification: NSNotification.Name { fatalError() }
+    public var executableArchitectures: [NSNumber]? { get { fatalError() } }
+    public var executablePath: String? { get { fatalError() } }
+    public var executableURL: URL? { get { fatalError() } }
+    public var infoDictionary: [String : Any]? { get { fatalError() } }
+    public var isLoaded: Bool { get { fatalError() } }
+    public func load() -> Bool { fatalError() }
+    public func loadAndReturnError() throws { fatalError() }
+    public var localizations: [String] { get { fatalError() } }
+    public var localizedInfoDictionary: [String : Any]? { get { fatalError() } }
+    public func localizedString(forKey key: String, value: String?, table tableName: String?) -> String { fatalError() }
+    public class var main: Bundle { fatalError() }
+    public func object(forInfoDictionaryKey key: String) -> Any? { fatalError() }
+    public func path(forAuxiliaryExecutable executableName: String) -> String? { fatalError() }
+    public func path(forResource name: String?, ofType ext: String?) -> String? { fatalError() }
+    public func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?) -> String? { fatalError() }
+    public func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> String? { fatalError() }
+    public func paths(forResourcesOfType ext: String?, inDirectory subpath: String?) -> [String] { fatalError() }
+    public func paths(forResourcesOfType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> [String] { fatalError() }
+    public var preferredLocalizations: [String] { get { fatalError() } }
+    public class func preferredLocalizations(from localizationsArray: [String]) -> [String] { fatalError() }
+    public class func preferredLocalizations(from localizationsArray: [String], forPreferences preferencesArray: [String]?) -> [String] { fatalError() }
+    public func preflight() throws { fatalError() }
+    public var principalClass: AnyClass? { get { fatalError() } }
+    public var privateFrameworksPath: String? { get { fatalError() } }
+    public var privateFrameworksURL: URL? { get { fatalError() } }
+    public var resourcePath: String? { get { fatalError() } }
+    public var resourceURL: URL? { get { fatalError() } }
+    public var sharedFrameworksPath: String? { get { fatalError() } }
+    public var sharedFrameworksURL: URL? { get { fatalError() } }
+    public var sharedSupportPath: String? { get { fatalError() } }
+    public var sharedSupportURL: URL? { get { fatalError() } }
+    public func unload() -> Bool { fatalError() }
+    public func url(forAuxiliaryExecutable executableName: String) -> URL? { fatalError() }
+    public func url(forResource name: String?, withExtension ext: String?) -> URL? { fatalError() }
+    public func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?) -> URL? { fatalError() }
+    public class func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> URL? { fatalError() }
+    public func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> URL? { fatalError() }
+    public func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?) -> [URL]? { fatalError() }
+    public class func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> [URL]? { fatalError() }
+    public func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> [URL]? { fatalError() }
+}
+
 public extension ByteCountFormatter {
     public var allowedUnits: ByteCountFormatter.Units { get { fatalError() } set { fatalError() } }
     public var allowsNonnumericFormatting: Bool { get { fatalError() } set { fatalError() } }
@@ -5601,6 +6140,25 @@ public extension ComparableComparator {
     public var order: SortOrder { fatalError() }
 }
 
+public extension CurrencyFormatStyleConfiguration.Presentation {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static var fullName: CurrencyFormatStyleConfiguration.Presentation { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var isoCode: CurrencyFormatStyleConfiguration.Presentation { fatalError() }
+    public static var narrow: CurrencyFormatStyleConfiguration.Presentation { fatalError() }
+    public static var standard: CurrencyFormatStyleConfiguration.Presentation { fatalError() }
+}
+
+public extension CurrencyFormatStyleConfiguration.SignDisplayStrategy {
+    public static var accounting: CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
+    public static func accountingAlways(showZero: Bool) -> CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
+    public static func always(showZero: Bool) -> CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
+    public static var automatic: CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var never: CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
+}
+
 public extension Data {
     public func advanced(by amount: Int) -> Data { fatalError() }
     public mutating func append(_ bytes: UnsafePointer<UInt8>, count: Int) { fatalError() }
@@ -5616,11 +6174,32 @@ public extension Data {
 }
 
 public extension Date {
+    public func ISO8601Format(_ style: Date.ISO8601FormatStyle) -> String { fatalError() }
     public func advanced(by n: TimeInterval) -> Date { fatalError() }
     public func compare(_ other: Date) -> ComparisonResult { fatalError() }
     public var customPlaygroundQuickLook: PlaygroundQuickLook { get { fatalError() } }
     public func distance(to other: Date) -> TimeInterval { fatalError() }
     public static var timeIntervalBetween1970AndReferenceDate: Double { fatalError() }
+}
+
+public extension Date.AnchoredRelativeFormatStyle {
+    public var allowedFields: Set<Date.AnchoredRelativeFormatStyle.Field> { get { fatalError() } set { fatalError() } }
+    public var anchor: Date { fatalError() }
+    public var calendar: Calendar { get { fatalError() } set { fatalError() } }
+    public var capitalizationContext: FormatStyleCapitalizationContext { get { fatalError() } set { fatalError() } }
+    public func discreteInput(after input: Date) -> Date? { fatalError() }
+    public func discreteInput(before input: Date) -> Date? { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ input: Date) -> String { fatalError() }
+    public init(anchor: Date, allowedFields: Set<Date.AnchoredRelativeFormatStyle.Field>, presentation: Date.AnchoredRelativeFormatStyle.Presentation, unitsStyle: Date.AnchoredRelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
+    public init(anchor: Date, presentation: Date.AnchoredRelativeFormatStyle.Presentation, unitsStyle: Date.AnchoredRelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public func input(after input: Date) -> Date? { fatalError() }
+    public func input(before input: Date) -> Date? { fatalError() }
+    public var locale: Locale { get { fatalError() } set { fatalError() } }
+    public func locale(_ locale: Locale) -> Date.AnchoredRelativeFormatStyle { fatalError() }
+    public var presentation: Date.AnchoredRelativeFormatStyle.Presentation { get { fatalError() } set { fatalError() } }
+    public var unitsStyle: Date.AnchoredRelativeFormatStyle.UnitsStyle { get { fatalError() } set { fatalError() } }
 }
 
 public extension Date.AttributedStyle {
@@ -5645,23 +6224,396 @@ public extension Date.FormatString {
 }
 
 public extension Date.FormatString.StringInterpolation {
+    public mutating func appendInterpolation(cyclicYear: Date.FormatStyle.Symbol.CyclicYear) { fatalError() }
+    public mutating func appendInterpolation(day: Date.FormatStyle.Symbol.Day) { fatalError() }
+    public mutating func appendInterpolation(dayOfYear: Date.FormatStyle.Symbol.DayOfYear) { fatalError() }
+    public mutating func appendInterpolation(dayPeriod: Date.FormatStyle.Symbol.DayPeriod) { fatalError() }
+    public mutating func appendInterpolation(era: Date.FormatStyle.Symbol.Era) { fatalError() }
+    public mutating func appendInterpolation(hour: Date.FormatStyle.Symbol.VerbatimHour) { fatalError() }
+    public mutating func appendInterpolation(minute: Date.FormatStyle.Symbol.Minute) { fatalError() }
+    public mutating func appendInterpolation(month: Date.FormatStyle.Symbol.Month) { fatalError() }
+    public mutating func appendInterpolation(quarter: Date.FormatStyle.Symbol.Quarter) { fatalError() }
+    public mutating func appendInterpolation(second: Date.FormatStyle.Symbol.Second) { fatalError() }
+    public mutating func appendInterpolation(secondFraction: Date.FormatStyle.Symbol.SecondFraction) { fatalError() }
+    public mutating func appendInterpolation(standaloneMonth: Date.FormatStyle.Symbol.StandaloneMonth) { fatalError() }
+    public mutating func appendInterpolation(standaloneQuarter: Date.FormatStyle.Symbol.StandaloneQuarter) { fatalError() }
+    public mutating func appendInterpolation(standaloneWeekday: Date.FormatStyle.Symbol.StandaloneWeekday) { fatalError() }
+    public mutating func appendInterpolation(timeZone: Date.FormatStyle.Symbol.TimeZone) { fatalError() }
+    public mutating func appendInterpolation(week: Date.FormatStyle.Symbol.Week) { fatalError() }
+    public mutating func appendInterpolation(weekday: Date.FormatStyle.Symbol.Weekday) { fatalError() }
+    public mutating func appendInterpolation(year: Date.FormatStyle.Symbol.Year) { fatalError() }
+    public mutating func appendInterpolation(yearForWeekOfYear: Date.FormatStyle.Symbol.YearForWeekOfYear) { fatalError() }
     public mutating func appendLiteral(_ literal: String) { fatalError() }
     public init(literalCapacity: Int, interpolationCount: Int) { fatalError() }
 }
 
 public extension Date.FormatStyle {
     public var attributed: Date.AttributedStyle { get { fatalError() } }
+    public var attributedStyle: Date.FormatStyle.Attributed { get { fatalError() } }
+    public var calendar: Calendar { fatalError() }
+    public var capitalizationContext: FormatStyleCapitalizationContext { fatalError() }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Date)? { fatalError() }
+    public static var dateTime: Date.FormatStyle { fatalError() }
+    public func day(_ format: Date.FormatStyle.Symbol.Day) -> Date.FormatStyle { fatalError() }
+    public func dayOfYear(_ format: Date.FormatStyle.Symbol.DayOfYear) -> Date.FormatStyle { fatalError() }
+    public func discreteInput(after input: Date) -> Date? { fatalError() }
+    public func discreteInput(before input: Date) -> Date? { fatalError() }
+    public func era(_ format: Date.FormatStyle.Symbol.Era) -> Date.FormatStyle { fatalError() }
+    public func hour(_ format: Date.FormatStyle.Symbol.Hour) -> Date.FormatStyle { fatalError() }
+    public func input(after input: Date) -> Date? { fatalError() }
+    public func input(before input: Date) -> Date? { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Date.FormatStyle { fatalError() }
+    public func minute(_ format: Date.FormatStyle.Symbol.Minute) -> Date.FormatStyle { fatalError() }
+    public func month(_ format: Date.FormatStyle.Symbol.Month) -> Date.FormatStyle { fatalError() }
+    public func parse(_ value: String) throws -> Date { fatalError() }
+    public var parseStrategy: Date.FormatStyle { get { fatalError() } }
+    public func quarter(_ format: Date.FormatStyle.Symbol.Quarter) -> Date.FormatStyle { fatalError() }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public func second(_ format: Date.FormatStyle.Symbol.Second) -> Date.FormatStyle { fatalError() }
+    public func secondFraction(_ format: Date.FormatStyle.Symbol.SecondFraction) -> Date.FormatStyle { fatalError() }
+    public func week(_ format: Date.FormatStyle.Symbol.Week) -> Date.FormatStyle { fatalError() }
+    public func weekday(_ format: Date.FormatStyle.Symbol.Weekday) -> Date.FormatStyle { fatalError() }
+    public func year(_ format: Date.FormatStyle.Symbol.Year) -> Date.FormatStyle { fatalError() }
+}
+
+public extension Date.FormatStyle.Attributed {
+    public func day(_ format: Date.FormatStyle.Symbol.Day) -> Date.FormatStyle.Attributed { fatalError() }
+    public func dayOfYear(_ format: Date.FormatStyle.Symbol.DayOfYear) -> Date.FormatStyle.Attributed { fatalError() }
+    public func discreteInput(after input: Date) -> Date? { fatalError() }
+    public func discreteInput(before input: Date) -> Date? { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func era(_ format: Date.FormatStyle.Symbol.Era) -> Date.FormatStyle.Attributed { fatalError() }
+    public func format(_ value: Date) -> AttributedString { fatalError() }
+    public func hour(_ format: Date.FormatStyle.Symbol.Hour) -> Date.FormatStyle.Attributed { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public func input(after input: Date) -> Date? { fatalError() }
+    public func input(before input: Date) -> Date? { fatalError() }
+    public func locale(_ locale: Locale) -> Date.FormatStyle.Attributed { fatalError() }
+    public func minute(_ format: Date.FormatStyle.Symbol.Minute) -> Date.FormatStyle.Attributed { fatalError() }
+    public func month(_ format: Date.FormatStyle.Symbol.Month) -> Date.FormatStyle.Attributed { fatalError() }
+    public func quarter(_ format: Date.FormatStyle.Symbol.Quarter) -> Date.FormatStyle.Attributed { fatalError() }
+    public func second(_ format: Date.FormatStyle.Symbol.Second) -> Date.FormatStyle.Attributed { fatalError() }
+    public func secondFraction(_ format: Date.FormatStyle.Symbol.SecondFraction) -> Date.FormatStyle.Attributed { fatalError() }
+    // UNPARSED: subscript<T>(dynamicMember key: WritableKeyPath<Date.FormatStyle, T>) -> T { get set }
+    public func timeZone(_ format: Date.FormatStyle.Symbol.TimeZone) -> Date.FormatStyle.Attributed { fatalError() }
+    public func week(_ format: Date.FormatStyle.Symbol.Week) -> Date.FormatStyle.Attributed { fatalError() }
+    public func weekday(_ format: Date.FormatStyle.Symbol.Weekday) -> Date.FormatStyle.Attributed { fatalError() }
+    public func year(_ format: Date.FormatStyle.Symbol.Year) -> Date.FormatStyle.Attributed { fatalError() }
+}
+
+public extension Date.FormatStyle.DateStyle {
+    public static var complete: Date.FormatStyle.DateStyle { fatalError() }
+    public static var omitted: Date.FormatStyle.DateStyle { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.CyclicYear {
+    public static var abbreviated: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Day {
+    public static var defaultDigits: Date.FormatStyle.Symbol.Day { fatalError() }
+    public static func julianModified(minimumLength: Int) -> Date.FormatStyle.Symbol.Day { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Day { fatalError() }
+    public static var ordinalOfDayInMonth: Date.FormatStyle.Symbol.Day { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Day { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.DayOfYear {
+    public static var defaultDigits: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
+    public static var threeDigits: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.DayPeriod {
+    public static func conversational(_ width: Date.FormatStyle.Symbol.DayPeriod.Width) -> Date.FormatStyle.Symbol.DayPeriod { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.DayPeriod { fatalError() }
+    public static func standard(_ width: Date.FormatStyle.Symbol.DayPeriod.Width) -> Date.FormatStyle.Symbol.DayPeriod { fatalError() }
+    public static func with12s(_ width: Date.FormatStyle.Symbol.DayPeriod.Width) -> Date.FormatStyle.Symbol.DayPeriod { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Era {
+    public static var abbreviated: Date.FormatStyle.Symbol.Era { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.Era { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Era { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.Era { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Hour {
+    public static func conversationalDefaultDigits(amPM: Date.FormatStyle.Symbol.Hour.AMPMStyle) -> Date.FormatStyle.Symbol.Hour { fatalError() }
+    public static func conversationalTwoDigits(amPM: Date.FormatStyle.Symbol.Hour.AMPMStyle) -> Date.FormatStyle.Symbol.Hour { fatalError() }
+    public static func defaultDigits(amPM: Date.FormatStyle.Symbol.Hour.AMPMStyle) -> Date.FormatStyle.Symbol.Hour { fatalError() }
+    public static var defaultDigitsNoAMPM: Date.FormatStyle.Symbol.Hour { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Hour { fatalError() }
+    public static func twoDigits(amPM: Date.FormatStyle.Symbol.Hour.AMPMStyle) -> Date.FormatStyle.Symbol.Hour { fatalError() }
+    public static var twoDigitsNoAMPM: Date.FormatStyle.Symbol.Hour { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Hour.AMPMStyle {
+    public static var abbreviated: Date.FormatStyle.Symbol.Hour.AMPMStyle { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.Hour.AMPMStyle { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Hour.AMPMStyle { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.Hour.AMPMStyle { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Minute {
+    public static var defaultDigits: Date.FormatStyle.Symbol.Minute { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Minute { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Minute { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Month {
+    public static var abbreviated: Date.FormatStyle.Symbol.Month { fatalError() }
+    public static var defaultDigits: Date.FormatStyle.Symbol.Month { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.Month { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Month { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Month { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.Month { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Quarter {
+    public static var abbreviated: Date.FormatStyle.Symbol.Quarter { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.Quarter { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Quarter { fatalError() }
+    public static var oneDigit: Date.FormatStyle.Symbol.Quarter { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Quarter { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.Quarter { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Second {
+    public static var defaultDigits: Date.FormatStyle.Symbol.Second { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Second { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Second { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.SecondFraction {
+    public static func fractional(_ val: Int) -> Date.FormatStyle.Symbol.SecondFraction { fatalError() }
+    public static func milliseconds(_ val: Int) -> Date.FormatStyle.Symbol.SecondFraction { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.SecondFraction { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.StandaloneMonth {
+    public static var abbreviated: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
+    public static var defaultDigits: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.StandaloneQuarter {
+    public static var abbreviated: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
+    public static var oneDigit: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.StandaloneWeekday {
+    public static var abbreviated: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
+    public static var oneDigit: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
+    public static var short: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.TimeZone {
+    public static var exemplarLocation: Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public static var genericLocation: Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public static func genericName(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public static func identifier(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public static func iso8601(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public static func localizedGMT(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public static func specificName(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.VerbatimHour {
+    public static func defaultDigits(clock: Date.FormatStyle.Symbol.VerbatimHour.Clock, hourCycle: Date.FormatStyle.Symbol.VerbatimHour.HourCycle) -> Date.FormatStyle.Symbol.VerbatimHour { fatalError() }
+    public static func twoDigits(clock: Date.FormatStyle.Symbol.VerbatimHour.Clock, hourCycle: Date.FormatStyle.Symbol.VerbatimHour.HourCycle) -> Date.FormatStyle.Symbol.VerbatimHour { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.VerbatimHour.Clock {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var twelveHour: Date.FormatStyle.Symbol.VerbatimHour.Clock { fatalError() }
+    public static var twentyFourHour: Date.FormatStyle.Symbol.VerbatimHour.Clock { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.VerbatimHour.HourCycle {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var oneBased: Date.FormatStyle.Symbol.VerbatimHour.HourCycle { fatalError() }
+    public static var zeroBased: Date.FormatStyle.Symbol.VerbatimHour.HourCycle { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Week {
+    public static var defaultDigits: Date.FormatStyle.Symbol.Week { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Week { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Week { fatalError() }
+    public static var weekOfMonth: Date.FormatStyle.Symbol.Week { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Weekday {
+    public static var abbreviated: Date.FormatStyle.Symbol.Weekday { fatalError() }
+    public static var narrow: Date.FormatStyle.Symbol.Weekday { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Weekday { fatalError() }
+    public static var oneDigit: Date.FormatStyle.Symbol.Weekday { fatalError() }
+    public static var short: Date.FormatStyle.Symbol.Weekday { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Weekday { fatalError() }
+    public static var wide: Date.FormatStyle.Symbol.Weekday { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.Year {
+    public static var defaultDigits: Date.FormatStyle.Symbol.Year { fatalError() }
+    public static func extended(minimumLength: Int) -> Date.FormatStyle.Symbol.Year { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.Year { fatalError() }
+    public static func padded(_ length: Int) -> Date.FormatStyle.Symbol.Year { fatalError() }
+    public static func relatedGregorian(minimumLength: Int) -> Date.FormatStyle.Symbol.Year { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.Year { fatalError() }
+}
+
+public extension Date.FormatStyle.Symbol.YearForWeekOfYear {
+    public static var defaultDigits: Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
+    public static var omitted: Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
+    public static func padded(_ length: Int) -> Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
+    public static var twoDigits: Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
+}
+
+public extension Date.FormatStyle.TimeStyle {
+    public static var complete: Date.FormatStyle.TimeStyle { fatalError() }
+    public static var omitted: Date.FormatStyle.TimeStyle { fatalError() }
+    public static var shortened: Date.FormatStyle.TimeStyle { fatalError() }
+    public static var standard: Date.FormatStyle.TimeStyle { fatalError() }
+}
+
+public extension Date.ISO8601FormatStyle {
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Date)? { fatalError() }
+    public var dateSeparator: Date.ISO8601FormatStyle.DateSeparator { get { fatalError() } }
+    public func dateSeparator(_ separator: Date.ISO8601FormatStyle.DateSeparator) -> Date.ISO8601FormatStyle { fatalError() }
+    public var dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator { get { fatalError() } }
+    public func dateTimeSeparator(_ separator: Date.ISO8601FormatStyle.DateTimeSeparator) -> Date.ISO8601FormatStyle { fatalError() }
+    public func day() -> Date.ISO8601FormatStyle { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Date) -> String { fatalError() }
+    public var includingFractionalSeconds: Bool { get { fatalError() } }
+    public init(dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeSeparator: Date.ISO8601FormatStyle.TimeSeparator, timeZoneSeparator: Date.ISO8601FormatStyle.TimeZoneSeparator, includingFractionalSeconds: Bool, timeZone: TimeZone) { fatalError() }
+    public init(dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeZone: TimeZone) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var iso8601: Date.ISO8601FormatStyle { fatalError() }
+    public static func iso8601(timeZone: TimeZone, includingFractionalSeconds: Bool, dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeSeparator: Date.ISO8601FormatStyle.TimeSeparator) -> Self { fatalError() }
+    public static func iso8601Date(timeZone: TimeZone, dateSeparator: Date.ISO8601FormatStyle.DateSeparator) -> Self { fatalError() }
+    public static func iso8601WithTimeZone(includingFractionalSeconds: Bool, dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeSeparator: Date.ISO8601FormatStyle.TimeSeparator, timeZoneSeparator: Date.ISO8601FormatStyle.TimeZoneSeparator) -> Self { fatalError() }
+    public func locale(_ locale: Locale) -> Self { fatalError() }
+    public func month() -> Date.ISO8601FormatStyle { fatalError() }
+    public func parse(_ value: String) throws -> Date { fatalError() }
+    public var parseStrategy: Date.ISO8601FormatStyle { get { fatalError() } }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public func time(includingFractionalSeconds: Bool) -> Date.ISO8601FormatStyle { fatalError() }
+    public var timeSeparator: Date.ISO8601FormatStyle.TimeSeparator { get { fatalError() } }
+    public func timeSeparator(_ separator: Date.ISO8601FormatStyle.TimeSeparator) -> Date.ISO8601FormatStyle { fatalError() }
+    public var timeZone: TimeZone { get { fatalError() } set { fatalError() } }
+    public func timeZone(separator: Date.ISO8601FormatStyle.TimeZoneSeparator) -> Date.ISO8601FormatStyle { fatalError() }
+    public var timeZoneSeparator: Date.ISO8601FormatStyle.TimeZoneSeparator { get { fatalError() } }
+    public func timeZoneSeparator(_ separator: Date.ISO8601FormatStyle.TimeZoneSeparator) -> Date.ISO8601FormatStyle { fatalError() }
+    public func weekOfYear() -> Date.ISO8601FormatStyle { fatalError() }
+    public func year() -> Date.ISO8601FormatStyle { fatalError() }
+}
+
+public extension Date.IntervalFormatStyle {
+    public var calendar: Calendar { fatalError() }
+    public func day() -> Date.IntervalFormatStyle { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ v: Range<Date>) -> String { fatalError() }
+    public func hour(_ format: Date.IntervalFormatStyle.Symbol.Hour) -> Date.IntervalFormatStyle { fatalError() }
+    public init(date: Date.IntervalFormatStyle.DateStyle?, time: Date.IntervalFormatStyle.TimeStyle?, locale: Locale, calendar: Calendar, timeZone: TimeZone) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var interval: Date.IntervalFormatStyle { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Date.IntervalFormatStyle { fatalError() }
+    public func minute() -> Date.IntervalFormatStyle { fatalError() }
+    public func month(_ format: Date.IntervalFormatStyle.Symbol.Month) -> Date.IntervalFormatStyle { fatalError() }
+    public func second() -> Date.IntervalFormatStyle { fatalError() }
+    public var timeZone: TimeZone { fatalError() }
+    public func timeZone(_ format: Date.IntervalFormatStyle.Symbol.TimeZone) -> Date.IntervalFormatStyle { fatalError() }
+    public func weekday(_ format: Date.IntervalFormatStyle.Symbol.Weekday) -> Date.IntervalFormatStyle { fatalError() }
+    public func year() -> Date.IntervalFormatStyle { fatalError() }
+}
+
+public extension Date.ParseStrategy {
+    public var calendar: Calendar { fatalError() }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Date)? { fatalError() }
+    public static func date(format: Date.FormatString, locale: Locale, timeZone: TimeZone, calendar: Calendar?, twoDigitStartDate: Date) -> Self { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var format: String { get { fatalError() } }
+    public init(format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar, isLenient: Bool, twoDigitStartDate: Date) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var isLenient: Bool { fatalError() }
+    public var locale: Locale? { fatalError() }
+    public func parse(_ value: String) throws -> Date { fatalError() }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public var timeZone: TimeZone { fatalError() }
+    public var twoDigitStartDate: Date { fatalError() }
+}
+
+public extension Date.RelativeFormatStyle {
+    public var allowedFields: Set<Date.RelativeFormatStyle.Field> { get { fatalError() } set { fatalError() } }
+    public var calendar: Calendar { fatalError() }
+    public var capitalizationContext: FormatStyleCapitalizationContext { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ destDate: Date) -> String { fatalError() }
+    public init(allowedFields: Set<Date.RelativeFormatStyle.Field>, presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Date.RelativeFormatStyle { fatalError() }
+    public var presentation: Date.RelativeFormatStyle.Presentation { fatalError() }
+    public static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self { fatalError() }
+    public var unitsStyle: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
+}
+
+public extension Date.RelativeFormatStyle.Presentation {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var named: Date.RelativeFormatStyle.Presentation { fatalError() }
+    public static var numeric: Date.RelativeFormatStyle.Presentation { fatalError() }
+}
+
+public extension Date.RelativeFormatStyle.UnitsStyle {
+    public static var abbreviated: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var narrow: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
+    public static var spellOut: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
+    public static var wide: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
+}
+
+public extension Date.VerbatimFormatStyle {
+    public var attributed: Date.AttributedStyle { get { fatalError() } }
+    public var attributedStyle: Date.VerbatimFormatStyle.Attributed { get { fatalError() } }
     public var calendar: Calendar { fatalError() }
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Date)? { fatalError() }
     public func discreteInput(after input: Date) -> Date? { fatalError() }
     public func discreteInput(before input: Date) -> Date? { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Date) -> String { fatalError() }
+    public init(format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
-    public var locale: Locale { fatalError() }
-    public func parse(_ value: String) throws -> Date { fatalError() }
+    public var locale: Locale? { fatalError() }
+    public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle { fatalError() }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public var timeZone: TimeZone { fatalError() }
+    public static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle { fatalError() }
 }
 
-public extension Date.FormatStyle.Attributed {
+public extension Date.VerbatimFormatStyle.Attributed {
     public func discreteInput(after input: Date) -> Date? { fatalError() }
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
@@ -5669,21 +6621,34 @@ public extension Date.FormatStyle.Attributed {
     public init(from decoder: any Decoder) throws { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
+    public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle.Attributed { fatalError() }
+    // UNPARSED: subscript<T>(dynamicMember key: WritableKeyPath<Date.VerbatimFormatStyle, T>) -> T { get set }
 }
 
-public extension Date.FormatStyle.Symbol.Hour.AMPMStyle {
-    public func encode(to encoder: any Encoder) throws { fatalError() }
-    public init(from decoder: any Decoder) throws { fatalError() }
-}
-
-public extension Date.FormatStyle.Symbol.VerbatimHour.Clock {
-    public func encode(to encoder: any Encoder) throws { fatalError() }
-    public init(from decoder: any Decoder) throws { fatalError() }
-}
-
-public extension Date.FormatStyle.Symbol.VerbatimHour.HourCycle {
-    public func encode(to encoder: any Encoder) throws { fatalError() }
-    public init(from decoder: any Decoder) throws { fatalError() }
+public extension DateComponents {
+    public var calendar: Calendar? { get { fatalError() } set { fatalError() } }
+    public var date: Date? { get { fatalError() } }
+    public var day: Int? { get { fatalError() } set { fatalError() } }
+    public var dayOfYear: Int? { get { fatalError() } set { fatalError() } }
+    public var era: Int? { get { fatalError() } set { fatalError() } }
+    public var hour: Int? { get { fatalError() } set { fatalError() } }
+    public var isLeapMonth: Bool? { get { fatalError() } set { fatalError() } }
+    public var isValidDate: Bool { get { fatalError() } }
+    public func isValidDate(in calendar: Calendar) -> Bool { fatalError() }
+    public var minute: Int? { get { fatalError() } set { fatalError() } }
+    public var month: Int? { get { fatalError() } set { fatalError() } }
+    public var nanosecond: Int? { get { fatalError() } set { fatalError() } }
+    public var quarter: Int? { get { fatalError() } set { fatalError() } }
+    public var second: Int? { get { fatalError() } set { fatalError() } }
+    public mutating func setValue(_ value: Int?, for component: Calendar.Component) { fatalError() }
+    public var timeZone: TimeZone? { get { fatalError() } set { fatalError() } }
+    public func value(for component: Calendar.Component) -> Int? { fatalError() }
+    public var weekOfMonth: Int? { get { fatalError() } set { fatalError() } }
+    public var weekOfYear: Int? { get { fatalError() } set { fatalError() } }
+    public var weekday: Int? { get { fatalError() } set { fatalError() } }
+    public var weekdayOrdinal: Int? { get { fatalError() } set { fatalError() } }
+    public var year: Int? { get { fatalError() } set { fatalError() } }
+    public var yearForWeekOfYear: Int? { get { fatalError() } set { fatalError() } }
 }
 
 public extension DateComponentsFormatter {
@@ -5767,6 +6732,84 @@ public extension DateIntervalFormatter {
     public func string(from fromDate: Date, to toDate: Date) -> String { fatalError() }
     public var timeStyle: DateIntervalFormatter.Style { get { fatalError() } set { fatalError() } }
     public var timeZone: TimeZone! { get { fatalError() } set { fatalError() } }
+}
+
+public extension Decimal.FormatStyle {
+    public var attributed: Decimal.FormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Decimal)? { fatalError() }
+    public func decimalSeparator(strategy: Decimal.FormatStyle.Configuration.DecimalSeparatorDisplayStrategy) -> Decimal.FormatStyle { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Decimal) -> String { fatalError() }
+    public func grouping(_ group: Decimal.FormatStyle.Configuration.Grouping) -> Decimal.FormatStyle { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(locale: Locale) { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Decimal.FormatStyle { fatalError() }
+    public static func localizedDecimal(locale: Locale) -> Self { fatalError() }
+    public func notation(_ notation: Decimal.FormatStyle.Configuration.Notation) -> Decimal.FormatStyle { fatalError() }
+    public static var number: Decimal.FormatStyle { fatalError() }
+    public func precision(_ p: Decimal.FormatStyle.Configuration.Precision) -> Decimal.FormatStyle { fatalError() }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public func rounded(rule: Decimal.FormatStyle.Configuration.RoundingRule, increment: Int?) -> Decimal.FormatStyle { fatalError() }
+    public func scale(_ multiplicand: Double) -> Decimal.FormatStyle { fatalError() }
+    public func sign(strategy: Decimal.FormatStyle.Configuration.SignDisplayStrategy) -> Decimal.FormatStyle { fatalError() }
+}
+
+public extension Decimal.FormatStyle.Attributed {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Decimal) -> AttributedString { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public func locale(_ locale: Locale) -> Decimal.FormatStyle.Attributed { fatalError() }
+}
+
+public extension Decimal.FormatStyle.Currency {
+    public var attributed: Decimal.FormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Decimal)? { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
+    public var currencyCode: String { fatalError() }
+    public func decimalSeparator(strategy: Decimal.FormatStyle.Currency.Configuration.DecimalSeparatorDisplayStrategy) -> Decimal.FormatStyle.Currency { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Decimal) -> String { fatalError() }
+    public func grouping(_ group: Decimal.FormatStyle.Currency.Configuration.Grouping) -> Decimal.FormatStyle.Currency { fatalError() }
+    public init(code: String, locale: Locale) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Decimal.FormatStyle.Currency { fatalError() }
+    public static func localizedCurrency(code: Locale.Currency, locale: Locale) -> Self { fatalError() }
+    public func notation(_ notation: Decimal.FormatStyle.Currency.Configuration.Notation) -> Decimal.FormatStyle.Currency { fatalError() }
+    public func precision(_ p: Decimal.FormatStyle.Currency.Configuration.Precision) -> Decimal.FormatStyle.Currency { fatalError() }
+    public func presentation(_ p: Decimal.FormatStyle.Currency.Configuration.Presentation) -> Decimal.FormatStyle.Currency { fatalError() }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public func rounded(rule: Decimal.FormatStyle.Currency.Configuration.RoundingRule, increment: Int?) -> Decimal.FormatStyle.Currency { fatalError() }
+    public func scale(_ multiplicand: Double) -> Decimal.FormatStyle.Currency { fatalError() }
+    public func sign(strategy: Decimal.FormatStyle.Currency.Configuration.SignDisplayStrategy) -> Decimal.FormatStyle.Currency { fatalError() }
+}
+
+public extension Decimal.FormatStyle.Percent {
+    public var attributed: Decimal.FormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Decimal)? { fatalError() }
+    public func decimalSeparator(strategy: Decimal.FormatStyle.Percent.Configuration.DecimalSeparatorDisplayStrategy) -> Decimal.FormatStyle.Percent { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Decimal) -> String { fatalError() }
+    public func grouping(_ group: Decimal.FormatStyle.Percent.Configuration.Grouping) -> Decimal.FormatStyle.Percent { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(locale: Locale) { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Decimal.FormatStyle.Percent { fatalError() }
+    public func notation(_ notation: Decimal.FormatStyle.Percent.Configuration.Notation) -> Decimal.FormatStyle.Percent { fatalError() }
+    public static var percent: Decimal.FormatStyle.Percent { fatalError() }
+    public func precision(_ p: Decimal.FormatStyle.Percent.Configuration.Precision) -> Decimal.FormatStyle.Percent { fatalError() }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public func rounded(rule: Decimal.FormatStyle.Percent.Configuration.RoundingRule, increment: Int?) -> Decimal.FormatStyle.Percent { fatalError() }
+    public func scale(_ multiplicand: Double) -> Decimal.FormatStyle.Percent { fatalError() }
+    public func sign(strategy: Decimal.FormatStyle.Percent.Configuration.SignDisplayStrategy) -> Decimal.FormatStyle.Percent { fatalError() }
+}
+
+public extension DescriptiveNumberFormatConfiguration.Presentation {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var ordinal: DescriptiveNumberFormatConfiguration.Presentation { fatalError() }
+    public static var spellOut: DescriptiveNumberFormatConfiguration.Presentation { fatalError() }
 }
 
 public extension DistributedNotificationCenter {
@@ -6042,6 +7085,32 @@ public extension FileWrapper.WritingOptions {
     public static var withNameUpdating: FileWrapper.WritingOptions { fatalError() }
 }
 
+public extension FloatingPointParseStrategy {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var formatStyle: Format { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var lenient: Bool { fatalError() }
+    public func parse(_ value: String) throws -> Format.FormatInput { fatalError() }
+}
+
+public extension FormatStyleCapitalizationContext {
+    public static var beginningOfSentence: FormatStyleCapitalizationContext { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var listItem: FormatStyleCapitalizationContext { fatalError() }
+    public static var middleOfSentence: FormatStyleCapitalizationContext { fatalError() }
+    public static var standalone: FormatStyleCapitalizationContext { fatalError() }
+    public static var unknown: FormatStyleCapitalizationContext { fatalError() }
+}
+
+public extension Formatter {
+    public func attributedString(for obj: Any, withDefaultAttributes attrs: [NSAttributedString.Key : Any]?) -> NSAttributedString? { fatalError() }
+    public func editingString(for obj: Any) -> String? { fatalError() }
+    public func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool { fatalError() }
+    public func isPartialStringValid(_ partialString: String, newEditingString newString: AutoreleasingUnsafeMutablePointer<NSString?>?, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool { fatalError() }
+    public func string(for obj: Any?) -> String? { fatalError() }
+}
+
 public extension HTTPCookie {
     public var comment: String? { get { fatalError() } }
     public var commentURL: URL? { get { fatalError() } }
@@ -6164,6 +7233,14 @@ public extension InputStream {
     public convenience init?(fileAtPath path: String) { fatalError() }
     public convenience init?(url: URL) { fatalError() }
     public func read(_ buffer: UnsafeMutablePointer<UInt8>, maxLength len: Int) -> Int { fatalError() }
+}
+
+public extension IntegerParseStrategy {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var formatStyle: Format { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var lenient: Bool { fatalError() }
+    public func parse(_ value: String) throws -> Format.FormatInput { fatalError() }
 }
 
 public extension JSONDecoder {
@@ -6925,13 +8002,6 @@ public extension Measurement {
     public func formatted() -> String { fatalError() }
 }
 
-public extension Measurement.AttributedStyle {
-    public func encode(to encoder: any Encoder) throws { fatalError() }
-    public func format(_ measurement: Measurement<UnitType>) -> AttributedString { fatalError() }
-    public init(from decoder: any Decoder) throws { fatalError() }
-    public func locale(_ locale: Locale) -> Measurement<UnitType>.AttributedStyle { fatalError() }
-}
-
 public extension MeasurementFormatter {
     public var locale: Locale! { get { fatalError() } set { fatalError() } }
     public var numberFormatter: NumberFormatter! { get { fatalError() } set { fatalError() } }
@@ -6947,9 +8017,20 @@ public extension MeasurementFormatter.UnitOptions {
 }
 
 public extension Morphology {
+    public func customPronoun(forLanguage language: String) -> Morphology.CustomPronoun? { fatalError() }
+    public var definiteness: Morphology.Definiteness? { fatalError() }
+    public var determination: Morphology.Determination? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var grammaticalCase: Morphology.GrammaticalCase? { fatalError() }
+    public var grammaticalGender: Morphology.GrammaticalGender? { fatalError() }
+    public var grammaticalPerson: Morphology.GrammaticalPerson? { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var isUnspecified: Bool { get { fatalError() } }
+    public var number: Morphology.GrammaticalNumber? { fatalError() }
+    public var partOfSpeech: Morphology.PartOfSpeech? { fatalError() }
+    public var pronounType: Morphology.PronounType? { fatalError() }
+    public mutating func setCustomPronoun(_ pronoun: Morphology.CustomPronoun?, forLanguage language: String) throws { fatalError() }
+    public static var user: Morphology { fatalError() }
 }
 
 public extension Morphology.CustomPronoun {
@@ -6960,12 +8041,16 @@ public extension Morphology.CustomPronoun {
     public var possessiveAdjectiveForm: String? { get { fatalError() } set { fatalError() } }
     public var possessiveForm: String? { get { fatalError() } set { fatalError() } }
     public var reflexiveForm: String? { get { fatalError() } set { fatalError() } }
+    public static func requiredKeys(forLanguage language: String) -> [PartialKeyPath<Morphology.CustomPronoun>] { fatalError() }
     public var subjectForm: String? { get { fatalError() } set { fatalError() } }
 }
 
 public extension Morphology.Pronoun {
+    public var dependentMorphology: Morphology? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public init(pronoun: String, morphology: Morphology, dependentMorphology: Morphology?) { fatalError() }
+    public var morphology: Morphology { fatalError() }
     public var pronoun: String { fatalError() }
 }
 
@@ -7803,6 +8888,7 @@ public extension NSFileVersion {
     public var localizedNameOfSavingComputer: String? { get { fatalError() } }
     public var modificationDate: Date? { get { fatalError() } }
     public class func nonlocalVersionsOfItem(at url: URL) async throws -> [NSFileVersion] { fatalError() }
+    public var originatorNameComponents: PersonNameComponents? { get { fatalError() } }
     public class func otherVersionsOfItem(at url: URL) -> [NSFileVersion]? { fatalError() }
     public var persistentIdentifier: NSCoding { get { fatalError() } }
     public func remove() throws { fatalError() }
@@ -8041,13 +9127,16 @@ public extension NSLinguisticTagger {
     public class func availableTagSchemes(forLanguage language: String) -> [NSLinguisticTagScheme] { fatalError() }
     public var dominantLanguage: String? { get { fatalError() } }
     public class func dominantLanguage(for string: String) -> String? { fatalError() }
+    public class func enumerateTags(for string: String, range: NSRange, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, orthography: NSOrthography?, using block: (NSLinguisticTag?, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateTags(in range: NSRange, scheme tagScheme: NSLinguisticTagScheme, options opts: NSLinguisticTagger.Options, using block: (NSLinguisticTag?, NSRange, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateTags(in range: NSRange, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, using block: (NSLinguisticTag?, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public convenience init(tagSchemes: [NSLinguisticTagScheme], options opts: Int) { fatalError() }
     public func sentenceRange(for range: NSRange) -> NSRange { fatalError() }
+    public func setOrthography(_ orthography: NSOrthography?, range: NSRange) { fatalError() }
     public var string: String? { get { fatalError() } set { fatalError() } }
     public func stringEdited(in newRange: NSRange, changeInLength delta: Int) { fatalError() }
     public var tagSchemes: [NSLinguisticTagScheme] { get { fatalError() } }
+    public class func tags(for string: String, range: NSRange, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, orthography: NSOrthography?, tokenRanges: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> [NSLinguisticTag] { fatalError() }
     public func tags(in range: NSRange, scheme tagScheme: String, options opts: NSLinguisticTagger.Options, tokenRanges: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> [String] { fatalError() }
     public func tags(in range: NSRange, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, tokenRanges: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> [NSLinguisticTag] { fatalError() }
     public func tokenRange(at charIndex: Int, unit: NSLinguisticTaggerUnit) -> NSRange { fatalError() }
@@ -8354,6 +9443,30 @@ public extension NSOrderedSet {
     public func value(forKey key: String) -> Any { fatalError() }
 }
 
+public extension NSOrthography {
+    public var allLanguages: [String] { get { fatalError() } }
+    public var allScripts: [String] { get { fatalError() } }
+    public class func defaultOrthography(forLanguage language: String) -> Self { fatalError() }
+    public var dominantLanguage: String { get { fatalError() } }
+    public func dominantLanguage(forScript script: String) -> String? { fatalError() }
+    public var dominantScript: String { get { fatalError() } }
+    public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init(dominantScript script: String, languageMap map: [String : [String]]) { fatalError() }
+    public var languageMap: [String : [String]] { get { fatalError() } }
+    public func languages(forScript script: String) -> [String]? { fatalError() }
+}
+
+public extension NSPersonNameComponents {
+    public var familyName: String? { get { fatalError() } set { fatalError() } }
+    public var givenName: String? { get { fatalError() } set { fatalError() } }
+    public convenience init?(coder: NSCoder) { fatalError() }
+    public var middleName: String? { get { fatalError() } set { fatalError() } }
+    public var namePrefix: String? { get { fatalError() } set { fatalError() } }
+    public var nameSuffix: String? { get { fatalError() } set { fatalError() } }
+    public var nickname: String? { get { fatalError() } set { fatalError() } }
+    public var phoneticRepresentation: PersonNameComponents? { get { fatalError() } set { fatalError() } }
+}
+
 public extension NSPointerArray {
     public func addPointer(_ pointer: UnsafeMutableRawPointer?) { fatalError() }
     public var allObjects: [Any] { get { fatalError() } }
@@ -8422,6 +9535,14 @@ public extension NSProtocolChecker {
 
 public extension NSQuitCommand {
     public var saveOptions: NSSaveOptions { get { fatalError() } }
+}
+
+public extension NSRangeSpecifier {
+    public var endSpecifier: NSScriptObjectSpecifier? { get { fatalError() } set { fatalError() } }
+    public convenience init?(coder inCoder: NSCoder) { fatalError() }
+    public convenience init(containerClassDescription classDesc: NSScriptClassDescription, containerSpecifier container: NSScriptObjectSpecifier?, key property: String, start startSpec: NSScriptObjectSpecifier?, end endSpec: NSScriptObjectSpecifier?) { fatalError() }
+    public convenience init(containerClassDescription classDesc: NSScriptClassDescription, containerSpecifier container: NSScriptObjectSpecifier?, key property: String, startSpecifier startSpec: NSScriptObjectSpecifier?, endSpecifier endSpec: NSScriptObjectSpecifier?) { fatalError() }
+    public var startSpecifier: NSScriptObjectSpecifier? { get { fatalError() } set { fatalError() } }
 }
 
 public extension NSRecursiveLock {
@@ -8603,8 +9724,14 @@ public extension NSSet {
     public func value(forKey key: String) -> Any { fatalError() }
 }
 
+public extension NSSetCommand {
+    public var keySpecifier: NSScriptObjectSpecifier { get { fatalError() } }
+    public func setReceiversSpecifier(_ receiversRef: NSScriptObjectSpecifier?) { fatalError() }
+}
+
 public extension NSSortDescriptor {
     public func allowEvaluation() { fatalError() }
+    public var comparator: Comparator { get { fatalError() } }
     public func compare(_ object1: Any, to object2: Any) -> ComparisonResult { fatalError() }
     public var keyPath: AnyKeyPath? { get { fatalError() } }
     public var reversedSortDescriptor: Any { get { fatalError() } }
@@ -8652,6 +9779,7 @@ public extension NSString {
     public var deletingLastPathComponent: String { get { fatalError() } }
     public var deletingPathExtension: String { get { fatalError() } }
     public func enumerateLines(_ block: @escaping (String, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
+    public func enumerateLinguisticTags(in range: NSRange, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, orthography: NSOrthography?, using block: (NSLinguisticTag?, NSRange, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateSubstrings(in range: NSRange, options opts: NSString.EnumerationOptions, using block: @escaping (String?, NSRange, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public var expandingTildeInPath: String { get { fatalError() } }
     public var fastestEncoding: UInt { get { fatalError() } }
@@ -8667,6 +9795,7 @@ public extension NSString {
     public var lastPathComponent: String { get { fatalError() } }
     public func lengthOfBytes(using enc: UInt) -> Int { fatalError() }
     public func lineRange(for range: NSRange) -> NSRange { fatalError() }
+    public func linguisticTags(in range: NSRange, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, orthography: NSOrthography?, tokenRanges: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> [NSLinguisticTag] { fatalError() }
     public var localizedCapitalized: String { get { fatalError() } }
     public func localizedCaseInsensitiveContains(_ str: String) -> Bool { fatalError() }
     public var localizedLowercase: String { get { fatalError() } }
@@ -8766,6 +9895,8 @@ public extension NSTextCheckingResult {
     public class func grammarCheckingResult(range: NSRange, details: [[String : Any]]) -> NSTextCheckingResult { fatalError() }
     public var grammarDetails: [[String : Any]]? { get { fatalError() } }
     public class func linkCheckingResult(range: NSRange, url: URL) -> NSTextCheckingResult { fatalError() }
+    public var orthography: NSOrthography? { get { fatalError() } }
+    public class func orthographyCheckingResult(range: NSRange, orthography: NSOrthography) -> NSTextCheckingResult { fatalError() }
     public var phoneNumber: String? { get { fatalError() } }
     public class func phoneNumberCheckingResult(range: NSRange, phoneNumber: String) -> NSTextCheckingResult { fatalError() }
     public class func quoteCheckingResult(range: NSRange, replacementString: String) -> NSTextCheckingResult { fatalError() }
@@ -9228,11 +10359,81 @@ public extension NotificationCenter.Notifications.Iterator {
 }
 
 public extension NotificationCenter.Publisher {
+    public func allSatisfy(_ predicate: @escaping (NotificationCenter.Publisher.Output) -> Bool) -> Publishers.AllSatisfy<NotificationCenter.Publisher> { fatalError() }
+    public func append(_ elements: NotificationCenter.Publisher.Output...) -> Publishers.Concatenate<NotificationCenter.Publisher, Publishers.Sequence<[NotificationCenter.Publisher.Output], NotificationCenter.Publisher.Failure>> { fatalError() }
+    public func assertNoFailure(_ prefix: String, file: StaticString, line: UInt) -> Publishers.AssertNoFailure<NotificationCenter.Publisher> { fatalError() }
+    public func assign<Root>(to keyPath: ReferenceWritableKeyPath<Root, NotificationCenter.Publisher.Output>, on object: Root) -> AnyCancellable { fatalError() }
+    public func breakpoint(receiveSubscription: ((any Subscription) -> Bool)?, receiveOutput: ((NotificationCenter.Publisher.Output) -> Bool)?, receiveCompletion: ((Subscribers.Completion<NotificationCenter.Publisher.Failure>) -> Bool)?) -> Publishers.Breakpoint<NotificationCenter.Publisher> { fatalError() }
+    public func breakpointOnError() -> Publishers.Breakpoint<NotificationCenter.Publisher> { fatalError() }
+    public func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<NotificationCenter.Publisher.Failure>) -> Publishers.Buffer<NotificationCenter.Publisher> { fatalError() }
     public var center: NotificationCenter { fatalError() }
+    public func collect() -> Publishers.Collect<NotificationCenter.Publisher> { fatalError() }
+    public func collect(_ count: Int) -> Publishers.CollectByCount<NotificationCenter.Publisher> { fatalError() }
+    public func collect<S>(_ strategy: Publishers.TimeGroupingStrategy<S>, options: S.SchedulerOptions?) -> Publishers.CollectByTime<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func compactMap<T>(_ transform: @escaping (NotificationCenter.Publisher.Output) -> T?) -> Publishers.CompactMap<NotificationCenter.Publisher, T> { fatalError() }
+    public func contains(_ output: NotificationCenter.Publisher.Output) -> Publishers.Contains<NotificationCenter.Publisher> { fatalError() }
+    public func contains(where predicate: @escaping (NotificationCenter.Publisher.Output) -> Bool) -> Publishers.ContainsWhere<NotificationCenter.Publisher> { fatalError() }
+    public func count() -> Publishers.Count<NotificationCenter.Publisher> { fatalError() }
+    public func debounce<S>(for dueTime: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions?) -> Publishers.Debounce<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func delay<S>(for interval: S.SchedulerTimeType.Stride, tolerance: S.SchedulerTimeType.Stride?, scheduler: S, options: S.SchedulerOptions?) -> Publishers.Delay<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func drop(while predicate: @escaping (NotificationCenter.Publisher.Output) -> Bool) -> Publishers.DropWhile<NotificationCenter.Publisher> { fatalError() }
+    public func dropFirst(_ count: Int) -> Publishers.Drop<NotificationCenter.Publisher> { fatalError() }
+    public func eraseToAnyPublisher() -> AnyPublisher<NotificationCenter.Publisher.Output, NotificationCenter.Publisher.Failure> { fatalError() }
+    public func filter(_ isIncluded: @escaping (NotificationCenter.Publisher.Output) -> Bool) -> Publishers.Filter<NotificationCenter.Publisher> { fatalError() }
+    public func first() -> Publishers.First<NotificationCenter.Publisher> { fatalError() }
+    public func first(where predicate: @escaping (NotificationCenter.Publisher.Output) -> Bool) -> Publishers.FirstWhere<NotificationCenter.Publisher> { fatalError() }
+    public func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((NotificationCenter.Publisher.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<NotificationCenter.Publisher.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<NotificationCenter.Publisher> { fatalError() }
+    public func ignoreOutput() -> Publishers.IgnoreOutput<NotificationCenter.Publisher> { fatalError() }
     public init(center: NotificationCenter, name: Notification.Name, object: AnyObject?) { fatalError() }
+    public func last() -> Publishers.Last<NotificationCenter.Publisher> { fatalError() }
+    public func last(where predicate: @escaping (NotificationCenter.Publisher.Output) -> Bool) -> Publishers.LastWhere<NotificationCenter.Publisher> { fatalError() }
+    public func makeConnectable() -> Publishers.MakeConnectable<NotificationCenter.Publisher> { fatalError() }
+    public func map<T>(_ keyPath: KeyPath<NotificationCenter.Publisher.Output, T>) -> Publishers.MapKeyPath<NotificationCenter.Publisher, T> { fatalError() }
+    public func map<T0, T1>(_ keyPath0: KeyPath<NotificationCenter.Publisher.Output, T0>, _ keyPath1: KeyPath<NotificationCenter.Publisher.Output, T1>) -> Publishers.MapKeyPath2<NotificationCenter.Publisher, T0, T1> { fatalError() }
+    public func map<T0, T1, T2>(_ keyPath0: KeyPath<NotificationCenter.Publisher.Output, T0>, _ keyPath1: KeyPath<NotificationCenter.Publisher.Output, T1>, _ keyPath2: KeyPath<NotificationCenter.Publisher.Output, T2>) -> Publishers.MapKeyPath3<NotificationCenter.Publisher, T0, T1, T2> { fatalError() }
+    public func mapError<E>(_ transform: @escaping (NotificationCenter.Publisher.Failure) -> E) -> Publishers.MapError<NotificationCenter.Publisher, E> where E : Error { fatalError() }
+    public func max(by areInIncreasingOrder: @escaping (NotificationCenter.Publisher.Output, NotificationCenter.Publisher.Output) -> Bool) -> Publishers.Comparison<NotificationCenter.Publisher> { fatalError() }
+    public func measureInterval<S>(using scheduler: S, options: S.SchedulerOptions?) -> Publishers.MeasureInterval<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func merge(with other: NotificationCenter.Publisher) -> Publishers.MergeMany<NotificationCenter.Publisher> { fatalError() }
+    public func min(by areInIncreasingOrder: @escaping (NotificationCenter.Publisher.Output, NotificationCenter.Publisher.Output) -> Bool) -> Publishers.Comparison<NotificationCenter.Publisher> { fatalError() }
     public var name: Notification.Name { fatalError() }
     public var object: AnyObject? { fatalError() }
-    public var values: AsyncPublisher<Self> { get { fatalError() } }
+    public func output(at index: Int) -> Publishers.Output<NotificationCenter.Publisher> { fatalError() }
+    public func prefix(_ maxLength: Int) -> Publishers.Output<NotificationCenter.Publisher> { fatalError() }
+    public func prefix<P>(untilOutputFrom publisher: P) -> Publishers.PrefixUntilOutput<NotificationCenter.Publisher, P> where P : Publisher { fatalError() }
+    public func prefix(while predicate: @escaping (NotificationCenter.Publisher.Output) -> Bool) -> Publishers.PrefixWhile<NotificationCenter.Publisher> { fatalError() }
+    public func prepend(_ elements: NotificationCenter.Publisher.Output...) -> Publishers.Concatenate<Publishers.Sequence<[NotificationCenter.Publisher.Output], NotificationCenter.Publisher.Failure>, NotificationCenter.Publisher> { fatalError() }
+    public func print(_ prefix: String, to stream: (any TextOutputStream)?) -> Publishers.Print<NotificationCenter.Publisher> { fatalError() }
+    public func receive<S>(on scheduler: S, options: S.SchedulerOptions?) -> Publishers.ReceiveOn<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func reduce<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, NotificationCenter.Publisher.Output) -> T) -> Publishers.Reduce<NotificationCenter.Publisher, T> { fatalError() }
+    public func removeDuplicates() -> Publishers.RemoveDuplicates<NotificationCenter.Publisher> { fatalError() }
+    public func removeDuplicates(by predicate: @escaping (NotificationCenter.Publisher.Output, NotificationCenter.Publisher.Output) -> Bool) -> Publishers.RemoveDuplicates<NotificationCenter.Publisher> { fatalError() }
+    public func replaceEmpty(with output: NotificationCenter.Publisher.Output) -> Publishers.ReplaceEmpty<NotificationCenter.Publisher> { fatalError() }
+    public func replaceError(with output: NotificationCenter.Publisher.Output) -> Publishers.ReplaceError<NotificationCenter.Publisher> { fatalError() }
+    public func retry(_ retries: Int) -> Publishers.Retry<NotificationCenter.Publisher> { fatalError() }
+    public func scan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, NotificationCenter.Publisher.Output) -> T) -> Publishers.Scan<NotificationCenter.Publisher, T> { fatalError() }
+    public func setFailureType<E>(to failureType: E.Type) -> Publishers.SetFailureType<NotificationCenter.Publisher, E> where E : Error { fatalError() }
+    public func share() -> Publishers.Share<NotificationCenter.Publisher> { fatalError() }
+    public func sink(receiveCompletion: @escaping (Subscribers.Completion<NotificationCenter.Publisher.Failure>) -> Void, receiveValue: @escaping (NotificationCenter.Publisher.Output) -> Void) -> AnyCancellable { fatalError() }
+    public func sink(receiveValue: @escaping (NotificationCenter.Publisher.Output) -> Void) -> AnyCancellable { fatalError() }
+    public func subscribe<S>(on scheduler: S, options: S.SchedulerOptions?) -> Publishers.SubscribeOn<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func throttle<S>(for interval: S.SchedulerTimeType.Stride, scheduler: S, latest: Bool) -> Publishers.Throttle<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func timeout<S>(_ interval: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions?, customError: (() -> NotificationCenter.Publisher.Failure)?) -> Publishers.Timeout<NotificationCenter.Publisher, S> where S : Scheduler { fatalError() }
+    public func tryAllSatisfy(_ predicate: @escaping (NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryAllSatisfy<NotificationCenter.Publisher> { fatalError() }
+    public func tryCompactMap<T>(_ transform: @escaping (NotificationCenter.Publisher.Output) throws -> T?) -> Publishers.TryCompactMap<NotificationCenter.Publisher, T> { fatalError() }
+    public func tryContains(where predicate: @escaping (NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryContainsWhere<NotificationCenter.Publisher> { fatalError() }
+    public func tryDrop(while predicate: @escaping (NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryDropWhile<NotificationCenter.Publisher> { fatalError() }
+    public func tryFilter(_ isIncluded: @escaping (NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryFilter<NotificationCenter.Publisher> { fatalError() }
+    public func tryFirst(where predicate: @escaping (NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryFirstWhere<NotificationCenter.Publisher> { fatalError() }
+    public func tryLast(where predicate: @escaping (NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryLastWhere<NotificationCenter.Publisher> { fatalError() }
+    public func tryMap<T>(_ transform: @escaping (NotificationCenter.Publisher.Output) throws -> T) -> Publishers.TryMap<NotificationCenter.Publisher, T> { fatalError() }
+    public func tryMax(by areInIncreasingOrder: @escaping (NotificationCenter.Publisher.Output, NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryComparison<NotificationCenter.Publisher> { fatalError() }
+    public func tryMin(by areInIncreasingOrder: @escaping (NotificationCenter.Publisher.Output, NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryComparison<NotificationCenter.Publisher> { fatalError() }
+    public func tryPrefix(while predicate: @escaping (NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryPrefixWhile<NotificationCenter.Publisher> { fatalError() }
+    public func tryReduce<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, NotificationCenter.Publisher.Output) throws -> T) -> Publishers.TryReduce<NotificationCenter.Publisher, T> { fatalError() }
+    public func tryRemoveDuplicates(by predicate: @escaping (NotificationCenter.Publisher.Output, NotificationCenter.Publisher.Output) throws -> Bool) -> Publishers.TryRemoveDuplicates<NotificationCenter.Publisher> { fatalError() }
+    public func tryScan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, NotificationCenter.Publisher.Output) throws -> T) -> Publishers.TryScan<NotificationCenter.Publisher, T> { fatalError() }
+    public var values: AsyncPublisher<NotificationCenter.Publisher> { get { fatalError() } }
 }
 
 public extension NotificationQueue {
@@ -9247,6 +10448,40 @@ public extension NotificationQueue.NotificationCoalescing {
     public static var none: NotificationQueue.NotificationCoalescing { fatalError() }
     public static var onName: NotificationQueue.NotificationCoalescing { fatalError() }
     public static var onSender: NotificationQueue.NotificationCoalescing { fatalError() }
+}
+
+public extension NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy {
+    public static var always: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy { fatalError() }
+    public static var automatic: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy { fatalError() }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
+
+public extension NumberFormatStyleConfiguration.Grouping {
+    public static var automatic: NumberFormatStyleConfiguration.Grouping { fatalError() }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var never: NumberFormatStyleConfiguration.Grouping { fatalError() }
+}
+
+public extension NumberFormatStyleConfiguration.Notation {
+    public static var automatic: NumberFormatStyleConfiguration.Notation { fatalError() }
+    public static var compactName: NumberFormatStyleConfiguration.Notation { fatalError() }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var scientific: NumberFormatStyleConfiguration.Notation { fatalError() }
+}
+
+public extension NumberFormatStyleConfiguration.Precision {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static func fractionLength(_ length: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static func integerAndFractionLength(integer: Int, fraction: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
+    public static func integerLength(_ length: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
+    public static func significantDigits(_ digits: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
 }
 
 public extension NumberFormatter {
@@ -9545,14 +10780,76 @@ public extension POSIXError {
     public var userInfo: [String : Any] { get { fatalError() } }
 }
 
+public extension ParseStrategy {
+    public static var dateTime: Date.FormatStyle { fatalError() }
+    public static var iso8601: Date.ISO8601FormatStyle { fatalError() }
+    public static var url: URL.ParseStrategy { fatalError() }
+}
+
 public extension ParseableFormatStyle {
     public static func currency(code: String) -> Self { fatalError() }
+    public static var dateTime: Date.FormatStyle { fatalError() }
+    public static var iso8601: Date.ISO8601FormatStyle { fatalError() }
+    public static func name(style: PersonNameComponents.FormatStyle.Style) -> Self { fatalError() }
+    public static var number: Decimal.FormatStyle { fatalError() }
+    public static var percent: Decimal.FormatStyle.Percent { fatalError() }
+    public static var url: URL.FormatStyle { fatalError() }
+}
+
+public extension PersonNameComponents {
+    public var customMirror: Mirror { get { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var familyName: String? { get { fatalError() } set { fatalError() } }
+    public func formatted() -> String { fatalError() }
+    public var givenName: String? { get { fatalError() } set { fatalError() } }
+    public init(_ value: String) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(namePrefix: String?, givenName: String?, middleName: String?, familyName: String?, nameSuffix: String?, nickname: String?, phoneticRepresentation: PersonNameComponents?) { fatalError() }
+    public var middleName: String? { get { fatalError() } set { fatalError() } }
+    public var namePrefix: String? { get { fatalError() } set { fatalError() } }
+    public var nameSuffix: String? { get { fatalError() } set { fatalError() } }
+    public var nickname: String? { get { fatalError() } set { fatalError() } }
+    public var phoneticRepresentation: PersonNameComponents? { get { fatalError() } set { fatalError() } }
+}
+
+public extension PersonNameComponents.AttributedStyle {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: PersonNameComponents) -> AttributedString { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> PersonNameComponents.AttributedStyle { fatalError() }
+    public var style: PersonNameComponents.FormatStyle.Style { fatalError() }
+}
+
+public extension PersonNameComponents.FormatStyle {
+    public var attributed: PersonNameComponents.AttributedStyle { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: PersonNameComponents) -> String { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> PersonNameComponents.FormatStyle { fatalError() }
+    public static func name(style: PersonNameComponents.FormatStyle.Style) -> Self { fatalError() }
+    public var style: PersonNameComponents.FormatStyle.Style { fatalError() }
+}
+
+public extension PersonNameComponents.ParseStrategy {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public func parse(_ value: String) throws -> PersonNameComponents { fatalError() }
 }
 
 public extension PersonNameComponentsFormatter {
+    public func annotatedString(from components: PersonNameComponents) -> NSAttributedString { fatalError() }
     public func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool { fatalError() }
     public var isPhonetic: Bool { get { fatalError() } set { fatalError() } }
     public var locale: Locale! { get { fatalError() } set { fatalError() } }
+    public class func localizedString(from components: PersonNameComponents, style nameFormatStyle: PersonNameComponentsFormatter.Style, options nameOptions: PersonNameComponentsFormatter.Options) -> String { fatalError() }
+    public func personNameComponents(from string: String) -> PersonNameComponents? { fatalError() }
+    public func string(from components: PersonNameComponents) -> String { fatalError() }
     public var style: PersonNameComponentsFormatter.Style { get { fatalError() } set { fatalError() } }
 }
 
@@ -9589,6 +10886,29 @@ public extension PortMessage {
     public var sendPort: Port? { get { fatalError() } }
 }
 
+public extension PredicateCodableConfiguration {
+    public mutating func allow(_ other: PredicateCodableConfiguration) { fatalError() }
+    public mutating func allowKeyPath(_ keyPath: any AnyKeyPath & Sendable, identifier: String) { fatalError() }
+    public mutating func allowKeyPathsForPropertiesProvided<T>(by type: T.Type, recursive: Bool) where T : PredicateCodableKeyPathProviding { fatalError() }
+    public mutating func allowPartialType(_ type: any Any.Type, identifier: String) { fatalError() }
+    public mutating func allowType(_ type: any Any.Type, identifier: String?) { fatalError() }
+    public var debugDescription: String { get { fatalError() } }
+    public mutating func disallowKeyPath(_ keyPath: any AnyKeyPath & Sendable) { fatalError() }
+    public mutating func disallowKeyPathsForPropertiesProvided<T>(by type: T.Type, recursive: Bool) where T : PredicateCodableKeyPathProviding { fatalError() }
+    public mutating func disallowPartialType(_ type: any Any.Type) { fatalError() }
+    public mutating func disallowType(_ type: any Any.Type) { fatalError() }
+    public static var standardConfiguration: PredicateCodableConfiguration { fatalError() }
+}
+
+public extension PredicateError {
+    public var debugDescription: String { get { fatalError() } }
+    public static var forceCastFailure: PredicateError { fatalError() }
+    public static var forceUnwrapFailure: PredicateError { fatalError() }
+    public static var invalidInput: PredicateError { fatalError() }
+    public var localizedDescription: String { get { fatalError() } }
+    public static var undefinedVariable: PredicateError { fatalError() }
+}
+
 public extension PresentationIntent {
     public var components: [PresentationIntent.IntentType] { fatalError() }
     public var count: Int { get { fatalError() } }
@@ -9614,6 +10934,34 @@ public extension PresentationIntent.TableColumn {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(alignment: PresentationIntent.TableColumn.Alignment) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+}
+
+public extension Process {
+    public var arguments: [String]? { get { fatalError() } set { fatalError() } }
+    public var currentDirectoryPath: String { get { fatalError() } set { fatalError() } }
+    public var currentDirectoryURL: URL? { get { fatalError() } set { fatalError() } }
+    public class var didTerminateNotification: NSNotification.Name { fatalError() }
+    public var environment: [String : String]? { get { fatalError() } set { fatalError() } }
+    public var executableURL: URL? { get { fatalError() } set { fatalError() } }
+    public func interrupt() { fatalError() }
+    public var isRunning: Bool { get { fatalError() } }
+    public func launch() { fatalError() }
+    public var launchPath: String? { get { fatalError() } set { fatalError() } }
+    public var launchRequirementData: Data? { get { fatalError() } set { fatalError() } }
+    public class func launchedProcess(launchPath path: String, arguments: [String]) -> Process { fatalError() }
+    public var processIdentifier: Int32 { get { fatalError() } }
+    public var qualityOfService: QualityOfService { get { fatalError() } set { fatalError() } }
+    public func resume() -> Bool { fatalError() }
+    public func run() throws { fatalError() }
+    public class func run(_ url: URL, arguments: [String], terminationHandler: (@Sendable (Process) -> Void)?) throws -> Process { fatalError() }
+    public var standardError: Any? { get { fatalError() } set { fatalError() } }
+    public var standardInput: Any? { get { fatalError() } set { fatalError() } }
+    public var standardOutput: Any? { get { fatalError() } set { fatalError() } }
+    public func suspend() -> Bool { fatalError() }
+    public func terminate() { fatalError() }
+    public var terminationHandler: (@Sendable (Process) -> Void)? { get { fatalError() } set { fatalError() } }
+    public var terminationStatus: Int32 { get { fatalError() } }
+    public func waitUntilExit() { fatalError() }
 }
 
 public extension ProcessInfo {
@@ -9894,6 +11242,13 @@ public extension StringEncodingDetectionOptionsKey {
     public static var useOnlySuggestedEncodingsKey: StringEncodingDetectionOptionsKey { fatalError() }
 }
 
+public extension StringStyle {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: String) -> String { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public func locale(_ locale: Locale) -> Self { fatalError() }
+}
+
 public extension StringTransform {
     public static var fullwidthToHalfwidth: StringTransform { fatalError() }
     public static var hiraganaToKatakana: StringTransform { fatalError() }
@@ -9919,8 +11274,10 @@ public extension TermOfAddress {
     public static var feminine: TermOfAddress { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var language: Locale.Language? { get { fatalError() } }
+    public static func localized(language: Locale.Language, pronouns: [Morphology.Pronoun]) -> TermOfAddress { fatalError() }
     public static var masculine: TermOfAddress { fatalError() }
     public static var neutral: TermOfAddress { fatalError() }
+    public var pronouns: [Morphology.Pronoun] { get { fatalError() } }
 }
 
 public extension Thread {
@@ -9964,16 +11321,95 @@ public extension TimeZone {
 }
 
 public extension Timer.TimerPublisher {
+    public func allSatisfy(_ predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.AllSatisfy<Timer.TimerPublisher> { fatalError() }
+    public func append(_ elements: Timer.TimerPublisher.Output...) -> Publishers.Concatenate<Timer.TimerPublisher, Publishers.Sequence<[Timer.TimerPublisher.Output], Timer.TimerPublisher.Failure>> { fatalError() }
+    public func assertNoFailure(_ prefix: String, file: StaticString, line: UInt) -> Publishers.AssertNoFailure<Timer.TimerPublisher> { fatalError() }
+    public func assign<Root>(to keyPath: ReferenceWritableKeyPath<Root, Timer.TimerPublisher.Output>, on object: Root) -> AnyCancellable { fatalError() }
+    public func autoconnect() -> Publishers.Autoconnect<Timer.TimerPublisher> { fatalError() }
+    public func breakpoint(receiveSubscription: ((any Subscription) -> Bool)?, receiveOutput: ((Timer.TimerPublisher.Output) -> Bool)?, receiveCompletion: ((Subscribers.Completion<Timer.TimerPublisher.Failure>) -> Bool)?) -> Publishers.Breakpoint<Timer.TimerPublisher> { fatalError() }
+    public func breakpointOnError() -> Publishers.Breakpoint<Timer.TimerPublisher> { fatalError() }
+    public func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<Timer.TimerPublisher.Failure>) -> Publishers.Buffer<Timer.TimerPublisher> { fatalError() }
+    public func collect() -> Publishers.Collect<Timer.TimerPublisher> { fatalError() }
+    public func collect(_ count: Int) -> Publishers.CollectByCount<Timer.TimerPublisher> { fatalError() }
+    public func collect<S>(_ strategy: Publishers.TimeGroupingStrategy<S>, options: S.SchedulerOptions?) -> Publishers.CollectByTime<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func compactMap<T>(_ transform: @escaping (Timer.TimerPublisher.Output) -> T?) -> Publishers.CompactMap<Timer.TimerPublisher, T> { fatalError() }
+    public func contains(_ output: Timer.TimerPublisher.Output) -> Publishers.Contains<Timer.TimerPublisher> { fatalError() }
+    public func contains(where predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.ContainsWhere<Timer.TimerPublisher> { fatalError() }
+    public func count() -> Publishers.Count<Timer.TimerPublisher> { fatalError() }
+    public func debounce<S>(for dueTime: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions?) -> Publishers.Debounce<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func delay<S>(for interval: S.SchedulerTimeType.Stride, tolerance: S.SchedulerTimeType.Stride?, scheduler: S, options: S.SchedulerOptions?) -> Publishers.Delay<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func drop(while predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.DropWhile<Timer.TimerPublisher> { fatalError() }
+    public func dropFirst(_ count: Int) -> Publishers.Drop<Timer.TimerPublisher> { fatalError() }
+    public func eraseToAnyPublisher() -> AnyPublisher<Timer.TimerPublisher.Output, Timer.TimerPublisher.Failure> { fatalError() }
+    public func filter(_ isIncluded: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.Filter<Timer.TimerPublisher> { fatalError() }
+    public func first() -> Publishers.First<Timer.TimerPublisher> { fatalError() }
+    public func first(where predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.FirstWhere<Timer.TimerPublisher> { fatalError() }
+    public func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Timer.TimerPublisher.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Timer.TimerPublisher.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Timer.TimerPublisher> { fatalError() }
+    public func ignoreOutput() -> Publishers.IgnoreOutput<Timer.TimerPublisher> { fatalError() }
+    public func last() -> Publishers.Last<Timer.TimerPublisher> { fatalError() }
+    public func last(where predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.LastWhere<Timer.TimerPublisher> { fatalError() }
+    public func makeConnectable() -> Publishers.MakeConnectable<Timer.TimerPublisher> { fatalError() }
+    public func map<T>(_ keyPath: KeyPath<Timer.TimerPublisher.Output, T>) -> Publishers.MapKeyPath<Timer.TimerPublisher, T> { fatalError() }
+    public func map<T0, T1>(_ keyPath0: KeyPath<Timer.TimerPublisher.Output, T0>, _ keyPath1: KeyPath<Timer.TimerPublisher.Output, T1>) -> Publishers.MapKeyPath2<Timer.TimerPublisher, T0, T1> { fatalError() }
+    public func map<T0, T1, T2>(_ keyPath0: KeyPath<Timer.TimerPublisher.Output, T0>, _ keyPath1: KeyPath<Timer.TimerPublisher.Output, T1>, _ keyPath2: KeyPath<Timer.TimerPublisher.Output, T2>) -> Publishers.MapKeyPath3<Timer.TimerPublisher, T0, T1, T2> { fatalError() }
+    public func mapError<E>(_ transform: @escaping (Timer.TimerPublisher.Failure) -> E) -> Publishers.MapError<Timer.TimerPublisher, E> where E : Error { fatalError() }
+    public func max() -> Publishers.Comparison<Timer.TimerPublisher> { fatalError() }
+    public func max(by areInIncreasingOrder: @escaping (Timer.TimerPublisher.Output, Timer.TimerPublisher.Output) -> Bool) -> Publishers.Comparison<Timer.TimerPublisher> { fatalError() }
+    public func measureInterval<S>(using scheduler: S, options: S.SchedulerOptions?) -> Publishers.MeasureInterval<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func merge(with other: Timer.TimerPublisher) -> Publishers.MergeMany<Timer.TimerPublisher> { fatalError() }
+    public func min() -> Publishers.Comparison<Timer.TimerPublisher> { fatalError() }
+    public func min(by areInIncreasingOrder: @escaping (Timer.TimerPublisher.Output, Timer.TimerPublisher.Output) -> Bool) -> Publishers.Comparison<Timer.TimerPublisher> { fatalError() }
     public var options: RunLoop.SchedulerOptions? { fatalError() }
-    public var values: AsyncThrowingPublisher<Self> { get { fatalError() } }
+    public func output(at index: Int) -> Publishers.Output<Timer.TimerPublisher> { fatalError() }
+    public func prefix(_ maxLength: Int) -> Publishers.Output<Timer.TimerPublisher> { fatalError() }
+    public func prefix<P>(untilOutputFrom publisher: P) -> Publishers.PrefixUntilOutput<Timer.TimerPublisher, P> where P : Publisher { fatalError() }
+    public func prefix(while predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.PrefixWhile<Timer.TimerPublisher> { fatalError() }
+    public func prepend(_ elements: Timer.TimerPublisher.Output...) -> Publishers.Concatenate<Publishers.Sequence<[Timer.TimerPublisher.Output], Timer.TimerPublisher.Failure>, Timer.TimerPublisher> { fatalError() }
+    public func print(_ prefix: String, to stream: (any TextOutputStream)?) -> Publishers.Print<Timer.TimerPublisher> { fatalError() }
+    public func receive<S>(on scheduler: S, options: S.SchedulerOptions?) -> Publishers.ReceiveOn<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func reduce<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Timer.TimerPublisher.Output) -> T) -> Publishers.Reduce<Timer.TimerPublisher, T> { fatalError() }
+    public func removeDuplicates() -> Publishers.RemoveDuplicates<Timer.TimerPublisher> { fatalError() }
+    public func removeDuplicates(by predicate: @escaping (Timer.TimerPublisher.Output, Timer.TimerPublisher.Output) -> Bool) -> Publishers.RemoveDuplicates<Timer.TimerPublisher> { fatalError() }
+    public func replaceEmpty(with output: Timer.TimerPublisher.Output) -> Publishers.ReplaceEmpty<Timer.TimerPublisher> { fatalError() }
+    public func replaceError(with output: Timer.TimerPublisher.Output) -> Publishers.ReplaceError<Timer.TimerPublisher> { fatalError() }
+    public func retry(_ retries: Int) -> Publishers.Retry<Timer.TimerPublisher> { fatalError() }
+    public func scan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Timer.TimerPublisher.Output) -> T) -> Publishers.Scan<Timer.TimerPublisher, T> { fatalError() }
+    public func setFailureType<E>(to failureType: E.Type) -> Publishers.SetFailureType<Timer.TimerPublisher, E> where E : Error { fatalError() }
+    public func share() -> Publishers.Share<Timer.TimerPublisher> { fatalError() }
+    public func sink(receiveCompletion: @escaping (Subscribers.Completion<Timer.TimerPublisher.Failure>) -> Void, receiveValue: @escaping (Timer.TimerPublisher.Output) -> Void) -> AnyCancellable { fatalError() }
+    public func sink(receiveValue: @escaping (Timer.TimerPublisher.Output) -> Void) -> AnyCancellable { fatalError() }
+    public func subscribe<S>(on scheduler: S, options: S.SchedulerOptions?) -> Publishers.SubscribeOn<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func throttle<S>(for interval: S.SchedulerTimeType.Stride, scheduler: S, latest: Bool) -> Publishers.Throttle<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func timeout<S>(_ interval: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions?, customError: (() -> Timer.TimerPublisher.Failure)?) -> Publishers.Timeout<Timer.TimerPublisher, S> where S : Scheduler { fatalError() }
+    public func tryAllSatisfy(_ predicate: @escaping (Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryAllSatisfy<Timer.TimerPublisher> { fatalError() }
+    public func tryCompactMap<T>(_ transform: @escaping (Timer.TimerPublisher.Output) throws -> T?) -> Publishers.TryCompactMap<Timer.TimerPublisher, T> { fatalError() }
+    public func tryContains(where predicate: @escaping (Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryContainsWhere<Timer.TimerPublisher> { fatalError() }
+    public func tryDrop(while predicate: @escaping (Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryDropWhile<Timer.TimerPublisher> { fatalError() }
+    public func tryFilter(_ isIncluded: @escaping (Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryFilter<Timer.TimerPublisher> { fatalError() }
+    public func tryFirst(where predicate: @escaping (Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryFirstWhere<Timer.TimerPublisher> { fatalError() }
+    public func tryLast(where predicate: @escaping (Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryLastWhere<Timer.TimerPublisher> { fatalError() }
+    public func tryMap<T>(_ transform: @escaping (Timer.TimerPublisher.Output) throws -> T) -> Publishers.TryMap<Timer.TimerPublisher, T> { fatalError() }
+    public func tryMax(by areInIncreasingOrder: @escaping (Timer.TimerPublisher.Output, Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryComparison<Timer.TimerPublisher> { fatalError() }
+    public func tryMin(by areInIncreasingOrder: @escaping (Timer.TimerPublisher.Output, Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryComparison<Timer.TimerPublisher> { fatalError() }
+    public func tryPrefix(while predicate: @escaping (Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryPrefixWhile<Timer.TimerPublisher> { fatalError() }
+    public func tryReduce<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Timer.TimerPublisher.Output) throws -> T) -> Publishers.TryReduce<Timer.TimerPublisher, T> { fatalError() }
+    public func tryRemoveDuplicates(by predicate: @escaping (Timer.TimerPublisher.Output, Timer.TimerPublisher.Output) throws -> Bool) -> Publishers.TryRemoveDuplicates<Timer.TimerPublisher> { fatalError() }
+    public func tryScan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, Timer.TimerPublisher.Output) throws -> T) -> Publishers.TryScan<Timer.TimerPublisher, T> { fatalError() }
+    public var values: AsyncThrowingPublisher<Timer.TimerPublisher> { get { fatalError() } }
 }
 
 public extension URL {
     public var absoluteURL: URL { get { fatalError() } }
+    public mutating func append<S>(component: S, directoryHint: URL.DirectoryHint) where S : StringProtocol { fatalError() }
+    public mutating func append<S>(components: S..., directoryHint: URL.DirectoryHint) where S : StringProtocol { fatalError() }
+    public mutating func append<S>(path: S, directoryHint: URL.DirectoryHint) where S : StringProtocol { fatalError() }
     public mutating func append(queryItems: [URLQueryItem]) { fatalError() }
     public mutating func appendPathComponent(_ pathComponent: String) { fatalError() }
     public mutating func appendPathComponent(_ pathComponent: String, isDirectory: Bool) { fatalError() }
     public mutating func appendPathExtension(_ pathExtension: String) { fatalError() }
+    public func appending<S>(component: S, directoryHint: URL.DirectoryHint) -> URL where S : StringProtocol { fatalError() }
+    public func appending<S>(components: S..., directoryHint: URL.DirectoryHint) -> URL where S : StringProtocol { fatalError() }
+    public func appending<S>(path: S, directoryHint: URL.DirectoryHint) -> URL where S : StringProtocol { fatalError() }
     public func appending(queryItems: [URLQueryItem]) -> URL { fatalError() }
     public static var applicationDirectory: URL { fatalError() }
     public static var applicationSupportDirectory: URL { fatalError() }
@@ -10022,6 +11458,67 @@ public extension URL.AsyncBytes {
 
 public extension URL.AsyncBytes.AsyncIterator {
     public mutating func next() async throws -> UInt8? { fatalError() }
+}
+
+public extension URL.FormatStyle {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: URL) -> String { fatalError() }
+    public func fragment(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+    public func host(_ strategy: URL.FormatStyle.HostDisplayOption) -> URL.FormatStyle { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(scheme: URL.FormatStyle.ComponentDisplayOption, user: URL.FormatStyle.ComponentDisplayOption, password: URL.FormatStyle.ComponentDisplayOption, host: URL.FormatStyle.HostDisplayOption, port: URL.FormatStyle.ComponentDisplayOption, path: URL.FormatStyle.ComponentDisplayOption, query: URL.FormatStyle.ComponentDisplayOption, fragment: URL.FormatStyle.ComponentDisplayOption) { fatalError() }
+    public func locale(_ locale: Locale) -> Self { fatalError() }
+    public var parseStrategy: URL.ParseStrategy { get { fatalError() } }
+    public func password(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+    public func path(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+    public func port(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+    public func query(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+    public func scheme(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+    public static var url: URL.FormatStyle { fatalError() }
+    public func user(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+}
+
+public extension URL.FormatStyle.ComponentDisplayOption {
+    public static var always: URL.FormatStyle.ComponentDisplayOption { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func displayWhen(_ component: URL.FormatStyle.Component, matches requirements: Set<String>) -> URL.FormatStyle.ComponentDisplayOption { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var never: URL.FormatStyle.ComponentDisplayOption { fatalError() }
+    public static var omitIfHTTPFamily: URL.FormatStyle.ComponentDisplayOption { fatalError() }
+    public static func omitWhen(_ component: URL.FormatStyle.Component, matches requirements: Set<String>) -> URL.FormatStyle.ComponentDisplayOption { fatalError() }
+}
+
+public extension URL.FormatStyle.HostDisplayOption {
+    public static var always: URL.FormatStyle.HostDisplayOption { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func displayWhen(_ component: URL.FormatStyle.Component, matches requirements: Set<String>) -> URL.FormatStyle.HostDisplayOption { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var never: URL.FormatStyle.HostDisplayOption { fatalError() }
+    public static var omitIfHTTPFamily: URL.FormatStyle.HostDisplayOption { fatalError() }
+    public static func omitSpecificSubdomains(_ subdomainsToOmit: Set<String>, includeMultiLevelSubdomains omitMultiLevelSubdomains: Bool) -> URL.FormatStyle.HostDisplayOption { fatalError() }
+    public static func omitSpecificSubdomains(_ subdomainsToOmit: Set<String>, includeMultiLevelSubdomains omitMultiLevelSubdomains: Bool, when component: URL.FormatStyle.Component, matches requirements: Set<String>) -> URL.FormatStyle.HostDisplayOption { fatalError() }
+    public static func omitWhen(_ component: URL.FormatStyle.Component, matches requirements: Set<String>) -> URL.FormatStyle.HostDisplayOption { fatalError() }
+}
+
+public extension URL.ParseStrategy {
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: URL)? { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func fragment(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
+    public func host(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(scheme: URL.ParseStrategy.ComponentParseStrategy<String>, user: URL.ParseStrategy.ComponentParseStrategy<String>, password: URL.ParseStrategy.ComponentParseStrategy<String>, host: URL.ParseStrategy.ComponentParseStrategy<String>, port: URL.ParseStrategy.ComponentParseStrategy<Int>, path: URL.ParseStrategy.ComponentParseStrategy<String>, query: URL.ParseStrategy.ComponentParseStrategy<String>, fragment: URL.ParseStrategy.ComponentParseStrategy<String>) { fatalError() }
+    public func parse(_ value: String) throws -> URL { fatalError() }
+    public func password(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
+    public func path(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
+    public func port(_ strategy: URL.ParseStrategy.ComponentParseStrategy<Int>) -> URL.ParseStrategy { fatalError() }
+    public func query(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
+    public var regex: Regex<Self.RegexOutput> { get { fatalError() } }
+    public func scheme(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
+    public static var url: URL.ParseStrategy { fatalError() }
+    public static func url(scheme: URL.ParseStrategy.ComponentParseStrategy<String>, user: URL.ParseStrategy.ComponentParseStrategy<String>, password: URL.ParseStrategy.ComponentParseStrategy<String>, host: URL.ParseStrategy.ComponentParseStrategy<String>, port: URL.ParseStrategy.ComponentParseStrategy<Int>, path: URL.ParseStrategy.ComponentParseStrategy<String>, query: URL.ParseStrategy.ComponentParseStrategy<String>, fragment: URL.ParseStrategy.ComponentParseStrategy<String>) -> Self { fatalError() }
+    public func user(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
 }
 
 public extension URLAuthenticationChallenge {
@@ -10079,6 +11576,24 @@ public extension URLCredential {
     public var password: String? { get { fatalError() } }
     public var persistence: URLCredential.Persistence { get { fatalError() } }
     public var user: String? { get { fatalError() } }
+}
+
+public extension URLCredentialStorage {
+    public var allCredentials: [URLProtectionSpace : [String : URLCredential]] { get { fatalError() } }
+    public func credentials(for space: URLProtectionSpace) -> [String : URLCredential]? { fatalError() }
+    public func credentials(for protectionSpace: URLProtectionSpace, task: URLSessionTask) async -> [String : URLCredential]? { fatalError() }
+    public func defaultCredential(for space: URLProtectionSpace) -> URLCredential? { fatalError() }
+    public func defaultCredential(for space: URLProtectionSpace, task: URLSessionTask) async -> URLCredential? { fatalError() }
+    public func getCredentials(for protectionSpace: URLProtectionSpace, task: URLSessionTask, completionHandler: @escaping @Sendable ([String : URLCredential]?) -> Void) { fatalError() }
+    public func getDefaultCredential(for space: URLProtectionSpace, task: URLSessionTask, completionHandler: @escaping @Sendable (URLCredential?) -> Void) { fatalError() }
+    public func remove(_ credential: URLCredential, for space: URLProtectionSpace) { fatalError() }
+    public func remove(_ credential: URLCredential, for space: URLProtectionSpace, options: [String : Any]?) { fatalError() }
+    public func remove(_ credential: URLCredential, for protectionSpace: URLProtectionSpace, options: [String : Any]?, task: URLSessionTask) { fatalError() }
+    public func set(_ credential: URLCredential, for space: URLProtectionSpace) { fatalError() }
+    public func set(_ credential: URLCredential, for protectionSpace: URLProtectionSpace, task: URLSessionTask) { fatalError() }
+    public func setDefaultCredential(_ credential: URLCredential, for space: URLProtectionSpace) { fatalError() }
+    public func setDefaultCredential(_ credential: URLCredential, for protectionSpace: URLProtectionSpace, task: URLSessionTask) { fatalError() }
+    public class var shared: URLCredentialStorage { fatalError() }
 }
 
 public extension URLError {
@@ -10475,6 +11990,8 @@ public extension URLResourceValues {
     public var ubiquitousItemUploadingError: NSError? { get { fatalError() } }
     public var ubiquitousSharedItemCurrentUserPermissions: URLUbiquitousSharedItemPermissions? { get { fatalError() } }
     public var ubiquitousSharedItemCurrentUserRole: URLUbiquitousSharedItemRole? { get { fatalError() } }
+    public var ubiquitousSharedItemMostRecentEditorNameComponents: PersonNameComponents? { get { fatalError() } }
+    public var ubiquitousSharedItemOwnerNameComponents: PersonNameComponents? { get { fatalError() } }
     public var volume: URL? { get { fatalError() } }
     public var volumeAvailableCapacity: Int? { get { fatalError() } }
     public var volumeAvailableCapacityForImportantUsage: Int64? { get { fatalError() } }
@@ -10596,10 +12113,74 @@ public extension URLSession.AsyncBytes.Iterator {
 }
 
 public extension URLSession.DataTaskPublisher {
+    public func allSatisfy(_ predicate: @escaping (URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.AllSatisfy<URLSession.DataTaskPublisher> { fatalError() }
+    public func append(_ elements: URLSession.DataTaskPublisher.Output...) -> Publishers.Concatenate<URLSession.DataTaskPublisher, Publishers.Sequence<[URLSession.DataTaskPublisher.Output], URLSession.DataTaskPublisher.Failure>> { fatalError() }
+    public func assertNoFailure(_ prefix: String, file: StaticString, line: UInt) -> Publishers.AssertNoFailure<URLSession.DataTaskPublisher> { fatalError() }
+    public func breakpoint(receiveSubscription: ((any Subscription) -> Bool)?, receiveOutput: ((URLSession.DataTaskPublisher.Output) -> Bool)?, receiveCompletion: ((Subscribers.Completion<URLSession.DataTaskPublisher.Failure>) -> Bool)?) -> Publishers.Breakpoint<URLSession.DataTaskPublisher> { fatalError() }
+    public func breakpointOnError() -> Publishers.Breakpoint<URLSession.DataTaskPublisher> { fatalError() }
+    public func buffer(size: Int, prefetch: Publishers.PrefetchStrategy, whenFull: Publishers.BufferingStrategy<URLSession.DataTaskPublisher.Failure>) -> Publishers.Buffer<URLSession.DataTaskPublisher> { fatalError() }
+    public func collect() -> Publishers.Collect<URLSession.DataTaskPublisher> { fatalError() }
+    public func collect(_ count: Int) -> Publishers.CollectByCount<URLSession.DataTaskPublisher> { fatalError() }
+    public func collect<S>(_ strategy: Publishers.TimeGroupingStrategy<S>, options: S.SchedulerOptions?) -> Publishers.CollectByTime<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func compactMap<T>(_ transform: @escaping (URLSession.DataTaskPublisher.Output) -> T?) -> Publishers.CompactMap<URLSession.DataTaskPublisher, T> { fatalError() }
+    public func contains(where predicate: @escaping (URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.ContainsWhere<URLSession.DataTaskPublisher> { fatalError() }
+    public func count() -> Publishers.Count<URLSession.DataTaskPublisher> { fatalError() }
+    public func debounce<S>(for dueTime: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions?) -> Publishers.Debounce<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func delay<S>(for interval: S.SchedulerTimeType.Stride, tolerance: S.SchedulerTimeType.Stride?, scheduler: S, options: S.SchedulerOptions?) -> Publishers.Delay<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func drop(while predicate: @escaping (URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.DropWhile<URLSession.DataTaskPublisher> { fatalError() }
+    public func dropFirst(_ count: Int) -> Publishers.Drop<URLSession.DataTaskPublisher> { fatalError() }
+    public func eraseToAnyPublisher() -> AnyPublisher<URLSession.DataTaskPublisher.Output, URLSession.DataTaskPublisher.Failure> { fatalError() }
+    public func filter(_ isIncluded: @escaping (URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.Filter<URLSession.DataTaskPublisher> { fatalError() }
+    public func first() -> Publishers.First<URLSession.DataTaskPublisher> { fatalError() }
+    public func first(where predicate: @escaping (URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.FirstWhere<URLSession.DataTaskPublisher> { fatalError() }
+    public func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((URLSession.DataTaskPublisher.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<URLSession.DataTaskPublisher.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<URLSession.DataTaskPublisher> { fatalError() }
+    public func ignoreOutput() -> Publishers.IgnoreOutput<URLSession.DataTaskPublisher> { fatalError() }
     public init(request: URLRequest, session: URLSession) { fatalError() }
+    public func last() -> Publishers.Last<URLSession.DataTaskPublisher> { fatalError() }
+    public func last(where predicate: @escaping (URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.LastWhere<URLSession.DataTaskPublisher> { fatalError() }
+    public func map<T>(_ keyPath: KeyPath<URLSession.DataTaskPublisher.Output, T>) -> Publishers.MapKeyPath<URLSession.DataTaskPublisher, T> { fatalError() }
+    public func map<T0, T1>(_ keyPath0: KeyPath<URLSession.DataTaskPublisher.Output, T0>, _ keyPath1: KeyPath<URLSession.DataTaskPublisher.Output, T1>) -> Publishers.MapKeyPath2<URLSession.DataTaskPublisher, T0, T1> { fatalError() }
+    public func map<T0, T1, T2>(_ keyPath0: KeyPath<URLSession.DataTaskPublisher.Output, T0>, _ keyPath1: KeyPath<URLSession.DataTaskPublisher.Output, T1>, _ keyPath2: KeyPath<URLSession.DataTaskPublisher.Output, T2>) -> Publishers.MapKeyPath3<URLSession.DataTaskPublisher, T0, T1, T2> { fatalError() }
+    public func mapError<E>(_ transform: @escaping (URLSession.DataTaskPublisher.Failure) -> E) -> Publishers.MapError<URLSession.DataTaskPublisher, E> where E : Error { fatalError() }
+    public func max(by areInIncreasingOrder: @escaping (URLSession.DataTaskPublisher.Output, URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.Comparison<URLSession.DataTaskPublisher> { fatalError() }
+    public func measureInterval<S>(using scheduler: S, options: S.SchedulerOptions?) -> Publishers.MeasureInterval<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func merge(with other: URLSession.DataTaskPublisher) -> Publishers.MergeMany<URLSession.DataTaskPublisher> { fatalError() }
+    public func min(by areInIncreasingOrder: @escaping (URLSession.DataTaskPublisher.Output, URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.Comparison<URLSession.DataTaskPublisher> { fatalError() }
+    public func output(at index: Int) -> Publishers.Output<URLSession.DataTaskPublisher> { fatalError() }
+    public func prefix(_ maxLength: Int) -> Publishers.Output<URLSession.DataTaskPublisher> { fatalError() }
+    public func prefix<P>(untilOutputFrom publisher: P) -> Publishers.PrefixUntilOutput<URLSession.DataTaskPublisher, P> where P : Publisher { fatalError() }
+    public func prefix(while predicate: @escaping (URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.PrefixWhile<URLSession.DataTaskPublisher> { fatalError() }
+    public func prepend(_ elements: URLSession.DataTaskPublisher.Output...) -> Publishers.Concatenate<Publishers.Sequence<[URLSession.DataTaskPublisher.Output], URLSession.DataTaskPublisher.Failure>, URLSession.DataTaskPublisher> { fatalError() }
+    public func print(_ prefix: String, to stream: (any TextOutputStream)?) -> Publishers.Print<URLSession.DataTaskPublisher> { fatalError() }
+    public func receive<S>(on scheduler: S, options: S.SchedulerOptions?) -> Publishers.ReceiveOn<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func reduce<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, URLSession.DataTaskPublisher.Output) -> T) -> Publishers.Reduce<URLSession.DataTaskPublisher, T> { fatalError() }
+    public func removeDuplicates(by predicate: @escaping (URLSession.DataTaskPublisher.Output, URLSession.DataTaskPublisher.Output) -> Bool) -> Publishers.RemoveDuplicates<URLSession.DataTaskPublisher> { fatalError() }
+    public func replaceEmpty(with output: URLSession.DataTaskPublisher.Output) -> Publishers.ReplaceEmpty<URLSession.DataTaskPublisher> { fatalError() }
+    public func replaceError(with output: URLSession.DataTaskPublisher.Output) -> Publishers.ReplaceError<URLSession.DataTaskPublisher> { fatalError() }
     public var request: URLRequest { fatalError() }
+    public func retry(_ retries: Int) -> Publishers.Retry<URLSession.DataTaskPublisher> { fatalError() }
+    public func scan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, URLSession.DataTaskPublisher.Output) -> T) -> Publishers.Scan<URLSession.DataTaskPublisher, T> { fatalError() }
     public var session: URLSession { fatalError() }
-    public var values: AsyncThrowingPublisher<Self> { get { fatalError() } }
+    public func share() -> Publishers.Share<URLSession.DataTaskPublisher> { fatalError() }
+    public func sink(receiveCompletion: @escaping (Subscribers.Completion<URLSession.DataTaskPublisher.Failure>) -> Void, receiveValue: @escaping (URLSession.DataTaskPublisher.Output) -> Void) -> AnyCancellable { fatalError() }
+    public func subscribe<S>(on scheduler: S, options: S.SchedulerOptions?) -> Publishers.SubscribeOn<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func throttle<S>(for interval: S.SchedulerTimeType.Stride, scheduler: S, latest: Bool) -> Publishers.Throttle<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func timeout<S>(_ interval: S.SchedulerTimeType.Stride, scheduler: S, options: S.SchedulerOptions?, customError: (() -> URLSession.DataTaskPublisher.Failure)?) -> Publishers.Timeout<URLSession.DataTaskPublisher, S> where S : Scheduler { fatalError() }
+    public func tryAllSatisfy(_ predicate: @escaping (URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryAllSatisfy<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryCompactMap<T>(_ transform: @escaping (URLSession.DataTaskPublisher.Output) throws -> T?) -> Publishers.TryCompactMap<URLSession.DataTaskPublisher, T> { fatalError() }
+    public func tryContains(where predicate: @escaping (URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryContainsWhere<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryDrop(while predicate: @escaping (URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryDropWhile<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryFilter(_ isIncluded: @escaping (URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryFilter<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryFirst(where predicate: @escaping (URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryFirstWhere<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryLast(where predicate: @escaping (URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryLastWhere<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryMap<T>(_ transform: @escaping (URLSession.DataTaskPublisher.Output) throws -> T) -> Publishers.TryMap<URLSession.DataTaskPublisher, T> { fatalError() }
+    public func tryMax(by areInIncreasingOrder: @escaping (URLSession.DataTaskPublisher.Output, URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryComparison<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryMin(by areInIncreasingOrder: @escaping (URLSession.DataTaskPublisher.Output, URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryComparison<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryPrefix(while predicate: @escaping (URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryPrefixWhile<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryReduce<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, URLSession.DataTaskPublisher.Output) throws -> T) -> Publishers.TryReduce<URLSession.DataTaskPublisher, T> { fatalError() }
+    public func tryRemoveDuplicates(by predicate: @escaping (URLSession.DataTaskPublisher.Output, URLSession.DataTaskPublisher.Output) throws -> Bool) -> Publishers.TryRemoveDuplicates<URLSession.DataTaskPublisher> { fatalError() }
+    public func tryScan<T>(_ initialResult: T, _ nextPartialResult: @escaping (T, URLSession.DataTaskPublisher.Output) throws -> T) -> Publishers.TryScan<URLSession.DataTaskPublisher, T> { fatalError() }
+    public var values: AsyncThrowingPublisher<URLSession.DataTaskPublisher> { get { fatalError() } }
 }
 
 public extension URLSessionConfiguration {
@@ -10630,6 +12211,7 @@ public extension URLSessionConfiguration {
     public var timeoutIntervalForRequest: TimeInterval { get { fatalError() } set { fatalError() } }
     public var timeoutIntervalForResource: TimeInterval { get { fatalError() } set { fatalError() } }
     public var urlCache: URLCache? { get { fatalError() } set { fatalError() } }
+    public var urlCredentialStorage: URLCredentialStorage? { get { fatalError() } set { fatalError() } }
     public var waitsForConnectivity: Bool { get { fatalError() } set { fatalError() } }
 }
 
@@ -10688,6 +12270,43 @@ public extension URLSessionTaskMetrics {
     public class func new() -> Self { fatalError() }
     public var redirectCount: Int { get { fatalError() } }
     public var taskInterval: DateInterval { get { fatalError() } }
+    public var transactionMetrics: [URLSessionTaskTransactionMetrics] { get { fatalError() } }
+}
+
+public extension URLSessionTaskTransactionMetrics {
+    public var connectEndDate: Date? { get { fatalError() } }
+    public var connectStartDate: Date? { get { fatalError() } }
+    public var countOfRequestBodyBytesBeforeEncoding: Int64 { get { fatalError() } }
+    public var countOfRequestBodyBytesSent: Int64 { get { fatalError() } }
+    public var countOfRequestHeaderBytesSent: Int64 { get { fatalError() } }
+    public var countOfResponseBodyBytesAfterDecoding: Int64 { get { fatalError() } }
+    public var countOfResponseBodyBytesReceived: Int64 { get { fatalError() } }
+    public var countOfResponseHeaderBytesReceived: Int64 { get { fatalError() } }
+    public var domainLookupEndDate: Date? { get { fatalError() } }
+    public var domainLookupStartDate: Date? { get { fatalError() } }
+    public var domainResolutionProtocol: URLSessionTaskMetrics.DomainResolutionProtocol { get { fatalError() } }
+    public var fetchStartDate: Date? { get { fatalError() } }
+    public var isCellular: Bool { get { fatalError() } }
+    public var isConstrained: Bool { get { fatalError() } }
+    public var isExpensive: Bool { get { fatalError() } }
+    public var isMultipath: Bool { get { fatalError() } }
+    public var isProxyConnection: Bool { get { fatalError() } }
+    public var isReusedConnection: Bool { get { fatalError() } }
+    public var localAddress: String? { get { fatalError() } }
+    public var localPort: Int? { get { fatalError() } }
+    public var networkProtocolName: String? { get { fatalError() } }
+    public class func new() -> Self { fatalError() }
+    public var remoteAddress: String? { get { fatalError() } }
+    public var remotePort: Int? { get { fatalError() } }
+    public var request: URLRequest { get { fatalError() } }
+    public var requestEndDate: Date? { get { fatalError() } }
+    public var requestStartDate: Date? { get { fatalError() } }
+    public var resourceFetchType: URLSessionTaskMetrics.ResourceFetchType { get { fatalError() } }
+    public var response: URLResponse? { get { fatalError() } }
+    public var responseEndDate: Date? { get { fatalError() } }
+    public var responseStartDate: Date? { get { fatalError() } }
+    public var secureConnectionEndDate: Date? { get { fatalError() } }
+    public var secureConnectionStartDate: Date? { get { fatalError() } }
 }
 
 public extension URLSessionUploadTask {
@@ -10859,6 +12478,14 @@ public extension UnitElectricResistance {
     public class var ohms: UnitElectricResistance { fatalError() }
 }
 
+public extension UnitEnergy {
+    public class var calories: UnitEnergy { fatalError() }
+    public class var joules: UnitEnergy { fatalError() }
+    public class var kilocalories: UnitEnergy { fatalError() }
+    public class var kilojoules: UnitEnergy { fatalError() }
+    public class var kilowattHours: UnitEnergy { fatalError() }
+}
+
 public extension UnitFrequency {
     public class var framesPerSecond: UnitFrequency { fatalError() }
     public class var gigahertz: UnitFrequency { fatalError() }
@@ -10903,6 +12530,26 @@ public extension UnitPower {
     public class var picowatts: UnitPower { fatalError() }
     public class var terawatts: UnitPower { fatalError() }
     public class var watts: UnitPower { fatalError() }
+}
+
+public extension UnitPressure {
+    public class var bars: UnitPressure { fatalError() }
+    public class var gigapascals: UnitPressure { fatalError() }
+    public class var hectopascals: UnitPressure { fatalError() }
+    public class var inchesOfMercury: UnitPressure { fatalError() }
+    public class var kilopascals: UnitPressure { fatalError() }
+    public class var megapascals: UnitPressure { fatalError() }
+    public class var millibars: UnitPressure { fatalError() }
+    public class var millimetersOfMercury: UnitPressure { fatalError() }
+    public class var newtonsPerMetersSquared: UnitPressure { fatalError() }
+    public class var poundsForcePerSquareInch: UnitPressure { fatalError() }
+}
+
+public extension UnitSpeed {
+    public class var kilometersPerHour: UnitSpeed { fatalError() }
+    public class var knots: UnitSpeed { fatalError() }
+    public class var metersPerSecond: UnitSpeed { fatalError() }
+    public class var milesPerHour: UnitSpeed { fatalError() }
 }
 
 public extension UnitVolume {
@@ -11225,11 +12872,15 @@ public func NSConvertHostDoubleToSwapped(_ x: Double) -> NSSwappedDouble { fatal
 public func NSConvertHostFloatToSwapped(_ x: Float) -> NSSwappedFloat { fatalError() }
 public func NSConvertSwappedDoubleToHost(_ x: NSSwappedDouble) -> Double { fatalError() }
 public func NSConvertSwappedFloatToHost(_ x: NSSwappedFloat) -> Float { fatalError() }
+public func NSCopyHashTableWithZone(_ table: NSHashTable<AnyObject>, _ zone: NSZone?) -> NSHashTable<AnyObject> { fatalError() }
+public func NSCopyMapTableWithZone(_ table: NSMapTable<AnyObject, AnyObject>, _ zone: NSZone?) -> NSMapTable<AnyObject, AnyObject> { fatalError() }
 public func NSCopyMemoryPages(_ source: UnsafeRawPointer, _ dest: UnsafeMutableRawPointer, _ bytes: Int) { fatalError() }
 public func NSCountHashTable(_ table: NSHashTable<AnyObject>) -> Int { fatalError() }
 public func NSCountMapTable(_ table: NSMapTable<AnyObject, AnyObject>) -> Int { fatalError() }
 public func NSCreateHashTable(_ callBacks: NSHashTableCallBacks, _ capacity: Int) -> NSHashTable<AnyObject> { fatalError() }
+public func NSCreateHashTableWithZone(_ callBacks: NSHashTableCallBacks, _ capacity: Int, _ zone: NSZone?) -> NSHashTable<AnyObject> { fatalError() }
 public func NSCreateMapTable(_ keyCallBacks: NSMapTableKeyCallBacks, _ valueCallBacks: NSMapTableValueCallBacks, _ capacity: Int) -> NSMapTable<AnyObject, AnyObject> { fatalError() }
+public func NSCreateMapTableWithZone(_ keyCallBacks: NSMapTableKeyCallBacks, _ valueCallBacks: NSMapTableValueCallBacks, _ capacity: Int, _ zone: NSZone?) -> NSMapTable<AnyObject, AnyObject> { fatalError() }
 public var NSDateComponentUndefined: Int { fatalError() }
 public func NSDeallocateMemoryPages(_ ptr: UnsafeMutableRawPointer, _ bytes: Int) { fatalError() }
 public let NSDebugDescriptionErrorKey: String = { fatalError() }()
@@ -11697,6 +13348,7 @@ public var NSPropertyListReadUnknownVersionError: Int { fatalError() }
 public var NSPropertyListWriteInvalidError: Int { fatalError() }
 public var NSPropertyListWriteStreamError: Int { fatalError() }
 public var NSProprietaryStringEncoding: UInt { fatalError() }
+public func NSProtocolFromString(_ namestr: String) -> Protocol? { fatalError() }
 public func NSRangeFromString(_ aString: String) -> NSRange { fatalError() }
 public var NSReceiverEvaluationScriptError: Int { fatalError() }
 public var NSReceiversCantHandleCommandScriptError: Int { fatalError() }
@@ -11709,6 +13361,7 @@ public func NSRoundDownToMultipleOfPageSize(_ bytes: Int) -> Int { fatalError() 
 public func NSRoundUpToMultipleOfPageSize(_ bytes: Int) -> Int { fatalError() }
 public var NSScannedOption: Int { fatalError() }
 public func NSSearchPathForDirectoriesInDomains(_ directory: FileManager.SearchPathDirectory, _ domainMask: FileManager.SearchPathDomainMask, _ expandTilde: Bool) -> [String] { fatalError() }
+public func NSSelectorFromString(_ aSelectorName: String) -> Selector { fatalError() }
 public func NSSetUncaughtExceptionHandler(_: ((NSException) -> Void)?) { fatalError() }
 public var NSShiftJISStringEncoding: UInt { fatalError() }
 public var NSSolarisOperatingSystem: Int { fatalError() }
@@ -11718,7 +13371,9 @@ public let NSStringEncodingErrorKey: String = { fatalError() }()
 public func NSStringFromClass(_ aClass: AnyClass) -> String { fatalError() }
 public func NSStringFromHashTable(_ table: NSHashTable<AnyObject>) -> String { fatalError() }
 public func NSStringFromMapTable(_ table: NSMapTable<AnyObject, AnyObject>) -> String { fatalError() }
+public func NSStringFromProtocol(_ proto: Protocol) -> String { fatalError() }
 public func NSStringFromRange(_ range: NSRange) -> String { fatalError() }
+public func NSStringFromSelector(_ aSelector: Selector) -> String { fatalError() }
 public var NSSunOSOperatingSystem: Int { fatalError() }
 public func NSSwapBigDoubleToHost(_ x: NSSwappedDouble) -> Double { fatalError() }
 public func NSSwapBigFloatToHost(_ x: NSSwappedFloat) -> Float { fatalError() }

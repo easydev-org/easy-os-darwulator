@@ -369,8 +369,14 @@ def main():
                     # Apple's recorded surface for NotificationCenter.Publisher and
                     # URLSession.DataTaskPublisher truncates the receiver to the
                     # root type in operator return types.
-                    if root in ("NotificationCenter", "URLSession"):
-                        for _sub in ("Publisher", "DataTaskPublisher"):
+                    # Nested `RegexOutput` associated-type aliases are recorded by Apple's
+                    # surface on the root type (`Date.RegexOutput`), while our compiler
+                    # spells the concrete nested path (`Date.FormatStyle.RegexOutput`).
+                    x = re.sub(r"\b" + re.escape(root) + r"(?:\.[A-Za-z0-9_]+)*\.RegexOutput\b", root + ".RegexOutput", x)
+                    if root == "Decimal":
+                        x = re.sub(r"\bDecimal\.FormatStyle(?:\.[A-Za-z0-9_]+)?\b", "Decimal", x)
+                    if root in ("NotificationCenter", "URLSession", "Timer"):
+                        for _sub in ("Publisher", "DataTaskPublisher", "TimerPublisher"):
                             x = x.replace(root + "." + _sub + ".", root + ".")
                             x = re.sub(r"\b" + re.escape(root) + r"\." + _sub + r"\b", root, x)
                     _COL_ROOT = root

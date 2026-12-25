@@ -89,7 +89,6 @@ public final class RunLoop {
 // ---- Timer -------------------------------------------------------------
 
 public class Timer: NSObject {
-    public typealias TimerPublisher = _TimerPublisher
     var fireAt: Date
     var interval: TimeInterval
     var repeats: Bool
@@ -141,7 +140,7 @@ public class Timer: NSObject {
     public func invalidate() { isValid = false }
 
     public static func publish(every interval: TimeInterval, tolerance: TimeInterval? = nil, on runLoop: RunLoop, in mode: RunLoop.Mode, options: RunLoop.SchedulerOptions? = nil) -> TimerPublisher {
-        return _TimerPublisher(interval: interval, runLoop: runLoop, mode: mode, tolerance: tolerance)
+        return TimerPublisher(interval: interval, runLoop: runLoop, mode: mode, tolerance: tolerance)
     }
 }
 
@@ -243,32 +242,45 @@ final class _RunLoopRepeatBox { var cancelled = false }
 
 // ---- Timer.TimerPublisher ---------------------------------------------
 
-public struct _TimerPublisher: Combine.Publisher {
-    public typealias Output = Date
-    public typealias Failure = Never
-    public let interval: TimeInterval
-    public let runLoop: RunLoop
-    public let mode: RunLoop.Mode
-    public let tolerance: TimeInterval?
-    init(interval: TimeInterval, runLoop: RunLoop, mode: RunLoop.Mode, tolerance: TimeInterval?) {
-        self.interval = interval; self.runLoop = runLoop; self.mode = mode; self.tolerance = tolerance
-    }
-    public init(every interval: TimeInterval, tolerance: TimeInterval? = nil, runLoop: RunLoop, mode: RunLoop.Mode, options: RunLoop.SchedulerOptions? = nil) {
-        self.init(interval: interval, runLoop: runLoop, mode: mode, tolerance: tolerance)
-    }
-    public func receive<S: Subscriber>(subscriber: S) where S.Input == Date, S.Failure == Never {
-        let box = _RunLoopRepeatBox()
-        subscriber.receive(subscription: _TimerSub(box: box))
-        let intervalNs = UInt64(Swift.max(1_000_000.0, interval * 1_000_000_000.0))
-        var fire: (() -> Void)?
-        fire = {
-            if box.cancelled { return }
-            _ = subscriber.receive(Date())
-            if !box.cancelled, let f = fire {
-                _dwRunLoopScheduleAfter(intervalNs) { f() }
-            }
+extension Timer {
+    public final class TimerPublisher: Combine.Publisher, Combine.ConnectablePublisher {
+        public typealias Output = Date
+        public typealias Failure = Never
+        public let interval: TimeInterval
+        public let runLoop: RunLoop
+        public let mode: RunLoop.Mode
+        public let tolerance: TimeInterval?
+        init(interval: TimeInterval, runLoop: RunLoop, mode: RunLoop.Mode, tolerance: TimeInterval?) {
+            self.interval = interval; self.runLoop = runLoop; self.mode = mode; self.tolerance = tolerance
         }
-        _dwRunLoopScheduleAfter(intervalNs) { fire?() }
+        public convenience init(every interval: TimeInterval, tolerance: TimeInterval? = nil, runLoop: RunLoop, mode: RunLoop.Mode, options: RunLoop.SchedulerOptions? = nil) {
+            self.init(interval: interval, runLoop: runLoop, mode: mode, tolerance: tolerance)
+        }
+        public func receive<S: Subscriber>(subscriber: S) where S.Input == Date, S.Failure == Never {
+            let box = _RunLoopRepeatBox()
+            subscriber.receive(subscription: _TimerSub(box: box))
+            let intervalNs = UInt64(Swift.max(1_000_000.0, interval * 1_000_000_000.0))
+            var fire: (() -> Void)?
+            fire = {
+                if box.cancelled { return }
+                _ = subscriber.receive(Date())
+                if !box.cancelled, let f = fire {
+                    _dwRunLoopScheduleAfter(intervalNs) { f() }
+                }
+            }
+            _dwRunLoopScheduleAfter(intervalNs) { fire?() }
+        }
+        public func connect() -> any Cancellable {
+            let box = _RunLoopRepeatBox()
+            let intervalNs = UInt64(Swift.max(1_000_000.0, interval * 1_000_000_000.0))
+            var fire: (() -> Void)?
+            fire = {
+                if box.cancelled { return }
+                if let f = fire { _dwRunLoopScheduleAfter(intervalNs) { f() } }
+            }
+            _dwRunLoopScheduleAfter(intervalNs) { fire?() }
+            return AnyCancellable { box.cancelled = true }
+        }
     }
 }
 
