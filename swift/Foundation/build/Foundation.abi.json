@@ -204815,6 +204815,34 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "format",
+                "printedName": "format(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedString",
+                    "printedName": "Foundation.AttributedString",
+                    "usr": "s:10Foundation16AttributedStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV6formatyAA0E6StringVs5Int64VF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV10AttributedV6formatyAA0E6StringVs5Int64VF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Constructor",
                 "name": "init",
                 "printedName": "init(from:)",
@@ -204842,6 +204870,34 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "init_kind": "Designated"
+              },
+              {
+                "kind": "Function",
+                "name": "locale",
+                "printedName": "locale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                    "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV6localeyAeA6LocaleVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV10AttributedV6localeyAeA6LocaleVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -205004,6 +205060,118 @@
               },
               {
                 "kind": "Var",
+                "name": "attributed",
+                "printedName": "attributed",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                    "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV10attributedAC10AttributedVvp",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV10attributedAC10AttributedVvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Attributed",
+                        "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                        "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV10attributedAC10AttributedVvg",
+                    "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV10attributedAC10AttributedVvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "consuming",
+                "printedName": "consuming(_:startingAt:in:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(upperBound: Swift.String.Index, output: Swift.Int64)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(upperBound: Swift.String.Index, output: Swift.Int64)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Swift.String.Index",
+                            "usr": "s:SS5IndexV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int64",
+                            "printedName": "Swift.Int64",
+                            "usr": "s:s5Int64V"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.String.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Swift.String.Index",
+                        "usr": "s:SS5IndexV"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AJSnyAJGtKF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AJSnyAJGtKF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
                 "name": "currencyCode",
                 "printedName": "currencyCode",
                 "children": [
@@ -205046,6 +205214,34 @@
               },
               {
                 "kind": "Function",
+                "name": "decimalSeparator",
+                "printedName": "decimalSeparator(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DecimalSeparatorDisplayStrategy",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO31DecimalSeparatorDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -205070,6 +205266,62 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "format",
+                "printedName": "format(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV6formatySSs5Int64VF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV6formatySSs5Int64VF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "grouping",
+                "printedName": "grouping(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Grouping",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Grouping",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8GroupingV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -205179,6 +205431,34 @@
               },
               {
                 "kind": "Function",
+                "name": "locale",
+                "printedName": "locale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV6localeyAeA6LocaleVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV6localeyAeA6LocaleVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "localizedIntegerCurrency",
                 "printedName": "localizedIntegerCurrency(code:locale:)",
                 "children": [
@@ -205206,6 +205486,188 @@
                 "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV09localizedbE04code6localeAeA6LocaleVADV_AJtFZ",
                 "moduleName": "Foundation",
                 "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "notation",
+                "printedName": "notation(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Notation",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Notation",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8NotationV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV8notationyAeA06NumbercD13ConfigurationO8NotationVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV8notationyAeA06NumbercD13ConfigurationO8NotationVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "precision",
+                "printedName": "precision(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Precision",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Precision",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "presentation",
+                "printedName": "presentation(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Presentation",
+                    "printedName": "Foundation.CurrencyFormatStyleConfiguration.Presentation",
+                    "usr": "s:10Foundation32CurrencyFormatStyleConfigurationO12PresentationV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV12presentationyAeA0ecD13ConfigurationO12PresentationVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV12presentationyAeA0ecD13ConfigurationO12PresentationVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "rounded",
+                "printedName": "rounded(rule:increment:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointRoundingRule",
+                    "printedName": "Swift.FloatingPointRoundingRule",
+                    "usr": "s:s25FloatingPointRoundingRuleO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV7rounded4rule9incrementAEs25FloatingPointRoundingRuleO_SiSgtF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV7rounded4rule9incrementAEs25FloatingPointRoundingRuleO_SiSgtF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "scale",
+                "printedName": "scale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV5scaleyAESdF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV5scaleyAESdF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "sign",
+                "printedName": "sign(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SignDisplayStrategy",
+                    "printedName": "Foundation.CurrencyFormatStyleConfiguration.SignDisplayStrategy",
+                    "usr": "s:10Foundation32CurrencyFormatStyleConfigurationO19SignDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV4sign8strategyAeA0ecD13ConfigurationO19SignDisplayStrategyV_tF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV4sign8strategyAeA0ecD13ConfigurationO19SignDisplayStrategyV_tF",
+                "moduleName": "Foundation",
                 "declAttributes": [
                   "AccessControl"
                 ],
@@ -205372,6 +205834,146 @@
                 ]
               },
               {
+                "kind": "Var",
+                "name": "attributed",
+                "printedName": "attributed",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                    "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV10attributedAC10AttributedVvp",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV10attributedAC10AttributedVvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Attributed",
+                        "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                        "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV10attributedAC10AttributedVvg",
+                    "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV10attributedAC10AttributedVvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "consuming",
+                "printedName": "consuming(_:startingAt:in:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(upperBound: Swift.String.Index, output: Swift.Int64)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(upperBound: Swift.String.Index, output: Swift.Int64)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Swift.String.Index",
+                            "usr": "s:SS5IndexV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int64",
+                            "printedName": "Swift.Int64",
+                            "usr": "s:s5Int64V"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.String.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Swift.String.Index",
+                        "usr": "s:SS5IndexV"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AJSnyAJGtKF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AJSnyAJGtKF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "decimalSeparator",
+                "printedName": "decimalSeparator(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DecimalSeparatorDisplayStrategy",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO31DecimalSeparatorDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
@@ -205397,6 +205999,62 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "format",
+                "printedName": "format(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV6formatySSs5Int64VF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV6formatySSs5Int64VF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "grouping",
+                "printedName": "grouping(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Grouping",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Grouping",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8GroupingV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -205500,6 +206158,34 @@
               },
               {
                 "kind": "Function",
+                "name": "locale",
+                "printedName": "locale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV6localeyAeA6LocaleVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV6localeyAeA6LocaleVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "localizedIntegerPercentage",
                 "printedName": "localizedIntegerPercentage(locale:)",
                 "children": [
@@ -205521,6 +206207,34 @@
                 "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV09localizedB10Percentage6localeAeA6LocaleV_tFZ",
                 "moduleName": "Foundation",
                 "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "notation",
+                "printedName": "notation(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Notation",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Notation",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8NotationV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV8notationyAeA06NumbercD13ConfigurationO8NotationVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV8notationyAeA06NumbercD13ConfigurationO8NotationVF",
+                "moduleName": "Foundation",
                 "declAttributes": [
                   "AccessControl"
                 ],
@@ -205570,6 +206284,132 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "precision",
+                "printedName": "precision(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Precision",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Precision",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "rounded",
+                "printedName": "rounded(rule:increment:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointRoundingRule",
+                    "printedName": "Swift.FloatingPointRoundingRule",
+                    "usr": "s:s25FloatingPointRoundingRuleO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV7rounded4rule9incrementAEs25FloatingPointRoundingRuleO_SiSgtF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV7rounded4rule9incrementAEs25FloatingPointRoundingRuleO_SiSgtF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "scale",
+                "printedName": "scale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV5scaleyAESdF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV5scaleyAESdF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "sign",
+                "printedName": "sign(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SignDisplayStrategy",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV4sign8strategyAeA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV4sign8strategyAeA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -205624,6 +206464,146 @@
                 "mangledName": "$sSH"
               }
             ]
+          },
+          {
+            "kind": "Var",
+            "name": "attributed",
+            "printedName": "attributed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Attributed",
+                "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation18IntegerFormatStyleV10attributedAC10AttributedVvp",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV10attributedAC10AttributedVvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                    "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18IntegerFormatStyleV10attributedAC10AttributedVvg",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV10attributedAC10AttributedVvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "consuming",
+            "printedName": "consuming(_:startingAt:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(upperBound: Swift.String.Index, output: Swift.Int64)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(upperBound: Swift.String.Index, output: Swift.Int64)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Swift.String.Index",
+                        "usr": "s:SS5IndexV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int64",
+                        "printedName": "Swift.Int64",
+                        "usr": "s:s5Int64V"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Index",
+                "printedName": "Swift.String.Index",
+                "usr": "s:SS5IndexV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Range",
+                "printedName": "Swift.Range<Swift.String.Index>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  }
+                ],
+                "usr": "s:Sn"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AHSnyAHGtKF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AHSnyAHGtKF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "decimalSeparator",
+            "printedName": "decimalSeparator(strategy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DecimalSeparatorDisplayStrategy",
+                "printedName": "Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO31DecimalSeparatorDisplayStrategyV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV16decimalSeparator8strategyAcA06NumbercD13ConfigurationO07DecimalF15DisplayStrategyV_tF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV16decimalSeparator8strategyAcA06NumbercD13ConfigurationO07DecimalF15DisplayStrategyV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Constructor",
@@ -205683,6 +206663,34 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Function",
+            "name": "notation",
+            "printedName": "notation(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Notation",
+                "printedName": "Foundation.NumberFormatStyleConfiguration.Notation",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO8NotationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV8notationyAcA06NumbercD13ConfigurationO8NotationVF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV8notationyAcA06NumbercD13ConfigurationO8NotationVF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Var",
             "name": "number",
             "printedName": "number",
@@ -205725,6 +206733,132 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "precision",
+            "printedName": "precision(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Precision",
+                "printedName": "Foundation.NumberFormatStyleConfiguration.Precision",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV9precisionyAcA06NumbercD13ConfigurationO9PrecisionVF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV9precisionyAcA06NumbercD13ConfigurationO9PrecisionVF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "rounded",
+            "printedName": "rounded(rule:increment:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointRoundingRule",
+                "printedName": "Swift.FloatingPointRoundingRule",
+                "usr": "s:s25FloatingPointRoundingRuleO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV7rounded4rule9incrementACs25FloatingPointRoundingRuleO_SiSgtF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV7rounded4rule9incrementACs25FloatingPointRoundingRuleO_SiSgtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "scale",
+            "printedName": "scale(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV5scaleyACSdF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV5scaleyACSdF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sign",
+            "printedName": "sign(strategy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SignDisplayStrategy",
+                "printedName": "Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV4sign8strategyAcA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV4sign8strategyAcA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -206779,6 +207913,34 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "format",
+                "printedName": "format(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedString",
+                    "printedName": "Foundation.AttributedString",
+                    "usr": "s:10Foundation16AttributedStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV6formatyAA0F6StringVSdF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV10AttributedV6formatyAA0F6StringVSdF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Constructor",
                 "name": "init",
                 "printedName": "init(from:)",
@@ -206806,6 +207968,34 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "init_kind": "Designated"
+              },
+              {
+                "kind": "Function",
+                "name": "locale",
+                "printedName": "locale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV6localeyAeA6LocaleVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV10AttributedV6localeyAeA6LocaleVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -206968,6 +208158,118 @@
               },
               {
                 "kind": "Var",
+                "name": "attributed",
+                "printedName": "attributed",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV10attributedAC10AttributedVvp",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV10attributedAC10AttributedVvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Attributed",
+                        "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                        "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV10attributedAC10AttributedVvg",
+                    "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV10attributedAC10AttributedVvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "consuming",
+                "printedName": "consuming(_:startingAt:in:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(upperBound: Swift.String.Index, output: Swift.Double)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(upperBound: Swift.String.Index, output: Swift.Double)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Swift.String.Index",
+                            "usr": "s:SS5IndexV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Double",
+                            "printedName": "Swift.Double",
+                            "usr": "s:Sd"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.String.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Swift.String.Index",
+                        "usr": "s:SS5IndexV"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AJSnyAJGtKF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AJSnyAJGtKF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
                 "name": "currencyCode",
                 "printedName": "currencyCode",
                 "children": [
@@ -207010,6 +208312,34 @@
               },
               {
                 "kind": "Function",
+                "name": "decimalSeparator",
+                "printedName": "decimalSeparator(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DecimalSeparatorDisplayStrategy",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO31DecimalSeparatorDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -207034,6 +208364,62 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "format",
+                "printedName": "format(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV6formatySSSdF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV6formatySSSdF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "grouping",
+                "printedName": "grouping(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Grouping",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Grouping",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8GroupingV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -207140,6 +208526,216 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "locale",
+                "printedName": "locale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV6localeyAeA6LocaleVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV6localeyAeA6LocaleVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "notation",
+                "printedName": "notation(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Notation",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Notation",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8NotationV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8notationyAeA06NumberdE13ConfigurationO8NotationVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV8notationyAeA06NumberdE13ConfigurationO8NotationVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "precision",
+                "printedName": "precision(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Precision",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Precision",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "presentation",
+                "printedName": "presentation(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Presentation",
+                    "printedName": "Foundation.CurrencyFormatStyleConfiguration.Presentation",
+                    "usr": "s:10Foundation32CurrencyFormatStyleConfigurationO12PresentationV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV12presentationyAeA0fdE13ConfigurationO12PresentationVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV12presentationyAeA0fdE13ConfigurationO12PresentationVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "rounded",
+                "printedName": "rounded(rule:increment:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointRoundingRule",
+                    "printedName": "Swift.FloatingPointRoundingRule",
+                    "usr": "s:s25FloatingPointRoundingRuleO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV7rounded4rule9incrementAEs0bC12RoundingRuleO_SdSgtF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV7rounded4rule9incrementAEs0bC12RoundingRuleO_SdSgtF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "scale",
+                "printedName": "scale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV5scaleyAESdF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV5scaleyAESdF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "sign",
+                "printedName": "sign(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SignDisplayStrategy",
+                    "printedName": "Foundation.CurrencyFormatStyleConfiguration.SignDisplayStrategy",
+                    "usr": "s:10Foundation32CurrencyFormatStyleConfigurationO19SignDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV4sign8strategyAeA0fdE13ConfigurationO19SignDisplayStrategyV_tF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV4sign8strategyAeA0fdE13ConfigurationO19SignDisplayStrategyV_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -207301,6 +208897,146 @@
                 ]
               },
               {
+                "kind": "Var",
+                "name": "attributed",
+                "printedName": "attributed",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV10attributedAC10AttributedVvp",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV10attributedAC10AttributedVvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Attributed",
+                        "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                        "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV10attributedAC10AttributedVvg",
+                    "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV10attributedAC10AttributedVvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "consuming",
+                "printedName": "consuming(_:startingAt:in:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(upperBound: Swift.String.Index, output: Swift.Double)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(upperBound: Swift.String.Index, output: Swift.Double)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Swift.String.Index",
+                            "usr": "s:SS5IndexV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Double",
+                            "printedName": "Swift.Double",
+                            "usr": "s:Sd"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.String.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Swift.String.Index",
+                        "usr": "s:SS5IndexV"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AJSnyAJGtKF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AJSnyAJGtKF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "decimalSeparator",
+                "printedName": "decimalSeparator(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DecimalSeparatorDisplayStrategy",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO31DecimalSeparatorDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
@@ -207326,6 +209062,62 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "format",
+                "printedName": "format(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV6formatySSSdF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV6formatySSSdF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "grouping",
+                "printedName": "grouping(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Grouping",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Grouping",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8GroupingV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -207429,6 +209221,34 @@
               },
               {
                 "kind": "Function",
+                "name": "locale",
+                "printedName": "locale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV6localeyAeA6LocaleVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV6localeyAeA6LocaleVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "localizedDoublePercentage",
                 "printedName": "localizedDoublePercentage(locale:)",
                 "children": [
@@ -207450,6 +209270,34 @@
                 "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV25localizedDoublePercentage6localeAeA6LocaleV_tFZ",
                 "moduleName": "Foundation",
                 "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "notation",
+                "printedName": "notation(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Notation",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Notation",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO8NotationV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV8notationyAeA06NumberdE13ConfigurationO8NotationVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV8notationyAeA06NumberdE13ConfigurationO8NotationVF",
+                "moduleName": "Foundation",
                 "declAttributes": [
                   "AccessControl"
                 ],
@@ -207499,6 +209347,132 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "precision",
+                "printedName": "precision(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Precision",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Precision",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "rounded",
+                "printedName": "rounded(rule:increment:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointRoundingRule",
+                    "printedName": "Swift.FloatingPointRoundingRule",
+                    "usr": "s:s25FloatingPointRoundingRuleO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV7rounded4rule9incrementAEs0bC12RoundingRuleO_SdSgtF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV7rounded4rule9incrementAEs0bC12RoundingRuleO_SdSgtF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "scale",
+                "printedName": "scale(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV5scaleyAESdF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV5scaleyAESdF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "sign",
+                "printedName": "sign(strategy:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SignDisplayStrategy",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV4sign8strategyAeA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV4sign8strategyAeA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -207553,6 +209527,146 @@
                 "mangledName": "$sSH"
               }
             ]
+          },
+          {
+            "kind": "Var",
+            "name": "attributed",
+            "printedName": "attributed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Attributed",
+                "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV10attributedAC10AttributedVvp",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV10attributedAC10AttributedVvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV10attributedAC10AttributedVvg",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV10attributedAC10AttributedVvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "consuming",
+            "printedName": "consuming(_:startingAt:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(upperBound: Swift.String.Index, output: Swift.Double)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(upperBound: Swift.String.Index, output: Swift.Double)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Swift.String.Index",
+                        "usr": "s:SS5IndexV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Index",
+                "printedName": "Swift.String.Index",
+                "usr": "s:SS5IndexV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Range",
+                "printedName": "Swift.Range<Swift.String.Index>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  }
+                ],
+                "usr": "s:Sn"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AHSnyAHGtKF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AHSnyAHGtKF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "decimalSeparator",
+            "printedName": "decimalSeparator(strategy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DecimalSeparatorDisplayStrategy",
+                "printedName": "Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO31DecimalSeparatorDisplayStrategyV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV16decimalSeparator8strategyAcA06NumberdE13ConfigurationO07DecimalG15DisplayStrategyV_tF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV16decimalSeparator8strategyAcA06NumberdE13ConfigurationO07DecimalG15DisplayStrategyV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Constructor",
@@ -207612,6 +209726,34 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Function",
+            "name": "notation",
+            "printedName": "notation(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Notation",
+                "printedName": "Foundation.NumberFormatStyleConfiguration.Notation",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO8NotationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV8notationyAcA06NumberdE13ConfigurationO8NotationVF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV8notationyAcA06NumberdE13ConfigurationO8NotationVF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Var",
             "name": "number",
             "printedName": "number",
@@ -207654,6 +209796,104 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "rounded",
+            "printedName": "rounded(rule:increment:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointRoundingRule",
+                "printedName": "Swift.FloatingPointRoundingRule",
+                "usr": "s:s25FloatingPointRoundingRuleO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV7rounded4rule9incrementACs0bC12RoundingRuleO_SdSgtF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV7rounded4rule9incrementACs0bC12RoundingRuleO_SdSgtF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "scale",
+            "printedName": "scale(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV5scaleyACSdF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV5scaleyACSdF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sign",
+            "printedName": "sign(strategy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SignDisplayStrategy",
+                "printedName": "Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV4sign8strategyAcA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV4sign8strategyAcA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",

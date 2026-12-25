@@ -3856,3 +3856,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 87.1%（14,252/16,367，apple-only 2,115，ours-only 2,003，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.9%；host 82/82；
   ABI 基线 43,606 符号；全部门禁 PASS。
+
+## P27.7u — FormatStyle 家族 Value 具体化 + Configuration 路径归一（Foundation 87.5%）
+
+- `FoundationSurfaceP28.swift`：`IntegerFormatStyle*` 家族成员中的 `Value` 解析为 `Int64`，
+  `FloatingPointFormatStyle*` 解析为 `Double`；`IntegerFormatStyle.Configuration.*` /
+  `FloatingPointFormatStyle.Configuration.*` 归一化为 `NumberFormatStyleConfiguration.*`
+  （货币子类归一到 `CurrencyFormatStyleConfiguration`）；补回
+  `decimalSeparator(strategy:)`/`notation(_:)`/`precision(_:)`/`rounded(rule:increment:)`/
+  `scale(_:)`/`sign(strategy:)`/`attributed`/`consuming(_:startingAt:in:)` 等约 60 个成员；
+  跳过依赖尚未建模的 `*ParseStrategy<...>` 具体策略类型的 `parseStrategy` 属性。
+- `conformance.py`：`IntegerFormatStyle`/`FloatingPointFormatStyle` 家族返回类型中的泛型参数归一化，
+  `output: Value` 按家族归一化为 `Double`/`Int64`（修复 5 个旧 drift，drifts 117 → 112）。
+- Conformance：**Foundation 87.5%（14,317/16,367，apple-only 2,050，ours-only 2,003，drifts 112，
+  `baseline-drifts=1729 new=0 fixed=1359`）**；TOTAL coverage 90.9%；host 82/82；
+  ABI 基线 43,671 符号；全部门禁 PASS。

@@ -8807,31 +8807,63 @@ public extension FileWrapper.WritingOptions {
 }
 
 public extension FloatingPointFormatStyle {
+    public var attributed: FloatingPointFormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Double)? { fatalError() }
+    public func decimalSeparator(strategy: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> FloatingPointFormatStyle { fatalError() }
     public init(locale: Locale) { fatalError() }
     public static func localizedDouble(locale: Locale) -> Self { fatalError() }
+    public func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> FloatingPointFormatStyle { fatalError() }
     public static var number: FloatingPointFormatStyle { fatalError() }
+    public func rounded(rule: NumberFormatStyleConfiguration.RoundingRule, increment: Double?) -> FloatingPointFormatStyle { fatalError() }
+    public func scale(_ multiplicand: Double) -> FloatingPointFormatStyle { fatalError() }
+    public func sign(strategy: NumberFormatStyleConfiguration.SignDisplayStrategy) -> FloatingPointFormatStyle { fatalError() }
 }
 
 public extension FloatingPointFormatStyle.Attributed {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Double) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Attributed { fatalError() }
 }
 
 public extension FloatingPointFormatStyle.Currency {
+    public var attributed: FloatingPointFormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Double)? { fatalError() }
     public var currencyCode: String { fatalError() }
+    public func decimalSeparator(strategy: CurrencyFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> FloatingPointFormatStyle.Currency { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Double) -> String { fatalError() }
+    public func grouping(_ group: CurrencyFormatStyleConfiguration.Grouping) -> FloatingPointFormatStyle.Currency { fatalError() }
     public init(code: String, locale: Locale) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public func notation(_ notation: CurrencyFormatStyleConfiguration.Notation) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public func precision(_ p: CurrencyFormatStyleConfiguration.Precision) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public func presentation(_ p: CurrencyFormatStyleConfiguration.Presentation) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public func rounded(rule: CurrencyFormatStyleConfiguration.RoundingRule, increment: Double?) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public func scale(_ multiplicand: Double) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public func sign(strategy: CurrencyFormatStyleConfiguration.SignDisplayStrategy) -> FloatingPointFormatStyle.Currency { fatalError() }
 }
 
 public extension FloatingPointFormatStyle.Percent {
+    public var attributed: FloatingPointFormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Double)? { fatalError() }
+    public func decimalSeparator(strategy: FloatingPointFormatStyle.Percent.Configuration.DecimalSeparatorDisplayStrategy) -> FloatingPointFormatStyle.Percent { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Double) -> String { fatalError() }
+    public func grouping(_ group: FloatingPointFormatStyle.Percent.Configuration.Grouping) -> FloatingPointFormatStyle.Percent { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Percent { fatalError() }
     public static func localizedDoublePercentage(locale: Locale) -> Self { fatalError() }
+    public func notation(_ notation: FloatingPointFormatStyle.Percent.Configuration.Notation) -> FloatingPointFormatStyle.Percent { fatalError() }
     public static var percent: FloatingPointFormatStyle.Percent { fatalError() }
+    public func precision(_ p: FloatingPointFormatStyle.Percent.Configuration.Precision) -> FloatingPointFormatStyle.Percent { fatalError() }
+    public func rounded(rule: FloatingPointFormatStyle.Percent.Configuration.RoundingRule, increment: Double?) -> FloatingPointFormatStyle.Percent { fatalError() }
+    public func scale(_ multiplicand: Double) -> FloatingPointFormatStyle.Percent { fatalError() }
+    public func sign(strategy: FloatingPointFormatStyle.Percent.Configuration.SignDisplayStrategy) -> FloatingPointFormatStyle.Percent { fatalError() }
 }
 
 public extension FloatingPointParseStrategy {
@@ -9001,32 +9033,65 @@ public extension InputStream {
 }
 
 public extension IntegerFormatStyle {
+    public var attributed: IntegerFormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Int64)? { fatalError() }
+    public func decimalSeparator(strategy: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> IntegerFormatStyle { fatalError() }
     public init(locale: Locale) { fatalError() }
     public static func localizedInteger(locale: Locale) -> Self { fatalError() }
+    public func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> IntegerFormatStyle { fatalError() }
     public static var number: IntegerFormatStyle { fatalError() }
+    public func precision(_ p: NumberFormatStyleConfiguration.Precision) -> IntegerFormatStyle { fatalError() }
+    public func rounded(rule: NumberFormatStyleConfiguration.RoundingRule, increment: Int?) -> IntegerFormatStyle { fatalError() }
+    public func scale(_ multiplicand: Double) -> IntegerFormatStyle { fatalError() }
+    public func sign(strategy: NumberFormatStyleConfiguration.SignDisplayStrategy) -> IntegerFormatStyle { fatalError() }
 }
 
 public extension IntegerFormatStyle.Attributed {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Int64) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public func locale(_ locale: Locale) -> IntegerFormatStyle.Attributed { fatalError() }
 }
 
 public extension IntegerFormatStyle.Currency {
+    public var attributed: IntegerFormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Int64)? { fatalError() }
     public var currencyCode: String { fatalError() }
+    public func decimalSeparator(strategy: CurrencyFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> IntegerFormatStyle.Currency { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Int64) -> String { fatalError() }
+    public func grouping(_ group: CurrencyFormatStyleConfiguration.Grouping) -> IntegerFormatStyle.Currency { fatalError() }
     public init(code: String, locale: Locale) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> IntegerFormatStyle.Currency { fatalError() }
     public static func localizedIntegerCurrency(code: Locale.Currency, locale: Locale) -> Self { fatalError() }
+    public func notation(_ notation: CurrencyFormatStyleConfiguration.Notation) -> IntegerFormatStyle.Currency { fatalError() }
+    public func precision(_ p: CurrencyFormatStyleConfiguration.Precision) -> IntegerFormatStyle.Currency { fatalError() }
+    public func presentation(_ p: CurrencyFormatStyleConfiguration.Presentation) -> IntegerFormatStyle.Currency { fatalError() }
+    public func rounded(rule: CurrencyFormatStyleConfiguration.RoundingRule, increment: Int?) -> IntegerFormatStyle.Currency { fatalError() }
+    public func scale(_ multiplicand: Double) -> IntegerFormatStyle.Currency { fatalError() }
+    public func sign(strategy: CurrencyFormatStyleConfiguration.SignDisplayStrategy) -> IntegerFormatStyle.Currency { fatalError() }
 }
 
 public extension IntegerFormatStyle.Percent {
+    public var attributed: IntegerFormatStyle.Attributed { get { fatalError() } }
+    public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Int64)? { fatalError() }
+    public func decimalSeparator(strategy: IntegerFormatStyle.Percent.Configuration.DecimalSeparatorDisplayStrategy) -> IntegerFormatStyle.Percent { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Int64) -> String { fatalError() }
+    public func grouping(_ group: IntegerFormatStyle.Percent.Configuration.Grouping) -> IntegerFormatStyle.Percent { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> IntegerFormatStyle.Percent { fatalError() }
     public static func localizedIntegerPercentage(locale: Locale) -> Self { fatalError() }
+    public func notation(_ notation: IntegerFormatStyle.Percent.Configuration.Notation) -> IntegerFormatStyle.Percent { fatalError() }
     public static var percent: IntegerFormatStyle.Percent { fatalError() }
+    public func precision(_ p: IntegerFormatStyle.Percent.Configuration.Precision) -> IntegerFormatStyle.Percent { fatalError() }
+    public func rounded(rule: IntegerFormatStyle.Percent.Configuration.RoundingRule, increment: Int?) -> IntegerFormatStyle.Percent { fatalError() }
+    public func scale(_ multiplicand: Double) -> IntegerFormatStyle.Percent { fatalError() }
+    public func sign(strategy: IntegerFormatStyle.Percent.Configuration.SignDisplayStrategy) -> IntegerFormatStyle.Percent { fatalError() }
 }
 
 public extension IntegerParseStrategy {

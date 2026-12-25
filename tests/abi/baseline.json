@@ -217916,6 +217916,35 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV6formatyAA0E6StringVs5Int64VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Int64) -> AttributedString",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "format(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV6localeyAeA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> IntegerFormatStyle.Attributed",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "locale(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV10attributedAC10AttributedVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: IntegerFormatStyle.Attributed { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "attributed"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV11signDisplaySbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -217934,6 +217963,15 @@
     "Configuration"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV16decimalSeparator8strategyAcA06NumbercD13ConfigurationO07DecimalF15DisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decimalSeparator(strategy: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "decimalSeparator(strategy:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV16localeIdentifierSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -217950,6 +217988,24 @@
    "title": [
     "IntegerFormatStyle",
     "groupingSeparator"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV4sign8strategyAcA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sign(strategy: NumberFormatStyleConfiguration.SignDisplayStrategy) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV5scaleyACSdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scale(_ multiplicand: Double) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "scale(_:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV6formatySSs5Int64VF": {
@@ -218007,6 +218063,16 @@
     "localizedIntegerPercentage(locale:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV7PercentV10attributedAC10AttributedVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: IntegerFormatStyle.Attributed { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "attributed"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV7PercentV13Configurationa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -218015,6 +218081,16 @@
     "IntegerFormatStyle",
     "Percent",
     "Configuration"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decimalSeparator(strategy: IntegerFormatStyle.Percent.Configuration.DecimalSeparatorDisplayStrategy) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "decimalSeparator(strategy:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV2eeoiySbAE_AEtFZ": {
@@ -218047,6 +218123,26 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV7PercentV4sign8strategyAeA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sign(strategy: IntegerFormatStyle.Percent.Configuration.SignDisplayStrategy) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV5scaleyAESdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scale(_ multiplicand: Double) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "scale(_:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV7PercentV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -218055,6 +218151,16 @@
     "IntegerFormatStyle",
     "Percent",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV6formatySSs5Int64VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Int64) -> String",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "format(_:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV6localeAA6LocaleVvp": {
@@ -218077,6 +218183,16 @@
     "init(locale:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV7PercentV6localeyAeA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "locale(_:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV7PercentV7percentAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -218085,6 +218201,65 @@
     "IntegerFormatStyle",
     "Percent",
     "percent"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV7rounded4rule9incrementAEs25FloatingPointRoundingRuleO_SiSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rounded(rule: IntegerFormatStyle.Percent.Configuration.RoundingRule, increment: Int?) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "rounded(rule:increment:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func grouping(_ group: IntegerFormatStyle.Percent.Configuration.Grouping) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "grouping(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV8notationyAeA06NumbercD13ConfigurationO8NotationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func notation(_ notation: IntegerFormatStyle.Percent.Configuration.Notation) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "notation(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AJSnyAJGtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Int64)?",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func precision(_ p: IntegerFormatStyle.Percent.Configuration.Precision) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "precision(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7rounded4rule9incrementACs25FloatingPointRoundingRuleO_SiSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rounded(rule: NumberFormatStyleConfiguration.RoundingRule, increment: Int?) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "rounded(rule:increment:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV": {
@@ -218106,6 +218281,16 @@
     "localizedIntegerCurrency(code:locale:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV10attributedAC10AttributedVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: IntegerFormatStyle.Attributed { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "attributed"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV12currencyCodeSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -218116,6 +218301,16 @@
     "currencyCode"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV12presentationyAeA0ecD13ConfigurationO12PresentationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func presentation(_ p: CurrencyFormatStyleConfiguration.Presentation) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "presentation(_:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV13Configurationa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -218124,6 +218319,16 @@
     "IntegerFormatStyle",
     "Currency",
     "Configuration"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decimalSeparator(strategy: CurrencyFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "decimalSeparator(strategy:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV2eeoiySbAE_AEtFZ": {
@@ -218166,6 +218371,26 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV4sign8strategyAeA0ecD13ConfigurationO19SignDisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sign(strategy: CurrencyFormatStyleConfiguration.SignDisplayStrategy) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV5scaleyAESdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scale(_ multiplicand: Double) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "scale(_:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -218176,6 +218401,16 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV6formatySSs5Int64VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Int64) -> String",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "format(_:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV6localeAA6LocaleVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -218184,6 +218419,66 @@
     "IntegerFormatStyle",
     "Currency",
     "locale"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV6localeyAeA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "locale(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV7rounded4rule9incrementAEs25FloatingPointRoundingRuleO_SiSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rounded(rule: CurrencyFormatStyleConfiguration.RoundingRule, increment: Int?) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "rounded(rule:increment:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func grouping(_ group: CurrencyFormatStyleConfiguration.Grouping) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "grouping(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV8notationyAeA06NumbercD13ConfigurationO8NotationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func notation(_ notation: CurrencyFormatStyleConfiguration.Notation) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "notation(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AJSnyAJGtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Int64)?",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func precision(_ p: CurrencyFormatStyleConfiguration.Precision) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "precision(_:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8groupingSbvp": {
@@ -218202,6 +218497,33 @@
    "title": [
     "IntegerFormatStyle",
     "grouping(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8notationyAcA06NumbercD13ConfigurationO8NotationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "notation(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV9consuming_10startingAt2inSS5IndexV10upperBound_s5Int64V6outputtSgSS_AHSnyAHGtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Int64)?",
+   "title": [
+    "IntegerFormatStyle",
+    "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV9precisionyAcA06NumbercD13ConfigurationO9PrecisionVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func precision(_ p: NumberFormatStyleConfiguration.Precision) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "precision(_:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleVACycfc": {
@@ -238091,6 +238413,35 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV6formatyAA0F6StringVSdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Double) -> AttributedString",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "format(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV6localeyAeA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> FloatingPointFormatStyle.Attributed",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "locale(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV10attributedAC10AttributedVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: FloatingPointFormatStyle.Attributed { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "attributed"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238152,6 +238503,15 @@
     "localizedDouble(locale:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV16decimalSeparator8strategyAcA06NumberdE13ConfigurationO07DecimalG15DisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decimalSeparator(strategy: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> FloatingPointFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "decimalSeparator(strategy:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV16localeIdentifierSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238186,6 +238546,24 @@
    "title": [
     "FloatingPointFormatStyle",
     "minFractionDigits"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV4sign8strategyAcA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sign(strategy: NumberFormatStyleConfiguration.SignDisplayStrategy) -> FloatingPointFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV5scaleyACSdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scale(_ multiplicand: Double) -> FloatingPointFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "scale(_:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV6formatySSSdF": {
@@ -238233,6 +238611,16 @@
     "Percent"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV10attributedAC10AttributedVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: FloatingPointFormatStyle.Attributed { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "attributed"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV13Configurationa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -238241,6 +238629,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "Configuration"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decimalSeparator(strategy: FloatingPointFormatStyle.Percent.Configuration.DecimalSeparatorDisplayStrategy) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "decimalSeparator(strategy:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV25localizedDoublePercentage6localeAeA6LocaleV_tFZ": {
@@ -238283,6 +238681,26 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV4sign8strategyAeA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sign(strategy: FloatingPointFormatStyle.Percent.Configuration.SignDisplayStrategy) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV5scaleyAESdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scale(_ multiplicand: Double) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "scale(_:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -238291,6 +238709,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV6formatySSSdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Double) -> String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "format(_:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV6localeAA6LocaleVvp": {
@@ -238313,6 +238741,16 @@
     "init(locale:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV6localeyAeA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "locale(_:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV7percentAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -238323,6 +238761,65 @@
     "percent"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV7rounded4rule9incrementAEs0bC12RoundingRuleO_SdSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rounded(rule: FloatingPointFormatStyle.Percent.Configuration.RoundingRule, increment: Double?) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "rounded(rule:increment:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func grouping(_ group: FloatingPointFormatStyle.Percent.Configuration.Grouping) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "grouping(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV8notationyAeA06NumberdE13ConfigurationO8NotationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func notation(_ notation: FloatingPointFormatStyle.Percent.Configuration.Notation) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "notation(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AJSnyAJGtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Double)?",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func precision(_ p: FloatingPointFormatStyle.Percent.Configuration.Precision) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "precision(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7rounded4rule9incrementACs0bC12RoundingRuleO_SdSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rounded(rule: NumberFormatStyleConfiguration.RoundingRule, increment: Double?) -> FloatingPointFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "rounded(rule:increment:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238330,6 +238827,16 @@
    "title": [
     "FloatingPointFormatStyle",
     "Currency"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV10attributedAC10AttributedVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: FloatingPointFormatStyle.Attributed { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "attributed"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV12currencyCodeSSvp": {
@@ -238342,6 +238849,16 @@
     "currencyCode"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV12presentationyAeA0fdE13ConfigurationO12PresentationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func presentation(_ p: CurrencyFormatStyleConfiguration.Presentation) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "presentation(_:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV13Configurationa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -238350,6 +238867,16 @@
     "FloatingPointFormatStyle",
     "Currency",
     "Configuration"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decimalSeparator(strategy: CurrencyFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "decimalSeparator(strategy:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV2eeoiySbAE_AEtFZ": {
@@ -238392,6 +238919,26 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV4sign8strategyAeA0fdE13ConfigurationO19SignDisplayStrategyV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sign(strategy: CurrencyFormatStyleConfiguration.SignDisplayStrategy) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV5scaleyAESdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func scale(_ multiplicand: Double) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "scale(_:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -238402,6 +238949,16 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV6formatySSSdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Double) -> String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "format(_:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV6localeAA6LocaleVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238410,6 +238967,66 @@
     "FloatingPointFormatStyle",
     "Currency",
     "locale"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV6localeyAeA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "locale(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV7rounded4rule9incrementAEs0bC12RoundingRuleO_SdSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rounded(rule: CurrencyFormatStyleConfiguration.RoundingRule, increment: Double?) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "rounded(rule:increment:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func grouping(_ group: CurrencyFormatStyleConfiguration.Grouping) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "grouping(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8notationyAeA06NumberdE13ConfigurationO8NotationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func notation(_ notation: CurrencyFormatStyleConfiguration.Notation) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "notation(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AJSnyAJGtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Double)?",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func precision(_ p: CurrencyFormatStyleConfiguration.Precision) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "precision(_:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8groupingSbvp": {
@@ -238428,6 +239045,24 @@
    "title": [
     "FloatingPointFormatStyle",
     "grouping(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8notationyAcA06NumberdE13ConfigurationO8NotationVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> FloatingPointFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "notation(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV9consuming_10startingAt2inSS5IndexV10upperBound_Sd6outputtSgSS_AHSnyAHGtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Double)?",
+   "title": [
+    "FloatingPointFormatStyle",
+    "consuming(_:startingAt:in:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV9precisionyA2C13ConfigurationV9PrecisionVF": {
