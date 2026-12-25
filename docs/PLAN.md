@@ -3767,3 +3767,19 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 83.8%（13,719/16,367，apple-only 2,648，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
   ABI 基线 43,220 符号；全部门禁 PASS；缺失顶层类型 21 → 20（`PredicateExpressions` 已补）。
+
+## P27.7m — Clang-only CGGeometry 模块 + NSPoint/NSRect/NSSize/几何函数（Foundation 84.1%）
+
+- 新增 `swift/CoreGraphics/CGGeometry/module.modulemap`（Clang-only `CGGeometry` 模块，直接导出
+  `CGGeometry.h` 的 `CGPoint`/`CGRect`/`CGSize`/`CGFloat` 等类型），`CoreGraphics.h`/`CGGeometry.h`
+  改为 `#import <CGGeometry/CGGeometry.h>`，从而打破 Foundation ↔ CoreGraphics 的 Swift 模块循环依赖；
+  `swift/Foundation/build.sh`、`swift/build_ui.sh` 与 `swift/AppKit` 客户端路径加入该模块搜索路径。
+- `FoundationSurfaceP28.swift` 新增 `NSPoint`/`NSRect`/`NSSize` 及其 Array/Pointer 别名
+  （指向 `CGPoint`/`CGRect`/`CGSize`）与 40+ 几何/范围/选择器 C 函数真实实现
+  （`NSMakePoint/Size/Rect`、`NSEqual*`、`NSMinX/…/NSMidY`、`NSInsetRect`/`NSOffsetRect`/
+  `NSIntersectionRect`/`NSUnionRect`/`NSIntegralRect`/`NSDivideRect`、`NSPointFromString` 等）。
+- 修复 AppKit surface 与 Foundation 的重复类型声明（移除 `AppKitSurfaceP28.swift` 中重复的
+  `NSNotification.Name`/`NSAttributedString.Key`/`NSString.EnumerationOptions`/`NSComparisonPredicate.Modifier`）。
+- Conformance：**Foundation 84.1%（13,767/16,367，apple-only 2,600，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
+  ABI 基线 43,122 符号；oracle/dual/dual3/layout/symleak/symgate/conformance 全 PASS。

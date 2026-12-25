@@ -25,7 +25,6 @@ public protocol NSCopying {}
 public protocol NSMutableCopying {}
 public struct NSZone { public init() {} }
 public typealias Notification = NSNotification
-public extension NSNotification { struct Name: RawRepresentable, Hashable, ExpressibleByStringLiteral { public var rawValue: String; public init(rawValue: String) { self.rawValue = rawValue }; public init(_ rawValue: String) { self.rawValue = rawValue }; public init(stringLiteral value: String) { self.rawValue = value } } }
 public typealias CGGlyph = UInt16
 public typealias ObjCBool = Bool
 public class INIntent: NSObject { public override init() { super.init() } }
@@ -61,7 +60,6 @@ public protocol NSFetchRequestResult {}
 public class NSManagedObjectModel: NSObject { public override init() { super.init() } }
 public class NSEntityDescription: NSObject { public override init() { super.init() } }
 public typealias NSAttributeType = UInt
-public extension NSComparisonPredicate { enum Modifier: Int { case direct = 0; case any = 1; case all = 2 } }
 public typealias NSLineSweepDirection = UInt
 public typealias NSLineMovementDirection = UInt
 public struct CharacterSet: Equatable { public init() {} }
@@ -72,11 +70,9 @@ public typealias NSGlyphInscription = UInt32
 public typealias NSTextCheckingTypes = UInt64
 public class UndoManager: NSObject { public override init() { super.init() } }
 public class NSOrthography: NSObject {}
-public extension NSString { struct EnumerationOptions: OptionSet { public let rawValue: UInt; public init(rawValue: UInt) { self.rawValue = rawValue } } }
 public protocol NSTextCheckingResult {}
 public class NSTextCheckingResult2: NSObject {}
 public struct NSRectEdge: RawRepresentable, Hashable { public var rawValue: UInt; public init(rawValue: UInt) { self.rawValue = rawValue }; public init(_ rawValue: UInt) { self.rawValue = rawValue } }
-public extension NSAttributedString { struct Key: RawRepresentable, Hashable { public var rawValue: String; public init(rawValue: String) { self.rawValue = rawValue }; public init(_ rawValue: String) { self.rawValue = rawValue } } }
 public class OperationQueue: NSObject { public override init() { super.init() } }
 public class Operation: NSObject { public override init() { super.init() } }
 public struct NSRangePointer { public init() {} }

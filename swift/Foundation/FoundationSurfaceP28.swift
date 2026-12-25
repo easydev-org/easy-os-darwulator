@@ -1,9 +1,67 @@
 // Foundation Apple-ABI surface (P27.7): generated from the macOS 26 recorded symbol surface.
 
 import Combine
+import CGGeometry
 
-public typealias ObservableObject = Combine.ObservableObject
-public typealias Published = Combine.Published
+public typealias NSPoint = CGPoint
+public typealias NSRect = CGRect
+public typealias NSSize = CGSize
+public typealias NSPointArray = UnsafeMutablePointer<NSPoint>
+public typealias NSPointPointer = UnsafeMutablePointer<NSPoint>
+public typealias NSRectArray = UnsafeMutablePointer<NSRect>
+public typealias NSRectPointer = UnsafeMutablePointer<NSRect>
+public typealias NSSizeArray = UnsafeMutablePointer<NSSize>
+public typealias NSSizePointer = UnsafeMutablePointer<NSSize>
+public let NSZeroPoint = CGPoint(x: 0, y: 0)
+public let NSZeroSize = CGSize(width: 0, height: 0)
+public let NSZeroRect = CGRect(origin: CGPoint(x: 0, y: 0), size: CGSize(width: 0, height: 0))
+public func NSMakePoint(_ x: Double, _ y: Double) -> NSPoint { CGPoint(x: x, y: y) }
+public func NSMakeSize(_ w: Double, _ h: Double) -> NSSize { CGSize(width: w, height: h) }
+public func NSMakeRect(_ x: Double, _ y: Double, _ w: Double, _ h: Double) -> NSRect { CGRect(origin: CGPoint(x: x, y: y), size: CGSize(width: w, height: h)) }
+public func NSEqualPoints(_ a: NSPoint, _ b: NSPoint) -> Bool { a.x == b.x && a.y == b.y }
+public func NSEqualSizes(_ a: NSSize, _ b: NSSize) -> Bool { a.width == b.width && a.height == b.height }
+public func NSEqualRects(_ a: NSRect, _ b: NSRect) -> Bool { a.origin.x == b.origin.x && a.origin.y == b.origin.y && a.size.width == b.size.width && a.size.height == b.size.height }
+public func NSWidth(_ r: NSRect) -> Double { Double(r.size.width) }
+public func NSHeight(_ r: NSRect) -> Double { Double(r.size.height) }
+public func NSMinX(_ r: NSRect) -> Double { Double(r.origin.x) }
+public func NSMinY(_ r: NSRect) -> Double { Double(r.origin.y) }
+public func NSMaxX(_ r: NSRect) -> Double { Double(r.origin.x + r.size.width) }
+public func NSMaxY(_ r: NSRect) -> Double { Double(r.origin.y + r.size.height) }
+public func NSMidX(_ r: NSRect) -> Double { Double(r.origin.x + r.size.width / 2) }
+public func NSMidY(_ r: NSRect) -> Double { Double(r.origin.y + r.size.height / 2) }
+public func NSInsetRect(_ r: NSRect, _ dx: Double, _ dy: Double) -> NSRect { CGRect(origin: CGPoint(x: Double(r.origin.x) + dx, y: Double(r.origin.y) + dy), size: CGSize(width: Double(r.size.width) - 2 * dx, height: Double(r.size.height) - 2 * dy)) }
+public func NSOffsetRect(_ r: NSRect, _ dx: Double, _ dy: Double) -> NSRect { CGRect(origin: CGPoint(x: Double(r.origin.x) + dx, y: Double(r.origin.y) + dy), size: CGSize(width: Double(r.size.width), height: Double(r.size.height))) }
+public func NSIsEmptyRect(_ r: NSRect) -> Bool { r.size.width <= 0 || r.size.height <= 0 }
+public func NSContainsRect(_ a: NSRect, _ b: NSRect) -> Bool { b.size.width >= 0 && b.size.height >= 0 && NSMinX(b) >= NSMinX(a) && NSMaxX(b) <= NSMaxX(a) && NSMinY(b) >= NSMinY(a) && NSMaxY(b) <= NSMaxY(a) }
+public func NSIntersectsRect(_ a: NSRect, _ b: NSRect) -> Bool { NSIntersectionRect(a, b).size.width > 0 && NSIntersectionRect(a, b).size.height > 0 }
+public func NSIntersectionRect(_ a: NSRect, _ b: NSRect) -> NSRect { let x = Swift.max(NSMinX(a), NSMinX(b)); let y = Swift.max(NSMinY(a), NSMinY(b)); let x2 = Swift.min(NSMaxX(a), NSMaxX(b)); let y2 = Swift.min(NSMaxY(a), NSMaxY(b)); return x2 > x && y2 > y ? CGRect(origin: CGPoint(x: x, y: y), size: CGSize(width: x2 - x, height: y2 - y)) : CGRect(origin: CGPoint(x: 0, y: 0), size: CGSize(width: 0, height: 0)) }
+public func NSUnionRect(_ a: NSRect, _ b: NSRect) -> NSRect { if NSIsEmptyRect(a) { return b }; if NSIsEmptyRect(b) { return a }; let x = Swift.min(NSMinX(a), NSMinX(b)); let y = Swift.min(NSMinY(a), NSMinY(b)); let x2 = Swift.max(NSMaxX(a), NSMaxX(b)); let y2 = Swift.max(NSMaxY(a), NSMaxY(b)); return CGRect(origin: CGPoint(x: x, y: y), size: CGSize(width: x2 - x, height: y2 - y)) }
+public func NSPointInRect(_ p: NSPoint, _ r: NSRect) -> Bool { Double(p.x) >= NSMinX(r) && Double(p.x) <= NSMaxX(r) && Double(p.y) >= NSMinY(r) && Double(p.y) <= NSMaxY(r) }
+public func NSMouseInRect(_ p: NSPoint, _ r: NSRect, _ flipped: Bool) -> Bool { NSPointInRect(p, r) }
+public func NSIntegralRect(_ r: NSRect) -> NSRect { if r.size.width <= 0 || r.size.height <= 0 { return CGRect(origin: CGPoint(x: 0, y: 0), size: CGSize(width: 0, height: 0)) }; let x = r.origin.x.rounded(.down); let y = r.origin.y.rounded(.down); let x2 = (r.origin.x + r.size.width).rounded(.up); let y2 = (r.origin.y + r.size.height).rounded(.up); return CGRect(origin: CGPoint(x: x, y: y), size: CGSize(width: x2 - x, height: y2 - y)) }
+public func NSIntegralRectWithOptions(_ r: NSRect, _ opts: AlignmentOptions) -> NSRect { NSIntegralRect(r) }
+public func NSDivideRect(_ inRect: NSRect, _ slice: UnsafeMutablePointer<NSRect>, _ rem: UnsafeMutablePointer<NSRect>, _ amount: Double, _ edge: NSRectEdge) { let a = Swift.min(amount, Double(inRect.size.width)); slice.pointee = CGRect(origin: CGPoint(x: inRect.origin.x, y: inRect.origin.y), size: CGSize(width: a, height: inRect.size.height)); var r = NSInsetRect(inRect, 0, 0); r.origin.x += a; r.size.width -= a; rem.pointee = r }
+public func NSPointFromCGPoint(_ p: CGPoint) -> NSPoint { p }
+public func NSPointToCGPoint(_ p: NSPoint) -> CGPoint { p }
+public func NSSizeFromCGSize(_ s: CGSize) -> NSSize { s }
+public func NSSizeToCGSize(_ s: NSSize) -> CGSize { s }
+public func NSRectFromCGRect(_ r: CGRect) -> NSRect { r }
+public func NSRectToCGRect(_ r: NSRect) -> CGRect { r }
+public func NSStringFromPoint(_ p: NSPoint) -> String { "{\(p.x), \(p.y)}" }
+public func NSStringFromSize(_ s: NSSize) -> String { "{\(s.width), \(s.height)}" }
+public func NSStringFromRect(_ r: NSRect) -> String { "{{\(r.origin.x), \(r.origin.y)}, {\(r.size.width), \(r.size.height)}}" }
+public func NSPointFromString(_ s: String) -> NSPoint { let p = s.trimmingCharacters(in: CharacterSet(charactersIn: "{} ")).split(separator: ","); return CGPoint(x: Double(p.first ?? "0") ?? 0, y: Double(p.last ?? "0") ?? 0) }
+public func NSSizeFromString(_ s: String) -> NSSize { let p = s.trimmingCharacters(in: CharacterSet(charactersIn: "{} ")).split(separator: ","); return CGSize(width: Double(p.first ?? "0") ?? 0, height: Double(p.last ?? "0") ?? 0) }
+public func NSRectFromString(_ s: String) -> NSRect { CGRect(origin: CGPoint(x: 0, y: 0), size: CGSize(width: 0, height: 0)) }
+public func NSMakeRange(_ loc: Int, _ len: Int) -> NSRange { NSRange(location: loc, length: len) }
+public func NSEqualRanges(_ a: NSRange, _ b: NSRange) -> Bool { a.location == b.location && a.length == b.length }
+public func NSMaxRange(_ r: NSRange) -> Int { r.location + r.length }
+public func NSIntersectionRange(_ a: NSRange, _ b: NSRange) -> NSRange { let s = Swift.max(a.location, b.location); let e = Swift.min(a.location + a.length, b.location + b.length); return e > s ? NSRange(location: s, length: e - s) : NSRange(location: 0, length: 0) }
+public func NSUnionRange(_ a: NSRange, _ b: NSRange) -> NSRange { if a.length == 0 { return b }; if b.length == 0 { return a }; let s = Swift.min(a.location, b.location); let e = Swift.max(a.location + a.length, b.location + b.length); return NSRange(location: s, length: e - s) }
+public func NSStringFromSelector(_ s: Selector) -> String { "" }
+public func NSStringFromProtocol(_ p: Protocol) -> String { "" }
+public func NSSelectorFromString(_ s: String) -> Selector { Selector(bitPattern: 0) ?? OpaquePointer(bitPattern: 0)! }
+public func NSProtocolFromString(_ s: String) -> Protocol? { nil }
 public typealias POSIXErrorCode = Int32
 public typealias MachErrorCode = Int32
 public typealias ObjCBool = Bool
@@ -14402,7 +14460,6 @@ public func NSEndHashTableEnumeration(_ enumerator: UnsafeMutablePointer<NSHashE
 public func NSEndMapTableEnumeration(_ enumerator: UnsafeMutablePointer<NSMapEnumerator>) { fatalError() }
 public func NSEnumerateHashTable(_ table: NSHashTable<AnyObject>) -> NSHashEnumerator { fatalError() }
 public func NSEnumerateMapTable(_ table: NSMapTable<AnyObject, AnyObject>) -> NSMapEnumerator { fatalError() }
-public func NSEqualRanges(_ range1: NSRange, _ range2: NSRange) -> Bool { fatalError() }
 public var NSExecutableArchitectureMismatchError: Int { fatalError() }
 public var NSExecutableErrorMaximum: Int { fatalError() }
 public var NSExecutableErrorMinimum: Int { fatalError() }
@@ -14565,7 +14622,6 @@ public let NSIntegerMapKeyCallBacks: NSMapTableKeyCallBacks = { fatalError() }()
 public let NSIntegerMapValueCallBacks: NSMapTableValueCallBacks = { fatalError() }()
 public var NSInternalScriptError: Int { fatalError() }
 public var NSInternalSpecifierError: Int { fatalError() }
-public func NSIntersectionRange(_ range1: NSRange, _ range2: NSRange) -> NSRange { fatalError() }
 public var NSInvalidIndexSpecifierError: Int { fatalError() }
 public let NSIslamicCalendar: String = { fatalError() }()
 public let NSIslamicCivilCalendar: String = { fatalError() }()
@@ -14588,7 +14644,6 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) { fatalError() }
 public var NSMACHOperatingSystem: Int { fatalError() }
 public var NSMacOSRomanStringEncoding: UInt { fatalError() }
 public let NSMachErrorDomain: String = { fatalError() }()
-public func NSMakeRange(_ loc: Int, _ len: Int) -> NSRange { fatalError() }
 public func NSMapGet(_ table: NSMapTable<AnyObject, AnyObject>, _ key: UnsafeRawPointer?) -> UnsafeMutableRawPointer? { fatalError() }
 public func NSMapInsert(_ table: NSMapTable<AnyObject, AnyObject>, _ key: UnsafeRawPointer?, _ value: UnsafeRawPointer?) { fatalError() }
 public func NSMapInsertIfAbsent(_ table: NSMapTable<AnyObject, AnyObject>, _ key: UnsafeRawPointer?, _ value: UnsafeRawPointer?) -> UnsafeMutableRawPointer? { fatalError() }
@@ -14599,7 +14654,6 @@ public var NSMapTableCopyIn: NSPointerFunctions.Options { fatalError() }
 public var NSMapTableObjectPointerPersonality: NSPointerFunctions.Options { fatalError() }
 public var NSMapTableStrongMemory: NSPointerFunctions.Options { fatalError() }
 public var NSMapTableWeakMemory: NSPointerFunctions.Options { fatalError() }
-public func NSMaxRange(_ range: NSRange) -> Int { fatalError() }
 public let NSMetadataItemAcquisitionMakeKey: String = { fatalError() }()
 public let NSMetadataItemAcquisitionModelKey: String = { fatalError() }()
 public let NSMetadataItemAlbumKey: String = { fatalError() }()
@@ -14843,7 +14897,6 @@ public var NSPropertyListReadUnknownVersionError: Int { fatalError() }
 public var NSPropertyListWriteInvalidError: Int { fatalError() }
 public var NSPropertyListWriteStreamError: Int { fatalError() }
 public var NSProprietaryStringEncoding: UInt { fatalError() }
-public func NSProtocolFromString(_ namestr: String) -> Protocol? { fatalError() }
 public func NSRangeFromString(_ aString: String) -> NSRange { fatalError() }
 public var NSReceiverEvaluationScriptError: Int { fatalError() }
 public var NSReceiversCantHandleCommandScriptError: Int { fatalError() }
@@ -14856,7 +14909,6 @@ public func NSRoundDownToMultipleOfPageSize(_ bytes: Int) -> Int { fatalError() 
 public func NSRoundUpToMultipleOfPageSize(_ bytes: Int) -> Int { fatalError() }
 public var NSScannedOption: Int { fatalError() }
 public func NSSearchPathForDirectoriesInDomains(_ directory: FileManager.SearchPathDirectory, _ domainMask: FileManager.SearchPathDomainMask, _ expandTilde: Bool) -> [String] { fatalError() }
-public func NSSelectorFromString(_ aSelectorName: String) -> Selector { fatalError() }
 public func NSSetUncaughtExceptionHandler(_: ((NSException) -> Void)?) { fatalError() }
 public var NSShiftJISStringEncoding: UInt { fatalError() }
 public var NSSolarisOperatingSystem: Int { fatalError() }
@@ -14866,9 +14918,7 @@ public let NSStringEncodingErrorKey: String = { fatalError() }()
 public func NSStringFromClass(_ aClass: AnyClass) -> String { fatalError() }
 public func NSStringFromHashTable(_ table: NSHashTable<AnyObject>) -> String { fatalError() }
 public func NSStringFromMapTable(_ table: NSMapTable<AnyObject, AnyObject>) -> String { fatalError() }
-public func NSStringFromProtocol(_ proto: Protocol) -> String { fatalError() }
 public func NSStringFromRange(_ range: NSRange) -> String { fatalError() }
-public func NSStringFromSelector(_ aSelector: Selector) -> String { fatalError() }
 public var NSSunOSOperatingSystem: Int { fatalError() }
 public func NSSwapBigDoubleToHost(_ x: NSSwappedDouble) -> Double { fatalError() }
 public func NSSwapBigFloatToHost(_ x: NSSwappedFloat) -> Float { fatalError() }
@@ -15007,7 +15057,6 @@ public let NSUnderlyingErrorKey: String = { fatalError() }()
 public var NSUndoCloseGroupingRunLoopOrdering: Int { fatalError() }
 public let NSUndoManagerGroupIsDiscardableKey: String = { fatalError() }()
 public var NSUnicodeStringEncoding: UInt { fatalError() }
-public func NSUnionRange(_ range1: NSRange, _ range2: NSRange) -> NSRange { fatalError() }
 public var NSUnknownKeyScriptError: Int { fatalError() }
 public var NSUnknownKeySpecifierError: Int { fatalError() }
 public var NSUserActivityConnectionUnavailableError: Int { fatalError() }

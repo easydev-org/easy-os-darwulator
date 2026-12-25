@@ -47,7 +47,7 @@ build_mod() {
   if [ "$name" = "Combine" ]; then EVO="-enable-library-evolution"; fi
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
     -parse-as-library -whole-module-optimization $EVO -Xfrontend -disable-stack-protector \
-    -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \
+    -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/CoreGraphics/CGGeometry" -I "$ROOT/swift/QuartzCore" \
     -I "$ROOT/swift/AppKit" -I "$ROOT/swift/SwiftUI" -I "$ROOT/swift/Metal" -I "$ROOT/swift/Observation" -I "$ROOT/swift/Combine" -I "$ROOT/swift/OSLog" -I "$ROOT/swift/UniformTypeIdentifiers" -I "$ROOT/swift/UserNotifications" -I "$ROOT/swift/Dispatch" -I "$ROOT/swift/CoreTransferable" -I "$ROOT/swift/DeveloperToolsSupport" "$@" \
     -emit-object -emit-module -emit-module-path "$dir/$name.swiftmodule" \
     -module-name "$name" -o "$OUT/$name.o" "$dir"/*.swift
@@ -80,7 +80,7 @@ LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib -needed
 DTS_DIR="$ROOT/swift/DeveloperToolsSupport"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
   -parse-as-library -whole-module-optimization -enable-library-evolution -Xfrontend -disable-stack-protector \
-  -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" \
+  -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics/CGGeometry" \
   -emit-object -emit-module -emit-module-path "$DTS_DIR/DeveloperToolsSupport.swiftmodule" \
   -module-name DeveloperToolsSupport -o "$OUT/DeveloperToolsSupport.o" "$DTS_DIR/DeveloperToolsSupport.swift"
 /usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
@@ -91,7 +91,7 @@ CT_DIR="$ROOT/swift/CoreTransferable"
 EVO_CT="-enable-library-evolution"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
   -parse-as-library -whole-module-optimization $EVO_CT -Xfrontend -disable-stack-protector \
-  -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/UniformTypeIdentifiers" \
+  -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics/CGGeometry" -I "$ROOT/swift/UniformTypeIdentifiers" \
   -emit-object -emit-module -emit-module-path "$CT_DIR/CoreTransferable.swiftmodule" \
   -module-name CoreTransferable -o "$OUT/CoreTransferable.o" "$CT_DIR/CoreTransferable.swift"
 build_mod SwiftUI "$ROOT/swift/SwiftUI"

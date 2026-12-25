@@ -32,7 +32,7 @@ mkdir -p "$OUT"
   "$OUT/ObjectiveC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -lSystem -lswiftCore
 cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule" 2>/dev/null || true
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-  -parse-as-library -whole-module-optimization -enable-library-evolution -Xfrontend -disable-stack-protector -I "$INC" -I "$HERE" -I "$OBJ_DIR" -I "$HERE/../Combine" \
+  -parse-as-library -whole-module-optimization -enable-library-evolution -Xfrontend -disable-stack-protector -I "$INC" -I "$HERE" -I "$OBJ_DIR" -I "$HERE/../Combine" -I "$HERE/../CoreGraphics/CGGeometry" \
   -emit-object -emit-module -emit-module-path "$OUT/Foundation.swiftmodule" \
   -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" "$HERE/FoundationP21.swift" "$HERE/FoundationP22.swift" "$HERE/FoundationP22RunLoop.swift" "$HERE/FoundationSurfaceP28.swift" "$HERE/FoundationCollectionsP28.swift" \
   "$HERE"/vendor/*.swift
