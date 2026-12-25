@@ -78,6 +78,23 @@ extension EmptyAnimatableData: Hashable {
     public var hashValue: Int { return 0 }
 }
 
+public protocol _VectorMath: Animatable {}
+extension _VectorMath {
+    public var magnitude: Double {
+        get { return animatableData.magnitudeSquared.squareRoot() }
+    }
+    public mutating func negate() { animatableData = .zero - animatableData }
+    public prefix static func - (operand: Self) -> Self { var r = operand; r.negate(); return r }
+    public static func += (lhs: inout Self, rhs: Self) { lhs.animatableData += rhs.animatableData }
+    public static func + (lhs: Self, rhs: Self) -> Self { var r = lhs; r += rhs; return r }
+    public static func -= (lhs: inout Self, rhs: Self) { lhs.animatableData -= rhs.animatableData }
+    public static func - (lhs: Self, rhs: Self) -> Self { var r = lhs; r -= rhs; return r }
+    public static func *= (lhs: inout Self, rhs: Double) { lhs.animatableData.scale(by: rhs) }
+    public static func * (lhs: Self, rhs: Double) -> Self { var r = lhs; r *= rhs; return r }
+    public static func /= (lhs: inout Self, rhs: Double) { lhs *= 1 / rhs }
+    public static func / (lhs: Self, rhs: Double) -> Self { var r = lhs; r /= rhs; return r }
+}
+
 public protocol Animatable {
     associatedtype AnimatableData: VectorArithmetic
     var animatableData: Self.AnimatableData { get set }
@@ -900,6 +917,14 @@ extension Anchor.Source where Value == CGRect {
 
 public protocol AlignmentID {
     static func defaultValue(in context: ViewDimensions) -> CGFloat
+    static func _combineExplicit(childValue: CGFloat, _ n: Int, into parentValue: inout CGFloat?)
+}
+extension AlignmentID {
+    public static func _combineExplicit(childValue: CGFloat, _ n: Int, into parentValue: inout CGFloat?) {
+        if n == 0 { parentValue = childValue }
+        else if let p = parentValue { parentValue = max(p, childValue) }
+        else { parentValue = childValue }
+    }
 }
 @frozen public struct AlignmentKey: Hashable, Comparable {
     var id: Int

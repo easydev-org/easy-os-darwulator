@@ -14,7 +14,7 @@ SWIFTC="${SWIFTC:-/root/work/swift-toolchain/usr/bin/swiftc}"
 SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
 RES="${SWIFT_RESOURCE_DIR:-/root/work/swift-osx/usr/lib/swift}"
 LD="${LD64_LLD:-/usr/bin/ld64.lld}"
-INC="-I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include -I swift/CoreGraphics -I swift/QuartzCore -I swift/AppKit -I swift/SwiftUI -I swift/Observation -I swift/Metal -I swift/Combine -I swift/OSLog -I swift/UniformTypeIdentifiers -I swift/CoreTransferable -I swift/UserNotifications"
+INC="-I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include -I swift/CoreGraphics -I swift/QuartzCore -I swift/AppKit -I swift/SwiftUI -I swift/Observation -I swift/Metal -I swift/Combine -I swift/OSLog -I swift/UniformTypeIdentifiers -I swift/CoreTransferable -I swift/DeveloperToolsSupport -I swift/UserNotifications"
 LIBS="-L $SDK/usr/lib -L $RES/macosx -L swift/Foundation -L swift/ObjectiveC -L swift/CoreGraphics -L swift/QuartzCore -L swift/AppKit -L swift/SwiftUI -L swift/Observation -L swift/Combine -L swift/OSLog -L swift/UniformTypeIdentifiers -L swift/UserNotifications -lFoundation -lObjectiveC -lCoreGraphics -lQuartzCore -lAppKit -lSwiftUI -lObservation -lCombine -lOSLog -lUniformTypeIdentifiers -lUserNotifications -lSystem -lswiftCore"
 TMP="${CUBE_OUT:-/tmp/dw_corpus}"; mkdir -p "$TMP"
 pass=0; fail=0; l1fail=0

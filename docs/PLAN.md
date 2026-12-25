@@ -3349,3 +3349,33 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   - `tests/ui/run_p273.sh` golden 的 texts 顺序更新为真实 zIndex 排序（`Z` 最后绘制）；`tests/ui/run_p273b.sh` golden 增加 align/aspect 行与修正 `mask out=true`。
 - 门禁：host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；
   13 个 Apple-SDK 客户端 100%（`swiftui_full_surface` 189/189）；ABI 基线 15,580 符号。
+
+
+## P27.3z+22 — DeveloperToolsSupport 模块、swiftui_surface_init 客户端 100%、apple-only 归零
+
+- 新增 `swift/DeveloperToolsSupport/DeveloperToolsSupport.swift`（`ImageResource`/`ColorResource`）并接入 `swift/build_ui.sh`
+  与全部测试/ABI 构建脚本（`gen_symbolgraphs.sh`、`run.sh`、`build.sh`、`run_dual_our.sh`、`corpus/run.sh`）：
+  SwiftUI 的 `image:` 初始化器变为 Apple 的 `DeveloperToolsSupport.ImageResource` 修饰名；DTS 目标文件并入 libSwiftUI。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_surface_init.swift`（474 个未定义符号，**100.0%** 解析），
+  覆盖 Button/Toggle/Picker/Slider/Stepper/TextField/SecureField/ProgressView/DatePicker/Gauge/GroupBox/Menu/MenuButton/
+  NavigationLink/NavigationSplitView/OutlineGroup/Tab/Table/TableColumn/ToolbarItemGroup/ContentUnavailableView/AsyncImage/
+  ShareLink/GestureState/AppStorage/SceneStorage/AccessibilityFocusState/Image/Color/Font/Animation/AnyTransition/
+  PhaseAnimator/KeyframeTrack/EnvironmentValues/GeometryProxy/GraphicsContext/Layout/Binding/SpatialEventGesture/
+  SystemFormatStyle/WindowDragGesture 等全部剩余初始化器；客户端数 13 → 14，全部 100%。
+- 为对齐 Apple 符号形状补齐/调整：
+  - `AppStorage`/`SceneStorage` 的 `Int`/`String` 类型化 `init(wrappedValue:_:store:)`（约束写在初始化器泛型参数上），
+    并以 `abi_aliases.s` 别名为 `NSUserDefaults` 的 Clang 类名（`So14NSUserDefaultsC`）；
+  - `AccessibilityFocusState.init() / init(for:) where Value == Bool` 放入类型体内；
+  - `ProgressView.init() where Label == EmptyView` 放入 `CurrentValueLabel == EmptyView` 扩展；
+  - `Menu.init(_:content:) where Label == Text` 采用初始化器泛型约束；`MenuButton` 的 `LocalizedStringKey`/`StringProtocol` 重载；
+  - `GroupBox.init(content:)` 放入 `Label == EmptyView` 扩展；
+  - `SharePreview` 补 `StringProtocol`/`Text` 重载；
+  - `Stepper.init(value:in:step:onEditingChanged:label:)` 无约束重载；
+  - `NavigationSplitView.init(columnVisibility: Binding<NavigationSplitViewVisibility>, sidebar:content:detail:)`；
+  - `ToolbarItemGroup.init(placement: ToolbarItemPlacement, content:)`；`TupleToolbarContent<T>` + `ToolbarContentBuilder`
+    2/3 参 `buildBlock`；
+  - `_VectorMath` 协议 + `EdgeInsets: _VectorMath`；`AlignmentID._combineExplicit(childValue:_:into:)`；
+  - `_LayoutRoot<L>: _VariadicView_UnaryViewRoot`（`Body = Never`）；`_VariadicView.Tree` 泛型改为 `where Root: _VariadicView_Root`；
+  - `Keyframes._resolve(into:initialValue:initialVelocity:)` 协议要求及 `KeyframeTrack._resolve` 的 `Value` 签名。
+- 结果：SwiftUI **100.0%（59,691/59,691，apple-only 0）**，SwiftUICore **100.0%（9,908/9,908，apple-only 0）**；
+  conformance 0/0；14 个 Apple-SDK 客户端全部 100%；host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS。

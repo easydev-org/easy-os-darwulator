@@ -608,9 +608,9 @@ public struct Menu<Label: View, Content: View>: View, _SwiftUIViewNode {
         return n
     }
 }
-extension Menu where Label == Text {
-    public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
-        self.content = content(); self.label = Text(titleKey)
+extension Menu {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Label == Text {
+        self.content = content(); self.label = Text(titleKey) as! Label
     }
 }
 extension Menu where Label == Image {
@@ -633,8 +633,11 @@ public struct MenuButton<Label: View, Content: View>: View, _SwiftUIViewNode {
     }
 }
 extension MenuButton where Label == Text {
-    public init(_ titleKey: String, @ViewBuilder content: () -> Content) {
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) {
         self.content = content(); self.label = Text(titleKey)
+    }
+    public init<S: StringProtocol>(_ title: S, @ViewBuilder content: () -> Content) {
+        self.content = content(); self.label = Text(String(title))
     }
 }
 
@@ -1084,7 +1087,7 @@ public struct KeyframeTrack<Root, Value, Content>: Keyframes where Content: Keyf
     public init(_ content: Content) where Root == Value { self.content = content }
     public init(_ keyPath: WritableKeyPath<Root, Value>, _ content: Content) { self.content = content }
     public init(_ keyPath: KeyPath<Root, Value>, _ content: Content) { self.content = content }
-    public func _resolve(into resolved: inout _ResolvedKeyframes<Root>, initialValue: Root, initialVelocity: Root?) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframes<Value>, initialValue: Value, initialVelocity: Value?) {}
 }
 public struct CubicKeyframe<Value: Animatable>: KeyframeTrackContent {
     public typealias Body = CubicKeyframe<Value>
@@ -1411,7 +1414,10 @@ extension ToolbarItem where ID == () {
 public struct ToolbarItemGroup<Content: View>: View, _SwiftUIViewNode {
     public var content: Content
     public var placement: String
-    public init(placement: String = "automatic", @ViewBuilder content: () -> Content) {
+    public init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) {
+        self.placement = "\(placement.rawValue)"; self.content = content()
+    }
+    public init(placement: String, @ViewBuilder content: () -> Content) {
         self.placement = placement; self.content = content()
     }
     public var body: Never { fatalError() }

@@ -1403,6 +1403,7 @@ public protocol Keyframes<Value> {
     associatedtype Value: Animatable = Self.Body.Value
     associatedtype Body: Keyframes
     @KeyframesBuilder<Self.Value> var body: Self.Body { get }
+    func _resolve(into resolved: inout _ResolvedKeyframes<Self.Value>, initialValue: Self.Value, initialVelocity: Self.Value?)
 }
 extension Keyframes where Self.Value == Self.Body.Value {
     public func _resolve(into resolved: inout _ResolvedKeyframes<Self.Value>, initialValue: Self.Value, initialVelocity: Self.Value?) {}
@@ -1859,13 +1860,20 @@ public struct SharePreview<Image, Icon> {
 extension SharePreview where Icon == Never {
     public init(_ title: String, image: Image) { self.title = title; self.image = image; self.icon = Never.self as! Never }
     public init(_ titleKey: LocalizedStringKey, image: Image) { self.title = titleKey.key; self.image = image; self.icon = Never.self as! Never }
+    public init<S: StringProtocol>(_ title: S, image: Image) { self.title = String(title); self.image = image; self.icon = Never.self as! Never }
+    public init(_ title: Text, image: Image) { self.title = title.content; self.image = image; self.icon = Never.self as! Never }
 }
 extension SharePreview where Image == Never {
     public init(_ title: String, icon: Icon) { self.title = title; self.image = Never.self as! Never; self.icon = icon }
     public init(_ titleKey: LocalizedStringKey, icon: Icon) { self.title = titleKey.key; self.image = Never.self as! Never; self.icon = icon }
+    public init<S: StringProtocol>(_ title: S, icon: Icon) { self.title = String(title); self.image = Never.self as! Never; self.icon = icon }
+    public init(_ title: Text, icon: Icon) { self.title = title.content; self.image = Never.self as! Never; self.icon = icon }
 }
 extension SharePreview where Image == Never, Icon == Never {
     public init(_ title: String) { self.title = title; self.image = Never.self as! Never; self.icon = Never.self as! Never }
+    public init(_ titleKey: LocalizedStringKey) { self.title = titleKey.key; self.image = Never.self as! Never; self.icon = Never.self as! Never }
+    public init<S: StringProtocol>(_ title: S) { self.title = String(title); self.image = Never.self as! Never; self.icon = Never.self as! Never }
+    public init(_ title: Text) { self.title = title.content; self.image = Never.self as! Never; self.icon = Never.self as! Never }
 }
 public struct SnapshotData {
     public var identifier: String = ""
@@ -2118,6 +2126,8 @@ public struct AccessibilityFocusState<Value: Hashable>: DynamicProperty {
     final class Box { var value: Value; init(_ v: Value) { value = v } }
     var box: Box
     public init() where Value: ExpressibleByNilLiteral { self.box = Box(nil) }
+    public init() where Value == Bool { self.box = Box(false as! Value) }
+    public init(for technologies: AccessibilityTechnologies) where Value == Bool { self.box = Box(false as! Value) }
     public init(_ value: Value) { self.box = Box(value) }
     public var wrappedValue: Value { get { return box.value } nonmutating set { box.value = newValue } }
     public var projectedValue: AccessibilityFocusState<Value>.Binding { return Binding() }
@@ -2212,9 +2222,18 @@ public protocol ToolbarContent {
     @ToolbarContentBuilder var body: Self.Body { get }
     associatedtype _Body = Never
 }
+public struct TupleToolbarContent<T>: ToolbarContent, CustomizableToolbarContent {
+    public let value: T
+    public init(_ value: T) { self.value = value }
+    public typealias Body = Never
+    public var body: Never { return fatalError() }
+}
+
 @resultBuilder public struct ToolbarContentBuilder {
     public static func buildBlock() -> some ToolbarContent { return _EmptyToolbarContent() }
     public static func buildBlock<Content: ToolbarContent>(_ content: Content) -> some ToolbarContent { return content }
+    public static func buildBlock<C0: ToolbarContent, C1: ToolbarContent>(_ c0: C0, _ c1: C1) -> TupleToolbarContent<(C0, C1)> { return TupleToolbarContent((c0, c1)) }
+    public static func buildBlock<C0: ToolbarContent, C1: ToolbarContent, C2: ToolbarContent>(_ c0: C0, _ c1: C1, _ c2: C2) -> TupleToolbarContent<(C0, C1, C2)> { return TupleToolbarContent((c0, c1, c2)) }
     public static func buildExpression<Content: ToolbarContent>(_ content: Content) -> Content { return content }
     public static func buildIf<Content: ToolbarContent>(_ content: Content?) -> Content? { return content }
     public static func buildEither<TrueContent: ToolbarContent, FalseContent: ToolbarContent>(first: TrueContent) -> _ConditionalContent<TrueContent, FalseContent> { return _ConditionalContent(storage: .trueContent(first)) }

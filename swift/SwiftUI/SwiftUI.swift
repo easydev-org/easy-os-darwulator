@@ -1,5 +1,6 @@
 import Foundation
 @_exported import CoreTransferable
+@_exported import DeveloperToolsSupport
 @_exported import AppleBridgeC
 @_exported import Foundation
 @_exported import CoreGraphics
@@ -437,7 +438,7 @@ public enum _VariadicView {
     public typealias Children = _VariadicView_Children
     public typealias UnaryViewRoot = _VariadicView_UnaryViewRoot
     public typealias MultiViewRoot = _VariadicView_MultiViewRoot
-    @frozen public struct Tree<Root: _VariadicView_Root, Content: View> {
+    @frozen public struct Tree<Root, Content> where Root: _VariadicView_Root {
         public var root: Root
         public var content: Content
         @inlinable public init(root: Root, content: Content) { self.root = root; self.content = content }
@@ -447,6 +448,12 @@ public enum _VariadicView {
 extension _VariadicView.Tree: View where Root: _VariadicView_ViewRoot, Content: View {
     public typealias Body = Never
     public var body: Never { fatalError() }
+}
+@frozen public struct _LayoutRoot<L: Layout>: _VariadicView_UnaryViewRoot {
+    @usableFromInline var layout: L
+    @inlinable public init(_ layout: L) { self.layout = layout }
+    public typealias Body = Never
+    public func body(children: _VariadicView.Children) -> Never { fatalError() }
 }
 extension _VariadicView.Tree: _SwiftUIViewNode where Root: _VariadicView_ViewRoot, Content: View {
     func _makeNode() -> _VNode { return _renderAny(content) }
@@ -866,6 +873,7 @@ public struct Alignment: Equatable {
     }
 }
 extension EdgeInsets: Animatable {}
+extension EdgeInsets: _VectorMath {}
 public struct UnitPoint: Equatable, Hashable {
     public var x: CGFloat, y: CGFloat
     public func hash(into hasher: inout Hasher) { hasher.combine(x); hasher.combine(y) }
@@ -3140,7 +3148,6 @@ public struct ProgressView<Label: View, CurrentValueLabel: View>: View, _SwiftUI
     }
 }
 extension ProgressView where Label == EmptyView, CurrentValueLabel == EmptyView {
-    public init() { self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = nil; self.total = 1 }
     public init(value: Double?, total: Double = 1.0) { self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = value; self.total = total }
 }
 extension ProgressView {
@@ -3150,6 +3157,7 @@ extension ProgressView {
     }
 }
 extension ProgressView where CurrentValueLabel == EmptyView {
+    public init() where Label == EmptyView { self.label = EmptyView() as! Label; self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = nil; self.total = 1 }
     public init(@ViewBuilder label: () -> Label) {
         self.label = label(); self.currentValueLabel = EmptyView() as! CurrentValueLabel; self.value = nil; self.total = 1
     }
@@ -3316,13 +3324,15 @@ public struct GroupBox<Label: View, Content: View>: View, _SwiftUIViewNode {
     public init(@ViewBuilder content: () -> Content, @ViewBuilder label: () -> Label) {
         self.content = content(); self.label = label()
     }
-    public init(@ViewBuilder content: () -> Content) where Label == EmptyView {
-        self.content = content(); self.label = EmptyView()
-    }
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "GroupBox")
         n.add(_renderAny(label)); n.add(_renderAny(content)); return n
+    }
+}
+extension GroupBox where Label == EmptyView {
+    public init(@ViewBuilder content: () -> Content) {
+        self.content = content(); self.label = EmptyView() as! Label
     }
 }
 extension GroupBox where Label == Text {

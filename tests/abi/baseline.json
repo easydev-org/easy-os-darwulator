@@ -64805,6 +64805,24 @@
     "init(wrappedValue:_:store:)"
    ]
   },
+  "s:7SwiftUI10AppStorageV12wrappedValue_5storeACySSGSS_SS10Foundation14NSUserDefaultsCSgtcSSRszlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrappedValue: Value = \"\", _ key: String, store: UserDefaults? = nil) where Value == String",
+   "title": [
+    "AppStorage",
+    "init(wrappedValue:_:store:)"
+   ]
+  },
+  "s:7SwiftUI10AppStorageV12wrappedValue_5storeACySiGSi_SS10Foundation14NSUserDefaultsCSgtcSiRszlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrappedValue: Value = 0, _ key: String, store: UserDefaults? = nil) where Value == Int",
+   "title": [
+    "AppStorage",
+    "init(wrappedValue:_:store:)"
+   ]
+  },
   "s:7SwiftUI10AppStorageV12wrappedValue_ACyxGx_SStcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -66180,10 +66198,19 @@
     "content"
    ]
   },
-  "s:7SwiftUI10MenuButtonVA2A4TextVRszrlE_7contentACyAEq_GSS_q_yXEtcfc": {
+  "s:7SwiftUI10MenuButtonVA2A4TextVRszrlE_7contentACyAEq_GAA18LocalizedStringKeyV_q_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ titleKey: String, @ViewBuilder content: () -> Content)",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
+   "title": [
+    "MenuButton",
+    "init(_:content:)"
+   ]
+  },
+  "s:7SwiftUI10MenuButtonVA2A4TextVRszrlE_7contentACyAEq_Gqd___q_yXEtcSyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, @ViewBuilder content: () -> Content) where S : StringProtocol",
    "title": [
     "MenuButton",
     "init(_:content:)"
@@ -71917,7 +71944,7 @@
     "init(_:systemImage:content:)"
    ]
   },
-  "s:7SwiftUI12ControlGroupV_5image7contentACyAA07LabeledcD7ContentVyqd__AA5LabelVyAA4TextVAA5ImageVGGGAA18LocalizedStringKeyV_AA0K8ResourceVqd__yXEtcAORszAA4ViewRd__lufc": {
+  "s:7SwiftUI12ControlGroupV_5image7contentACyAA07LabeledcD7ContentVyqd__AA5LabelVyAA4TextVAA5ImageVGGGAA18LocalizedStringKeyV_21DeveloperToolsSupport0K8ResourceVqd__yXEtcAORszAA4ViewRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<C>(_ titleKey: LocalizedStringKey, image: ImageResource, @ViewBuilder content: () -> C) where Content == LabeledControlGroupContent<C, Label<Text, Image>>, C : View",
@@ -71926,7 +71953,7 @@
     "init(_:image:content:)"
    ]
   },
-  "s:7SwiftUI12ControlGroupV_5image7contentACyAA07LabeledcD7ContentVyqd__AA5LabelVyAA4TextVAA5ImageVGGGqd_0__AA0K8ResourceVqd__yXEtcAORszAA4ViewRd__SyRd_0_r0_lufc": {
+  "s:7SwiftUI12ControlGroupV_5image7contentACyAA07LabeledcD7ContentVyqd__AA5LabelVyAA4TextVAA5ImageVGGGqd_0__21DeveloperToolsSupport0K8ResourceVqd__yXEtcAORszAA4ViewRd__SyRd_0_r0_lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<C, S>(_ title: S, image: ImageResource, @ViewBuilder content: () -> C) where Content == LabeledControlGroupContent<C, Label<Text, Image>>, C : View, S : StringProtocol",
@@ -73785,6 +73812,15 @@
     "init(label:)"
    ]
   },
+  "s:7SwiftUI12ProgressViewVA2A05EmptyD0VRs_rlEACyA2EGycAERszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init() where Label == EmptyView",
+   "title": [
+    "ProgressView",
+    "init()"
+   ]
+  },
   "s:7SwiftUI12ProgressViewVA2A05EmptyD0VRs_rlEyACyAA4TextVAEGAA18LocalizedStringKeyVcAGRszrlufc": {
    "access": "public",
    "kind": "swift.init",
@@ -73819,15 +73855,6 @@
    "title": [
     "ProgressView",
     "init(value:total:)"
-   ]
-  },
-  "s:7SwiftUI12ProgressViewVA2A05EmptyD0VRszAERs_rlEACyA2EGycfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init()",
-   "title": [
-    "ProgressView",
-    "init()"
    ]
   },
   "s:7SwiftUI12ProgressViewVA2A4TextVRszAA05EmptyD0VRs_rlE_5value5totalACyAeGGAA18LocalizedStringKeyV_SdSgSdtcfc": {
@@ -74255,6 +74282,15 @@
     "init(wrappedValue:_:)"
    ]
   },
+  "s:7SwiftUI12SceneStorageV12wrappedValue_ACySSGSS_SStcSSRszlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrappedValue: Value = \"\", _ key: String) where Value == String",
+   "title": [
+    "SceneStorage",
+    "init(wrappedValue:_:)"
+   ]
+  },
   "s:7SwiftUI12SceneStorageV12wrappedValue_ACyxGx_SStcSYRzqd__RszSS03RawF0Rtzlufc": {
    "access": "public",
    "kind": "swift.init",
@@ -74495,6 +74531,15 @@
     "init(_:image:)"
    ]
   },
+  "s:7SwiftUI12SharePreviewVAAs5NeverORs_rlE_5imageACyxAEGAA4TextV_xtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ title: Text, image: Image)",
+   "title": [
+    "SharePreview",
+    "init(_:image:)"
+   ]
+  },
   "s:7SwiftUI12SharePreviewVAAs5NeverORs_rlE_5imageACyxAEGSS_xtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -74504,10 +74549,46 @@
     "init(_:image:)"
    ]
   },
+  "s:7SwiftUI12SharePreviewVAAs5NeverORs_rlE_5imageACyxAEGqd___xtcSyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, image: Image) where S : StringProtocol",
+   "title": [
+    "SharePreview",
+    "init(_:image:)"
+   ]
+  },
+  "s:7SwiftUI12SharePreviewVAAs5NeverORszAERs_rlEyACyA2EGAA18LocalizedStringKeyVcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey)",
+   "title": [
+    "SharePreview",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI12SharePreviewVAAs5NeverORszAERs_rlEyACyA2EGAA4TextVcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ title: Text)",
+   "title": [
+    "SharePreview",
+    "init(_:)"
+   ]
+  },
   "s:7SwiftUI12SharePreviewVAAs5NeverORszAERs_rlEyACyA2EGSScfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ title: String)",
+   "title": [
+    "SharePreview",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI12SharePreviewVAAs5NeverORszAERs_rlEyACyA2EGqd__cSyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S) where S : StringProtocol",
    "title": [
     "SharePreview",
     "init(_:)"
@@ -74522,10 +74603,28 @@
     "init(_:icon:)"
    ]
   },
+  "s:7SwiftUI12SharePreviewVAAs5NeverORszrlE_4iconACyAEq_GAA4TextV_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ title: Text, icon: Icon)",
+   "title": [
+    "SharePreview",
+    "init(_:icon:)"
+   ]
+  },
   "s:7SwiftUI12SharePreviewVAAs5NeverORszrlE_4iconACyAEq_GSS_q_tcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ title: String, icon: Icon)",
+   "title": [
+    "SharePreview",
+    "init(_:icon:)"
+   ]
+  },
+  "s:7SwiftUI12SharePreviewVAAs5NeverORszrlE_4iconACyAEq_Gqd___q_tcSyRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ title: S, icon: Icon) where S : StringProtocol",
    "title": [
     "SharePreview",
     "init(_:icon:)"
@@ -76686,77 +76785,6 @@
    "title": [
     "ImageRenderer",
     "colorMode"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceV": {
-   "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct ImageResource",
-   "title": [
-    "ImageResource"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceV2eeoiySbAC_ACtFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func == (a: ImageResource, b: ImageResource) -> Bool",
-   "title": [
-    "ImageResource",
-    "==(_:_:)"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceV4hash4intoys6HasherVz_tF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "ImageResource",
-    "hash(into:)"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceV4name6bundleACSS_So8NSBundleCSgtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(name: String, bundle: Bundle? = nil)",
-   "title": [
-    "ImageResource",
-    "init(name:bundle:)"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceV4nameSSvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var name: String",
-   "title": [
-    "ImageResource",
-    "name"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceV6bundleSo8NSBundleCSgvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var bundle: Bundle?",
-   "title": [
-    "ImageResource",
-    "bundle"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceV9hashValueSivp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "ImageResource",
-    "hashValue"
-   ]
-  },
-  "s:7SwiftUI13ImageResourceVyACSScfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ name: String)",
-   "title": [
-    "ImageResource",
-    "init(_:)"
    ]
   },
   "s:7SwiftUI13KeyEquivalentV": {
@@ -89680,10 +89708,19 @@
     "init(placement:content:label:)"
    ]
   },
+  "s:7SwiftUI16ToolbarItemGroupV9placement7contentACyxGAA0cD9PlacementV_xyXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content)",
+   "title": [
+    "ToolbarItemGroup",
+    "init(placement:content:)"
+   ]
+  },
   "s:7SwiftUI16ToolbarItemGroupV9placement7contentACyxGSS_xyXEtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(placement: String = \"automatic\", @ViewBuilder content: () -> Content)",
+   "sig": "init(placement: String, @ViewBuilder content: () -> Content)",
    "title": [
     "ToolbarItemGroup",
     "init(placement:content:)"
@@ -98454,6 +98491,15 @@
     "init(columnVisibility:preferredCompactColumn:sidebar:content:detail:)"
    ]
   },
+  "s:7SwiftUI19NavigationSplitViewV16columnVisibility7sidebar7content6detailACyxq_q0_GAA7BindingVyAA0cdeG0VG_xyXEq_yXEq0_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(columnVisibility: Binding<NavigationSplitViewVisibility>, @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content, @ViewBuilder detail: () -> Detail)",
+   "title": [
+    "NavigationSplitView",
+    "init(columnVisibility:sidebar:content:detail:)"
+   ]
+  },
   "s:7SwiftUI19NavigationSplitViewV16columnVisibility7sidebar7content6detailACyxq_q0_GSS_xyXEq_yXEq0_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -99456,6 +99502,50 @@
    "sig": "init(_ value: T)",
    "title": [
     "TupleCommandContent",
+    "init(_:)"
+   ]
+  },
+  "s:7SwiftUI19TupleToolbarContentV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct TupleToolbarContent<T>",
+   "title": [
+    "TupleToolbarContent"
+   ]
+  },
+  "s:7SwiftUI19TupleToolbarContentV4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = Never",
+   "title": [
+    "TupleToolbarContent",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI19TupleToolbarContentV4bodys5NeverOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var body: Never { get }",
+   "title": [
+    "TupleToolbarContent",
+    "body"
+   ]
+  },
+  "s:7SwiftUI19TupleToolbarContentV5valuexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let value: T",
+   "title": [
+    "TupleToolbarContent",
+    "value"
+   ]
+  },
+  "s:7SwiftUI19TupleToolbarContentVyACyxGxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ value: T)",
+   "title": [
+    "TupleToolbarContent",
     "init(_:)"
    ]
   },
@@ -103641,6 +103731,24 @@
     "buildBlock()"
    ]
   },
+  "s:7SwiftUI21ToolbarContentBuilderV10buildBlockyAA05TuplecD0Vyx_q_q0_tGx_q_q0_tAA0cD0RzAaHR_AaHR0_r1_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func buildBlock<C0, C1, C2>(_ c0: C0, _ c1: C1, _ c2: C2) -> TupleToolbarContent<(C0, C1, C2)> where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent",
+   "title": [
+    "ToolbarContentBuilder",
+    "buildBlock(_:_:_:)"
+   ]
+  },
+  "s:7SwiftUI21ToolbarContentBuilderV10buildBlockyAA05TuplecD0Vyx_q_tGx_q_tAA0cD0RzAaHR_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func buildBlock<C0, C1>(_ c0: C0, _ c1: C1) -> TupleToolbarContent<(C0, C1)> where C0 : ToolbarContent, C1 : ToolbarContent",
+   "title": [
+    "ToolbarContentBuilder",
+    "buildBlock(_:_:)"
+   ]
+  },
   "s:7SwiftUI21ToolbarContentBuilderV10buildBlockyQrxAA0cD0RzlFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -106351,6 +106459,15 @@
     "projectedValue"
    ]
   },
+  "s:7SwiftUI23AccessibilityFocusStateV3forACySbGAA0C12TechnologiesV_tcSbRszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(for technologies: AccessibilityTechnologies) where Value == Bool",
+   "title": [
+    "AccessibilityFocusState",
+    "init(for:)"
+   ]
+  },
   "s:7SwiftUI23AccessibilityFocusStateV7BindingV": {
    "access": "public",
    "kind": "swift.struct",
@@ -106390,13 +106507,13 @@
     "init()"
    ]
   },
-  "s:7SwiftUI23AccessibilityFocusStateVAASbRszrlE3forACySbGAA0C12TechnologiesV_tcfc": {
+  "s:7SwiftUI23AccessibilityFocusStateVACySbGycSbRszrlufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(for technologies: AccessibilityTechnologies)",
+   "sig": "init() where Value == Bool",
    "title": [
     "AccessibilityFocusState",
-    "init(for:)"
+    "init()"
    ]
   },
   "s:7SwiftUI23AccessibilityFocusStateVACyxGycs23ExpressibleByNilLiteralRzrlufc": {
@@ -119603,15 +119720,6 @@
     "content"
    ]
   },
-  "s:7SwiftUI4MenuVA2A4TextVRszrlE_7contentACyAEq_GSS_q_yXEtcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(_ titleKey: String, @ViewBuilder content: () -> Content)",
-   "title": [
-    "Menu",
-    "init(_:content:)"
-   ]
-  },
   "s:7SwiftUI4MenuVA2A5ImageVRszrlE_06systemD07contentACyAEq_GSS_SSq_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -119648,7 +119756,7 @@
     "init(_:systemImage:content:)"
    ]
   },
-  "s:7SwiftUI4MenuVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7content13primaryActionACyAJq_GAA18LocalizedStringKeyV_AA0F8ResourceVq_yXEyyctcfc": {
+  "s:7SwiftUI4MenuVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7content13primaryActionACyAJq_GAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVq_yXEyyctcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, image: ImageResource, @ViewBuilder content: () -> Content, primaryAction: @escaping () -> Void)",
@@ -119657,7 +119765,7 @@
     "init(_:image:content:primaryAction:)"
    ]
   },
-  "s:7SwiftUI4MenuVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7contentACyAJq_GAA18LocalizedStringKeyV_AA0F8ResourceVq_yXEtcfc": {
+  "s:7SwiftUI4MenuVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7contentACyAJq_GAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVq_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, image: ImageResource, @ViewBuilder content: () -> Content)",
@@ -119666,7 +119774,7 @@
     "init(_:image:content:)"
    ]
   },
-  "s:7SwiftUI4MenuVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7contentACyAJq_Gqd___AA0F8ResourceVq_yXEtcSyRd__lufc": {
+  "s:7SwiftUI4MenuVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7contentACyAJq_Gqd___21DeveloperToolsSupport0F8ResourceVq_yXEtcSyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, image: ImageResource, @ViewBuilder content: () -> Content) where S : StringProtocol",
@@ -119691,6 +119799,15 @@
    "title": [
     "Menu",
     "init(_:content:primaryAction:)"
+   ]
+  },
+  "s:7SwiftUI4MenuV_7contentACyAA4TextVq_GAA18LocalizedStringKeyV_q_yXEtcAFRszrlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Label == Text",
+   "title": [
+    "Menu",
+    "init(_:content:)"
    ]
   },
   "s:7SwiftUI4MenuVyACyAA0C18StyleConfigurationV5LabelVAE7ContentVGAEcAGRszAIRs_rlufc": {
@@ -132832,7 +132949,7 @@
     "init(_:systemImage:action:)"
    ]
   },
-  "s:7SwiftUI6ButtonVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image4role6actionACyAJGAA18LocalizedStringKeyV_AA0F8ResourceVAA0C4RoleVSgyyctcfc": {
+  "s:7SwiftUI6ButtonVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image4role6actionACyAJGAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVAA0C4RoleVSgyyctcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, image: ImageResource, role: ButtonRole?, action: @escaping () -> Void)",
@@ -132841,7 +132958,7 @@
     "init(_:image:role:action:)"
    ]
   },
-  "s:7SwiftUI6ButtonVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image6actionACyAJGAA18LocalizedStringKeyV_AA0F8ResourceVyyctcfc": {
+  "s:7SwiftUI6ButtonVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image6actionACyAJGAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVyyctcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, image: ImageResource, action: @escaping () -> Void)",
@@ -133510,7 +133627,7 @@
     "init(_:systemImage:selection:content:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7content012currentValueD0ACyAJq_q0_GAA18LocalizedStringKeyV_AA0F8ResourceVqd__s0O4PathCyAA7BindingVyq_GAYGq0_yXEqd_0_yXEtcSkRd__AA4ViewRd_0_AY7ElementRtd__r0_lufc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7content012currentValueD0ACyAJq_q0_GAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVqd__s0O4PathCyAA7BindingVyq_GAZGq0_yXEqd_0_yXEtcSkRd__AA4ViewRd_0_AZ7ElementRtd__r0_lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<C>(_ titleKey: LocalizedStringKey, image: ImageResource, sources: C, selection: KeyPath<C.Element, Binding<SelectionValue>>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) where C : RandomAccessCollection, C.Element == Binding<SelectionValue>",
@@ -133519,7 +133636,7 @@
     "init(_:image:sources:selection:content:currentValueLabel:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7content012currentValueD0ACyAJq_q0_Gqd___AA0F8ResourceVqd_0_s7KeyPathCyAA7BindingVyq_GAWGq0_yXEqd_1_yXEtcSyRd__SkRd_0_AA4ViewRd_1_AW7ElementRtd_0_r1_lufc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7content012currentValueD0ACyAJq_q0_Gqd___21DeveloperToolsSupport0F8ResourceVqd_0_s7KeyPathCyAA7BindingVyq_GAXGq0_yXEqd_1_yXEtcSyRd__SkRd_0_AA4ViewRd_1_AX7ElementRtd_0_r1_lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S, C>(_ title: S, image: ImageResource, sources: C, selection: KeyPath<C.Element, Binding<SelectionValue>>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) where S : StringProtocol, C : RandomAccessCollection, C.Element == Binding<SelectionValue>",
@@ -133528,7 +133645,7 @@
     "init(_:image:sources:selection:content:currentValueLabel:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7contentACyAJq_q0_GAA18LocalizedStringKeyV_AA0F8ResourceVqd__s0M4PathCyAA7BindingVyq_GAXGq0_yXEtcSkRd__AX7ElementRtd__lufc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7contentACyAJq_q0_GAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVqd__s0M4PathCyAA7BindingVyq_GAYGq0_yXEtcSkRd__AY7ElementRtd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<C>(_ titleKey: LocalizedStringKey, image: ImageResource, sources: C, selection: KeyPath<C.Element, Binding<SelectionValue>>, @ViewBuilder content: () -> Content) where C : RandomAccessCollection, C.Element == Binding<SelectionValue>",
@@ -133537,7 +133654,7 @@
     "init(_:image:sources:selection:content:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7contentACyAJq_q0_Gqd___AA0F8ResourceVqd_0_s7KeyPathCyAA7BindingVyq_GAVGq0_yXEtcSyRd__SkRd_0_AV7ElementRtd_0_r0_lufc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources9selection7contentACyAJq_q0_Gqd___21DeveloperToolsSupport0F8ResourceVqd_0_s7KeyPathCyAA7BindingVyq_GAWGq0_yXEtcSyRd__SkRd_0_AW7ElementRtd_0_r0_lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S, C>(_ title: S, image: ImageResource, sources: C, selection: KeyPath<C.Element, Binding<SelectionValue>>, @ViewBuilder content: () -> Content) where S : StringProtocol, C : RandomAccessCollection, C.Element == Binding<SelectionValue>",
@@ -133546,7 +133663,7 @@
     "init(_:image:sources:selection:content:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7content012currentValueD0ACyAJq_q0_GAA18LocalizedStringKeyV_AA0F8ResourceVAA7BindingVyq_Gq0_yXEqd__yXEtcAA4ViewRd__lufc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7content012currentValueD0ACyAJq_q0_GAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVAA7BindingVyq_Gq0_yXEqd__yXEtcAA4ViewRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, image: ImageResource, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View)",
@@ -133555,7 +133672,7 @@
     "init(_:image:selection:content:currentValueLabel:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7content012currentValueD0ACyAJq_q0_Gqd___AA0F8ResourceVAA7BindingVyq_Gq0_yXEqd_0_yXEtcSyRd__AA4ViewRd_0_r0_lufc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7content012currentValueD0ACyAJq_q0_Gqd___21DeveloperToolsSupport0F8ResourceVAA7BindingVyq_Gq0_yXEqd_0_yXEtcSyRd__AA4ViewRd_0_r0_lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, image: ImageResource, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content, @ViewBuilder currentValueLabel: () -> some View) where S : StringProtocol",
@@ -133564,7 +133681,7 @@
     "init(_:image:selection:content:currentValueLabel:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7contentACyAJq_q0_GAA18LocalizedStringKeyV_AA0F8ResourceVAA7BindingVyq_Gq0_yXEtcfc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7contentACyAJq_q0_GAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVAA7BindingVyq_Gq0_yXEtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, image: ImageResource, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content)",
@@ -133573,7 +133690,7 @@
     "init(_:image:selection:content:)"
    ]
   },
-  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7contentACyAJq_q0_Gqd___AA0F8ResourceVAA7BindingVyq_Gq0_yXEtcSyRd__lufc": {
+  "s:7SwiftUI6PickerVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image9selection7contentACyAJq_q0_Gqd___21DeveloperToolsSupport0F8ResourceVAA7BindingVyq_Gq0_yXEtcSyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, image: ImageResource, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where S : StringProtocol",
@@ -134676,7 +134793,7 @@
     "init(_:systemImage:sources:isOn:)"
    ]
   },
-  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image4isOnACyAJGAA18LocalizedStringKeyV_AA0F8ResourceVAA7BindingVySbGtcfc": {
+  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image4isOnACyAJGAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVAA7BindingVySbGtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ titleKey: LocalizedStringKey, image: ImageResource, isOn: Binding<Bool>)",
@@ -134685,7 +134802,7 @@
     "init(_:image:isOn:)"
    ]
   },
-  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image4isOnACyAJGqd___AA0F8ResourceVAA7BindingVySbGtcSyRd__lufc": {
+  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image4isOnACyAJGqd___21DeveloperToolsSupport0F8ResourceVAA7BindingVySbGtcSyRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ title: S, image: ImageResource, isOn: Binding<Bool>) where S : StringProtocol",
@@ -134694,7 +134811,7 @@
     "init(_:image:isOn:)"
    ]
   },
-  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources4isOnACyAJGAA18LocalizedStringKeyV_AA0F8ResourceVqd__s0M4PathCy7ElementQyd__AA7BindingVySbGGtcSkRd__lufc": {
+  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources4isOnACyAJGAA18LocalizedStringKeyV_21DeveloperToolsSupport0F8ResourceVqd__s0M4PathCy7ElementQyd__AA7BindingVySbGGtcSkRd__lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<C>(_ titleKey: LocalizedStringKey, image: ImageResource, sources: C, isOn: KeyPath<C.Element, Binding<Bool>>) where C : RandomAccessCollection",
@@ -134703,7 +134820,7 @@
     "init(_:image:sources:isOn:)"
    ]
   },
-  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources4isOnACyAJGqd___AA0F8ResourceVqd_0_s7KeyPathCy7ElementQyd_0_AA7BindingVySbGGtcSyRd__SkRd_0_r0_lufc": {
+  "s:7SwiftUI6ToggleVA2A5LabelVyAA4TextVAA5ImageVGRszrlE_5image7sources4isOnACyAJGqd___21DeveloperToolsSupport0F8ResourceVqd_0_s7KeyPathCy7ElementQyd_0_AA7BindingVySbGGtcSyRd__SkRd_0_r0_lufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S, C>(_ title: S, image: ImageResource, sources: C, isOn: KeyPath<C.Element, Binding<Bool>>) where S : StringProtocol, C : RandomAccessCollection",
@@ -136008,6 +136125,15 @@
     "label"
    ]
   },
+  "s:7SwiftUI7StepperV5value2in4step16onEditingChanged5labelACyxGAA7BindingVyqd__G_SNyqd__G6StrideQyd__ySbcxyXEtcSxRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<V>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }, @ViewBuilder label: () -> Label) where V : Strideable",
+   "title": [
+    "Stepper",
+    "init(value:in:step:onEditingChanged:label:)"
+   ]
+  },
   "s:7SwiftUI7StepperV5value2in4step5label16onEditingChangedACyxGAA7BindingVyqd__G_SNyqd__G6StrideQyd__xyXEySbctcSxRd__lufc": {
    "access": "public",
    "kind": "swift.init",
@@ -137115,15 +137241,6 @@
     "init(content:label:)"
    ]
   },
-  "s:7SwiftUI8GroupBoxV7contentACyAA9EmptyViewVq_Gq_yXE_tcAFRszrlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(@ViewBuilder content: () -> Content) where Label == EmptyView",
-   "title": [
-    "GroupBox",
-    "init(content:)"
-   ]
-  },
   "s:7SwiftUI8GroupBoxV7contentq_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -137158,6 +137275,15 @@
    "title": [
     "GroupBox",
     "init(_:content:)"
+   ]
+  },
+  "s:7SwiftUI8GroupBoxVA2A9EmptyViewVRszrlE7contentACyAEq_Gq_yXE_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(@ViewBuilder content: () -> Content)",
+   "title": [
+    "GroupBox",
+    "init(content:)"
    ]
   },
   "s:7SwiftUI8HelpLinkV": {

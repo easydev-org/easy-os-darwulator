@@ -23,7 +23,7 @@ build_objc "$HERE/objc_exc.m" "$HERE/objc_exc.macho"
 build_objc "$HERE/pthread.m" "$HERE/pthread.macho"
 build_objc "$HERE/dl.m" "$HERE/dl.macho"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-  -I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include -I swift/CoreTransferable \
+  -I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include -I swift/CoreTransferable -I swift/DeveloperToolsSupport \
   -emit-object -o "$HERE/abi_probe.o" "$HERE/abi_probe.swift"
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -o "$HERE/abi_probe.macho" "$HERE/abi_probe.o" \

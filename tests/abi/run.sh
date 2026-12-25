@@ -36,7 +36,7 @@ for t in objc_exc pthread dl; do
 done
 if [ ! -f "$HERE/abi_probe.macho" ] || [ "$HERE/abi_probe.swift" -nt "$HERE/abi_probe.macho" ]; then
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
-    -I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include -I swift/CoreTransferable \
+    -I swift/ObjectiveC -I swift/Foundation -I swift/Foundation/include -I swift/CoreTransferable -I swift/DeveloperToolsSupport \
     -emit-object -o "$HERE/abi_probe.o" "$HERE/abi_probe.swift" 2>/dev/null
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
     -o "$HERE/abi_probe.macho" "$HERE/abi_probe.o" \

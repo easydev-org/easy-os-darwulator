@@ -2,23 +2,9 @@
 // convenience initializers, toolbar/table/tab/window builders and value-type
 // members.
 
-// ---- Supporting type: ImageResource (DeveloperToolsSupport) ----------------
-
-public struct ImageResource: Hashable, Sendable {
-    public var name: String
-    public var bundle: Bundle?
-    public init(name: String, bundle: Bundle? = nil) { self.name = name; self.bundle = bundle }
-    public init(_ name: String) { self.name = name; self.bundle = nil }
-    public func hash(into hasher: inout Hasher) { hasher.combine(name) }
-    public var hashValue: Int { return name.hashValue }
-    public static func == (a: ImageResource, b: ImageResource) -> Bool { return a.name == b.name }
-}
-
 // ---- AccessibilityFocusState / AccessibilityRotorEntry ---------------------
 
-extension AccessibilityFocusState where Value == Bool {
-    public init(for technologies: AccessibilityTechnologies) { self.init(false) }
-}
+
 extension AccessibilityFocusState.Binding {
     public var projectedValue: AccessibilityFocusState<Value>.Binding { return self }
 }
@@ -1057,6 +1043,9 @@ extension NavigationLink where Label == Text {
     }
 }
 extension NavigationSplitView {
+    public init(columnVisibility: Binding<NavigationSplitViewVisibility>, @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content, @ViewBuilder detail: () -> Detail) {
+        self.init(columnVisibility: columnVisibility.wrappedValue.raw, sidebar: sidebar, content: content, detail: detail)
+    }
     public init(columnVisibility: Binding<NavigationSplitViewVisibility>, preferredCompactColumn: Binding<NavigationSplitViewColumn>, @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: () -> Content, @ViewBuilder detail: () -> Detail) {
         self.init(columnVisibility: columnVisibility.wrappedValue.raw, sidebar: sidebar, content: content, detail: detail)
     }
@@ -1611,6 +1600,14 @@ extension ControlGroup {
 
 // ---- AppStorage / SceneStorage / GestureState ------------------------------
 
+extension AppStorage {
+    public init(wrappedValue: Value = 0, _ key: String, store: UserDefaults? = nil) where Value == Int {
+        self.init(wrappedValue: wrappedValue, key)
+    }
+    public init(wrappedValue: Value = "", _ key: String, store: UserDefaults? = nil) where Value == String {
+        self.init(wrappedValue: wrappedValue, key)
+    }
+}
 extension AppStorage where Value: ExpressibleByNilLiteral {
     public init(_ key: String, store: UserDefaults? = nil) where Value == Bool? {
         self.init(wrappedValue: nil, key)
@@ -1628,6 +1625,11 @@ extension SceneStorage where Value: ExpressibleByNilLiteral {
     public init(_ key: String) where Value == Bool? { self.init(wrappedValue: nil, key) }
     public init<R: RawRepresentable>(_ key: String) where Value == R?, R.RawValue == String { self.init(wrappedValue: nil, key) }
     public init<R: RawRepresentable>(_ key: String) where Value == R?, R.RawValue == Int { self.init(wrappedValue: nil, key) }
+}
+extension SceneStorage {
+    public init(wrappedValue: Value = "", _ key: String) where Value == String {
+        self.init(wrappedValue: wrappedValue, key)
+    }
 }
 extension SceneStorage {
     public init<RowValue: Identifiable>(wrappedValue: Value = TableColumnCustomization<RowValue>(), _ key: String) where Value == TableColumnCustomization<RowValue> {
@@ -1678,6 +1680,9 @@ extension Stepper where Label == Text {
     }
 }
 extension Stepper {
+    public init<V: Strideable>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }, @ViewBuilder label: () -> Label) {
+        self.init(value: Binding.constant(0), label: label)
+    }
     public init<V: Strideable>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, @ViewBuilder label: () -> Label, onEditingChanged: @escaping (Bool) -> Void = { _ in }) {
         self.init(value: Binding.constant(0), label: label)
     }

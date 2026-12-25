@@ -16,7 +16,7 @@ for m in ObjectiveC Observation Combine OSLog UniformTypeIdentifiers UserNotific
   "$SG" -module-name "$m" -I "$d" -I swift/ObjectiveC -I swift/Foundation \
     -I swift/Combine -I swift/OSLog -I swift/UniformTypeIdentifiers -I swift/UserNotifications \
     -I swift/Foundation/include -I swift/CoreGraphics -I swift/QuartzCore \
-    -I swift/AppKit -I swift/SwiftUI -I swift/Metal -I swift/Observation -I swift/CoreText -I swift/CoreTransferable \
+    -I swift/AppKit -I swift/SwiftUI -I swift/Metal -I swift/Observation -I swift/CoreText -I swift/CoreTransferable -I swift/DeveloperToolsSupport \
     -resource-dir "$RES" -sdk "$SDK" -target x86_64-apple-macosx26.0 \
     -output-dir "$OUT" >/dev/null 2>&1 || echo "warn: $m symbolgraph failed"
 done
