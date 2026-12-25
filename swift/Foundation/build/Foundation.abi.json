@@ -119805,6 +119805,758 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "Array",
+        "printedName": "Array",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "_bridgeToObjectiveC",
+            "printedName": "_bridgeToObjectiveC()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:Sa10FoundationE19_bridgeToObjectiveCAA7NSArrayCyF",
+            "mangledName": "$sSa10FoundationE19_bridgeToObjectiveCAA7NSArrayCyF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Element>",
+            "declAttributes": [
+              "AccessControl",
+              "Semantics"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_forceBridgeFromObjectiveC",
+            "printedName": "_forceBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[τ_0_0]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[τ_0_0]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:Sa10FoundationE26_forceBridgeFromObjectiveC_6resultyAA7NSArrayC_SayxGSgztFZ",
+            "mangledName": "$sSa10FoundationE26_forceBridgeFromObjectiveC_6resultyAA7NSArrayC_SayxGSgztFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Element>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_conditionallyBridgeFromObjectiveC",
+            "printedName": "_conditionallyBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[τ_0_0]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[τ_0_0]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:Sa10FoundationE34_conditionallyBridgeFromObjectiveC_6resultSbAA7NSArrayC_SayxGSgztFZ",
+            "mangledName": "$sSa10FoundationE34_conditionallyBridgeFromObjectiveC_6resultSbAA7NSArrayC_SayxGSgztFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Element>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_unconditionallyBridgeFromObjectiveC",
+            "printedName": "_unconditionallyBridgeFromObjectiveC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[τ_0_0]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSArray?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSArray",
+                    "printedName": "Foundation.NSArray",
+                    "usr": "c:@M@Foundation@objc(cs)NSArray"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:Sa10FoundationE36_unconditionallyBridgeFromObjectiveCySayxGAA7NSArrayCSgFZ",
+            "mangledName": "$sSa10FoundationE36_unconditionallyBridgeFromObjectiveCySayxGAA7NSArrayCSgFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Element>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "Effects"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:Sa",
+        "mangledName": "$sSa",
+        "moduleName": "Swift",
+        "genericSig": "<τ_0_0>",
+        "sugared_genericSig": "<Element>",
+        "declAttributes": [
+          "EagerMove",
+          "Frozen"
+        ],
+        "isExternal": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "BidirectionalCollection",
+            "printedName": "BidirectionalCollection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ArraySlice",
+                    "printedName": "Swift.ArraySlice<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:s10ArraySliceV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Indices",
+                "printedName": "Indices",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SK",
+            "mangledName": "$sSK"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Collection",
+            "printedName": "Collection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Iterator",
+                "printedName": "Iterator",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IndexingIterator",
+                    "printedName": "Swift.IndexingIterator<[τ_0_0]>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[τ_0_0]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "usr": "s:s16IndexingIteratorV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ArraySlice",
+                    "printedName": "Swift.ArraySlice<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:s10ArraySliceV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Indices",
+                "printedName": "Indices",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sl",
+            "mangledName": "$sSl"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomReflectable",
+            "printedName": "CustomReflectable",
+            "usr": "s:s17CustomReflectableP",
+            "mangledName": "$ss17CustomReflectableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ExpressibleByArrayLiteral",
+            "printedName": "ExpressibleByArrayLiteral",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "ArrayLiteralElement",
+                "printedName": "ArrayLiteralElement",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s25ExpressibleByArrayLiteralP",
+            "mangledName": "$ss25ExpressibleByArrayLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "MutableCollection",
+            "printedName": "MutableCollection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ArraySlice",
+                    "printedName": "Swift.ArraySlice<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:s10ArraySliceV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SM",
+            "mangledName": "$sSM"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RandomAccessCollection",
+            "printedName": "RandomAccessCollection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ArraySlice",
+                    "printedName": "Swift.ArraySlice<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:s10ArraySliceV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Indices",
+                "printedName": "Indices",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sk",
+            "mangledName": "$sSk"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RangeReplaceableCollection",
+            "printedName": "RangeReplaceableCollection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ArraySlice",
+                    "printedName": "Swift.ArraySlice<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:s10ArraySliceV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sm",
+            "mangledName": "$sSm"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sequence",
+            "printedName": "Sequence",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Iterator",
+                "printedName": "Iterator",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IndexingIterator",
+                    "printedName": "Swift.IndexingIterator<[τ_0_0]>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[τ_0_0]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "usr": "s:s16IndexingIteratorV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:ST",
+            "mangledName": "$sST"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ArrayProtocol",
+            "printedName": "_ArrayProtocol",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_Buffer",
+                "printedName": "_Buffer",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "_ArrayBuffer",
+                    "printedName": "Swift._ArrayBuffer<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:s12_ArrayBufferV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s14_ArrayProtocolP",
+            "mangledName": "$ss14_ArrayProtocolP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_DestructorSafeContainer",
+            "printedName": "_DestructorSafeContainer",
+            "usr": "s:s24_DestructorSafeContainerP",
+            "mangledName": "$ss24_DestructorSafeContainerP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_HasContiguousBytes",
+            "printedName": "_HasContiguousBytes",
+            "usr": "s:s19_HasContiguousBytesP",
+            "mangledName": "$ss19_HasContiguousBytesP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_HasCustomAnyHashableRepresentation",
+            "printedName": "_HasCustomAnyHashableRepresentation",
+            "usr": "s:s35_HasCustomAnyHashableRepresentationP",
+            "mangledName": "$ss35_HasCustomAnyHashableRepresentationP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_ObjectiveCType",
+                "printedName": "_ObjectiveCType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSArray",
+                    "printedName": "Foundation.NSArray",
+                    "usr": "c:@M@Foundation@objc(cs)NSArray"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "Dictionary",
         "printedName": "Dictionary",
         "children": [
@@ -124098,357 +124850,357 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Dictionary",
-      "offset": 412515,
+      "offset": 413376,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Dictionary",
-      "offset": 413311,
+      "offset": 414172,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414049,
+      "offset": 414910,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414078,
+      "offset": 414939,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414100,
+      "offset": 414961,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414121,
+      "offset": 414982,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414143,
+      "offset": 415004,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414166,
+      "offset": 415027,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414188,
+      "offset": 415049,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414210,
+      "offset": 415071,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414236,
+      "offset": 415097,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414258,
+      "offset": 415119,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414278,
+      "offset": 415139,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414307,
+      "offset": 415168,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Array",
-      "offset": 414610,
+      "offset": 415471,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Dictionary",
-      "offset": 416815,
+      "offset": 417676,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421059,
+      "offset": 421920,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421090,
+      "offset": 421951,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421115,
+      "offset": 421976,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421149,
+      "offset": 422010,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421170,
+      "offset": 422031,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421194,
+      "offset": 422055,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421215,
+      "offset": 422076,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421233,
+      "offset": 422094,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421257,
+      "offset": 422118,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421279,
+      "offset": 422140,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421297,
+      "offset": 422158,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421326,
+      "offset": 422187,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421349,
+      "offset": 422210,
       "length": 2,
       "value": "99"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421371,
+      "offset": 422232,
       "length": 3,
       "value": "100"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421571,
+      "offset": 422432,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421646,
+      "offset": 422507,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421977,
+      "offset": 422838,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 424396,
+      "offset": 425257,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 424485,
+      "offset": 425346,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 424533,
+      "offset": 425394,
       "length": 7,
       "value": "\"en_US\""
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 425775,
+      "offset": 426636,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 425869,
+      "offset": 426730,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 425911,
+      "offset": 426772,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 425955,
+      "offset": 426816,
       "length": 7,
       "value": "\"en_US\""
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 428187,
+      "offset": 429048,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 429261,
+      "offset": 430122,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 429304,
+      "offset": 430165,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 429348,
+      "offset": 430209,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 430008,
+      "offset": 430869,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 430267,
+      "offset": 431128,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 430419,
+      "offset": 431280,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 432448,
+      "offset": 433309,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 432514,
+      "offset": 433375,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 432578,
+      "offset": 433439,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 445602,
+      "offset": 446463,
       "length": 4,
       "value": "true"
     },

@@ -200,12 +200,21 @@ open class NSFont: NSObject {
         self.fontName = name; self.pointSize = size; self.traits = traits
         super.init()
     }
-    public static let systemFont = NSFont(name: ".SFNS-Regular", size: 13)
-    public static let labelFont = NSFont(name: ".SFNS-Regular", size: 13)
-    public static let boldSystemFont = NSFont(name: ".SFNS-Bold", size: 13)
-    public static let smallSystemFont = NSFont(name: ".SFNS-Regular", size: 11)
-    public static let systemFontSize: CGFloat = 13
-    public static let smallSystemFontSize: CGFloat = 11
+    public class var systemFont: NSFont { return NSFont(name: ".SFNS-Regular", size: 13) }
+    public class var labelFont: NSFont { return NSFont(name: ".SFNS-Regular", size: 13) }
+    public class var boldSystemFont: NSFont { return NSFont(name: ".SFNS-Bold", size: 13) }
+    public class var smallSystemFont: NSFont { return NSFont(name: ".SFNS-Regular", size: 11) }
+    public class var systemFontSize: CGFloat { return 13 }
+    public class var smallSystemFontSize: CGFloat { return 11 }
+    public class func systemFont(ofSize size: CGFloat) -> NSFont {
+        return NSFont(name: ".SFNS-Regular", size: size)
+    }
+    public class func boldSystemFont(ofSize size: CGFloat) -> NSFont {
+        return NSFont(name: ".SFNS-Bold", size: size)
+    }
+    public class func labelFont(ofSize size: CGFloat) -> NSFont {
+        return NSFont(name: ".SFNS-Regular", size: size)
+    }
     public class func systemFontOfSize(_ size: CGFloat) -> NSFont {
         return NSFont(name: ".SFNS-Regular", size: size)
     }

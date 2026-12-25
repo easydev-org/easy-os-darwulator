@@ -252,6 +252,7 @@ public extension NSTouchBarDelegate {
     func touchBar(_ touchBar: NSTouchBar, makeItemForIdentifier identifier: NSTouchBarItem.Identifier) -> NSTouchBarItem? { return nil }
 }
 
+@objc(NSTouchBar)
 open class NSTouchBar: NSObject {
     public typealias CustomizationIdentifier = String
     public var customizationIdentifier: NSTouchBar.CustomizationIdentifier?

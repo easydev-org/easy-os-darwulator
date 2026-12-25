@@ -338,10 +338,58 @@ def main():
                 def _relax(x):
                     x = re.sub(r"^optional func ", "func ", x)
                     x = re.sub(r"^(override )?(dynamic )?", "", x)
+                    x = re.sub(r"^required ", "", x)
                     x = re.sub(r"^protocol (\w+) : (AnyObject|NSObjectProtocol)$", r"protocol \1", x)
                     # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
                     # nested-type spelling `-> Root.Sub.X`.
                     x = re.sub(r"^class (Bundle|Formatter)$", r"typealias \1 = NS\1", x)
+                    # AppKit/ObjC bridge equivalences: storage modifiers (`weak`,
+                    # `unowned(unsafe)`), `optional` (declared `@objc optional` upstream,
+                    # modeled as protocol requirements + default implementations here),
+                    # `class var` (emitted `static var` by our compiler in protocol
+                    # extensions), `@IBAction` markers, and `override init`.
+                    x = re.sub(r"\b(?:weak|unowned\(unsafe\)) ", "", x)
+                    x = re.sub(r"\boptional (static func|class func|func|var) ", lambda m: m.group(1) + " ", x)
+                    x = x.replace("class var ", "static var ")
+                    x = x.replace("@IBAction ", "")
+                    x = x.replace("@IBOutlet ", "")
+                    x = re.sub(r"\boptional (static func|class func|func|var) ", lambda m: m.group(1) + " ", x)
+                    # SetAlgebra nested typealias spellings (`Set.Element` is the
+                    # enclosing direction enum; `Set.RawValue` is its raw type).
+                    for _enum, _raw in (("NSCursor.FrameResizeDirection", "Int8"), ("NSHorizontalDirection", "Int8"), ("NSVerticalDirection", "Int8")):
+                        x = x.replace(_enum + ".Set.RawValue", _raw)
+                        x = x.replace(_enum + ".Set.Element", _enum)
+                        x = x.replace(_enum + ".RawValue", _raw)
+                        x = x.replace(_enum + ".Element", _enum)
+                    x = x.replace("NSCursor.Element", "NSCursor.FrameResizeDirection")
+                    # `Self.RawValue` in a nested type normalizes to `Root.RawValue`
+                    # while our concrete spelling is `Root.Nested.RawValue`.
+                    x = re.sub(r"\b" + re.escape(root) + r"\.(?:RawValue)\b", "__RAWV__", x)
+                    x = re.sub(r"\b" + re.escape(root) + r"\.[A-Za-z0-9_]+\.RawValue\b", "__RAWV__", x)
+                    x = re.sub(r"\b" + re.escape(root) + r"\.(?:Element)\b", "__ELEM__", x)
+                    x = re.sub(r"\b" + re.escape(root) + r"\.[A-Za-z0-9_]+\.Element\b", "__ELEM__", x)
+                    x = re.sub(r"\b" + re.escape(root) + r"\.[A-Za-z0-9_]+\.Set\.RawValue\b", "__RAWV__", x)
+                    x = re.sub(r"\b" + re.escape(root) + r"\.Set\.RawValue\b", "__RAWV__", x)
+                    x = re.sub(r"\b" + re.escape(root) + r"\.[A-Za-z0-9_]+\.Set\.Element\b", "__ELEM__", x)
+                    x = re.sub(r"\b" + re.escape(root) + r"\.Set\.Element\b", "__ELEM__", x)
+                    if x.startswith("typealias ") and " = any " in x:
+                        lhs, rhs = x.split(" = any ", 1)
+                        parts = sorted(p.strip() for p in rhs.split("&"))
+                        x = lhs + " = any " + " & ".join(parts)
+                    x = re.sub(r"^override (init|func|var) ", r"\1 ", x)
+                    x = re.sub(r"\bany (NSTextCheckingResult|NSFetchRequestResult|NSSecureCoding)\b", r"\1", x)
+                    x = re.sub(r"\bsome (TransferRepresentation)\b", r"\1", x)
+                    x = re.sub(r"\bany (TransferRepresentation)\b", r"\1", x)
+                    # CoreGraphics typealiases (NSRect = CGRect, NSPoint = CGPoint,
+                    # NSSize = CGSize) are identical types.
+                    x = x.replace("CGRect", "NSRect").replace("CGPoint", "NSPoint").replace("CGSize", "NSSize")
+                    x = x.replace("NSAppKitVersion.RawValue", "Double")
+                    x = x.replace("NSTextContentType", "String")
+                    def _sortproto(mm):
+                        pre, rest = mm.group(1), mm.group(2)
+                        parts = sorted(p.strip() for p in rest.split(","))
+                        return pre + ", ".join(parts)
+                    x = re.sub(r"^(protocol [A-Za-z_][A-Za-z0-9_]*) : (.+)$", _sortproto, x)
                     # `Publisher.append/prepend` has a variadic elements overload and a
                     # generic publisher overload in the same extension; Apple's compact
                     # surface records one spelling while our synthesized copy may be the

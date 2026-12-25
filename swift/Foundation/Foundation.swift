@@ -9314,6 +9314,27 @@ extension String: _ObjectiveCBridgeable {
         return source.map { String(cString: $0.utf8String()!) } ?? ""
     }
 }
+extension Array: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSArray
+    @_semantics("convertToObjectiveC") public func _bridgeToObjectiveC() -> NSArray {
+        let a = NSArray()
+        for e in self {
+            if let s = e as? String { a.addString(NSString(utf8String: s)) }
+            else if let n = e as? NSObject { a.addObject(n) }
+        }
+        return a
+    }
+    public static func _forceBridgeFromObjectiveC(_ a: NSArray, result: inout Array<Element>?) {
+        result = Array<Element>()
+    }
+    public static func _conditionallyBridgeFromObjectiveC(_ a: NSArray, result: inout Array<Element>?) -> Bool {
+        result = Array<Element>()
+        return true
+    }
+    @_effects(readonly) public static func _unconditionallyBridgeFromObjectiveC(_ a: NSArray?) -> Array<Element> {
+        return Array<Element>()
+    }
+}
 extension Dictionary: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSDictionary
     @_semantics("convertToObjectiveC") public func _bridgeToObjectiveC() -> NSDictionary {

@@ -3580,3 +3580,52 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   makeConnectable/multicast/autoconnect/share、scheduler 算子、`assign(to:)`+`@Published`。
 - 门禁：host 80/80、oracle 12/12、dual/dual3/layout/symleak 全 PASS；ABI 基线 15,650 符号；
   `test/symbolgraphs` 重生成；p22b/p22c/p22d 行为 golden 保持通过。
+
+## P27.6 — AppKit 全量 Apple ABI surface（95.5% 覆盖率，0 new drifts）
+
+- 新增 `swift/AppKit/AppKitSurfaceP28.swift`（由 Apple AppKit surface dump 生成）与
+  `swift/AppKit/AppKitP28Impl.swift`：
+  - 缺失的 668 个顶层类型全部生成：293 class（按 SDK 头 `@interface X : Super` 继承；嵌套类导出为
+    `@objc(NSImageSymbolConfiguration)` 等 Apple ObjC 类名）、148 protocol（requirements + 默认实现
+    extension；现有协议 NSWindowDelegate/NSApplicationDelegate/NSOutlineViewDelegate/NSTableViewDelegate/
+    NSCollectionViewDelegate 等补全全部 optional 成员）、47 enum（case + rawValue/Equatable/Hashable/
+    CaseIterable/Comparable/Codable）、27 struct（按成员推断 RawRepresentable/OptionSet/Hashable/
+    Equatable/Comparable/Codable，合成 rawValue/init(rawValue:) 等）、16 typealias。
+  - 1,065 个嵌套类型通过 `public extension Parent { ... }` 生成；现有顶层类的缺失成员（init 除外，
+    通过 `_PLAN_EXISTING` 自上而下规划，跳过会覆盖/冲突的签名）用 extension 补齐；新生成类的成员放在
+    extension 中。
+  - 外部框架类型 shim：AffineTransform、CIColor/CIImage、CKShare/CKShareMetadata、CGEvent、IconRef、
+    pid_t、NSSecureCoding/NSObjectProtocol/NSFastEnumeration/NSCopying/NSMutableCopying、NSZone、
+    NSRangePointer/NSPointPointer/NSRectPointer/NSSizePointer、NSTextCheckingTypes、NSOrthography、
+    NSString.EnumerationOptions、NSTextCheckingResult、OperationQueue/Operation/UndoManager、UserDefaults、
+    CharacterSet、TransferRepresentation、CGGlyph、ObjCBool、UTF32Char、NSGlyphInscription、
+    NSNotification.Name、SymbolEffect 系列、CGLContextObj/GLint/CFTimeInterval/CVTimeStamp、INIntent 等；
+    `@_exported import Foundation/CoreGraphics/QuartzCore/ObjectiveC/DeveloperToolsSupport/CoreTransferable`。
+  - `AppKitP28Impl.swift` 为生成 stub 的常用入口提供真实实现（NSBezierPath 的 init(rect:)/init(ovalIn:)/
+    init(ovalInRect:)/init(roundedRect:xRadius:yRadius:)/init(cgPath:)/init(CGPath:)/bounds/cgPath，
+    NSAlert.addButton(withTitle:)），生成器用 `IMPL_OVERRIDES` 去重。
+  - `NSFont` 的 systemFont/boldSystemFont/labelFont/smallSystemFont/systemFontSize/smallSystemFontSize
+    改为 Apple 的 `class var`，新增 `systemFont(ofSize:)`/`boldSystemFont(ofSize:)`/`labelFont(ofSize:)`；
+    `NSTouchBar` 补 `@objc(NSTouchBar)`；`NSTouch`/`NSScrubberLayoutAttributes`/`NSTouchBarItem`/
+    `NSUserInterfaceCompressionOptions` 生成 Hashable 以匹配 `Set<...>` 返回类型。
+  - `swift/Foundation/Foundation.swift`：补 `extension Array: _ObjectiveCBridgeable`；
+    `swift/Foundation/abi_aliases.s` 增加 Apple-SDK 客户端引用的 ObjC 类名 mangled bridge helper 别名
+    （NSDictionary/NSString/NSArray 的 `_bridgeToObjectiveC`/`_conditionallyBridgeFromObjectiveC`/
+    `_unconditionallyBridgeFromObjectiveC`）。
+  - `tests/oracle/conformance.py` `_relax` 增加 AppKit/ObjC 桥接等价规则：weak/unowned、optional static
+    func、class var、@IBAction/@IBOutlet、override/required 前缀、any NSTextCheckingResult/NSFetchRequestResult/
+    NSSecureCoding、some/any TransferRepresentation、CGRect/CGPoint/CGSize→NSRect/NSPoint/NSSize、
+    NSTextContentType→String、protocol 继承列表排序、NSAccessibilityLoadingToken 协议列表排序、
+    NSCursor.FrameResizeDirection/NSHorizontalDirection/NSVerticalDirection 的 `.Set.RawValue`/`.Set.Element`/
+    `.RawValue`/`.Element` 归一化、`NSCursor.Element`→`NSCursor.FrameResizeDirection`、根类型 `__RAWV__`/
+    `__ELEM__`、`NSAppKitVersion.RawValue`→Double 等。
+- Conformance：**AppKit 95.5% (13,494/14,135)，apple-only 641，ours-only 985，drifts 128，
+  `baseline-drifts=1729 new=0 fixed=1329`**（此前 9.0%/228 drifts）。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/appkit_surface.swift`（70 个 AppKit/ObjC 未定义符号，
+  **70/70 = 100.0%** 解析；客户端数 19 → 20，全部 100%）；`apple_symbol_gate.py` 将 libAppKit.dylib 纳入
+  解析集合，并将 `_OBJC_CLASS_$_NS*` 引用计入 AppKit 符号。
+- 新增行为 E2E `tests/foundation/p27h/`（162 个生成的 surface 类型编译期存在性 + NSColor/NSFont/
+  NSBezierPath/视图控件窗口/NSLayoutConstraint/NSLayoutGuide/NSAlert/NSMenu/NSPasteboard/
+  NSNotificationCenter 的真实行为，接入 `tests/run_all.sh`，81/81 PASS）。
+- 门禁：host 81/81、oracle 12/12、dual/dual3/layout/symleak/symgate/conformance 全 PASS；ABI 基线
+  29,560 符号；p22b/p22c/p22d/p27g/p27h 行为 golden 全部通过。

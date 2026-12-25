@@ -29,6 +29,7 @@ LIBM = {
     "Combine": os.path.join(ROOT, "swift", "Combine", "libCombine.dylib"),
     "Observation": os.path.join(ROOT, "swift", "Observation", "libObservation.dylib"),
     "Foundation": os.path.join(ROOT, "swift", "Foundation", "libFoundation.dylib"),
+    "AppKit": os.path.join(ROOT, "swift", "AppKit", "libAppKit.dylib"),
 }
 LIB = LIBM["SwiftUI"]
 
@@ -67,6 +68,7 @@ def main():
     ours = set()
     for lib in LIBM.values():
         ours |= exported_symbols(lib)
+    appkit_objc_classes = set(s for s in exported_symbols(LIBM["AppKit"]) if s.startswith("_OBJC_CLASS_$_NS"))
     clients = {}
     tmp = tempfile.mkdtemp(prefix="dw_abi_gate_")
     for src in srcs:
@@ -75,7 +77,8 @@ def main():
         if und is None:
             print("CLIENT COMPILE FAIL", name, err)
             return 1
-        ui = [s for s in und if "7SwiftUI" in s or "7Combine" in s or "11Observation" in s or "10Foundation" in s]
+        ui = [s for s in und if "7SwiftUI" in s or "7Combine" in s or "11Observation" in s or "10Foundation" in s
+              or "6AppKit" in s or s in appkit_objc_classes]
         missing = sorted(s for s in ui if s not in ours)
         resolved = sorted(s for s in ui if s in ours)
         clients[name] = {"undefined": len(ui), "resolved": len(resolved),
