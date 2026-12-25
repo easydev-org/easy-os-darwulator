@@ -242,6 +242,8 @@ public struct CharacterSet: OptionSet, Hashable, Codable {
 
 public typealias CodableAttributedStringKey = DecodableAttributedStringKey & EncodableAttributedStringKey
 
+public typealias CodableWithConfiguration = DecodableWithConfiguration & EncodableWithConfiguration
+
 public struct ComparableComparator<Compared>: Hashable where Compared : Comparable {
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -293,6 +295,14 @@ public extension DecodableAttributedStringKey {
     public static func decode(from decoder: any Decoder) throws -> Self.Value { fatalError() }
 }
 
+public protocol DecodableWithConfiguration {
+    associatedtype DecodingConfiguration
+    init(from decoder: any Decoder, configuration: Self.DecodingConfiguration) throws
+}
+public extension DecodableWithConfiguration {
+    public init(from decoder: any Decoder, configuration: Self.DecodingConfiguration) throws { fatalError() }
+}
+
 public protocol DecodingConfigurationProviding {
     associatedtype DecodingConfiguration
     static var decodingConfiguration: Self.DecodingConfiguration { get }
@@ -312,6 +322,14 @@ public protocol EncodableAttributedStringKey: AttributedStringKey {
 }
 public extension EncodableAttributedStringKey {
     public static func encode(_ value: Self.Value, to encoder: any Encoder) throws { fatalError() }
+}
+
+public protocol EncodableWithConfiguration {
+    associatedtype EncodingConfiguration
+    func encode(to encoder: any Encoder, configuration: Self.EncodingConfiguration) throws
+}
+public extension EncodableWithConfiguration {
+    public func encode(to encoder: any Encoder, configuration: Self.EncodingConfiguration) throws { fatalError() }
 }
 
 public protocol EncodingConfigurationProviding {

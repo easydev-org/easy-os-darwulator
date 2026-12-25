@@ -234373,6 +234373,14 @@
     "subscript(_:)"
    ]
   },
+  "s:10Foundation24CodableWithConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CodableWithConfiguration = DecodableWithConfiguration & EncodableWithConfiguration",
+   "title": [
+    "CodableWithConfiguration"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238243,6 +238251,76 @@
    "sig": "typealias CodableAttributedStringKey = DecodableAttributedStringKey & EncodableAttributedStringKey",
    "title": [
     "CodableAttributedStringKey"
+   ]
+  },
+  "s:10Foundation26DecodableWithConfigurationP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol DecodableWithConfiguration",
+   "title": [
+    "DecodableWithConfiguration"
+   ]
+  },
+  "s:10Foundation26DecodableWithConfigurationP08DecodingD0Qa": {
+   "access": "public",
+   "kind": "swift.associatedtype",
+   "sig": "associatedtype DecodingConfiguration",
+   "title": [
+    "DecodableWithConfiguration",
+    "DecodingConfiguration"
+   ]
+  },
+  "s:10Foundation26DecodableWithConfigurationP4from13configurationxs7Decoder_p_08DecodingD0QztKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder, configuration: Self.DecodingConfiguration) throws",
+   "title": [
+    "DecodableWithConfiguration",
+    "init(from:configuration:)"
+   ]
+  },
+  "s:10Foundation26DecodableWithConfigurationPAAE4from13configurationxs7Decoder_p_08DecodingD0QztKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder, configuration: Self.DecodingConfiguration) throws",
+   "title": [
+    "DecodableWithConfiguration",
+    "init(from:configuration:)"
+   ]
+  },
+  "s:10Foundation26EncodableWithConfigurationP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol EncodableWithConfiguration",
+   "title": [
+    "EncodableWithConfiguration"
+   ]
+  },
+  "s:10Foundation26EncodableWithConfigurationP08EncodingD0Qa": {
+   "access": "public",
+   "kind": "swift.associatedtype",
+   "sig": "associatedtype EncodingConfiguration",
+   "title": [
+    "EncodableWithConfiguration",
+    "EncodingConfiguration"
+   ]
+  },
+  "s:10Foundation26EncodableWithConfigurationP6encode2to13configurationys7Encoder_p_08EncodingD0QztKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder, configuration: Self.EncodingConfiguration) throws",
+   "title": [
+    "EncodableWithConfiguration",
+    "encode(to:configuration:)"
+   ]
+  },
+  "s:10Foundation26EncodableWithConfigurationPAAE6encode2to13configurationys7Encoder_p_08EncodingD0QztKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder, configuration: Self.EncodingConfiguration) throws",
+   "title": [
+    "EncodableWithConfiguration",
+    "encode(to:configuration:)"
    ]
   },
   "s:10Foundation26FloatingPointParseStrategyV": {

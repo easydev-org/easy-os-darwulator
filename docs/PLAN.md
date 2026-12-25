@@ -3803,3 +3803,12 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 84.3%（13,792/16,367，apple-only 2,575，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
   ABI 基线 43,148 符号；全部门禁 PASS；缺失顶层类型 12 → 10。
+
+## P27.7p — Decodable/EncodableWithConfiguration + CodableWithConfiguration（缺失顶层类型 8）
+
+- `FoundationSurfaceP28.swift` 新增 `DecodableWithConfiguration`、`EncodableWithConfiguration` 协议及
+  `CodableWithConfiguration` 复合 typealias（跳过依赖 `ConfigurationProvider` 泛型约束的
+  `CodableConfiguration` property wrapper）。
+- Conformance：**Foundation 84.3%（13,799/16,367，apple-only 2,568，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
+  ABI 基线 43,157 符号；全部门禁 PASS；缺失顶层类型 10 → 8。
