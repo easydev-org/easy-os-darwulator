@@ -79,3 +79,16 @@ extension AttributedString.UnicodeScalarView: RandomAccessCollection {
     public func index(before i: AttributedString.Index) -> AttributedString.Index { AttributedString.Index(i.offset - 1) }
     public subscript(i: AttributedString.Index) -> Unicode.Scalar { fatalError() }
 }
+
+extension URL {
+    public func _bridgeToObjectiveC() -> NSURL { return ns }
+    public static func _forceBridgeFromObjectiveC(_ source: NSURL, result: inout URL?) { result = URL(source) }
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSURL, result: inout URL?) -> Bool { result = URL(source); return true }
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSURL?) -> URL { return URL(source ?? NSURL(filePath: "/")) }
+}
+extension Calendar {
+    public func _bridgeToObjectiveC() -> NSCalendar { let c = NSCalendar(identifier: identifier.debugDescription); c.calendar = self; return c }
+    public static func _forceBridgeFromObjectiveC(_ source: NSCalendar, result: inout Calendar?) { result = source.calendar }
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSCalendar, result: inout Calendar?) -> Bool { result = source.calendar; return true }
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSCalendar?) -> Calendar { return source?.calendar ?? Calendar(identifier: .gregorian) }
+}

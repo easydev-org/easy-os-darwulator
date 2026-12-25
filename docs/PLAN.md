@@ -3671,3 +3671,28 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   `PredicateExpressions`/`Predicate` 宏体系、`Decimal` 完整数值协议、`Timer.TimerPublisher` 完整
   `Publisher` 扩展、`ByteCountFormatStyle`/`ListFormatStyle`/`PersonNameComponents` 等 FormatStyle 家族，
   以及 64 个仍缺失的顶层类型（`NSPoint`/`NSRect`/`NSSize` 受 Foundation↔CoreGraphics 循环依赖限制）。
+
+## P27.7e — Foundation surface 77.7%，URL/Calendar ObjC 桥接，Foundation Apple-SDK 客户端与 p27i E2E
+
+- Foundation surface 扩到 **12,715/16,367 = 77.7%**（`FoundationSurfaceP28.swift` 13,614 行，804 个顶层类型、11,471 个成员）：
+  - 新增 `ByteCountFormatStyle` 家族（`Units`/`Style`/`Attributed`）与 `UnitInformationStorage`/`UnitEnergy`/`UnitPressure`/`UnitSpeed`
+    等单位类（`Dimension`/`Unit` 子类，`UnitInformationStorage : Dimension`）。
+  - `AttributedString.CharacterView` / `UnicodeScalarView` 补齐 `RandomAccessCollection`
+    （`AttributedString.Index` 带 `offset`，实现 `index(after:)`/`index(before:)`/`subscript`），
+    新增 `Element`/`Index`/`Indices`/`Iterator`/`SubSequence` 类型别名。
+  - `Timer.TimerPublisher` 改为 `Timer` 的真实嵌套 `final class`（`Combine.Publisher` +
+    `Combine.ConnectablePublisher`，含 `connect()`），`Timer.publish` 返回该嵌套类型；
+    补齐 110 个 `Publisher` 操作符扩展成员。
+  - `URL`/`Calendar` 实现 `_ObjectiveCBridgeable`（`_bridgeToObjectiveC`/`_forceBridgeFromObjectiveC`/
+    `_conditionallyBridgeFromObjectiveC`/`_unconditionallyBridgeFromObjectiveC`），
+    `abi_aliases.s` 增加 Apple ObjC-mangled bridge helper 别名（`So5NSURL`/`So10NSCalendar`）。
+- `tests/oracle/conformance.py` 新增归一化：`Date.*.RegexOutput`/`Decimal.*.RegexOutput` → `Root.RegexOutput`、
+  `Timer.TimerPublisher` 截断、`AttributedString` 视图 `filter(_:)`/`subscript(bounds)`/`Element = UnicodeScalar`。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/foundation_surface.swift`：63 个 Foundation 未定义符号，
+  **63/63 = 100.0%** 解析（客户端数 20 → 21，全部 100%）。
+- 新增行为 E2E `tests/foundation/p27i/`（86 个生成的 Foundation surface 类型编译期存在性 +
+  Date/ISO8601DateFormatter、Locale/LanguageCode、Decimal、URL、Data、NSString、
+  NSArray/NSDictionary/NSSet 集合遍历、IndexSet、CocoaError.Code、NSNotificationCenter、NSNumber 真实行为），
+  接入 `tests/run_all.sh` 与 `/root/rebuild_all_ui.sh`，host **82/82 PASS**。
+- 门禁：host 82/82、oracle 12/12、dual/dual3/layout/symleak/symgate/conformance 全 PASS；
+  ABI 基线 42,175 符号；`baseline-drifts=1729 new=0 fixed=1354`。

@@ -5802,6 +5802,50 @@ public extension BlockOperation {
     public convenience init(block: @escaping @Sendable () -> Void) { fatalError() }
 }
 
+public extension Bundle {
+    public class var allBundles: [Bundle] { fatalError() }
+    public class var allFrameworks: [Bundle] { fatalError() }
+    public var appStoreReceiptURL: URL? { get { fatalError() } }
+    public var builtInPlugInsPath: String? { get { fatalError() } }
+    public var builtInPlugInsURL: URL? { get { fatalError() } }
+    public func classNamed(_ className: String) -> AnyClass? { fatalError() }
+    public var developmentLocalization: String? { get { fatalError() } }
+    public class var didLoadNotification: NSNotification.Name { fatalError() }
+    public var executableArchitectures: [NSNumber]? { get { fatalError() } }
+    public var executableURL: URL? { get { fatalError() } }
+    public func loadAndReturnError() throws { fatalError() }
+    public var localizations: [String] { get { fatalError() } }
+    public var localizedInfoDictionary: [String : Any]? { get { fatalError() } }
+    public class var main: Bundle { fatalError() }
+    public func object(forInfoDictionaryKey key: String) -> Any? { fatalError() }
+    public func path(forAuxiliaryExecutable executableName: String) -> String? { fatalError() }
+    public func path(forResource name: String?, ofType ext: String?) -> String? { fatalError() }
+    public func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?) -> String? { fatalError() }
+    public func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> String? { fatalError() }
+    public func paths(forResourcesOfType ext: String?, inDirectory subpath: String?) -> [String] { fatalError() }
+    public func paths(forResourcesOfType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> [String] { fatalError() }
+    public var preferredLocalizations: [String] { get { fatalError() } }
+    public class func preferredLocalizations(from localizationsArray: [String]) -> [String] { fatalError() }
+    public class func preferredLocalizations(from localizationsArray: [String], forPreferences preferencesArray: [String]?) -> [String] { fatalError() }
+    public func preflight() throws { fatalError() }
+    public var principalClass: AnyClass? { get { fatalError() } }
+    public var privateFrameworksPath: String? { get { fatalError() } }
+    public var privateFrameworksURL: URL? { get { fatalError() } }
+    public var sharedFrameworksPath: String? { get { fatalError() } }
+    public var sharedFrameworksURL: URL? { get { fatalError() } }
+    public var sharedSupportPath: String? { get { fatalError() } }
+    public var sharedSupportURL: URL? { get { fatalError() } }
+    public func unload() -> Bool { fatalError() }
+    public func url(forAuxiliaryExecutable executableName: String) -> URL? { fatalError() }
+    public func url(forResource name: String?, withExtension ext: String?) -> URL? { fatalError() }
+    public func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?) -> URL? { fatalError() }
+    public class func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> URL? { fatalError() }
+    public func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> URL? { fatalError() }
+    public func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?) -> [URL]? { fatalError() }
+    public class func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> [URL]? { fatalError() }
+    public func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> [URL]? { fatalError() }
+}
+
 public extension ByteCountFormatStyle {
     public var allowedUnits: ByteCountFormatStyle.Units { get { fatalError() } set { fatalError() } }
     public var attributed: ByteCountFormatStyle.Attributed { fatalError() }
@@ -6663,6 +6707,24 @@ public extension Date.VerbatimFormatStyle.Attributed {
     // UNPARSED: subscript<T>(dynamicMember key: WritableKeyPath<Date.VerbatimFormatStyle, T>) -> T { get set }
 }
 
+public extension DateComponents {
+    public var calendar: Calendar? { get { fatalError() } set { fatalError() } }
+    public var date: Date? { get { fatalError() } }
+    public var dayOfYear: Int? { get { fatalError() } set { fatalError() } }
+    public var era: Int? { get { fatalError() } set { fatalError() } }
+    public var isLeapMonth: Bool? { get { fatalError() } set { fatalError() } }
+    public var isValidDate: Bool { get { fatalError() } }
+    public func isValidDate(in calendar: Calendar) -> Bool { fatalError() }
+    public var nanosecond: Int? { get { fatalError() } set { fatalError() } }
+    public var quarter: Int? { get { fatalError() } set { fatalError() } }
+    public mutating func setValue(_ value: Int?, for component: Calendar.Component) { fatalError() }
+    public var timeZone: TimeZone? { get { fatalError() } set { fatalError() } }
+    public var weekOfMonth: Int? { get { fatalError() } set { fatalError() } }
+    public var weekOfYear: Int? { get { fatalError() } set { fatalError() } }
+    public var weekdayOrdinal: Int? { get { fatalError() } set { fatalError() } }
+    public var yearForWeekOfYear: Int? { get { fatalError() } set { fatalError() } }
+}
+
 public extension DateComponentsFormatter {
     public var allowedUnits: NSCalendar.Unit { get { fatalError() } set { fatalError() } }
     public var allowsFractionalUnits: Bool { get { fatalError() } set { fatalError() } }
@@ -7113,6 +7175,10 @@ public extension FormatStyleCapitalizationContext {
     public static var middleOfSentence: FormatStyleCapitalizationContext { fatalError() }
     public static var standalone: FormatStyleCapitalizationContext { fatalError() }
     public static var unknown: FormatStyleCapitalizationContext { fatalError() }
+}
+
+public extension Formatter {
+    public func editingString(for obj: Any) -> String? { fatalError() }
 }
 
 public extension HTTPCookie {
@@ -10938,6 +11004,18 @@ public extension PresentationIntent.TableColumn {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(alignment: PresentationIntent.TableColumn.Alignment) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+}
+
+public extension Process {
+    public var currentDirectoryURL: URL? { get { fatalError() } set { fatalError() } }
+    public class var didTerminateNotification: NSNotification.Name { fatalError() }
+    public var executableURL: URL? { get { fatalError() } set { fatalError() } }
+    public var launchRequirementData: Data? { get { fatalError() } set { fatalError() } }
+    public var qualityOfService: QualityOfService { get { fatalError() } set { fatalError() } }
+    public func resume() -> Bool { fatalError() }
+    public func run() throws { fatalError() }
+    public class func run(_ url: URL, arguments: [String], terminationHandler: (@Sendable (Process) -> Void)?) throws -> Process { fatalError() }
+    public func suspend() -> Bool { fatalError() }
 }
 
 public extension ProcessInfo {
