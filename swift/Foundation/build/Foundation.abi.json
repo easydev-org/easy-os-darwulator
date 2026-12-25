@@ -628051,6 +628051,1348 @@
                 "mangledName": "$sSH"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "add",
+            "printedName": "add(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9NSDecimala10FoundationE3addyyABF",
+            "mangledName": "$sSo9NSDecimala10FoundationE3addyyABF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Mutating",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Function",
+            "name": "advanced",
+            "printedName": "advanced(by:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9NSDecimala10FoundationE8advanced2byA2B_tF",
+            "mangledName": "$sSo9NSDecimala10FoundationE8advanced2byA2B_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "distance",
+            "printedName": "distance(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9NSDecimala10FoundationE8distance2toA2B_tF",
+            "mangledName": "$sSo9NSDecimala10FoundationE8distance2toA2B_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "divide",
+            "printedName": "divide(by:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9NSDecimala10FoundationE6divide2byyAB_tF",
+            "mangledName": "$sSo9NSDecimala10FoundationE6divide2byyAB_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Mutating",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Var",
+            "name": "exponent",
+            "printedName": "exponent",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE8exponentSivp",
+            "mangledName": "$sSo9NSDecimala10FoundationE8exponentSivp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE8exponentSivg",
+                "mangledName": "$sSo9NSDecimala10FoundationE8exponentSivg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "floatingPointClass",
+            "printedName": "floatingPointClass",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointClassification",
+                "printedName": "Swift.FloatingPointClassification",
+                "usr": "s:s27FloatingPointClassificationO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE18floatingPointClasss08FloatingD14ClassificationOvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE18floatingPointClasss08FloatingD14ClassificationOvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointClassification",
+                    "printedName": "Swift.FloatingPointClassification",
+                    "usr": "s:s27FloatingPointClassificationO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE18floatingPointClasss08FloatingD14ClassificationOvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE18floatingPointClasss08FloatingD14ClassificationOvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "greatestFiniteMagnitude",
+            "printedName": "greatestFiniteMagnitude",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE23greatestFiniteMagnitudeABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE23greatestFiniteMagnitudeABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE23greatestFiniteMagnitudeABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE23greatestFiniteMagnitudeABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isCanonical",
+            "printedName": "isCanonical",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE11isCanonicalSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE11isCanonicalSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE11isCanonicalSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE11isCanonicalSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isFinite",
+            "printedName": "isFinite",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE8isFiniteSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE8isFiniteSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE8isFiniteSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE8isFiniteSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isInfinite",
+            "printedName": "isInfinite",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE10isInfiniteSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE10isInfiniteSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE10isInfiniteSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE10isInfiniteSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isNaN",
+            "printedName": "isNaN",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE5isNaNSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE5isNaNSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE5isNaNSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE5isNaNSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isNormal",
+            "printedName": "isNormal",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE8isNormalSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE8isNormalSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE8isNormalSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE8isNormalSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isSignMinus",
+            "printedName": "isSignMinus",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE11isSignMinusSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE11isSignMinusSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE11isSignMinusSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE11isSignMinusSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isSignaling",
+            "printedName": "isSignaling",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE11isSignalingSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE11isSignalingSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE11isSignalingSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE11isSignalingSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isSignalingNaN",
+            "printedName": "isSignalingNaN",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE14isSignalingNaNSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE14isSignalingNaNSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE14isSignalingNaNSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE14isSignalingNaNSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isSubnormal",
+            "printedName": "isSubnormal",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE11isSubnormalSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE11isSubnormalSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE11isSubnormalSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE11isSubnormalSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isZero",
+            "printedName": "isZero",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE6isZeroSbvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE6isZeroSbvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE6isZeroSbvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE6isZeroSbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "leastFiniteMagnitude",
+            "printedName": "leastFiniteMagnitude",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE20leastFiniteMagnitudeABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE20leastFiniteMagnitudeABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE20leastFiniteMagnitudeABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE20leastFiniteMagnitudeABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "leastNonzeroMagnitude",
+            "printedName": "leastNonzeroMagnitude",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE21leastNonzeroMagnitudeABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE21leastNonzeroMagnitudeABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE21leastNonzeroMagnitudeABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE21leastNonzeroMagnitudeABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "leastNormalMagnitude",
+            "printedName": "leastNormalMagnitude",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE20leastNormalMagnitudeABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE20leastNormalMagnitudeABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE20leastNormalMagnitudeABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE20leastNormalMagnitudeABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "magnitude",
+            "printedName": "magnitude",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE9magnitudeABvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE9magnitudeABvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE9magnitudeABvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE9magnitudeABvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "multiply",
+            "printedName": "multiply(by:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9NSDecimala10FoundationE8multiply2byyAB_tF",
+            "mangledName": "$sSo9NSDecimala10FoundationE8multiply2byyAB_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Mutating",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Var",
+            "name": "nan",
+            "printedName": "nan",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE3nanABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE3nanABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE3nanABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE3nanABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "negate",
+            "printedName": "negate()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9NSDecimala10FoundationE6negateyyF",
+            "mangledName": "$sSo9NSDecimala10FoundationE6negateyyF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Mutating",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Var",
+            "name": "nextDown",
+            "printedName": "nextDown",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE8nextDownABvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE8nextDownABvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE8nextDownABvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE8nextDownABvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "nextUp",
+            "printedName": "nextUp",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE6nextUpABvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE6nextUpABvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE6nextUpABvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE6nextUpABvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "pi",
+            "printedName": "pi",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE2piABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE2piABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE2piABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE2piABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "quietNaN",
+            "printedName": "quietNaN",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE8quietNaNABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE8quietNaNABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE8quietNaNABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE8quietNaNABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "radix",
+            "printedName": "radix",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE5radixSivpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE5radixSivpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE5radixSivgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE5radixSivgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sign",
+            "printedName": "sign",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointSign",
+                "printedName": "Swift.FloatingPointSign",
+                "usr": "s:s17FloatingPointSignO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE4signs17FloatingPointSignOvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE4signs17FloatingPointSignOvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointSign",
+                    "printedName": "Swift.FloatingPointSign",
+                    "usr": "s:s17FloatingPointSignO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE4signs17FloatingPointSignOvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE4signs17FloatingPointSignOvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "significand",
+            "printedName": "significand",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE11significandABvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE11significandABvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE11significandABvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE11significandABvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "subtract",
+            "printedName": "subtract(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9NSDecimala10FoundationE8subtractyyABF",
+            "mangledName": "$sSo9NSDecimala10FoundationE8subtractyyABF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Mutating",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Var",
+            "name": "ulp",
+            "printedName": "ulp",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE3ulpABvp",
+            "mangledName": "$sSo9NSDecimala10FoundationE3ulpABvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE3ulpABvg",
+                "mangledName": "$sSo9NSDecimala10FoundationE3ulpABvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "zero",
+            "printedName": "zero",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9NSDecimala10FoundationE4zeroABvpZ",
+            "mangledName": "$sSo9NSDecimala10FoundationE4zeroABvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9NSDecimala10FoundationE4zeroABvgZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE4zeroABvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",

@@ -301139,6 +301139,15 @@
     "setValue(_:forKey:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE10isInfiniteSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isInfinite: Bool { get }",
+   "title": [
+    "Decimal",
+    "isInfinite"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -301936,6 +301945,51 @@
     "description"
    ]
   },
+  "s:So9NSDecimala10FoundationE11isCanonicalSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isCanonical: Bool { get }",
+   "title": [
+    "Decimal",
+    "isCanonical"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11isSignMinusSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSignMinus: Bool { get }",
+   "title": [
+    "Decimal",
+    "isSignMinus"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11isSignalingSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSignaling: Bool { get }",
+   "title": [
+    "Decimal",
+    "isSignaling"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11isSubnormalSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSubnormal: Bool { get }",
+   "title": [
+    "Decimal",
+    "isSubnormal"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11significandABvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var significand: Decimal { get }",
+   "title": [
+    "Decimal",
+    "significand"
+   ]
+  },
   "s:So9NSDecimala10FoundationE12RoundingModea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -301943,6 +301997,15 @@
    "title": [
     "Decimal",
     "RoundingMode"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE14isSignalingNaNSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSignalingNaN: Bool { get }",
+   "title": [
+    "Decimal",
+    "isSignalingNaN"
    ]
   },
   "s:So9NSDecimala10FoundationE16CalculationErrora": {
@@ -301972,6 +302035,159 @@
     "IntegerLiteralType"
    ]
   },
+  "s:So9NSDecimala10FoundationE18floatingPointClasss08FloatingD14ClassificationOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var floatingPointClass: FloatingPointClassification { get }",
+   "title": [
+    "Decimal",
+    "floatingPointClass"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE20leastFiniteMagnitudeABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var leastFiniteMagnitude: Decimal { get }",
+   "title": [
+    "Decimal",
+    "leastFiniteMagnitude"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE20leastNormalMagnitudeABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var leastNormalMagnitude: Decimal { get }",
+   "title": [
+    "Decimal",
+    "leastNormalMagnitude"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE21leastNonzeroMagnitudeABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var leastNonzeroMagnitude: Decimal { get }",
+   "title": [
+    "Decimal",
+    "leastNonzeroMagnitude"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE23greatestFiniteMagnitudeABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var greatestFiniteMagnitude: Decimal { get }",
+   "title": [
+    "Decimal",
+    "greatestFiniteMagnitude"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE2piABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var pi: Decimal { get }",
+   "title": [
+    "Decimal",
+    "pi"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE3addyyABF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func add(_ other: Decimal)",
+   "title": [
+    "Decimal",
+    "add(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE3nanABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var nan: Decimal { get }",
+   "title": [
+    "Decimal",
+    "nan"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE3ulpABvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var ulp: Decimal { get }",
+   "title": [
+    "Decimal",
+    "ulp"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE4signs17FloatingPointSignOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sign: FloatingPointSign { get }",
+   "title": [
+    "Decimal",
+    "sign"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE4zeroABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var zero: Decimal { get }",
+   "title": [
+    "Decimal",
+    "zero"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE5isNaNSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isNaN: Bool { get }",
+   "title": [
+    "Decimal",
+    "isNaN"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE5radixSivpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var radix: Int { get }",
+   "title": [
+    "Decimal",
+    "radix"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE6divide2byyAB_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func divide(by other: Decimal)",
+   "title": [
+    "Decimal",
+    "divide(by:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE6isZeroSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isZero: Bool { get }",
+   "title": [
+    "Decimal",
+    "isZero"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE6negateyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func negate()",
+   "title": [
+    "Decimal",
+    "negate()"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE6nextUpABvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var nextUp: Decimal { get }",
+   "title": [
+    "Decimal",
+    "nextUp"
+   ]
+  },
   "s:So9NSDecimala10FoundationE6string6localeABSgSSh_AC6LocaleVSghtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -301979,6 +302195,96 @@
    "title": [
     "Decimal",
     "init(string:locale:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8advanced2byA2B_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func advanced(by n: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "advanced(by:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8distance2toA2B_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func distance(to other: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "distance(to:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8exponentSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var exponent: Int { get }",
+   "title": [
+    "Decimal",
+    "exponent"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8isFiniteSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isFinite: Bool { get }",
+   "title": [
+    "Decimal",
+    "isFinite"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8isNormalSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isNormal: Bool { get }",
+   "title": [
+    "Decimal",
+    "isNormal"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8multiply2byyAB_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func multiply(by other: Decimal)",
+   "title": [
+    "Decimal",
+    "multiply(by:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8nextDownABvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var nextDown: Decimal { get }",
+   "title": [
+    "Decimal",
+    "nextDown"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8quietNaNABvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var quietNaN: Decimal { get }",
+   "title": [
+    "Decimal",
+    "quietNaN"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE8subtractyyABF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Decimal)",
+   "title": [
+    "Decimal",
+    "subtract(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE9magnitudeABvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var magnitude: Decimal { get }",
+   "title": [
+    "Decimal",
+    "magnitude"
    ]
   },
   "s:So9NSDecimalaABycfc": {

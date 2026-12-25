@@ -3746,3 +3746,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 82.4%（13,486/16,367，apple-only 2,881，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.3%；host 82/82；
   ABI 基线 42,987 符号；全部门禁 PASS。
+
+## P27.7k — Decimal 算术/属性成员（Foundation 82.6%）
+
+- `FoundationSurfaceP28.swift` 为 Clang 导入的 `Decimal`（`NSDecimal`）补齐可安全扩展的成员：
+  `add(_:)`/`subtract(_:)`/`multiply(by:)`/`divide(by:)`/`advanced(by:)`/`distance(to:)`/`negate()`/
+  `isFinite`/`isNaN`/`isZero`/`isNormal`/`isInfinite`/`exponent`/`sign`/`significand`/`magnitude`/
+  `ulp`/`nextUp`/`nextDown`/`zero`/`nan`/`pi`/`greatestFiniteMagnitude`/`leastNormalMagnitude` 等；
+  跳过 Comparable/Range 运算符与 `init`/`encode`/`hash`（Clang 导入类型的合成一致性不可扩展）。
+- Conformance：**Foundation 82.6%（13,520/16,367，apple-only 2,847，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.3%；host 82/82；
+  ABI 基线 43,021 符号；全部门禁 PASS。

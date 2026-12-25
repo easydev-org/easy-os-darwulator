@@ -7645,6 +7645,43 @@ public extension DateIntervalFormatter {
     public var timeZone: TimeZone! { get { fatalError() } set { fatalError() } }
 }
 
+public extension Decimal {
+    public mutating func add(_ other: Decimal) { fatalError() }
+    public func advanced(by n: Decimal) -> Decimal { fatalError() }
+    public func distance(to other: Decimal) -> Decimal { fatalError() }
+    public mutating func divide(by other: Decimal) { fatalError() }
+    public var exponent: Int { get { fatalError() } }
+    public var floatingPointClass: FloatingPointClassification { get { fatalError() } }
+    public static var greatestFiniteMagnitude: Decimal { fatalError() }
+    public var isCanonical: Bool { get { fatalError() } }
+    public var isFinite: Bool { get { fatalError() } }
+    public var isInfinite: Bool { get { fatalError() } }
+    public var isNaN: Bool { get { fatalError() } }
+    public var isNormal: Bool { get { fatalError() } }
+    public var isSignMinus: Bool { get { fatalError() } }
+    public var isSignaling: Bool { get { fatalError() } }
+    public var isSignalingNaN: Bool { get { fatalError() } }
+    public var isSubnormal: Bool { get { fatalError() } }
+    public var isZero: Bool { get { fatalError() } }
+    public static var leastFiniteMagnitude: Decimal { fatalError() }
+    public static var leastNonzeroMagnitude: Decimal { fatalError() }
+    public static var leastNormalMagnitude: Decimal { fatalError() }
+    public var magnitude: Decimal { get { fatalError() } }
+    public mutating func multiply(by other: Decimal) { fatalError() }
+    public static var nan: Decimal { fatalError() }
+    public mutating func negate() { fatalError() }
+    public var nextDown: Decimal { get { fatalError() } }
+    public var nextUp: Decimal { get { fatalError() } }
+    public static var pi: Decimal { fatalError() }
+    public static var quietNaN: Decimal { fatalError() }
+    public static var radix: Int { fatalError() }
+    public var sign: FloatingPointSign { get { fatalError() } }
+    public var significand: Decimal { get { fatalError() } }
+    public mutating func subtract(_ other: Decimal) { fatalError() }
+    public var ulp: Decimal { get { fatalError() } }
+    public static var zero: Self { fatalError() }
+}
+
 public extension Decimal.FormatStyle {
     public var attributed: Decimal.FormatStyle.Attributed { get { fatalError() } }
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Decimal)? { fatalError() }
