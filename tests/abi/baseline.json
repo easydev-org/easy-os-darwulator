@@ -46645,6 +46645,85 @@
     "regionCode"
    ]
   },
+  "s:10Foundation6LocaleV12LanguageCodeV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct LanguageCode",
+   "title": [
+    "Locale",
+    "LanguageCode"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV10identifierAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(identifier: String)",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "init(identifier:)"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV10identifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identifier: String",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "identifier"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringLiteral value: String)",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "init(stringLiteral:)"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Locale.LanguageCode, b: Locale.LanguageCode) -> Bool",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV7englishAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var english: Locale.LanguageCode { get }",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "english"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeVyAESScfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ identifier: String)",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation6LocaleV12languageCodeSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -46678,6 +46757,55 @@
    "sig": "static var current: Locale { get }",
    "title": [
     "Locale",
+    "current"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Language",
+   "title": [
+    "Locale",
+    "Language"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV10identifierAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(identifier: String)",
+   "title": [
+    "Locale",
+    "Language",
+    "init(identifier:)"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV10identifierSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identifier: String",
+   "title": [
+    "Locale",
+    "Language",
+    "identifier"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV12languageCodeAC0cE0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var languageCode: Locale.LanguageCode?",
+   "title": [
+    "Locale",
+    "Language",
+    "languageCode"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV7currentAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var current: Locale.Language { get }",
+   "title": [
+    "Locale",
+    "Language",
     "current"
    ]
   },
@@ -51664,6 +51792,26 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation6LocaleV12LanguageCodeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation6LocaleV8LanguageV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Locale",
+    "Language",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7NSRangeV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -55332,6 +55480,26 @@
     "SchedulerTimeType",
     "Stride",
     "zero"
+   ]
+  },
+  "s:s26ExpressibleByStringLiteralPs0cD4TypeQz023ExtendedGraphemeClusterdE0RtzrlE08extendedghD0xAF_tcfc::SYNTHESIZED::s:10Foundation6LocaleV12LanguageCodeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Self.StringLiteralType)",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "init(extendedGraphemeClusterLiteral:)"
+   ]
+  },
+  "s:s43ExpressibleByExtendedGraphemeClusterLiteralPs013UnicodeScalarF4TypeQz0cdefI0RtzrlE07unicodehF0xAF_tcfc::SYNTHESIZED::s:10Foundation6LocaleV12LanguageCodeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "init(unicodeScalarLiteral:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10Foundation11JSONEncoderC16OutputFormattingV": {
@@ -64417,23 +64585,6 @@
   }
  },
  "SwiftUI": {
-  "c:@M@SwiftUI@objc(cs)NSItemProvider": {
-   "access": "public",
-   "kind": "swift.class",
-   "sig": "final class NSItemProvider",
-   "title": [
-    "NSItemProvider"
-   ]
-  },
-  "c:@M@SwiftUI@objc(cs)NSItemProvider(im)init": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "override init()",
-   "title": [
-    "NSItemProvider",
-    "init()"
-   ]
-  },
   "s:7SwiftUI010TabBarOnlyC9ViewStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -69415,7 +69566,7 @@
     "init(payloadType:onPaste:)"
    ]
   },
-  "s:7SwiftUI11PasteButtonV14supportedTypes13payloadActionACSaySSG_ySayAA14NSItemProviderCGctcfc": {
+  "s:7SwiftUI11PasteButtonV14supportedTypes13payloadActionACSaySSG_ySay10Foundation14NSItemProviderCGctcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(supportedTypes: [String], payloadAction: @escaping ([NSItemProvider]) -> Void)",
@@ -69424,7 +69575,7 @@
     "init(supportedTypes:payloadAction:)"
    ]
   },
-  "s:7SwiftUI11PasteButtonV14supportedTypes9validator13payloadActionACSaySSG_xSgSayAA14NSItemProviderCGcyxctclufc": {
+  "s:7SwiftUI11PasteButtonV14supportedTypes9validator13payloadActionACSaySSG_xSgSay10Foundation14NSItemProviderCGcyxctclufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<Payload>(supportedTypes: [String], validator: @escaping ([NSItemProvider]) -> Payload?, payloadAction: @escaping (Payload) -> Void)",
@@ -69433,7 +69584,7 @@
     "init(supportedTypes:validator:payloadAction:)"
    ]
   },
-  "s:7SwiftUI11PasteButtonV21supportedContentTypes13payloadActionACSay22UniformTypeIdentifiers6UTTypeVG_ySayAA14NSItemProviderCGctcfc": {
+  "s:7SwiftUI11PasteButtonV21supportedContentTypes13payloadActionACSay22UniformTypeIdentifiers6UTTypeVG_ySay10Foundation14NSItemProviderCGctcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(supportedContentTypes: [UTType], payloadAction: @escaping ([NSItemProvider]) -> Void)",
@@ -69442,7 +69593,7 @@
     "init(supportedContentTypes:payloadAction:)"
    ]
   },
-  "s:7SwiftUI11PasteButtonV21supportedContentTypes9validator13payloadActionACSay22UniformTypeIdentifiers6UTTypeVG_xSgSayAA14NSItemProviderCGcyxctclufc": {
+  "s:7SwiftUI11PasteButtonV21supportedContentTypes9validator13payloadActionACSay22UniformTypeIdentifiers6UTTypeVG_xSgSay10Foundation14NSItemProviderCGcyxctclufc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<Payload>(supportedContentTypes: [UTType], validator: @escaping ([NSItemProvider]) -> Payload?, payloadAction: @escaping (Payload) -> Void)",
@@ -80803,33 +80954,6 @@
     "init(edge:)"
    ]
   },
-  "s:7SwiftUI14NSItemProviderC10loadObject7ofClass17completionHandleryxm_yypSg_s5Error_pSgtctlF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func loadObject<T>(ofClass: T.Type, completionHandler: @escaping (Any?, (any Error)?) -> Void)",
-   "title": [
-    "NSItemProvider",
-    "loadObject(ofClass:completionHandler:)"
-   ]
-  },
-  "s:7SwiftUI14NSItemProviderC25registeredTypeIdentifiersSaySSGvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var registeredTypeIdentifiers: [String]",
-   "title": [
-    "NSItemProvider",
-    "registeredTypeIdentifiers"
-   ]
-  },
-  "s:7SwiftUI14NSItemProviderC6objectACyp_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(object: Any)",
-   "title": [
-    "NSItemProvider",
-    "init(object:)"
-   ]
-  },
   "s:7SwiftUI14NavigationLinkV": {
    "access": "public",
    "kind": "swift.struct",
@@ -87219,7 +87343,7 @@
     "contextMenu(menuItems:)"
    ]
   },
-  "s:7SwiftUI15TableRowContentPAAE12itemProvideryAA08ModifiedE0VyxAA04ItemgcD8ModifierVGAA06NSItemG0CSgycSgF": {
+  "s:7SwiftUI15TableRowContentPAAE12itemProvideryAA08ModifiedE0VyxAA04ItemgcD8ModifierVG10Foundation06NSItemG0CSgycSgF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func itemProvider(_ action: (() -> NSItemProvider?)?) -> ModifiedContent<Self, ItemProviderTableRowModifier>",
@@ -100513,6 +100637,23 @@
     "rawValue"
    ]
   },
+  "s:7SwiftUI20ItemProviderTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ItemProviderTraitKey",
+   "title": [
+    "ItemProviderTraitKey"
+   ]
+  },
+  "s:7SwiftUI20ItemProviderTraitKeyV12defaultValueypSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Any? { get }",
+   "title": [
+    "ItemProviderTraitKey",
+    "defaultValue"
+   ]
+  },
   "s:7SwiftUI20KeyframeTrackContentP": {
    "access": "public",
    "kind": "swift.protocol",
@@ -100546,6 +100687,23 @@
    "title": [
     "KeyframeTrackContent",
     "Value"
+   ]
+  },
+  "s:7SwiftUI20ListItemTintTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ListItemTintTraitKey",
+   "title": [
+    "ListItemTintTraitKey"
+   ]
+  },
+  "s:7SwiftUI20ListItemTintTraitKeyV12defaultValueAA0cdE0VSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: ListItemTint? { get }",
+   "title": [
+    "ListItemTintTraitKey",
+    "defaultValue"
    ]
   },
   "s:7SwiftUI20LocalCoordinateSpaceV": {
@@ -102809,6 +102967,40 @@
     "init()"
    ]
   },
+  "s:7SwiftUI21PreviewDeviceTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct PreviewDeviceTraitKey",
+   "title": [
+    "PreviewDeviceTraitKey"
+   ]
+  },
+  "s:7SwiftUI21PreviewDeviceTraitKeyV12defaultValueAA0cD0VSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: PreviewDevice? { get }",
+   "title": [
+    "PreviewDeviceTraitKey",
+    "defaultValue"
+   ]
+  },
+  "s:7SwiftUI21PreviewLayoutTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct PreviewLayoutTraitKey",
+   "title": [
+    "PreviewLayoutTraitKey"
+   ]
+  },
+  "s:7SwiftUI21PreviewLayoutTraitKeyV12defaultValueAA0cD0OSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: PreviewLayout? { get }",
+   "title": [
+    "PreviewLayoutTraitKey",
+    "defaultValue"
+   ]
+  },
   "s:7SwiftUI21RadioGroupPickerStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -104237,7 +104429,7 @@
     "dropDestination(for:action:)"
    ]
   },
-  "s:7SwiftUI22DynamicTableRowContentPAAE8onInsert2of7performAA08ModifiedF0VyxAA02OnhdE8ModifierVGSay22UniformTypeIdentifiers6UTTypeVG_ySi_SayAA14NSItemProviderCGtctF": {
+  "s:7SwiftUI22DynamicTableRowContentPAAE8onInsert2of7performAA08ModifiedF0VyxAA02OnhdE8ModifierVGSay22UniformTypeIdentifiers6UTTypeVG_ySi_Say10Foundation14NSItemProviderCGtctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onInsert(of supportedContentTypes: [UTType], perform action: @escaping (Int, [NSItemProvider]) -> Void) -> ModifiedContent<Self, OnInsertTableRowModifier>",
@@ -104529,6 +104721,23 @@
    "sig": "protocol IndefiniteSymbolEffect : SymbolEffect",
    "title": [
     "IndefiniteSymbolEffect"
+   ]
+  },
+  "s:7SwiftUI22IsMoveDisabledTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct IsMoveDisabledTraitKey",
+   "title": [
+    "IsMoveDisabledTraitKey"
+   ]
+  },
+  "s:7SwiftUI22IsMoveDisabledTraitKeyV12defaultValueSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Bool { get }",
+   "title": [
+    "IsMoveDisabledTraitKey",
+    "defaultValue"
    ]
   },
   "s:7SwiftUI22LayoutPriorityTraitKeyV": {
@@ -105090,6 +105299,23 @@
    "title": [
     "PresentedWindowContent",
     "content"
+   ]
+  },
+  "s:7SwiftUI22PreviewContextTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct PreviewContextTraitKey",
+   "title": [
+    "PreviewContextTraitKey"
+   ]
+  },
+  "s:7SwiftUI22PreviewContextTraitKeyV12defaultValueypSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Any? { get }",
+   "title": [
+    "PreviewContextTraitKey",
+    "defaultValue"
    ]
   },
   "s:7SwiftUI22PreviewModifierContentV": {
@@ -107778,6 +108004,23 @@
     "init(_:valueType:sortType:)"
    ]
   },
+  "s:7SwiftUI23TypeSelectEquivalentKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct TypeSelectEquivalentKey",
+   "title": [
+    "TypeSelectEquivalentKey"
+   ]
+  },
+  "s:7SwiftUI23TypeSelectEquivalentKeyV12defaultValueSSSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: String? { get }",
+   "title": [
+    "TypeSelectEquivalentKey",
+    "defaultValue"
+   ]
+  },
   "s:7SwiftUI23WindowMenuBarExtraStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -108896,6 +109139,23 @@
    "title": [
     "GraphicalDatePickerStyle",
     "init()"
+   ]
+  },
+  "s:7SwiftUI24IsDeleteDisabledTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct IsDeleteDisabledTraitKey",
+   "title": [
+    "IsDeleteDisabledTraitKey"
+   ]
+  },
+  "s:7SwiftUI24IsDeleteDisabledTraitKeyV12defaultValueSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Bool { get }",
+   "title": [
+    "IsDeleteDisabledTraitKey",
+    "defaultValue"
    ]
   },
   "s:7SwiftUI24LinearCapacityGaugeStyleV": {
@@ -110742,6 +111002,23 @@
     "init()"
    ]
   },
+  "s:7SwiftUI25ListRowBackgroundTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ListRowBackgroundTraitKey",
+   "title": [
+    "ListRowBackgroundTraitKey"
+   ]
+  },
+  "s:7SwiftUI25ListRowBackgroundTraitKeyV12defaultValueypSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Any? { get }",
+   "title": [
+    "ListRowBackgroundTraitKey",
+    "defaultValue"
+   ]
+  },
   "s:7SwiftUI25MatchedGeometryPropertiesV": {
    "access": "public",
    "kind": "swift.struct",
@@ -111730,6 +112007,23 @@
    "title": [
     "PagingScrollTargetBehavior",
     "init()"
+   ]
+  },
+  "s:7SwiftUI26PreviewDisplayNameTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct PreviewDisplayNameTraitKey",
+   "title": [
+    "PreviewDisplayNameTraitKey"
+   ]
+  },
+  "s:7SwiftUI26PreviewDisplayNameTraitKeyV12defaultValueSSSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: String? { get }",
+   "title": [
+    "PreviewDisplayNameTraitKey",
+    "defaultValue"
    ]
   },
   "s:7SwiftUI26ScrollBounceBehaviorExtrasV": {
@@ -113619,7 +113913,7 @@
     "body"
    ]
   },
-  "s:7SwiftUI28ItemProviderTableRowModifierV6actionAA06NSItemD0CSgycSgvp": {
+  "s:7SwiftUI28ItemProviderTableRowModifierV6action10Foundation06NSItemD0CSgycSgvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var action: (() -> NSItemProvider?)?",
@@ -113628,7 +113922,7 @@
     "action"
    ]
   },
-  "s:7SwiftUI28ItemProviderTableRowModifierV6actionAcA06NSItemD0CSgycSg_tcfc": {
+  "s:7SwiftUI28ItemProviderTableRowModifierV6actionAC10Foundation06NSItemD0CSgycSg_tcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(action: (() -> NSItemProvider?)? = nil)",
@@ -120643,6 +120937,15 @@
     "accessibilityLabel(_:)"
    ]
   },
+  "s:7SwiftUI4TextV19typesettingLanguage_9isEnabledAC10Foundation6LocaleV0E0V_SbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func typesettingLanguage(_ language: Locale.Language, isEnabled: Bool = true) -> Text",
+   "title": [
+    "Text",
+    "typesettingLanguage(_:isEnabled:)"
+   ]
+  },
   "s:7SwiftUI4TextV19typesettingLanguage_9isEnabledAcA011TypesettingE0V_SbtF": {
    "access": "public",
    "kind": "swift.method",
@@ -120668,6 +120971,24 @@
    "title": [
     "Text",
     "accessibilityHeading(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV25speechAnnouncementsQueuedyACSbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func speechAnnouncementsQueued(_ value: Bool = true) -> Text",
+   "title": [
+    "Text",
+    "speechAnnouncementsQueued(_:)"
+   ]
+  },
+  "s:7SwiftUI4TextV25speechSpellsOutCharactersyACSbF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func speechSpellsOutCharacters(_ value: Bool = true) -> Text",
+   "title": [
+    "Text",
+    "speechSpellsOutCharacters(_:)"
    ]
   },
   "s:7SwiftUI4TextV28disablesSubpixelQuantizationSbvp": {
@@ -122662,28 +122983,28 @@
     "tabViewCustomization(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE03tabC13SidebarFooter7contentQrqd__yXE_tlF": {
+  "s:7SwiftUI4ViewPAAE03tabC13SidebarFooter7contentQrqd__yXE_tAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func tabViewSidebarFooter<Content>(@ViewBuilder content: () -> Content) -> some View\n",
+   "sig": "func tabViewSidebarFooter<Content>(@ViewBuilder content: () -> Content) -> some View where Content : View\n",
    "title": [
     "View",
     "tabViewSidebarFooter(content:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE03tabC13SidebarHeader7contentQrqd__yXE_tlF": {
+  "s:7SwiftUI4ViewPAAE03tabC13SidebarHeader7contentQrqd__yXE_tAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func tabViewSidebarHeader<Content>(@ViewBuilder content: () -> Content) -> some View\n",
+   "sig": "func tabViewSidebarHeader<Content>(@ViewBuilder content: () -> Content) -> some View where Content : View\n",
    "title": [
     "View",
     "tabViewSidebarHeader(content:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE03tabC16SidebarBottomBar7contentQrqd__yXE_tlF": {
+  "s:7SwiftUI4ViewPAAE03tabC16SidebarBottomBar7contentQrqd__yXE_tAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func tabViewSidebarBottomBar<Content>(@ViewBuilder content: () -> Content) -> some View\n",
+   "sig": "func tabViewSidebarBottomBar<Content>(@ViewBuilder content: () -> Content) -> some View where Content : View\n",
    "title": [
     "View",
     "tabViewSidebarBottomBar(content:)"
@@ -123697,7 +124018,7 @@
     "focusedValue(_:_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE12itemProvideryQrAA06NSItemE0CSgycSgF": {
+  "s:7SwiftUI4ViewPAAE12itemProvideryQr10Foundation06NSItemE0CSgycSgF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func itemProvider(_ action: (() -> NSItemProvider?)?) -> some View\n",
@@ -123742,7 +124063,7 @@
     "moveDisabled(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE12onCutCommand7performQrSayAA14NSItemProviderCGyc_tF": {
+  "s:7SwiftUI4ViewPAAE12onCutCommand7performQrSay10Foundation14NSItemProviderCGyc_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onCutCommand(perform payloadAction: @escaping () -> [NSItemProvider]) -> some View\n",
@@ -123832,10 +124153,10 @@
     "searchScopes(_:scopes:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE12swipeActions4edge15allowsFullSwipe7contentQrAA14HorizontalEdgeO_Sbqd__yXEtlF": {
+  "s:7SwiftUI4ViewPAAE12swipeActions4edge15allowsFullSwipe7contentQrAA14HorizontalEdgeO_Sbqd__yXEtAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func swipeActions<T>(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, @ViewBuilder content: () -> T) -> some View\n",
+   "sig": "func swipeActions<T>(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, @ViewBuilder content: () -> T) -> some View where T : View\n",
    "title": [
     "View",
     "swipeActions(edge:allowsFullSwipe:content:)"
@@ -124093,7 +124414,7 @@
     "menuIndicator(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE13onCopyCommand7performQrSayAA14NSItemProviderCGyc_tF": {
+  "s:7SwiftUI4ViewPAAE13onCopyCommand7performQrSay10Foundation14NSItemProviderCGyc_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onCopyCommand(perform payloadAction: @escaping () -> [NSItemProvider]) -> some View\n",
@@ -124327,7 +124648,7 @@
     "listRowSpacing(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE14onPasteCommand2of7perform7optionsQrSay22UniformTypeIdentifiers6UTTypeVG_ySayAA14NSItemProviderCGcyptF": {
+  "s:7SwiftUI4ViewPAAE14onPasteCommand2of7perform7optionsQrSay22UniformTypeIdentifiers6UTTypeVG_ySay10Foundation14NSItemProviderCGcyptF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onPasteCommand(of supportedContentTypes: [UTType], perform payloadAction: @escaping ([NSItemProvider]) -> Void, options: Any = ()) -> some View\n",
@@ -124336,7 +124657,7 @@
     "onPasteCommand(of:perform:options:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE14onPasteCommand2of7performQrSay22UniformTypeIdentifiers6UTTypeVG_ySayAA14NSItemProviderCGctF": {
+  "s:7SwiftUI4ViewPAAE14onPasteCommand2of7performQrSay22UniformTypeIdentifiers6UTTypeVG_ySay10Foundation14NSItemProviderCGctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onPasteCommand(of supportedContentTypes: [UTType], perform payloadAction: @escaping ([NSItemProvider]) -> Void) -> some View\n",
@@ -124345,13 +124666,22 @@
     "onPasteCommand(of:perform:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE14onPasteCommand2of9validator7performQrSay22UniformTypeIdentifiers6UTTypeVG_qd__SgSayAA14NSItemProviderCGcyqd__ctlF": {
+  "s:7SwiftUI4ViewPAAE14onPasteCommand2of9validator7performQrSay22UniformTypeIdentifiers6UTTypeVG_qd__SgSay10Foundation14NSItemProviderCGcyqd__ctlF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onPasteCommand<Payload>(of supportedContentTypes: [UTType], validator: @escaping ([NSItemProvider]) -> Payload?, perform payloadAction: @escaping (Payload) -> Void) -> some View\n",
    "title": [
     "View",
     "onPasteCommand(of:validator:perform:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE14previewContextyQrqd__AA07PreviewE0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func previewContext<C>(_ value: C) -> some View where C : PreviewContext\n",
+   "title": [
+    "View",
+    "previewContext(_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE14previewContextyQrqd__lF": {
@@ -124408,10 +124738,10 @@
     "scrollPosition(_:anchor:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE14sectionActions7contentQrqd__yXE_tlF": {
+  "s:7SwiftUI4ViewPAAE14sectionActions7contentQrqd__yXE_tAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func sectionActions<Content>(@ViewBuilder content: () -> Content) -> some View\n",
+   "sig": "func sectionActions<Content>(@ViewBuilder content: () -> Content) -> some View where Content : View\n",
    "title": [
     "View",
     "sectionActions(content:)"
@@ -124444,10 +124774,10 @@
     "truncationMode(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE15backgroundStyleyQrqd__lF": {
+  "s:7SwiftUI4ViewPAAE15backgroundStyleyQrqd__AA05ShapeE0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func backgroundStyle<S>(_ style: S) -> some View\n",
+   "sig": "func backgroundStyle<S>(_ style: S) -> some View where S : ShapeStyle\n",
    "title": [
     "View",
     "backgroundStyle(_:)"
@@ -124705,10 +125035,10 @@
     "sensoryFeedback(_:trigger:condition:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE15sensoryFeedback_7triggerQrAA07SensoryE0V_qd__tlF": {
+  "s:7SwiftUI4ViewPAAE15sensoryFeedback_7triggerQrAA07SensoryE0V_qd__tSQRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func sensoryFeedback<T>(_ feedback: SensoryFeedback, trigger: T) -> some View\n",
+   "sig": "func sensoryFeedback<T>(_ feedback: SensoryFeedback, trigger: T) -> some View where T : Equatable\n",
    "title": [
     "View",
     "sensoryFeedback(_:trigger:)"
@@ -125038,10 +125368,10 @@
     "searchCompletion(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE16toolbarTitleMenu7contentQrqd__yXE_tlF": {
+  "s:7SwiftUI4ViewPAAE16toolbarTitleMenu7contentQrqd__yXE_tAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func toolbarTitleMenu<C>(@ViewBuilder content: () -> C) -> some View\n",
+   "sig": "func toolbarTitleMenu<C>(@ViewBuilder content: () -> C) -> some View where C : View\n",
    "title": [
     "View",
     "toolbarTitleMenu(content:)"
@@ -125164,10 +125494,10 @@
     "focusedSceneValue(_:_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE17listRowBackgroundyQrqd__SglF": {
+  "s:7SwiftUI4ViewPAAE17listRowBackgroundyQrqd__SgAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func listRowBackground<V>(_ view: V?) -> some View\n",
+   "sig": "func listRowBackground<V>(_ view: V?) -> some View where V : View\n",
    "title": [
     "View",
     "listRowBackground(_:)"
@@ -125182,10 +125512,10 @@
     "menuBarExtraStyle(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE17onContinuousHover15coordinateSpace7performQrAA010CoordinateH0O_yAA0F5PhaseOctF": {
+  "s:7SwiftUI4ViewPAAE17onContinuousHover15coordinateSpace7performQrqd___yAA0F5PhaseOctAA010CoordinateH8ProtocolRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onContinuousHover(coordinateSpace: CoordinateSpace = .local, perform action: @escaping (HoverPhase) -> Void) -> some View\n",
+   "sig": "func onContinuousHover<C>(coordinateSpace: C = .local, perform action: @escaping (HoverPhase) -> Void) -> some View where C : CoordinateSpaceProtocol\n",
    "title": [
     "View",
     "onContinuousHover(coordinateSpace:perform:)"
@@ -126244,7 +126574,7 @@
     "exportableToServices(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20exportsItemProviders_8onExport0G4EditQrSay22UniformTypeIdentifiers6UTTypeVG_SayAA14NSItemProviderCGycSbAMctF": {
+  "s:7SwiftUI4ViewPAAE20exportsItemProviders_8onExport0G4EditQrSay22UniformTypeIdentifiers6UTTypeVG_Say10Foundation14NSItemProviderCGycSbANctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func exportsItemProviders(_ contentTypes: [UTType], onExport: @escaping () -> [NSItemProvider], onEdit: @escaping ([NSItemProvider]) -> Bool) -> some View\n",
@@ -126253,7 +126583,7 @@
     "exportsItemProviders(_:onExport:onEdit:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20exportsItemProviders_8onExportQrSay22UniformTypeIdentifiers6UTTypeVG_ySayAA14NSItemProviderCGctF": {
+  "s:7SwiftUI4ViewPAAE20exportsItemProviders_8onExportQrSay22UniformTypeIdentifiers6UTTypeVG_ySay10Foundation14NSItemProviderCGctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func exportsItemProviders(_ contentTypes: [UTType], onExport: @escaping ([NSItemProvider]) -> Void) -> some View\n",
@@ -126271,7 +126601,16 @@
     "fileDialogURLEnabled(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20importsItemProviders_8onImportQrSay22UniformTypeIdentifiers6UTTypeVG_ySayAA14NSItemProviderCGctF": {
+  "s:7SwiftUI4ViewPAAE20importsItemProviders_8onImportQrSay22UniformTypeIdentifiers6UTTypeVG_SbSay10Foundation14NSItemProviderCGctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func importsItemProviders(_ contentTypes: [UTType], onImport: @escaping ([NSItemProvider]) -> Bool) -> some View\n",
+   "title": [
+    "View",
+    "importsItemProviders(_:onImport:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE20importsItemProviders_8onImportQrSay22UniformTypeIdentifiers6UTTypeVG_ySay10Foundation14NSItemProviderCGctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func importsItemProviders(_ contentTypes: [UTType], onImport: @escaping ([NSItemProvider]) -> Void) -> some View\n",
@@ -126325,10 +126664,10 @@
     "listSectionSeparator(_:edges:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20modifierKeyAlternateyQrAA14EventModifiersV_qd__yXEtlF": {
+  "s:7SwiftUI4ViewPAAE20modifierKeyAlternateyQrAA14EventModifiersV_qd__yXEtAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func modifierKeyAlternate<V>(_ modifiers: EventModifiers, @ViewBuilder _ alternate: () -> V) -> some View\n",
+   "sig": "func modifierKeyAlternate<V>(_ modifiers: EventModifiers, @ViewBuilder _ alternate: () -> V) -> some View where V : View\n",
    "title": [
     "View",
     "modifierKeyAlternate(_:_:)"
@@ -126523,10 +126862,10 @@
     "handlesExternalEvents(preferring:allowing:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE21matchedGeometryEffect2id2in10properties6anchor8isSourceQrqd___AA9NamespaceV2IDVAA07MatchedE10PropertiesVAA9UnitPointVSbtlF": {
+  "s:7SwiftUI4ViewPAAE21matchedGeometryEffect2id2in10properties6anchor8isSourceQrqd___AA9NamespaceV2IDVAA07MatchedE10PropertiesVAA9UnitPointVSbtSHRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func matchedGeometryEffect<ID>(id: ID, in namespace: Namespace.ID, properties: MatchedGeometryProperties = .frame, anchor: UnitPoint = .center, isSource: Bool = true) -> some View\n",
+   "sig": "func matchedGeometryEffect<ID>(id: ID, in namespace: Namespace.ID, properties: MatchedGeometryProperties = .frame, anchor: UnitPoint = .center, isSource: Bool = true) -> some View where ID : Hashable\n",
    "title": [
     "View",
     "matchedGeometryEffect(id:in:properties:anchor:isSource:)"
@@ -127306,6 +127645,15 @@
     "dismissalConfirmationDialog(_:shouldPresent:actions:)"
    ]
   },
+  "s:7SwiftUI4ViewPAAE27fileDialogConfirmationLabelyQrAA18LocalizedStringKeyVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fileDialogConfirmationLabel(_ label: LocalizedStringKey) -> some View\n",
+   "title": [
+    "View",
+    "fileDialogConfirmationLabel(_:)"
+   ]
+  },
   "s:7SwiftUI4ViewPAAE27fileDialogConfirmationLabelyQrqd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -127468,10 +127816,10 @@
     "interactionActivityTrackingTag(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE30onScrollTargetVisibilityChange6idType9threshold_Qrqd__m_SdySayqd__GctlF": {
+  "s:7SwiftUI4ViewPAAE30onScrollTargetVisibilityChange6idType9threshold_Qrqd__m_SdySayqd__GctSHRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func onScrollTargetVisibilityChange<ID>(idType: ID.Type, threshold: Double = 0.5, _ action: @escaping ([ID]) -> Void) -> some View\n",
+   "sig": "func onScrollTargetVisibilityChange<ID>(idType: ID.Type, threshold: Double = 0.5, _ action: @escaping ([ID]) -> Void) -> some View where ID : Hashable\n",
    "title": [
     "View",
     "onScrollTargetVisibilityChange(idType:threshold:_:)"
@@ -127963,7 +128311,7 @@
     "offset(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE6onDrag_7previewQrAA14NSItemProviderCyc_qd__yXEtAaBRd__lF": {
+  "s:7SwiftUI4ViewPAAE6onDrag_7previewQr10Foundation14NSItemProviderCyc_qd__yXEtAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onDrag<V>(_ data: @escaping () -> NSItemProvider, @ViewBuilder preview: () -> V) -> some View where V : View\n",
@@ -127972,7 +128320,7 @@
     "onDrag(_:preview:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE6onDragyQrAA14NSItemProviderCycF": {
+  "s:7SwiftUI4ViewPAAE6onDragyQr10Foundation14NSItemProviderCycF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func onDrag(_ data: @escaping () -> NSItemProvider) -> some View\n",
@@ -128303,6 +128651,15 @@
    "title": [
     "View",
     "contrast(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE8copyableyQrSayqd__GyXA16CoreTransferable0F0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copyable<T>(_ payload: @autoclosure @escaping () -> [T]) -> some View where T : Transferable\n",
+   "title": [
+    "View",
+    "copyable(_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE8copyableyQrqd__yXA16CoreTransferable0F0Rd__lF": {
@@ -135891,7 +136248,7 @@
     "contextMenu(menuItems:)"
    ]
   },
-  "s:7SwiftUI7SectionV12itemProvideryAA15ModifiedContentVyACyxq_q0_GAA04ItemE16TableRowModifierVGAA06NSItemE0CSgycSgF": {
+  "s:7SwiftUI7SectionV12itemProvideryAA15ModifiedContentVyACyxq_q0_GAA04ItemE16TableRowModifierVG10Foundation06NSItemE0CSgycSgF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func itemProvider(_ action: (() -> NSItemProvider?)?) -> ModifiedContent<Section<Parent, Content, Footer>, ItemProviderTableRowModifier>",
@@ -136814,7 +137171,7 @@
     "DropInfo"
    ]
   },
-  "s:7SwiftUI8DropInfoV13itemProviders3forSayAA14NSItemProviderCGSayypG_tF": {
+  "s:7SwiftUI8DropInfoV13itemProviders3forSay10Foundation14NSItemProviderCGSayypG_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func itemProviders(for contentTypes: [Any]) -> [NSItemProvider]",
@@ -137817,7 +138174,7 @@
     "contextMenu(menuItems:)"
    ]
   },
-  "s:7SwiftUI8TableRowV12itemProvideryAA15ModifiedContentVyACyxGAA04ItemfcD8ModifierVGAA06NSItemF0CSgycSgF": {
+  "s:7SwiftUI8TableRowV12itemProvideryAA15ModifiedContentVyACyxGAA04ItemfcD8ModifierVG10Foundation06NSItemF0CSgycSgF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func itemProvider(_ action: (() -> NSItemProvider?)?) -> ModifiedContent<TableRow<Value>, ItemProviderTableRowModifier>",

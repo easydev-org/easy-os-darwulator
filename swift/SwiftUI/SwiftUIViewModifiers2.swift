@@ -109,8 +109,9 @@ extension View {
     @_disfavoredOverload public func symbolEffect<T: IndefiniteSymbolEffect>(_ effect: T, options: SymbolEffectOptions = .default, value: Bool) -> some View { return _ModifiedView(self, _Mod(name: "symbolEffect")) }
     @_disfavoredOverload public func textScale(_ scale: Text.Scale = .default, isEnabled: Bool = true) -> some View { let name: String = isEnabled ? (scale == .secondary ? "secondary" : "default") : "default"; return _ModifiedView(self, _Mod(name: "textScale", args: ["scale": name])) }
     @_disfavoredOverload public func navigationDocument<D: FileDocument>(_ document: D) -> some View { return _ModifiedView(self, _Mod(name: "navigationDocument")) }
-    @_disfavoredOverload public func previewLayout(_ value: PreviewLayout) -> some View { return _ModifiedView(self, _Mod(name: "previewLayout")) }
-    @_disfavoredOverload public func previewContext<C>(_ value: C) -> some View {return _ModifiedView(self, _Mod(name: "previewContext"))}
+    @_disfavoredOverload public func previewLayout(_ value: PreviewLayout) -> some View { return _ModifiedView(self, _Mod(name: "previewLayout", args: ["layout": "\(value)"])) }
+    @_disfavoredOverload public func previewContext<C>(_ value: C) -> some View {return _ModifiedView(self, _Mod(name: "previewContext", args: ["type": "\(C.self)"]))}
+    public func previewContext<C: PreviewContext>(_ value: C) -> some View {return _ModifiedView(self, _Mod(name: "previewContext", args: ["type": "\(C.self)"]))}
     @_disfavoredOverload public func typesettingLanguage(_ language: _TypesettingLanguageValue, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "typesettingLanguage")) }
     @_disfavoredOverload public func onVolumeViewpointChange(updateStrategy: VolumeViewpointUpdateStrategy = .supported, initial: Bool = true, _ action: @escaping (Viewpoint3D?, Viewpoint3D) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onVolumeViewpointChange")) }
 }
@@ -121,9 +122,10 @@ public struct _TypesettingLanguageValue: Hashable, Sendable {
 // P27.3f: remaining View modifiers that are implementable with our current modules
 // (Transferable / UTType / UserDefaults / Predicate / ObjectiveC.Selector / drag & drop).
 extension View {
-    @_disfavoredOverload public func defaultAppStorage(_ store: UserDefaults) -> some View { return _ModifiedView(self, _Mod(name: "defaultAppStorage")) }
+    @_disfavoredOverload public func defaultAppStorage(_ store: UserDefaults) -> some View { return _ModifiedView(self, _Mod(name: "defaultAppStorage", args: ["store": "UserDefaults"])) }
     @_disfavoredOverload public func indexViewStyle(_ style: IndexViewStyle) -> some View { return _ModifiedView(self, _Mod(name: "indexViewStyle")) }
     @_disfavoredOverload public func copyable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "copyable")) }
+    public func copyable<T: Transferable>(_ payload: @autoclosure @escaping () -> [T]) -> some View { return _ModifiedView(self, _Mod(name: "copyable", args: ["count": "\(payload().count)"])) }
     @_disfavoredOverload public func cuttable<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "cuttable")) }
     @_disfavoredOverload public func draggable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "draggable", args: ["type": "\(T.self)"])) }
     @_disfavoredOverload public func dropDestination<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T], CGPoint) -> Bool, isTargeted: @escaping (Bool) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "dropDestination", args: ["type": "\(T.self)"])) }
@@ -135,6 +137,8 @@ extension View {
     @_disfavoredOverload public func pasteDestination<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "pasteDestination")) }
     @_disfavoredOverload public func onCommand(_ selector: Selector, perform action: (() -> Void)? = nil) -> some View { return _ModifiedView(self, _Mod(name: "onCommand")) }
     @_disfavoredOverload public func exportsItemProviders(_ contentTypes: [UTType], onExport: @escaping ([NSItemProvider]) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "exportsItemProviders")) }
+    public func exportsItemProviders(_ contentTypes: [UTType], onExport: @escaping () -> [NSItemProvider], onEdit: @escaping ([NSItemProvider]) -> Bool) -> some View { return _ModifiedView(self, _Mod(name: "exportsItemProviders", args: ["types": "\(contentTypes.count)"])) }
+    public func importsItemProviders(_ contentTypes: [UTType], onImport: @escaping ([NSItemProvider]) -> Bool) -> some View { return _ModifiedView(self, _Mod(name: "importsItemProviders", args: ["types": "\(contentTypes.count)"])) }
     @_disfavoredOverload public func importsItemProviders(_ contentTypes: [UTType], onImport: @escaping ([NSItemProvider]) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "importsItemProviders")) }
     @_disfavoredOverload public func exportableToServices<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "exportableToServices")) }
     @_disfavoredOverload public func importableFromServices<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Bool) -> some View { return _ModifiedView(self, _Mod(name: "importableFromServices")) }
@@ -308,22 +312,24 @@ extension View {
         return _ModifiedView(self, _Mod(name: "focusable"))
     }
     @_disfavoredOverload public func focusedValue<T>(_ value: T?) -> some View {
-        return _ModifiedView(self, _Mod(name: "focusedValue"))
+        return _ModifiedView(self, _Mod(name: "focusedValue", args: ["value": "\(String(describing: value))"]))
     }
     @_disfavoredOverload public func focusedObject<T: ObservableObject>(_ object: T) -> some View {
-        return _ModifiedView(self, _Mod(name: "focusedObject"))
+        return _ModifiedView(self, _Mod(name: "focusedObject", args: ["type": "\(T.self)"]))
     }
     @_disfavoredOverload public func focusedSceneObject<T: ObservableObject>(_ object: T) -> some View {
-        return _ModifiedView(self, _Mod(name: "focusedSceneObject"))
+        return _ModifiedView(self, _Mod(name: "focusedSceneObject", args: ["type": "\(T.self)"]))
     }
     @_disfavoredOverload public func handGestureShortcut(_ shortcut: HandGestureShortcut, isEnabled: Bool = true) -> some View {
         return _ModifiedView(self, _Mod(name: "handGestureShortcut"))
     }
     @_disfavoredOverload public func onGeometryChange<T: Equatable>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (_ newValue: T) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "onGeometryChange"))
+        var m = _Mod(name: "onGeometryChange", args: ["type": "\(T.self)"]); m.geometryChangeClosure = { size in _ = action(transform(GeometryProxy(size: size))) }
+        return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func onGeometryChange<T: Equatable>(for type: T.Type, of transform: @escaping (GeometryProxy) -> T, action: @escaping (_ oldValue: T, _ newValue: T) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "onGeometryChange"))
+        var m = _Mod(name: "onGeometryChange", args: ["type": "\(T.self)"]); m.geometryChangeClosure = { size in let v = transform(GeometryProxy(size: size)); action(v, v) }
+        return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func onKeyPress(_ key: KeyEquivalent, action: @escaping (KeyPress) -> KeyPress.Result) -> some View {
         return _ModifiedView(self, _Mod(name: "onKeyPress"))
@@ -341,10 +347,11 @@ extension View {
         return _ModifiedView(self, _Mod(name: "onModifierKeysChanged"))
     }
     @_disfavoredOverload public func onScrollGeometryChange<T: Equatable>(for type: T.Type, of transform: @escaping (ScrollGeometry) -> T, action: @escaping (_ oldValue: T, _ newValue: T) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "onScrollGeometryChange"))
+        var m = _Mod(name: "onScrollGeometryChange", args: ["type": "\(T.self)"]); m.scrollGeometryClosure = { _ in }
+        return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func onScrollPhaseChange(_ action: @escaping (_ oldPhase: ScrollPhase, _ newPhase: ScrollPhase) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "onScrollPhaseChange"))
+        return _ModifiedView(self, _Mod(name: "onScrollPhaseChange", args: ["phase": "identity"]))
     }
     @_disfavoredOverload public func onScrollVisibilityChange(threshold: Double = 0.5, _ action: @escaping (Bool) -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "onScrollVisibilityChange"))

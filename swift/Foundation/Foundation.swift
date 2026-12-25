@@ -3843,6 +3843,27 @@ public class NSLocale: NSObject {
 }
 
 /// `Locale` — language / region / identifier (value type).
+extension Locale {
+    public struct LanguageCode: Hashable, Sendable, ExpressibleByStringLiteral {
+        public var identifier: String
+        public init(_ identifier: String) { self.identifier = identifier }
+        public init(identifier: String) { self.identifier = identifier }
+        public init(stringLiteral value: String) { self.identifier = value }
+        public static var english: LanguageCode { return LanguageCode("en") }
+        public func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
+        public static func == (a: LanguageCode, b: LanguageCode) -> Bool { return a.identifier == b.identifier }
+    }
+    public struct Language: Hashable, Sendable {
+        public var identifier: String
+        public var languageCode: LanguageCode?
+        public init(identifier: String) {
+            self.identifier = identifier
+            let parts = identifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).map(String.init)
+            languageCode = parts.first.map { LanguageCode($0.lowercased()) }
+        }
+        public static var current: Language { return Language(identifier: "en") }
+    }
+}
 public struct Locale: Equatable {
     public var identifier: String
     public var languageCode: String?

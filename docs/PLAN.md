@@ -3441,3 +3441,51 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   客户端数 15 → 16，全部 100%。
 - 门禁：host 77/77、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，
   SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,601 符号。
+
+
+## P27.3z+25 — 第三批透传修饰符（matchedGeometry/list/grid/event/window 等）、p273e E2E、swiftui_modifiers_extra2 客户端 100%
+
+- 渲染器 `SwiftUI.swift` / `SwiftUIViewModifiers*.swift` / `SwiftUIViewOverloadsP27.swift`：
+  - `matchedGeometryEffect`/`matchedTransitionSource`：记录 `matchedGeometries`/`matchedSources` 并写节点 props；
+  - `sensoryFeedback`（3 个重载）：记录 `sensoryFeedbacks`（`SensoryFeedback(rawValue: n)`），首次绘制触发闭包；
+  - `swipeActions`：绘制滑出动作视图并记录 `swipeActionsCount`；
+  - `listRowBackground` 真实绘制背景（`listRowBackgrounds`）；`listRow*`/`listSection*`/`listItemTint`/`listRowInsets`/`listRowSeparator`
+    记录 `listModifiers`；`listRowPlatterColor`/`listRowSeparatorTint`/`listSectionSeparatorTint` 填色；
+  - `gridCellAnchor`/`gridCellColumns`/`gridCellUnsizedAxes`/`gridColumnAlignment` 记录 `gridModifiers` 并写节点 props；
+  - `hoverEffect`/`hoverEffectDisabled`/`hoverEffectGroup`、`symbolVariant`、`contentTransition` 记录可观测统计；
+  - `previewLayout`/`previewDevice`/`previewDisplayName`/`previewContext` 记录 `previewModifiers`；
+  - `windowStyle`/`windowToolbarStyle`/`window*Behavior`/`windowToolbarFullScreenVisibility` 等记录 `windowModifiers2`；
+  - `navigationBarHidden`/`navigationBarBackButtonHidden`/`navigationSplitViewColumnWidth`/`navigationTransition` 等记录 `navigationModifiers`；
+  - `focusedValue`/`focusedSceneValue`/`focusedObject`/`focusedSceneObject`/`prefersDefaultFocus` 记录 `focusValues`；
+  - `scrollContentBackground(.hidden)` 真实隐藏 List 背景（`hideListBackground` + `scrollContentBackgrounds`）；
+  - `onGeometryChange` 首次绘制调用闭包并记录 `geometryChanges`；`onScrollGeometryChange`/`onScrollPhaseChange`/
+    `onScrollTargetVisibilityChange`/`onScrollVisibilityChange` 记录 `scrollModifiers`；
+  - `onContinuousHover` 调用闭包（active/ended）并记录 `hoverCalls`；命令/键盘/触摸/持续活动/onReceive 记录 `eventModifiers`
+    并在首次绘制触发命令闭包（`commandCalls`）；
+  - 其余 70+ 修饰符（pointer/geometryGroup/backgroundStyle/luminanceToAlpha/materialActiveAppearance/modifierKeyAlternate/
+    move·delete·replace·findDisabled/submitScope/statusBar/speech*/headerProminence/alternatingRowBackgrounds/defaultAppStorage/
+    shader effects/typesettingLanguage/allowedDynamicRange/flipsForRightToLeft/layoutDirectionBehavior/springLoading/
+    persistentSystemOverlays/defersSystemGestures/invalidatableContent/typeSelectEquivalent/horizontalRadioGroupLayout/
+    volume viewpoints/digitalCrown/pageCommand/copy·cut·paste·itemProvider/imports·exports/handlesExternalEvents/onOpenURL/
+    writingTools/textContentType/textInput*）均有可观测统计与参数传递。
+  - `_Mod` 新增 `matchedID`/`matchedIsSource`/`geometryChangeClosure`/`hoverClosure`/`swipeBuilder`/`sensoryClosure`/
+    `scrollGeometryClosure`/`commandAction`；`_Env` 新增 `hideListBackground`；`_RenderStats` 新增 16 个字段。
+- Apple ABI 形状补齐：新增辅助类型 `_MatchedGeometryEffect`、`_FlipForRTLEffect`、`_LayoutDirectionBehaviorEffect`、
+  `_GeometryGroupEffect`、`_LuminanceToAlphaEffect`、`_EnvironmentBackgroundStyleModifier`、`_GridAnchorModifier`、
+  `_GridCellSizeModifier`、`_GridAlignmentModifier`、`_GridUnsizedAxesModifier`；trait keys `ListRowBackgroundTraitKey`、
+  `ListItemTintTraitKey`、`PreviewLayoutTraitKey`、`PreviewDeviceTraitKey`、`PreviewDisplayNameTraitKey`、
+  `PreviewContextTraitKey`、`IsDeleteDisabledTraitKey`、`IsMoveDisabledTraitKey`、`ItemProviderTraitKey`、
+  `TypeSelectEquivalentKey`；Apple 形状签名（`sensoryFeedback<T: Equatable>`、`onContinuousHover<C: CoordinateSpaceProtocol>`、
+  `matchedGeometryEffect<ID: Hashable>`、`onScrollTargetVisibilityChange<ID: Hashable>`、`backgroundStyle<S: ShapeStyle>`、
+  `modifierKeyAlternate<V: View>`、`previewContext<C: PreviewContext>`、`fileDialogConfirmationLabel(_: LocalizedStringKey)`、
+  `exportsItemProviders(_:onExport:onEdit:)`、`importsItemProviders(_:onImport:)`、`copyable([T])`、`itemProvider`）；
+  `Text.speechAnnouncementsQueued`/`speechSpellsOutCharacters`/`typesettingLanguage`；Foundation `Locale.LanguageCode` +
+  `Locale.Language.languageCode: LanguageCode?`；移除 SwiftUI 内重复的 `NSItemProvider` 类（改用 Foundation 的 Clang 类）并在
+  `abi_aliases.s` 添加 `NSItemProvider`/`NSUserDefaults` 的 Clang 类名别名。
+- 新增真实行为 E2E `tests/ui/p273e.swift` + `tests/ui/run_p273e.sh`（接入 `tests/run_all.sh`，总数 77 → 78）：
+  断言 matchedGeometry、sensoryFeedback、list 修饰符与黄色行背景、grid 修饰符、preview/window/nav/focus/geometry/hover/cmd/
+  scroll/events/effects 统计。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_modifiers_extra2.swift`（376 个未定义符号，**100.0%** 解析）；
+  客户端数 16 → 17，全部 100%。
+- 门禁：host 78/78、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，
+  SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,644 符号。

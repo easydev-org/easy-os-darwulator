@@ -1949,6 +1949,169 @@ extension _IndefiniteSymbolEffectModifier: _SwiftUIModifierNode {
     }
 }
 
+// ---- P27.3z+25: Apple ABI helper modifiers/trait keys for the second batch ---
+
+@frozen public struct _MatchedGeometryEffect<ID: Hashable>: ViewModifier {
+    public var id: ID
+    public var namespace: Namespace.ID
+    public var args: (properties: MatchedGeometryProperties, anchor: UnitPoint, isSource: Bool)
+    @inlinable public init(id: ID, namespace: Namespace.ID, properties: MatchedGeometryProperties, anchor: UnitPoint, isSource: Bool) {
+        self.id = id; self.namespace = namespace
+        self.args = (properties: properties, anchor: anchor, isSource: isSource)
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _MatchedGeometryEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "matchedGeometryEffect"])
+        var m = _Mod(name: "matchedGeometryEffect", args: ["id": "\\(id)", "isSource": args.isSource ? "1" : "0"])
+        m.matchedID = "\\(id)"; m.matchedIsSource = args.isSource
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct _FlipForRTLEffect: ViewModifier {
+    public var isEnabled: Bool
+    @inlinable public init(isEnabled: Bool) { self.isEnabled = isEnabled }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _FlipForRTLEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "flipsForRightToLeftLayoutDirection"])
+        node.mod = _Mod(name: "flipsForRightToLeftLayoutDirection", args: ["enabled": isEnabled ? "1" : "0"])
+        node.add(content()); return node
+    }
+}
+
+@frozen public struct _LayoutDirectionBehaviorEffect: ViewModifier {
+    public var behavior: LayoutDirectionBehavior
+    @inlinable public init(behavior: LayoutDirectionBehavior) { self.behavior = behavior }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _LayoutDirectionBehaviorEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "layoutDirectionBehavior"])
+        node.mod = _Mod(name: "layoutDirectionBehavior", args: ["behavior": "\\(behavior)"])
+        node.add(content()); return node
+    }
+}
+
+@frozen public struct _GeometryGroupEffect: ViewModifier, Equatable {
+    @inlinable public init() {}
+    public static func == (a: _GeometryGroupEffect, b: _GeometryGroupEffect) -> Bool { return true }
+    public typealias AnimatableData = EmptyAnimatableData
+    public typealias Body = Never
+}
+extension _GeometryGroupEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "geometryGroup"])
+        node.mod = _Mod(name: "geometryGroup", args: ["group": "1"])
+        node.add(content()); return node
+    }
+}
+
+@frozen public struct _LuminanceToAlphaEffect: ViewModifier, Equatable {
+    @inlinable public init() {}
+    public static func == (a: _LuminanceToAlphaEffect, b: _LuminanceToAlphaEffect) -> Bool { return true }
+    public typealias AnimatableData = EmptyAnimatableData
+    public typealias Body = Never
+}
+extension _LuminanceToAlphaEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "luminanceToAlpha"])
+        node.mod = _Mod(name: "luminanceToAlpha", args: ["on": "1"])
+        node.add(content()); return node
+    }
+}
+
+@frozen public struct _EnvironmentBackgroundStyleModifier<S: ShapeStyle>: ViewModifier {
+    @usableFromInline var style: S
+    @inlinable init(style: S) { self.style = style }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _EnvironmentBackgroundStyleModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "backgroundStyle"])
+        var m = _Mod(name: "backgroundStyle", args: ["style": "\\(S.self)"])
+        if let c = style as? Color { m.color = c }
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct _GridAnchorModifier: ViewModifier {
+    @usableFromInline var anchor: UnitPoint
+    @inlinable init(anchor: UnitPoint) { self.anchor = anchor }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _GridAnchorModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "gridCellAnchor"])
+        node.mod = _Mod(name: "gridCellAnchor", args: ["x": "\\(anchor.x)", "y": "\\(anchor.y)"])
+        node.add(content()); return node
+    }
+}
+
+@frozen public struct _GridCellSizeModifier: ViewModifier {
+    @usableFromInline var count: Int
+    @usableFromInline var axis: Axis
+    @inlinable init(count: Int, axis: Axis) { self.count = count; self.axis = axis }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _GridCellSizeModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "gridCellColumns"])
+        node.mod = _Mod(name: "gridCellColumns", args: ["count": "\\(count)"])
+        node.add(content()); return node
+    }
+}
+
+@frozen public struct _GridAlignmentModifier: ViewModifier {
+    @usableFromInline var alignment: AlignmentKey
+    @inlinable init(alignment: AlignmentKey) { self.alignment = alignment }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _GridAlignmentModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "gridColumnAlignment"])
+        node.mod = _Mod(name: "gridColumnAlignment", args: ["guide": "center"])
+        node.add(content()); return node
+    }
+}
+
+@frozen public struct _GridUnsizedAxesModifier: ViewModifier {
+    @usableFromInline var axes: Axis.Set
+    @inlinable init(axes: Axis.Set) { self.axes = axes }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _GridUnsizedAxesModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "gridCellUnsizedAxes"])
+        node.mod = _Mod(name: "gridCellUnsizedAxes", args: ["axes": "\\(axes.rawValue)"])
+        node.add(content()); return node
+    }
+}
+
+// trait keys (Apple ABI)
+public struct ListRowBackgroundTraitKey: _ViewTraitKey { public static var defaultValue: Any? { return nil } }
+public struct ListItemTintTraitKey: _ViewTraitKey { public static var defaultValue: ListItemTint? { return nil } }
+public struct PreviewLayoutTraitKey: _ViewTraitKey { public static var defaultValue: PreviewLayout? { return nil } }
+public struct PreviewDeviceTraitKey: _ViewTraitKey { public static var defaultValue: PreviewDevice? { return nil } }
+public struct PreviewDisplayNameTraitKey: _ViewTraitKey { public static var defaultValue: String? { return nil } }
+public struct PreviewContextTraitKey: _ViewTraitKey { public static var defaultValue: Any? { return nil } }
+public struct IsDeleteDisabledTraitKey: _ViewTraitKey { public static var defaultValue: Bool { return false } }
+public struct IsMoveDisabledTraitKey: _ViewTraitKey { public static var defaultValue: Bool { return false } }
+public struct ItemProviderTraitKey: _ViewTraitKey { public static var defaultValue: Any? { return nil } }
+public struct TypeSelectEquivalentKey: _ViewTraitKey { public static var defaultValue: String? { return nil } }
+
+// ---- P27.3z+24: Apple ABI helper types for id/tag/alignment/containerShape ---
 // ---- P27.3z+24: Apple ABI helper types for id/tag/alignment/containerShape ---
 
 @frozen public struct _ContainerShapeModifier<Shape: InsettableShape>: ViewModifier {
@@ -2090,4 +2253,11 @@ extension _SafeAreaRegionsIgnoringLayout: _SwiftUIModifierNode {
         node.add(content())
         return node
     }
+}
+
+// ---- P27.3z+25: Text speech/typesetting helpers ----------------------------
+extension Text {
+    public func speechAnnouncementsQueued(_ value: Bool = true) -> Text { return self }
+    public func speechSpellsOutCharacters(_ value: Bool = true) -> Text { return self }
+    public func typesettingLanguage(_ language: Locale.Language, isEnabled: Bool = true) -> Text { return self }
 }

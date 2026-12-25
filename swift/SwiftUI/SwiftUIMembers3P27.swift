@@ -202,9 +202,6 @@ extension View {
     public func exportableToServices<T: Transferable>(_ payload: @autoclosure @escaping () -> [T], onEdit: @escaping ([T]) -> Bool) -> some View {
         return _ModifiedView(self, _Mod(name: "exportableToServices"))
     }
-    public func exportsItemProviders(_ contentTypes: [UTType], onExport: @escaping () -> [NSItemProvider], onEdit: @escaping ([NSItemProvider]) -> Bool) -> some View {
-        return _ModifiedView(self, _Mod(name: "exportsItemProviders"))
-    }
     public func fileImporter(isPresented: Binding<Bool>, allowedContentTypes: [UTType], allowsMultipleSelection: Bool, onCompletion: @escaping (_ result: Result<[URL], any Error>) -> Void, onCancellation: @escaping () -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "fileImporter", isPresented: { isPresented.wrappedValue }))
     }

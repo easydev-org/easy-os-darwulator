@@ -558,12 +558,6 @@ public struct _PopoverView<Content: View, PopoverContent: View>: View, _SwiftUIV
 }
 
 public protocol NSItemProviderProtocol {}
-public final class NSItemProvider: NSObject {
-    public var registeredTypeIdentifiers: [String] = []
-    public override init() { super.init() }
-    public init(object: Any) { super.init() }
-    public func loadObject<T>(ofClass: T.Type, completionHandler: @escaping (Any?, Error?) -> Void) { completionHandler(nil, nil) }
-}
 
 // ---- Environment actions -------------------------------------------------
 

@@ -94,9 +94,9 @@ extension View {
     public func focusable(_ isFocusable: Bool = true, interactions: FocusInteractions) -> some View { return _ModifiedView(self, _Mod(name: "focusable")) }
     public func focusable(_ isFocusable: Bool = true, onFocusChange: @escaping (_ isFocused: Bool) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "focusable")) }
     public func focused<Value: Hashable>(_ binding: FocusState<Value>.Binding, equals value: Value) -> some View { return _ModifiedView(self, _Mod(name: "focused")) }
-    public func focusedSceneValue<T>(_ keyPath: WritableKeyPath<FocusedValues, T?>, _ value: T) -> some View { return _ModifiedView(self, _Mod(name: "focusedSceneValue")) }
-    public func focusedValue<Value>(_ keyPath: WritableKeyPath<FocusedValues, Value?>, _ value: Value) -> some View { return _ModifiedView(self, _Mod(name: "focusedValue")) }
-    public func searchFocused<V: Hashable>(_ binding: FocusState<V>.Binding, equals value: V) -> some View { return _ModifiedView(self, _Mod(name: "searchFocused")) }
+    public func focusedSceneValue<T>(_ keyPath: WritableKeyPath<FocusedValues, T?>, _ value: T) -> some View { return _ModifiedView(self, _Mod(name: "focusedSceneValue", args: ["value": "\(value)"])) }
+    public func focusedValue<Value>(_ keyPath: WritableKeyPath<FocusedValues, Value?>, _ value: Value) -> some View { return _ModifiedView(self, _Mod(name: "focusedValue", args: ["value": "\(value)"])) }
+    public func searchFocused<V: Hashable>(_ binding: FocusState<V>.Binding, equals value: V) -> some View { return _ModifiedView(self, _Mod(name: "searchFocused", args: ["value": "\(value)"])) }
 
     // ---- styles / gestures ------------------------------------------------
     public func foregroundStyle<S1: ShapeStyle, S2: ShapeStyle>(_ primary: S1, _ secondary: S2) -> some View { var m = _Mod(name: "foregroundStyle"); m.shapeStyleValue = primary; if let c = primary as? Color { m.color = c }; return _ModifiedView(self, m) }
@@ -126,7 +126,7 @@ extension View {
     public func navigationDestination<V: View>(isPresented: Binding<Bool>, @ViewBuilder destination: () -> V) -> some View { return _ModifiedView(self, _Mod(name: "navigationDestination", isPresented: { isPresented.wrappedValue })) }
     public func navigationDestination<D: Hashable, C: View>(item: Binding<D?>, @ViewBuilder destination: @escaping (D) -> C) -> some View { return _ModifiedView(self, _Mod(name: "navigationDestination", isPresented: { item.wrappedValue != nil })) }
     public func navigationDocument<D: Transferable, I1: Transferable, I2: Transferable>(_ document: D, preview: SharePreview<I1, I2>) -> some View { return _ModifiedView(self, _Mod(name: "navigationDocument")) }
-    public func navigationSplitViewColumnWidth(min: CGFloat? = nil, ideal: CGFloat, max: CGFloat? = nil) -> some View { return _ModifiedView(self, _Mod(name: "navigationSplitViewColumnWidth")) }
+    public func navigationSplitViewColumnWidth(min: CGFloat? = nil, ideal: CGFloat, max: CGFloat? = nil) -> some View { return _ModifiedView(self, _Mod(name: "navigationSplitViewColumnWidth", args: ["width": "\(ideal)"])) }
     public func onChange<V: Equatable>(of value: V, initial: Bool = false, _ action: @escaping (_ oldValue: V, _ newValue: V) -> Void) -> some View { var m = _Mod(name: "onChange", args: ["value": "\(value)", "initial": initial ? "1" : "0"]); m.onChangeAction = { action(value, value) }; m.onChangeInitial = initial; return _ModifiedView(self, m) }
     public func onDrop(of supportedContentTypes: [UTType], delegate: any DropDelegate) -> some View { return _ModifiedView(self, _Mod(name: "onDrop")) }
     public func onKeyPress(_ key: KeyEquivalent, phases: KeyPress.Phases, action: @escaping (KeyPress) -> KeyPress.Result) -> some View { return _ModifiedView(self, _Mod(name: "onKeyPress")) }
@@ -135,7 +135,7 @@ extension View {
     @_disfavoredOverload public func onLongPressGesture(minimumDuration: Double = 0.5, pressing: ((Bool) -> Void)? = nil, perform action: @escaping () -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onLongPress", action: action)) }
     public func onPasteCommand<Payload>(of supportedContentTypes: [UTType], validator: @escaping ([NSItemProvider]) -> Payload?, perform payloadAction: @escaping (Payload) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onPasteCommand")) }
     @_disfavoredOverload public func onTapGesture(count: Int = 1, coordinateSpace: CoordinateSpace = .local, perform action: @escaping (CGPoint) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "onTap")) }
-    public func scrollIndicatorsFlash(onAppear: Bool) -> some View { return _ModifiedView(self, _Mod(name: "scrollIndicatorsFlash")) }
+    public func scrollIndicatorsFlash(onAppear: Bool) -> some View { return _ModifiedView(self, _Mod(name: "scrollIndicatorsFlash", args: ["onAppear": onAppear ? "1" : "0"])) }
     public func scrollPosition(id: Binding<(some Hashable)?>, anchor: UnitPoint? = nil) -> some View { return _ModifiedView(self, _Mod(name: "scrollPosition")) }
     public func scrollTransition(topLeading: ScrollTransitionConfiguration, bottomTrailing: ScrollTransitionConfiguration, axis: Axis? = nil, transition: @escaping @Sendable (EmptyVisualEffect, ScrollTransitionPhase) -> some VisualEffect) -> some View { var m = _Mod(name: "scrollTransition", args: ["axis": axis == nil ? "auto" : "\(axis!.rawValue)"]); m.scrollTransitionClosure = { phase in _ = transition(EmptyVisualEffect(), phase) }; return _ModifiedView(self, m) }
     public func searchScopes<V: Hashable, S: View>(_ scope: Binding<V>, activation: SearchScopeActivation, @ViewBuilder _ scopes: () -> S) -> some View { return _ModifiedView(self, _Mod(name: "searchScopes")) }
@@ -151,8 +151,8 @@ extension View {
     public func searchable<C: RandomAccessCollection & RangeReplaceableCollection>(text: Binding<String>, editableTokens: Binding<C>, isPresented: Binding<Bool>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil, @ViewBuilder token: @escaping (Binding<C.Element>) -> some View) -> some View where C.Element: Identifiable { return _ModifiedView(self, _Mod(name: "searchable")) }
 
     // ---- sensory feedback -------------------------------------------------
-    public func sensoryFeedback<T: Equatable>(_ feedback: SensoryFeedback, trigger: T, condition: @escaping (_ oldValue: T, _ newValue: T) -> Bool) -> some View { return _ModifiedView(self, _Mod(name: "sensoryFeedback")) }
-    public func sensoryFeedback<T: Equatable>(trigger: T, _ feedback: @escaping (_ oldValue: T, _ newValue: T) -> SensoryFeedback?) -> some View { return _ModifiedView(self, _Mod(name: "sensoryFeedback")) }
+    public func sensoryFeedback<T: Equatable>(_ feedback: SensoryFeedback, trigger: T, condition: @escaping (_ oldValue: T, _ newValue: T) -> Bool) -> some View { var m = _Mod(name: "sensoryFeedback", args: ["feedback": "SensoryFeedback(rawValue: \(feedback.rawValue))"]); m.sensoryClosure = { _ = feedback }; return _ModifiedView(self, m) }
+    public func sensoryFeedback<T: Equatable>(trigger: T, _ feedback: @escaping (_ oldValue: T, _ newValue: T) -> SensoryFeedback?) -> some View { let f = feedback(trigger, trigger); var m = _Mod(name: "sensoryFeedback", args: ["feedback": f.map { "SensoryFeedback(rawValue: \($0.rawValue))" } ?? "feedback"]); m.sensoryClosure = { _ = f }; return _ModifiedView(self, m) }
 
     // ---- text / toolbar / misc --------------------------------------------
     public func strikethrough(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil) -> some View { return _ModifiedView(self, _Mod(name: "strikethrough", args: ["on": isActive ? "1" : "0"])) }

@@ -239,6 +239,15 @@ public struct _Mod {
     public var onChangeInitial: Bool = false
     public var fullScreenBuilder: (() -> _VNode)? = nil
     public var shapeValue2: Any? = nil
+    // P27.3z+25: matched geometry / sensory feedback / geometry-change / hover / swipe state
+    public var matchedID: String = ""
+    public var matchedIsSource: Bool = true
+    public var geometryChangeClosure: ((CGSize) -> Void)? = nil
+    public var hoverClosure: ((Bool) -> Void)? = nil
+    public var swipeBuilder: (() -> _VNode)? = nil
+    public var sensoryClosure: (() -> Void)? = nil
+    public var scrollGeometryClosure: ((CGSize) -> Void)? = nil
+    public var commandAction: (() -> Void)? = nil
 }
 
 // A concrete render node produced from a View.
@@ -4340,6 +4349,22 @@ public struct _RenderStats {
     public var imageScales: [String] = []
     public var containerShapes = 0
     public var accentColors: [String] = []
+    public var matchedGeometries: [String] = []
+    public var matchedSources: [String] = []
+    public var sensoryFeedbacks: [String] = []
+    public var swipeActionsCount = 0
+    public var listModifiers: [String] = []
+    public var gridModifiers: [String] = []
+    public var previewModifiers: [String] = []
+    public var windowModifiers2: [String] = []
+    public var navigationModifiers: [String] = []
+    public var eventModifiers: [String] = []
+    public var geometryChanges: [String] = []
+    public var hoverCalls = 0
+    public var commandCalls = 0
+    public var focusValues: [String] = []
+    public var listRowBackgrounds = 0
+    public var scrollContentBackgrounds = 0
 }
 
 struct _Env {
@@ -4373,6 +4398,7 @@ struct _Env {
     var strikethroughColor: Color? = nil
     var labelsHidden: Bool = false
     var accent: Color? = nil
+    var hideListBackground: Bool = false
 }
 
 func _swDouble(_ s: String, _ def: Double = 0) -> Double {
@@ -5018,7 +5044,50 @@ public final class _SwiftUIRenderer {
         case "alignmentGuide", "tag", "id", "dropDestination",
              "anchorPreference",
              "unredacted",
-             "onChange", "onDisappear", "scrollTransition", "accent", "layoutValue":
+             "onChange", "onDisappear", "scrollTransition", "accent", "layoutValue",
+             "matchedGeometryEffect", "matchedTransitionSource", "sensoryFeedback", "swipeActions",
+             "listRowBackground", "listRowSpacing", "listRowSeparatorTint", "listRowPlatterColor",
+             "listRowHoverEffect", "listRowHoverEffectDisabled", "listSectionSpacing",
+             "listSectionSeparator", "listSectionSeparatorTint", "listItemTint", "listRowInsets", "listRowSeparator",
+             "gridCellAnchor", "gridCellColumns", "gridCellUnsizedAxes", "gridColumnAlignment",
+             "hoverEffect", "hoverEffectDisabled", "hoverEffectGroup", "symbolVariant",
+             "contentTransition", "previewLayout", "previewDevice", "previewDisplayName", "previewContext",
+             "windowStyle", "windowToolbarStyle", "windowResizeBehavior", "windowMinimizeBehavior",
+             "windowDismissBehavior", "windowToolbarFullScreenVisibility", "windowFullScreenBehavior",
+             "allowsWindowActivationEvents", "presentedWindowStyle", "presentedWindowToolbarStyle",
+             "navigationBarHidden", "navigationBarBackButtonHidden", "navigationBarItems",
+             "navigationSplitViewColumnWidth", "navigationTransition", "navigationDocument",
+             "focusedValue", "focusedSceneValue", "focusedObject", "focusedSceneObject", "prefersDefaultFocus",
+             "scrollContentBackground", "scrollIndicatorsFlash", "searchFocused", "searchDictationBehavior",
+             "searchPresentationToolbarBehavior", "sectionActions", "tabViewSidebarBottomBar",
+             "tabViewSidebarFooter", "tabViewSidebarHeader", "tabViewCustomization", "toolbarItemHidden",
+             "toolbarTitleMenu", "toolbarBackgroundVisibility", "tableColumnHeaders", "menuIndicator",
+             "menuOrder", "menuButtonStyle", "menuActionDismissBehavior", "menuBarExtraStyle",
+             "fileDialogBrowserOptions", "fileDialogConfirmationLabel", "fileDialogCustomizationID",
+             "fileDialogDefaultDirectory", "fileDialogImportsUnresolvedAliases", "fileDialogMessage",
+             "fileDialogURLEnabled", "fileExporterFilenameLabel", "fileMover",
+             "onGeometryChange", "onScrollGeometryChange", "onScrollPhaseChange",
+             "onScrollTargetVisibilityChange", "onScrollVisibilityChange", "onContinuousHover",
+             "onDeleteCommand", "onExitCommand", "onMoveCommand", "onPlayPauseCommand", "onCommand",
+             "onCopyCommand", "onCutCommand", "onPasteCommand", "onKeyPress", "onLongTouchGesture",
+             "onPencilDoubleTap", "onPencilSqueeze", "onContinueUserActivity", "userActivity",
+             "onReceive", "pointerStyle", "pointerVisibility", "geometryGroup", "backgroundStyle",
+             "luminanceToAlpha", "materialActiveAppearance", "modifierKeyAlternate", "moveDisabled",
+             "deleteDisabled", "replaceDisabled", "findDisabled", "findNavigator", "submitScope",
+             "statusBar", "statusBarHidden", "speechAdjustedPitch", "speechAlwaysIncludesPunctuation",
+             "speechAnnouncementsQueued", "speechSpellsOutCharacters", "headerProminence",
+             "alternatingRowBackgrounds", "defaultAppStorage", "colorEffect", "colorMonochrome",
+             "distortionEffect", "layerEffect", "shaderGraph", "textRenderer", "typesettingLanguage",
+             "allowedDynamicRange", "flipsForRightToLeftLayoutDirection", "layoutDirectionBehavior",
+             "handGestureShortcut", "springLoadingBehavior", "persistentSystemOverlays",
+             "defersSystemGestures", "invalidatableContent", "interactionActivityTrackingTag",
+             "typeSelectEquivalent", "horizontalRadioGroupLayout", "immersiveEnvironmentPicker",
+             "supportedVolumeViewpoints", "onVolumeViewpointChange", "ornament", "paletteSelectionEffect",
+             "digitalCrownAccessory", "digitalCrownRotation", "pageCommand", "onModifierKeysChanged",
+             "copyable", "cuttable", "pasteDestination", "itemProvider",
+             "exportableToServices", "exportsItemProviders", "importableFromServices", "importsItemProviders",
+             "handlesExternalEvents", "openURL", "onOpenURL", "writingToolsBehavior", "textContentType",
+             "textInputCompletion", "textInputSuggestions":
             return _measure(child, proposed: proposed, env: env)
         case "background.view", "overlay.view":
             let cs = _measure(child, proposed: proposed, env: env)
@@ -5384,10 +5453,12 @@ public final class _SwiftUIRenderer {
                 ctx.strokePath()
                 ctx.restoreGState()
             } else if n.kind == "List" {
-                ctx.saveGState()
-                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
-                ctx.fill(rect)
-                ctx.restoreGState()
+                if !env.hideListBackground {
+                    ctx.saveGState()
+                    ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ctx.fill(rect)
+                    ctx.restoreGState()
+                }
             }
             let before = n.childRects.count
             _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: n.kind == "List" ? 0 : 8)
@@ -6343,6 +6414,172 @@ public final class _SwiftUIRenderer {
             return
         case "onDisappear":
             stats.disappearCount += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "matchedGeometryEffect":
+            let mid = m.matchedID
+            stats.matchedGeometries.append(mid)
+            if m.matchedIsSource { stats.matchedSources.append(mid) }
+            n.props["matchedID"] = mid
+            n.props["matchedIsSource"] = m.matchedIsSource ? "1" : "0"
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "matchedTransitionSource":
+            stats.matchedGeometries.append(m.args["id"] ?? "")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "sensoryFeedback":
+            stats.sensoryFeedbacks.append(m.args["feedback"] ?? "feedback")
+            if let c = m.sensoryClosure {
+                if !n.appeared { n.appeared = true; c() }
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "swipeActions":
+            stats.swipeActionsCount += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let sb = m.swipeBuilder {
+                let sw = sb()
+                let s = _measure(sw, proposed: CGSize(width: 60, height: rect.height), env: env)
+                let sr = CGRect(x: m.args["edge"] == "0" ? rect.minX - s.width : rect.maxX, y: rect.minY, width: s.width, height: rect.height)
+                _draw(sw, rect: sr, env: env, ctx: ctx)
+            }
+            return
+        case "listRowBackground":
+            stats.listRowBackgrounds += 1
+            if let b = m.builder {
+                let bg = b()
+                _draw(bg, rect: rect, env: env, ctx: ctx)
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "listRowPlatterColor", "listRowSeparatorTint", "listSectionSeparatorTint":
+            stats.listModifiers.append(m.name)
+            if let c = m.color {
+                ctx.saveGState(); ctx.setFillColor(c._cg); ctx.fill(rect); ctx.restoreGState()
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "listRowSpacing", "listRowSeparator", "listRowHoverEffect", "listRowHoverEffectDisabled",
+             "listSectionSpacing", "listSectionSeparator", "listItemTint", "listRowInsets":
+            stats.listModifiers.append(m.name + (m.args["spacing"] != nil ? ":\(m.args["spacing"]!)" : ""))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "gridCellAnchor", "gridCellColumns", "gridCellUnsizedAxes", "gridColumnAlignment":
+            stats.gridModifiers.append(m.name + (m.args["count"] != nil ? ":\(m.args["count"]!)" : (m.args["guide"] != nil ? ":\(m.args["guide"]!)" : "")))
+            n.props[m.name] = m.args["count"] ?? m.args["guide"] ?? m.args["axes"] ?? m.args["x"] ?? ""
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "hoverEffect", "hoverEffectDisabled", "hoverEffectGroup":
+            if m.name == "hoverEffect" && m.args["enabled"] != "0" { stats.hoverCalls += 1 }
+            stats.eventModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "symbolVariant", "contentTransition":
+            stats.effectModifiers.append(m.name + (m.args["variant"] != nil ? ":\(m.args["variant"]!)" : (m.args["transition"] != nil ? ":\(m.args["transition"]!)" : "")))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "previewLayout", "previewDevice", "previewDisplayName", "previewContext":
+            stats.previewModifiers.append(m.name + ":" + (m.args["layout"] ?? m.args["device"] ?? m.args["name"] ?? m.args["type"] ?? ""))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "windowStyle", "windowToolbarStyle", "windowResizeBehavior", "windowMinimizeBehavior",
+             "windowDismissBehavior", "windowToolbarFullScreenVisibility", "windowFullScreenBehavior",
+             "allowsWindowActivationEvents", "presentedWindowStyle", "presentedWindowToolbarStyle":
+            stats.windowModifiers2.append(m.name + ":" + (m.args["behavior"] ?? m.args["visibility"] ?? m.args["style"] ?? ""))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "navigationBarHidden", "navigationBarBackButtonHidden", "navigationBarItems",
+             "navigationSplitViewColumnWidth", "navigationTransition", "navigationDocument":
+            stats.navigationModifiers.append(m.name + (m.args["hidden"] != nil ? ":\(m.args["hidden"]!)" : (m.args["width"] != nil ? ":\(m.args["width"]!)" : "")))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "focusedValue", "focusedSceneValue", "focusedObject", "focusedSceneObject", "prefersDefaultFocus":
+            stats.focusValues.append(m.name + ":" + (m.args["value"] ?? m.args["type"] ?? m.args["prefers"] ?? ""))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "scrollContentBackground":
+            stats.scrollContentBackgrounds += 1
+            stats.scrollModifiers.append("scrollContentBackground:\(m.args["visible"] ?? "1")")
+            var cenv = env
+            cenv.hideListBackground = (m.args["visible"] == "0")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "scrollIndicatorsFlash", "searchFocused", "searchDictationBehavior",
+             "searchPresentationToolbarBehavior", "sectionActions", "tabViewSidebarBottomBar",
+             "tabViewSidebarFooter", "tabViewSidebarHeader", "tabViewCustomization", "toolbarItemHidden",
+             "toolbarTitleMenu", "toolbarBackgroundVisibility", "tableColumnHeaders", "menuIndicator",
+             "menuOrder", "menuButtonStyle", "menuActionDismissBehavior", "menuBarExtraStyle",
+             "fileDialogBrowserOptions", "fileDialogConfirmationLabel", "fileDialogCustomizationID",
+             "fileDialogDefaultDirectory", "fileDialogImportsUnresolvedAliases", "fileDialogMessage",
+             "fileDialogURLEnabled", "fileExporterFilenameLabel", "fileMover",
+             "pointerStyle", "pointerVisibility", "geometryGroup", "backgroundStyle", "luminanceToAlpha",
+             "materialActiveAppearance", "modifierKeyAlternate", "moveDisabled", "deleteDisabled",
+             "replaceDisabled", "findDisabled", "findNavigator", "submitScope", "statusBar",
+             "statusBarHidden", "speechAdjustedPitch", "speechAlwaysIncludesPunctuation",
+             "speechAnnouncementsQueued", "speechSpellsOutCharacters", "headerProminence",
+             "alternatingRowBackgrounds", "defaultAppStorage", "colorEffect", "colorMonochrome",
+             "distortionEffect", "layerEffect", "shaderGraph", "textRenderer", "typesettingLanguage",
+             "allowedDynamicRange", "flipsForRightToLeftLayoutDirection", "layoutDirectionBehavior",
+             "handGestureShortcut", "springLoadingBehavior", "persistentSystemOverlays",
+             "defersSystemGestures", "invalidatableContent", "interactionActivityTrackingTag",
+             "typeSelectEquivalent", "horizontalRadioGroupLayout", "immersiveEnvironmentPicker",
+             "supportedVolumeViewpoints", "onVolumeViewpointChange", "ornament", "paletteSelectionEffect",
+             "digitalCrownAccessory", "digitalCrownRotation", "pageCommand", "onModifierKeysChanged",
+             "copyable", "cuttable", "pasteDestination", "itemProvider", "exportableToServices",
+             "exportsItemProviders", "importableFromServices", "importsItemProviders",
+             "handlesExternalEvents", "openURL", "onOpenURL", "writingToolsBehavior", "textContentType",
+             "textInputCompletion", "textInputSuggestions":
+            stats.eventModifiers.append(m.name)
+            if m.name == "onOpenURL" || m.name == "openURL" { stats.eventModifiers.append(m.name + ":open") }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onGeometryChange":
+            stats.geometryChanges.append(m.args["type"] ?? "change")
+            if !n.appeared {
+                n.appeared = true
+                m.geometryChangeClosure?(rect.size)
+            }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onScrollGeometryChange", "onScrollPhaseChange", "onScrollTargetVisibilityChange",
+             "onScrollVisibilityChange":
+            stats.scrollModifiers.append(m.name + (m.args["type"] != nil ? ":\(m.args["type"]!)" : (m.args["threshold"] != nil ? ":\(m.args["threshold"]!)" : "")))
+            if m.name == "onScrollGeometryChange" { m.scrollGeometryClosure?(rect.size) }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onContinuousHover":
+            stats.hoverCalls += 1
+            if !n.appeared { n.appeared = true; m.hoverClosure?(true); m.hoverClosure?(false) }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "onDeleteCommand", "onExitCommand", "onMoveCommand", "onPlayPauseCommand", "onCommand",
+             "onCopyCommand", "onCutCommand", "onPasteCommand", "onKeyPress", "onLongTouchGesture",
+             "onPencilDoubleTap", "onPencilSqueeze", "onContinueUserActivity", "userActivity", "onReceive":
+            stats.eventModifiers.append(m.name)
+            if let c = m.commandAction {
+                if !n.appeared { n.appeared = true; stats.commandCalls += 1; c() }
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
