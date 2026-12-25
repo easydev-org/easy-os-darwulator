@@ -3844,3 +3844,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 86.2%（14,105/16,367，apple-only 2,262，ours-only 2,003，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.7%；host 82/82；
   ABI 基线 43,459 符号；全部门禁 PASS。
+
+## P27.7t — 桥接类 extension 初始化器（NSArray/NSData/NSString/NSURL/NSNumber/...，Foundation 87.1%）
+
+- `FoundationSurfaceP28.swift`：允许为已有 Swift 类/结构体 extension 生成 `convenience init`（原先所有
+  `init` 在已有类型上一律跳过），补回 `NSArray.init(array:)`/`init(objects:)`/`init(contentsOfURL:)`、
+  `NSData.init(contentsOf:)`/`init(base64Encoded:)`、`NSString.init(CString:encoding:)`/`init(string:)`、
+  `NSURL.init(fileURLWithPath:)`/`init(string:)`、`NSNumber.init(int:)` 等约 150 个初始化器；
+  同时新增 NS 类继承表（`NSMutableArray: NSArray` 等）以跳过继承自父类的 `@objc` 初始化器，
+  并跳过 `Self.StringLiteralType`/`FilePath` 参数成员。
+- Conformance：**Foundation 87.1%（14,252/16,367，apple-only 2,115，ours-only 2,003，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.9%；host 82/82；
+  ABI 基线 43,606 符号；全部门禁 PASS。

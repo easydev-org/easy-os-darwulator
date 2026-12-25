@@ -6836,6 +6836,15 @@ public extension AttributedString {
     public func index(beforeUnicodeScalar i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public func inflected() -> AttributedString { fatalError() }
     public func inflected(locale: Locale, userTermOfAddress: TermOfAddress?, inflectionConcepts: [InflectionConcept]) -> AttributedString { fatalError() }
+    public init<S>(_ nsStr: NSAttributedString, including scope: S.Type) throws where S : AttributeScope { fatalError() }
+    public init<S>(contentsOf url: URL, including scope: S.Type, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws where S : AttributeScope { fatalError() }
+    public init(contentsOf url: URL, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
+    public init(localized resource: LocalizedStringResource) { fatalError() }
+    public init<S>(localized resource: LocalizedStringResource, including scope: S.Type) where S : AttributeScope { fatalError() }
+    public init(localized resource: LocalizedStringResource, options: AttributedString.LocalizationOptions) { fatalError() }
+    public init<S>(localized resource: LocalizedStringResource, options: AttributedString.LocalizationOptions, including scope: S.Type) where S : AttributeScope { fatalError() }
+    public init<S>(markdown: Data, including scope: S.Type, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws where S : AttributeScope { fatalError() }
+    public init(markdown: Data, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
     public mutating func insert(_ s: AttributedStringProtocol, at index: AttributedString.Index) { fatalError() }
     public mutating func mergeAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) { fatalError() }
     public func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString { fatalError() }
@@ -7677,6 +7686,7 @@ public extension CocoaError {
     public static var fileWriteVolumeReadOnlyError: CocoaError.Code { fatalError() }
     public static var formatting: CocoaError.Code { fatalError() }
     public static var formattingError: CocoaError.Code { fatalError() }
+    public init(_ code: Self.Code, userInfo: [String : Any]) { fatalError() }
     public var isCoderError: Bool { get { fatalError() } }
     public var isExecutableError: Bool { get { fatalError() } }
     public var isFileError: Bool { get { fatalError() } }
@@ -7813,6 +7823,13 @@ public extension Data {
     public func copyBytes(to pointer: UnsafeMutablePointer<UInt8>, count: Int) { fatalError() }
     public func copyBytes<DestinationType>(to buffer: UnsafeMutableBufferPointer<DestinationType>, from range: Range<Data.Index>?) -> Int { fatalError() }
     public func enumerateBytes(_ block: (UnsafeBufferPointer<UInt8>, Data.Index, inout Bool) -> Void) { fatalError() }
+    public init<SourceType>(buffer: UnsafeMutableBufferPointer<SourceType>) { fatalError() }
+    public init(bytes: ArraySlice<UInt8>) { fatalError() }
+    public init(bytes: UnsafeRawPointer, count: Int) { fatalError() }
+    public init(bytesNoCopy bytes: UnsafeMutableRawPointer, count: Int, deallocator: Data.Deallocator) { fatalError() }
+    public init(capacity: Int) { fatalError() }
+    public init(contentsOf url: URL, options: Data.ReadingOptions) throws { fatalError() }
+    public init(referencing reference: NSData) { fatalError() }
     public func range(of dataToFind: Data, options: Data.SearchOptions, in range: Range<Data.Index>?) -> Range<Data.Index>? { fatalError() }
     public mutating func replaceSubrange(_ subrange: Range<Data.Index>, with bytes: UnsafeRawPointer, count cnt: Int) { fatalError() }
     public mutating func resetBytes(in range: Range<Data.Index>) { fatalError() }
@@ -7825,6 +7842,7 @@ public extension Date {
     public func compare(_ other: Date) -> ComparisonResult { fatalError() }
     public var customPlaygroundQuickLook: PlaygroundQuickLook { get { fatalError() } }
     public func distance(to other: Date) -> TimeInterval { fatalError() }
+    public init(timeInterval: TimeInterval, since date: Date) { fatalError() }
     public static var timeIntervalBetween1970AndReferenceDate: Double { fatalError() }
 }
 
@@ -7863,10 +7881,8 @@ public extension Date.ComponentsFormatStyle {
 }
 
 public extension Date.FormatString {
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(stringInterpolation: Date.FormatString.StringInterpolation) { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
 }
 
 public extension Date.FormatString.StringInterpolation {
@@ -7906,6 +7922,7 @@ public extension Date.FormatStyle {
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func era(_ format: Date.FormatStyle.Symbol.Era) -> Date.FormatStyle { fatalError() }
     public func hour(_ format: Date.FormatStyle.Symbol.Hour) -> Date.FormatStyle { fatalError() }
+    public init(date: Date.FormatStyle.DateStyle?, time: Date.FormatStyle.TimeStyle?, locale: Locale, calendar: Calendar, timeZone: TimeZone, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public var locale: Locale { fatalError() }
@@ -8496,6 +8513,10 @@ public extension DescriptiveNumberFormatConfiguration.Presentation {
     public static var spellOut: DescriptiveNumberFormatConfiguration.Presentation { fatalError() }
 }
 
+public extension Dimension {
+    public convenience init(forLocale: Locale) { fatalError() }
+}
+
 public extension DistributedNotificationCenter {
     public class func `default`() -> DistributedNotificationCenter { fatalError() }
     public class func forType(_ notificationCenterType: DistributedNotificationCenter.CenterType) -> DistributedNotificationCenter { fatalError() }
@@ -8763,6 +8784,11 @@ public extension FileWrapper {
     public func addFile(withPath path: String) -> String { fatalError() }
     public func addSymbolicLink(withDestination path: String, preferredFilename filename: String) -> String { fatalError() }
     public var fileAttributes: [String : Any] { get { fatalError() } set { fatalError() } }
+    public convenience init(URL url: URL, options: FileWrapper.ReadingOptions) throws { fatalError() }
+    public convenience init?(path: String) { fatalError() }
+    public convenience init?(serializedRepresentation serializeRepresentation: Data) { fatalError() }
+    public convenience init(symbolicLinkWithDestination path: String) { fatalError() }
+    public convenience init(symbolicLinkWithDestinationURL url: URL) { fatalError() }
     public func keyForChildFileWrapper(_ child: FileWrapper) -> String? { fatalError() }
     public func needsToBeUpdated(fromPath path: String) -> Bool { fatalError() }
     public func symbolicLinkDestination() -> String { fatalError() }
@@ -8781,6 +8807,7 @@ public extension FileWrapper.WritingOptions {
 }
 
 public extension FloatingPointFormatStyle {
+    public init(locale: Locale) { fatalError() }
     public static func localizedDouble(locale: Locale) -> Self { fatalError() }
     public static var number: FloatingPointFormatStyle { fatalError() }
 }
@@ -8974,6 +9001,7 @@ public extension InputStream {
 }
 
 public extension IntegerFormatStyle {
+    public init(locale: Locale) { fatalError() }
     public static func localizedInteger(locale: Locale) -> Self { fatalError() }
     public static var number: IntegerFormatStyle { fatalError() }
 }
@@ -9120,6 +9148,9 @@ public extension Locale {
     public var firstDayOfWeek: Locale.Weekday { get { fatalError() } }
     public var groupingSeparator: String? { get { fatalError() } }
     public var hourCycle: Locale.HourCycle { get { fatalError() } }
+    public init(components: Locale.Components) { fatalError() }
+    public init(languageCode: Locale.LanguageCode?, script: Locale.Script?, languageRegion: Locale.Region?) { fatalError() }
+    public init(languageComponents: Locale.Language.Components) { fatalError() }
     public static var isoCurrencyCodes: [String] { fatalError() }
     public static var isoLanguageCodes: [String] { fatalError() }
     public static var isoRegionCodes: [String] { fatalError() }
@@ -9156,10 +9187,8 @@ public extension Locale.Collation {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var searchRules: Locale.Collation { fatalError() }
     public static var standard: Locale.Collation { fatalError() }
 }
@@ -9189,10 +9218,8 @@ public extension Locale.Currency {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public var isISOCurrency: Bool { get { fatalError() } }
     public static var isoCurrencies: [Locale.Currency] { fatalError() }
     public static var unknown: Locale.Currency { fatalError() }
@@ -9205,6 +9232,8 @@ public extension Locale.HourCycle {
 public extension Locale.Language {
     public var characterDirection: Locale.LanguageDirection { get { fatalError() } }
     public func hasCommonParent(with language: Locale.Language) -> Bool { fatalError() }
+    public init(components: Locale.Language.Components) { fatalError() }
+    public init(languageCode: Locale.LanguageCode?, script: Locale.Script?, region: Locale.Region?) { fatalError() }
     public func isEquivalent(to language: Locale.Language) -> Bool { fatalError() }
     public var lineLayoutDirection: Locale.LanguageDirection { get { fatalError() } }
     public var maximalIdentifier: String { get { fatalError() } }
@@ -9346,10 +9375,8 @@ public extension Locale.MeasurementSystem {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var measurementSystems: [Locale.MeasurementSystem] { fatalError() }
     public static var metric: Locale.MeasurementSystem { fatalError() }
     public static var uk: Locale.MeasurementSystem { fatalError() }
@@ -9362,10 +9389,8 @@ public extension Locale.NumberingSystem {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
 }
 
 public extension Locale.Region {
@@ -9484,10 +9509,8 @@ public extension Locale.Region {
     public static var india: Locale.Region { fatalError() }
     public static var indonesia: Locale.Region { fatalError() }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var iran: Locale.Region { fatalError() }
     public static var iraq: Locale.Region { fatalError() }
     public static var ireland: Locale.Region { fatalError() }
@@ -9663,10 +9686,8 @@ public extension Locale.Script {
     public static var hiragana: Locale.Script { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public var isISOScript: Bool { get { fatalError() } }
     public static var japanese: Locale.Script { fatalError() }
     public static var kannada: Locale.Script { fatalError() }
@@ -9695,10 +9716,8 @@ public extension Locale.Subdivision {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static func subdivision(for region: Locale.Region) -> Locale.Subdivision { fatalError() }
 }
 
@@ -9707,10 +9726,8 @@ public extension Locale.Variant {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var posix: Locale.Variant { fatalError() }
 }
 
@@ -9721,10 +9738,8 @@ public extension Locale.Weekday {
 public extension LocalizedStringResource {
     public var bundle: LocalizedStringResource.BundleDescription { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
-    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
-    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public var key: String { fatalError() }
     public var locale: Locale { fatalError() }
     public var localizedStringResource: LocalizedStringResource { get { fatalError() } }
@@ -9949,6 +9964,19 @@ public extension NSAppleEventDescriptor {
     public var eventID: AEEventID { get { fatalError() } }
     public var fileURLValue: URL? { get { fatalError() } }
     public func forKeyword(_ keyword: AEKeyword) -> NSAppleEventDescriptor? { fatalError() }
+    public convenience init(applicationURL: URL) { fatalError() }
+    public convenience init(boolean: Bool) { fatalError() }
+    public convenience init(bundleIdentifier: String) { fatalError() }
+    public convenience init(date: Date) { fatalError() }
+    public convenience init(double doubleValue: Double) { fatalError() }
+    public convenience init(enumCode enumerator: OSType) { fatalError() }
+    public convenience init(fileURL: URL) { fatalError() }
+    public convenience init(int32 signedInt: Int32) { fatalError() }
+    public convenience init(listDescriptor: ()) { fatalError() }
+    public convenience init(processIdentifier: pid_t) { fatalError() }
+    public convenience init(recordDescriptor: ()) { fatalError() }
+    public convenience init(string: String) { fatalError() }
+    public convenience init(typeCode: OSType) { fatalError() }
     public func insert(_ descriptor: NSAppleEventDescriptor, at index: Int) { fatalError() }
     public var int32Value: Int32 { get { fatalError() } }
     public var isRecordDescriptor: Bool { get { fatalError() } }
@@ -9996,6 +10024,8 @@ public extension NSAppleScript {
     public class var errorNumber: String { fatalError() }
     public class var errorRange: String { fatalError() }
     public func executeAppleEvent(_ event: NSAppleEventDescriptor, error errorInfo: AutoreleasingUnsafeMutablePointer<NSDictionary?>?) -> NSAppleEventDescriptor { fatalError() }
+    public convenience init?(contentsOf url: URL, error errorInfo: AutoreleasingUnsafeMutablePointer<NSDictionary?>?) { fatalError() }
+    public convenience init?(contentsOfURL url: URL, error errorInfo: AutoreleasingUnsafeMutablePointer<NSDictionary?>?) { fatalError() }
     public var isCompiled: Bool { get { fatalError() } }
 }
 
@@ -10136,6 +10166,7 @@ public extension NSCalendar {
     public func getEra(_ eraValuePointer: UnsafeMutablePointer<Int>?, year yearValuePointer: UnsafeMutablePointer<Int>?, month monthValuePointer: UnsafeMutablePointer<Int>?, day dayValuePointer: UnsafeMutablePointer<Int>?, from date: Date) { fatalError() }
     public func getEra(_ eraValuePointer: UnsafeMutablePointer<Int>?, yearForWeekOfYear yearValuePointer: UnsafeMutablePointer<Int>?, weekOfYear weekValuePointer: UnsafeMutablePointer<Int>?, weekday weekdayValuePointer: UnsafeMutablePointer<Int>?, from date: Date) { fatalError() }
     public func getHour(_ hourValuePointer: UnsafeMutablePointer<Int>?, minute minuteValuePointer: UnsafeMutablePointer<Int>?, second secondValuePointer: UnsafeMutablePointer<Int>?, nanosecond nanosecondValuePointer: UnsafeMutablePointer<Int>?, from date: Date) { fatalError() }
+    public convenience init?(calendarIdentifier ident: NSCalendar.Identifier) { fatalError() }
     public func isDate(_ date1: Date, equalTo date2: Date, toUnitGranularity unit: NSCalendar.Unit) -> Bool { fatalError() }
     public func isDateInToday(_ date: Date) -> Bool { fatalError() }
     public func isDateInTomorrow(_ date: Date) -> Bool { fatalError() }
@@ -10251,6 +10282,11 @@ public extension NSCharacterSet {
     public class var decomposables: CharacterSet { fatalError() }
     public func hasMemberInPlane(_ thePlane: UInt8) -> Bool { fatalError() }
     public class var illegalCharacters: CharacterSet { fatalError() }
+    public convenience init(bitmapRepresentation data: Data) { fatalError() }
+    public convenience init(charactersIn aString: String) { fatalError() }
+    public convenience init(charactersInString aString: String) { fatalError() }
+    public convenience init?(contentsOfFile fName: String) { fatalError() }
+    public convenience init(range aRange: NSRange) { fatalError() }
     public var inverted: CharacterSet { get { fatalError() } }
     public func isSuperset(of theOtherSet: CharacterSet) -> Bool { fatalError() }
     public class var letters: CharacterSet { fatalError() }
@@ -10334,6 +10370,7 @@ public extension NSCoder {
 
 public extension NSComparisonPredicate {
     public var comparisonPredicateModifier: NSComparisonPredicate.Modifier { get { fatalError() } }
+    public convenience init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, modifier: NSComparisonPredicate.Modifier, type: NSComparisonPredicate.Operator, options: NSComparisonPredicate.Options) { fatalError() }
     public var predicateOperatorType: NSComparisonPredicate.Operator { get { fatalError() } }
 }
 
@@ -10345,6 +10382,9 @@ public extension NSComparisonPredicate.Options {
 
 public extension NSCompoundPredicate {
     public var compoundPredicateType: NSCompoundPredicate.LogicalType { get { fatalError() } }
+    public convenience init(andPredicateWithSubpredicates subpredicates: [NSPredicate]) { fatalError() }
+    public convenience init(notPredicateWithSubpredicate predicate: NSPredicate) { fatalError() }
+    public convenience init(orPredicateWithSubpredicates subpredicates: [NSPredicate]) { fatalError() }
 }
 
 public extension NSCondition {
@@ -10451,6 +10491,11 @@ public extension NSDate {
     public class func date(withNaturalLanguageString string: String, locale: Any?) -> Any? { fatalError() }
     public class var distantFuture: Date { fatalError() }
     public class var distantPast: Date { fatalError() }
+    public convenience init?(string description: String) { fatalError() }
+    public convenience init(timeInterval secsToBeAdded: TimeInterval, since date: Date) { fatalError() }
+    public convenience init(timeInterval secsToBeAdded: TimeInterval, sinceDate date: Date) { fatalError() }
+    public convenience init(timeIntervalSinceNow secs: TimeInterval) { fatalError() }
+    public convenience init(timeIntervalSinceReferenceDate ti: TimeInterval) { fatalError() }
     public func isEqual(to otherDate: Date) -> Bool { fatalError() }
     public class var now: Date { fatalError() }
     public func timeIntervalSince(_ anotherDate: Date) -> TimeInterval { fatalError() }
@@ -10498,6 +10543,10 @@ public extension NSDecimalNumber {
     public class var defaultBehavior: NSDecimalNumberBehaviors { fatalError() }
     public func dividing(by decimalNumber: NSDecimalNumber) -> NSDecimalNumber { fatalError() }
     public func dividing(by decimalNumber: NSDecimalNumber, withBehavior behavior: (NSDecimalNumberBehaviors)?) -> NSDecimalNumber { fatalError() }
+    public convenience init(decimal dcm: Decimal) { fatalError() }
+    public convenience init(mantissa: UInt64, exponent: Int16, isNegative flag: Bool) { fatalError() }
+    public convenience init(string numberValue: String?) { fatalError() }
+    public convenience init(string numberValue: String?, locale: Any?) { fatalError() }
     public class var maximum: NSDecimalNumber { fatalError() }
     public class var minimum: NSDecimalNumber { fatalError() }
     public func multiplying(by decimalNumber: NSDecimalNumber) -> NSDecimalNumber { fatalError() }
@@ -10590,6 +10639,7 @@ public extension NSEnumerator {
 public extension NSException {
     public var callStackReturnAddresses: [NSNumber] { get { fatalError() } }
     public var callStackSymbols: [String] { get { fatalError() } }
+    public convenience init(name aName: NSExceptionName, reason aReason: String?, userInfo aUserInfo: [AnyHashable : Any]?) { fatalError() }
     public func raise() { fatalError() }
     public class func raise(_ name: NSExceptionName, format: String, arguments argList: CVaListPointer) { fatalError() }
     public var userInfo: [AnyHashable : Any]? { get { fatalError() } }
@@ -10634,6 +10684,24 @@ public extension NSExpression {
     public func expressionValue(with object: Any?, context: NSMutableDictionary?) -> Any? { fatalError() }
     public var `false`: NSExpression { get { fatalError() } }
     public var function: String { get { fatalError() } }
+    public convenience init?<Input, Output>(_ expression: Expression<Input, Output>) where Input : NSObject { fatalError() }
+    public convenience init(block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?) { fatalError() }
+    public convenience init(expressionType type: NSExpression.ExpressionType) { fatalError() }
+    public convenience init(forAggregate subexpressions: [NSExpression]) { fatalError() }
+    public convenience init(forBlock block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?) { fatalError() }
+    public convenience init(forConditional predicate: NSPredicate, trueExpression: NSExpression, falseExpression: NSExpression) { fatalError() }
+    public convenience init(forConstantValue obj: Any?) { fatalError() }
+    public convenience init(forFunction name: String, arguments parameters: [Any]) { fatalError() }
+    public convenience init(forFunction target: NSExpression, selectorName name: String, arguments parameters: [Any]?) { fatalError() }
+    public convenience init(forIntersectSet left: NSExpression, with right: NSExpression) { fatalError() }
+    public convenience init(forKeyPath keyPath: String) { fatalError() }
+    public convenience init(forMinusSet left: NSExpression, with right: NSExpression) { fatalError() }
+    public convenience init(forSubquery expression: NSExpression, usingIteratorVariable variable: String, predicate: NSPredicate) { fatalError() }
+    public convenience init(forUnionSet left: NSExpression, with right: NSExpression) { fatalError() }
+    public convenience init(forVariable string: String) { fatalError() }
+    public convenience init(format expressionFormat: String, _ args: any CVarArg...) { fatalError() }
+    public convenience init(format expressionFormat: String, argumentArray arguments: [Any]) { fatalError() }
+    public convenience init(format expressionFormat: String, arguments argList: CVaListPointer) { fatalError() }
     public var keyPath: String { get { fatalError() } }
     public var left: NSExpression { get { fatalError() } }
     public var operand: NSExpression { get { fatalError() } }
@@ -10821,6 +10889,7 @@ public extension NSIndexPath {
     public func getIndexes(_ indexes: UnsafeMutablePointer<Int>) { fatalError() }
     public func getIndexes(_ indexes: UnsafeMutablePointer<Int>, range positionRange: NSRange) { fatalError() }
     public func index(atPosition position: Int) -> Int { fatalError() }
+    public convenience init(indexes: UnsafePointer<Int>?, length: Int) { fatalError() }
     public func removingLastIndex() -> IndexPath { fatalError() }
 }
 
@@ -10852,6 +10921,10 @@ public extension NSIndexSpecifier {
 public extension NSItemProvider {
     public class var errorDomain: String { fatalError() }
     public func hasRepresentationConforming(toTypeIdentifier typeIdentifier: String, fileOptions: NSItemProviderFileOptions) -> Bool { fatalError() }
+    public convenience init?(contentsOf fileURL: URL!) { fatalError() }
+    public convenience init?(contentsOfURL fileURL: URL!) { fatalError() }
+    public convenience init(item: (NSSecureCoding)?, typeIdentifier: String?) { fatalError() }
+    public convenience init(object: NSItemProviderWriting) { fatalError() }
     public func loadFileRepresentation(forTypeIdentifier typeIdentifier: String, completionHandler: @escaping @Sendable (URL?, (any Error)?) -> Void) -> Progress { fatalError() }
     public func loadInPlaceFileRepresentation(forTypeIdentifier typeIdentifier: String, completionHandler: @escaping @Sendable (URL?, Bool, (any Error)?) -> Void) -> Progress { fatalError() }
     public func loadItem(forTypeIdentifier typeIdentifier: String, options: [AnyHashable : Any]?) async throws -> NSSecureCoding { fatalError() }
@@ -10923,6 +10996,8 @@ public extension NSKeyedArchiver {
     public func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) { fatalError() }
     public func encodeConditionalObject(_ object: Any?, forKey key: String) { fatalError() }
     public var encodedData: Data { get { fatalError() } }
+    public convenience init(forWritingWithMutableData data: NSMutableData) { fatalError() }
+    public convenience init(requiringSecureCoding requiresSecureCoding: Bool) { fatalError() }
     public var outputFormat: PropertyListSerialization.PropertyListFormat { get { fatalError() } set { fatalError() } }
     public func setClassName(_ codedName: String?, for cls: AnyClass) { fatalError() }
 }
@@ -10941,6 +11016,8 @@ public extension NSKeyedUnarchiver {
     public var decodingFailurePolicy: NSCoder.DecodingFailurePolicy { get { fatalError() } set { fatalError() } }
     // UNPARSED var: unowned(unsafe) var delegate: (NSKeyedUnarchiverDelegate)? { get set }
     public func finishDecoding() { fatalError() }
+    public convenience init(forReadingFrom data: Data) throws { fatalError() }
+    public convenience init(forReadingFromData data: Data) throws { fatalError() }
     public func setClass(_ cls: AnyClass?, forClassName codedName: String) { fatalError() }
     public class func unarchiveObject(withFile path: String) -> Any? { fatalError() }
     public class func unarchivedObject(ofClasses classes: Set<AnyHashable>, from data: Data) throws -> Any { fatalError() }
@@ -11106,6 +11183,7 @@ public extension NSLogicalTest {
 
 public extension NSMachPort {
     public func delegate() -> (NSMachPortDelegate)? { fatalError() }
+    public convenience init(machPort: UInt32, options f: NSMachPort.Options) { fatalError() }
     public class func port(withMachPort machPort: UInt32) -> Port { fatalError() }
     public class func port(withMachPort machPort: UInt32, options f: NSMachPort.Options) -> Port { fatalError() }
     public func remove(from runLoop: RunLoop, forMode mode: RunLoop.Mode) { fatalError() }
@@ -11217,7 +11295,6 @@ public extension NSMoveCommand {
 }
 
 public extension NSMutableArray {
-    public func add(_ anObject: Any) { fatalError() }
     public func addObjects(from otherArray: [Any]) { fatalError() }
     public func exchangeObject(at idx1: Int, withObjectAt idx2: Int) { fatalError() }
     public func insert(_ objects: [Any], at indexes: IndexSet) { fatalError() }
@@ -11286,9 +11363,7 @@ public extension NSMutableData {
 
 public extension NSMutableDictionary {
     public func addEntries(from otherDictionary: [AnyHashable : Any]) { fatalError() }
-    public func removeObject(forKey aKey: Any) { fatalError() }
     public func removeObjects(forKeys keyArray: [Any]) { fatalError() }
-    public func setObject(_ anObject: Any, forKey aKey: NSCopying) { fatalError() }
     public func setValue(_ value: Any?, forKey key: String) { fatalError() }
 }
 
@@ -11323,7 +11398,6 @@ public extension NSMutableOrderedSet {
 }
 
 public extension NSMutableSet {
-    public func add(_ object: Any) { fatalError() }
     public func addObjects(from array: [Any]) { fatalError() }
     public func intersect(_ otherSet: Set<AnyHashable>) { fatalError() }
     public func minus(_ otherSet: Set<AnyHashable>) { fatalError() }
@@ -11342,6 +11416,10 @@ public extension NSNameSpecifier {
     public convenience init?(coder inCoder: NSCoder) { fatalError() }
     public convenience init(containerClassDescription classDesc: NSScriptClassDescription, containerSpecifier container: NSScriptObjectSpecifier?, key property: String, name: String) { fatalError() }
     public var name: String { get { fatalError() } set { fatalError() } }
+}
+
+public extension NSNotification {
+    public convenience init(name aName: NSNotification.Name, object anObject: Any?) { fatalError() }
 }
 
 public extension NSNotification.Name {
@@ -11376,6 +11454,18 @@ public extension NSNotification.Name {
 }
 
 public extension NSNumber {
+    public convenience init(char value: CChar) { fatalError() }
+    public convenience init(float value: Float) { fatalError() }
+    public convenience init(int value: Int32) { fatalError() }
+    public convenience init(integer value: Int) { fatalError() }
+    public convenience init(longLong value: Int64) { fatalError() }
+    public convenience init(short value: Int16) { fatalError() }
+    public convenience init(unsignedChar value: UInt8) { fatalError() }
+    public convenience init(unsignedInt value: UInt32) { fatalError() }
+    public convenience init(unsignedInteger value: UInt) { fatalError() }
+    public convenience init(unsignedLongLong value: UInt64) { fatalError() }
+    public convenience init(unsignedShort value: UInt16) { fatalError() }
+    public convenience init(value: UInt) { fatalError() }
     public var int16Value: Int16 { get { fatalError() } }
     public var int32Value: Int32 { get { fatalError() } }
     public var int64Value: Int64 { get { fatalError() } }
@@ -11521,6 +11611,13 @@ public extension NSPositionalSpecifier {
 public extension NSPredicate {
     public func allowEvaluation() { fatalError() }
     public func evaluate(with object: Any?, substitutionVariables bindings: [String : Any]?) -> Bool { fatalError() }
+    public convenience init?<Input>(_ predicate: Predicate<Input>) where Input : NSObject { fatalError() }
+    public convenience init(block: @escaping (Any?, [String : Any]?) -> Bool) { fatalError() }
+    public convenience init(format predicateFormat: String, _ args: any CVarArg...) { fatalError() }
+    public convenience init(format predicateFormat: String, argumentArray arguments: [Any]?) { fatalError() }
+    public convenience init(format predicateFormat: String, arguments argList: CVaListPointer) { fatalError() }
+    public convenience init?(fromMetadataQueryString queryString: String) { fatalError() }
+    public convenience init(value: Bool) { fatalError() }
     public func withSubstitutionVariables(_ variables: [String : Any]) -> Self { fatalError() }
 }
 
@@ -11736,6 +11833,7 @@ public extension NSSortDescriptor {
     public func allowEvaluation() { fatalError() }
     public var comparator: Comparator { get { fatalError() } }
     public func compare(_ object1: Any, to object2: Any) -> ComparisonResult { fatalError() }
+    public convenience init(key: String?, ascending: Bool, comparator cmptr: @escaping Comparator) { fatalError() }
     public var keyPath: AnyKeyPath? { get { fatalError() } }
     public var reversedSortDescriptor: Any { get { fatalError() } }
 }
@@ -11939,6 +12037,9 @@ public extension NSTimeZone {
     public var daylightSavingTimeOffset: TimeInterval { get { fatalError() } }
     public func daylightSavingTimeOffset(for aDate: Date) -> TimeInterval { fatalError() }
     public class var `default`: TimeZone { fatalError() }
+    public convenience init?(abbreviation: String) { fatalError() }
+    public convenience init(forSecondsFromGMT seconds: Int) { fatalError() }
+    public convenience init?(name tzName: String, data aData: Data?) { fatalError() }
     public func isDaylightSavingTime(for aDate: Date) -> Bool { fatalError() }
     public func isEqual(to aTimeZone: TimeZone) -> Bool { fatalError() }
     public class var local: TimeZone { fatalError() }
@@ -11975,6 +12076,25 @@ public extension NSURL {
     public func getResourceValue(_ value: AutoreleasingUnsafeMutablePointer<AnyObject?>, forKey key: URLResourceKey) throws { fatalError() }
     public var hasDirectoryPath: Bool { get { fatalError() } }
     public var host: String? { get { fatalError() } }
+    public convenience init(absoluteURLWithDataRepresentation data: Data, relativeTo baseURL: URL?) { fatalError() }
+    public convenience init(absoluteURLWithDataRepresentation data: Data, relativeToURL baseURL: URL?) { fatalError() }
+    public convenience init(byResolvingAliasFileAtURL url: URL, options: NSURL.BookmarkResolutionOptions) throws { fatalError() }
+    public convenience init(byResolvingBookmarkData bookmarkData: Data, options: NSURL.BookmarkResolutionOptions, relativeToURL relativeURL: URL?, bookmarkDataIsStale isStale: UnsafeMutablePointer<ObjCBool>?) throws { fatalError() }
+    public convenience init(dataRepresentation data: Data, relativeTo baseURL: URL?) { fatalError() }
+    public convenience init(dataRepresentation data: Data, relativeToURL baseURL: URL?) { fatalError() }
+    public convenience init(fileURLWithFileSystemRepresentation path: UnsafePointer<CChar>, isDirectory isDir: Bool, relativeTo baseURL: URL?) { fatalError() }
+    public convenience init(fileURLWithFileSystemRepresentation path: UnsafePointer<CChar>, isDirectory isDir: Bool, relativeToURL baseURL: URL?) { fatalError() }
+    public convenience init(fileURLWithPath path: String) { fatalError() }
+    public convenience init(fileURLWithPath path: String, isDirectory isDir: Bool) { fatalError() }
+    public convenience init(fileURLWithPath path: String, isDirectory isDir: Bool, relativeTo baseURL: URL?) { fatalError() }
+    public convenience init(fileURLWithPath path: String, isDirectory isDir: Bool, relativeToURL baseURL: URL?) { fatalError() }
+    public convenience init(fileURLWithPath path: String, relativeTo baseURL: URL?) { fatalError() }
+    public convenience init(fileURLWithPath path: String, relativeToURL baseURL: URL?) { fatalError() }
+    public convenience init(resolvingAliasFileAt url: URL, options: NSURL.BookmarkResolutionOptions) throws { fatalError() }
+    public convenience init(resolvingBookmarkData bookmarkData: Data, options: NSURL.BookmarkResolutionOptions, relativeTo relativeURL: URL?, bookmarkDataIsStale isStale: UnsafeMutablePointer<ObjCBool>?) throws { fatalError() }
+    public convenience init?(scheme: String, host: String?, path: String) { fatalError() }
+    public convenience init?(string URLString: String, encodingInvalidCharacters: Bool) { fatalError() }
+    public convenience init?(string URLString: String, relativeToURL baseURL: URL?) { fatalError() }
     public func isFileReferenceURL() -> Bool { fatalError() }
     public var isFileURL: Bool { get { fatalError() } }
     public var parameterString: String? { get { fatalError() } }
@@ -12017,6 +12137,9 @@ public extension NSURL.BookmarkResolutionOptions {
 
 public extension NSURLComponents {
     public var encodedHost: String? { get { fatalError() } set { fatalError() } }
+    public convenience init?(URL url: URL, resolvingAgainstBaseURL resolve: Bool) { fatalError() }
+    public convenience init?(string URLString: String, encodingInvalidCharacters: Bool) { fatalError() }
+    public convenience init?(url: URL, resolvingAgainstBaseURL resolve: Bool) { fatalError() }
     public var password: String? { get { fatalError() } set { fatalError() } }
     public var percentEncodedFragment: String? { get { fatalError() } set { fatalError() } }
     public var percentEncodedHost: String? { get { fatalError() } set { fatalError() } }
@@ -12088,6 +12211,8 @@ public extension NSURLRequest.CachePolicy {
 
 public extension NSUUID {
     public func compare(_ otherUUID: UUID) -> ComparisonResult { fatalError() }
+    public convenience init(UUIDBytes bytes: UnsafePointer<UInt8>?) { fatalError() }
+    public convenience init?(UUIDString string: String) { fatalError() }
 }
 
 public extension NSUbiquitousKeyValueStore {
@@ -12214,6 +12339,15 @@ public extension NSValue {
     public var edgeInsetsValue: NSEdgeInsets { get { fatalError() } }
     public func getValue(_ value: UnsafeMutableRawPointer) { fatalError() }
     public func getValue(_ value: UnsafeMutableRawPointer, size: Int) { fatalError() }
+    public convenience init(_ value: UnsafeRawPointer, withObjCType type: UnsafePointer<CChar>) { fatalError() }
+    public convenience init(bytes value: UnsafeRawPointer, objCType type: UnsafePointer<CChar>) { fatalError() }
+    public convenience init(edgeInsets insets: NSEdgeInsets) { fatalError() }
+    public convenience init(nonretainedObject anObject: Any?) { fatalError() }
+    public convenience init(point: NSPoint) { fatalError() }
+    public convenience init(pointer: UnsafeRawPointer?) { fatalError() }
+    public convenience init(range: NSRange) { fatalError() }
+    public convenience init(rect: NSRect) { fatalError() }
+    public convenience init(size: NSSize) { fatalError() }
     public func isEqual(to value: NSValue) -> Bool { fatalError() }
     public var nonretainedObjectValue: Any? { get { fatalError() } }
     public var objCType: UnsafePointer<CChar> { get { fatalError() } }
@@ -13547,6 +13681,7 @@ public extension TimeZone {
     public static var abbreviationDictionary: [String : String] { fatalError() }
     public static var autoupdatingCurrent: TimeZone { fatalError() }
     public func daylightSavingTimeOffset(for date: Date) -> TimeInterval { fatalError() }
+    public init?(abbreviation: String) { fatalError() }
     public func isDaylightSavingTime(for date: Date) -> Bool { fatalError() }
     public static var knownTimeZoneIdentifiers: [String] { fatalError() }
     public func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String? { fatalError() }
@@ -13581,6 +13716,7 @@ public extension Timer.TimerPublisher {
     public func first(where predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.FirstWhere<Timer.TimerPublisher> { fatalError() }
     public func handleEvents(receiveSubscription: ((any Subscription) -> Void)?, receiveOutput: ((Timer.TimerPublisher.Output) -> Void)?, receiveCompletion: ((Subscribers.Completion<Timer.TimerPublisher.Failure>) -> Void)?, receiveCancel: (() -> Void)?, receiveRequest: ((Subscribers.Demand) -> Void)?) -> Publishers.HandleEvents<Timer.TimerPublisher> { fatalError() }
     public func ignoreOutput() -> Publishers.IgnoreOutput<Timer.TimerPublisher> { fatalError() }
+    public convenience init(interval: TimeInterval, tolerance: TimeInterval?, runLoop: RunLoop, mode: RunLoop.Mode, options: RunLoop.SchedulerOptions?) { fatalError() }
     public func last() -> Publishers.Last<Timer.TimerPublisher> { fatalError() }
     public func last(where predicate: @escaping (Timer.TimerPublisher.Output) -> Bool) -> Publishers.LastWhere<Timer.TimerPublisher> { fatalError() }
     public func makeConnectable() -> Publishers.MakeConnectable<Timer.TimerPublisher> { fatalError() }
@@ -13664,6 +13800,17 @@ public extension URL {
     public func formatted() -> String { fatalError() }
     public static var homeDirectory: URL { fatalError() }
     public static func homeDirectory(forUser user: String) -> URL? { fatalError() }
+    public init?(dataRepresentation: Data, relativeTo url: URL?, isAbsolute: Bool) { fatalError() }
+    public init(filePath path: String, directoryHint: URL.DirectoryHint, relativeTo base: URL?) { fatalError() }
+    public init(fileReferenceLiteralResourceName name: String) { fatalError() }
+    public init(fileURLWithFileSystemRepresentation path: UnsafePointer<Int8>, isDirectory: Bool, relativeTo baseURL: URL?) { fatalError() }
+    public init(fileURLWithPath path: String, isDirectory: Bool, relativeTo base: URL?) { fatalError() }
+    public init(fileURLWithPath path: String, relativeTo base: URL?) { fatalError() }
+    public init(for directory: FileManager.SearchPathDirectory, in domain: FileManager.SearchPathDomainMask, appropriateFor url: URL?, create shouldCreate: Bool) throws { fatalError() }
+    public init(resolvingAliasFileAt url: URL, options: URL.BookmarkResolutionOptions) throws { fatalError() }
+    public init(resolvingBookmarkData data: Data, options: URL.BookmarkResolutionOptions, relativeTo url: URL?, bookmarkDataIsStale: inout Bool) throws { fatalError() }
+    public init?(resource: URLResource) { fatalError() }
+    public init?(string: String, encodingInvalidCharacters: Bool) { fatalError() }
     public static var libraryDirectory: URL { fatalError() }
     public static var moviesDirectory: URL { fatalError() }
     public static var musicDirectory: URL { fatalError() }
@@ -13789,6 +13936,8 @@ public extension URLCache {
 
 public extension URLComponents {
     public var encodedHost: String? { get { fatalError() } set { fatalError() } }
+    public init?(string: String, encodingInvalidCharacters: Bool) { fatalError() }
+    public init?(url: URL, resolvingAgainstBaseURL resolve: Bool) { fatalError() }
     public var percentEncodedFragment: String? { get { fatalError() } set { fatalError() } }
     public var percentEncodedHost: String? { get { fatalError() } set { fatalError() } }
     public var percentEncodedPassword: String? { get { fatalError() } set { fatalError() } }
@@ -14794,12 +14943,14 @@ public extension UnitInformationStorage {
 }
 
 public extension UnitLength {
+    public convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitLength>) { fatalError() }
     public class var scandinavianMiles: UnitLength { fatalError() }
 }
 
 public extension UnitMass {
     public class var centigrams: UnitMass { fatalError() }
     public class var decigrams: UnitMass { fatalError() }
+    public convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitMass>) { fatalError() }
     public class var picograms: UnitMass { fatalError() }
 }
 
@@ -14839,6 +14990,10 @@ public extension UnitSpeed {
     public class var milesPerHour: UnitSpeed { fatalError() }
 }
 
+public extension UnitTemperature {
+    public convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>) { fatalError() }
+}
+
 public extension UnitVolume {
     public class var acreFeet: UnitVolume { fatalError() }
     public class var bushels: UnitVolume { fatalError() }
@@ -14861,6 +15016,7 @@ public extension UnitVolume {
     public class var imperialQuarts: UnitVolume { fatalError() }
     public class var imperialTablespoons: UnitVolume { fatalError() }
     public class var imperialTeaspoons: UnitVolume { fatalError() }
+    public convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitVolume>) { fatalError() }
     public class var kiloliters: UnitVolume { fatalError() }
     public class var megaliters: UnitVolume { fatalError() }
     public class var metricCups: UnitVolume { fatalError() }
