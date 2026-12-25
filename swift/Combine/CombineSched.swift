@@ -15,7 +15,7 @@ public protocol SchedulerTimeIntervalConvertible {
     static func nanoseconds(_ ns: Int) -> Self
 }
 
-public protocol Scheduler {
+public protocol Scheduler<SchedulerTimeType> {
     associatedtype SchedulerTimeType: Strideable where SchedulerTimeType.Stride: SchedulerTimeIntervalConvertible
     associatedtype SchedulerOptions
     var now: SchedulerTimeType { get }
@@ -185,182 +185,6 @@ func _combineEngineEnqueue(delayNs: UInt64, _ action: @escaping () -> Void) -> A
 public enum Publishers {}
 
 extension Publishers {
-    /// Apple-ABI `Publishers.Sequence` (the concrete publisher returned by
-    /// `Sequence.publisher` on Apple platforms).
-    public struct Sequence<Elements: Swift.Sequence, Failure: Error>: Publisher {
-        public typealias Output = Elements.Element
-        public let sequence: Elements
-        public init(sequence: Elements) { self.sequence = sequence }
-        public init(_ elements: Elements) { self.sequence = elements }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            subscriber.receive(subscription: Subscriptions.empty)
-            for e in sequence { _ = subscriber.receive(e) }
-            subscriber.receive(completion: .finished)
-        }
-    }
-}
-extension Publishers.Sequence where Failure == Never {
-    public init(sequence: Elements) { self.sequence = sequence }
-}
-
-extension Publishers {
-    public struct SubscribeOn<Upstream: Publisher, Context: Scheduler>: Publisher {
-        public typealias Output = Upstream.Output
-        public typealias Failure = Upstream.Failure
-        public let upstream: Upstream
-        public let scheduler: Context
-        public let options: Context.SchedulerOptions?
-        public init(upstream: Upstream, scheduler: Context, options: Context.SchedulerOptions?) {
-            self.upstream = upstream; self.scheduler = scheduler; self.options = options
-        }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            let sub = AnySubscriber(subscriber)
-            scheduler.schedule(options: options) {
-                upstream.receive(subscriber: sub)
-            }
-        }
-    }
-
-    public struct ReceiveOn<Upstream: Publisher, Context: Scheduler>: Publisher {
-        public typealias Output = Upstream.Output
-        public typealias Failure = Upstream.Failure
-        public let upstream: Upstream
-        public let scheduler: Context
-        public let options: Context.SchedulerOptions?
-        public init(upstream: Upstream, scheduler: Context, options: Context.SchedulerOptions?) {
-            self.upstream = upstream; self.scheduler = scheduler; self.options = options
-        }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            let lock = _CombineLock()
-            var subscribed = false
-            let relay = AnySubscriber<Output, Failure>(
-                receiveSubscription: { s in
-                    subscriber.receive(subscription: s)
-                },
-                receiveValue: { v in
-                    // Deliver on the scheduler asynchronously; the return demand
-                    // is forwarded by the upstream as unlimited.
-                    _ = lock
-                    self.scheduler.schedule(options: self.options) { _ = subscriber.receive(v) }
-                    return .unlimited
-                },
-                receiveCompletion: { c in
-                    if !subscribed { subscribed = true }
-                    self.scheduler.schedule(options: self.options) { subscriber.receive(completion: c) }
-                })
-            upstream.receive(subscriber: relay)
-        }
-    }
-
-    public struct MeasureInterval<Upstream: Publisher, Context: Scheduler>: Publisher {
-        public typealias Output = Context.SchedulerTimeType.Stride
-        public typealias Failure = Upstream.Failure
-        public let upstream: Upstream
-        public let scheduler: Context
-        public init(upstream: Upstream, scheduler: Context) { self.upstream = upstream; self.scheduler = scheduler }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            var last = scheduler.now
-            upstream.receive(subscriber: AnySubscriber<Upstream.Output, Failure>(
-                receiveSubscription: { subscriber.receive(subscription: $0) },
-                receiveValue: { _ in
-                    let now = self.scheduler.now
-                    let d = last.distance(to: now)
-                    last = now
-                    return subscriber.receive(d)
-                },
-                receiveCompletion: { subscriber.receive(completion: $0) }))
-        }
-    }
-
-    public struct Debounce<Upstream: Publisher, Context: Scheduler>: Publisher {
-        public typealias Output = Upstream.Output
-        public typealias Failure = Upstream.Failure
-        public let upstream: Upstream
-        public let dueTime: Context.SchedulerTimeType.Stride
-        public let scheduler: Context
-        public let options: Context.SchedulerOptions?
-        public init(upstream: Upstream, dueTime: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?) {
-            self.upstream = upstream; self.dueTime = dueTime; self.scheduler = scheduler; self.options = options
-        }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            let state = _DebounceState<Output, Failure, Context>(subscriber: AnySubscriber(subscriber), dueTime: dueTime, scheduler: scheduler, options: options)
-            upstream.receive(subscriber: AnySubscriber<Output, Failure>(
-                receiveSubscription: { s in state.upstreamSub = s; subscriber.receive(subscription: state) },
-                receiveValue: { v in state.receive(v); return .unlimited },
-                receiveCompletion: { c in state.finish(c) }))
-        }
-    }
-
-    public struct Throttle<Upstream: Publisher, Context: Scheduler>: Publisher {
-        public typealias Output = Upstream.Output
-        public typealias Failure = Upstream.Failure
-        public let upstream: Upstream
-        public let interval: Context.SchedulerTimeType.Stride
-        public let scheduler: Context
-        public let latest: Bool
-        public init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, latest: Bool) {
-            self.upstream = upstream; self.interval = interval; self.scheduler = scheduler; self.latest = latest
-        }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            let state = _ThrottleState<Output, Failure, Context>(subscriber: AnySubscriber(subscriber), interval: interval, scheduler: scheduler, latest: latest)
-            upstream.receive(subscriber: AnySubscriber<Output, Failure>(
-                receiveSubscription: { s in state.upstreamSub = s; subscriber.receive(subscription: state) },
-                receiveValue: { v in state.receive(v); return .unlimited },
-                receiveCompletion: { c in state.finish(c) }))
-        }
-    }
-
-    public struct Delay<Upstream: Publisher, Context: Scheduler>: Publisher {
-        public typealias Output = Upstream.Output
-        public typealias Failure = Upstream.Failure
-        public let upstream: Upstream
-        public let interval: Context.SchedulerTimeType.Stride
-        public let tolerance: Context.SchedulerTimeType.Stride
-        public let scheduler: Context
-        public let options: Context.SchedulerOptions?
-        public init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, tolerance: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions? = nil) {
-            self.upstream = upstream; self.interval = interval; self.tolerance = tolerance; self.scheduler = scheduler; self.options = options
-        }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            let lock = _CombineLock()
-            var completed = false
-            upstream.receive(subscriber: AnySubscriber<Output, Failure>(
-                receiveSubscription: { subscriber.receive(subscription: $0) },
-                receiveValue: { v in
-                    self.scheduler.schedule(after: self.scheduler.now.advanced(by: self.interval), tolerance: self.tolerance, options: self.options) {
-                        _ = subscriber.receive(v)
-                    }
-                    return .unlimited
-                },
-                receiveCompletion: { c in
-                    lock.withLock { if completed { return }; completed = true }
-                    self.scheduler.schedule(after: self.scheduler.now.advanced(by: self.interval), tolerance: self.tolerance, options: self.options) {
-                        subscriber.receive(completion: c)
-                    }
-                }))
-        }
-    }
-
-    public struct Timeout<Upstream: Publisher, Context: Scheduler>: Publisher {
-        public typealias Output = Upstream.Output
-        public typealias Failure = Upstream.Failure
-        public let upstream: Upstream
-        public let interval: Context.SchedulerTimeType.Stride
-        public let scheduler: Context
-        public let options: Context.SchedulerOptions?
-        public let customError: (() -> Upstream.Failure)?
-        public init(upstream: Upstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?, customError: (() -> Upstream.Failure)?) {
-            self.upstream = upstream; self.interval = interval; self.scheduler = scheduler; self.options = options; self.customError = customError
-        }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
-            let state = _TimeoutState<Output, Failure, Context>(subscriber: AnySubscriber(subscriber), interval: interval, scheduler: scheduler, options: options, customError: customError)
-            upstream.receive(subscriber: AnySubscriber<Output, Failure>(
-                receiveSubscription: { s in state.upstreamSub = s; subscriber.receive(subscription: state); state.resetTimer() },
-                receiveValue: { v in state.receive(v); return .unlimited },
-                receiveCompletion: { c in state.finish(c) }))
-        }
-    }
-
     public final class Share<Upstream: Publisher>: Publisher, Equatable {
         public typealias Output = Upstream.Output
         public typealias Failure = Upstream.Failure
@@ -394,7 +218,7 @@ extension Publishers {
         }
         let relay = Relay()
         public init(upstream: Upstream) { self.upstream = upstream }
-        public func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
+        public final func receive<S: Subscriber>(subscriber: S) where S.Input == Output, S.Failure == Failure {
             let any = AnySubscriber(subscriber)
             let startNow: Bool = relay.lock.withLock {
                 if let c = relay.completed { any.receive(completion: c); return false }

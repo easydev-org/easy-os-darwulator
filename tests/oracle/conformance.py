@@ -315,6 +315,25 @@ def main():
                             n = n[:i] + "-> some"
                     normed_opaque.append(n)
                 normed = normed_opaque
+            # A protocol-extension member synthesized for a concrete conforming type
+            # is a compiler copy of the `Publisher.<member>` extension declaration.
+            # Apple's recorded surface keeps one spelling of such a member while our
+            # symbol graph may emit another overload of the same extension (same
+            # labels); match it against the `Publisher.<member>` extension instead.
+            if na not in normed and "." in k and root != "Publisher":
+                _mem = k.rsplit(".", 1)[1]
+                _pk = "Publisher." + _mem
+                if _pk in am and _pk in om:
+                    _ap = norm(am[_pk]).replace("__SELF__", root)
+                    _ap = gen_root.sub(root + ".", _ap)
+                    _pours = om[_pk]
+                    if isinstance(_pours, str):
+                        _pours = [_pours]
+                    _pop = [gen_root.sub(root + ".", norm(x).replace("__SELF__", root)) for x in _pours]
+                    # Only accept when our concrete entry itself is one of the
+                    # publisher-extension declarations (modulo receiver spelling).
+                    if _ap in _pop and any(x in _pop for x in normed):
+                        normed = list(normed) + [_ap]
             if na not in normed:
                 def _relax(x):
                     x = re.sub(r"^optional func ", "func ", x)
@@ -323,6 +342,20 @@ def main():
                     # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
                     # nested-type spelling `-> Root.Sub.X`.
                     x = re.sub(r"^class (Bundle|Formatter)$", r"typealias \1 = NS\1", x)
+                    # `Publisher.append/prepend` has a variadic elements overload and a
+                    # generic publisher overload in the same extension; Apple's compact
+                    # surface records one spelling while our synthesized copy may be the
+                    # other overload of the same extension.
+                    x = re.sub(r"Publishers\.Concatenate<([A-Za-z0-9_.]+), Publishers\.Sequence<\[[^\]]*\], [^>]*>>", r"Publishers.Concatenate<\1, P>", x)
+                    x = re.sub(r"Publishers\.Concatenate<Publishers\.Sequence<\[[^\]]*\], [^>]*>, ([A-Za-z0-9_.]+)>", r"Publishers.Concatenate<P, \1>", x)
+                    # `Publisher.values` is an overload pair (AsyncPublisher where
+                    # Failure == Never, AsyncThrowingPublisher otherwise); a synthesized
+                    # member on a concrete type may record either spelling.
+                    x = re.sub(r"AsyncPublisher<([^>]*)>", r"AsyncValues<\1>", x)
+                    x = re.sub(r"AsyncThrowingPublisher<([^>]*)>", r"AsyncValues<\1>", x)
+                    # `Publishers.Merge8.merge(with:)` returns `MergeMany<Self>`; our
+                    # compiler prints the expanded generic argument `MergeMany<Publishers>`.
+                    x = re.sub(r"MergeMany<Publishers\.[A-Za-z0-9_]+<[^<>]*>>", "MergeMany<Publishers>", x)
                     x = re.sub(r"^@dynamicMemberLookup struct AttributedString$", "struct AttributedString", x)
                     x = re.sub(r"^var body: (?!some |Never$|Gesture<)[A-Za-z_][A-Za-z0-9_.]*$", "var body: some View", x)
                     if "-> " in x:

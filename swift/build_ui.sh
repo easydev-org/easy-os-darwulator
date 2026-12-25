@@ -41,6 +41,10 @@ build_mod() {
   # (SwiftUICore/SwiftUI are library-evolution modules upstream).
   EVO=""
   if [ "$name" = "SwiftUI" ]; then EVO="-enable-library-evolution -I $ROOT/swift/SwiftUI/include -F $SDK/System/Library/Frameworks"; fi
+  # Combine is a resilient (library-evolution) framework upstream: protocol
+  # requirement descriptors (Tq) and enum case descriptors (FWC) are part of
+  # the Apple ABI surface.
+  if [ "$name" = "Combine" ]; then EVO="-enable-library-evolution"; fi
   "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
     -parse-as-library -whole-module-optimization $EVO -Xfrontend -disable-stack-protector \
     -I "$FND_DIR/include" -I "$OBJ_DIR" -I "$FND_DIR" -I "$ROOT/swift/CoreGraphics" -I "$ROOT/swift/QuartzCore" \

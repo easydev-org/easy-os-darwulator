@@ -45,13 +45,3 @@ _$s7SwiftUI30AXChartDescriptorRepresentableP09makeChartD0So0cD0CyFTq = _$s7Swift
 _$s7SwiftUI30AXChartDescriptorRepresentableP011updateChartD0yySo0cD0CFTq = _$s7SwiftUI30AXChartDescriptorRepresentableP011updateChartD0yyAA0cD0VFTq
 .globl _$s7SwiftUI30AXChartDescriptorRepresentablePAAE011updateChartD0yySo0cD0CF
 _$s7SwiftUI30AXChartDescriptorRepresentablePAAE011updateChartD0yySo0cD0CF = _$s7SwiftUI30AXChartDescriptorRepresentablePAAE011updateChartD0yyAA0cD0VF
-
-// P27.3z+26: Combine is built without library evolution, so the method
-// descriptor for ObservableObject.objectWillChange is not emitted. Provide a
-// zero-initialised descriptor record under Apple ABI name.
-.data
-.globl _$s7Combine16ObservableObjectP16objectWillChange0ceF9PublisherQzvgTq
-_$s7Combine16ObservableObjectP16objectWillChange0ceF9PublisherQzvgTq:
-    .quad 0
-    .quad 0
-    .quad 0

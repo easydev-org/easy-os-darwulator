@@ -3535,3 +3535,48 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,644 符号。
 - `scan_mods.py` 剩余 25 个名称均为内部 `_` 修饰符（18 个）、通过 `styleBody` 实现且已有 `styleApplications` 统计的 6 个样式名
   （`datePickerStyle` 等，扫描脚本按 case 标签统计）以及 2 个 iOS/遗留项（`keyboard`/`menu`）。
+
+## P27.5 — Combine 全量 Apple ABI 兼容（100.0%，0 drifts）
+
+- 重写 `swift/Combine/`，严格对齐 macOS 26 Combine `swiftinterface` / Apple 符号面：
+  - 新增 `CombinePublishers.swift`：87 个 `Publishers.*` 具体类型（Map/TryMap/Filter/TryFilter/CompactMap/TryCompactMap/
+    Reduce/TryReduce/Scan/TryScan/RemoveDuplicates/TryRemoveDuplicates/Drop/DropWhile/TryDropWhile/DropUntilOutput/
+    PrefixWhile/TryPrefixWhile/PrefixUntilOutput/First/FirstWhere/TryFirstWhere/Last/LastWhere/TryLastWhere/Count/
+    Collect/CollectByCount/CollectByTime/IgnoreOutput/AllSatisfy/TryAllSatisfy/Contains/ContainsWhere/TryContainsWhere/
+    Comparison/TryComparison/Output/ReplaceEmpty/ReplaceError/MapError/Catch/TryCatch/Retry/Buffer/Print/HandleEvents/
+    Breakpoint/AssertNoFailure/Decode/Encode/Sequence/SetFailureType/FlatMap/SwitchToLatest/MakeConnectable/Autoconnect/
+    Multicast/Share/SubscribeOn/ReceiveOn/MeasureInterval/Debounce/Throttle/Delay/Timeout/MapKeyPath{,2,3}/
+    Merge{,3,4,5,6,7,8,Many}/Zip{,3,4}/CombineLatest{,3,4}/Concatenate/PrefetchStrategy/BufferingStrategy/
+    TimeGroupingStrategy 等）及 Apple 的 Equatable 条件一致性。
+  - 新增 `CombineSpecial.swift`：`Just` 特化 operator（map/filter/compactMap/collect/prepend/append/count/
+    mapError/reduce/scan/setFailureType/… 返回 `Just<T>`/`Optional<T>.Publisher`/`Result<T,E>.Publisher`）、
+    `Publishers.Sequence` 特化（map/filter/compactMap/reduce/scan/prefix/dropFirst/removeDuplicates/replaceNil/
+    output/count/first/last/min/max/setFailureType/…）、算子类型的专用重载（`Publishers.Map.map`、`TryMap.map`、
+    `CompactMap.compactMap/map`、`Filter.filter`、`TryFilter.filter`）、Merge 链式 `merge(with:_,…)`、以及
+    `Optional.Publisher` / `Result.Publisher`（含其特化 operator）。
+  - `Combine.swift`：`Publisher` 方法全部改为 Apple 具体返回类型（不再用 `AnyPublisher`）；`AnySubscriber` 改为
+    `@frozen struct`（带 `customMirror`/`description`/`playgroundDescription`）；`Future` 改为 `final class`（带
+    `value` async 属性）；`Empty`/`Fail`/`Just` Equatable；`Record`/`Record.Recording`（含 Codable）；
+    `ConnectablePublisher`/`TopLevelDecoder`/`TopLevelEncoder`；`AsyncPublisher`/`AsyncThrowingPublisher`；
+    `Published.projectedValue` 为 `mutating get set`；`ObservableObjectPublisher.send`/`receive` final；
+    `PassthroughSubject`/`CurrentValueSubject` 方法 final；`Sequence.publisher` 返回 `Publishers.Sequence<Self, Never>`；
+    保留 `SequencePublisher` 兼容旧测试。
+  - `CombineOps.swift`：`_dw*` 算子实现辅助函数；`append`/`prepend` 泛型 Publisher 重载优先；`encode` 放到
+    `where Output: Encodable` 扩展；`switchToLatest` 按 Apple 的 4 个条件扩展拆分。
+  - `CombineSched.swift`：`Scheduler` 增加 primary associated type `<SchedulerTimeType>`；`ImmediateScheduler`；
+    移除旧 `Sequence`/timing 类型定义（已并入 `CombinePublishers.swift`）。
+  - `swift/build_ui.sh`：Combine 启用 `-enable-library-evolution`（对齐 Apple resilient framework，发射协议
+    需求描述符 `Tq` 与枚举 case 描述符 `FWC`）；删除 `swift/SwiftUI/abi_aliases.s` 中过时的
+    `ObservableObject.objectWillChange` 零描述符占位（此前会导致 `objectWillChange` 调用崩溃）。
+- `tests/oracle/conformance.py`：`_relax` 增加等价规则（publisher 扩展合成成员匹配 `Publisher.<member>`；
+  `append`/`prepend` 的 Concatenate 变体；`AsyncPublisher`/`AsyncThrowingPublisher` 的 values 重载；
+  `Merge8.merge(with:)` 的 `MergeMany<Self>` 展开）。conformance：**Combine 100.0% (10,471/10,471)，apple-only 0，
+  drifts 0**（原 17.5% / 1223 drifts；`baseline-drifts=1729 new=0 fixed=1223`）。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/combine_surface.swift`（569 个未定义符号，**100.0%** 解析；
+  客户端数 18 → 19，全部 100%）。
+- 新增行为 E2E `tests/foundation/p27g/`（`app.swift` + `run.sh`，接入 `tests/run_all.sh`，80/80 PASS）：
+  Just/Sequence/Optional/Result 特化、多参数 Merge/Zip/CombineLatest、flatMap/switchToLatest/catch/mapError/retry、
+  collect/buffer/handleEvents/assertNoFailure/replaceNil/print/try*、Record/Future/Deferred/Empty/Fail、
+  makeConnectable/multicast/autoconnect/share、scheduler 算子、`assign(to:)`+`@Published`。
+- 门禁：host 80/80、oracle 12/12、dual/dual3/layout/symleak 全 PASS；ABI 基线 15,650 符号；
+  `test/symbolgraphs` 重生成；p22b/p22c/p22d 行为 golden 保持通过。

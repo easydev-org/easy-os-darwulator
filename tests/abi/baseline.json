@@ -17520,10 +17520,10 @@
     "formatted(_:)"
    ]
   },
-  "s:ST7CombineE9publisherAA17SequencePublisherVy7ElementQzGvp::SYNTHESIZED::s:6AppKit8IndexSetV": {
+  "s:ST7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:6AppKit8IndexSetV": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var publisher: SequencePublisher<Self.Element> { get }",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
    "title": [
     "IndexSet",
     "publisher"
@@ -52113,6 +52113,43 @@
     "formatted(_:)"
    ]
   },
+  "s:ST7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
+   "title": [
+    "Data",
+    "publisher"
+   ]
+  },
+  "s:ST7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation8IndexSetV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
+   "title": [
+    "IndexSet",
+    "publisher"
+   ]
+  },
+  "s:ST7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "publisher"
+   ]
+  },
+  "s:ST7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation9IndexPathV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
+   "title": [
+    "IndexPath",
+    "publisher"
+   ]
+  },
   "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -53642,43 +53679,6 @@
    "title": [
     "IndexPath",
     "ranges(of:)"
-   ]
-  },
-  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation4DataV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
-   "title": [
-    "Data",
-    "publisher"
-   ]
-  },
-  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation8IndexSetV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
-   "title": [
-    "IndexSet",
-    "publisher"
-   ]
-  },
-  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
-   "title": [
-    "IndexSet",
-    "RangeView",
-    "publisher"
-   ]
-  },
-  "s:Sl7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:10Foundation9IndexPathV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
-   "title": [
-    "IndexPath",
-    "publisher"
    ]
   },
   "s:Sls11SubSequenceQzRszrlE11removeFirst7ElementQzyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
