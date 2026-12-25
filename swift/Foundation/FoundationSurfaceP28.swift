@@ -2,6 +2,8 @@
 
 import Combine
 
+public typealias ObservableObject = Combine.ObservableObject
+public typealias Published = Combine.Published
 public typealias POSIXErrorCode = Int32
 public typealias MachErrorCode = Int32
 public typealias ObjCBool = Bool
