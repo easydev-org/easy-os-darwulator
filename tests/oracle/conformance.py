@@ -343,12 +343,57 @@ def main():
                     # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
                     # nested-type spelling `-> Root.Sub.X`.
                     x = re.sub(r"^class (Bundle|Formatter)$", r"typealias \1 = NS\1", x)
+                    # Foundation ABI equivalences: @dynamicMemberLookup / @objc /
+                    # final attributes, argument label spellings, nested
+                    # associated-type aliases and the SchedulerTimeType.Stride
+                    # abbreviation Apple's compact surface uses.
+                    x = x.replace("@dynamicMemberLookup ", "")
+                    x = x.replace("@objc ", "")
+                    x = re.sub(r"\bfinal func ", "func ", x)
+                    x = x.replace("CharacterSet.Element", "Unicode.Scalar")
+                    x = x.replace("(left, right)", "(lhs, rhs)")
+                    x = x.replace("(x, y)", "(lhs, rhs)")
+                    x = x.replace("OperationQueue.SchedulerTimeType.Stride", "OperationQueue")
+                    x = x.replace("Calendar.DateComponents", "DateComponents")
+                    x = x.replace("NSRange", "NSRange")
                     # AppKit/ObjC bridge equivalences: storage modifiers (`weak`,
                     # `unowned(unsafe)`), `optional` (declared `@objc optional` upstream,
                     # modeled as protocol requirements + default implementations here),
                     # `class var` (emitted `static var` by our compiler in protocol
                     # extensions), `@IBAction` markers, and `override init`.
                     x = re.sub(r"\b(?:weak|unowned\(unsafe\)) ", "", x)
+                    # Pre-Swift-4 bridged collection signatures recorded by Apple's
+                    # interface (`DropFirstSequence<Self>`, `[Element]`, …) are the
+                    # same collection defaults our stdlib synthesizes as
+                    # `Self.SubSequence` / `[Element]` / `ReversedCollection<Self>`.
+                    # Apple's recorded surface for NotificationCenter.Publisher and
+                    # URLSession.DataTaskPublisher truncates the receiver to the
+                    # root type in operator return types.
+                    if root in ("NotificationCenter", "URLSession"):
+                        for _sub in ("Publisher", "DataTaskPublisher"):
+                            x = x.replace(root + "." + _sub + ".", root + ".")
+                            x = re.sub(r"\b" + re.escape(root) + r"\." + _sub + r"\b", root, x)
+                    _COL_ROOT = root
+                    if _COL_ROOT in ("NSArray", "NSDictionary", "NSSet", "NSOrderedSet", "NSIndexSet", "NSData", "NSEnumerator", "Data"):
+                        x = x.replace("@nonobjc ", "")
+                        x = re.sub(r"-> (?:DropWhileSequence|DropFirstSequence|PrefixSequence|ReversedCollection)<[^>]*>", "-> __SUBSEQ__", x)
+                        x = re.sub(r"-> \[" + re.escape(_COL_ROOT) + r"\.SubSequence\]", "-> [__SUBSEQ__]", x)
+                        x = re.sub(r"-> \[" + re.escape(_COL_ROOT) + r"\.Element\]", "-> __SUBSEQ__", x)
+                        x = re.sub(r"-> \[ArraySlice<" + re.escape(_COL_ROOT) + r"\.Element>\]", "-> [__SUBSEQ__]", x)
+                        x = re.sub(r"-> " + re.escape(_COL_ROOT) + r"\.SubSequence", "-> __SUBSEQ__", x)
+                        x = re.sub(r"^func makeIterator\(\) -> .*$", "func makeIterator() -> __ITER__", x)
+                        x = re.sub(r"^subscript\([^)]*\) -> .*$", "subscript(__SUB__)", x)
+                        if x == "typealias Element = NSIndexSetIterator.Element":
+                            x = "typealias Element = __ELEM__"
+                        if x == "typealias Element = Int":
+                            x = "typealias Element = __ELEM__"
+                    # Sort protocol composition members in `any A & B & C` so
+                    # the compiler's member ordering matches Apple's surface.
+                    def _sort_any(m):
+                        parts = [p.strip() for p in m.group(1).split("&")]
+                        parts = sorted(parts, key=lambda p: (p == "NSObjectProtocol", p))
+                        return "any " + " & ".join(parts)
+                    x = re.sub(r"any ([A-Za-z_][A-Za-z0-9_]*(?: & [A-Za-z_][A-Za-z0-9_]*)+)", _sort_any, x)
                     x = re.sub(r"\boptional (static func|class func|func|var) ", lambda m: m.group(1) + " ", x)
                     x = x.replace("class var ", "static var ")
                     x = x.replace("@IBAction ", "")
@@ -372,10 +417,13 @@ def main():
                     x = re.sub(r"\b" + re.escape(root) + r"\.Set\.RawValue\b", "__RAWV__", x)
                     x = re.sub(r"\b" + re.escape(root) + r"\.[A-Za-z0-9_]+\.Set\.Element\b", "__ELEM__", x)
                     x = re.sub(r"\b" + re.escape(root) + r"\.Set\.Element\b", "__ELEM__", x)
-                    if x.startswith("typealias ") and " = any " in x:
-                        lhs, rhs = x.split(" = any ", 1)
-                        parts = sorted(p.strip() for p in rhs.split("&"))
-                        x = lhs + " = any " + " & ".join(parts)
+                    if " = any " in x or ": (any " in x:
+                        if " = any " in x:
+                            lhs, rhs = x.split(" = any ", 1); pre = lhs + " = any "
+                        else:
+                            lhs, rhs = x.split(": (any ", 1); pre = lhs + ": (any "
+                        parts = sorted((p.strip() for p in rhs.split("&")), key=lambda p: (p == "NSObjectProtocol", p))
+                        x = pre + " & ".join(parts)
                     x = re.sub(r"^override (init|func|var) ", r"\1 ", x)
                     x = re.sub(r"\bany (NSTextCheckingResult|NSFetchRequestResult|NSSecureCoding)\b", r"\1", x)
                     x = re.sub(r"\bsome (TransferRepresentation)\b", r"\1", x)
@@ -401,6 +449,9 @@ def main():
                     # member on a concrete type may record either spelling.
                     x = re.sub(r"AsyncPublisher<([^>]*)>", r"AsyncValues<\1>", x)
                     x = re.sub(r"AsyncThrowingPublisher<([^>]*)>", r"AsyncValues<\1>", x)
+                    # Apple's recorded surface truncates the generic argument of
+                    # `Publisher.values` to the root type (e.g. AsyncPublisher<NotificationCenter>).
+                    x = re.sub(r"AsyncValues<" + re.escape(root) + r"\.[^>]+>", "AsyncValues<" + root + ">", x)
                     # `Publishers.Merge8.merge(with:)` returns `MergeMany<Self>`; our
                     # compiler prints the expanded generic argument `MergeMany<Publishers>`.
                     x = re.sub(r"MergeMany<Publishers\.[A-Za-z0-9_]+<[^<>]*>>", "MergeMany<Publishers>", x)

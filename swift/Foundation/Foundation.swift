@@ -5587,7 +5587,7 @@ public class NSMutableOrderedSet: NSOrderedSet {
             items.remove(at: idx)
             break
         }
-        let pos = max(0, min(i, items.count))
+        let pos = Swift.max(0, Swift.min(i, items.count))
         items.insert(o, at: pos)
     }
     @objc public func replaceObjectAtIndex(_ i: Int, withObject o: NSObject) {
@@ -7864,8 +7864,8 @@ private func _dwBase64Decode(_ str: String, ignoreUnknown: Bool) -> [UInt8]? {
 extension NSData {
     public func subdataWithRange(_ r: NSRange) -> NSData {
         let total = length()
-        let loc = max(0, min(r.location, total))
-        let len = max(0, min(r.length, total - loc))
+        let loc = Swift.max(0, Swift.min(r.location, total))
+        let len = Swift.max(0, Swift.min(r.length, total - loc))
         if len == 0 { return NSData(bytes: nil, count: 0) }
         return NSData(bytes: bytes()! + loc, count: len)
     }
@@ -7962,8 +7962,8 @@ extension NSArray {
     }
     public func subarrayWithRange(_ r: NSRange) -> NSArray {
         let items = allObjectsSwift()
-        let loc = max(0, min(r.location, items.count))
-        let end = max(loc, min(loc + r.length, items.count))
+        let loc = Swift.max(0, Swift.min(r.location, items.count))
+        let end = Swift.max(loc, Swift.min(loc + r.length, items.count))
         let arr = NSArray()
         if loc < end { for o in items[loc..<end] { arr.addObject(o) } }
         return arr
@@ -8033,7 +8033,7 @@ extension NSMutableArray {
     }
     @objc public func insertObject(_ o: NSObject, atIndex i: Int) {
         var items = allObjectsSwift()
-        let pos = max(0, min(i, items.count))
+        let pos = Swift.max(0, Swift.min(i, items.count))
         items.insert(o, at: pos)
         rebuildArray(items)
     }

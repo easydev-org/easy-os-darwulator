@@ -34,7 +34,7 @@ cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
   -parse-as-library -whole-module-optimization -enable-library-evolution -Xfrontend -disable-stack-protector -I "$INC" -I "$HERE" -I "$OBJ_DIR" -I "$HERE/../Combine" \
   -emit-object -emit-module -emit-module-path "$OUT/Foundation.swiftmodule" \
-  -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" "$HERE/FoundationP21.swift" "$HERE/FoundationP22.swift" "$HERE/FoundationP22RunLoop.swift" \
+  -module-name Foundation -o "$OUT/Foundation.o" "$HERE/Foundation.swift" "$HERE/FoundationP21.swift" "$HERE/FoundationP22.swift" "$HERE/FoundationP22RunLoop.swift" "$HERE/FoundationSurfaceP28.swift" "$HERE/FoundationCollectionsP28.swift" \
   "$HERE"/vendor/*.swift
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -dylib -install_name /usr/lib/swift/libswiftFoundation.dylib -o "$HERE/libFoundation.dylib" \

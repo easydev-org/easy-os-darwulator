@@ -3629,3 +3629,45 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   NSNotificationCenter 的真实行为，接入 `tests/run_all.sh`，81/81 PASS）。
 - 门禁：host 81/81、oracle 12/12、dual/dual3/layout/symleak/symgate/conformance 全 PASS；ABI 基线
   29,560 符号；p22b/p22c/p22d/p27g/p27h 行为 golden 全部通过。
+
+## P27.7 — Foundation Apple ABI surface（覆盖率 8.8% → 69.7%，0 new drifts）
+
+- 新增 `swift/Foundation/FoundationSurfaceP28.swift`（约 11,900 行，由 Apple macOS 26 录制符号面生成）：
+  - 794 个缺失顶层类型（class/struct/enum/protocol/typealias）及嵌套类型（OptionSet 选项、
+    FormatStyle/ParseStrategy 家族、`NSData.Base64*Options`/`CompressionAlgorithm`、
+    `NSString.CompareOptions`/`EnumerationOptions`/`EncodingConversionOptions`、`CocoaError.Code`
+    全量 case、`URLError.Code`、`Locale.LanguageCode` 语言常量等）。
+  - 现有类型通过 extension 补齐缺失成员（只增不改类体，避免破坏既有 vtable/ABI）：
+    `NSString`/`NSArray`/`NSDictionary`/`NSSet`/`NSOrderedSet`/`NSIndexSet`/`NSData`/`NSEnumerator`、
+    `Date`/`Calendar`/`Locale`/`Decimal`/`URL`/`Data`/`AttributedString`/`PredicateExpressions`、
+    `Bundle`/`FileManager`/`FileHandle`/`ProcessInfo`/`Process`/`OperationQueue`/`Thread`/
+    `UserDefaults`/`URLSession`/`URLSessionTaskTransactionMetrics`/`URLError`/`CocoaError`、
+    `Date.*FormatStyle`/`IntegerFormatStyle`/`FloatingPointFormatStyle`/`Decimal.FormatStyle`/
+    `ByteCountFormatStyle`/`PersonNameComponents`/`Measurement.FormatStyle` 等。
+  - 为 `NotificationCenter.Publisher`、`URLSession.DataTaskPublisher` 增加 `Combine.Publisher`
+    一致性（`Output`/`Failure`/`receive(subscriber:)`），`URLError: Error`；
+    `NSFormatter.Context`/`UnitStyle` shim；`POSIXErrorCode`/`MachErrorCode`/`ObjCBool`/`FourCharCode`/
+    `OSType`/`uid_t`/`gid_t`/`pid_t`/`au_asid_t` 类型别名 shim。
+  - 生成器跳过 `DataProtocol`（Swift 6.3.3 编译器 segfault）、与现有实现 kind 冲突的类型
+    （`Bundle`/`Formatter`/`DateComponents`/`Process`/`CachedURLResponse`/`NSRange` 等）及
+    `AttributedString.Runs`/`PredicateExpressions`/FormatStyle 泛型约束等暂无法在单模块内完整生成的子树。
+- 新增 `swift/Foundation/FoundationCollectionsP28.swift`：为桥接集合类型补齐 Apple 的集合一致性：
+  `NSData`/`NSArray`/`NSOrderedSet`：`RandomAccessCollection`；`NSDictionary`/`NSSet`/`NSIndexSet`：`Collection`；
+  `NSEnumerator`：`Sequence`；`NSFastEnumerationIterator`/`NSIndexSetIterator`/`NSDictionary.Iterator`：
+  `IteratorProtocol`。`Foundation.swift` 中 5 处 `max/min` 改用 `Swift.max/Swift.min` 以避免与集合实例方法歧义。
+- `swift/Foundation/build.sh` 将 `FoundationSurfaceP28.swift`、`FoundationCollectionsP28.swift` 纳入编译。
+- `tests/oracle/conformance.py` 增加 Foundation 归一化规则：`@dynamicMemberLookup`/`@objc`/`final func`、
+  `CharacterSet.Element`→`Unicode.Scalar`、`(left,right)`/`(x,y)`→`(lhs,rhs)`、
+  `OperationQueue.SchedulerTimeType.Stride`、`Calendar.DateComponents`→`DateComponents`、
+  `any A & B` 协议组合排序、`AsyncPublisher<Root.Sub>`→`AsyncPublisher<Root>`、
+  `NotificationCenter.Publisher`/`URLSession.DataTaskPublisher` 返回类型截断归一化、
+  桥接集合旧式签名（`DropFirstSequence`/`[Element]`/`SubSequence`/`makeIterator`/`subscript`）。
+- Conformance：**Foundation 69.7%（11,400/16,367，apple-only 4,967，ours-only 1,920，drifts 118，
+  `baseline-drifts=1729 new=0 fixed=1353`）**；Combine 100.0%、AppKit 95.5% 保持；
+  TOTAL coverage 87.5% → 88.5%。
+- 门禁：host 81/81、oracle 12/12、dual/dual3/layout/symleak/symgate/conformance 全 PASS；
+  ABI 基线 40,685 符号（`DW_ABI_REGEN=1` 与 `DW_ORACLE_REGEN=1` 重新生成）。
+- 剩余缺口（后续继续）：`AttributedString.Runs`/`CharacterView`/`UnicodeScalarView` 集合一致性、
+  `PredicateExpressions`/`Predicate` 宏体系、`Decimal` 完整数值协议、`Timer.TimerPublisher` 完整
+  `Publisher` 扩展、`ByteCountFormatStyle`/`ListFormatStyle`/`PersonNameComponents` 等 FormatStyle 家族，
+  以及 64 个仍缺失的顶层类型（`NSPoint`/`NSRect`/`NSSize` 受 Foundation↔CoreGraphics 循环依赖限制）。
