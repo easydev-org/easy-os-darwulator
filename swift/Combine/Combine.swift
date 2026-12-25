@@ -807,6 +807,8 @@ public extension ObservableObject where ObjectWillChangePublisher == ObservableO
     }
 }
 
+@inline(never) public func _dwEmitObjectWillChange<T: ObservableObject>(_ t: T) -> T.ObjectWillChangePublisher { return t.objectWillChange }
+
 func _dwNotifyObjectWillChange() {
     for p in _dwAllObjectWillChange { p.send() }
 }
@@ -829,8 +831,17 @@ public struct Published<Value> {
             _dwNotifyObjectWillChange()
         }
     }
+    public static subscript<T: AnyObject>(
+        _enclosingInstance instance: T,
+        wrapped wrappedKeyPath: ReferenceWritableKeyPath<T, Value>,
+        storage storageKeyPath: ReferenceWritableKeyPath<T, Published<Value>>
+    ) -> Value {
+        get { return instance[keyPath: storageKeyPath].wrappedValue }
+        set { instance[keyPath: storageKeyPath].wrappedValue = newValue }
+    }
     public var projectedValue: Publisher {
-        return Publisher(box: box)
+        get { return Publisher(box: box) }
+        set { _ = newValue }
     }
     public struct Publisher: Combine.Publisher {
         public typealias Output = Value

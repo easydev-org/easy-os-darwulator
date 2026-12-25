@@ -106662,7 +106662,7 @@
   "s:7SwiftUI23AccessibilityFocusStateV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct AccessibilityFocusState<Value> where Value : Hashable",
+   "sig": "@propertyWrapper struct AccessibilityFocusState<Value> where Value : Hashable",
    "title": [
     "AccessibilityFocusState"
    ]
@@ -114131,6 +114131,23 @@
     "disabled"
    ]
   },
+  "s:7SwiftUI28TouchBarItemPresenceTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct TouchBarItemPresenceTraitKey",
+   "title": [
+    "TouchBarItemPresenceTraitKey"
+   ]
+  },
+  "s:7SwiftUI28TouchBarItemPresenceTraitKeyV12defaultValueypSgvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Any? { get }",
+   "title": [
+    "TouchBarItemPresenceTraitKey",
+    "defaultValue"
+   ]
+  },
   "s:7SwiftUI28WindowStyleRenamePlaceholderV": {
    "access": "public",
    "kind": "swift.struct",
@@ -114883,6 +114900,23 @@
    "title": [
     "ScrollTransitionConfiguration",
     "threshold(_:)"
+   ]
+  },
+  "s:7SwiftUI29TouchBarItemPrincipalTraitKeyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct TouchBarItemPrincipalTraitKey",
+   "title": [
+    "TouchBarItemPrincipalTraitKey"
+   ]
+  },
+  "s:7SwiftUI29TouchBarItemPrincipalTraitKeyV12defaultValueSbvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var defaultValue: Bool { get }",
+   "title": [
+    "TouchBarItemPrincipalTraitKey",
+    "defaultValue"
    ]
   },
   "s:7SwiftUI29VolumeViewpointUpdateStrategyV": {
@@ -126412,10 +126446,10 @@
     "typesettingLanguage(_:isEnabled:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE20accessibilityActions8category_QrAA27AccessibilityActionCategoryV_qd__yXEtlF": {
+  "s:7SwiftUI4ViewPAAE20accessibilityActions8category_QrAA27AccessibilityActionCategoryV_qd__yXEtAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityActions<Content>(category: AccessibilityActionCategory, @ViewBuilder _ content: () -> Content) -> some View\n",
+   "sig": "func accessibilityActions<Content>(category: AccessibilityActionCategory, @ViewBuilder _ content: () -> Content) -> some View where Content : View\n",
    "title": [
     "View",
     "accessibilityActions(category:_:)"
@@ -126808,10 +126842,10 @@
     "writingToolsBehavior(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE21accessibilityChildren8childrenQrqd__yXE_tlF": {
+  "s:7SwiftUI4ViewPAAE21accessibilityChildren8childrenQrqd__yXE_tAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityChildren<V>(@ViewBuilder children: () -> V) -> some View\n",
+   "sig": "func accessibilityChildren<V>(@ViewBuilder children: () -> V) -> some View where V : View\n",
    "title": [
     "View",
     "accessibilityChildren(children:)"
@@ -127177,10 +127211,10 @@
     "accessibilityIdentifier(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE23accessibilityRotorEntry2id2inQrqd___AA9NamespaceV2IDVtlF": {
+  "s:7SwiftUI4ViewPAAE23accessibilityRotorEntry2id2inQrqd___AA9NamespaceV2IDVtSHRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityRotorEntry<ID>(id: ID, in namespace: Namespace.ID) -> some View\n",
+   "sig": "func accessibilityRotorEntry<ID>(id: ID, in namespace: Namespace.ID) -> some View where ID : Hashable\n",
    "title": [
     "View",
     "accessibilityRotorEntry(id:in:)"
@@ -127312,28 +127346,28 @@
     "accessibilityInputLabels(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE24accessibilityLabeledPair4role2id2inQrAA013AccessibilityeF4RoleO_qd__AA9NamespaceV2IDVtlF": {
+  "s:7SwiftUI4ViewPAAE24accessibilityLabeledPair4role2id2inQrAA013AccessibilityeF4RoleO_qd__AA9NamespaceV2IDVtSHRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityLabeledPair<ID>(role: AccessibilityLabeledPairRole, id: ID, in namespace: Namespace.ID) -> some View\n",
+   "sig": "func accessibilityLabeledPair<ID>(role: AccessibilityLabeledPairRole, id: ID, in namespace: Namespace.ID) -> some View where ID : Hashable\n",
    "title": [
     "View",
     "accessibilityLabeledPair(role:id:in:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE24accessibilityLinkedGroup2id2inQrqd___AA9NamespaceV2IDVtlF": {
+  "s:7SwiftUI4ViewPAAE24accessibilityLinkedGroup2id2inQrqd___AA9NamespaceV2IDVtSHRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityLinkedGroup<ID>(id: ID, in namespace: Namespace.ID) -> some View\n",
+   "sig": "func accessibilityLinkedGroup<ID>(id: ID, in namespace: Namespace.ID) -> some View where ID : Hashable\n",
    "title": [
     "View",
     "accessibilityLinkedGroup(id:in:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE24accessibilityQuickAction5style7contentQrqd___qd_0_yXEtr0_lF": {
+  "s:7SwiftUI4ViewPAAE24accessibilityQuickAction5style7contentQrqd___qd_0_yXEtAaBRd_0_r0_lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityQuickAction<Style, Content>(style: Style, @ViewBuilder content: () -> Content) -> some View\n",
+   "sig": "func accessibilityQuickAction<Style, Content>(style: Style, @ViewBuilder content: () -> Content) -> some View where Content : View\n",
    "title": [
     "View",
     "accessibilityQuickAction(style:content:)"
@@ -127600,10 +127634,10 @@
     "touchBarCustomizationLabel(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE27accessibilityRepresentation14representationQrqd__yXE_tlF": {
+  "s:7SwiftUI4ViewPAAE27accessibilityRepresentation14representationQrqd__yXE_tAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityRepresentation<V>(@ViewBuilder representation: () -> V) -> some View\n",
+   "sig": "func accessibilityRepresentation<V>(@ViewBuilder representation: () -> V) -> some View where V : View\n",
    "title": [
     "View",
     "accessibilityRepresentation(representation:)"
@@ -127634,6 +127668,15 @@
    "title": [
     "View",
     "dismissalConfirmationDialog(_:shouldPresent:actions:message:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE27dismissalConfirmationDialog_13shouldPresent7actionsQrAA18LocalizedStringKeyV_Sbqd__yXEtAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dismissalConfirmationDialog<A>(_ titleKey: LocalizedStringKey, shouldPresent: Bool, @ViewBuilder actions: () -> A) -> some View where A : View\n",
+   "title": [
+    "View",
+    "dismissalConfirmationDialog(_:shouldPresent:actions:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE27dismissalConfirmationDialog_13shouldPresent7actionsQrAA18LocalizedStringKeyV_Sbqd__yXEtlF": {
@@ -127715,6 +127758,15 @@
    "title": [
     "View",
     "accessibilityActivationPoint(_:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAAE28accessibilityChartDescriptoryQrqd__AA07AXChartF13RepresentableRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func accessibilityChartDescriptor<R>(_ representable: R) -> some View where R : AXChartDescriptorRepresentable\n",
+   "title": [
+    "View",
+    "accessibilityChartDescriptor(_:)"
    ]
   },
   "s:7SwiftUI4ViewPAAE28accessibilityChartDescriptoryQrqd__lF": {
@@ -127915,10 +127967,10 @@
     "accessibilityShowsLargeContentViewer()"
    ]
   },
-  "s:7SwiftUI4ViewPAAE36accessibilityShowsLargeContentVieweryQrqd__yXElF": {
+  "s:7SwiftUI4ViewPAAE36accessibilityShowsLargeContentVieweryQrqd__yXEAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func accessibilityShowsLargeContentViewer<V>(@ViewBuilder _ largeContentView: () -> V) -> some View\n",
+   "sig": "func accessibilityShowsLargeContentViewer<V>(@ViewBuilder _ largeContentView: () -> V) -> some View where V : View\n",
    "title": [
     "View",
     "accessibilityShowsLargeContentViewer(_:)"
@@ -128932,15 +128984,6 @@
     "draggable(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE9equatableAA09EquatableC0VyxGySQRzrlF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func equatable() -> EquatableView<Self> where Self : Equatable",
-   "title": [
-    "View",
-    "equatable()"
-   ]
-  },
   "s:7SwiftUI4ViewPAAE9equatableQryF": {
    "access": "public",
    "kind": "swift.method",
@@ -129182,6 +129225,15 @@
    "title": [
     "View",
     "underline(_:pattern:color:)"
+   ]
+  },
+  "s:7SwiftUI4ViewPAASQRzrlE9equatableAA09EquatableC0VyxGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func equatable() -> EquatableView<Self>",
+   "title": [
+    "View",
+    "equatable()"
    ]
   },
   "s:7SwiftUI56UIGestureRecognizerRepresentableCoordinateSpaceConverterV": {

@@ -265,7 +265,7 @@ extension View {
     public func _trait<K: _ViewTraitKey>(_ key: K.Type, value: K.Value) -> some View { return self }
     public func _trait<K: _ViewTraitKey>(_ key: K.Type, _ value: K.Value) -> some View { return _ModifiedView(self, _Mod(name: "_trait")) }
     public func gaugeStyle<S: GaugeStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "gaugeStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "gaugeStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let cfg = GaugeStyleConfiguration(value: child.props["value"].flatMap { Double($0) } ?? 0, label: GaugeStyleConfiguration.Label(_styleLabel(child)))
             return _renderAny(style.makeBody(configuration: cfg))
@@ -273,7 +273,7 @@ extension View {
         return _ModifiedView(self, m)
     }
     public func controlGroupStyle<S: ControlGroupStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "controlGroupStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "controlGroupStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let cfg = ControlGroupStyleConfiguration(content: ControlGroupStyleConfiguration.Content(child), label: ControlGroupStyleConfiguration.Label(_styleLabel(child)))
             return _renderAny(style.makeBody(configuration: cfg))
@@ -281,7 +281,7 @@ extension View {
         return _ModifiedView(self, m)
     }
     public func labeledContentStyle<S: LabeledContentStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "labeledContentStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "labeledContentStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let kids = _flatten(child.children)
             let cfg = LabeledContentStyleConfiguration(label: LabeledContentStyleConfiguration.Label(kids.first ?? child), content: LabeledContentStyleConfiguration.Content(kids.count > 1 ? kids[1] : child))
@@ -290,7 +290,7 @@ extension View {
         return _ModifiedView(self, m)
     }
     public func disclosureGroupStyle<S: DisclosureGroupStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "disclosureGroupStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "disclosureGroupStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let cfg = DisclosureGroupStyleConfiguration(label: DisclosureGroupStyleConfiguration.Label(_styleLabel(child)), content: DisclosureGroupStyleConfiguration.Content(child), isExpanded: .constant(true))
             return _renderAny(style.makeBody(configuration: cfg))
@@ -298,7 +298,12 @@ extension View {
         return _ModifiedView(self, m)
     }
     public func datePickerStyle<S: DatePickerStyle>(_ style: S) -> some View {
-        return _ModifiedView(self, _Mod(name: "datePickerStyle", args: ["style": "\(S.self)"]))
+        var m = _Mod(name: "datePickerStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
+        m.styleBody = { child in
+            _ = child
+            return _renderAny(style.makeBody(configuration: DatePickerStyleConfiguration()))
+        }
+        return _ModifiedView(self, m)
     }
     public func presentationBackground<S: ShapeStyle>(_ style: S) -> some View {
         var m = _Mod(name: "presentationBackground"); m.shapeStyleValue = style; return _ModifiedView(self, m)

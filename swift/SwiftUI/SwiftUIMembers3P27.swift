@@ -187,7 +187,11 @@ extension View {
     @_disfavoredOverload public func confirmationDialog<S: StringProtocol, A: View, M: View, T>(_ title: S, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, presenting data: T?, @ViewBuilder actions: (T) -> A, @ViewBuilder message: (T) -> M) -> some View {
         return _ModifiedView(self, _Mod(name: "confirmationDialog", isPresented: { isPresented.wrappedValue }))
     }
+        public func dismissalConfirmationDialog<A: View>(_ titleKey: LocalizedStringKey, shouldPresent: Bool, @ViewBuilder actions: () -> A) -> some View {
+        return _ModifiedView(self, _Mod(name: "dismissalConfirmationDialog", args: ["title": titleKey.key, "presented": shouldPresent ? "1" : "0"]))
+    }
     public func dismissalConfirmationDialog<A: View, M: View>(_ titleKey: LocalizedStringKey, shouldPresent: Bool, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> M) -> some View {
+
         return _ModifiedView(self, _Mod(name: "dismissalConfirmationDialog"))
     }
     @_disfavoredOverload public func dismissalConfirmationDialog<S: StringProtocol, A: View, M: View>(_ title: S, shouldPresent: Bool, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> M) -> some View {

@@ -896,6 +896,17 @@ public protocol DatePickerStyle {
     associatedtype Body: View
     typealias Configuration = DatePickerStyleConfiguration
     @ViewBuilder func makeBody(configuration: Self.Configuration) -> Self.Body
+    associatedtype _Body: View = EmptyView
+    @ViewBuilder func _body(configuration: DatePicker<Self._Label>) -> Self._Body
+    typealias _Label = _DatePickerStyleLabel
+}
+extension DatePickerStyle where Self._Body == EmptyView {
+    public func _body(configuration: DatePicker<Self._Label>) -> EmptyView { return EmptyView() }
+}
+public struct _DatePickerStyleLabel: View {
+    public typealias Body = EmptyView
+    public var body: EmptyView { return EmptyView() }
+    public init() {}
 }
 extension DatePickerStyle where Self == DefaultDatePickerStyle {
     public static var automatic: DefaultDatePickerStyle { return DefaultDatePickerStyle() }
@@ -2122,6 +2133,7 @@ public struct AccessibilityQuickActionPromptStyle: AccessibilityQuickActionStyle
     public init() {}
     public func makeBody(configuration: AccessibilityQuickActionConfiguration) -> some View { return EmptyView() }
 }
+@propertyWrapper
 public struct AccessibilityFocusState<Value: Hashable>: DynamicProperty {
     final class Box { var value: Value; init(_ v: Value) { value = v } }
     var box: Box

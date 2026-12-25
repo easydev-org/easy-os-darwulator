@@ -123,7 +123,7 @@ public struct _TypesettingLanguageValue: Hashable, Sendable {
 // (Transferable / UTType / UserDefaults / Predicate / ObjectiveC.Selector / drag & drop).
 extension View {
     @_disfavoredOverload public func defaultAppStorage(_ store: UserDefaults) -> some View { return _ModifiedView(self, _Mod(name: "defaultAppStorage", args: ["store": "UserDefaults"])) }
-    @_disfavoredOverload public func indexViewStyle(_ style: IndexViewStyle) -> some View { return _ModifiedView(self, _Mod(name: "indexViewStyle")) }
+    @_disfavoredOverload public func indexViewStyle(_ style: IndexViewStyle) -> some View { return _ModifiedView(self, _Mod(name: "indexViewStyle", args: ["style": "\(style)"])) }
     @_disfavoredOverload public func copyable<T: Transferable>(_ payload: @autoclosure @escaping () -> T) -> some View { return _ModifiedView(self, _Mod(name: "copyable")) }
     public func copyable<T: Transferable>(_ payload: @autoclosure @escaping () -> [T]) -> some View { return _ModifiedView(self, _Mod(name: "copyable", args: ["count": "\(payload().count)"])) }
     @_disfavoredOverload public func cuttable<T: Transferable>(for payloadType: T.Type = T.self, action: @escaping ([T]) -> Void = { _ in }) -> some View { return _ModifiedView(self, _Mod(name: "cuttable")) }
@@ -246,7 +246,7 @@ extension View {
 
 extension View {
     @_disfavoredOverload public func progressViewStyle<S: ProgressViewStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "progressViewStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "progressViewStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let frac = child.props["value"].flatMap { Double($0) }
             let cfg = ProgressViewStyleConfiguration(fractionCompleted: frac, label: nil, currentValueLabel: nil)
@@ -297,7 +297,7 @@ extension View {
         return _ModifiedView(self, _Mod(name: "anchorPreference", args: ["key": "\(K.self)"]))
     }
     @_disfavoredOverload public func transformAnchorPreference<A, K: PreferenceKey>(key _: K.Type = K.self, value: Anchor<A>.Source, transform: @escaping (inout K.Value, Anchor<A>) -> Void) -> some View {
-        return _ModifiedView(self, _Mod(name: "transformAnchorPreference"))
+        return _ModifiedView(self, _Mod(name: "transformAnchorPreference", args: ["key": "\(K.self)"]))
     }
     @_disfavoredOverload public func transformPreference<K: PreferenceKey>(_ key: K.Type = K.self, _ callback: @escaping (inout K.Value) -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "transformPreference", args: ["key": "\(K.self)"]))

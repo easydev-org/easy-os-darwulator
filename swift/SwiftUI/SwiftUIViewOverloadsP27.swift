@@ -23,7 +23,7 @@ extension View {
     public func accessibility(sortPriority: Double) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(sortPriority: sortPriority)) }
 
     public func accessibilityAction<Label: View>(action: @escaping () -> Void, @ViewBuilder label: () -> Label) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityAction", action: action)) }
-    public func accessibilityActions<Content: View>(@ViewBuilder _ content: () -> Content) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityActions")) }
+    public func accessibilityActions<Content: View>(@ViewBuilder _ content: () -> Content) -> some View { let n = _renderAny(content()); return _ModifiedView(self, _Mod(name: "accessibilityActions", builder: { n })) }
     public func accessibilityActivationPoint(_ activationPoint: CGPoint) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(activationPoint: activationPoint)) }
     public func accessibilityDragPoint(_ point: UnitPoint, description: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(dragPoint: point)) }
     public func accessibilityDropPoint(_ point: UnitPoint, description: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(dropPoint: point)) }
@@ -41,7 +41,7 @@ extension View {
     public func accessibilityValue(_ valueDescription: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(value: isEnabled ? _textString(valueDescription) : nil)) }
 
     // ---- sheets / alerts / dialogs ----------------------------------------
-    public func actionSheet(isPresented: Binding<Bool>, content: () -> ActionSheet) -> some View { return _ModifiedView(self, _Mod(name: "actionSheet", isPresented: { isPresented.wrappedValue })) }
+    public func actionSheet(isPresented: Binding<Bool>, content: () -> ActionSheet) -> some View { let a = content(); var m = _Mod(name: "actionSheet", args: ["title": a.title], isPresented: { isPresented.wrappedValue }); m.actionSheetTitle = a.title; return _ModifiedView(self, m) }
     public func alert<A: View, T>(_ titleKey: LocalizedStringKey, isPresented: Binding<Bool>, presenting data: T?, @ViewBuilder actions: (T) -> A) -> some View { return _ModifiedView(self, _Mod(name: "alert", isPresented: { isPresented.wrappedValue })) }
     public func alert(isPresented: Binding<Bool>, content: () -> Alert) -> some View { return _ModifiedView(self, _Mod(name: "alert", isPresented: { isPresented.wrappedValue })) }
     public func alert<E: LocalizedError, A: View>(isPresented: Binding<Bool>, error: E?, @ViewBuilder actions: () -> A) -> some View { return _ModifiedView(self, _Mod(name: "alert", isPresented: { isPresented.wrappedValue })) }
@@ -50,9 +50,9 @@ extension View {
     public func dialogSuppressionToggle(isSuppressed: Binding<Bool>) -> some View { return _ModifiedView(self, _Mod(name: "dialogSuppressionToggle")) }
 
     // ---- preference values ------------------------------------------------
-    public func backgroundPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type, alignment: Alignment = .center, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View { return _ModifiedView(self, _Mod(name: "backgroundPreferenceValue")) }
+    public func backgroundPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type, alignment: Alignment = .center, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View { var m = _Mod(name: "backgroundPreferenceValue", args: ["key": "\(K.self)", "align": "\(alignment.h.raw)/\(alignment.v.raw)"]); m.prefKey = "\(K.self)"; m.prefDefault = K.defaultValue; m.prefTransform = { acc, v in acc = transform(v as! K.Value) }; return _ModifiedView(self, m) }
     @_disfavoredOverload public func backgroundPreferenceValue<K: PreferenceKey, V: View>(_v0: Void = (), _ key: K.Type, alignment: Alignment, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View { return _ModifiedView(self, _Mod(name: "backgroundPreferenceValue")) }
-    public func overlayPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type, alignment: Alignment = .center, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View { return _ModifiedView(self, _Mod(name: "overlayPreferenceValue")) }
+    public func overlayPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type, alignment: Alignment = .center, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View { var m = _Mod(name: "overlayPreferenceValue", args: ["key": "\(K.self)", "align": "\(alignment.h.raw)/\(alignment.v.raw)"]); m.prefKey = "\(K.self)"; m.prefDefault = K.defaultValue; m.prefTransform = { acc, v in acc = transform(v as! K.Value) }; return _ModifiedView(self, m) }
     @_disfavoredOverload public func overlayPreferenceValue<K: PreferenceKey, V: View>(_v0: Void = (), _ key: K.Type, alignment: Alignment, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View { return _ModifiedView(self, _Mod(name: "overlayPreferenceValue")) }
 
     // ---- containers / layout ----------------------------------------------
@@ -101,12 +101,12 @@ extension View {
     // ---- styles / gestures ------------------------------------------------
     public func foregroundStyle<S1: ShapeStyle, S2: ShapeStyle>(_ primary: S1, _ secondary: S2) -> some View { var m = _Mod(name: "foregroundStyle"); m.shapeStyleValue = primary; if let c = primary as? Color { m.color = c }; return _ModifiedView(self, m) }
     public func foregroundStyle<S1: ShapeStyle, S2: ShapeStyle, S3: ShapeStyle>(_ primary: S1, _ secondary: S2, _ tertiary: S3) -> some View { var m = _Mod(name: "foregroundStyle"); m.shapeStyleValue = primary; return _ModifiedView(self, m) }
-    public func gesture<T: Gesture>(_ gesture: T, isEnabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "gesture", args: ["enabled": isEnabled ? "1" : "0"])) }
-    public func gesture<T: Gesture>(_ gesture: T, name: String, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "gesture", args: ["name": name, "enabled": isEnabled ? "1" : "0"])) }
-    public func highPriorityGesture<T: Gesture>(_ gesture: T, isEnabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "highPriorityGesture", args: ["enabled": isEnabled ? "1" : "0"])) }
-    public func highPriorityGesture<T: Gesture>(_ gesture: T, name: String, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "highPriorityGesture", args: ["name": name])) }
-    public func simultaneousGesture<T: Gesture>(_ gesture: T, isEnabled: Bool) -> some View { return _ModifiedView(self, _Mod(name: "simultaneousGesture", args: ["enabled": isEnabled ? "1" : "0"])) }
-    public func simultaneousGesture<T: Gesture>(_ gesture: T, name: String, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "simultaneousGesture", args: ["name": name])) }
+    public func gesture<T: Gesture>(_ gesture: T, isEnabled: Bool) -> some View { var m = _Mod(name: "gesture", args: ["enabled": isEnabled ? "1" : "0"]); m.gestureKind = "gesture"; return _ModifiedView(self, m) }
+    public func gesture<T: Gesture>(_ gesture: T, name: String, isEnabled: Bool = true) -> some View { var m = _Mod(name: "gesture", args: ["name": name, "enabled": isEnabled ? "1" : "0"]); m.gestureKind = "gesture"; return _ModifiedView(self, m) }
+    public func highPriorityGesture<T: Gesture>(_ gesture: T, isEnabled: Bool) -> some View { var m = _Mod(name: "highPriorityGesture", args: ["enabled": isEnabled ? "1" : "0"]); m.gestureKind = "highPriorityGesture"; return _ModifiedView(self, m) }
+    public func highPriorityGesture<T: Gesture>(_ gesture: T, name: String, isEnabled: Bool = true) -> some View { var m = _Mod(name: "highPriorityGesture", args: ["name": name]); m.gestureKind = "highPriorityGesture"; return _ModifiedView(self, m) }
+    public func simultaneousGesture<T: Gesture>(_ gesture: T, isEnabled: Bool) -> some View { var m = _Mod(name: "simultaneousGesture", args: ["enabled": isEnabled ? "1" : "0"]); m.gestureKind = "simultaneousGesture"; return _ModifiedView(self, m) }
+    public func simultaneousGesture<T: Gesture>(_ gesture: T, name: String, isEnabled: Bool = true) -> some View { var m = _Mod(name: "simultaneousGesture", args: ["name": name]); m.gestureKind = "simultaneousGesture"; return _ModifiedView(self, m) }
     public func hoverEffect(_ effect: some CustomHoverEffect = .automatic, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "hoverEffect", args: ["enabled": isEnabled ? "1" : "0"])) }
     public func hoverEffect(_ effect: some CustomHoverEffect, in group: HoverEffectGroup?, isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "hoverEffect", args: ["enabled": isEnabled ? "1" : "0"])) }
     public func hoverEffect(in group: HoverEffectGroup? = nil, isEnabled: Bool = true, body: @escaping (EmptyHoverEffectContent, Bool, GeometryProxy) -> some HoverEffectContent) -> some View { return _ModifiedView(self, _Mod(name: "hoverEffect", args: ["enabled": isEnabled ? "1" : "0"])) }
@@ -162,7 +162,7 @@ extension View {
     public func textInputSuggestions<Data: RandomAccessCollection, ID: Hashable, Content: View>(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content) -> some View { return _ModifiedView(self, _Mod(name: "textInputSuggestions")) }
     public func toolbar(_ visibility: Visibility, for bars: ToolbarPlacement...) -> some View { return _ModifiedView(self, _Mod(name: "toolbar", args: ["visibility": "\(visibility)"])) }
     public func toolbar<Content: CustomizableToolbarContent>(id: String, @ToolbarContentBuilder content: () -> Content) -> some View { return _ModifiedView(self, _Mod(name: "toolbar", args: ["id": id])) }
-    public func touchBar<Content: View>(@ViewBuilder content: () -> Content) -> some View { return _ModifiedView(self, _Mod(name: "touchBar")) }
+    public func touchBar<Content: View>(@ViewBuilder content: () -> Content) -> some View { let n = _renderAny(content()); return _ModifiedView(self, _Mod(name: "touchBar", builder: { n })) }
     public func transaction(value: some Equatable, _ transform: @escaping (inout Transaction) -> Void) -> some View { return _ModifiedView(self, _Mod(name: "transaction")) }
     public func userActivity<P>(_ activityType: String, element: P?, _ update: @escaping (P, NSUserActivity) -> ()) -> some View { return _ModifiedView(self, _Mod(name: "userActivity")) }
     public func animation<V: View>(_ animation: Animation?, @ViewBuilder body: (PlaceholderContentView<Self>) -> V) -> some View { return _ModifiedView(self, _Mod(name: "animation", anim: animation)) }

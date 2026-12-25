@@ -3489,3 +3489,49 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   客户端数 16 → 17，全部 100%。
 - 门禁：host 78/78、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，
   SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,644 符号。
+
+
+## P27.3z+26 — 剩余 macOS 修饰符真实行为（样式/手势/偏好值/无障碍/行/导航）、p273f E2E、swiftui_modifiers_extra3 客户端 100%
+
+- 渲染器 `SwiftUI.swift` / `SwiftUIViewModifiers*.swift` / `SwiftUIViewOverloadsP27.swift` / `SwiftUIAppleOverloads.swift` / `SwiftUIV2.swift`：
+  - 6 个样式修饰符（`datePickerStyle`/`gaugeStyle`/`progressViewStyle`/`controlGroupStyle`/`disclosureGroupStyle`/`labeledContentStyle`）
+    均真实调用 `makeBody(configuration:)` 并记录 `styleApplications`（含样式类型名），`datePickerStyle` 补上 Apple 形状的 `styleBody`；
+  - `environmentObject`：记录 `envObjects` 并写入环境对象表（`_dwEnvObjects`/`env.environmentObjects`）；
+  - `gesture`/`highPriorityGesture`/`simultaneousGesture`（含 `isEnabled`/`name`/`including:` 重载）：记录 `gestureModifiers`，
+    底层手势节点（`onTap`/`drag`）保留，`isEnabled: false` 时跳过；
+  - `transaction(_:)`：调用 transform 闭包并记录 `transactions`；
+  - `accessibilityActions`（含 category）：调用 builder 绘制动作内容并记录 `a11yActionCount`/`accessibilityActions`；
+  - `accessibilityAddTraits`/`accessibilityChartDescriptor`/`accessibilityChildren`/`accessibilityFocused`/
+    `accessibilityIgnoresInvertColors`/`accessibilityLabeledPair`/`accessibilityLinkedGroup`/`accessibilityQuickAction`/
+    `accessibilityRepresentation`/`accessibilityRotor`/`accessibilityRotorEntry`/`accessibilityShowsLargeContentViewer`
+    记录 `accessibilityTraits` 并绘制 builder 内容；
+  - `actionSheet`：真实弹出（遮罩 + 白色面板 + 标题文本）并记录 `actionSheets`/`alerts`；
+  - `dismissalConfirmationDialog`：记录 `presentationModifiers`；
+  - `overlayPreferenceValue`/`backgroundPreferenceValue`：读取解析后的偏好值，调用 transform 得到视图并真实叠加/背景绘制，
+    记录 `prefValuesRendered`（如 `overlayPreferenceValue:PrefKey=5`）；`transformAnchorPreference`/`anchorPreference` 记录键；
+  - `foregroundStyle`（单/双/三参数）：应用前景色并记录 `foregroundStyles`；
+  - `navigationTitle`/`navigationBarTitle`：记录 `navTitles`；
+  - `listRowSeparator`：记录 `rowSeparators` 并在 visible 时绘制底部分隔线；`listRowInsets`：按 insets 内缩绘制；
+  - `equatable()`、`inset`、`defaultAdaptableTabBarPlacement`、`defaultHoverEffect`、`defaultWheelPickerItemHeight`、
+    `dialogIcon`、`dialogSeverity`、`dialogSuppressionToggle`、`disableAutocorrection`、`indexViewStyle`、
+    `previewInterfaceOrientation`、`renameAction`、`textSelectionAffinity`、`touchBar*`、`dismissalConfirmationDialog`
+    均有参数传递与可观测统计（`eventModifiers`）。
+  - `_Mod` 新增 `envObject`/`gestureNode`/`gestureKind`/`transactionClosure`/`prefTransform`/`a11yActions`/`actionSheetTitle`/`styleName`；
+    `_Env` 新增 `environmentObjects`；`_RenderStats` 新增 11 个字段。
+- Apple ABI 形状补齐：`DatePickerStyle` 增加 `_Body`/`_Label`/`_body(configuration:)` 与默认扩展；`Text: Equatable` 一致性；
+  `View.equatable()` 约束在扩展 `where Self: Equatable` 上；`accessibilityChartDescriptor<R: AXChartDescriptorRepresentable>`；
+  `dismissalConfirmationDialog(_:shouldPresent:actions:)` 3 参重载；`Published.projectedValue` setter 与 enclosing-instance 下标；
+  新增辅助类型 `_TransactionModifier`、`_AnchorWritingModifier`、`_OverlayPreferenceModifier`、`_BackgroundPreferenceModifier`、
+  `_AccessibilityIgnoresInvertColorsViewModifier`、`_DatePickerStyleLabel` 及 trait keys `TouchBarItemPresenceTraitKey`、
+  `TouchBarItemPrincipalTraitKey`；`abi_aliases.s` 添加 `AXChartDescriptor` Clang 类名别名与 `ObservableObject.objectWillChange`
+  方法描述符（Combine 未启用 library evolution）。
+- 新增真实行为 E2E `tests/ui/p273f.swift` + `tests/ui/run_p273f.sh`（接入 `tests/run_all.sh`，总数 78 → 79）：
+  断言 6 个样式的 `styleApplications` 与渲染文本（DateStyled/GaugeStyled/ProgressStyled/GroupStyled/DisclosureStyled/LabeledStyled）、
+  environmentObject、gesture 统计、transaction、accessibilityActions/traits、actionSheet、preference-value 渲染（ov5/bg3）、
+  rowSeparator/rowInsets/navigationTitle/foregroundStyle 等。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_modifiers_extra3.swift`（337 个未定义符号，**100.0%** 解析）；
+  客户端数 17 → 18，全部 100%。
+- 门禁：host 79/79、oracle 12/12、dual/dual3/layout/symleak 全 PASS；conformance 0/0（SwiftUI 100.0% 59,691/59,691，
+  SwiftUICore 100.0% 9,908/9,908，apple-only 0/0）；ABI 基线 15,644 符号。
+- `scan_mods.py` 剩余 25 个名称均为内部 `_` 修饰符（18 个）、通过 `styleBody` 实现且已有 `styleApplications` 统计的 6 个样式名
+  （`datePickerStyle` 等，扫描脚本按 case 标签统计）以及 2 个 iOS/遗留项（`keyboard`/`menu`）。

@@ -2,28 +2,29 @@
 // swiftinterface). Behaviour for the ones not already rendered is a no-op modifier node.
 extension View {
     public func accessibility(value: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(value: _textString(value)))}
-    public func accessibilityActions<Content>(category: AccessibilityActionCategory, @ViewBuilder _ content: () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityActions"))}
+    public func accessibilityActions<Content: View>(category: AccessibilityActionCategory, @ViewBuilder _ content: () -> Content) -> some View { let n = _renderAny(content()); return _ModifiedView(self, _Mod(name: "accessibilityActions", builder: { n })) }
     public func accessibilityActivationPoint(_ activationPoint: CGPoint, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(activationPoint: activationPoint))}
     public func accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(actionKind: "adjustable"))}
-    public func accessibilityChartDescriptor<R>(_ representable: R) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityChartDescriptor"))}
-    public func accessibilityChildren<V>(@ViewBuilder children: () -> V) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityChildren"))}
+    public func accessibilityChartDescriptor<R>(_ representable: R) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityChartDescriptor", args: ["type": "\(R.self)"]))}
+    public func accessibilityChartDescriptor<R: AXChartDescriptorRepresentable>(_ representable: R) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityChartDescriptor", args: ["type": "\(R.self)"]))}
+    public func accessibilityChildren<V: View>(@ViewBuilder children: () -> V) -> some View { let n = _renderAny(children()); return _ModifiedView(self, _Mod(name: "accessibilityChildren", builder: { n })) }
     public func accessibilityCustomContent(_ key: AccessibilityCustomContentKey, _ value: Text?, importance: AXCustomContentImportance = .default) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(customContent: key.key))}
     public func accessibilityDirectTouch(_ isDirectTouchArea: Bool = true, options: AccessibilityDirectTouchOptions = []) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(directTouch: isDirectTouchArea))}
     public func accessibilityDragPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(dragPoint: point))}
     public func accessibilityDropPoint(_ point: UnitPoint, description: Text, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(dropPoint: point))}
-    public func accessibilityFocused<Value>(_ binding: AccessibilityFocusState<Value>.Binding, equals value: Value) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityFocused"))}
+    public func accessibilityFocused<Value: Hashable>(_ binding: AccessibilityFocusState<Value>.Binding, equals value: Value) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityFocused", args: ["value": "\(value)"]))}
     public func accessibilityHeading(_ level: AccessibilityHeadingLevel) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(heading: level))}
-    public func accessibilityIgnoresInvertColors(_ active: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityIgnoresInvertColors"))}
+    public func accessibilityIgnoresInvertColors(_ active: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityIgnoresInvertColors", args: ["active": active ? "1" : "0"]))}
     public func accessibilityInputLabels(_ inputLabels: [Text], isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(inputLabels: inputLabels.map { String(describing: $0) }))}
-    public func accessibilityLabeledPair<ID>(role: AccessibilityLabeledPairRole, id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityLabeledPair"))}
-    public func accessibilityLinkedGroup<ID>(id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityLinkedGroup"))}
-    public func accessibilityQuickAction<Style, Content>(style: Style, @ViewBuilder content: () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityQuickAction"))}
+    public func accessibilityLabeledPair<ID: Hashable>(role: AccessibilityLabeledPairRole, id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityLabeledPair", args: ["role": "\(role)", "id": "\(id)"]))}
+    public func accessibilityLinkedGroup<ID: Hashable>(id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityLinkedGroup", args: ["id": "\(id)"]))}
+    public func accessibilityQuickAction<Style, Content: View>(style: Style, @ViewBuilder content: () -> Content) -> some View { let n = _renderAny(content()); return _ModifiedView(self, _Mod(name: "accessibilityQuickAction", builder: { n })) }
     public func accessibilityRemoveTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(removeTraits: traits))}
-    public func accessibilityRepresentation<V>(@ViewBuilder representation: () -> V) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityRepresentation"))}
+    public func accessibilityRepresentation<V: View>(@ViewBuilder representation: () -> V) -> some View { let n = _renderAny(representation()); return _ModifiedView(self, _Mod(name: "accessibilityRepresentation", builder: { n })) }
     public func accessibilityRespondsToUserInteraction(_ respondsToUserInteraction: Bool, isEnabled: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(responds: respondsToUserInteraction))}
-    public func accessibilityRotorEntry<ID>(id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityRotorEntry"))}
+    public func accessibilityRotorEntry<ID: Hashable>(id: ID, in namespace: Namespace.ID) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityRotorEntry", args: ["id": "\(id)"]))}
     public func accessibilityScrollAction(_ handler: @escaping (Edge) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(scrollAction: true))}
-    public func accessibilityShowsLargeContentViewer<V>(@ViewBuilder _ largeContentView: () -> V) -> some View {return _ModifiedView(self, _Mod(name: "accessibilityShowsLargeContentViewer"))}
+    public func accessibilityShowsLargeContentViewer<V: View>(@ViewBuilder _ largeContentView: () -> V) -> some View { let n = _renderAny(largeContentView()); return _ModifiedView(self, _Mod(name: "accessibilityShowsLargeContentViewer", builder: { n })) }
     public func accessibilitySortPriority(_ sortPriority: Double) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(sortPriority: sortPriority))}
     public func accessibilityTextContentType(_ value: AccessibilityTextContentType) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(textContentType: value))}
     public func accessibilityZoomAction(_ handler: @escaping (AccessibilityZoomGestureAction) -> Void) -> ModifiedContent<Self, AccessibilityAttachmentModifier> {return modifier(AccessibilityAttachmentModifier(zoomAction: true))}
@@ -48,7 +49,7 @@ extension View {
     public func contentTransition(_ transition: ContentTransition) -> some View {return _ModifiedView(self, _Mod(name: "contentTransition", args: ["transition": "\(transition)"]))}
     public func contrast(_ amount: Double) -> some View { var m = _Mod(name: "contrast", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func controlGroupStyle<S>(_ style: S) -> some View {
-        var m = _Mod(name: "controlGroupStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "controlGroupStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             guard let st = style as? any ControlGroupStyle else { return child }
             var content: [String] = []
@@ -60,26 +61,26 @@ extension View {
         return _ModifiedView(self, m)
     }
     public func datePickerStyle<S>(_ style: S) -> some View {
-        var m = _Mod(name: "datePickerStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "datePickerStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             guard let st = style as? any DatePickerStyle else { return child }
             return _renderAny(st.makeBody(configuration: DatePickerStyleConfiguration()))
         }
         return _ModifiedView(self, m)
     }
-    public func defaultAdaptableTabBarPlacement(_ defaultPlacement: AdaptableTabBarPlacement = .automatic) -> some View {return _ModifiedView(self, _Mod(name: "defaultAdaptableTabBarPlacement"))}
-    public func defaultHoverEffect(_ effect: HoverEffect?) -> some View {return _ModifiedView(self, _Mod(name: "defaultHoverEffect"))}
+    public func defaultAdaptableTabBarPlacement(_ defaultPlacement: AdaptableTabBarPlacement = .automatic) -> some View {return _ModifiedView(self, _Mod(name: "defaultAdaptableTabBarPlacement", args: ["placement": "\(defaultPlacement)"]))}
+    public func defaultHoverEffect(_ effect: HoverEffect?) -> some View {return _ModifiedView(self, _Mod(name: "defaultHoverEffect", args: ["effect": effect.map { "\($0)" } ?? "nil"]))}
     public func defaultScrollAnchor(_ anchor: UnitPoint?) -> some View {return _ModifiedView(self, _Mod(name: "defaultScrollAnchor"))}
-    public func defaultWheelPickerItemHeight(_ height: CGFloat) -> some View {return _ModifiedView(self, _Mod(name: "defaultWheelPickerItemHeight"))}
+    public func defaultWheelPickerItemHeight(_ height: CGFloat) -> some View {return _ModifiedView(self, _Mod(name: "defaultWheelPickerItemHeight", args: ["height": "\(height)"]))}
     public func defersSystemGestures(on edges: Edge.Set) -> some View {return _ModifiedView(self, _Mod(name: "defersSystemGestures"))}
     public func deleteDisabled(_ isDisabled: Bool) -> some View {return _ModifiedView(self, _Mod(name: "deleteDisabled", args: ["disabled": isDisabled ? "1" : "0"]))}
-    public func dialogIcon(_ icon: Image?) -> some View {return _ModifiedView(self, _Mod(name: "dialogIcon"))}
-    public func dialogSeverity(_ severity: DialogSeverity) -> some View {return _ModifiedView(self, _Mod(name: "dialogSeverity"))}
-    public func dialogSuppressionToggle(_ titleKey: LocalizedStringKey, isSuppressed: Binding<Bool>) -> some View {return _ModifiedView(self, _Mod(name: "dialogSuppressionToggle"))}
+    public func dialogIcon(_ icon: Image?) -> some View {return _ModifiedView(self, _Mod(name: "dialogIcon", args: ["hasIcon": icon == nil ? "0" : "1"]))}
+    public func dialogSeverity(_ severity: DialogSeverity) -> some View {return _ModifiedView(self, _Mod(name: "dialogSeverity", args: ["severity": "\(severity)"]))}
+    public func dialogSuppressionToggle(_ titleKey: LocalizedStringKey, isSuppressed: Binding<Bool>) -> some View {return _ModifiedView(self, _Mod(name: "dialogSuppressionToggle", args: ["title": titleKey.key, "suppressed": isSuppressed.wrappedValue ? "1" : "0"]))}
     public func digitalCrownAccessory<Content>(@ViewBuilder content: @escaping () -> Content) -> some View {return _ModifiedView(self, _Mod(name: "digitalCrownAccessory"))}
-    public func disableAutocorrection(_ disable: Bool?) -> some View {return _ModifiedView(self, _Mod(name: "disableAutocorrection"))}
+    public func disableAutocorrection(_ disable: Bool?) -> some View {return _ModifiedView(self, _Mod(name: "disableAutocorrection", args: ["disable": disable == nil ? "nil" : (disable! ? "1" : "0")]))}
     public func disclosureGroupStyle<S>(_ style: S) -> some View {
-        var m = _Mod(name: "disclosureGroupStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "disclosureGroupStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             guard let st = style as? any DisclosureGroupStyle else { return child }
             let lbl = _styleLabel(child)
@@ -91,7 +92,7 @@ extension View {
     public func dismissalConfirmationDialog<A>(_ titleKey: LocalizedStringKey, shouldPresent: Bool, @ViewBuilder actions: () -> A) -> some View {return _ModifiedView(self, _Mod(name: "dismissalConfirmationDialog"))}
     public func distortionEffect(_ shader: Shader, maxSampleOffset: CGSize, isEnabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "distortionEffect"))}
     public func edgesIgnoringSafeArea(_ edges: Edge.Set) -> some View { return _ModifiedView(self, _Mod(name: "edgesIgnoringSafeArea", args: ["edges": "\(edges.rawValue)"])) }
-    public func equatable() -> some View {return _ModifiedView(self, _Mod(name: "equatable"))}
+    public func equatable() -> some View {return _ModifiedView(self, _Mod(name: "equatable", args: ["eq": "1"]))}
     public func fileDialogBrowserOptions(_ options: FileDialogBrowserOptions) -> some View {return _ModifiedView(self, _Mod(name: "fileDialogBrowserOptions"))}
     public func fileDialogConfirmationLabel<S>(_ label: S) -> some View {return _ModifiedView(self, _Mod(name: "fileDialogConfirmationLabel"))}
     public func fileDialogConfirmationLabel(_ label: LocalizedStringKey) -> some View {return _ModifiedView(self, _Mod(name: "fileDialogConfirmationLabel", args: ["label": label.key]))}
@@ -110,7 +111,7 @@ extension View {
     public func fontDesign(_ design: Font.Design?) -> some View {return _ModifiedView(self, _Mod(name: "fontDesign"))}
     public func fontWidth(_ width: Font.Width?) -> some View {return _ModifiedView(self, _Mod(name: "fontWidth"))}
     public func gaugeStyle<S>(_ style: S) -> some View {
-        var m = _Mod(name: "gaugeStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "gaugeStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             guard let st = style as? any GaugeStyle else { return child }
             let cfg = GaugeStyleConfiguration(value: child.props["value"].flatMap { Double($0) } ?? 0, label: GaugeStyleConfiguration.Label(_styleLabel(child)))
@@ -136,7 +137,7 @@ extension View {
     public func interactiveDismissDisabled(_ isDisabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "interactiveDismissDisabled"))}
     public func invalidatableContent(_ invalidatable: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "invalidatableContent"))}
     public func labeledContentStyle<S>(_ style: S) -> some View {
-        var m = _Mod(name: "labeledContentStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "labeledContentStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             guard let st = style as? any LabeledContentStyle else { return child }
             let kids = _flatten(child.children)
@@ -208,9 +209,9 @@ extension View {
     public func presentedWindowToolbarStyle<S>(_ style: S) -> some View {return _ModifiedView(self, _Mod(name: "presentedWindowToolbarStyle"))}
     public func previewDevice(_ value: PreviewDevice?) -> some View {return _ModifiedView(self, _Mod(name: "previewDevice", args: ["device": value?.rawValue ?? ""]))}
     public func previewDisplayName(_ value: String?) -> some View {return _ModifiedView(self, _Mod(name: "previewDisplayName", args: ["name": value ?? ""]))}
-    public func previewInterfaceOrientation(_ value: InterfaceOrientation) -> some View {return _ModifiedView(self, _Mod(name: "previewInterfaceOrientation"))}
+    public func previewInterfaceOrientation(_ value: InterfaceOrientation) -> some View {return _ModifiedView(self, _Mod(name: "previewInterfaceOrientation", args: ["orientation": "\(value)"]))}
     public func projectionEffect(_ transform: ProjectionTransform) -> some View { var m = _Mod(name: "projectionEffect"); m.projection = transform; return _ModifiedView(self, m) }
-    public func renameAction(_ isFocused: FocusState<Bool>.Binding) -> some View {return _ModifiedView(self, _Mod(name: "renameAction"))}
+    public func renameAction(_ isFocused: FocusState<Bool>.Binding) -> some View {return _ModifiedView(self, _Mod(name: "renameAction", args: ["focused": isFocused.wrappedValue ? "1" : "0"]))}
     public func replaceDisabled(_ isDisabled: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "replaceDisabled", args: ["disabled": isDisabled ? "1" : "0"]))}
     public func rotation3DEffect(_ angle: Angle, axis: (x: CGFloat, y: CGFloat, z: CGFloat), anchor: UnitPoint = .center, anchorZ: CGFloat = 0, perspective: CGFloat = 1) -> some View { var m = _Mod(name: "rotation3DEffect"); m.rotation3DAngle = angle.degrees; m.rotation3DAxis = axis; m.rotationAnchor = anchor; return _ModifiedView(self, m) }
     public func rotationEffect(_ angle: Angle, anchor: UnitPoint = .center) -> some View { var m = _Mod(name: "rotationEffect"); m.rotationDegrees = angle.degrees; m.rotationAnchor = anchor; return _ModifiedView(self, m) }
@@ -254,7 +255,7 @@ extension View {
     public func textInputCompletion(_ completion: String) -> some View {return _ModifiedView(self, _Mod(name: "textInputCompletion"))}
     public func textInputSuggestions<S>(@ViewBuilder _ suggestions: () -> S) -> some View {return _ModifiedView(self, _Mod(name: "textInputSuggestions"))}
     public func textRenderer<T>(_ renderer: T) -> some View {return _ModifiedView(self, _Mod(name: "textRenderer"))}
-    public func textSelectionAffinity(_ affinity: TextSelectionAffinity) -> some View {return _ModifiedView(self, _Mod(name: "textSelectionAffinity"))}
+    public func textSelectionAffinity(_ affinity: TextSelectionAffinity) -> some View {return _ModifiedView(self, _Mod(name: "textSelectionAffinity", args: ["affinity": "\(affinity)"]))}
     public func toolbarBackgroundVisibility(_ visibility: Visibility, for bars: ToolbarPlacement...) -> some View {return _ModifiedView(self, _Mod(name: "toolbarBackgroundVisibility", args: ["visible": visibility == .hidden ? "0" : "1"]))}
     public func toolbarColorScheme(_ colorScheme: ColorScheme?, for bars: ToolbarPlacement...) -> some View {return _ModifiedView(self, _Mod(name: "toolbarColorScheme"))}
     public func toolbarItemHidden(_ hidden: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "toolbarItemHidden", args: ["hidden": hidden ? "1" : "0"]))}
@@ -262,10 +263,10 @@ extension View {
     public func toolbarTitleDisplayMode(_ mode: ToolbarTitleDisplayMode) -> some View {return _ModifiedView(self, _Mod(name: "toolbarTitleDisplayMode"))}
     public func toolbarTitleMenu<C: View>(@ViewBuilder content: () -> C) -> some View { let n = _renderAny(content()); return _ModifiedView(self, _Mod(name: "toolbarTitleMenu", builder: { n })) }
     public func toolbarVisibility(_ visibility: Visibility, for bars: ToolbarPlacement...) -> some View {return _ModifiedView(self, _Mod(name: "toolbarVisibility"))}
-    public func touchBarCustomizationLabel(_ label: Text) -> some View {return _ModifiedView(self, _Mod(name: "touchBarCustomizationLabel"))}
-    public func touchBarItemPresence(_ presence: TouchBarItemPresence) -> some View {return _ModifiedView(self, _Mod(name: "touchBarItemPresence"))}
-    public func touchBarItemPrincipal(_ principal: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "touchBarItemPrincipal"))}
-    public func transaction(_ transform: @escaping (inout Transaction) -> Void) -> some View {return _ModifiedView(self, _Mod(name: "transaction"))}
+    public func touchBarCustomizationLabel(_ label: Text) -> some View {return _ModifiedView(self, _Mod(name: "touchBarCustomizationLabel", args: ["label": _textString(label)]))}
+    public func touchBarItemPresence(_ presence: TouchBarItemPresence) -> some View {return _ModifiedView(self, _Mod(name: "touchBarItemPresence", args: ["presence": "\(presence)"]))}
+    public func touchBarItemPrincipal(_ principal: Bool = true) -> some View {return _ModifiedView(self, _Mod(name: "touchBarItemPrincipal", args: ["principal": principal ? "1" : "0"]))}
+    public func transaction(_ transform: @escaping (inout Transaction) -> Void) -> some View { var m = _Mod(name: "transaction"); m.transactionClosure = transform; return _ModifiedView(self, m) }
     public func transformEffect(_ transform: CGAffineTransform) -> some View { var m = _Mod(name: "transformEffect"); m.affineTransform = transform; return _ModifiedView(self, m) }
     public func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { var m = _Mod(name: "transformEnvironment"); m.transformEnvClosure = { env in transform(&env[keyPath: keyPath]) }; return _ModifiedView(self, m) }
     public func typeSelectEquivalent(_ text: Text?) -> some View {return _ModifiedView(self, _Mod(name: "typeSelectEquivalent"))}

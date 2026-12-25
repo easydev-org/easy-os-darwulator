@@ -13,7 +13,7 @@ printf '%s\n' "$out"
 want="$(cat <<'EXP'
 matched=geo=["a", "a", "b"] src=["a"]
 sensory=["SensoryFeedback(rawValue: 0)", "SensoryFeedback(rawValue: 1)", "SensoryFeedback(rawValue: 3)"]
-list=mods=9 rowBg=1 scbg=1 yellow=true
+list=mods=10 rowBg=1 scbg=1 yellow=true
 grid=["gridColumnAlignment:leading", "gridCellColumns:2", "gridCellAnchor", "gridCellUnsizedAxes"]
 misc2=preview=4 win=4 nav=3 focus=3 geom=["CGSize"] hover=2 cmd=3
 misc2=scroll=4 events=75 effects=2

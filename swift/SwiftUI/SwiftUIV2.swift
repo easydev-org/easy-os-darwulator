@@ -303,7 +303,7 @@ public struct SpatialTapGesture: Gesture {
 // ---- More View modifiers -------------------------------------------------
 
 extension View {
-    public func gesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View {
+    private func _rawGestureView<T: Gesture>(_ gesture: T) -> some View {
         var node = _VNode(kind: "Empty")
         node = gesture._makeGestureNode(changed: true, onChanged: { _ in }, onEnded: { _ in })
         if let mod = node.mod {
@@ -311,17 +311,24 @@ extension View {
         }
         return AnyView(self)
     }
+    public func gesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View {
+        return AnyView(_ModifiedView(_rawGestureView(gesture), _Mod(name: "gesture", args: ["inner": "gesture"])))
+    }
     @_disfavoredOverload public func gesture<T>(_ gesture: T) -> some View {
         if let g = gesture as? any _SwiftUIViewNode {
             let n = g._makeNode()
             if let mod = n.mod {
-                return AnyView(_DragWrapper(content: self, mod: mod))
+                return AnyView(_ModifiedView(_DragWrapper(content: self, mod: mod), _Mod(name: "gesture", args: ["inner": mod.name])))
             }
         }
         return AnyView(self)
     }
-    public func highPriorityGesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View { return self.gesture(gesture, including: mask) }
-    public func simultaneousGesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View { return self.gesture(gesture, including: mask) }
+    public func highPriorityGesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View {
+        return _ModifiedView(_rawGestureView(gesture), _Mod(name: "highPriorityGesture", args: ["inner": "gesture"]))
+    }
+    public func simultaneousGesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View {
+        return _ModifiedView(_rawGestureView(gesture), _Mod(name: "simultaneousGesture", args: ["inner": "gesture"]))
+    }
     public func highPriorityGesture<T>(_ gesture: T) -> some View { return self.gesture(gesture) }
     public func simultaneousGesture<T>(_ gesture: T) -> some View { return self.gesture(gesture) }
     public func onHover(perform action: @escaping (Bool) -> Void) -> some View {

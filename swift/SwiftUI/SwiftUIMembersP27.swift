@@ -286,8 +286,8 @@ extension SearchSuggestionsPlacement {
         public static let menu = Set(rawValue: 1 << 1)
     }
 }
-extension View {
-    public func equatable() -> EquatableView<Self> where Self: Equatable { return EquatableView(content: self) }
+extension View where Self: Equatable {
+    public func equatable() -> EquatableView<Self> { return EquatableView(content: self) }
 }
 extension Section where Parent: View, Content: View, Footer: View {
     public func collapsible(_ collapsible: Bool) -> some View { return self }

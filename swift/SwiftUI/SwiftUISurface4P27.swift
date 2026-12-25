@@ -2261,3 +2261,90 @@ extension Text {
     public func speechSpellsOutCharacters(_ value: Bool = true) -> Text { return self }
     public func typesettingLanguage(_ language: Locale.Language, isEnabled: Bool = true) -> Text { return self }
 }
+
+// ---- P27.3z+26: Apple ABI helper modifiers/trait keys for styles & prefs ----
+
+@frozen public struct _TransactionModifier: ViewModifier {
+    public var transform: (inout Transaction) -> Void
+    @inlinable public init(transform: @escaping (inout Transaction) -> Void) { self.transform = transform }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _TransactionModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "transaction"])
+        var m = _Mod(name: "transaction"); m.transactionClosure = transform
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct _AnchorWritingModifier<AnchorValue, Key: PreferenceKey>: ViewModifier {
+    public var anchor: Anchor<AnchorValue>.Source
+    public var transform: (Anchor<AnchorValue>) -> Key.Value
+    @inlinable public init(anchor: Anchor<AnchorValue>.Source, transform: @escaping (Anchor<AnchorValue>) -> Key.Value) {
+        self.anchor = anchor; self.transform = transform
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _AnchorWritingModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "anchorPreference"])
+        node.mod = _Mod(name: "anchorPreference", args: ["key": "\(Key.self)"]); node.add(content()); return node
+    }
+}
+
+@frozen public struct _OverlayPreferenceModifier<Key: PreferenceKey, Overlay: View>: ViewModifier {
+    public var transform: (Key.Value) -> Overlay
+    public var alignment: Alignment
+    @inlinable public init(alignment: Alignment, @ViewBuilder transform: @escaping (Key.Value) -> Overlay) {
+        self.transform = transform; self.alignment = alignment
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _OverlayPreferenceModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "overlayPreferenceValue"])
+        var m = _Mod(name: "overlayPreferenceValue", args: ["key": "\(Key.self)"])
+        m.prefKey = "\(Key.self)"; m.prefDefault = Key.defaultValue
+        m.prefTransform = { acc, v in acc = _renderAny(transform(v as! Key.Value)) }
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct _BackgroundPreferenceModifier<Key: PreferenceKey, Overlay: View>: ViewModifier {
+    public var transform: (Key.Value) -> Overlay
+    public var alignment: Alignment
+    @inlinable public init(alignment: Alignment, @ViewBuilder transform: @escaping (Key.Value) -> Overlay) {
+        self.transform = transform; self.alignment = alignment
+    }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _BackgroundPreferenceModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "backgroundPreferenceValue"])
+        var m = _Mod(name: "backgroundPreferenceValue", args: ["key": "\(Key.self)"])
+        m.prefKey = "\(Key.self)"; m.prefDefault = Key.defaultValue
+        m.prefTransform = { acc, v in acc = _renderAny(transform(v as! Key.Value)) }
+        node.mod = m; node.add(content()); return node
+    }
+}
+
+@frozen public struct _AccessibilityIgnoresInvertColorsViewModifier: ViewModifier {
+    public var active: Bool
+    @inlinable public init(active: Bool) { self.active = active }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _AccessibilityIgnoresInvertColorsViewModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "accessibilityIgnoresInvertColors"])
+        node.mod = _Mod(name: "accessibilityIgnoresInvertColors", args: ["active": active ? "1" : "0"])
+        node.add(content()); return node
+    }
+}
+
+public struct TouchBarItemPresenceTraitKey: _ViewTraitKey { public static var defaultValue: Any? { return nil } }
+public struct TouchBarItemPrincipalTraitKey: _ViewTraitKey { public static var defaultValue: Bool { return false } }

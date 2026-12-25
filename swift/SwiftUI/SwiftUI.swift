@@ -248,6 +248,16 @@ public struct _Mod {
     public var sensoryClosure: (() -> Void)? = nil
     public var scrollGeometryClosure: ((CGSize) -> Void)? = nil
     public var commandAction: (() -> Void)? = nil
+    // P27.3z+26: styles / environment objects / gesture / transaction / preference values
+    public var envObject: AnyObject? = nil
+    public var gestureNode: _VNode? = nil
+    public var gestureKind: String = ""
+    public var transactionClosure: ((inout Transaction) -> Void)? = nil
+    public var prefTransform: ((inout Any, Any) -> Void)? = nil
+    public var prefTransformValue: Any? = nil
+    public var a11yActions: [String] = []
+    public var actionSheetTitle: String = ""
+    public var styleName: String = ""
 }
 
 // A concrete render node produced from a View.
@@ -1002,6 +1012,7 @@ public struct AnyTransition {
 var _dwStateCaptureActive: Bool = false
 var _dwStateCaptureIndex: Int = 0
 var _dwStateStore: [Int: Any] = [:]
+var _dwEnvObjects: [ObjectIdentifier: AnyObject] = [:]
 
 @propertyWrapper
 public struct State<Value> {
@@ -1424,10 +1435,16 @@ extension View {
         return modifier(_PreferenceReadingModifier<K>(action: action))
     }
     public func backgroundPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View {
-        return self
+        var m = _Mod(name: "backgroundPreferenceValue", args: ["key": "\(K.self)", "align": "center/center"])
+        m.prefKey = "\(K.self)"; m.prefDefault = K.defaultValue
+        m.prefTransform = { acc, v in acc = _renderAny(transform(v as! K.Value)) }
+        return _ModifiedView(self, m)
     }
     public func overlayPreferenceValue<K: PreferenceKey, V: View>(_ key: K.Type = K.self, @ViewBuilder _ transform: @escaping (K.Value) -> V) -> some View {
-        return self
+        var m = _Mod(name: "overlayPreferenceValue", args: ["key": "\(K.self)", "align": "center/center"])
+        m.prefKey = "\(K.self)"; m.prefDefault = K.defaultValue
+        m.prefTransform = { acc, v in acc = _renderAny(transform(v as! K.Value)) }
+        return _ModifiedView(self, m)
     }
 }
 
@@ -2093,7 +2110,7 @@ extension Shape {
 
 // MARK: - Primitive views (leaf nodes)
 
-@frozen public struct Text: View, _SwiftUIViewNode {
+@frozen public struct Text: View, Equatable, _SwiftUIViewNode {
     // Apple ABI: @frozen 32 bytes = Storage (enum, 24 bytes) + [Modifier] (8 bytes).
     @frozen public enum Storage {
         case verbatim(String)
@@ -3970,7 +3987,7 @@ extension View {
     }
     public func accentColor(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
     public func tint(_ c: Color?) -> some View { return _ModifiedView(self, _Mod(name: "accent", args: ["hex": c?.hexString ?? "nil"], color: c)) }
-    public func environmentObject<T: ObservableObject>(_ object: T) -> some View { return self }
+    public func environmentObject<T: ObservableObject>(_ object: T) -> some View { var m = _Mod(name: "environmentObject", args: ["type": "\(T.self)"]); m.envObject = object; return _ModifiedView(self, m) }
     public func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View {
         return _ModifiedView(self, _Mod(name: "onTap", args: ["count": "\(count)"], action: action))
     }
@@ -4365,6 +4382,16 @@ public struct _RenderStats {
     public var focusValues: [String] = []
     public var listRowBackgrounds = 0
     public var scrollContentBackgrounds = 0
+    public var envObjects: [String] = []
+    public var gestureModifiers: [String] = []
+    public var transactions: [String] = []
+    public var prefValuesRendered: [String] = []
+    public var a11yActionCount = 0
+    public var actionSheets: [String] = []
+    public var styleApplications: [String] = []
+    public var navTitles: [String] = []
+    public var rowSeparators: [String] = []
+    public var foregroundStyles: [String] = []
 }
 
 struct _Env {
@@ -4399,6 +4426,7 @@ struct _Env {
     var labelsHidden: Bool = false
     var accent: Color? = nil
     var hideListBackground: Bool = false
+    var environmentObjects: [ObjectIdentifier: AnyObject] = [:]
 }
 
 func _swDouble(_ s: String, _ def: Double = 0) -> Double {
@@ -4986,7 +5014,7 @@ public final class _SwiftUIRenderer {
                 return _measure(kc(child), proposed: proposed, env: env)
             }
             return _measure(child, proposed: proposed, env: env)
-        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "navTitle", "zIndex", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "underline", "layoutPriority", "rowInsets", "rowSeparator", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
+        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "zIndex", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "underline", "layoutPriority", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
             return _measure(child, proposed: proposed, env: cenv)
         case "aspectRatio":
             let aspect: CGFloat? = m.args["r"] == "nil" ? nil : CGFloat(_swDouble(m.args["r"] ?? "nil"))
@@ -5041,7 +5069,20 @@ public final class _SwiftUIRenderer {
             return _measure(child, proposed: proposed, env: cenv3)
         case "symbolEffectsRemoved":
             return _measure(child, proposed: proposed, env: env)
-        case "alignmentGuide", "tag", "id", "dropDestination",
+        case "environmentObject", "gesture", "highPriorityGesture", "simultaneousGesture", "transaction",
+             "accessibilityActions", "accessibilityAddTraits", "accessibilityChartDescriptor",
+             "accessibilityChildren", "accessibilityFocused", "accessibilityIgnoresInvertColors",
+             "accessibilityLabeledPair", "accessibilityLinkedGroup", "accessibilityQuickAction",
+             "accessibilityRepresentation", "accessibilityRotor", "accessibilityRotorEntry",
+             "accessibilityShowsLargeContentViewer", "actionSheet", "dismissalConfirmationDialog",
+             "overlayPreferenceValue", "backgroundPreferenceValue", "transformAnchorPreference",
+             "foregroundStyle", "navTitle", "rowSeparator", "rowInsets", "equatable", "inset",
+             "defaultAdaptableTabBarPlacement", "defaultHoverEffect", "defaultWheelPickerItemHeight",
+             "dialogIcon", "dialogSeverity", "dialogSuppressionToggle", "disableAutocorrection",
+             "indexViewStyle", "previewInterfaceOrientation", "renameAction", "textSelectionAffinity",
+             "touchBar", "touchBarCustomizationLabel", "touchBarItemPresence", "touchBarItemPrincipal":
+            return _measure(child, proposed: proposed, env: env)
+        case "containerShape", "alignmentGuide", "tag", "id", "draggable", "dropDestination",
              "anchorPreference",
              "unredacted",
              "onChange", "onDisappear", "scrollTransition", "accent", "layoutValue",
@@ -5987,6 +6028,7 @@ public final class _SwiftUIRenderer {
         guard let m = n.mod, let child = n.children.first else { return }
         if let sb = m.styleBody {
             stats.styleModifiers.append(m.name + (m.args["style"] != nil ? ":" + (m.args["style"] ?? "") : ""))
+            stats.styleApplications.append(m.name + ":" + m.styleName)
             let styled = sb(child)
             n.childRects = [rect]
             _draw(styled, rect: rect, env: env, ctx: ctx)
@@ -6582,6 +6624,133 @@ public final class _SwiftUIRenderer {
             }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "environmentObject":
+            stats.envObjects.append(m.args["type"] ?? "object")
+            var cenv = env
+            if let o = m.envObject { cenv.environmentObjects[ObjectIdentifier(type(of: o))] = o; _dwEnvObjects[ObjectIdentifier(type(of: o))] = o }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "gesture", "highPriorityGesture", "simultaneousGesture":
+            stats.gestureModifiers.append(m.name + (m.args["name"] != nil ? ":\(m.args["name"]!)" : ""))
+            if m.args["enabled"] == "0" {
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                return
+            }
+            if let g = m.gestureNode { _ = g }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "transaction":
+            var t = Transaction()
+            m.transactionClosure?(&t)
+            stats.transactions.append("txn")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "accessibilityActions":
+            stats.a11yActionCount += 1
+            stats.accessibilityActions.append(m.args["category"] ?? "actions")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let b = m.builder { _draw(b(), rect: rect, env: env, ctx: ctx) }
+            return
+        case "accessibilityAddTraits", "accessibilityChartDescriptor", "accessibilityChildren",
+             "accessibilityFocused", "accessibilityIgnoresInvertColors", "accessibilityLabeledPair",
+             "accessibilityLinkedGroup", "accessibilityQuickAction", "accessibilityRepresentation",
+             "accessibilityRotor", "accessibilityRotorEntry", "accessibilityShowsLargeContentViewer":
+            stats.accessibilityTraits.append(m.name + (m.args["traits"] != nil ? ":\(m.args["traits"]!)" : (m.args["value"] != nil ? ":\(m.args["value"]!)" : (m.args["active"] != nil ? ":\(m.args["active"]!)" : ""))))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let b = m.builder { _draw(b(), rect: rect, env: env, ctx: ctx) }
+            return
+        case "actionSheet":
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let pres = m.isPresented, pres() {
+                let title = m.actionSheetTitle.isEmpty ? (m.args["title"] ?? "ActionSheet") : m.actionSheetTitle
+                stats.actionSheets.append(title)
+                stats.alerts.append(title)
+                let ar = CGRect(x: rect.midX - 120, y: rect.midY - 60, width: 240, height: 120)
+                ctx.saveGState()
+                ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 0.25))
+                ctx.fill(rect)
+                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                ctx.fillRoundedRect(ar, cornerRadius: 10)
+                ctx.restoreGState()
+                ctx.drawText(title, at: CGPoint(x: ar.minX + 12, y: ar.minY + 10), fontSize: 14, color: CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+            }
+            return
+        case "dismissalConfirmationDialog":
+            stats.presentationModifiers.append("dismissalConfirmationDialog")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "overlayPreferenceValue", "backgroundPreferenceValue":
+            let key = m.prefKey ?? m.args["key"] ?? ""
+            let v = n.resolvedPrefs[key] ?? m.prefDefault ?? 0
+            stats.prefValuesRendered.append(m.name + ":\(key)=\(v)")
+            n.childRects = [rect]
+            if m.name == "backgroundPreferenceValue" { _draw(child, rect: rect, env: env, ctx: ctx) }
+            if let tr = m.prefTransform {
+                var acc: Any = v
+                tr(&acc, v)
+                if let nv = acc as? _VNode { _draw(nv, rect: rect, env: env, ctx: ctx) }
+            }
+            if m.name == "overlayPreferenceValue" { _draw(child, rect: rect, env: env, ctx: ctx) }
+            return
+        case "transformAnchorPreference":
+            stats.prefValuesRendered.append("transformAnchorPreference:\(m.args["key"] ?? "")")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "foregroundStyle":
+            var cenv = env
+            if let c = m.color { cenv.foreground = c; stats.foregroundStyles.append(c.hexString) }
+            else { stats.foregroundStyles.append("style") }
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            return
+        case "navTitle":
+            let title = m.args["title"] ?? ""
+            stats.navTitles.append(title)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "rowSeparator":
+            let vis = m.args["visible"] ?? "1"
+            stats.rowSeparators.append(vis)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if vis == "1" {
+                ctx.saveGState()
+                ctx.setFillColor(CGColor(red: 0.85, green: 0.85, blue: 0.85, alpha: 1))
+                ctx.fill(CGRect(x: rect.minX, y: rect.maxY - 1, width: rect.width, height: 1))
+                ctx.restoreGState()
+            }
+            return
+        case "rowInsets":
+            let t = CGFloat(_swDouble(m.args["insets"] ?? "0"))
+            let cr = CGRect(x: rect.minX, y: rect.minY + t, width: rect.width, height: max(0, rect.height - t))
+            stats.listModifiers.append("rowInsets:\(t)")
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "equatable", "inset":
+            stats.effectModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "defaultAdaptableTabBarPlacement", "defaultHoverEffect", "defaultWheelPickerItemHeight",
+             "dialogIcon", "dialogSeverity", "dialogSuppressionToggle", "disableAutocorrection",
+             "indexViewStyle", "previewInterfaceOrientation", "renameAction", "textSelectionAffinity",
+             "touchBar", "touchBarCustomizationLabel", "touchBarItemPresence", "touchBarItemPrincipal":
+            stats.eventModifiers.append(m.name + (m.args["placement"] != nil ? ":\(m.args["placement"]!)" : (m.args["severity"] != nil ? ":\(m.args["severity"]!)" : (m.args["orientation"] != nil ? ":\(m.args["orientation"]!)" : (m.args["affinity"] != nil ? ":\(m.args["affinity"]!)" : (m.args["disable"] != nil ? ":\(m.args["disable"]!)" : ""))))))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let b = m.builder { _draw(b(), rect: rect, env: env, ctx: ctx) }
             return
         case "background.color":
             let col = m.color?._cg ?? CGColor(red: 0, green: 0, blue: 0, alpha: 1)
