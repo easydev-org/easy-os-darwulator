@@ -3871,3 +3871,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 87.5%（14,317/16,367，apple-only 2,050，ours-only 2,003，drifts 112，
   `baseline-drifts=1729 new=0 fixed=1359`）**；TOTAL coverage 90.9%；host 82/82；
   ABI 基线 43,671 符号；全部门禁 PASS。
+
+## P27.7v — AttributedString 字符/标量视图集合成员（Foundation 87.7%）
+
+- `FoundationSurfaceP28.swift`：为 `AttributedString.CharacterView` / `AttributedString.UnicodeScalarView`
+  补回 Apple 的 RandomAccessCollection 默认成员（`allSatisfy`/`compactMap`/`contains`/`count`/`drop*`/
+  `enumerated`/`filter`/`first`/`firstIndex`/`flatMap`/`forEach`/`indices`/`indices(of:)`/`indices(where:)`/
+  `last`/`lazy`/`map`/`makeIterator`/`prefix*`/`randomElement`/`reduce`/`removingSubranges`/`reversed`/
+  `shuffle`/`sorted`/`split`/`suffix*`/`trimmingPrefix` 等共约 180 项），仅跳过与 `FoundationCollectionsP28`
+  显式一致性声明重合的 `Element`/`Index`/`startIndex`/`endIndex`/`index`/`subscript` 及合成比较/编码成员。
+- `conformance.py`：扩展 `AttributedString` 命名空间归一化到 `CharacterView`/`UnicodeScalarView`
+  （`EnumeratedSequence<…>`/`LazySequence<…>`/`IndexingIterator<…>`/`ReversedCollection<…>`、
+  `[AttributedString.SubSequence]`、`RangeSet<AttributedString.Index>`）。
+- Conformance：**Foundation 87.7%（14,347/16,367，apple-only 2,020，ours-only 2,003，drifts 112，
+  `baseline-drifts=1729 new=0 fixed=1359`）**；TOTAL coverage 90.9%；host 82/82；
+  ABI 基线 43,723 符号；全部门禁 PASS。

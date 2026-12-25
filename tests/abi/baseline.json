@@ -204666,6 +204666,76 @@
     "CharacterView"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV10allSatisfyyS2bSJKXEKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10compactMapySayxGxSgSJKXEKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: (AttributedString.CharacterView.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "compactMap(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10enumerateds18EnumeratedSequenceVyAEGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerated() -> EnumeratedSequence<AttributedString.CharacterView>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "enumerated()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10firstIndex2ofAC0G0VSgSJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(of element: AttributedString.CharacterView.Element) -> AttributedString.CharacterView.Index?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "firstIndex(of:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10firstIndex5whereAC0G0VSgSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(where predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView.Index?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "firstIndex(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10removeLastSJyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeLast() -> AttributedString.CharacterView.Element",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeLast()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10removeLastyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeLast(_ k: Int)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeLast(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV10startIndexAC0G0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -204676,6 +204746,196 @@
     "startIndex"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV10trimPrefix5whileySbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func trimPrefix(while predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "trimPrefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV11removeFirstSJyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeFirst() -> AttributedString.CharacterView.Element",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeFirst()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV11removeFirstyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeFirst(_ k: Int)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeFirst(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV12makeIterators08IndexingG0VyAEGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> IndexingIterator<AttributedString.CharacterView>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "makeIterator()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV13elementsEqual_2bySbx_SbSJ_7ElementQztKXEtKSTRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (AttributedString.CharacterView.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "elementsEqual(_:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV13randomElement5usingSJSgxz_tSGRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement<T>(using generator: inout T) -> AttributedString.CharacterView.Element? where T : RandomNumberGenerator",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "randomElement(using:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV13randomElementSJSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement() -> AttributedString.CharacterView.Element?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "randomElement()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV14trimmingPrefix5whiles5SliceVyAEGSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix(while predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "trimmingPrefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV15removeSubrangesyys8RangeSetVyAC5IndexVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeSubranges(_ subranges: RangeSet<AttributedString.CharacterView.Index>)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeSubranges(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV15replaceSubrange_4withySnyAC5IndexVG_Sl_pSJ7ElementSlRts_XPtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func replaceSubrange(_ subrange: Range<AttributedString.CharacterView.Index>, with newElements: any Collection<Character>)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "replaceSubrange(_:with:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV15reserveCapacityyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func reserveCapacity(_ n: Int)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "reserveCapacity(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV17removingSubrangesys18DiscontiguousSliceVyAEGs8RangeSetVyAC5IndexVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removingSubranges(_ subranges: RangeSet<AttributedString.CharacterView.Index>) -> DiscontiguousSlice<AttributedString.CharacterView>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removingSubranges(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV19underestimatedCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underestimatedCount: Int { get }",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "underestimatedCount"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV32withContiguousStorageIfAvailableyxSgxSRySJGKXEKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<AttributedString.CharacterView.Element>) throws -> R) rethrows -> R?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "withContiguousStorageIfAvailable(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV3mapySayxGxSJq_YKXEq_YKs5ErrorR_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (AttributedString.CharacterView.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "map(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV4drop5whiles5SliceVyAEGSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drop(while predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "drop(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV4last5whereSJSgSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func last(where predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView.Element?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "last(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV4lastSJSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var last: AttributedString.CharacterView.Element? { get }",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "last"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV4lazys12LazySequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lazy: LazySequence<AttributedString.CharacterView> { get }",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "lazy"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV5Indexa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -204684,6 +204944,46 @@
     "AttributedString",
     "CharacterView",
     "Index"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV5count5whereSiSbSJxYKXE_txYKs5ErrorRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count<E>(where predicate: (AttributedString.CharacterView.Element) throws(E) -> Bool) throws(E) -> Int where E : Error",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "count(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV5countSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var count: Int { get }",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "count"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV5first5whereSJSgSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView.Element?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "first(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV5firstSJSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var first: AttributedString.CharacterView.Element? { get }",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "first"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV5index5afterAC5IndexVAI_tF": {
@@ -204706,6 +205006,176 @@
     "index(before:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV5split9maxSplits25omittingEmptySubsequences14whereSeparatorSays5SliceVyAEGGSi_S2bSJKXEtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> [AttributedString.CharacterView.SubSequence]",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV5split9separator9maxSplits25omittingEmptySubsequencesSays5SliceVyAEGGSJ_SiSbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(separator: AttributedString.CharacterView.Element, maxSplits: Int, omittingEmptySubsequences: Bool) -> [AttributedString.CharacterView.SubSequence]",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "split(separator:maxSplits:omittingEmptySubsequences:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6appendyySJF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func append(_ newElement: AttributedString.CharacterView.Element)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "append(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6filteryAESbSJKXEKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "filter(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6insert_2atySJ_AC5IndexVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func insert(_ newElement: AttributedString.CharacterView.Element, at i: AttributedString.CharacterView.Index)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "insert(_:at:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6prefix4upTos5SliceVyAEGAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(upTo end: AttributedString.CharacterView.Index) -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "prefix(upTo:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6prefix5whiles5SliceVyAEGSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "prefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6prefix7throughs5SliceVyAEGAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(through position: AttributedString.CharacterView.Index) -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "prefix(through:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6prefixys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ maxLength: Int) -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "prefix(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6reduce4into_xx_yxz_SJtKXEtKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, AttributedString.CharacterView.Element) throws -> ()) rethrows -> Result",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6reduceyxx_xx_SJtKXEtKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, AttributedString.CharacterView.Element) throws -> Result) rethrows -> Result",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6remove2atSJAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func remove(at position: AttributedString.CharacterView.Index) -> AttributedString.CharacterView.Element",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "remove(at:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6sorted2bySaySJGSbSJ_SJtKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted(by areInIncreasingOrder: (AttributedString.CharacterView.Element, AttributedString.CharacterView.Element) throws -> Bool) rethrows -> [AttributedString.CharacterView.Element]",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "sorted(by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6sortedSaySJGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted() -> [AttributedString.CharacterView.Element]",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "sorted()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6starts4with2bySbx_SbSJ_7ElementQztKXEtKSTRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (AttributedString.CharacterView.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "starts(with:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6suffix4froms5SliceVyAEGAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(from start: AttributedString.CharacterView.Index) -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "suffix(from:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6suffixys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(_ maxLength: Int) -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "suffix(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV7Elementa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -204716,6 +205186,116 @@
     "Element"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV7flatMapySay7ElementQzGxSJKXEKSTRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<SegmentOfResult>(_ transform: (AttributedString.CharacterView.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "flatMap(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV7forEachyyySJKXEKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func forEach(_ body: (AttributedString.CharacterView.Element) throws -> Void) rethrows",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "forEach(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV7indices2ofs8RangeSetVyAC5IndexVGSJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(of element: AttributedString.CharacterView.Element) -> RangeSet<AttributedString.CharacterView.Index>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "indices(of:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV7indices5wheres8RangeSetVyAC5IndexVGSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(where predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> RangeSet<AttributedString.CharacterView.Index>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "indices(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV7indicesSIyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var indices: DefaultIndices<AttributedString.CharacterView> { get }",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "indices"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV7isEmptySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "isEmpty"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV7popLastSJSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func popLast() -> AttributedString.CharacterView.Element?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "popLast()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8contains5whereS2bSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "contains(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8containsySbSJF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ element: AttributedString.CharacterView.Element) -> Bool",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "contains(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8distance4from2toSiAC5IndexV_AJtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func distance(from start: AttributedString.Index, to end: AttributedString.Index) -> Int",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "distance(from:to:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8dropLastys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropLast(_ k: Int) -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "dropLast(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV8endIndexAC0G0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -204724,6 +205304,136 @@
     "AttributedString",
     "CharacterView",
     "endIndex"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8reverseds18ReversedCollectionVyAEGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reversed() -> ReversedCollection<AttributedString.CharacterView>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "reversed()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8shuffled5usingSaySJGxz_tSGRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled<T>(using generator: inout T) -> [AttributedString.CharacterView.Element] where T : RandomNumberGenerator",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "shuffled(using:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8shuffledSaySJGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled() -> [AttributedString.CharacterView.Element]",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "shuffled()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9dropFirstys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ k: Int) -> AttributedString.CharacterView.SubSequence",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9formIndex5afteryAC0G0Vz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(after i: inout AttributedString.CharacterView.Index)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "formIndex(after:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9formIndex6beforeyAC0G0Vz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(before i: inout AttributedString.CharacterView.Index)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "formIndex(before:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9formIndex_8offsetBy07limitedI0SbAC0G0Vz_SiAJtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout AttributedString.CharacterView.Index, offsetBy distance: Int, limitedBy limit: AttributedString.CharacterView.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "formIndex(_:offsetBy:limitedBy:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9formIndex_8offsetByyAC0G0Vz_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout AttributedString.CharacterView.Index, offsetBy distance: Int)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "formIndex(_:offsetBy:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9lastIndex2ofAC0G0VSgSJ_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(of element: AttributedString.CharacterView.Element) -> AttributedString.CharacterView.Index?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "lastIndex(of:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9lastIndex5whereAC0G0VSgSbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(where predicate: (AttributedString.CharacterView.Element) throws -> Bool) rethrows -> AttributedString.CharacterView.Index?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "lastIndex(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9removeAll15keepingCapacityySb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeAll(keepingCapacity keepCapacity: Bool)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeAll(keepingCapacity:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9removeAll5whereySbSJKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeAll(where shouldBeRemoved: (AttributedString.CharacterView.Element) throws -> Bool) rethrows",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeAll(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9repeating5countAESJ_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(repeating repeatedValue: AttributedString.CharacterView.Element, count: Int)",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "init(repeating:count:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewVySJAC5IndexVcip": {
@@ -204997,6 +205707,76 @@
     "UnicodeScalarView"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10allSatisfyyS2bs0D0O0E0VKXEKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10compactMapySayxGxSgs0D0O0E0VKXEKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: (AttributedString.UnicodeScalarView.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "compactMap(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10enumerateds18EnumeratedSequenceVyAEGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerated() -> EnumeratedSequence<AttributedString.UnicodeScalarView>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "enumerated()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10firstIndex2ofAC0H0VSgs0D0O0E0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(of element: AttributedString.UnicodeScalarView.Element) -> AttributedString.UnicodeScalarView.Index?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "firstIndex(of:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10firstIndex5whereAC0H0VSgSbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstIndex(where predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView.Index?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "firstIndex(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10removeLasts0D0O0E0VyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeLast() -> AttributedString.UnicodeScalarView.Element",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeLast()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10removeLastyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeLast(_ k: Int)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeLast(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV10startIndexAC0H0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -205007,6 +205787,196 @@
     "startIndex"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10trimPrefix5whileySbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func trimPrefix(while predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "trimPrefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV11removeFirsts0D0O0E0VyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeFirst() -> AttributedString.UnicodeScalarView.Element",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeFirst()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV11removeFirstyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeFirst(_ k: Int)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeFirst(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV12makeIterators08IndexingH0VyAEGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> IndexingIterator<AttributedString.UnicodeScalarView>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "makeIterator()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV13elementsEqual_2bySbx_Sbs0D0O0E0V_7ElementQztKXEtKSTRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (AttributedString.UnicodeScalarView.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "elementsEqual(_:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV13randomElement5usings0D0O0E0VSgxz_tSGRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement<T>(using generator: inout T) -> AttributedString.UnicodeScalarView.Element? where T : RandomNumberGenerator",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "randomElement(using:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV13randomElements0D0O0E0VSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func randomElement() -> AttributedString.UnicodeScalarView.Element?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "randomElement()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV14trimmingPrefix5whiles5SliceVyAEGSbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix(while predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "trimmingPrefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV15removeSubrangesyys8RangeSetVyAC5IndexVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeSubranges(_ subranges: RangeSet<AttributedString.UnicodeScalarView.Index>)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeSubranges(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV15replaceSubrange_4withySnyAC5IndexVG_Sl_ps0D0O0E0V7ElementSlRts_XPtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func replaceSubrange(_ subrange: Range<AttributedString.UnicodeScalarView.Index>, with newElements: any Collection<Unicode.Scalar>)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "replaceSubrange(_:with:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV15reserveCapacityyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func reserveCapacity(_ n: Int)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "reserveCapacity(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV17removingSubrangesys18DiscontiguousSliceVyAEGs8RangeSetVyAC5IndexVGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removingSubranges(_ subranges: RangeSet<AttributedString.UnicodeScalarView.Index>) -> DiscontiguousSlice<AttributedString.UnicodeScalarView>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removingSubranges(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV19underestimatedCountSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underestimatedCount: Int { get }",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "underestimatedCount"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV32withContiguousStorageIfAvailableyxSgxSRys0D0O0E0VGKXEKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<AttributedString.UnicodeScalarView.Element>) throws -> R) rethrows -> R?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "withContiguousStorageIfAvailable(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV3mapySayxGxs0D0O0E0Vq_YKXEq_YKs5ErrorR_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (AttributedString.UnicodeScalarView.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "map(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV4drop5whiles5SliceVyAEGSbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drop(while predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "drop(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV4last5wheres0D0O0E0VSgSbAKKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func last(where predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView.Element?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "last(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV4lasts0D0O0E0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var last: AttributedString.UnicodeScalarView.Element? { get }",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "last"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV4lazys12LazySequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lazy: LazySequence<AttributedString.UnicodeScalarView> { get }",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "lazy"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV5Indexa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -205015,6 +205985,46 @@
     "AttributedString",
     "UnicodeScalarView",
     "Index"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV5count5whereSiSbs0D0O0E0VxYKXE_txYKs5ErrorRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count<E>(where predicate: (AttributedString.UnicodeScalarView.Element) throws(E) -> Bool) throws(E) -> Int where E : Error",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "count(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV5countSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var count: Int { get }",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "count"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV5first5wheres0D0O0E0VSgSbAKKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView.Element?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "first(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV5firsts0D0O0E0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var first: AttributedString.UnicodeScalarView.Element? { get }",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "first"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV5index5afterAC5IndexVAI_tF": {
@@ -205037,6 +206047,176 @@
     "index(before:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV5split9maxSplits25omittingEmptySubsequences14whereSeparatorSays5SliceVyAEGGSi_S2bs0D0O0E0VKXEtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> [AttributedString.UnicodeScalarView.SubSequence]",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV5split9separator9maxSplits25omittingEmptySubsequencesSays5SliceVyAEGGs0D0O0E0V_SiSbtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func split(separator: AttributedString.UnicodeScalarView.Element, maxSplits: Int, omittingEmptySubsequences: Bool) -> [AttributedString.UnicodeScalarView.SubSequence]",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "split(separator:maxSplits:omittingEmptySubsequences:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6appendyys0D0O0E0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func append(_ newElement: AttributedString.UnicodeScalarView.Element)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "append(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6filteryAESbs0D0O0E0VKXEKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "filter(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6insert_2atys0D0O0E0V_AC5IndexVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func insert(_ newElement: AttributedString.UnicodeScalarView.Element, at i: AttributedString.UnicodeScalarView.Index)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "insert(_:at:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6prefix4upTos5SliceVyAEGAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(upTo end: AttributedString.UnicodeScalarView.Index) -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "prefix(upTo:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6prefix5whiles5SliceVyAEGSbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "prefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6prefix7throughs5SliceVyAEGAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(through position: AttributedString.UnicodeScalarView.Index) -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "prefix(through:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6prefixys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ maxLength: Int) -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "prefix(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6reduce4into_xx_yxz_s0D0O0E0VtKXEtKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, AttributedString.UnicodeScalarView.Element) throws -> ()) rethrows -> Result",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6reduceyxx_xx_s0D0O0E0VtKXEtKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, AttributedString.UnicodeScalarView.Element) throws -> Result) rethrows -> Result",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6remove2ats0D0O0E0VAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func remove(at position: AttributedString.UnicodeScalarView.Index) -> AttributedString.UnicodeScalarView.Element",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "remove(at:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6sorted2bySays0D0O0E0VGSbAK_AKtKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted(by areInIncreasingOrder: (AttributedString.UnicodeScalarView.Element, AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> [AttributedString.UnicodeScalarView.Element]",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "sorted(by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6sortedSays0D0O0E0VGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted() -> [AttributedString.UnicodeScalarView.Element]",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "sorted()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6starts4with2bySbx_Sbs0D0O0E0V_7ElementQztKXEtKSTRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (AttributedString.UnicodeScalarView.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "starts(with:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6suffix4froms5SliceVyAEGAC5IndexV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(from start: AttributedString.UnicodeScalarView.Index) -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "suffix(from:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6suffixys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func suffix(_ maxLength: Int) -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "suffix(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV7Elementa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -205047,6 +206227,116 @@
     "Element"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7flatMapySay7ElementQzGxs0D0O0E0VKXEKSTRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<SegmentOfResult>(_ transform: (AttributedString.UnicodeScalarView.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "flatMap(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7forEachyyys0D0O0E0VKXEKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func forEach(_ body: (AttributedString.UnicodeScalarView.Element) throws -> Void) rethrows",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "forEach(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7indices2ofs8RangeSetVyAC5IndexVGs0D0O0E0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(of element: AttributedString.UnicodeScalarView.Element) -> RangeSet<AttributedString.UnicodeScalarView.Index>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "indices(of:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7indices5wheres8RangeSetVyAC5IndexVGSbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indices(where predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> RangeSet<AttributedString.UnicodeScalarView.Index>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "indices(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7indicesSIyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var indices: DefaultIndices<AttributedString.UnicodeScalarView> { get }",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "indices"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7isEmptySbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "isEmpty"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7popLasts0D0O0E0VSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func popLast() -> AttributedString.UnicodeScalarView.Element?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "popLast()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8contains5whereS2bs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> Bool",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "contains(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8containsySbs0D0O0E0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ element: AttributedString.UnicodeScalarView.Element) -> Bool",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "contains(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8distance4from2toSiAC5IndexV_AJtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func distance(from start: AttributedString.Index, to end: AttributedString.Index) -> Int",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "distance(from:to:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8dropLastys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropLast(_ k: Int) -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "dropLast(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV8endIndexAC0H0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -205055,6 +206345,136 @@
     "AttributedString",
     "UnicodeScalarView",
     "endIndex"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8reverseds18ReversedCollectionVyAEGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reversed() -> ReversedCollection<AttributedString.UnicodeScalarView>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "reversed()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8shuffled5usingSays0D0O0E0VGxz_tSGRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled<T>(using generator: inout T) -> [AttributedString.UnicodeScalarView.Element] where T : RandomNumberGenerator",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "shuffled(using:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8shuffledSays0D0O0E0VGyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled() -> [AttributedString.UnicodeScalarView.Element]",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "shuffled()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9dropFirstys5SliceVyAEGSiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ k: Int) -> AttributedString.UnicodeScalarView.SubSequence",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9formIndex5afteryAC0H0Vz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(after i: inout AttributedString.UnicodeScalarView.Index)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "formIndex(after:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9formIndex6beforeyAC0H0Vz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(before i: inout AttributedString.UnicodeScalarView.Index)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "formIndex(before:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9formIndex_8offsetBy07limitedJ0SbAC0H0Vz_SiAJtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout AttributedString.UnicodeScalarView.Index, offsetBy distance: Int, limitedBy limit: AttributedString.UnicodeScalarView.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "formIndex(_:offsetBy:limitedBy:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9formIndex_8offsetByyAC0H0Vz_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formIndex(_ i: inout AttributedString.UnicodeScalarView.Index, offsetBy distance: Int)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "formIndex(_:offsetBy:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9lastIndex2ofAC0H0VSgs0D0O0E0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(of element: AttributedString.UnicodeScalarView.Element) -> AttributedString.UnicodeScalarView.Index?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "lastIndex(of:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9lastIndex5whereAC0H0VSgSbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastIndex(where predicate: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> AttributedString.UnicodeScalarView.Index?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "lastIndex(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9removeAll15keepingCapacityySb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeAll(keepingCapacity keepCapacity: Bool)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeAll(keepingCapacity:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9removeAll5whereySbs0D0O0E0VKXE_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeAll(where shouldBeRemoved: (AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeAll(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9repeating5countAEs0D0O0E0V_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(repeating repeatedValue: AttributedString.UnicodeScalarView.Element, count: Int)",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "init(repeating:count:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewVys0D0O0E0VAC5IndexVcip": {
@@ -287763,26 +289183,6 @@
     "last(where:)"
    ]
   },
-  "s:SKsE4last5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "last(where:)"
-   ]
-  },
-  "s:SKsE4last5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func last(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "last(where:)"
-   ]
-  },
   "s:SKsE4last5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -287844,26 +289244,6 @@
    "sig": "var last: Self.Element? { get }",
    "title": [
     "NSOrderedSet",
-    "last"
-   ]
-  },
-  "s:SKsE4last7ElementQzSgvp::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var last: Self.Element? { get }",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "last"
-   ]
-  },
-  "s:SKsE4last7ElementQzSgvp::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var last: Self.Element? { get }",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "last"
    ]
   },
@@ -287989,26 +289369,6 @@
     "suffix(_:)"
    ]
   },
-  "s:SKsE6suffixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func suffix(_ maxLength: Int) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "suffix(_:)"
-   ]
-  },
-  "s:SKsE6suffixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func suffix(_ maxLength: Int) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "suffix(_:)"
-   ]
-  },
   "s:SKsE6suffixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -288044,26 +289404,6 @@
    "title": [
     "IndexPath",
     "suffix(_:)"
-   ]
-  },
-  "s:SKsE8distance4from2toSi5IndexQz_AEtF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func distance(from start: Self.Index, to end: Self.Index) -> Int",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "distance(from:to:)"
-   ]
-  },
-  "s:SKsE8distance4from2toSi5IndexQz_AEtF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func distance(from start: Self.Index, to end: Self.Index) -> Int",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "distance(from:to:)"
    ]
   },
   "s:SKsE8distance4from2toSi5IndexQz_AEtF::SYNTHESIZED::s:10Foundation8IndexSetV": {
@@ -288118,26 +289458,6 @@
    "sig": "func dropLast(_ k: Int) -> Self.SubSequence",
    "title": [
     "NSOrderedSet",
-    "dropLast(_:)"
-   ]
-  },
-  "s:SKsE8dropLasty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func dropLast(_ k: Int) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "dropLast(_:)"
-   ]
-  },
-  "s:SKsE8dropLasty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func dropLast(_ k: Int) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "dropLast(_:)"
    ]
   },
@@ -288202,26 +289522,6 @@
    "sig": "func reversed() -> ReversedCollection<Self>",
    "title": [
     "NSOrderedSet",
-    "reversed()"
-   ]
-  },
-  "s:SKsE8reverseds18ReversedCollectionVyxGyF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func reversed() -> ReversedCollection<Self>",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "reversed()"
-   ]
-  },
-  "s:SKsE8reverseds18ReversedCollectionVyxGyF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func reversed() -> ReversedCollection<Self>",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "reversed()"
    ]
   },
@@ -288354,26 +289654,6 @@
     "formIndex(before:)"
    ]
   },
-  "s:SKsE9formIndex6beforey0B0Qzz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(before i: inout Self.Index)",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "formIndex(before:)"
-   ]
-  },
-  "s:SKsE9formIndex6beforey0B0Qzz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(before i: inout Self.Index)",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "formIndex(before:)"
-   ]
-  },
   "s:SKsE9formIndex6beforey0B0Qzz_tF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -288435,26 +289715,6 @@
    "sig": "func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
    "title": [
     "NSOrderedSet",
-    "lastIndex(where:)"
-   ]
-  },
-  "s:SKsE9lastIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "lastIndex(where:)"
-   ]
-  },
-  "s:SKsE9lastIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func lastIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "lastIndex(where:)"
    ]
   },
@@ -288577,26 +289837,6 @@
    "sig": "func lastIndex(of element: Self.Element) -> Self.Index?",
    "title": [
     "NSData",
-    "lastIndex(of:)"
-   ]
-  },
-  "s:SKsSQ7ElementRpzrlE9lastIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func lastIndex(of element: Self.Element) -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "lastIndex(of:)"
-   ]
-  },
-  "s:SKsSQ7ElementRpzrlE9lastIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func lastIndex(of element: Self.Element) -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "lastIndex(of:)"
    ]
   },
@@ -294638,26 +295878,6 @@
     "allSatisfy(_:)"
    ]
   },
-  "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "allSatisfy(_:)"
-   ]
-  },
-  "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func allSatisfy(_ predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "allSatisfy(_:)"
-   ]
-  },
   "s:STsE10allSatisfyyS2b7ElementQzKXEKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -294940,26 +296160,6 @@
    "sig": "func enumerated() -> EnumeratedSequence<Self>",
    "title": [
     "NSSet",
-    "enumerated()"
-   ]
-  },
-  "s:STsE10enumerateds18EnumeratedSequenceVyxGyF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func enumerated() -> EnumeratedSequence<Self>",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "enumerated()"
-   ]
-  },
-  "s:STsE10enumerateds18EnumeratedSequenceVyxGyF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func enumerated() -> EnumeratedSequence<Self>",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "enumerated()"
    ]
   },
@@ -296256,26 +297456,6 @@
     "lazy"
    ]
   },
-  "s:STsE4lazys12LazySequenceVyxGvp::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var lazy: LazySequence<Self> { get }",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "lazy"
-   ]
-  },
-  "s:STsE4lazys12LazySequenceVyxGvp::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var lazy: LazySequence<Self> { get }",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "lazy"
-   ]
-  },
   "s:STsE4lazys12LazySequenceVyxGvp::SYNTHESIZED::s:10Foundation16AttributedStringV4RunsV": {
    "access": "public",
    "kind": "swift.property",
@@ -296626,26 +297806,6 @@
     "first(where:)"
    ]
   },
-  "s:STsE5first5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "first(where:)"
-   ]
-  },
-  "s:STsE5first5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func first(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Element?",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "first(where:)"
-   ]
-  },
   "s:STsE5first5where7ElementQzSgSbADKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -296752,26 +297912,6 @@
    "sig": "func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element]",
    "title": [
     "NSSet",
-    "filter(_:)"
-   ]
-  },
-  "s:STsE6filterySay7ElementQzGSbACKXEKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "filter(_:)"
-   ]
-  },
-  "s:STsE6filterySay7ElementQzGSbACKXEKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func filter(_ isIncluded: (Self.Element) throws -> Bool) rethrows -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "filter(_:)"
    ]
   },
@@ -297251,26 +298391,6 @@
    "sig": "func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element]",
    "title": [
     "NSSet",
-    "sorted(by:)"
-   ]
-  },
-  "s:STsE6sorted2bySay7ElementQzGSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "sorted(by:)"
-   ]
-  },
-  "s:STsE6sorted2bySay7ElementQzGSbAD_ADtKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func sorted(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "sorted(by:)"
    ]
   },
@@ -297938,26 +299058,6 @@
     "forEach(_:)"
    ]
   },
-  "s:STsE7forEachyyy7ElementQzKXEKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func forEach(_ body: (Self.Element) throws -> Void) rethrows",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "forEach(_:)"
-   ]
-  },
-  "s:STsE7forEachyyy7ElementQzKXEKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func forEach(_ body: (Self.Element) throws -> Void) rethrows",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "forEach(_:)"
-   ]
-  },
   "s:STsE7forEachyyy7ElementQzKXEKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -298055,26 +299155,6 @@
    "sig": "func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
    "title": [
     "NSSet",
-    "contains(where:)"
-   ]
-  },
-  "s:STsE8contains5whereS2b7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "contains(where:)"
-   ]
-  },
-  "s:STsE8contains5whereS2b7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func contains(where predicate: (Self.Element) throws -> Bool) rethrows -> Bool",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "contains(where:)"
    ]
   },
@@ -298408,26 +299488,6 @@
     "shuffled()"
    ]
   },
-  "s:STsE8shuffledSay7ElementQzGyF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func shuffled() -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "shuffled()"
-   ]
-  },
-  "s:STsE8shuffledSay7ElementQzGyF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func shuffled() -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "shuffled()"
-   ]
-  },
   "s:STsE8shuffledSay7ElementQzGyF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -298687,26 +299747,6 @@
     "sorted()"
    ]
   },
-  "s:STsSL7ElementRpzrlE6sortedSayABGyF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func sorted() -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "sorted()"
-   ]
-  },
-  "s:STsSL7ElementRpzrlE6sortedSayABGyF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func sorted() -> [Self.Element]",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "sorted()"
-   ]
-  },
   "s:STsSL7ElementRpzrlE6sortedSayABGyF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -298919,26 +299959,6 @@
    "sig": "func contains(_ element: Self.Element) -> Bool",
    "title": [
     "NSIndexSet",
-    "contains(_:)"
-   ]
-  },
-  "s:STsSQ7ElementRpzrlE8containsySbABF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func contains(_ element: Self.Element) -> Bool",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "contains(_:)"
-   ]
-  },
-  "s:STsSQ7ElementRpzrlE8containsySbABF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func contains(_ element: Self.Element) -> Bool",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "contains(_:)"
    ]
   },
@@ -303073,26 +304093,6 @@
     "trimmingPrefix(while:)"
    ]
   },
-  "s:Sl17_StringProcessingE14trimmingPrefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "trimmingPrefix(while:)"
-   ]
-  },
-  "s:Sl17_StringProcessingE14trimmingPrefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func trimmingPrefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "trimmingPrefix(while:)"
-   ]
-  },
   "s:Sl17_StringProcessingE14trimmingPrefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -303466,26 +304466,6 @@
     "firstIndex(where:)"
    ]
   },
-  "s:SlsE10firstIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "firstIndex(where:)"
-   ]
-  },
-  "s:SlsE10firstIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func firstIndex(where predicate: (Self.Element) throws -> Bool) rethrows -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "firstIndex(where:)"
-   ]
-  },
   "s:SlsE10firstIndex5where0B0QzSgSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -303574,26 +304554,6 @@
    "sig": "func randomElement() -> Self.Element?",
    "title": [
     "NSSet",
-    "randomElement()"
-   ]
-  },
-  "s:SlsE13randomElement0B0QzSgyF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func randomElement() -> Self.Element?",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "randomElement()"
-   ]
-  },
-  "s:SlsE13randomElement0B0QzSgyF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func randomElement() -> Self.Element?",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "randomElement()"
    ]
   },
@@ -303864,26 +304824,6 @@
     "removingSubranges(_:)"
    ]
   },
-  "s:SlsE17removingSubrangesys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self>",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "removingSubranges(_:)"
-   ]
-  },
-  "s:SlsE17removingSubrangesys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func removingSubranges(_ subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self>",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "removingSubranges(_:)"
-   ]
-  },
   "s:SlsE17removingSubrangesys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -303972,26 +304912,6 @@
    "sig": "var underestimatedCount: Int { get }",
    "title": [
     "NSSet",
-    "underestimatedCount"
-   ]
-  },
-  "s:SlsE19underestimatedCountSivp::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var underestimatedCount: Int { get }",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "underestimatedCount"
-   ]
-  },
-  "s:SlsE19underestimatedCountSivp::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var underestimatedCount: Int { get }",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "underestimatedCount"
    ]
   },
@@ -304262,26 +305182,6 @@
     "drop(while:)"
    ]
   },
-  "s:SlsE4drop5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "drop(while:)"
-   ]
-  },
-  "s:SlsE4drop5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "drop(while:)"
-   ]
-  },
   "s:SlsE4drop5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -304373,26 +305273,6 @@
     "count"
    ]
   },
-  "s:SlsE5countSivp::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var count: Int { get }",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "count"
-   ]
-  },
-  "s:SlsE5countSivp::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var count: Int { get }",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "count"
-   ]
-  },
   "s:SlsE5countSivp::SYNTHESIZED::s:10Foundation8IndexSetV9RangeViewV": {
    "access": "public",
    "kind": "swift.property",
@@ -304454,26 +305334,6 @@
    "sig": "var first: Self.Element? { get }",
    "title": [
     "NSSet",
-    "first"
-   ]
-  },
-  "s:SlsE5first7ElementQzSgvp::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var first: Self.Element? { get }",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "first"
-   ]
-  },
-  "s:SlsE5first7ElementQzSgvp::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var first: Self.Element? { get }",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "first"
    ]
   },
@@ -304613,26 +305473,6 @@
     "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
    ]
   },
-  "s:SlsE5split9maxSplits25omittingEmptySubsequences14whereSeparatorSay11SubSequenceQzGSi_S2b7ElementQzKXEtKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func split(maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence]",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
-   ]
-  },
-  "s:SlsE5split9maxSplits25omittingEmptySubsequences14whereSeparatorSay11SubSequenceQzGSi_S2b7ElementQzKXEtKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func split(maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true, whereSeparator isSeparator: (Self.Element) throws -> Bool) rethrows -> [Self.SubSequence]",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"
-   ]
-  },
   "s:SlsE5split9maxSplits25omittingEmptySubsequences14whereSeparatorSay11SubSequenceQzGSi_S2b7ElementQzKXEtKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -304721,26 +305561,6 @@
    "sig": "func prefix(upTo end: Self.Index) -> Self.SubSequence",
    "title": [
     "NSSet",
-    "prefix(upTo:)"
-   ]
-  },
-  "s:SlsE6prefix4upTo11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(upTo end: Self.Index) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "prefix(upTo:)"
-   ]
-  },
-  "s:SlsE6prefix4upTo11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(upTo end: Self.Index) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "prefix(upTo:)"
    ]
   },
@@ -304835,26 +305655,6 @@
     "prefix(while:)"
    ]
   },
-  "s:SlsE6prefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "prefix(while:)"
-   ]
-  },
-  "s:SlsE6prefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(while predicate: (Self.Element) throws -> Bool) rethrows -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "prefix(while:)"
-   ]
-  },
   "s:SlsE6prefix5while11SubSequenceQzSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -304943,26 +305743,6 @@
    "sig": "func prefix(through position: Self.Index) -> Self.SubSequence",
    "title": [
     "NSSet",
-    "prefix(through:)"
-   ]
-  },
-  "s:SlsE6prefix7through11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(through position: Self.Index) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "prefix(through:)"
-   ]
-  },
-  "s:SlsE6prefix7through11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(through position: Self.Index) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "prefix(through:)"
    ]
   },
@@ -305057,26 +305837,6 @@
     "prefix(_:)"
    ]
   },
-  "s:SlsE6prefixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(_ maxLength: Int) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "prefix(_:)"
-   ]
-  },
-  "s:SlsE6prefixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func prefix(_ maxLength: Int) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "prefix(_:)"
-   ]
-  },
   "s:SlsE6prefixy11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -305165,26 +305925,6 @@
    "sig": "func suffix(from start: Self.Index) -> Self.SubSequence",
    "title": [
     "NSSet",
-    "suffix(from:)"
-   ]
-  },
-  "s:SlsE6suffix4from11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func suffix(from start: Self.Index) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "suffix(from:)"
-   ]
-  },
-  "s:SlsE6suffix4from11SubSequenceQz5IndexQz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func suffix(from start: Self.Index) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "suffix(from:)"
    ]
   },
@@ -305306,26 +306046,6 @@
     "indices(where:)"
    ]
   },
-  "s:SlsE7indices5wheres8RangeSetVy5IndexQzGSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index>",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "indices(where:)"
-   ]
-  },
-  "s:SlsE7indices5wheres8RangeSetVy5IndexQzGSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func indices(where predicate: (Self.Element) throws -> Bool) rethrows -> RangeSet<Self.Index>",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "indices(where:)"
-   ]
-  },
   "s:SlsE7indices5wheres8RangeSetVy5IndexQzGSb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -305414,26 +306134,6 @@
    "sig": "var isEmpty: Bool { get }",
    "title": [
     "NSSet",
-    "isEmpty"
-   ]
-  },
-  "s:SlsE7isEmptySbvp::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var isEmpty: Bool { get }",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "isEmpty"
-   ]
-  },
-  "s:SlsE7isEmptySbvp::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var isEmpty: Bool { get }",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "isEmpty"
    ]
   },
@@ -305573,26 +306273,6 @@
     "dropFirst(_:)"
    ]
   },
-  "s:SlsE9dropFirsty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func dropFirst(_ k: Int = 1) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "dropFirst(_:)"
-   ]
-  },
-  "s:SlsE9dropFirsty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func dropFirst(_ k: Int = 1) -> Self.SubSequence",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "dropFirst(_:)"
-   ]
-  },
   "s:SlsE9dropFirsty11SubSequenceQzSiF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -305681,26 +306361,6 @@
    "sig": "func formIndex(after i: inout Self.Index)",
    "title": [
     "NSSet",
-    "formIndex(after:)"
-   ]
-  },
-  "s:SlsE9formIndex5aftery0B0Qzz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(after i: inout Self.Index)",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "formIndex(after:)"
-   ]
-  },
-  "s:SlsE9formIndex5aftery0B0Qzz_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(after i: inout Self.Index)",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "formIndex(after:)"
    ]
   },
@@ -305795,26 +306455,6 @@
     "formIndex(_:offsetBy:limitedBy:)"
    ]
   },
-  "s:SlsE9formIndex_8offsetBy07limitedD0Sb0B0Qzz_SiAEtF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "formIndex(_:offsetBy:limitedBy:)"
-   ]
-  },
-  "s:SlsE9formIndex_8offsetBy07limitedD0Sb0B0Qzz_SiAEtF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Bool",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "formIndex(_:offsetBy:limitedBy:)"
-   ]
-  },
   "s:SlsE9formIndex_8offsetBy07limitedD0Sb0B0Qzz_SiAEtF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -305903,26 +306543,6 @@
    "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int)",
    "title": [
     "NSSet",
-    "formIndex(_:offsetBy:)"
-   ]
-  },
-  "s:SlsE9formIndex_8offsetByy0B0Qzz_SitF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int)",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "formIndex(_:offsetBy:)"
-   ]
-  },
-  "s:SlsE9formIndex_8offsetByy0B0Qzz_SitF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func formIndex(_ i: inout Self.Index, offsetBy distance: Int)",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "formIndex(_:offsetBy:)"
    ]
   },
@@ -306104,26 +306724,6 @@
     "indices"
    ]
   },
-  "s:SlsSIyxG7IndicesRtzrlE7indicesAAvp::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var indices: DefaultIndices<Self> { get }",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "indices"
-   ]
-  },
-  "s:SlsSIyxG7IndicesRtzrlE7indicesAAvp::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var indices: DefaultIndices<Self> { get }",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "indices"
-   ]
-  },
   "s:SlsSIyxG7IndicesRtzrlE7indicesAAvp::SYNTHESIZED::s:10Foundation8IndexSetV": {
    "access": "public",
    "kind": "swift.property",
@@ -306167,26 +306767,6 @@
    "sig": "func firstIndex(of element: Self.Element) -> Self.Index?",
    "title": [
     "NSIndexSet",
-    "firstIndex(of:)"
-   ]
-  },
-  "s:SlsSQ7ElementRpzrlE10firstIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func firstIndex(of element: Self.Element) -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "firstIndex(of:)"
-   ]
-  },
-  "s:SlsSQ7ElementRpzrlE10firstIndex2of0C0QzSgAB_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func firstIndex(of element: Self.Element) -> Self.Index?",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "firstIndex(of:)"
    ]
   },
@@ -306320,26 +306900,6 @@
     "split(separator:maxSplits:omittingEmptySubsequences:)"
    ]
   },
-  "s:SlsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSay11SubSequenceQzGAB_SiSbtF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func split(separator: Self.Element, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [Self.SubSequence]",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "split(separator:maxSplits:omittingEmptySubsequences:)"
-   ]
-  },
-  "s:SlsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSay11SubSequenceQzGAB_SiSbtF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func split(separator: Self.Element, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [Self.SubSequence]",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
-    "split(separator:maxSplits:omittingEmptySubsequences:)"
-   ]
-  },
   "s:SlsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSay11SubSequenceQzGAB_SiSbtF::SYNTHESIZED::s:10Foundation4DataV": {
    "access": "public",
    "kind": "swift.method",
@@ -306392,26 +306952,6 @@
    "sig": "func indices(of element: Self.Element) -> RangeSet<Self.Index>",
    "title": [
     "NSIndexSet",
-    "indices(of:)"
-   ]
-  },
-  "s:SlsSQ7ElementRpzrlE7indices2ofs8RangeSetVy5IndexQzGAB_tF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func indices(of element: Self.Element) -> RangeSet<Self.Index>",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "indices(of:)"
-   ]
-  },
-  "s:SlsSQ7ElementRpzrlE7indices2ofs8RangeSetVy5IndexQzGAB_tF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func indices(of element: Self.Element) -> RangeSet<Self.Index>",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "indices(of:)"
    ]
   },
@@ -306494,26 +307034,6 @@
    "sig": "func makeIterator() -> IndexingIterator<Self>",
    "title": [
     "NSSet",
-    "makeIterator()"
-   ]
-  },
-  "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF::SYNTHESIZED::s:10Foundation16AttributedStringV13CharacterViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeIterator() -> IndexingIterator<Self>",
-   "title": [
-    "AttributedString",
-    "CharacterView",
-    "makeIterator()"
-   ]
-  },
-  "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF::SYNTHESIZED::s:10Foundation16AttributedStringV17UnicodeScalarViewV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeIterator() -> IndexingIterator<Self>",
-   "title": [
-    "AttributedString",
-    "UnicodeScalarView",
     "makeIterator()"
    ]
   },

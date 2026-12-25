@@ -427,8 +427,10 @@ def main():
                         # collection associated types via the AttributedString root
                         # (`AttributedString.Element/Index/SubSequence`), while our
                         # compiler prints the concrete nested type.
-                        x = re.sub(r"\bAttributedString\.Runs(?:\.[A-Za-z0-9_]+)?(?:<[^>]*>)?\.(Element|Index|SubSequence)\b", r"AttributedString.\1", x)
-                        x = re.sub(r"(DefaultIndices|DiscontiguousSlice)<AttributedString\.Runs(?:\.[A-Za-z0-9_]+)*(?:<[^<>]*>)?>", r"\1<AttributedString>", x)
+                        x = re.sub(r"\bAttributedString\.(?:Runs|CharacterView|UnicodeScalarView)(?:\.[A-Za-z0-9_]+)?(?:<[^>]*>)?\.(Element|Index|SubSequence)\b", r"AttributedString.\1", x)
+                        x = re.sub(r"(DefaultIndices|DiscontiguousSlice|EnumeratedSequence|LazySequence|IndexingIterator|ReversedCollection)<AttributedString\.(?:Runs|CharacterView|UnicodeScalarView)(?:\.[A-Za-z0-9_]+)*(?:<[^<>]*>)?>", r"\1<AttributedString>", x)
+                        x = re.sub(r"\[AttributedString\.(?:CharacterView|UnicodeScalarView)\.SubSequence\]", "[AttributedString.SubSequence]", x)
+                        x = re.sub(r"RangeSet<AttributedString\.(?:CharacterView|UnicodeScalarView)\.Index>", "RangeSet<AttributedString.Index>", x)
                     _COL_ROOT = root
                     if _COL_ROOT in ("NSArray", "NSDictionary", "NSSet", "NSOrderedSet", "NSIndexSet", "NSData", "NSEnumerator", "Data"):
                         x = x.replace("@nonobjc ", "")
