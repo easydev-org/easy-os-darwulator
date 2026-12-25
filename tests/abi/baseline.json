@@ -186268,6 +186268,15 @@
     "Element"
    ]
   },
+  "s:10Foundation12NSDictionaryC7allKeys3forSayypGyp_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allKeys(for anObject: Any) -> [Any]",
+   "title": [
+    "NSDictionary",
+    "allKeys(for:)"
+   ]
+  },
   "s:10Foundation12NSDictionaryC7isEqual2toSbSDys11AnyHashableVypG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -186392,6 +186401,15 @@
    "title": [
     "NSEdgeInsets",
     "bottom"
+   ]
+  },
+  "s:10Foundation12NSEnumeratorC10allObjectsSayypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allObjects: [Any] { get }",
+   "title": [
+    "NSEnumerator",
+    "allObjects"
    ]
   },
   "s:10Foundation12NSEnumeratorC12makeIteratorAA01_bD0VyF": {
@@ -266137,6 +266155,15 @@
     "uuid_t"
    ]
   },
+  "s:10Foundation7NSArrayC10lastObjectypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lastObject: Any? { get }",
+   "title": [
+    "NSArray",
+    "lastObject"
+   ]
+  },
   "s:10Foundation7NSArrayC10startIndexSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -266144,6 +266171,15 @@
    "title": [
     "NSArray",
     "startIndex"
+   ]
+  },
+  "s:10Foundation7NSArrayC11firstObjectypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var firstObject: Any? { get }",
+   "title": [
+    "NSArray",
+    "firstObject"
    ]
   },
   "s:10Foundation7NSArrayC11sortedArray10comparatorSayypGAA16ComparisonResultOyp_yptXE_tF": {
@@ -272757,6 +272793,24 @@
    "title": [
     "NSString",
     "getCString(_:maxLength:encoding:)"
+   ]
+  },
+  "s:10Foundation8NSStringC11capitalized4withSSAA6LocaleVSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func capitalized(with locale: Locale?) -> String",
+   "title": [
+    "NSString",
+    "capitalized(with:)"
+   ]
+  },
+  "s:10Foundation8NSStringC11capitalizedSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var capitalized: String { get }",
+   "title": [
+    "NSString",
+    "capitalized"
    ]
   },
   "s:10Foundation8NSStringC12completePath4into13caseSensitive11matchesInto11filterTypesSiSAyACSgGSg_SbSAyAA7NSArrayCSgGSgSaySSGSgtF": {

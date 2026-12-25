@@ -9175,6 +9175,7 @@ public extension NSArray {
     public func enumerateObjects(at s: IndexSet, options opts: NSEnumerationOptions, using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateObjects(options opts: NSEnumerationOptions, using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func filtered(using predicate: NSPredicate) -> [Any] { fatalError() }
+    public var firstObject: Any? { get { fatalError() } }
     public func firstObjectCommon(with otherArray: [Any]) -> Any? { fatalError() }
     public func indexOfObject(at s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func indexOfObject(options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
@@ -9185,6 +9186,7 @@ public extension NSArray {
     public func indexesOfObjects(options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexesOfObjects(passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func isEqual(to otherArray: [Any]) -> Bool { fatalError() }
+    public var lastObject: Any? { get { fatalError() } }
     public func objects(at indexes: IndexSet) -> [Any] { fatalError() }
     public func pathsMatchingExtensions(_ filterTypes: [String]) -> [String] { fatalError() }
     public func setValue(_ value: Any?, forKey key: String) { fatalError() }
@@ -9671,6 +9673,7 @@ public extension NSDeleteCommand {
 }
 
 public extension NSDictionary {
+    public func allKeys(for anObject: Any) -> [Any] { fatalError() }
     public var descriptionInStringsFileFormat: String { get { fatalError() } }
     public func enumerateKeysAndObjects(_ block: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateKeysAndObjects(options opts: NSEnumerationOptions, using block: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
@@ -9727,6 +9730,10 @@ public extension NSEdgeInsets {
 public extension NSEnumerationOptions {
     public static var concurrent: NSEnumerationOptions { fatalError() }
     public static var reverse: NSEnumerationOptions { fatalError() }
+}
+
+public extension NSEnumerator {
+    public var allObjects: [Any] { get { fatalError() } }
 }
 
 public extension NSException {
@@ -10786,6 +10793,8 @@ public extension NSString {
     public class var availableStringEncodings: UnsafePointer<UInt> { fatalError() }
     public func cString(using encoding: UInt) -> UnsafePointer<CChar>? { fatalError() }
     public func canBeConverted(to encoding: UInt) -> Bool { fatalError() }
+    public var capitalized: String { get { fatalError() } }
+    public func capitalized(with locale: Locale?) -> String { fatalError() }
     public func character(at index: Int) -> unichar { fatalError() }
     public func completePath(into outputName: AutoreleasingUnsafeMutablePointer<NSString?>?, caseSensitive flag: Bool, matchesInto outputArray: AutoreleasingUnsafeMutablePointer<NSArray?>?, filterTypes: [String]?) -> Int { fatalError() }
     public func components(separatedBy separator: CharacterSet) -> [String] { fatalError() }

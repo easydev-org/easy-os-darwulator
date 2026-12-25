@@ -3736,3 +3736,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 82.4%（13,480/16,367，apple-only 2,887，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.3%；host 82/82；
   ABI 基线 42,981 符号；全部门禁 PASS。
+
+## P27.7j — 桥接集合 pre-Swift-4 成员（firstObject/lastObject/capitalized/...）
+
+- `FoundationSurfaceP28.swift` 为 `NSArray`/`NSDictionary`/`NSSet`/`NSOrderedSet`/`NSString` 补回
+  Apple 的 pre-Swift-4 桥接成员（`firstObject`/`lastObject`/`allObjects`/`allKeys`/`allValues`/
+  `capitalized`/`capitalized(with:)` 等）；`contains(_:)` 刻意不生成（桥接 String 会优先选到
+  `NSString.contains(_:)` 并命中 stub）。
+- Conformance：**Foundation 82.4%（13,486/16,367，apple-only 2,881，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.3%；host 82/82；
+  ABI 基线 42,987 符号；全部门禁 PASS。
