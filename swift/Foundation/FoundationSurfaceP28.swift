@@ -62,6 +62,8 @@ public func NSStringFromSelector(_ s: Selector) -> String { "" }
 public func NSStringFromProtocol(_ p: Protocol) -> String { "" }
 public func NSSelectorFromString(_ s: String) -> Selector { Selector(bitPattern: 0) ?? OpaquePointer(bitPattern: 0)! }
 public func NSProtocolFromString(_ s: String) -> Protocol? { nil }
+public typealias ObservableObject = Combine.ObservableObject
+public typealias Published = Combine.Published
 public typealias POSIXErrorCode = Int32
 public typealias MachErrorCode = Int32
 public typealias ObjCBool = Bool

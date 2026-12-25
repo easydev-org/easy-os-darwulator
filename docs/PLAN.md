@@ -3783,3 +3783,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 84.1%（13,767/16,367，apple-only 2,600，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
   ABI 基线 43,122 符号；oracle/dual/dual3/layout/symleak/symgate/conformance 全 PASS。
+
+## P27.7n — 恢复 ObservableObject/Published 别名（Foundation 84.1%，缺失顶层类型 12）
+
+- `FoundationSurfaceP28.swift` 重新加入 `ObservableObject`/`Published` 到 `Combine` 的 typealias
+  （生成器 shim 列表因前次覆盖丢失）；缺失顶层类型 13 → 12
+  （剩余：`AsyncCharacterSequence`/`AsyncLineSequence`/`AsyncUnicodeScalarSequence`、
+  `Codable*WithConfiguration`/`Decodable*`/`Encodable*`、`DataProtocol`/`MutableDataProtocol`、
+  `LocalizedStringResource`、`NSSecureUnarchiveFromDataTransformer`）。
+- Conformance：**Foundation 84.1%（13,769/16,367，apple-only 2,598，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
+  ABI 基线 43,124 符号；全部门禁 PASS。
