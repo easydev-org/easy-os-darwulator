@@ -3320,3 +3320,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_full_surface.swift`（189 个未定义符号，**100.0%** 解析）；
   12 → 13 个客户端全部 100%。conformance 0/0（SwiftUI 100.0%，59,689/59,691；SwiftUICore 100.0%，9,905/9,908）；
   ABI 基线 15,489 → 15,580 符号；host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS。
+
+
+## P27.3z+20 — SwiftUI / SwiftUICore 100.0% 且 apple-only = 0 / 0
+
+- 显式补齐最后 5 个 Apple-only 符号：
+  - `SpatialEventCollection.Event.InputDevicePose.==(_:_:)`；
+  - `EnvironmentValues.font`（公开 `Font?` get/set，底层 `_font`）；
+  - `Table.init(of:columns:rows:)`（无 `columnCustomization` 的重载）；
+  - `ModifiedContent: ViewModifier where Content: ViewModifier, Modifier: ViewModifier` 及 `ModifiedContent.concat<T>(_:)`。
+- 结果：SwiftUI **100.0%（59,691/59,691，apple-only 0）**，SwiftUICore **100.0%（9,908/9,908，apple-only 0）**；
+  conformance 0/0（基线 1,729 new=0）；13 个 Apple-SDK 客户端全部 100%；ABI 基线 15,489 → 15,580 符号；
+  host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS。
+- `rem_gap.py` 仍列出的 15 项均为编译器合成成员：属性包装器投影 `$selection/$isExpanded/$document/$isOn`、
+  `TableRowBody` 5 项、`WindowDragGesture.Body` 与 4 个 Shape 的 `Body`（由 `body` 推导，conformance `_augment_synthesized` 覆盖）。

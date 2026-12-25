@@ -88505,6 +88505,115 @@
           },
           {
             "kind": "Var",
+            "name": "font",
+            "printedName": "font",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "SwiftUI.Font?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Font",
+                    "printedName": "SwiftUI.Font",
+                    "usr": "s:7SwiftUI4FontV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvp",
+            "mangledName": "$s7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "SwiftUI.Font?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Font",
+                        "printedName": "SwiftUI.Font",
+                        "usr": "s:7SwiftUI4FontV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvg",
+                "mangledName": "$s7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvg",
+                "moduleName": "SwiftUI",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "SwiftUI.Font?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Font",
+                        "printedName": "SwiftUI.Font",
+                        "usr": "s:7SwiftUI4FontV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvs",
+                "mangledName": "$s7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvs",
+                "moduleName": "SwiftUI",
+                "isFromExtension": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvM",
+                "mangledName": "$s7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvM",
+                "moduleName": "SwiftUI",
+                "implicit": true,
+                "isFromExtension": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "openURL",
             "printedName": "openURL",
             "children": [
@@ -92359,6 +92468,90 @@
           },
           {
             "kind": "Function",
+            "name": "body",
+            "printedName": "body(content:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Never",
+                "printedName": "Swift.Never",
+                "usr": "s:s5NeverO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "_ViewModifierContent",
+                "printedName": "SwiftUI._ViewModifierContent",
+                "usr": "s:7SwiftUI20_ViewModifierContentV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15ModifiedContentVA2A12ViewModifierRzAaDR_rlE4body7contents5NeverOAA01_efD0V_tF",
+            "mangledName": "$s7SwiftUI15ModifiedContentVA2A12ViewModifierRzAaDR_rlE4body7contents5NeverOAA01_efD0V_tF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : SwiftUI.ViewModifier, τ_0_1 : SwiftUI.ViewModifier>",
+            "sugared_genericSig": "<Content, Modifier where Content : SwiftUI.ViewModifier, Modifier : SwiftUI.ViewModifier>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "concat",
+            "printedName": "concat(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ModifiedContent",
+                "printedName": "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<τ_0_0, τ_0_1>, τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ModifiedContent",
+                    "printedName": "SwiftUI.ModifiedContent<τ_0_0, τ_0_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ],
+                    "usr": "s:7SwiftUI15ModifiedContentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:7SwiftUI15ModifiedContentV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7SwiftUI15ModifiedContentVA2A12ViewModifierRzAaDR_rlE6concatyACyACyxq_Gqd__Gqd__lF",
+            "mangledName": "$s7SwiftUI15ModifiedContentVA2A12ViewModifierRzAaDR_rlE6concatyACyACyxq_Gqd__Gqd__lF",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1, τ_1_0 where τ_0_0 : SwiftUI.ViewModifier, τ_0_1 : SwiftUI.ViewModifier>",
+            "sugared_genericSig": "<Content, Modifier, T where Content : SwiftUI.ViewModifier, Modifier : SwiftUI.ViewModifier>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "accessibilityHint",
             "printedName": "accessibilityHint(_:)",
             "children": [
@@ -92684,6 +92877,28 @@
             ],
             "usr": "s:7SwiftUI18DynamicViewContentP",
             "mangledName": "$s7SwiftUI18DynamicViewContentP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ViewModifier",
+            "printedName": "ViewModifier",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Never",
+                    "printedName": "Swift.Never",
+                    "usr": "s:s5NeverO"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7SwiftUI12ViewModifierP",
+            "mangledName": "$s7SwiftUI12ViewModifierP"
           }
         ]
       },
@@ -315888,7 +316103,10 @@
                     "mangledName": "$s7SwiftUI22SpatialEventCollectionV0D0V15InputDevicePoseV2eeoiySbAG_AGtFZ",
                     "moduleName": "SwiftUI",
                     "static": true,
-                    "implicit": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
                   },
                   {
@@ -403439,6 +403657,99 @@
             "moduleName": "SwiftUI",
             "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_1_0, τ_1_1 where τ_0_0 == τ_0_2.TableRowValue, τ_0_1 == SwiftUI.TableOutlineGroupContent<τ_1_0>, τ_0_2 : SwiftUI.TableColumnContent, τ_1_0 : Swift.RandomAccessCollection, τ_1_1 : Foundation.SortComparator, τ_0_2.TableRowValue == τ_1_0.Element, τ_1_0.Element == τ_1_1.Compared>",
             "sugared_genericSig": "<Value, Rows, Columns, Data, Sort where Value == Columns.TableRowValue, Rows == SwiftUI.TableOutlineGroupContent<Data>, Columns : SwiftUI.TableColumnContent, Data : Swift.RandomAccessCollection, Sort : Foundation.SortComparator, Columns.TableRowValue == Data.Element, Data.Element == Sort.Compared>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(of:columns:rows:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Table",
+                "printedName": "SwiftUI.Table<τ_0_0, τ_0_1, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:7SwiftUI5TableV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> τ_0_2",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7SwiftUI5TableV2of7columns4rowsACyxq_q0_Gxm_q0_yXEq_yXEtcfc",
+            "mangledName": "$s7SwiftUI5TableV2of7columns4rowsACyxq_q0_Gxm_q0_yXEq_yXEtcfc",
+            "moduleName": "SwiftUI",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2 where τ_0_0 == τ_0_1.TableRowValue, τ_0_1 : SwiftUI.TableRowContent, τ_0_2 : SwiftUI.TableColumnContent, τ_0_1.TableRowValue == τ_0_2.TableRowValue>",
+            "sugared_genericSig": "<Value, Rows, Columns where Value == Rows.TableRowValue, Rows : SwiftUI.TableRowContent, Columns : SwiftUI.TableColumnContent, Rows.TableRowValue == Columns.TableRowValue>",
             "declAttributes": [
               "AccessControl"
             ],
@@ -508280,308 +508591,308 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 11545,
+      "offset": 11642,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 11570,
+      "offset": 11667,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 14164,
+      "offset": 14261,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 21259,
+      "offset": 21563,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 38994,
+      "offset": 39298,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 38998,
+      "offset": 39302,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 39604,
+      "offset": 39908,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 40203,
+      "offset": 40507,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 40207,
+      "offset": 40511,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 40783,
+      "offset": 41087,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 41403,
+      "offset": 41707,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 41407,
+      "offset": 41711,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 41939,
+      "offset": 42243,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 42464,
+      "offset": 42768,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 42468,
+      "offset": 42772,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 43000,
+      "offset": 43304,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 43612,
+      "offset": 43916,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 44849,
+      "offset": 45153,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 45302,
+      "offset": 45606,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 45528,
+      "offset": 45832,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 45754,
+      "offset": 46058,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 46127,
+      "offset": 46431,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 46477,
+      "offset": 46781,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 46856,
+      "offset": 47160,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 47194,
+      "offset": 47498,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "FloatLiteral",
-      "offset": 53409,
+      "offset": 53713,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "FloatLiteral",
-      "offset": 53659,
+      "offset": 53963,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "FloatLiteral",
-      "offset": 54004,
+      "offset": 54308,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "FloatLiteral",
-      "offset": 54269,
+      "offset": 54573,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 54542,
+      "offset": 54846,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 54888,
+      "offset": 55192,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 55210,
+      "offset": 55514,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 57293,
+      "offset": 57597,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 57297,
+      "offset": 57601,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "Array",
-      "offset": 92230,
+      "offset": 92745,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 92354,
+      "offset": 92869,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "Array",
-      "offset": 92859,
+      "offset": 93374,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 93031,
+      "offset": 93546,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "Array",
-      "offset": 93450,
+      "offset": 93965,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 103850,
+      "offset": 104365,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 104341,
+      "offset": 104856,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "BooleanLiteral",
-      "offset": 115024,
+      "offset": 115539,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 115986,
+      "offset": 116501,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUISurface4P27.swift",
       "kind": "IntegerLiteral",
-      "offset": 116241,
+      "offset": 116756,
       "length": 1,
       "value": "1"
     },

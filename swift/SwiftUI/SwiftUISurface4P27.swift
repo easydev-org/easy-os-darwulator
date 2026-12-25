@@ -113,6 +113,10 @@ extension Font.TextStyle {
     }
 }
 extension EnvironmentValues {
+    public var font: Font? {
+        get { return _font }
+        set { _font = newValue }
+    }
     public var openURL: OpenURLAction {
         get { return OpenURLAction(handler: { [self] s in openURLHandler?(s) ?? true }) }
         set { openURLHandler = { s in _ = newValue.handler(s); return true } }
@@ -389,6 +393,9 @@ extension TimelineView.Context.Cadence {
     public var hashValue: Int { var h = Hasher(); hash(into: &h); return h.finalize() }
 }
 extension SpatialEventCollection.Event.InputDevicePose {
+    public static func == (a: SpatialEventCollection.Event.InputDevicePose, b: SpatialEventCollection.Event.InputDevicePose) -> Bool {
+        return a.altitude == b.altitude && a.azimuth == b.azimuth
+    }
     public func hash(into hasher: inout Hasher) { hasher.combine(altitude.radians); hasher.combine(azimuth.radians) }
     public var hashValue: Int { var h = Hasher(); hash(into: &h); return h.finalize() }
 }
@@ -1194,6 +1201,9 @@ extension Table {
     public init<Data, Sort: SortComparator>(_ data: Data, children: KeyPath<Data.Element, Data?>, selection: Binding<Set<Value.ID>>, sortOrder: Binding<[Sort]>, columnCustomization: Binding<TableColumnCustomization<Value>>? = nil, @TableColumnBuilder<Value, Sort> columns: () -> Columns) where Rows == TableOutlineGroupContent<Data>, Data: RandomAccessCollection, Columns.TableRowValue == Data.Element, Data.Element == Sort.Compared {
         self.rows = Array(data); self.columns = columns()
     }
+    public init(of valueType: Value.Type, @TableColumnBuilder<Value, Never> columns: () -> Columns, @TableRowBuilder<Value> rows: () -> Rows) {
+        self.rows = []; self.columns = columns(); _ = rows()
+    }
     public init(of valueType: Value.Type, columnCustomization: Binding<TableColumnCustomization<Value>>, @TableColumnBuilder<Value, Never> columns: () -> Columns, @TableRowBuilder<Value> rows: () -> Rows) {
         self.rows = []; self.columns = columns(); _ = rows()
     }
@@ -1774,6 +1784,16 @@ private func _editListContent<Data: MutableCollection & RandomAccessCollection, 
     return ForEach(coll, id: \.id) { (pair: IndexedIdentifierCollection<Data, ID>.Element) in
         let b = Binding<Data.Element>(get: { pair.element }, set: { _ in })
         return EditableCollectionContent(content: rowContent(b), data: base.wrappedValue)
+    }
+}
+
+// ---- P27.3z+20: ModifiedContent as ViewModifier + concat -------------------
+
+extension ModifiedContent: ViewModifier where Content: ViewModifier, Modifier: ViewModifier {
+    public typealias Body = Never
+    public func body(content: _ViewModifierContent) -> Never { fatalError() }
+    public func concat<T>(_ modifier: T) -> ModifiedContent<Self, T> {
+        return ModifiedContent<Self, T>(content: self, modifier: modifier)
     }
 }
 

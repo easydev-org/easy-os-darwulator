@@ -85506,6 +85506,33 @@
     "data"
    ]
   },
+  "s:7SwiftUI15ModifiedContentVA2A12ViewModifierRzAaDR_rlE4Bodya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Body = Never",
+   "title": [
+    "ModifiedContent",
+    "Body"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A12ViewModifierRzAaDR_rlE4body7contents5NeverOAA01_efD0V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func body(content: _ViewModifierContent) -> Never",
+   "title": [
+    "ModifiedContent",
+    "body(content:)"
+   ]
+  },
+  "s:7SwiftUI15ModifiedContentVA2A12ViewModifierRzAaDR_rlE6concatyACyACyxq_Gqd__Gqd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func concat<T>(_ modifier: T) -> ModifiedContent<ModifiedContent<Content, Modifier>, T>",
+   "title": [
+    "ModifiedContent",
+    "concat(_:)"
+   ]
+  },
   "s:7SwiftUI15ModifiedContentVA2A31AccessibilityAttachmentModifierVRs_rlE019accessibilityCustomD0__10importanceACyxAEGAA0eiD3KeyV_AA4TextVSgSo08AXCustomD10ImportanceVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -91788,6 +91815,15 @@
    "title": [
     "EnvironmentValues",
     "accessibilityPrefersHeadAnchorAlternative"
+   ]
+  },
+  "s:7SwiftUI17EnvironmentValuesV4fontAA4FontVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var font: Font? { get set }",
+   "title": [
+    "EnvironmentValues",
+    "font"
    ]
   },
   "s:7SwiftUI17EnvironmentValuesV6locale10Foundation6LocaleVvp": {
@@ -105018,6 +105054,17 @@
     "SpatialEventCollection",
     "Event",
     "InputDevicePose"
+   ]
+  },
+  "s:7SwiftUI22SpatialEventCollectionV0D0V15InputDevicePoseV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SpatialEventCollection.Event.InputDevicePose, b: SpatialEventCollection.Event.InputDevicePose) -> Bool",
+   "title": [
+    "SpatialEventCollection",
+    "Event",
+    "InputDevicePose",
+    "==(_:_:)"
    ]
   },
   "s:7SwiftUI22SpatialEventCollectionV0D0V15InputDevicePoseV4hash4intoys6HasherVz_tF": {
@@ -132159,6 +132206,15 @@
    "title": [
     "Table",
     "init(of:columnCustomization:columns:rows:)"
+   ]
+  },
+  "s:7SwiftUI5TableV2of7columns4rowsACyxq_q0_Gxm_q0_yXEq_yXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(of valueType: Value.Type, @TableColumnBuilder<Value, Never> columns: () -> Columns, @TableRowBuilder<Value> rows: () -> Rows)",
+   "title": [
+    "Table",
+    "init(of:columns:rows:)"
    ]
   },
   "s:7SwiftUI5TableV2of9selection19columnCustomization7columns4rowsACyxq_q0_Gxm_AA7BindingVy2IDQzSgGAKyAA0c6ColumnG0VyxGGq0_yXEq_yXEtcfc": {
