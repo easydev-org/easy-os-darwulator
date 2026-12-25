@@ -385,10 +385,10 @@ extension View {
         let n = _renderAny(content())
         return _ModifiedView(self, _Mod(name: "safeAreaInset", args: ["edge": "\(edge.rawValue)", "spacing": "\(spacing ?? 0)"], safeAreaBuilder: { n }))
     }
-    public func ignoresSafeArea(_ regions: Int = 0, edges: Edge.Set = .all) -> some View {
-        return _ModifiedView(self, _Mod(name: "ignoresSafeArea", args: ["edges": "\(edges.rawValue)"]))
+    public func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View {
+        return _ModifiedView(self, _Mod(name: "ignoresSafeArea", args: ["edges": "\(edges.rawValue)", "regions": "\(regions.rawValue)"]))
     }
-    public func safeAreaPadding(_ length: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["l": "\(length)"])) }
+    public func safeAreaPadding(_ length: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["edges": "15", "length": "\(length)"])) }
     public func coordinateSpace(_ name: Int) -> some View { return _ModifiedView(self, _Mod(name: "coordinateSpace", args: ["name": "\(name)"])) }
     public func coordinateSpace<T>(name: T) -> some View { return self }
     public func scrollPosition(id: Binding<String?>, anchor: Int = 0) -> some View {
@@ -415,12 +415,12 @@ extension View {
         return _ModifiedView(self, _Mod(name: "blendMode", args: ["mode": "\(blendMode.cgIndex)"]))
     }
     public func compositingGroup() -> some View { return _ModifiedView(self, _Mod(name: "compositingGroup")) }
-    public func drawingGroup(opaque: Bool = false, colorMode: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "drawingGroup")) }
     public func mask<Mask: View>(_ mask: Mask) -> some View {
         return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(mask) }))
     }
-    @_disfavoredOverload public func mask<S: View>(alignment: Alignment = .center, @ViewBuilder _ mask: @escaping () -> S) -> some View {
-        return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(mask()) }))
+    public func mask<Mask: View>(alignment: Alignment = .center, @ViewBuilder _ mask: () -> Mask) -> some View {
+        let m = mask()
+        return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(m) }))
     }
     @_disfavoredOverload public func overlay<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
         return self

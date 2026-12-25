@@ -57,14 +57,14 @@ extension View {
 
     // ---- containers / layout ----------------------------------------------
     public func containerBackground<V: View>(for container: ContainerBackgroundPlacement, alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View { return _ModifiedView(self, _Mod(name: "containerBackground")) }
-    public func containerRelativeFrame(_ axes: Axis.Set, alignment: Alignment = .center) -> some View { return _ModifiedView(self, _Mod(name: "containerRelativeFrame")) }
-    public func containerRelativeFrame(_ axes: Axis.Set, count: Int, span: Int = 1, spacing: CGFloat, alignment: Alignment = .center) -> some View { return _ModifiedView(self, _Mod(name: "containerRelativeFrame")) }
+    public func containerRelativeFrame(_ axes: Axis.Set, alignment: Alignment = .center) -> some View { return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes.rawValue)", "align": "\(alignment.h.raw)/\(alignment.v.raw)"])) }
+    public func containerRelativeFrame(_ axes: Axis.Set, count: Int, span: Int = 1, spacing: CGFloat, alignment: Alignment = .center) -> some View { return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes.rawValue)", "count": "\(count)", "span": "\(span)", "align": "\(alignment.h.raw)/\(alignment.v.raw)"])) }
     public func contentMargins(_ length: CGFloat, for placement: ContentMarginPlacement = .automatic) -> some View { return _ModifiedView(self, _Mod(name: "contentMargins", args: ["l": "\(length)"])) }
     public func contentShape<S: Shape>(_ kind: ContentShapeKinds, _ shape: S, eoFill: Bool = false) -> some View { return _ModifiedView(self, _Mod(name: "contentShape")) }
     public func contextMenu<MenuItems: View>(_ contextMenu: ContextMenu<MenuItems>?) -> some View { return _ModifiedView(self, _Mod(name: "contextMenu")) }
     public func defaultScrollAnchor(_ anchor: UnitPoint?, for role: ScrollAnchorRole) -> some View { return _ModifiedView(self, _Mod(name: "defaultScrollAnchor")) }
     public func scenePadding(_ padding: ScenePadding, edges: Edge.Set = .all) -> some View { return _ModifiedView(self, _Mod(name: "scenePadding")) }
-    public func safeAreaPadding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["l": "\(length ?? 0)"])) }
+    public func safeAreaPadding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["edges": "\(edges.rawValue)", "length": "\(length ?? 8)"])) }
     public func inspectorColumnWidth(_ width: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "inspectorColumnWidth")) }
     public func presentationBackground<V: View>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View { return _ModifiedView(self, _Mod(name: "presentationBackground")) }
     public func presentationCompactAdaptation(horizontal horizontalAdaptation: PresentationAdaptation, vertical verticalAdaptation: PresentationAdaptation) -> some View { return _ModifiedView(self, _Mod(name: "presentationCompactAdaptation")) }

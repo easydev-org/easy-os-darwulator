@@ -444,8 +444,8 @@ extension SystemFormatStyle.DateReference {
 extension SystemFormatStyle.DateOffset {
     public func encode(to encoder: Encoder) throws {}
     public init(from decoder: Decoder) throws { self.init(to: Date()) }
-    public static func offset(to date: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, sign: AnyHashable = 0) -> SystemFormatStyle.DateOffset {
-        return SystemFormatStyle.DateOffset(to: date, allowedFields: allowedFields, maxFieldCount: maxFieldCount)
+    public static func offset(to date: Date, allowedFields: Set<Date.ComponentsFormatStyle.Field> = [.year, .month, .week, .day, .hour, .minute, .second], maxFieldCount: Int = 2, sign: NumberFormatStyleConfiguration.SignDisplayStrategy = .automatic) -> SystemFormatStyle.DateOffset {
+        return SystemFormatStyle.DateOffset(to: date, allowedFields: allowedFields, maxFieldCount: maxFieldCount, sign: sign)
     }
 }
 extension SystemFormatStyle.Stopwatch {

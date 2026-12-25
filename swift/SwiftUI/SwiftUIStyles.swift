@@ -3005,11 +3005,14 @@ public struct SpatialEventCollection: Collection {
     }
     public struct Event {
         public var id: ID = ID()
+        public var timestamp: TimeInterval = 0
         public var location: CGPoint = .zero
         public var kind: Kind = .touch
         public var phase: Phase = .active
         public var modifierKeys: EventModifiers = []
-        public struct ID: Hashable { var raw: Int = 0; public init(raw: Int = 0) { self.raw = raw } }
+        public struct ID: Hashable { public var raw: Int = 0; public init(raw: Int = 0) { self.raw = raw } }
+        public struct InputDevicePose: Hashable { public var altitude: Angle = .zero; public var azimuth: Angle = .zero; public init(altitude: Angle = .zero, azimuth: Angle = .zero) { self.altitude = altitude; self.azimuth = azimuth } }
+        public var inputDevicePose: InputDevicePose? = nil
         public enum Kind: Hashable, Sendable { case touch, pointer, stylus }
         public enum Phase: Hashable, Sendable { case active, ended, cancelled }
     }

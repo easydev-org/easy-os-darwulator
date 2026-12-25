@@ -164,13 +164,12 @@ extension Text.Layout {
 
 // ---- SystemFormatStyle -----------------------------------------------------
 
-public typealias AttributedString = NSAttributedString
 
 extension SystemFormatStyle {
     public struct DateReference: Sendable, Equatable {
         public init(to date: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, thresholdField: AnyHashable = 0) {}
         public func calendar(_ calendar: Calendar) -> SystemFormatStyle.DateReference { return self }
-        public func format(_ referenceDate: Date) -> AttributedString { return NSAttributedString(string: "\(referenceDate)") }
+        public func format(_ referenceDate: Date) -> AttributedString { return AttributedString(stringValue: "\(referenceDate)") }
         public func locale(_ locale: Locale) -> SystemFormatStyle.DateReference { return self }
         public func hash(into hasher: inout Hasher) {}
         public static func == (a: SystemFormatStyle.DateReference, b: SystemFormatStyle.DateReference) -> Bool { return true }
@@ -185,49 +184,134 @@ extension SystemFormatStyle {
         }
     }
 
+    static func _precisionDigits(_ d: Duration) -> Int {
+        let comp = d.components
+        if comp.seconds > 0 { return 0 }
+        var a = comp.attoseconds
+        if a == 0 { return 0 }
+        let one: Int64 = 1_000_000_000_000_000_000
+        var digits = 0
+        while a < one && digits < 9 {
+            a *= 10
+            digits += 1
+        }
+        return digits
+    }
+
+    static func _fmtDuration(_ seconds: Double, showsHours: Bool, precision: Int = 0) -> String {
+        let neg = seconds < 0
+        var s = abs(seconds)
+        let h = Int(s / 3600); s -= Double(h) * 3600
+        let m = Int(s / 60); s -= Double(m) * 60
+        let sec = Int(s)
+        var frac = 0
+        if precision > 0 {
+            var p = 1.0
+            var i = 0
+            while i < precision { p *= 10; i += 1 }
+            frac = Int((s - Double(sec)) * p)
+        }
+        var out = (showsHours || h > 0)
+            ? "\(h):\(m < 10 ? "0" : "")\(m):\(sec < 10 ? "0" : "")\(sec)"
+            : "\(m):\(sec < 10 ? "0" : "")\(sec)"
+        if precision > 0 {
+            out += "."
+            var digits = "\(frac)"
+            while digits.count < precision { digits = "0" + digits }
+            out += digits
+        }
+        return (neg ? "-" : "") + out
+    }
+
     public struct DateOffset: Sendable, Equatable {
-        public init(to anchor: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, sign: Any = 0) {}
+        private var anchor: Date = Date(timeIntervalSince1970: 0)
+        private var maxFieldCount: Int = 2
+        public init(to anchor: Date, allowedFields: Set<Date.ComponentsFormatStyle.Field> = [.year, .month, .week, .day, .hour, .minute, .second], maxFieldCount: Int = 2, sign: NumberFormatStyleConfiguration.SignDisplayStrategy = .automatic) {
+            self.anchor = anchor; self.maxFieldCount = maxFieldCount
+        }
         public func calendar(_ calendar: Calendar) -> SystemFormatStyle.DateOffset { return self }
-        public func format(_ destDate: Date) -> AttributedString { return NSAttributedString(string: "\(destDate)") }
+        public func format(_ destDate: Date) -> AttributedString {
+            let delta = Int(destDate.timeIntervalSince(anchor).rounded())
+            let sign = delta < 0 ? "\u{2212}" : "+"
+            let d = abs(delta)
+            if d >= 86400 { return AttributedString(stringValue: "\(sign)\(d / 86400)d") }
+            if d >= 3600 { return AttributedString(stringValue: "\(sign)\(d / 3600)h") }
+            if d >= 60 { return AttributedString(stringValue: "\(sign)\(d / 60)m") }
+            return AttributedString(stringValue: "\(sign)\(d)s")
+        }
         public func locale(_ locale: Locale) -> SystemFormatStyle.DateOffset { return self }
-        public func hash(into hasher: inout Hasher) {}
-        public static func == (a: SystemFormatStyle.DateOffset, b: SystemFormatStyle.DateOffset) -> Bool { return true }
+        public func hash(into hasher: inout Hasher) { hasher.combine(anchor.timeIntervalSince1970); hasher.combine(maxFieldCount) }
+        public static func == (a: SystemFormatStyle.DateOffset, b: SystemFormatStyle.DateOffset) -> Bool { return a.anchor == b.anchor && a.maxFieldCount == b.maxFieldCount }
         public typealias FormatInput = Date
         public typealias FormatOutput = AttributedString
-        public func discreteInput(before referenceDate: Date) -> Date? { return nil }
-        public func discreteInput(after referenceDate: Date) -> Date? { return nil }
+        public func discreteInput(before referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(-60) }
+        public func discreteInput(after referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(60) }
     }
 
     public struct Stopwatch: Sendable, Equatable {
-        public init(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) {}
-        public func format(_ destDate: Date) -> AttributedString { return NSAttributedString(string: "\(destDate)") }
+        private var startDate: Date = Date(timeIntervalSince1970: 0)
+        private var showsHours: Bool = true
+        private var maxPrecision: Int = 0
+        public init(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 4, maxPrecision: Duration = .milliseconds(10)) {
+            self.startDate = startDate; self.showsHours = showsHours
+            self.maxPrecision = SystemFormatStyle._precisionDigits(maxPrecision)
+        }
+        public func format(_ destDate: Date) -> AttributedString {
+            return AttributedString(stringValue: SystemFormatStyle._fmtDuration(destDate.timeIntervalSince(startDate), showsHours: showsHours, precision: maxPrecision))
+        }
         public func locale(_ locale: Locale) -> SystemFormatStyle.Stopwatch { return self }
-        public func hash(into hasher: inout Hasher) {}
-        public static func == (a: SystemFormatStyle.Stopwatch, b: SystemFormatStyle.Stopwatch) -> Bool { return true }
+        public func hash(into hasher: inout Hasher) { hasher.combine(startDate.timeIntervalSince1970); hasher.combine(showsHours) }
+        public static func == (a: SystemFormatStyle.Stopwatch, b: SystemFormatStyle.Stopwatch) -> Bool { return a.startDate == b.startDate && a.showsHours == b.showsHours }
         public typealias FormatInput = Date
         public typealias FormatOutput = AttributedString
-        public func discreteInput(before referenceDate: Date) -> Date? { return nil }
-        public func discreteInput(after referenceDate: Date) -> Date? { return nil }
-        public static func stopwatch(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> Self {
+        public func discreteInput(before referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(-1) }
+        public func discreteInput(after referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(1) }
+        public static func stopwatch(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 4, maxPrecision: Duration = .milliseconds(10)) -> Self {
             return Self(startingAt: startDate, showsHours: showsHours, maxFieldCount: maxFieldCount, maxPrecision: maxPrecision)
         }
     }
 
     public struct Timer: Sendable, Equatable {
-        public init(countingUpIn upInterval: ClosedRange<Date>? = nil, countingDownIn downInterval: ClosedRange<Date>? = nil, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) {}
-        public func format(_ destDate: Date) -> AttributedString { return NSAttributedString(string: "\(destDate)") }
+        private var upStart: Date? = nil
+        private var downEnd: Date? = nil
+        private var showsHours: Bool = true
+        private var maxPrecision: Int = 0
+        public init(countingUpIn upInterval: ClosedRange<Date>? = nil, countingDownIn downInterval: ClosedRange<Date>? = nil, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) {
+            self.upStart = upInterval?.lowerBound; self.downEnd = downInterval?.upperBound
+            self.showsHours = showsHours; self.maxPrecision = (maxPrecision as? Int) ?? 0
+        }
+        public init(countingUpIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1)) {
+            self.upStart = interval.lowerBound; self.downEnd = nil
+            self.showsHours = showsHours; self.maxPrecision = SystemFormatStyle._precisionDigits(maxPrecision)
+        }
+        public init(countingDownIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1)) {
+            self.upStart = nil; self.downEnd = interval.upperBound
+            self.showsHours = showsHours; self.maxPrecision = SystemFormatStyle._precisionDigits(maxPrecision)
+        }
+        public func format(_ destDate: Date) -> AttributedString {
+            var secs = destDate.timeIntervalSince1970
+            if let u = upStart { secs = destDate.timeIntervalSince(u) }
+            if let e = downEnd { secs = e.timeIntervalSince(destDate) }
+            return AttributedString(stringValue: SystemFormatStyle._fmtDuration(secs, showsHours: showsHours, precision: maxPrecision))
+        }
         public func locale(_ locale: Locale) -> SystemFormatStyle.Timer { return self }
-        public func hash(into hasher: inout Hasher) {}
-        public static func == (a: SystemFormatStyle.Timer, b: SystemFormatStyle.Timer) -> Bool { return true }
+        public func hash(into hasher: inout Hasher) { hasher.combine(upStart?.timeIntervalSince1970 ?? 0); hasher.combine(downEnd?.timeIntervalSince1970 ?? 0) }
+        public static func == (a: SystemFormatStyle.Timer, b: SystemFormatStyle.Timer) -> Bool { return a.upStart == b.upStart && a.downEnd == b.downEnd }
         public typealias FormatInput = Date
         public typealias FormatOutput = AttributedString
-        public func discreteInput(before referenceDate: Date) -> Date? { return nil }
-        public func discreteInput(after referenceDate: Date) -> Date? { return nil }
+        public func discreteInput(before referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(-1) }
+        public func discreteInput(after referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(1) }
         public static func timer(countingDownIn interval: ClosedRange<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> Self {
             return Self(countingDownIn: interval, showsHours: showsHours, maxFieldCount: maxFieldCount, maxPrecision: maxPrecision)
         }
         public static func timer(countingUpIn interval: ClosedRange<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> Self {
             return Self(countingUpIn: interval, showsHours: showsHours, maxFieldCount: maxFieldCount, maxPrecision: maxPrecision)
+        }
+        public static func timer(countingUpIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1)) -> Self {
+            return Self(countingUpIn: interval, showsHours: showsHours, maxFieldCount: maxFieldCount, maxPrecision: maxPrecision)
+        }
+        public static func timer(countingDownIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1)) -> Self {
+            return Self(countingDownIn: interval, showsHours: showsHours, maxFieldCount: maxFieldCount, maxPrecision: maxPrecision)
         }
     }
 }

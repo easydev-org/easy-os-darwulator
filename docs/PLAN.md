@@ -3288,3 +3288,35 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 结果：**SwiftUI 覆盖率 99.4% → 100.0%**（common 59,356 → 59,690 / 59,691），**SwiftUICore 96.8% → 100.0%**（common 9,806 → 9,905 / 9,908）；
   conformance 0/0（new=0）；12 个 Apple-SDK 客户端 100%；host 74/74、oracle 12/12、dual/dual3/layout/symleak 全 PASS；ABI 基线 15,489 符号；
   apple_symbol_gate 基线重写。
+
+
+## P27.3z+19 — 修饰符真实渲染/布局行为、SystemFormatStyle 算法、真实行为 E2E、新 Apple-SDK 客户端 100%
+
+- 渲染器 `swift/SwiftUI/SwiftUI.swift`：
+  - 离屏栅格化滤镜（`_drawRasterized`）：`blur`/`grayscale`/`saturation`/`brightness`/`contrast`/`colorInvert`/`colorMultiply`/`hueRotation`
+    以完整画布坐标离屏渲染后做像素滤波（blur 为分离式 box blur，alpha 预乘），`drawingGroup()` 走离屏合成；
+    `opacity` 叠加父 alpha（不再覆盖）；`compositingGroup()` 使用透明度层；`mask(_:)` 生成真实遮罩像素（`ctx.clip(to:mask:)`）；
+    `shadow` 记录 `shadowCount`；`italic()` 以 0.2 斜切矩阵绘制并记录 `italicCount`；`Text` 内联斜体（`Font.italic`）同样斜切。
+  - 文本真实布局/绘制：`truncationMode`（head/tail/middle）生成省略号截断标签；`minimumScaleFactor` 在测量与绘制时真实缩放字号；
+    `kerning`/`tracking` 扩展绘制宽度；`safeAreaPadding` 真实内缩测量与绘制；`containerRelativeFrame` 按容器轴向/对齐测量与放置；
+    `fixedSize` 真实固定轴尺寸。
+  - `_Env` 新增 `truncation`/`minScale`/`italic`；`_RenderStats` 新增 `italicCount`/`softMaskCount`/`offscreenFilters`/`drawingGroups`/`compositingGroups`。
+- `SwiftUISurface4P27.swift` 算法实现：`SpatialEventCollection.firstRange/ranges/indices/split/starts/trimmingPrefix`、
+  `Binding.difference(from:by:)`（基于 `CollectionDifference`）、`SystemFormatStyle` 的 `input(after:/before:)`、
+  `Image(size:renderer:)` 实际调用 renderer 并生成位图。
+- `SwiftUITextLayoutP27.swift`：`SystemFormatStyle.DateOffset/Stopwatch/Timer` 真实状态与格式化（相对偏移、计时、小数精度），
+  `Stopwatch`/`Timer`/`DateOffset` 支持 Apple 形状 `Duration` 精度与 `Range<Date>` 初始化器、
+  `Date.ComponentsFormatStyle.Field` 与 `NumberFormatStyleConfiguration.SignDisplayStrategy` 默认参数；三个类型声明
+  `DiscreteFormatStyle` 一致性；`LocalizedStringKey.StringInterpolation.appendInterpolation(_:format:)` 支持 `AttributedString` 输出。
+- Foundation：新增 `DiscreteFormatStyle` 协议及 `Date` 扩展、`Date.ComponentsFormatStyle(.Field/.Style/.format)`、
+  `NumberFormatStyleConfiguration.SignDisplayStrategy`、`AttributedString` 值类型、`Locale/Calendar.autoupdatingCurrent`。
+- SwiftUI 补全：Apple ABI 修饰符辅助类型 `_MaskAlignmentEffect<Mask>`、`SafeAreaPaddingModifier`（`init(edges:insets:)` + `ViewModifier`）、
+  `_SafeAreaRegionsIgnoringLayout`（`ViewModifier`/`Animatable`）；`View.ignoresSafeArea(_ regions: SafeAreaRegions, edges:)`
+  与 `View.mask<Mask>(alignment:_ mask: () -> Mask)` 改为 Apple 形状且可内联；`Binding: BidirectionalCollection/RandomAccessCollection`。
+- 新增真实行为 E2E `tests/ui/p273b.swift` + `tests/ui/run_p273b.sh`（接入 `tests/run_all.sh`，总数 74 → 75）：
+  像素级校验 blur/colorInvert/grayscale/colorMultiply/brightness、`drawingGroup`/`compositingGroup`/`mask` 像素、文本截断/缩放/斜体、
+  `containerRelativeFrame`/`safeAreaPadding` 帧布局、SystemFormatStyle 输出、`SpatialEventCollection`、`Binding.difference`、
+  `Image(size:renderer:)` 像素。`tests/corpus/modifiers/golden.txt` 因斜体新增 3 个绘制 op 而重生成。
+- 新增 Apple-SDK 客户端 `tests/abi/apple_clients/swiftui_full_surface.swift`（189 个未定义符号，**100.0%** 解析）；
+  12 → 13 个客户端全部 100%。conformance 0/0（SwiftUI 100.0%，59,689/59,691；SwiftUICore 100.0%，9,905/9,908）；
+  ABI 基线 15,489 → 15,580 符号；host 75/75、oracle 12/12、dual/dual3/layout/symleak 全 PASS。

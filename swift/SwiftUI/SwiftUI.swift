@@ -4278,6 +4278,12 @@ public struct _RenderStats {
     public var phaseAnimatorPhases: [Int] = []
     public var keyframeAnimatorCalls = 0
     public var keyframeValues: [String] = []
+    public var italicCount = 0
+    public var softMaskCount = 0
+    public var offscreenFilters = 0
+    public var drawingGroups = 0
+    public var compositingGroups = 0
+    public var measuredSizes: [String] = []
 }
 
 struct _Env {
@@ -4303,6 +4309,9 @@ struct _Env {
     var tracking: CGFloat = 0
     var lineSpacing: CGFloat = 0
     var isFocusable: Bool = false
+    var truncation: Int = 0
+    var minScale: CGFloat = 1
+    var italic: Bool = false
 }
 
 func _swDouble(_ s: String, _ def: Double = 0) -> Double {
@@ -4343,6 +4352,29 @@ func _dwObservationIsTrackingPublic() -> Bool { return _dwObservationIsTrackingR
 
 func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
     return CGTextWidth(text, fontSize)
+}
+
+/// Truncate text to `width` using an ellipsis (0 tail, 1 head, 2 middle).
+func _swTruncateText(_ text: String, fontSize: CGFloat, width: CGFloat, mode: Int) -> String {
+    guard width > 0, text.count > 1, _swTextWidth(text, fontSize) > width else { return text }
+    let ell = "\u{2026}"
+    let chars = Array(text)
+    var keep = chars.count
+    while keep > 1 {
+        let s: String
+        if mode == 1 {
+            s = ell + String(chars[(chars.count - (keep - 1))...])
+        } else if mode == 2 {
+            let half = (keep - 1) / 2
+            let rest = keep - 1 - half
+            s = String(chars[0..<half]) + ell + String(chars[(chars.count - rest)...])
+        } else {
+            s = String(chars[0..<(keep - 1)]) + ell
+        }
+        if _swTextWidth(s, fontSize) <= width { return s }
+        keep -= 1
+    }
+    return ell
 }
 
 func _flatten(_ nodes: [_VNode]) -> [_VNode] {
@@ -4584,6 +4616,11 @@ public final class _SwiftUIRenderer {
             }
             let size = env.fontSize
             let natural = _swTextWidth(t, size)
+            if env.minScale < 1 && pw >= 0 && pw > 0 && natural > pw {
+                let sc = max(env.minScale, pw / natural)
+                let ss = size * sc
+                return CGSize(width: min(_swTextWidth(t, ss), pw), height: ss * 1.3)
+            }
             let lineH = size * 1.3
             if t.contains("\n") {
                 let lines = t.split(separator: "\n", omittingEmptySubsequences: false)
@@ -4591,6 +4628,9 @@ public final class _SwiftUIRenderer {
                 var w = widest
                 if env.textAlign != 0 && pw >= 0 { w = pw }
                 return CGSize(width: w, height: CGFloat(lines.count) * lineH)
+            }
+            if env.truncation != 0 && pw >= 0 && pw > 0 && natural > pw {
+                return CGSize(width: pw, height: lineH)
             }
             if pw >= 0 && pw > 0 && natural > pw && t.count > 1 {
                 // Greedy word/char wrap using real glyph advances.
@@ -4800,6 +4840,7 @@ public final class _SwiftUIRenderer {
         case "font":
             cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
             if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            if m.args["italic"] == "1" { cenv.italic = true }
             return _measure(child, proposed: proposed, env: cenv)
         case "font.weight":
             if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
@@ -4827,7 +4868,7 @@ public final class _SwiftUIRenderer {
                 return _measure(kc(child), proposed: proposed, env: env)
             }
             return _measure(child, proposed: proposed, env: env)
-        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "italic", "underline", "aspectRatio", "fixedSize", "layoutPriority", "rowInsets", "rowSeparator", "scaledToFit", "scaledToFill", "textAlign", "keyboard", "mask", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
+        case "background.color", "cornerRadius", "border", "clip", "clipped", "shadow", "hidden", "onTap", "onAppear", "animation", "transition", "preference", "onPreferenceChange", "navigationDestination", "help", "navTitle", "zIndex", "id", "tag", "buttonStyle", "textFieldStyle", "toggleStyle", "pickerStyle", "accent", "underline", "aspectRatio", "layoutPriority", "rowInsets", "rowSeparator", "scaledToFit", "scaledToFill", "textAlign", "keyboard", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "accessibilityIdentifier", "accessibilityTraits", "accessibilityHeading", "accessibilitySortPriority", "accessibilityInputLabels", "accessibilityAction", "accessibilityScrollAction", "accessibilityZoomAction", "accessibilityCustomContent", "accessibilityTextContentType", "accessibilityDirectTouch", "accessibilityActivationPoint", "accessibilityHidden", "focusable", "focused", "defaultFocus", "focusEffectDisabled", "focusScope", "focusSection", "scrollTargetBehavior", "scrollTargetLayout", "scrollPosition", "scrollClipDisabled", "scrollIndicators", "defaultScrollAnchor", "scrollBounceBehavior", "scrollDismissesKeyboard", "scrollDisabled", "scrollInputBehavior", "scrollTransition", "presentationDetents", "presentationDragIndicator", "presentationBackground", "presentationCornerRadius", "presentationBackgroundInteraction", "presentationContentInteraction", "presentationCompactAdaptation", "presentationSizing", "interactiveDismissDisabled", "presentationCaptured", "inspector", "inspectorColumnWidth", "toggleStyle", "labelStyle", "menuStyle", "formStyle", "groupBoxStyle", "navigationSplitViewStyle", "tabViewStyle", "tableStyle", "textEditorStyle", "navigationViewStyle", "listStyle", "controlSize", "buttonBorderShape", "buttonRepeatBehavior", "badge", "badgeProminence", "searchable", "searchScopes", "searchSuggestions", "searchCompletion", "toolbar", "toolbarBackground", "toolbarRole", "toolbarColorScheme", "toolbarTitleDisplayMode", "toolbarLabelStyle", "toolbarVisibility", "navigationTitle", "navigationSubtitle", "navigationBarTitleDisplayMode":
             return _measure(child, proposed: proposed, env: cenv)
         case "background.view", "overlay.view":
             let cs = _measure(child, proposed: proposed, env: env)
@@ -4864,7 +4905,38 @@ public final class _SwiftUIRenderer {
                 return CGSize(width: cs.width + isz.width, height: max(cs.height, isz.height))
             }
             return cs
-        case "drag", "onHover", "onLongPress", "magnify", "magnifyEnd", "rotate", "rotateEnd", "contextMenu", "toolbar", "searchable", "popover", "confirmationDialog", "ignoresSafeArea", "safeAreaPadding", "coordinateSpace", "scrollTargetBehavior", "scrollTargetLayout", "compositingGroup", "drawingGroup", "visualEffect", "containerRelativeFrame", "onSubmit", "keyboardShortcut", "submitLabel", "focused", "accessibilityLabel", "accessibilityIdentifier", "accessibilityHint", "accessibilityValue", "accessibilityHidden", "controlSize", "allowsHitTesting", "truncationMode", "minimumScaleFactor", "monospacedDigit", "textCase", "tracking", "kerning", "lineSpacing", "baselineOffset", "inspector", "fileImporter", "fileExporter", "onDrop", "onDrag", "task", "refreshable", "scrollPosition", "redacted", "privacySensitive", "blendMode", "mask":
+        case "fixedSize":
+            let cs = _measure(child, proposed: CGSize(width: m.fixedX ? -1 : proposed.width, height: m.fixedY ? -1 : proposed.height), env: env)
+            return CGSize(width: m.fixedX ? cs.width : (proposed.width >= 0 ? proposed.width : cs.width),
+                          height: m.fixedY ? cs.height : (proposed.height >= 0 ? proposed.height : cs.height))
+        case "safeAreaPadding":
+            let (t, l, b, r) = _modInsets(m)
+            let inner = CGSize(width: proposed.width >= 0 ? max(0, proposed.width - l - r) : -1,
+                               height: proposed.height >= 0 ? max(0, proposed.height - t - b) : -1)
+            let cs = _measure(child, proposed: inner, env: env)
+            return CGSize(width: cs.width + l + r, height: cs.height + t + b)
+        case "containerRelativeFrame":
+            let axes = Int(_swDouble(m.args["axes"] ?? "3", 3))
+            let cs = _measure(child, proposed: CGSize(width: (axes & 1) != 0 ? proposed.width : -1, height: (axes & 2) != 0 ? proposed.height : -1), env: env)
+            var w = cs.width, h = cs.height
+            if (axes & 1) != 0 && proposed.width >= 0 { w = proposed.width }
+            if (axes & 2) != 0 && proposed.height >= 0 { h = proposed.height }
+            return CGSize(width: w, height: h)
+        case "italic":
+            cenv.italic = m.args["on"] != "0"
+            return _measure(child, proposed: proposed, env: cenv)
+        case "truncationMode":
+            let mode = m.args["mode"] ?? "tail"
+            cenv.truncation = mode == "head" ? 1 : (mode == "middle" ? 2 : (mode == "tail" ? 3 : 0))
+            return _measure(child, proposed: proposed, env: cenv)
+        case "minimumScaleFactor":
+            cenv.minScale = CGFloat(_swDouble(m.args["f"] ?? "1", 1))
+            return _measure(child, proposed: proposed, env: cenv)
+        case "mask":
+            return _measure(child, proposed: proposed, env: env)
+        case "compositingGroup", "drawingGroup":
+            return _measure(child, proposed: proposed, env: env)
+        case "drag", "onHover", "onLongPress", "magnify", "magnifyEnd", "rotate", "rotateEnd", "contextMenu", "toolbar", "searchable", "popover", "confirmationDialog", "ignoresSafeArea", "coordinateSpace", "scrollTargetBehavior", "scrollTargetLayout", "visualEffect", "onSubmit", "keyboardShortcut", "submitLabel", "focused", "accessibilityLabel", "accessibilityIdentifier", "accessibilityHint", "accessibilityValue", "accessibilityHidden", "controlSize", "allowsHitTesting", "monospacedDigit", "textCase", "tracking", "kerning", "lineSpacing", "baselineOffset", "inspector", "fileImporter", "fileExporter", "onDrop", "onDrag", "task", "refreshable", "scrollPosition", "redacted", "privacySensitive", "blendMode", "mask":
             if m.name == "mask", let mb = m.builder {
                 return _measure(mb(), proposed: proposed, env: env)
             }
@@ -5035,10 +5107,34 @@ public final class _SwiftUIRenderer {
                 ctx.fill(rect)
                 return
             }
-            ctx.drawTextAligned(t, in: rect, fontSize: env.fontSize, color: env.foreground._cg, alignment: env.textAlign)
+            var drawT = t
+            var fontSize = env.fontSize
+            let availW = rect.width
+            let nat = _swTextWidth(drawT, fontSize)
+            if env.minScale < 1 && availW > 0 && nat > availW {
+                fontSize = max(env.fontSize * env.minScale, env.fontSize * availW / nat)
+            }
+            if env.truncation != 0 && !t.contains("\n") && availW > 0 {
+                drawT = _swTruncateText(drawT, fontSize: fontSize, width: availW, mode: env.truncation)
+            }
+            let drawRect = env.kerning != 0 || env.tracking != 0
+                ? CGRect(x: rect.minX, y: rect.minY, width: rect.width + (env.kerning + env.tracking) * CGFloat(max(0, drawT.count - 1)), height: rect.height)
+                : rect
+            if env.italic {
+                stats.italicCount += 1
+                ctx.saveGState()
+                ctx.concatenate(CGAffineTransform(a: 1, b: 0, c: 0.2, d: 1, tx: -rect.minY * 0.2, ty: 0))
+                ctx.drawTextAligned(drawT, in: drawRect, fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign)
+                if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
+                    ctx.drawTextAligned(drawT, in: drawRect.offsetBy(dx: 1, dy: 0), fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign)
+                }
+                ctx.restoreGState()
+                return
+            }
+            ctx.drawTextAligned(drawT, in: drawRect, fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign)
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
                 // Faux bold: draw the glyphs once more shifted right by 1px.
-                ctx.drawTextAligned(t, in: rect.offsetBy(dx: 1, dy: 0), fontSize: env.fontSize, color: env.foreground._cg, alignment: env.textAlign)
+                ctx.drawTextAligned(drawT, in: drawRect.offsetBy(dx: 1, dy: 0), fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign)
             }
             return
         case "Image", "Image.symbol":
@@ -5688,6 +5784,7 @@ public final class _SwiftUIRenderer {
             var cenv = env
             cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
             if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            if m.args["italic"] == "1" { cenv.italic = true }
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return
@@ -5705,15 +5802,78 @@ public final class _SwiftUIRenderer {
             ctx.stroke(CGRect(x: rect.minX, y: rect.maxY - 2, width: rect.width, height: 0.5))
             return
         case "italic":
+            if m.args["on"] == "0" {
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                return
+            }
+            stats.italicCount += 1
+            var ienv = env
+            ienv.italic = true
+            ctx.saveGState()
+            ctx.concatenate(CGAffineTransform(a: 1, b: 0, c: 0.2, d: 1, tx: -rect.minY * 0.2, ty: 0))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: ienv, ctx: ctx)
+            ctx.restoreGState()
+            return
+        case "truncationMode":
+            var tenv = env
+            let mode = m.args["mode"] ?? "tail"
+            tenv.truncation = mode == "head" ? 1 : (mode == "middle" ? 2 : (mode == "tail" ? 3 : 0))
+            stats.truncationModes.append(mode)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: tenv, ctx: ctx)
+            return
+        case "minimumScaleFactor":
+            var menv = env
+            menv.minScale = CGFloat(_swDouble(m.args["f"] ?? "1", 1))
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: menv, ctx: ctx)
+            return
+        case "safeAreaPadding":
+            let (t, l, b, r) = _modInsets(m)
+            let cr = CGRect(x: rect.minX + l, y: rect.minY + t, width: max(0, rect.width - l - r), height: max(0, rect.height - t - b))
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "containerRelativeFrame":
+            let axes = Int(_swDouble(m.args["axes"] ?? "3", 3))
+            var w = rect.width, h = rect.height
+            if (axes & 1) == 0 { w = _measure(child, proposed: CGSize(width: -1, height: h), env: env).width }
+            if (axes & 2) == 0 { h = _measure(child, proposed: CGSize(width: w, height: -1), env: env).height }
+            let cs = _measure(child, proposed: CGSize(width: w, height: h), env: env)
+            var align = Alignment.center
+            if let al = m.args["align"] {
+                let parts = al.split(separator: "/")
+                if parts.count == 2 { align = Alignment(horizontal: HorizontalAlignment(raw: String(parts[0])), vertical: VerticalAlignment(raw: String(parts[1]))) }
+            }
+            let box = CGRect(x: rect.minX, y: rect.minY, width: w, height: h)
+            let cr = CGRect(origin: _alignOrigin(align, child: cs, in: box), size: cs)
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
+            return
+        case "compositingGroup":
+            stats.compositingGroups += 1
+            ctx.saveGState()
+            ctx.beginTransparencyLayer()
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
+            ctx.endTransparencyLayer()
+            ctx.restoreGState()
+            return
+        case "drawingGroup":
+            stats.drawingGroups += 1
+            stats.effectModifiers.append("drawingGroup")
+            _drawRasterized(n, child, rect: rect, env: env, ctx: ctx, kind: "none", amount: 0)
             return
         case "opacity":
             var cenv = env
             let o = _swDouble(m.args["value"] ?? "1", 1)
             cenv.opacity *= o
+            stats.opacityValues.append(o)
+            let prevAlpha = ctx.alpha
             ctx.saveGState()
-            ctx.setAlpha(CGFloat(o))
+            ctx.setAlpha(prevAlpha * CGFloat(o))
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             ctx.restoreGState()
@@ -5832,6 +5992,7 @@ public final class _SwiftUIRenderer {
             ctx.restoreGState()
             return
         case "shadow":
+            stats.shadowCount += 1
             let rad = CGFloat(_swDouble(m.args["radius"] ?? "2", 2))
             let sx = CGFloat(_swDouble(m.args["x"] ?? "0")), sy = CGFloat(_swDouble(m.args["y"] ?? "0"))
             let col = m.color ?? Color(red: 0, green: 0, blue: 0, opacity: 0.33)
@@ -5965,6 +6126,108 @@ public final class _SwiftUIRenderer {
 
 
     // ---- P19 modifier drawing ----
+    // ---- P27.3z+19: offscreen rasterization for filters / blur / drawingGroup ----
+    private func _drawRasterized(_ n: _VNode, _ child: _VNode, rect: CGRect, env: _Env, ctx: CGContext, kind: String, amount: Double, color: Color? = nil) {
+        let w = max(1, ctx.width), h = max(1, ctx.height)
+        let tmp = CGContext(width: w, height: h)
+        _draw(child, rect: rect, env: env, ctx: tmp)
+        n.childRects = [rect]
+        var px = tmp._rasterBuffer()
+        if kind != "none" {
+            stats.offscreenFilters += 1
+            if kind == "blur" {
+                px = _filterBlur(px, width: w, height: h, radius: max(0, Int(amount.rounded(.toNearestOrAwayFromZero))))
+            } else if kind == "grayscale" {
+                px = _filterChannel(px) { r, g, b in
+                    let lum = 0.299 * r + 0.587 * g + 0.114 * b
+                    return (r + (lum - r) * amount, g + (lum - g) * amount, b + (lum - b) * amount)
+                }
+            } else if kind == "saturation" {
+                px = _filterChannel(px) { r, g, b in
+                    let lum = 0.299 * r + 0.587 * g + 0.114 * b
+                    return (lum + (r - lum) * amount, lum + (g - lum) * amount, lum + (b - lum) * amount)
+                }
+            } else if kind == "brightness" {
+                let d = amount * 255.0
+                px = _filterChannel(px) { r, g, b in (r + d, g + d, b + d) }
+            } else if kind == "contrast" {
+                px = _filterChannel(px) { r, g, b in ((r - 127.5) * amount + 127.5, (g - 127.5) * amount + 127.5, (b - 127.5) * amount + 127.5) }
+            } else if kind == "colorInvert" {
+                px = _filterChannel(px) { r, g, b in (255 - r, 255 - g, 255 - b) }
+            } else if kind == "colorMultiply" {
+                let cr = (color?.r ?? 1) * 255.0, cg = (color?.g ?? 1) * 255.0, cb = (color?.b ?? 1) * 255.0
+                px = _filterChannel(px) { r, g, b in (r * cr / 255.0, g * cg / 255.0, b * cb / 255.0) }
+            } else if kind == "hueRotation" {
+                let a = CGFloat(amount) * .pi / 180
+                let cs = Double(_swCos(a)), sn = Double(_swSin(a))
+                let m00 = 0.213 + cs * 0.787 - sn * 0.213
+                let m01 = 0.715 - cs * 0.715 - sn * 0.715
+                let m02 = 0.072 - cs * 0.072 + sn * 0.928
+                let m10 = 0.213 - cs * 0.213 + sn * 0.143
+                let m11 = 0.715 + cs * 0.285 + sn * 0.140
+                let m12 = 0.072 - cs * 0.072 - sn * 0.283
+                let m20 = 0.213 - cs * 0.213 - sn * 0.787
+                let m21 = 0.715 - cs * 0.715 + sn * 0.715
+                let m22 = 0.072 + cs * 0.928 + sn * 0.072
+                px = _filterChannel(px) { r, g, b in (r * m00 + g * m01 + b * m02, r * m10 + g * m11 + b * m12, r * m20 + g * m21 + b * m22) }
+            }
+        }
+        ctx.drawPixels(px, width: w, height: h, in: CGRect(x: 0, y: 0, width: CGFloat(w), height: CGFloat(h)))
+    }
+
+    private func _filterChannel(_ px: [UInt8], _ f: (Double, Double, Double) -> (Double, Double, Double)) -> [UInt8] {
+        var out = px
+        var i = 0
+        let n = px.count / 4
+        func c(_ v: Double) -> UInt8 { return UInt8(max(0, min(255, v))) }
+        while i < n {
+            let r = Double(px[i * 4]), g = Double(px[i * 4 + 1]), b = Double(px[i * 4 + 2])
+            let (nr, ng, nb) = f(r, g, b)
+            out[i * 4] = c(nr); out[i * 4 + 1] = c(ng); out[i * 4 + 2] = c(nb)
+            i += 1
+        }
+        return out
+    }
+
+    private func _filterBlur(_ px: [UInt8], width w: Int, height h: Int, radius r: Int) -> [UInt8] {
+        if r <= 0 { return px }
+        var cur = px
+        var tmp = px
+        // horizontal then vertical box blur (clamped edges), premultiplied alpha
+        for pass in 0..<2 {
+            let src = pass == 0 ? cur : tmp
+            var dst = src
+            let n = 2 * r + 1
+            var y = 0
+            while y < h {
+                var x = 0
+                while x < w {
+                    var sr = 0.0, sg = 0.0, sb = 0.0, sa = 0.0
+                    var k = -r
+                    while k <= r {
+                        let sx = pass == 0 ? max(0, min(w - 1, x + k)) : x
+                        let sy = pass == 0 ? y : max(0, min(h - 1, y + k))
+                        let o = (sy * w + sx) * 4
+                        let a = Double(src[o + 3])
+                        sr += Double(src[o]) * a; sg += Double(src[o + 1]) * a; sb += Double(src[o + 2]) * a; sa += a
+                        k += 1
+                    }
+                    let o = (y * w + x) * 4
+                    if sa > 0 {
+                        dst[o] = UInt8(max(0, min(255, sr / sa)))
+                        dst[o + 1] = UInt8(max(0, min(255, sg / sa)))
+                        dst[o + 2] = UInt8(max(0, min(255, sb / sa)))
+                    }
+                    dst[o + 3] = UInt8(max(0, min(255, sa / Double(n))))
+                    x += 1
+                }
+                y += 1
+            }
+            if pass == 0 { tmp = dst } else { cur = dst }
+        }
+        return cur
+    }
+
     func _drawP19Modifier(_ n: _VNode, m: _Mod, child: _VNode, rect: CGRect, env: _Env, ctx: CGContext) -> Bool {
         switch m.name {
         case "scaleEffect":
@@ -5992,23 +6255,20 @@ public final class _SwiftUIRenderer {
             ctx.restoreGState()
             return true
         case "blur":
-            // Headless rasterizer has no gaussian kernel; record the radius and
-            // draw the child with reduced alpha to make the effect observable.
             stats.blurRadii.append(Double(m.blurRadius))
-            var cenv = env
-            cenv.opacity *= max(0.0, 1.0 - min(0.5, Double(m.blurRadius) / 40.0))
-            n.childRects = [rect]
-            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            if m.blurRadius <= 0 {
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                return true
+            }
+            _drawRasterized(n, child, rect: rect, env: env, ctx: ctx, kind: "blur", amount: Double(m.blurRadius))
             return true
         case "grayscale", "saturation", "brightness", "contrast", "hueRotation", "colorInvert", "colorMultiply":
             stats.effectModifiers.append(m.name)
-            var cenv = env
-            if m.name == "grayscale" {
-                let amt = _swDouble(m.args["amount"] ?? "1", 1)
-                cenv.foreground = Color(red: 0.5 + (0.5 - env.foreground.r) * (1 - amt), green: 0.5, blue: 0.5)
-            }
-            n.childRects = [rect]
-            _draw(child, rect: rect, env: cenv, ctx: ctx)
+            var amt = _swDouble(m.args["amount"] ?? "1", 1)
+            if m.name == "saturation" || m.name == "brightness" || m.name == "contrast" { amt = _swDouble(m.args["amount"] ?? "1", 1) }
+            if m.name == "hueRotation" { amt = m.rotationDegrees }
+            _drawRasterized(n, child, rect: rect, env: env, ctx: ctx, kind: m.name, amount: amt, color: m.color)
             return true
         case "clipShape":
             if let sh = m.shapeValue as? any Shape {
@@ -6447,15 +6707,31 @@ public final class _SwiftUIRenderer {
             if let mb = m.builder {
                 let maskNode = mb()
                 let ms = _measure(maskNode, proposed: rect.size, env: env)
+                let mw = max(1, Int(rect.width)), mh = max(1, Int(rect.height))
+                let mctx = CGContext(width: mw, height: mh)
+                let savedStats = stats
+                _draw(maskNode, rect: CGRect(origin: .zero, size: CGSize(width: ms.width, height: ms.height)), env: env, ctx: mctx)
+                stats = savedStats
+                let buf = mctx._rasterBuffer()
+                var rgba = [UInt8](repeating: 0, count: mw * mh * 4)
+                var i = 0
+                while i < mw * mh {
+                    let a = buf[i * 4 + 3]
+                    rgba[i * 4] = 255; rgba[i * 4 + 1] = 255; rgba[i * 4 + 2] = 255
+                    rgba[i * 4 + 3] = a > 0 ? 255 : 0
+                    i += 1
+                }
+                let img = CGImage(width: mw, height: mh, rgba: rgba)
                 ctx.saveGState()
-                ctx.clip(to: CGRect(origin: rect.origin, size: CGSize(width: min(rect.width, ms.width), height: min(rect.height, ms.height))))
+                ctx.clip(to: rect, mask: img)
                 n.childRects = [rect]
                 _draw(child, rect: rect, env: env, ctx: ctx)
                 ctx.restoreGState()
+                stats.softMaskCount += 1
                 return true
             }
             return false
-        case "ignoresSafeArea", "safeAreaPadding", "coordinateSpace", "scrollTargetBehavior", "scrollTargetLayout", "compositingGroup", "drawingGroup", "visualEffect", "containerRelativeFrame", "onSubmit", "keyboardShortcut", "submitLabel", "focused", "onLongPress", "accessibilityLabel", "accessibilityIdentifier", "accessibilityHint", "accessibilityValue", "accessibilityHidden", "controlSize", "allowsHitTesting", "truncationMode", "minimumScaleFactor", "monospacedDigit", "textCase", "tracking", "kerning", "lineSpacing", "baselineOffset", "inspector", "fileImporter", "fileExporter", "onDrop", "onDrag", "task", "refreshable", "scrollPosition", "confirmationDialog", "coordinateSpace":
+        case "ignoresSafeArea", "safeAreaPadding", "coordinateSpace", "scrollTargetBehavior", "scrollTargetLayout", "compositingGroup", "drawingGroup", "visualEffect", "onSubmit", "keyboardShortcut", "submitLabel", "focused", "onLongPress", "accessibilityLabel", "accessibilityIdentifier", "accessibilityHint", "accessibilityValue", "accessibilityHidden", "controlSize", "allowsHitTesting", "monospacedDigit", "textCase", "tracking", "kerning", "lineSpacing", "baselineOffset", "inspector", "fileImporter", "fileExporter", "onDrop", "onDrag", "task", "refreshable", "scrollPosition", "confirmationDialog", "coordinateSpace":
             if m.name == "accessibilityLabel" { stats.accessibilityLabels.append(m.args["label"] ?? "") }
             if m.name == "keyboardShortcut" { stats.shortcuts.append(m.args["key"] ?? "") }
             if m.name == "truncationMode" { stats.truncationModes.append(m.args["mode"] ?? "") }

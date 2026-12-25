@@ -68,7 +68,8 @@ extension Bindable where Value: Identifiable {
 extension Bindable {
     public init(projectedValue: Bindable<Value>) { self.wrappedValue = projectedValue.wrappedValue }
 }
-extension Binding where Value: MutableCollection, Value: BidirectionalCollection {
+extension Binding: RandomAccessCollection where Value: MutableCollection, Value: RandomAccessCollection {}
+extension Binding: BidirectionalCollection where Value: MutableCollection, Value: BidirectionalCollection {
     public func index(before i: Index) -> Index { return wrappedValue.index(before: i) }
     public func formIndex(before i: inout Index) { wrappedValue.formIndex(before: &i) }
     public var last: Element? { return wrappedValue.last.map { _ in Binding<Value.Element>(get: { self.wrappedValue.last! }, set: { _ in }) } }
@@ -81,7 +82,9 @@ extension Binding where Value: MutableCollection, Value: BidirectionalCollection
         return try wrappedValue.lastIndex(where: predicate)
     }
     public func difference<C: BidirectionalCollection>(from other: C, by areEquivalent: (C.Element, Value.Element) -> Bool) -> CollectionDifference<Self.Element> where C.Element == Value.Element {
-        return CollectionDifference<Self.Element>([] as [CollectionDifference<Self.Element>.Change])!
+        let a = Array(self)
+        let b: [Binding<Value.Element>] = other.map { el in Binding<Value.Element>(get: { el }, set: { _ in }) }
+        return a.difference(from: b) { x, y in areEquivalent(y.wrappedValue, x.wrappedValue) }
     }
 }
 // ---- Color / Font / Environment -------------------------------------------
@@ -226,7 +229,15 @@ extension LocalizedStringKey.StringInterpolation {
         key += "\(timerInterval)"
     }
 }
+extension LocalizedStringKey.StringInterpolation {
+    public mutating func appendInterpolation<F: FormatStyle>(_ input: F.FormatInput, format: F) where F.FormatInput: Equatable, F.FormatOutput == AttributedString {
+        key += format.format(input).stringValue
+    }
+}
 extension Text {
+    public init<F: FormatStyle>(_ input: F.FormatInput, format: F) where F.FormatInput: Equatable, F.FormatOutput == AttributedString {
+        self.init(verbatim: format.format(input).stringValue)
+    }
     public init<F: FormatStyle>(_ input: F.FormatInput, format: F) where F.FormatInput: Equatable, F.FormatOutput == String {
         self.init(verbatim: format.format(input))
     }
@@ -261,7 +272,11 @@ extension Image {
     public init(decorative cgImage: CGImage, scale: CGFloat, orientation: Image.Orientation = .up) { self.init(decorative: cgImage) }
     public init(systemName: String, variableValue: Double?) { self.init(systemName: systemName) }
     public init(size: CGSize, label: Text? = nil, opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, renderer: @escaping (inout GraphicsContext) -> Void) {
-        self.init(systemName: "rectangle")
+        let w = max(1, Int(size.width.rounded(.toNearestOrAwayFromZero))), h = max(1, Int(size.height.rounded(.toNearestOrAwayFromZero)))
+        let cg = CGContext(width: w, height: h)
+        var g = GraphicsContext(ctx: cg)
+        renderer(&g)
+        self.init(CGImage(width: w, height: h, rgba: cg._rasterBuffer(), label: "rendered"))
     }
     public static var allCasesOrientation: [Image.Orientation] { return Image.Orientation.allCases }
 }
@@ -386,12 +401,93 @@ extension SpatialEventCollection {
     }
     public func firstIndex(of element: Event) -> Index? { return elements.firstIndex { $0.id == element.id }.map { Index(raw: $0) } }
     public func index(of element: Event) -> Index? { return firstIndex(of: element) }
-    public func firstRange<C: Collection>(of other: C) -> Range<Index>? where C.Element == Event { return nil }
-    public func ranges<C: Collection>(of other: C) -> [Range<Index>] where C.Element == Event { return [] }
-    public func indices(of element: Event) -> RangeSet<Index> { return RangeSet() }
-    public func split(separator: Event, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [Self.SubSequence] { return [] }
-    public func starts<PossiblePrefix: Sequence>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix.Element == Event { return false }
-    public func trimmingPrefix<Prefix: Sequence>(_ prefix: Prefix) -> Self.SubSequence where Prefix.Element == Event { return self[Index(raw: 0)..<endIndex] }
+    public func firstRange<C: Collection>(of other: C) -> Range<Index>? where C.Element == Event {
+        let pat = Array(other)
+        if pat.isEmpty { return Index(raw: 0)..<Index(raw: 0) }
+        if pat.count > elements.count { return nil }
+        var i = 0
+        while i + pat.count <= elements.count {
+            var ok = true
+            var j = 0
+            while j < pat.count {
+                if elements[i + j].id != pat[j].id { ok = false; break }
+                j += 1
+            }
+            if ok { return Index(raw: i)..<Index(raw: i + pat.count) }
+            i += 1
+        }
+        return nil
+    }
+    public func ranges<C: Collection>(of other: C) -> [Range<Index>] where C.Element == Event {
+        let pat = Array(other)
+        var out: [Range<Index>] = []
+        if pat.isEmpty { return out }
+        var i = 0
+        while i + pat.count <= elements.count {
+            var ok = true
+            var j = 0
+            while j < pat.count {
+                if elements[i + j].id != pat[j].id { ok = false; break }
+                j += 1
+            }
+            if ok {
+                out.append(Index(raw: i)..<Index(raw: i + pat.count))
+                i += pat.count
+            } else {
+                i += 1
+            }
+        }
+        return out
+    }
+    public func indices(of element: Event) -> RangeSet<Index> {
+        var rs = RangeSet<Index>()
+        for (i, e) in elements.enumerated() where e.id == element.id {
+            rs.insert(contentsOf: Index(raw: i)..<Index(raw: i + 1))
+        }
+        return rs
+    }
+    public func split(separator: Event, maxSplits: Int = Int.max, omittingEmptySubsequences: Bool = true) -> [Self.SubSequence] {
+        var out: [Self.SubSequence] = []
+        var start = 0
+        var splits = 0
+        var i = 0
+        while i < elements.count && splits < maxSplits {
+            if elements[i].id == separator.id {
+                if !(omittingEmptySubsequences && i == start) {
+                    out.append(self[Index(raw: start)..<Index(raw: i)])
+                }
+                start = i + 1
+                splits += 1
+            }
+            i += 1
+        }
+        if !(omittingEmptySubsequences && start == elements.count) {
+            out.append(self[Index(raw: start)..<Index(raw: elements.count)])
+        }
+        return out
+    }
+    public func starts<PossiblePrefix: Sequence>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix.Element == Event {
+        let pat = Array(possiblePrefix)
+        if pat.count > elements.count { return false }
+        var i = 0
+        while i < pat.count {
+            if elements[i].id != pat[i].id { return false }
+            i += 1
+        }
+        return true
+    }
+    public func trimmingPrefix<Prefix: Sequence>(_ prefix: Prefix) -> Self.SubSequence where Prefix.Element == Event {
+        let pat = Array(prefix)
+        var n = 0
+        while n < pat.count && n < elements.count && elements[n].id == pat[n].id { n += 1 }
+        return self[Index(raw: n)..<endIndex]
+    }
+}
+extension SpatialEventCollection.Event: Identifiable {}
+extension SpatialEventCollection {
+    public subscript(index: SpatialEventCollection.Event.ID) -> SpatialEventCollection.Event? {
+        return elements.first { $0.id == index }
+    }
 }
 extension IndexedIdentifierCollection {
     public func difference<C: BidirectionalCollection>(from other: C, by areEquivalent: (C.Element, Element) -> Bool) -> CollectionDifference<Element> where C.Element == Element {
@@ -402,19 +498,24 @@ extension Binding where Value: MutableCollection {
     // Collection difference support (see Bidirectional conformance above).
 }
 
+extension SystemFormatStyle.DateReference: DiscreteFormatStyle {}
+extension SystemFormatStyle.DateOffset: DiscreteFormatStyle {}
+extension SystemFormatStyle.Stopwatch: DiscreteFormatStyle {}
+extension SystemFormatStyle.Timer: DiscreteFormatStyle {}
+
 // ---- SystemFormatStyle inputs ---------------------------------------------
 
 extension SystemFormatStyle.DateOffset {
-    public func input(after referenceDate: Date) -> Date? { return nil }
-    public func input(before referenceDate: Date) -> Date? { return nil }
+    public func input(after referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(60) }
+    public func input(before referenceDate: Date) -> Date? { return referenceDate.addingTimeInterval(-60) }
 }
 extension SystemFormatStyle.Stopwatch {
-    public func input(after input: FormatInput) -> FormatInput? { return nil }
-    public func input(before input: FormatInput) -> FormatInput? { return nil }
+    public func input(after input: FormatInput) -> FormatInput? { return input.addingTimeInterval(1) }
+    public func input(before input: FormatInput) -> FormatInput? { return input.addingTimeInterval(-1) }
 }
 extension SystemFormatStyle.Timer {
-    public func input(after input: FormatInput) -> FormatInput? { return nil }
-    public func input(before input: FormatInput) -> FormatInput? { return nil }
+    public func input(after input: FormatInput) -> FormatInput? { return input.addingTimeInterval(1) }
+    public func input(before input: FormatInput) -> FormatInput? { return input.addingTimeInterval(-1) }
 }
 
 // ---- Controls: Button / Toggle / Picker / Slider / Stepper / TextField etc.
@@ -1673,5 +1774,62 @@ private func _editListContent<Data: MutableCollection & RandomAccessCollection, 
     return ForEach(coll, id: \.id) { (pair: IndexedIdentifierCollection<Data, ID>.Element) in
         let b = Binding<Data.Element>(get: { pair.element }, set: { _ in })
         return EditableCollectionContent(content: rowContent(b), data: base.wrappedValue)
+    }
+}
+
+// ---- P27.3z+20: Apple ABI modifier helper types ---------------------------
+
+@frozen public struct _MaskAlignmentEffect<Mask: View>: ViewModifier {
+    public var alignment: Alignment
+    public var mask: Mask
+    public init(alignment: Alignment, mask: Mask) { self.mask = mask; self.alignment = alignment }
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _MaskAlignmentEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "mask"])
+        node.mod = _Mod(name: "mask", builder: { _renderAny(mask) })
+        node.add(content())
+        return node
+    }
+}
+
+@usableFromInline
+struct SafeAreaPaddingModifier: ViewModifier {
+    @usableFromInline var edges: Edge.Set
+    @usableFromInline var insets: EdgeInsets?
+    @usableFromInline init(edges: Edge.Set, insets: EdgeInsets?) { self.edges = edges; self.insets = insets }
+    @usableFromInline typealias Body = Never
+    @usableFromInline func body(content: SafeAreaPaddingModifier.Content) -> Never { fatalError() }
+}
+extension SafeAreaPaddingModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let edgeMask = Int(edges.rawValue)
+        let ins = insets ?? EdgeInsets()
+        let len = ins.top
+        let node = _VNode(kind: "Modified", props: ["mod": "safeAreaPadding"])
+        node.mod = _Mod(name: "safeAreaPadding", args: ["edges": "\(edgeMask)", "length": "\(len)"])
+        node.add(content())
+        return node
+    }
+}
+
+@frozen public struct _SafeAreaRegionsIgnoringLayout: ViewModifier {
+    public var regions: SafeAreaRegions
+    public var edges: Edge.Set
+    @inlinable public init(regions: SafeAreaRegions, edges: Edge.Set) {
+        self.regions = regions; self.edges = edges
+    }
+    public typealias AnimatableData = EmptyAnimatableData
+    public typealias Body = Never
+    public var body: Never { fatalError() }
+}
+extension _SafeAreaRegionsIgnoringLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "ignoresSafeArea"])
+        node.mod = _Mod(name: "ignoresSafeArea", args: ["edges": "\(edges.rawValue)", "regions": "\(regions.rawValue)"])
+        node.add(content())
+        return node
     }
 }

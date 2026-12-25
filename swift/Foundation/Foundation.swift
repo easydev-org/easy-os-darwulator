@@ -3854,6 +3854,7 @@ public struct Locale: Equatable {
         regionCode = parts.count > 1 ? parts[1].uppercased() : nil
     }
     public static var current: Locale { Locale(identifier: "en_US") }
+    public static var autoupdatingCurrent: Locale { return Locale(identifier: "en_US") }
     public static var currentLanguage: Locale { Locale(identifier: "en") }
 }
 
@@ -3905,6 +3906,7 @@ public struct Calendar: Hashable, Equatable, Sendable {
         }
     }
     public static var current: Calendar { Calendar(identifier: .gregorian) }
+    public static var autoupdatingCurrent: Calendar { return Calendar(identifier: .gregorian) }
     public static var gregorian: Calendar { Calendar(identifier: .gregorian) }
 
     public struct DateComponents: Equatable {
@@ -10061,4 +10063,111 @@ extension ReferenceConvertible {
     public static func _forceBridgeFromObjectiveC(_ source: Self.ReferenceType, result: inout Self?) { result = nil }
     public static func _conditionallyBridgeFromObjectiveC(_ source: Self.ReferenceType, result: inout Self?) -> Bool { return false }
     public static func _unconditionallyBridgeFromObjectiveC(_ source: Self.ReferenceType?) -> Self { fatalError() }
+}
+
+// ---- P27.3z+20: Apple Foundation ABI surface for SwiftUI format styles ----
+
+public protocol DiscreteFormatStyle<FormatInput, FormatOutput>: FormatStyle {
+    func discreteInput(before input: Self.FormatInput) -> Self.FormatInput?
+    func discreteInput(after input: Self.FormatInput) -> Self.FormatInput?
+    func input(before input: Self.FormatInput) -> Self.FormatInput?
+    func input(after input: Self.FormatInput) -> Self.FormatInput?
+}
+extension DiscreteFormatStyle where Self.FormatInput == Date {
+    public func input(before input: Self.FormatInput) -> Self.FormatInput? { return discreteInput(before: input) }
+    public func input(after input: Self.FormatInput) -> Self.FormatInput? { return discreteInput(after: input) }
+}
+
+extension Date {
+    public struct ComponentsFormatStyle: Foundation.FormatStyle, Codable, Hashable, Sendable {
+        public struct Field: Codable, Hashable, Sendable {
+            public var rawValue: String
+            public init(rawValue: String) { self.rawValue = rawValue }
+            public static var year: Field { return Field(rawValue: "year") }
+            public static var month: Field { return Field(rawValue: "month") }
+            public static var week: Field { return Field(rawValue: "week") }
+            public static var day: Field { return Field(rawValue: "day") }
+            public static var hour: Field { return Field(rawValue: "hour") }
+            public static var minute: Field { return Field(rawValue: "minute") }
+            public static var second: Field { return Field(rawValue: "second") }
+            public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+            public var hashValue: Int { return rawValue.hashValue }
+            public static func == (a: Field, b: Field) -> Bool { return a.rawValue == b.rawValue }
+            public init(from decoder: Decoder) throws { self.rawValue = "year" }
+            public func encode(to encoder: Encoder) throws {}
+        }
+        public struct Style: Codable, Hashable, Sendable {
+            public var rawValue: String
+            public init(rawValue: String) { self.rawValue = rawValue }
+            public static var wide: Style { return Style(rawValue: "wide") }
+            public static var abbreviated: Style { return Style(rawValue: "abbreviated") }
+            public static var condensedAbbreviated: Style { return Style(rawValue: "condensedAbbreviated") }
+            public static var narrow: Style { return Style(rawValue: "narrow") }
+            public static var spellOut: Style { return Style(rawValue: "spellOut") }
+            public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+            public var hashValue: Int { return rawValue.hashValue }
+            public static func == (a: Style, b: Style) -> Bool { return a.rawValue == b.rawValue }
+            public init(from decoder: Decoder) throws { self.rawValue = "wide" }
+            public func encode(to encoder: Encoder) throws {}
+        }
+        public var style: Style = .wide
+        public var locale: Locale = .autoupdatingCurrent
+        public var calendar: Calendar = .autoupdatingCurrent
+        public var fields: Set<Field>? = nil
+        public init(style: Style, locale: Locale = .autoupdatingCurrent, calendar: Calendar = .autoupdatingCurrent, fields: Set<Field>? = nil) {
+            self.style = style; self.locale = locale; self.calendar = calendar; self.fields = fields
+        }
+        public static var timeDuration: ComponentsFormatStyle { return ComponentsFormatStyle(style: .abbreviated) }
+        public static func components(style: Style, fields: Set<Field>? = nil) -> Self {
+            return ComponentsFormatStyle(style: style, fields: fields)
+        }
+        public func format(_ v: Range<Date>) -> String {
+            let secs = Int(v.upperBound.timeIntervalSince(v.lowerBound))
+            let h = secs / 3600, m = (secs % 3600) / 60, s = secs % 60
+            return h > 0 ? "\(h):\(m < 10 ? "0" : "")\(m):\(s < 10 ? "0" : "")\(s)" : "\(m):\(s < 10 ? "0" : "")\(s)"
+        }
+        public func locale(_ locale: Locale) -> ComponentsFormatStyle { var c = self; c.locale = locale; return c }
+        public func calendar(_ calendar: Calendar) -> ComponentsFormatStyle { var c = self; c.calendar = calendar; return c }
+        public func hash(into hasher: inout Hasher) { hasher.combine(style.rawValue); hasher.combine(fields?.count ?? 0) }
+        public var hashValue: Int { return style.rawValue.hashValue }
+        public static func == (a: ComponentsFormatStyle, b: ComponentsFormatStyle) -> Bool {
+            return a.style == b.style && a.locale == b.locale && a.calendar == b.calendar && a.fields == b.fields
+        }
+        public func encode(to encoder: Encoder) throws {}
+        public init(from decoder: Decoder) throws { self.init(style: .wide) }
+        public var isPositive: Bool { return true }
+        public typealias FormatInput = Range<Date>
+        public typealias FormatOutput = String
+    }
+}
+
+public enum NumberFormatStyleConfiguration {
+    public struct SignDisplayStrategy: Codable, Hashable, CustomStringConvertible, Sendable {
+        public var rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static var automatic: SignDisplayStrategy { return SignDisplayStrategy(rawValue: "automatic") }
+        public static var never: SignDisplayStrategy { return SignDisplayStrategy(rawValue: "never") }
+        public static func always(includingZero: Bool = true) -> SignDisplayStrategy {
+            return SignDisplayStrategy(rawValue: includingZero ? "always(includingZero: true)" : "always(includingZero: false)")
+        }
+        public var description: String { return rawValue }
+        public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+        public var hashValue: Int { return rawValue.hashValue }
+        public static func == (a: SignDisplayStrategy, b: SignDisplayStrategy) -> Bool { return a.rawValue == b.rawValue }
+        public func encode(to encoder: Encoder) throws {}
+        public init(from decoder: Decoder) throws { self.rawValue = "automatic" }
+    }
+}
+
+public struct AttributedString: Hashable, Codable, Sendable {
+    public var stringValue: String
+    public init() { self.stringValue = "" }
+    public init(_ nsStr: NSAttributedString) { self.stringValue = nsStr.stringValue }
+    public init(stringValue: String) { self.stringValue = stringValue }
+    public init(stringLiteral value: String) { self.stringValue = value }
+    public func hash(into hasher: inout Hasher) { hasher.combine(stringValue) }
+    public var hashValue: Int { return stringValue.hashValue }
+    public static func == (a: AttributedString, b: AttributedString) -> Bool { return a.stringValue == b.stringValue }
+    public func encode(to encoder: Encoder) throws {}
+    public init(from decoder: Decoder) throws { self.stringValue = "" }
 }

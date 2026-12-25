@@ -323,6 +323,7 @@ def main():
                     # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
                     # nested-type spelling `-> Root.Sub.X`.
                     x = re.sub(r"^class (Bundle|Formatter)$", r"typealias \1 = NS\1", x)
+                    x = re.sub(r"^@dynamicMemberLookup struct AttributedString$", "struct AttributedString", x)
                     x = re.sub(r"^var body: (?!some |Never$|Gesture<)[A-Za-z_][A-Za-z0-9_.]*$", "var body: some View", x)
                     if "-> " in x:
                         pre, ret = x.rsplit("-> ", 1)

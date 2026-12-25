@@ -41053,6 +41053,104 @@
     "object_getClass(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AttributedString",
+   "title": [
+    "AttributedString"
+   ]
+  },
+  "s:10Foundation16AttributedStringV11stringValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringValue: String)",
+   "title": [
+    "AttributedString",
+    "init(stringValue:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV11stringValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var stringValue: String",
+   "title": [
+    "AttributedString",
+    "stringValue"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13stringLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringLiteral value: String)",
+   "title": [
+    "AttributedString",
+    "init(stringLiteral:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AttributedString, b: AttributedString) -> Bool",
+   "title": [
+    "AttributedString",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "AttributedString",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "AttributedString",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "AttributedString",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributedString",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation16AttributedStringVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "AttributedString",
+    "init()"
+   ]
+  },
+  "s:10Foundation16AttributedStringVyAcA012NSAttributedC0Ccfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ nsStr: NSAttributedString)",
+   "title": [
+    "AttributedString",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation16ComparisonResultO": {
    "access": "public",
    "kind": "swift.enum",
@@ -42095,6 +42193,68 @@
    "title": [
     "NSAttributedString",
     "attribute(_:at:effectiveRange:)"
+   ]
+  },
+  "s:10Foundation19DiscreteFormatStyleP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol DiscreteFormatStyle<FormatInput, FormatOutput> : FormatStyle",
+   "title": [
+    "DiscreteFormatStyle"
+   ]
+  },
+  "s:10Foundation19DiscreteFormatStyleP13discreteInput5after0cF0QzSgAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(after input: Self.FormatInput) -> Self.FormatInput?",
+   "title": [
+    "DiscreteFormatStyle",
+    "discreteInput(after:)"
+   ]
+  },
+  "s:10Foundation19DiscreteFormatStyleP13discreteInput6before0cF0QzSgAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func discreteInput(before input: Self.FormatInput) -> Self.FormatInput?",
+   "title": [
+    "DiscreteFormatStyle",
+    "discreteInput(before:)"
+   ]
+  },
+  "s:10Foundation19DiscreteFormatStyleP5input5after0C5InputQzSgAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func input(after input: Self.FormatInput) -> Self.FormatInput?",
+   "title": [
+    "DiscreteFormatStyle",
+    "input(after:)"
+   ]
+  },
+  "s:10Foundation19DiscreteFormatStyleP5input6before0C5InputQzSgAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func input(before input: Self.FormatInput) -> Self.FormatInput?",
+   "title": [
+    "DiscreteFormatStyle",
+    "input(before:)"
+   ]
+  },
+  "s:10Foundation19DiscreteFormatStylePA2A4DateV0C5InputRtzrlE5input5afterAESgAE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func input(after input: Self.FormatInput) -> Self.FormatInput?",
+   "title": [
+    "DiscreteFormatStyle",
+    "input(after:)"
+   ]
+  },
+  "s:10Foundation19DiscreteFormatStylePA2A4DateV0C5InputRtzrlE5input6beforeAESgAE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func input(before input: Self.FormatInput) -> Self.FormatInput?",
+   "title": [
+    "DiscreteFormatStyle",
+    "input(before:)"
    ]
   },
   "s:10Foundation19NSAppleEventManagerC011sharedApplecD0ACyFZ": {
@@ -44259,6 +44419,133 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation30NumberFormatStyleConfigurationO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum NumberFormatStyleConfiguration",
+   "title": [
+    "NumberFormatStyleConfiguration"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct SignDisplayStrategy",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "description"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: NumberFormatStyleConfiguration.SignDisplayStrategy, b: NumberFormatStyleConfiguration.SignDisplayStrategy) -> Bool",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV5neverAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var never: NumberFormatStyleConfiguration.SignDisplayStrategy { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "never"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV6always13includingZeroAESb_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func always(includingZero: Bool = true) -> NumberFormatStyleConfiguration.SignDisplayStrategy",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "always(includingZero:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV8rawValueAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV9automaticAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var automatic: NumberFormatStyleConfiguration.SignDisplayStrategy { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "automatic"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "hashValue"
+   ]
+  },
   "s:10Foundation30method_exchangeImplementationsyySVSg_ACtF": {
    "access": "public",
    "kind": "swift.func",
@@ -45391,6 +45678,501 @@
     "timeIntervalSinceNow"
    ]
   },
+  "s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ComponentsFormatStyle",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Range<Date>",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "FormatOutput"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Style",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V11abbreviatedAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var abbreviated: Date.ComponentsFormatStyle.Style { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "abbreviated"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V20condensedAbbreviatedAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var condensedAbbreviated: Date.ComponentsFormatStyle.Style { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "condensedAbbreviated"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.ComponentsFormatStyle.Style, b: Date.ComponentsFormatStyle.Style) -> Bool",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V4fromAGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V4wideAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var wide: Date.ComponentsFormatStyle.Style { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "wide"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V6narrowAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var narrow: Date.ComponentsFormatStyle.Style { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "narrow"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V8rawValueAGSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V8spellOutAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var spellOut: Date.ComponentsFormatStyle.Style { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "spellOut"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV0E0V9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV10components5style6fieldsA2E0E0V_ShyAE5FieldVGSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>? = nil) -> Date.ComponentsFormatStyle",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "components(style:fields:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV10isPositiveSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isPositive: Bool { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "isPositive"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV12timeDurationAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "timeDuration"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.ComponentsFormatStyle, b: Date.ComponentsFormatStyle) -> Bool",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Field",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.ComponentsFormatStyle.Field, b: Date.ComponentsFormatStyle.Field) -> Bool",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV3dayAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var day: Date.ComponentsFormatStyle.Field { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "day"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV4fromAGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV4hourAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var hour: Date.ComponentsFormatStyle.Field { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "hour"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV4weekAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var week: Date.ComponentsFormatStyle.Field { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "week"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV4yearAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var year: Date.ComponentsFormatStyle.Field { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "year"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV5monthAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var month: Date.ComponentsFormatStyle.Field { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "month"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV6minuteAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var minute: Date.ComponentsFormatStyle.Field { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "minute"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV6secondAGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var second: Date.ComponentsFormatStyle.Field { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "second"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV8rawValueAGSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV8rawValueSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rawValue: String",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "rawValue"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5style6locale8calendar6fieldsA2E0E0V_AA6LocaleVAA8CalendarVShyAE5FieldVGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(style: Date.ComponentsFormatStyle.Style, locale: Locale = .autoupdatingCurrent, calendar: Calendar = .autoupdatingCurrent, fields: Set<Date.ComponentsFormatStyle.Field>? = nil)",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "init(style:locale:calendar:fields:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV5styleAE0E0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var style: Date.ComponentsFormatStyle.Style",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "style"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV6fieldsShyAE5FieldVGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fields: Set<Date.ComponentsFormatStyle.Field>?",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "fields"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV6formatySSSnyACGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ v: Range<Date>) -> String",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "format(_:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "locale"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV6localeyAeA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> Date.ComponentsFormatStyle",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "locale(_:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV8calendarAA8CalendarVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var calendar: Calendar",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "calendar"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV8calendaryAeA8CalendarVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func calendar(_ calendar: Calendar) -> Date.ComponentsFormatStyle",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "calendar(_:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV21timeIntervalSince1970ACSd_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -45879,6 +46661,15 @@
    "title": [
     "Locale",
     "currentLanguage"
+   ]
+  },
+  "s:10Foundation6LocaleV19autoupdatingCurrentACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var autoupdatingCurrent: Locale { get }",
+   "title": [
+    "Locale",
+    "autoupdatingCurrent"
    ]
   },
   "s:10Foundation6LocaleV7currentACvpZ": {
@@ -47448,6 +48239,15 @@
    "title": [
     "Calendar",
     "dateComponents(_:from:)"
+   ]
+  },
+  "s:10Foundation8CalendarV19autoupdatingCurrentACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var autoupdatingCurrent: Calendar { get }",
+   "title": [
+    "Calendar",
+    "autoupdatingCurrent"
    ]
   },
   "s:10Foundation8CalendarV4date4fromAA4DateVSgAC0E10ComponentsV_tF": {
@@ -50661,6 +51461,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation16AttributedStringV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "AttributedString",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation16ComparisonResultO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -50736,6 +51545,16 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation30NumberFormatStyleConfigurationO19SignDisplayStrategyV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation3URLV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -50792,6 +51611,38 @@
     "Date",
     "FormatStyle",
     "DateStyle",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV0E0V": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Style",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV5FieldV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "Field",
     "!=(_:_:)"
    ]
   },
@@ -86773,14 +87624,6 @@
     "init()"
    ]
   },
-  "s:7SwiftUI16AttributedStringa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias AttributedString = NSAttributedString",
-   "title": [
-    "AttributedString"
-   ]
-  },
   "s:7SwiftUI16ColumnsFormStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -92138,10 +92981,10 @@
     "==(_:_:)"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV2to13allowedFields13maxFieldCount4signAE10Foundation0F0V_Shys11AnyHashableVGSiyptcfc": {
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV2to13allowedFields13maxFieldCount4signAE10Foundation0F0V_ShyAL010ComponentsdE0V0L0VGSiAJ06NumberdE13ConfigurationO19SignDisplayStrategyVtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(to anchor: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, sign: Any = 0)",
+   "sig": "init(to anchor: Date, allowedFields: Set<Date.ComponentsFormatStyle.Field> = [.year, .month, .week, .day, .hour, .minute, .second], maxFieldCount: Int = 2, sign: NumberFormatStyleConfiguration.SignDisplayStrategy = .automatic)",
    "title": [
     "SystemFormatStyle",
     "DateOffset",
@@ -92218,7 +93061,7 @@
     "encode(to:)"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV6formaty10Foundation18NSAttributedStringCAG0F0VF": {
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV6formaty10Foundation16AttributedStringVAG0F0VF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func format(_ destDate: Date) -> AttributedString",
@@ -92238,10 +93081,10 @@
     "locale(_:)"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV6offset2to13allowedFields13maxFieldCount4signAE10Foundation0F0V_Shys11AnyHashableVGSiAOtFZ": {
+  "s:7SwiftUI17SystemFormatStyleO10DateOffsetV6offset2to13allowedFields13maxFieldCount4signAE10Foundation0F0V_ShyAM010ComponentsdE0V0M0VGSiAK06NumberdE13ConfigurationO19SignDisplayStrategyVtFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func offset(to date: Date, allowedFields: Set<AnyHashable> = [], maxFieldCount: Int = 2, sign: AnyHashable = 0) -> SystemFormatStyle.DateOffset",
+   "sig": "static func offset(to date: Date, allowedFields: Set<Date.ComponentsFormatStyle.Field> = [.year, .month, .week, .day, .hour, .minute, .second], maxFieldCount: Int = 2, sign: NumberFormatStyleConfiguration.SignDisplayStrategy = .automatic) -> SystemFormatStyle.DateOffset",
    "title": [
     "SystemFormatStyle",
     "DateOffset",
@@ -92437,7 +93280,7 @@
     "encode(to:)"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV6formaty10Foundation18NSAttributedStringCAG0F0VF": {
+  "s:7SwiftUI17SystemFormatStyleO13DateReferenceV6formaty10Foundation16AttributedStringVAG0F0VF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func format(_ referenceDate: Date) -> AttributedString",
@@ -92566,6 +93409,16 @@
     "init(countingUpIn:showsHours:maxFieldCount:maxPrecision:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV12countingUpIn10showsHours13maxFieldCount0L9PrecisionAESny10Foundation4DateVG_SbSis8DurationVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(countingUpIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1))",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "init(countingUpIn:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO5TimerV13discreteInput5after10Foundation4DateVSgAJ_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -92590,6 +93443,16 @@
    "access": "public",
    "kind": "swift.init",
    "sig": "init(countingDownIn interval: ClosedRange<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0)",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "init(countingDownIn:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV14countingDownIn10showsHours13maxFieldCount0L9PrecisionAESny10Foundation4DateVG_SbSis8DurationVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(countingDownIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1))",
    "title": [
     "SystemFormatStyle",
     "Timer",
@@ -92676,10 +93539,30 @@
     "timer(countingUpIn:showsHours:maxFieldCount:maxPrecision:)"
    ]
   },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV5timer12countingUpIn10showsHours13maxFieldCount0M9PrecisionAESny10Foundation4DateVG_SbSis8DurationVtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func timer(countingUpIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1)) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "timer(countingUpIn:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
   "s:7SwiftUI17SystemFormatStyleO5TimerV5timer14countingDownIn10showsHours13maxFieldCount0M9PrecisionAESNy10Foundation4DateVG_SbSiyptFZ": {
    "access": "public",
    "kind": "swift.type.method",
    "sig": "static func timer(countingDownIn interval: ClosedRange<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> SystemFormatStyle.Timer",
+   "title": [
+    "SystemFormatStyle",
+    "Timer",
+    "timer(countingDownIn:showsHours:maxFieldCount:maxPrecision:)"
+   ]
+  },
+  "s:7SwiftUI17SystemFormatStyleO5TimerV5timer14countingDownIn10showsHours13maxFieldCount0M9PrecisionAESny10Foundation4DateVG_SbSis8DurationVtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func timer(countingDownIn interval: Range<Date>, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Duration = .seconds(1)) -> SystemFormatStyle.Timer",
    "title": [
     "SystemFormatStyle",
     "Timer",
@@ -92696,7 +93579,7 @@
     "encode(to:)"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO5TimerV6formaty10Foundation18NSAttributedStringCAG4DateVF": {
+  "s:7SwiftUI17SystemFormatStyleO5TimerV6formaty10Foundation16AttributedStringVAG4DateVF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func format(_ destDate: Date) -> AttributedString",
@@ -92765,10 +93648,10 @@
     "FormatOutput"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO9StopwatchV10startingAt10showsHours13maxFieldCount0K9PrecisionAE10Foundation4DateV_SbSiyptcfc": {
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV10startingAt10showsHours13maxFieldCount0K9PrecisionAE10Foundation4DateV_SbSis8DurationVtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0)",
+   "sig": "init(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 4, maxPrecision: Duration = .milliseconds(10))",
    "title": [
     "SystemFormatStyle",
     "Stopwatch",
@@ -92895,7 +93778,7 @@
     "encode(to:)"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO9StopwatchV6formaty10Foundation18NSAttributedStringCAG4DateVF": {
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV6formaty10Foundation16AttributedStringVAG4DateVF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func format(_ destDate: Date) -> AttributedString",
@@ -92935,10 +93818,10 @@
     "hashValue"
    ]
   },
-  "s:7SwiftUI17SystemFormatStyleO9StopwatchV9stopwatch10startingAt10showsHours13maxFieldCount0L9PrecisionAE10Foundation4DateV_SbSiyptFZ": {
+  "s:7SwiftUI17SystemFormatStyleO9StopwatchV9stopwatch10startingAt10showsHours13maxFieldCount0L9PrecisionAE10Foundation4DateV_SbSis8DurationVtFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func stopwatch(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 3, maxPrecision: Any = 0) -> SystemFormatStyle.Stopwatch",
+   "sig": "static func stopwatch(startingAt startDate: Date, showsHours: Bool = true, maxFieldCount: Int = 4, maxPrecision: Duration = .milliseconds(10)) -> SystemFormatStyle.Stopwatch",
    "title": [
     "SystemFormatStyle",
     "Stopwatch",
@@ -94499,6 +95382,16 @@
     "LocalizedStringKey",
     "StringInterpolation",
     "appendInterpolation(_:style:)"
+   ]
+  },
+  "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0_6formaty11FormatInputQz_xt10Foundation0I5StyleRzSQAIRQAJ010AttributedD0V0I6OutputRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendInterpolation<F>(_ input: F.FormatInput, format: F) where F : FormatStyle, F.FormatInput : Equatable, F.FormatOutput == AttributedString",
+   "title": [
+    "LocalizedStringKey",
+    "StringInterpolation",
+    "appendInterpolation(_:format:)"
    ]
   },
   "s:7SwiftUI18LocalizedStringKeyV0D13InterpolationV06appendF0_6formaty11FormatInputQz_xt10Foundation0I5StyleRzSQAIRQSS0I6OutputRtzlF": {
@@ -104127,17 +105020,6 @@
     "InputDevicePose"
    ]
   },
-  "s:7SwiftUI22SpatialEventCollectionV0D0V15InputDevicePoseV2eeoiySbAG_AGtFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func == (a: SpatialEventCollection.Event.InputDevicePose, b: SpatialEventCollection.Event.InputDevicePose) -> Bool",
-   "title": [
-    "SpatialEventCollection",
-    "Event",
-    "InputDevicePose",
-    "==(_:_:)"
-   ]
-  },
   "s:7SwiftUI22SpatialEventCollectionV0D0V15InputDevicePoseV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -104193,6 +105075,16 @@
     "hashValue"
    ]
   },
+  "s:7SwiftUI22SpatialEventCollectionV0D0V15inputDevicePoseAE05InputgH0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var inputDevicePose: SpatialEventCollection.Event.InputDevicePose?",
+   "title": [
+    "SpatialEventCollection",
+    "Event",
+    "inputDevicePose"
+   ]
+  },
   "s:7SwiftUI22SpatialEventCollectionV0D0V2IDV": {
    "access": "public",
    "kind": "swift.struct",
@@ -104223,6 +105115,17 @@
     "Event",
     "ID",
     "init(raw:)"
+   ]
+  },
+  "s:7SwiftUI22SpatialEventCollectionV0D0V2IDV3rawSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var raw: Int",
+   "title": [
+    "SpatialEventCollection",
+    "Event",
+    "ID",
+    "raw"
    ]
   },
   "s:7SwiftUI22SpatialEventCollectionV0D0V2IDV4hash4intoys6HasherVz_tF": {
@@ -104482,7 +105385,7 @@
   "s:7SwiftUI22SpatialEventCollectionV0D0V9timestampSdvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var timestamp: Double { get }",
+   "sig": "var timestamp: TimeInterval",
    "title": [
     "SpatialEventCollection",
     "Event",
@@ -104777,6 +105680,15 @@
    "access": "public",
    "kind": "swift.subscript",
    "sig": "subscript(position: SpatialEventCollection.Index) -> SpatialEventCollection.Event { get }",
+   "title": [
+    "SpatialEventCollection",
+    "subscript(_:)"
+   ]
+  },
+  "s:7SwiftUI22SpatialEventCollectionVyAC0D0VSgAE2IDVcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: SpatialEventCollection.Event.ID) -> SpatialEventCollection.Event? { get }",
    "title": [
     "SpatialEventCollection",
     "subscript(_:)"
@@ -121407,6 +122319,15 @@
     "init(_:style:)"
    ]
   },
+  "s:7SwiftUI4TextV_6formatAC11FormatInputQz_xtc10Foundation0E5StyleRzSQAFRQAG16AttributedStringV0E6OutputRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<F>(_ input: F.FormatInput, format: F) where F : FormatStyle, F.FormatInput : Equatable, F.FormatOutput == AttributedString",
+   "title": [
+    "Text",
+    "init(_:format:)"
+   ]
+  },
   "s:7SwiftUI4TextV_6formatAC11FormatInputQz_xtc10Foundation0E5StyleRzSQAFRQSS0E6OutputRtzlufc": {
    "access": "public",
    "kind": "swift.init",
@@ -122495,15 +123416,6 @@
     "drawingGroup(opaque:colorMode:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE12drawingGroup6opaque9colorModeQrSb_SitF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func drawingGroup(opaque: Bool = false, colorMode: Int = 0) -> some View\n",
-   "title": [
-    "View",
-    "drawingGroup(opaque:colorMode:)"
-   ]
-  },
   "s:7SwiftUI4ViewPAAE12fileExporter11isPresented4item12contentTypes15defaultFilename12onCompletion0M12CancellationQrAA7BindingVySbG_qd__SgSay22UniformTypeIdentifiers6UTTypeVGSSSgys6ResultOy10Foundation3URLVs5Error_pGcyyct16CoreTransferable0Z0Rd__lF": {
    "access": "public",
    "kind": "swift.method",
@@ -123503,10 +124415,10 @@
     "gridCellColumns(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE15ignoresSafeArea_5edgesQrSi_AA4EdgeO3SetVtF": {
+  "s:7SwiftUI4ViewPAAE15ignoresSafeArea_5edgesQrAA0eF7RegionsV_AA4EdgeO3SetVtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func ignoresSafeArea(_ regions: Int = 0, edges: Edge.Set = .all) -> some View\n",
+   "sig": "func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View\n",
    "title": [
     "View",
     "ignoresSafeArea(_:edges:)"
@@ -126554,10 +127466,10 @@
     "help(_:)"
    ]
   },
-  "s:7SwiftUI4ViewPAAE4mask9alignment_QrAA9AlignmentV_qd__yctAaBRd__lF": {
+  "s:7SwiftUI4ViewPAAE4mask9alignment_QrAA9AlignmentV_qd__yXEtAaBRd__lF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func mask<S>(alignment: Alignment = .center, @ViewBuilder _ mask: @escaping () -> S) -> some View where S : View\n",
+   "sig": "func mask<Mask>(alignment: Alignment = .center, @ViewBuilder _ mask: () -> Mask) -> some View where Mask : View\n",
    "title": [
     "View",
     "mask(alignment:_:)"

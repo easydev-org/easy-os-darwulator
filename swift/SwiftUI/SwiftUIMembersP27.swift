@@ -128,15 +128,6 @@ extension SensoryFeedback {
 
 // ---- SpatialEventCollection.Event ------------------------------------------
 
-extension SpatialEventCollection.Event {
-    public var timestamp: Double { return 0 }
-    public struct InputDevicePose: Equatable, Hashable, Sendable {
-        public var altitude: Angle
-        public var azimuth: Angle
-        public init(altitude: Angle = .zero, azimuth: Angle = .zero) { self.altitude = altitude; self.azimuth = azimuth }
-        public static func == (a: InputDevicePose, b: InputDevicePose) -> Bool { return a.altitude == b.altitude && a.azimuth == b.azimuth }
-    }
-}
 
 // ---- Style / placement factories -------------------------------------------
 
