@@ -401,6 +401,11 @@ def main():
                     # Foundation typealias-to-ObjC bridge equivalences: optionality of
                     # NSTask properties and the ObjC Bool/Int32 and NSString/String
                     # return spellings on NSBundle/NSTask.
+                    if root == "AffineTransform":
+                        # Our Foundation cannot import the Swift CoreGraphics
+                        # overlay (cycle); geometry scalars are Double, which is
+                        # the same ABI type as CGFloat on x86_64.
+                        x = x.replace("CGFloat", "Double")
                     if root in ("FloatingPointFormatStyle", "IntegerFormatStyle", "FormatStyle"):
                         x = re.sub(r"^(?:static )?var number: (FloatingPointFormatStyle|IntegerFormatStyle)(?:<[^>]*>)?$", r"static var number: \1", x)
                     if root in ("Process", "Bundle"):

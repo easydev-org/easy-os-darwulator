@@ -194979,6 +194979,15 @@
     "ReferenceType"
    ]
   },
+  "s:10Foundation15AffineTransformV14translationByX3byYACSd_Sdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(translationByX x: Double, byY y: Double)",
+   "title": [
+    "AffineTransform",
+    "init(translationByX:byY:)"
+   ]
+  },
   "s:10Foundation15AffineTransformV16debugDescriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -194988,6 +194997,24 @@
     "debugDescription"
    ]
   },
+  "s:10Foundation15AffineTransformV17rotationByDegreesACSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rotationByDegrees angle: Double)",
+   "title": [
+    "AffineTransform",
+    "init(rotationByDegrees:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV17rotationByRadiansACSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rotationByRadians angle: Double)",
+   "title": [
+    "AffineTransform",
+    "init(rotationByRadians:)"
+   ]
+  },
   "s:10Foundation15AffineTransformV2eeoiySbAC_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -194995,6 +195022,69 @@
    "title": [
     "AffineTransform",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV2tXSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tX: Double { get }",
+   "title": [
+    "AffineTransform",
+    "tX"
+   ]
+  },
+  "s:10Foundation15AffineTransformV2tYSdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tY: Double { get }",
+   "title": [
+    "AffineTransform",
+    "tY"
+   ]
+  },
+  "s:10Foundation15AffineTransformV3m113m123m213m222tX2tYACSd_S5dtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(m11: Double, m12: Double, m21: Double, m22: Double, tX: Double, tY: Double)",
+   "title": [
+    "AffineTransform",
+    "init(m11:m12:m21:m22:tX:tY:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV3m11Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m11: Double { get }",
+   "title": [
+    "AffineTransform",
+    "m11"
+   ]
+  },
+  "s:10Foundation15AffineTransformV3m12Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m12: Double { get }",
+   "title": [
+    "AffineTransform",
+    "m12"
+   ]
+  },
+  "s:10Foundation15AffineTransformV3m21Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m21: Double { get }",
+   "title": [
+    "AffineTransform",
+    "m21"
+   ]
+  },
+  "s:10Foundation15AffineTransformV3m22Sdvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var m22: Double { get }",
+   "title": [
+    "AffineTransform",
+    "m22"
    ]
   },
   "s:10Foundation15AffineTransformV4fromACs7Decoder_p_tKcfc": {
@@ -195013,6 +195103,33 @@
    "title": [
     "AffineTransform",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV5scale1x1yySd_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func scale(x: Double, y: Double)",
+   "title": [
+    "AffineTransform",
+    "scale(x:y:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV5scaleACSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(scale factor: Double)",
+   "title": [
+    "AffineTransform",
+    "init(scale:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV5scaleyySdF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func scale(_ scale: Double)",
+   "title": [
+    "AffineTransform",
+    "scale(_:)"
    ]
   },
   "s:10Foundation15AffineTransformV6appendyyACF": {
@@ -195042,6 +195159,24 @@
     "invert()"
    ]
   },
+  "s:10Foundation15AffineTransformV6rotate9byDegreesySd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func rotate(byDegrees angle: Double)",
+   "title": [
+    "AffineTransform",
+    "rotate(byDegrees:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV6rotate9byRadiansySd_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func rotate(byRadians angle: Double)",
+   "title": [
+    "AffineTransform",
+    "rotate(byRadians:)"
+   ]
+  },
   "s:10Foundation15AffineTransformV7prependyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -195069,6 +195204,33 @@
     "inverted()"
    ]
   },
+  "s:10Foundation15AffineTransformV8scaleByX3byYACSd_Sdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(scaleByX x: Double, byY y: Double)",
+   "title": [
+    "AffineTransform",
+    "init(scaleByX:byY:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV9transformySo6CGSizeVAFF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transform(_ size: NSSize) -> NSSize",
+   "title": [
+    "AffineTransform",
+    "transform(_:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV9translate1x1yySd_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func translate(x: Double, y: Double)",
+   "title": [
+    "AffineTransform",
+    "translate(x:y:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO": {
    "access": "public",
    "kind": "swift.enum",
@@ -195094,6 +195256,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "MorphologyAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Morphology",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V": {
@@ -195159,6 +195332,17 @@
     "FoundationAttributes",
     "MeasurementAttribute",
     "name"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributeScopes.FoundationAttributes.MeasurementAttribute.Component",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MeasurementAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V9ComponentO": {
@@ -195319,6 +195503,18 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195379,6 +195575,18 @@
     "NumberPartAttribute",
     "NumberPart",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V10numberPartAG0ehB0Ovp": {
@@ -195576,6 +195784,17 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195584,6 +195803,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "InflectionRuleAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = InflectionRule",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O": {
@@ -195596,6 +195826,17 @@
     "ReferentConceptAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195604,6 +195845,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AgreementConceptAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O": {
@@ -195616,6 +195868,17 @@
     "ReplacementIndexAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195624,6 +195887,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AgreementArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O": {
@@ -195636,6 +195910,17 @@
     "LanguageIdentifierAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = String",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195644,6 +195929,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "PresentationIntentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = PresentationIntent",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O": {
@@ -195774,6 +196070,17 @@
     "ObjectiveCValue"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195782,6 +196089,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AlternateDescriptionAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = String",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O": {
@@ -195803,6 +196121,17 @@
     "FoundationAttributes",
     "InflectionAlternativeAttribute",
     "ObjectiveCValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributedString",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O": {
@@ -195884,6 +196213,17 @@
     "MarkdownSourcePositionAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributedString.MarkdownSourcePosition",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V": {
    "access": "public",
    "kind": "swift.struct",
@@ -195938,6 +196278,18 @@
     "LocalizedURLArgumentAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = URL",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195949,6 +196301,18 @@
     "LocalizedDateIntervalArgumentAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Range<Date>",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -195958,6 +196322,18 @@
     "FoundationAttributes",
     "LocalizedStringArgumentAttributes",
     "LocalizedDateArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Date",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O": {
@@ -196142,6 +196518,17 @@
     "ObjectiveCValue"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = InlinePresentationIntent",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -196161,6 +196548,17 @@
     "FoundationAttributes",
     "LinkAttribute",
     "ObjectiveCValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = URL",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O": {
@@ -196302,6 +196700,17 @@
     "ByteCountAttribute",
     "Unit",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributeScopes.FoundationAttributes.ByteCountAttribute.Component",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O9ComponentO": {
@@ -196660,6 +197069,17 @@
     "dayOfYear"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = AttributeScopes.FoundationAttributes.DateFieldAttribute.Field",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "Value"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV10morphologyAE010MorphologyB0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -196738,6 +197158,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "ImageURLAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = URL",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "Value"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV17agreementArgumentAE09AgreementfB0Ovp": {
@@ -210546,6 +210977,15 @@
    "title": [
     "NSAffineTransform",
     "init(transform:)"
+   ]
+  },
+  "s:10Foundation17NSAffineTransformC9transformySo6CGSizeVAFF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transform(_ aSize: NSSize) -> NSSize",
+   "title": [
+    "NSAffineTransform",
+    "transform(_:)"
    ]
   },
   "s:10Foundation17NSAllMapTableKeysySayypGAA05NSMapD0CyyXlyXlGF": {
@@ -267850,6 +268290,42 @@
     "decodeData()"
    ]
   },
+  "s:10Foundation7NSCoderC10decodeRect6forKeySo6CGRectVSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeRect(forKey key: String) -> NSRect",
+   "title": [
+    "NSCoder",
+    "decodeRect(forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC10decodeRectSo6CGRectVyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeRect() -> NSRect",
+   "title": [
+    "NSCoder",
+    "decodeRect()"
+   ]
+  },
+  "s:10Foundation7NSCoderC10decodeSize6forKeySo6CGSizeVSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeSize(forKey key: String) -> NSSize",
+   "title": [
+    "NSCoder",
+    "decodeSize(forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC10decodeSizeSo6CGSizeVyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeSize() -> NSSize",
+   "title": [
+    "NSCoder",
+    "decodeSize()"
+   ]
+  },
   "s:10Foundation7NSCoderC10encodeCInt_6forKeyys5Int32V_SStF": {
    "access": "public",
    "kind": "swift.method",
@@ -267911,6 +268387,24 @@
    "title": [
     "NSCoder",
     "decodeInt64(forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC11decodePoint6forKeySo7CGPointVSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodePoint(forKey key: String) -> NSPoint",
+   "title": [
+    "NSCoder",
+    "decodePoint(forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC11decodePointSo7CGPointVyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodePoint() -> NSPoint",
+   "title": [
+    "NSCoder",
+    "decodePoint()"
    ]
   },
   "s:10Foundation7NSCoderC11decodeValue10ofObjCType2at4sizeySPys4Int8VG_SvSitF": {
@@ -268283,6 +268777,15 @@
     "notFound"
    ]
   },
+  "s:10Foundation7NSValueC10pointValueSo7CGPointVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pointValue: NSPoint { get }",
+   "title": [
+    "NSValue",
+    "pointValue"
+   ]
+  },
   "s:10Foundation7NSValueC10rangeValueAA7NSRangeVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -268362,6 +268865,24 @@
    "title": [
     "NSValue",
     "objCType"
+   ]
+  },
+  "s:10Foundation7NSValueC9rectValueSo6CGRectVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var rectValue: NSRect { get }",
+   "title": [
+    "NSValue",
+    "rectValue"
+   ]
+  },
+  "s:10Foundation7NSValueC9sizeValueSo6CGSizeVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var sizeValue: NSSize { get }",
+   "title": [
+    "NSValue",
+    "sizeValue"
    ]
   },
   "s:10Foundation7NSWidthySdSo6CGRectVF": {

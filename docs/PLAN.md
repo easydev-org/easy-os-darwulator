@@ -3812,3 +3812,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 84.3%（13,799/16,367，apple-only 2,568，ours-only 2,007，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
   ABI 基线 43,157 符号；全部门禁 PASS；缺失顶层类型 10 → 8。
+
+## P27.7q — AffineTransform CGFloat 标量 + AttributeScopes.*.Value 别名（Foundation 84.6%）
+
+- `FoundationSurfaceP28.swift`：`AffineTransform` 成员改用 `Double` 标量（与 x86_64 `CGFloat` 同 ABI，
+  避免 Foundation 导入 Swift CoreGraphics overlay 的循环依赖），补回 `AffineTransform.init(m11:m12:m21:m22:tX:tY:)`
+  等 8 个初始化器；新增 24 个 `AttributeScopes.FoundationAttributes.*Attribute.Value` 类型别名
+  （`AgreementArgumentAttribute.Value`、`ByteCountAttribute.Value` 等）。
+- `conformance.py`：`AffineTransform` 的 `CGFloat`↔`Double` 归一化。
+- Conformance：**Foundation 84.6%（13,851/16,367，apple-only 2,516，ours-only 2,007，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.5%；host 82/82；
+  ABI 基线 43,209 符号；全部门禁 PASS。

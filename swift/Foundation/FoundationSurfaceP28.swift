@@ -2155,6 +2155,21 @@ public extension AttributeScopes.FoundationAttributes {
 
 }
 
+public extension AttributeScopes.FoundationAttributes.AgreementArgumentAttribute {
+    public typealias Value = Int
+
+}
+
+public extension AttributeScopes.FoundationAttributes.AgreementConceptAttribute {
+    public typealias Value = Int
+
+}
+
+public extension AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute {
+    public typealias Value = String
+
+}
+
 public extension AttributeScopes.FoundationAttributes.ByteCountAttribute {
     public enum Component: Hashable, Codable {
         case actualByteCount
@@ -2180,6 +2195,8 @@ public extension AttributeScopes.FoundationAttributes.ByteCountAttribute {
         case zb
     }
 
+    public typealias Value = AttributeScopes.FoundationAttributes.ByteCountAttribute.Component
+
 }
 
 public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
@@ -2203,6 +2220,8 @@ public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
         case year
     }
 
+    public typealias Value = AttributeScopes.FoundationAttributes.DateFieldAttribute.Field
+
 }
 
 public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
@@ -2217,20 +2236,43 @@ public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
         case weeks
     }
 
+    public typealias Value = AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field
+
+}
+
+public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
+    public typealias Value = URL
+
 }
 
 public extension AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute {
     public typealias ObjectiveCValue = NSObject
+
+    public typealias Value = AttributedString
+
+}
+
+public extension AttributeScopes.FoundationAttributes.InflectionRuleAttribute {
+    public typealias Value = InflectionRule
 
 }
 
 public extension AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute {
     public typealias ObjectiveCValue = NSNumber
 
+    public typealias Value = InlinePresentationIntent
+
+}
+
+public extension AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute {
+    public typealias Value = String
+
 }
 
 public extension AttributeScopes.FoundationAttributes.LinkAttribute {
     public typealias ObjectiveCValue = NSObject
+
+    public typealias Value = URL
 
 }
 
@@ -2257,6 +2299,16 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
 
 }
 
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute {
+    public typealias Value = Date
+
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute {
+    public typealias Value = Range<Date>
+
+}
+
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute {
     public enum Value: Hashable, Codable {
         case decimal(Decimal)
@@ -2272,11 +2324,28 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
 
 }
 
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute {
+    public typealias Value = URL
+
+}
+
+public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute {
+    public typealias Value = AttributedString.MarkdownSourcePosition
+
+}
+
 public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
     public enum Component: Int, Hashable, Codable {
         case unit
         case value
     }
+
+    public typealias Value = AttributeScopes.FoundationAttributes.MeasurementAttribute.Component
+
+}
+
+public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
+    public typealias Value = Morphology
 
 }
 
@@ -2299,6 +2368,8 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Num
         case integer
     }
 
+    public typealias Value = AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart
+
 }
 
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute {
@@ -2309,6 +2380,8 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Sym
         case percent
         case sign
     }
+
+    public typealias Value = AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol
 
 }
 
@@ -2325,11 +2398,37 @@ public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribu
 
     public typealias ObjectiveCValue = NSString
 
+    public typealias Value = AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component
+
+}
+
+public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribute {
+    public typealias Value = PresentationIntent
+
+}
+
+public extension AttributeScopes.FoundationAttributes.ReferentConceptAttribute {
+    public typealias Value = Int
+
+}
+
+public extension AttributeScopes.FoundationAttributes.ReplacementIndexAttribute {
+    public typealias Value = Int
+
 }
 
 public extension AttributeScopes.FoundationAttributes {
 }
 
+public extension AttributeScopes.FoundationAttributes.AgreementArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.AgreementConceptAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.ByteCountAttribute {
 }
 
@@ -2339,10 +2438,19 @@ public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
 public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.InflectionRuleAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.LinkAttribute {
@@ -2354,10 +2462,25 @@ public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttri
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes {
 }
 
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes {
@@ -2372,6 +2495,24 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Sym
 public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.ReferentConceptAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.ReplacementIndexAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.AgreementArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.AgreementConceptAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.ByteCountAttribute {
 }
 
@@ -2381,10 +2522,19 @@ public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
 public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.InflectionRuleAttribute {
+}
+
 public extension AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.LinkAttribute {
@@ -2396,13 +2546,37 @@ public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttri
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes {
 }
 
-public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute {
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes {
@@ -2421,6 +2595,15 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Sym
 }
 
 public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.ReferentConceptAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.ReplacementIndexAttribute {
 }
 
 public extension AttributedString {
@@ -6300,9 +6483,27 @@ public extension AffineTransform {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static var identity: AffineTransform { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public init(m11: Double, m12: Double, m21: Double, m22: Double, tX: Double, tY: Double) { fatalError() }
+    public init(rotationByDegrees angle: Double) { fatalError() }
+    public init(rotationByRadians angle: Double) { fatalError() }
+    public init(scale factor: Double) { fatalError() }
+    public init(scaleByX x: Double, byY y: Double) { fatalError() }
+    public init(translationByX x: Double, byY y: Double) { fatalError() }
     public mutating func invert() { fatalError() }
     public func inverted() -> AffineTransform? { fatalError() }
+    public var m11: Double { fatalError() }
+    public var m12: Double { fatalError() }
+    public var m21: Double { fatalError() }
+    public var m22: Double { fatalError() }
     public mutating func prepend(_ transform: AffineTransform) { fatalError() }
+    public mutating func rotate(byDegrees angle: Double) { fatalError() }
+    public mutating func rotate(byRadians angle: Double) { fatalError() }
+    public mutating func scale(_ scale: Double) { fatalError() }
+    public mutating func scale(x: Double, y: Double) { fatalError() }
+    public var tX: Double { fatalError() }
+    public var tY: Double { fatalError() }
+    public func transform(_ size: NSSize) -> NSSize { fatalError() }
+    public mutating func translate(x: Double, y: Double) { fatalError() }
 }
 
 public extension AlignmentOptions {
@@ -9412,6 +9613,7 @@ public extension NSAffineTransform {
     public func rotate(byRadians angle: Double) { fatalError() }
     public func scale(by scale: Double) { fatalError() }
     public func scaleX(by scaleX: Double, yBy scaleY: Double) { fatalError() }
+    public func transform(_ aSize: NSSize) -> NSSize { fatalError() }
     public var transformStruct: NSAffineTransformStruct { get { fatalError() } set { fatalError() } }
     public func translateX(by deltaX: Double, yBy deltaY: Double) { fatalError() }
 }
@@ -9792,8 +9994,14 @@ public extension NSCoder {
     public func decodeInt32(forKey key: String) -> Int32 { fatalError() }
     public func decodeInt64(forKey key: String) -> Int64 { fatalError() }
     public func decodeInteger(forKey key: String) -> Int { fatalError() }
+    public func decodePoint() -> NSPoint { fatalError() }
+    public func decodePoint(forKey key: String) -> NSPoint { fatalError() }
     public func decodePropertyList() -> Any? { fatalError() }
     public func decodePropertyList(forKey key: String) -> Any? { fatalError() }
+    public func decodeRect() -> NSRect { fatalError() }
+    public func decodeRect(forKey key: String) -> NSRect { fatalError() }
+    public func decodeSize() -> NSSize { fatalError() }
+    public func decodeSize(forKey key: String) -> NSSize { fatalError() }
     public func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer) { fatalError() }
     public func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer, size: Int) { fatalError() }
     public var decodingFailurePolicy: NSCoder.DecodingFailurePolicy { get { fatalError() } }
@@ -11573,8 +11781,11 @@ public extension NSValue {
     public func isEqual(to value: NSValue) -> Bool { fatalError() }
     public var nonretainedObjectValue: Any? { get { fatalError() } }
     public var objCType: UnsafePointer<CChar> { get { fatalError() } }
+    public var pointValue: NSPoint { get { fatalError() } }
     public var pointerValue: UnsafeMutableRawPointer? { get { fatalError() } }
     public var rangeValue: NSRange { get { fatalError() } }
+    public var rectValue: NSRect { get { fatalError() } }
+    public var sizeValue: NSSize { get { fatalError() } }
     public func value<StoredType>(of type: StoredType.Type) -> StoredType? { fatalError() }
 }
 
