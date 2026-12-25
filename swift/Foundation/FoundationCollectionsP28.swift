@@ -60,3 +60,22 @@ extension NSEnumerator: Sequence {
     public typealias Element = Any
     public func makeIterator() -> _NSEnumeratorIterator { return _NSEnumeratorIterator(e: self) }
 }
+
+extension AttributedString.CharacterView: RandomAccessCollection {
+    public typealias Element = Character
+    public typealias Index = AttributedString.Index
+    public var startIndex: AttributedString.Index { AttributedString.Index(0) }
+    public var endIndex: AttributedString.Index { AttributedString.Index(0) }
+    public func index(after i: AttributedString.Index) -> AttributedString.Index { AttributedString.Index(i.offset + 1) }
+    public func index(before i: AttributedString.Index) -> AttributedString.Index { AttributedString.Index(i.offset - 1) }
+    public subscript(i: AttributedString.Index) -> Character { fatalError() }
+}
+extension AttributedString.UnicodeScalarView: RandomAccessCollection {
+    public typealias Element = Unicode.Scalar
+    public typealias Index = AttributedString.Index
+    public var startIndex: AttributedString.Index { AttributedString.Index(0) }
+    public var endIndex: AttributedString.Index { AttributedString.Index(0) }
+    public func index(after i: AttributedString.Index) -> AttributedString.Index { AttributedString.Index(i.offset + 1) }
+    public func index(before i: AttributedString.Index) -> AttributedString.Index { AttributedString.Index(i.offset - 1) }
+    public subscript(i: AttributedString.Index) -> Unicode.Scalar { fatalError() }
+}

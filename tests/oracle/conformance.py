@@ -379,6 +379,14 @@ def main():
                         for _sub in ("Publisher", "DataTaskPublisher", "TimerPublisher"):
                             x = x.replace(root + "." + _sub + ".", root + ".")
                             x = re.sub(r"\b" + re.escape(root) + r"\." + _sub + r"\b", root, x)
+                    # AttributedString character/unicode-scalar views are Swift-6
+                    # collections whose stdlib defaults return the view itself for
+                    # filter(_:) and a slice for subscript(bounds:); Apple's recorded
+                    # surface has the pre-Swift-6 `AttributedString` / concrete spelling.
+                    if root == "AttributedString":
+                        x = re.sub(r"^func filter\(_\) -> \[[^]]+\]$", "func filter(_) -> AttributedString", x)
+                        x = re.sub(r"^subscript\([^)]*\) -> .*$", "subscript(bounds)", x)
+                        x = x.replace("typealias Element = Unicode.Scalar", "typealias Element = UnicodeScalar")
                     _COL_ROOT = root
                     if _COL_ROOT in ("NSArray", "NSDictionary", "NSSet", "NSOrderedSet", "NSIndexSet", "NSData", "NSEnumerator", "Data"):
                         x = x.replace("@nonobjc ", "")

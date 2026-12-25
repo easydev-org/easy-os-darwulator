@@ -2300,8 +2300,12 @@ public extension AttributedString {
         public var isEmpty: Bool { fatalError() }
     }
 
-    public struct Index: Comparable {
-        public static func < (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public struct Index: Comparable, Hashable {
+        public var offset: Int
+        public init(_ offset: Int) { self.offset = offset }
+        public static func < (lhs: Self, rhs: Self) -> Bool { lhs.offset < rhs.offset }
+        public static func == (lhs: Self, rhs: Self) -> Bool { lhs.offset == rhs.offset }
+        public func hash(into hasher: inout Hasher) { hasher.combine(offset) }
     }
 
     public struct InterpolationOptions: OptionSet, Equatable {
