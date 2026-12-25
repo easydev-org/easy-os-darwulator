@@ -268,6 +268,9 @@ public struct ErrorUserInfoKey: RawRepresentable, Hashable {
     public init(rawValue: String) { self.rawValue = rawValue }
 }
 
+public struct Expression<each Input, Output>: Codable {
+}
+
 public struct FileAttributeKey: RawRepresentable, Hashable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -419,6 +422,11 @@ public struct KeyPathComparator<Compared>: Hashable {
 open class LengthFormatter: NSObject {
 }
 
+public struct ListFormatStyle<Style, Base>: Hashable, Codable where Style : FormatStyle, Base : Sequence, Style.FormatInput == Base.Element, Style.FormatOutput == String {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+
 open class ListFormatter: NSObject {
 }
 
@@ -437,6 +445,11 @@ public extension MarkdownDecodableAttributedStringKey {
 }
 
 open class MassFormatter: NSObject {
+}
+
+public struct MeasurementFormatUnitUsage<UnitType>: Hashable, Codable where UnitType : Dimension {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
 
 open class MeasurementFormatter: NSObject {
@@ -1011,6 +1024,9 @@ open class NSPropertySpecifier: NSObject {
 open class NSProtocolChecker: NSObject {
 }
 
+open class NSProxy: NSObject {
+}
+
 open class NSPurgeableData: NSObject {
 }
 
@@ -1432,6 +1448,9 @@ public extension PortDelegate {
 open class PortMessage: NSObject {
 }
 
+public struct Predicate<each Input>: Codable {
+}
+
 public struct PredicateBindings {
 }
 
@@ -1851,7 +1870,7 @@ public class UnitElectricPotentialDifference: Unit {
 public class UnitElectricResistance: Unit {
 }
 
-public class UnitEnergy: Unit {
+public class UnitEnergy: Dimension {
 }
 
 public class UnitFrequency: Unit {
@@ -1869,10 +1888,10 @@ public class UnitInformationStorage: Dimension {
 public class UnitPower: Unit {
 }
 
-public class UnitPressure: Unit {
+public class UnitPressure: Dimension {
 }
 
-public class UnitSpeed: Unit {
+public class UnitSpeed: Dimension {
 }
 
 open class UserDefaults: NSObject {
@@ -3396,6 +3415,13 @@ public extension EnergyFormatter {
 
 }
 
+public extension Expression {
+    public typealias DecodingConfiguration = PredicateCodableConfiguration
+
+    public typealias EncodingConfiguration = PredicateCodableConfiguration
+
+}
+
 public extension FileHandle {
     public struct AsyncBytes {
     }
@@ -3752,6 +3778,20 @@ public extension LengthFormatter {
         case mile
         case millimeter
         case yard
+    }
+
+}
+
+public extension ListFormatStyle {
+    public enum ListType: Int, Hashable, Codable {
+        case and
+        case or
+    }
+
+    public enum Width: Int, Hashable, Codable {
+        case narrow
+        case short
+        case standard
     }
 
 }
@@ -5249,6 +5289,13 @@ public extension PersonNameComponentsFormatter {
         case medium
         case short
     }
+
+}
+
+public extension Predicate {
+    public typealias DecodingConfiguration = PredicateCodableConfiguration
+
+    public typealias EncodingConfiguration = PredicateCodableConfiguration
 
 }
 
@@ -7643,6 +7690,15 @@ public extension ErrorUserInfoKey {
     public static var underlyingErrorKey: ErrorUserInfoKey { fatalError() }
 }
 
+public extension Expression {
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func evaluate(_ input: repeat each Input) throws -> Output { fatalError() }
+    public var expression: any StandardPredicateExpression<Output> { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
+
 public extension FileAttributeKey {
     public static var appendOnly: FileAttributeKey { fatalError() }
     public static var busy: FileAttributeKey { fatalError() }
@@ -8085,6 +8141,17 @@ public extension LengthFormatter {
     public func unitString(fromMeters numberInMeters: Double, usedUnit unitp: UnsafeMutablePointer<LengthFormatter.Unit>?) -> String { fatalError() }
     public func unitString(fromValue value: Double, unit: LengthFormatter.Unit) -> String { fatalError() }
     public var unitStyle: Formatter.UnitStyle { get { fatalError() } set { fatalError() } }
+}
+
+public extension ListFormatStyle {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Base) -> String { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(memberStyle: Style) { fatalError() }
+    public var listType: ListFormatStyle<Style, Base>.ListType { fatalError() }
+    public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> ListFormatStyle<Style, Base> { fatalError() }
+    public var width: ListFormatStyle<Style, Base>.Width { fatalError() }
 }
 
 public extension ListFormatter {
@@ -8782,6 +8849,27 @@ public extension MassFormatter {
 
 public extension Measurement {
     public func formatted() -> String { fatalError() }
+}
+
+public extension MeasurementFormatUnitUsage {
+    public static var asProvided: MeasurementFormatUnitUsage<UnitType> { fatalError() }
+    public static var barometric: MeasurementFormatUnitUsage<UnitPressure> { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static var focalLength: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
+    public static var food: MeasurementFormatUnitUsage<UnitEnergy> { fatalError() }
+    public static var general: MeasurementFormatUnitUsage<UnitType> { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var liquid: MeasurementFormatUnitUsage<UnitVolume> { fatalError() }
+    public static var person: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
+    public static var personHeight: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
+    public static var personWeight: MeasurementFormatUnitUsage<UnitMass> { fatalError() }
+    public static var rainfall: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
+    public static var road: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
+    public static var snowfall: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
+    public static var visibility: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
+    public static var weather: MeasurementFormatUnitUsage<UnitTemperature> { fatalError() }
+    public static var wind: MeasurementFormatUnitUsage<UnitSpeed> { fatalError() }
+    public static var workout: MeasurementFormatUnitUsage<UnitEnergy> { fatalError() }
 }
 
 public extension MeasurementFormatter {
@@ -10315,6 +10403,10 @@ public extension NSProtocolChecker {
     public var target: NSObject? { get { fatalError() } }
 }
 
+public extension NSProxy {
+    public var debugDescription: String { get { fatalError() } }
+}
+
 public extension NSQuitCommand {
     public var saveOptions: NSSaveOptions { get { fatalError() } }
 }
@@ -11666,6 +11758,17 @@ public extension PortMessage {
     public var receivePort: Port? { get { fatalError() } }
     public func send(before date: Date) -> Bool { fatalError() }
     public var sendPort: Port? { get { fatalError() } }
+}
+
+public extension Predicate {
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func evaluate(_ input: repeat each Input) throws -> Bool { fatalError() }
+    public var expression: any StandardPredicateExpression<Bool> { fatalError() }
+    public static var `false`: Predicate<repeat each Input> { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public static var `true`: Predicate<repeat each Input> { fatalError() }
 }
 
 public extension PredicateCodableConfiguration {
@@ -13246,6 +13349,7 @@ public extension UnitElectricResistance {
 
 public extension UnitEnergy {
     public class var calories: UnitEnergy { fatalError() }
+    public convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitEnergy>) { fatalError() }
     public class var joules: UnitEnergy { fatalError() }
     public class var kilocalories: UnitEnergy { fatalError() }
     public class var kilojoules: UnitEnergy { fatalError() }
@@ -13341,6 +13445,7 @@ public extension UnitPressure {
     public class var gigapascals: UnitPressure { fatalError() }
     public class var hectopascals: UnitPressure { fatalError() }
     public class var inchesOfMercury: UnitPressure { fatalError() }
+    public convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitPressure>) { fatalError() }
     public class var kilopascals: UnitPressure { fatalError() }
     public class var megapascals: UnitPressure { fatalError() }
     public class var millibars: UnitPressure { fatalError() }
@@ -13350,6 +13455,7 @@ public extension UnitPressure {
 }
 
 public extension UnitSpeed {
+    public convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitSpeed>) { fatalError() }
     public class var kilometersPerHour: UnitSpeed { fatalError() }
     public class var knots: UnitSpeed { fatalError() }
     public class var metersPerSecond: UnitSpeed { fatalError() }
@@ -13627,6 +13733,7 @@ public extension XMLParser {
 }
 
 public func CFBridgingRetain(_ X: Any?) -> CFTypeRef? { fatalError() }
+// UNPARSED top: @freestanding(expression) macro Expression<each Input, Output>(_ body: (repeat each Input) -> Output) -> Expression<repeat each Input, Output>
 public var NSASCIIStringEncoding: UInt { fatalError() }
 public func NSAllHashTableObjects(_ table: NSHashTable<AnyObject>) -> [Any] { fatalError() }
 public func NSAllMapTableKeys(_ table: NSMapTable<AnyObject, AnyObject>) -> [Any] { fatalError() }
@@ -14347,4 +14454,5 @@ public var NSXPCConnectionReplyInvalid: Int { fatalError() }
 public var NS_BigEndian: Int { fatalError() }
 public var NS_LittleEndian: Int { fatalError() }
 public var NS_UnknownByteOrder: Int { fatalError() }
+// UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }

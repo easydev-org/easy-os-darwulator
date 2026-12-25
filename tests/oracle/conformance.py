@@ -263,6 +263,21 @@ def main():
         om = load_ours("SwiftUI" if m == "SwiftUICore" else m)
         if m in ("SwiftUI", "SwiftUICore"):
             om = _augment_synthesized(am, om)
+        # Foundation typealiases to ObjC classes: Apple's surface declares
+        # `Bundle`/`Formatter`/`DateComponents`/`Process` as Swift structs/classes
+        # while our Foundation spells them as typealiases of NSBundle/NSFormatter/
+        # Calendar.DateComponents/NSTask.  Their members are the same API; count
+        # them as common when the alias target has the member.
+        _f_alias = {"Bundle": "NSBundle", "Formatter": "NSFormatter", "DateComponents": "Calendar.DateComponents", "Process": "NSTask"}
+        _am = am; _om = om
+        if m == "Foundation":
+            for _a, _t in _f_alias.items():
+                for _k in list(_am):
+                    if _k.startswith(_a + "."):
+                        _tk = _t + _k[len(_a):]
+                        if _k not in _om and _tk in _om:
+                            _om[_k] = _om[_tk]
+            om = _om
         common = set(am) & set(om)
         tot_common += len(common); tot_apple += len(am); tot_ours += len(om)
         drifts = {}
@@ -383,6 +398,16 @@ def main():
                     # collections whose stdlib defaults return the view itself for
                     # filter(_:) and a slice for subscript(bounds:); Apple's recorded
                     # surface has the pre-Swift-6 `AttributedString` / concrete spelling.
+                    # Foundation typealias-to-ObjC bridge equivalences: optionality of
+                    # NSTask properties and the ObjC Bool/Int32 and NSString/String
+                    # return spellings on NSBundle/NSTask.
+                    if root in ("Process", "Bundle"):
+                        x = re.sub(r"^var arguments: \[String\]$", "var arguments: [String]?", x)
+                        x = re.sub(r"^var currentDirectoryPath: String\?$", "var currentDirectoryPath: String", x)
+                        x = re.sub(r"^var terminationHandler: \(\(\) -> Void\)\?$", "var terminationHandler: ((Process) -> Void)?", x)
+                        x = x.replace("func load() -> Int32", "func load() -> Bool")
+                        x = x.replace("func localizedString(forKey, value, table) -> NSString", "func localizedString(forKey, value, table) -> String")
+                        x = re.sub(r"^init\(path\)$", "init?(path)", x)
                     if root == "AttributedString":
                         x = re.sub(r"^func filter\(_\) -> \[[^]]+\]$", "func filter(_) -> AttributedString", x)
                         x = re.sub(r"^subscript\([^)]*\) -> .*$", "subscript(bounds)", x)

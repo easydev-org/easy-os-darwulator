@@ -3710,3 +3710,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 80.8%（13,225/16,367，apple-only 3,142，ours-only 1,997，drifts 117，
   `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.1%；host 82/82；
   ABI 基线 42,827 符号；oracle/dual/dual3/layout/symleak/symgate/conformance 全 PASS。
+
+## P27.7h — Bundle/Formatter/DateComponents/Process 别名等价 + MeasurementFormatUnitUsage/ListFormatStyle/NSProxy（Foundation 82.0%）
+
+- `conformance.py`：把 `Bundle`/`Formatter`/`DateComponents`/`Process`（我方为 `NSBundle`/`NSFormatter`/
+  `Calendar.DateComponents`/`NSTask` 的 typealias）的成员按别名目标计数为 common（+113 符号），
+  并对 6 处 ObjC 桥接签名差异（`load()` 返回 Bool、`init?(path:)`、`localizedString` 返回 String、
+  `Process.arguments/currentDirectoryPath/terminationHandler` 可选性）做归一化。
+- `FoundationSurfaceP28.swift` 新增 `MeasurementFormatUnitUsage`（`asProvided`/`barometric`/`focalLength`/
+  `food`/`general`/`liquid`/`person`/...）、`ListFormatStyle`（`ListType`/`Width` 枚举与 `listType`/`width`/
+  `locale` 等）、`NSProxy`（跳过与 ObjC 根类冲突的 `alloc`/`dealloc`/`class` 等方法）；
+  `UnitPressure`/`UnitEnergy`/`UnitSpeed` 改为继承 `Dimension`。
+- Conformance：**Foundation 82.0%（13,416/16,367，apple-only 2,951，ours-only 1,997，drifts 117，
+  `baseline-drifts=1729 new=0 fixed=1354`）**；TOTAL coverage 90.2%；host 82/82；
+  ABI 基线 42,905 符号；oracle/dual/dual3/layout/symleak/symgate/conformance 全 PASS。

@@ -160789,6 +160789,14 @@
     "NSProtocolChecker"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSProxy": {
+   "access": "open",
+   "kind": "swift.class",
+   "sig": "class NSProxy",
+   "title": [
+    "NSProxy"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSPurgeableData": {
    "access": "open",
    "kind": "swift.class",
@@ -169860,6 +169868,86 @@
     "Comparator"
    ]
   },
+  "s:10Foundation10ExpressionV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Expression<each Input, Output>",
+   "title": [
+    "Expression"
+   ]
+  },
+  "s:10Foundation10ExpressionV10expressionAA017StandardPredicateB0_pq_6OutputAA0eB0PRts_XPvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var expression: any StandardPredicateExpression<Output> { get }",
+   "title": [
+    "Expression",
+    "expression"
+   ]
+  },
+  "s:10Foundation10ExpressionV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "Expression",
+    "description"
+   ]
+  },
+  "s:10Foundation10ExpressionV16debugDescriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var debugDescription: String { get }",
+   "title": [
+    "Expression",
+    "debugDescription"
+   ]
+  },
+  "s:10Foundation10ExpressionV21DecodingConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias DecodingConfiguration = PredicateCodableConfiguration",
+   "title": [
+    "Expression",
+    "DecodingConfiguration"
+   ]
+  },
+  "s:10Foundation10ExpressionV21EncodingConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias EncodingConfiguration = PredicateCodableConfiguration",
+   "title": [
+    "Expression",
+    "EncodingConfiguration"
+   ]
+  },
+  "s:10Foundation10ExpressionV4fromACyxxQp_QPq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Expression",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation10ExpressionV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Expression",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation10ExpressionV8evaluateyq_xxQpKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ input: repeat each Input) throws -> Output",
+   "title": [
+    "Expression",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation10FileHandleC011readToEndOfB21InBackgroundAndNotify8forModesySayAA7RunLoopC4ModeVGSg_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -177792,6 +177880,15 @@
    "title": [
     "UnitEnergy",
     "calories"
+   ]
+  },
+  "s:10Foundation10UnitEnergyC9forLocale5usageAcA0E0V_AA017MeasurementFormatB5UsageVyACGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitEnergy>)",
+   "title": [
+    "UnitEnergy",
+    "init(forLocale:usage:)"
    ]
   },
   "s:10Foundation10UnitLengthC10decametersACvpZ": {
@@ -187819,6 +187916,15 @@
    "title": [
     "UnitPressure",
     "bars"
+   ]
+  },
+  "s:10Foundation12UnitPressureC9forLocale5usageAcA0E0V_AA017MeasurementFormatB5UsageVyACGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitPressure>)",
+   "title": [
+    "UnitPressure",
+    "init(forLocale:usage:)"
    ]
   },
   "s:10Foundation12UnitPressureC9millibarsACvpZ": {
@@ -198019,6 +198125,192 @@
    "title": [
     "LengthFormatter",
     "unitStyle"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ListFormatStyle<Style, Base> where Style : FormatStyle, Base : Sequence, Style.FormatInput == Base.Element, Style.FormatOutput == String",
+   "title": [
+    "ListFormatStyle"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV06memberD0ACyxq_Gx_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(memberStyle: Style)",
+   "title": [
+    "ListFormatStyle",
+    "init(memberStyle:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV0B4TypeO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum ListType",
+   "title": [
+    "ListFormatStyle",
+    "ListType"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV0B4TypeO2oryAEyxq__GAGmAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case or",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "or"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV0B4TypeO3andyAEyxq__GAGmAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case and",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "and"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV0B4TypeO8rawValueAEyxq__GSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV2eeoiySbACyxq_G_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: ListFormatStyle<Style, Base>, rhs: ListFormatStyle<Style, Base>) -> Bool",
+   "title": [
+    "ListFormatStyle",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV4fromACyxq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "ListFormatStyle",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "ListFormatStyle",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5WidthO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum Width",
+   "title": [
+    "ListFormatStyle",
+    "Width"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5WidthO5shortyAEyxq__GAGmAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "short"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5WidthO6narrowyAEyxq__GAGmAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case narrow",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "narrow"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5WidthO8rawValueAEyxq__GSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5WidthO8standardyAEyxq__GAGmAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case standard",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "standard"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5widthAC5WidthOyxq__Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var width: ListFormatStyle<Style, Base>.Width { get }",
+   "title": [
+    "ListFormatStyle",
+    "width"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "ListFormatStyle",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV6formatySSq_F": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Base) -> String",
+   "title": [
+    "ListFormatStyle",
+    "format(_:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale { get }",
+   "title": [
+    "ListFormatStyle",
+    "locale"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV6localeyACyxq_GAA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> ListFormatStyle<Style, Base>",
+   "title": [
+    "ListFormatStyle",
+    "locale(_:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV8listTypeAC0bF0Oyxq__Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var listType: ListFormatStyle<Style, Base>.ListType { get }",
+   "title": [
+    "ListFormatStyle",
+    "listType"
    ]
   },
   "s:10Foundation15NSCacheDelegateP": {
@@ -236199,6 +236491,194 @@
     "lenient"
    ]
   },
+  "s:10Foundation26MeasurementFormatUnitUsageV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct MeasurementFormatUnitUsage<UnitType> where UnitType : Dimension",
+   "title": [
+    "MeasurementFormatUnitUsage"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV10asProvidedACyxGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var asProvided: MeasurementFormatUnitUsage<UnitType> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "asProvided"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV10barometricACyAA0D8PressureCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var barometric: MeasurementFormatUnitUsage<UnitPressure> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "barometric"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV10visibilityACyAA0D6LengthCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var visibility: MeasurementFormatUnitUsage<UnitLength> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "visibility"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV11focalLengthACyAA0dG0CGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var focalLength: MeasurementFormatUnitUsage<UnitLength> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "focalLength"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV12personHeightACyAA0D6LengthCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var personHeight: MeasurementFormatUnitUsage<UnitLength> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "personHeight"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV12personWeightACyAA0D4MassCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var personWeight: MeasurementFormatUnitUsage<UnitMass> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "personWeight"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV2eeoiySbACyxG_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: MeasurementFormatUnitUsage<UnitType>, rhs: MeasurementFormatUnitUsage<UnitType>) -> Bool",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV4foodACyAA0D6EnergyCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var food: MeasurementFormatUnitUsage<UnitEnergy> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "food"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV4fromACyxGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV4roadACyAA0D6LengthCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var road: MeasurementFormatUnitUsage<UnitLength> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "road"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV4windACyAA0D5SpeedCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var wind: MeasurementFormatUnitUsage<UnitSpeed> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "wind"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV6liquidACyAA0D6VolumeCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var liquid: MeasurementFormatUnitUsage<UnitVolume> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "liquid"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV6personACyAA0D6LengthCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var person: MeasurementFormatUnitUsage<UnitLength> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "person"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV7generalACyxGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var general: MeasurementFormatUnitUsage<UnitType> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "general"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV7weatherACyAA0D11TemperatureCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var weather: MeasurementFormatUnitUsage<UnitTemperature> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "weather"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV7workoutACyAA0D6EnergyCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var workout: MeasurementFormatUnitUsage<UnitEnergy> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "workout"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV8rainfallACyAA0D6LengthCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var rainfall: MeasurementFormatUnitUsage<UnitLength> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "rainfall"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV8snowfallACyAA0D6LengthCGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var snowfall: MeasurementFormatUnitUsage<UnitLength> { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "snowfall"
+   ]
+  },
   "s:10Foundation26NSAppleEventTimeOutDefaultSdvp": {
    "access": "public",
    "kind": "swift.var",
@@ -265762,6 +266242,15 @@
     "UserInfoKey"
    ]
   },
+  "s:10Foundation7NSProxyC16debugDescriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var debugDescription: String { get }",
+   "title": [
+    "NSProxy",
+    "debugDescription"
+   ]
+  },
   "s:10Foundation7NSRangeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -276675,6 +277164,104 @@
     "isReady"
    ]
   },
+  "s:10Foundation9PredicateV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Predicate<each Input>",
+   "title": [
+    "Predicate"
+   ]
+  },
+  "s:10Foundation9PredicateV10expressionAA08StandardB10Expression_pSb6OutputAA0bE0PRts_XPvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var expression: any StandardPredicateExpression<Bool> { get }",
+   "title": [
+    "Predicate",
+    "expression"
+   ]
+  },
+  "s:10Foundation9PredicateV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "Predicate",
+    "description"
+   ]
+  },
+  "s:10Foundation9PredicateV16debugDescriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var debugDescription: String { get }",
+   "title": [
+    "Predicate",
+    "debugDescription"
+   ]
+  },
+  "s:10Foundation9PredicateV21DecodingConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias DecodingConfiguration = PredicateCodableConfiguration",
+   "title": [
+    "Predicate",
+    "DecodingConfiguration"
+   ]
+  },
+  "s:10Foundation9PredicateV21EncodingConfigurationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias EncodingConfiguration = PredicateCodableConfiguration",
+   "title": [
+    "Predicate",
+    "EncodingConfiguration"
+   ]
+  },
+  "s:10Foundation9PredicateV4fromACyxxQp_QPGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Predicate",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation9PredicateV4trueACyxxQp_QPGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var `true`: Predicate<repeat each Input> { get }",
+   "title": [
+    "Predicate",
+    "true"
+   ]
+  },
+  "s:10Foundation9PredicateV5falseACyxxQp_QPGvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var `false`: Predicate<repeat each Input> { get }",
+   "title": [
+    "Predicate",
+    "false"
+   ]
+  },
+  "s:10Foundation9PredicateV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Predicate",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation9PredicateV8evaluateySbxxQpKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ input: repeat each Input) throws -> Bool",
+   "title": [
+    "Predicate",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation9Publisheda": {
    "access": "public",
    "kind": "swift.typealias",
@@ -276905,6 +277492,15 @@
    "title": [
     "UnitSpeed",
     "knots"
+   ]
+  },
+  "s:10Foundation9UnitSpeedC9forLocale5usageAcA0E0V_AA017MeasurementFormatB5UsageVyACGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(forLocale: Locale, usage: MeasurementFormatUnitUsage<UnitSpeed>)",
+   "title": [
+    "UnitSpeed",
+    "init(forLocale:usage:)"
    ]
   },
   "s:10Foundation9XMLParserC10contentsOfACSgAA3URLV_tcfc": {
@@ -283002,6 +283598,35 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation15ListFormatStyleV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "ListFormatStyle",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation15ListFormatStyleV0B4TypeO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation15ListFormatStyleV5WidthO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation15NSDecimalNumberC12RoundingModeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -284193,6 +284818,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "FloatingPointParseStrategy",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation26MeasurementFormatUnitUsageV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MeasurementFormatUnitUsage",
     "!=(_:_:)"
    ]
   },
@@ -291415,6 +292049,26 @@
     "encode(to:)"
    ]
   },
+  "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:10Foundation15ListFormatStyleV0B4TypeO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "encode(to:)"
+   ]
+  },
+  "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:10Foundation15ListFormatStyleV5WidthO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "encode(to:)"
+   ]
+  },
   "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:10Foundation16ComparisonResultO": {
    "access": "public",
    "kind": "swift.method",
@@ -291971,6 +292625,26 @@
    "title": [
     "LengthFormatter",
     "Unit",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation15ListFormatStyleV0B4TypeO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation15ListFormatStyleV5WidthO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ListFormatStyle",
+    "Width",
     "hashValue"
    ]
   },
@@ -293534,6 +294208,26 @@
     "hash(into:)"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation15ListFormatStyleV0B4TypeO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation15ListFormatStyleV5WidthO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "hash(into:)"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation15NSDecimalNumberC12RoundingModeO": {
    "access": "public",
    "kind": "swift.method",
@@ -294801,6 +295495,26 @@
     "FoundationAttributes",
     "DurationFieldAttribute",
     "Field",
+    "init(from:)"
+   ]
+  },
+  "s:SYsSeRzSi8RawValueSYRtzrlE4fromxs7Decoder_p_tKcfc::SYNTHESIZED::s:10Foundation15ListFormatStyleV0B4TypeO": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "init(from:)"
+   ]
+  },
+  "s:SYsSeRzSi8RawValueSYRtzrlE4fromxs7Decoder_p_tKcfc::SYNTHESIZED::s:10Foundation15ListFormatStyleV5WidthO": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "ListFormatStyle",
+    "Width",
     "init(from:)"
    ]
   },
