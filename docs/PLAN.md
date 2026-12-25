@@ -3886,3 +3886,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 87.7%（14,347/16,367，apple-only 2,020，ours-only 2,003，drifts 112，
   `baseline-drifts=1729 new=0 fixed=1359`）**；TOTAL coverage 90.9%；host 82/82；
   ABI 基线 43,723 符号；全部门禁 PASS。
+
+## P27.7w — Measurement.FormatStyle / AttributedStyle 嵌套类型与成员（Foundation 88.0%）
+
+- `FoundationSurfaceP28.swift`：新增 `Measurement.FormatStyle`（含 `ByteCount`/`UnitWidth`/
+  `FormatStyle` 嵌套）、`Measurement.AttributedStyle`（含 `ByteCount`）及其成员
+  （`format(_:)`/`locale(_:)`/`attributed`/`width`/`usage`/`numberFormatStyle`/`allowedUnits`/
+  `byteCount(...)`/`hidesScaleName` 等）；跳过引用未绑定泛型 `UnitType` 的成员以避免
+  `MeasurementFormatUnitUsage<UnitType>` 的 `Dimension` 约束错误。
+- `conformance.py`：`Measurement` 根下对 `FloatingPointFormatStyle<...>`/`IntegerFormatStyle<...>`
+  的泛型参数做归一化（修复 2 个旧 drift，drifts 112 → 110）。
+- Conformance：**Foundation 88.0%（14,398/16,367，apple-only 1,969，ours-only 2,003，drifts 110，
+  `baseline-drifts=1729 new=0 fixed=1361`）**；TOTAL coverage 91.0%；host 82/82；
+  ABI 基线 43,774 符号；全部门禁 PASS。

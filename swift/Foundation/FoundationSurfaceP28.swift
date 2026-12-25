@@ -4384,8 +4384,71 @@ public extension MassFormatter {
 }
 
 public extension Measurement {
+    public struct AttributedStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct FormatStyle: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
     public typealias ReferenceType = NSMeasurement
 
+}
+
+public extension Measurement.AttributedStyle {
+    public struct ByteCount: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+}
+
+public extension Measurement.AttributedStyle.ByteCount {
+    public typealias Style = ByteCountFormatStyle.Style
+
+    public typealias Units = ByteCountFormatStyle.Units
+
+}
+
+public extension Measurement.FormatStyle {
+    public struct ByteCount: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+    public struct UnitWidth: Hashable, Codable {
+        public func hash(into hasher: inout Hasher) { fatalError() }
+        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    }
+
+}
+
+public extension Measurement.FormatStyle.ByteCount {
+    public typealias Style = ByteCountFormatStyle.Style
+
+    public typealias Units = ByteCountFormatStyle.Units
+
+}
+
+public extension Measurement.AttributedStyle {
+}
+
+public extension Measurement.AttributedStyle.ByteCount {
+}
+
+public extension Measurement.AttributedStyle.ByteCount {
+}
+
+public extension Measurement.FormatStyle {
+}
+
+public extension Measurement.FormatStyle.ByteCount {
+}
+
+public extension Measurement.FormatStyle.ByteCount {
 }
 
 public extension MeasurementFormatter {
@@ -10034,6 +10097,48 @@ public extension MassFormatter {
 
 public extension Measurement {
     public func formatted() -> String { fatalError() }
+}
+
+public extension Measurement.AttributedStyle {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
+
+public extension Measurement.AttributedStyle.ByteCount {
+    public var allowedUnits: Measurement.AttributedStyle.ByteCount.Units { get { fatalError() } set { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Measurement<UnitInformationStorage>) -> AttributedString { fatalError() }
+    public var includesActualByteCount: Bool { get { fatalError() } set { fatalError() } }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var locale: Locale { get { fatalError() } set { fatalError() } }
+    public var spellsOutZero: Bool { get { fatalError() } set { fatalError() } }
+    public var style: Measurement.AttributedStyle.ByteCount.Style { get { fatalError() } set { fatalError() } }
+}
+
+public extension Measurement.FormatStyle {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hidesScaleName: Bool { get { fatalError() } set { fatalError() } }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var locale: Locale { fatalError() }
+    public var numberFormatStyle: FloatingPointFormatStyle? { fatalError() }
+}
+
+public extension Measurement.FormatStyle.ByteCount {
+    public var allowedUnits: Measurement.FormatStyle.ByteCount.Units { fatalError() }
+    public var attributed: Measurement.AttributedStyle.ByteCount { get { fatalError() } }
+    public static func byteCount(style: Measurement.FormatStyle.ByteCount.Style, allowedUnits: Measurement.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ value: Measurement<UnitInformationStorage>) -> String { fatalError() }
+    public var includesActualByteCount: Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public var locale: Locale { fatalError() }
+    public var spellsOutZero: Bool { fatalError() }
+    public var style: Measurement.FormatStyle.ByteCount.Style { fatalError() }
+}
+
+public extension Measurement.FormatStyle.UnitWidth {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
 }
 
 public extension MeasurementFormatUnitUsage {

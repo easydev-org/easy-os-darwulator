@@ -314607,6 +314607,2185 @@
             ]
           },
           {
+            "kind": "TypeDecl",
+            "name": "AttributedStyle",
+            "printedName": "AttributedStyle",
+            "children": [
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV2eeoiySbAEyx_G_AGtFZ",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV2eeoiySbAEyx_G_AGtFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV9hashValueSivp",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9hashValueSivp",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9hashValueSivg",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeDecl",
+                "name": "ByteCount",
+                "printedName": "ByteCount",
+                "children": [
+                  {
+                    "kind": "Function",
+                    "name": "hash",
+                    "printedName": "hash(into:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Hasher",
+                        "printedName": "Swift.Hasher",
+                        "paramValueOwnership": "InOut",
+                        "usr": "s:s6HasherV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV4hash4intoys6HasherVz_tF",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV4hash4intoys6HasherVz_tF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV2eeoiySbAGyx__G_AItFZ",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV2eeoiySbAGyx__G_AItFZ",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivp",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "implicit": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivg",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "allowedUnits",
+                    "printedName": "allowedUnits",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Units",
+                        "printedName": "Foundation.ByteCountFormatStyle.Units",
+                        "usr": "s:10Foundation20ByteCountFormatStyleV5UnitsV"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvp",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Units",
+                            "printedName": "Foundation.ByteCountFormatStyle.Units",
+                            "usr": "s:10Foundation20ByteCountFormatStyleV5UnitsV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvg",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Set",
+                        "printedName": "Set()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Units",
+                            "printedName": "Foundation.ByteCountFormatStyle.Units",
+                            "usr": "s:10Foundation20ByteCountFormatStyleV5UnitsV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvs",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvs",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "set"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Modify",
+                        "printedName": "Modify()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0VvM",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0VvM",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "isFromExtension": true,
+                        "accessorKind": "_modify"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6encode2toys7Encoder_p_tKF",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV6encode2toys7Encoder_p_tKF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "format",
+                    "printedName": "format(_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributedString",
+                        "printedName": "Foundation.AttributedString",
+                        "usr": "s:10Foundation16AttributedStringV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Measurement",
+                        "printedName": "Foundation.Measurement<Foundation.UnitInformationStorage>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UnitInformationStorage",
+                            "printedName": "Foundation.UnitInformationStorage",
+                            "usr": "c:@M@Foundation@objc(cs)UnitInformationStorage"
+                          }
+                        ],
+                        "usr": "s:10Foundation11MeasurementV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6formatyAA0C6StringVACyAA22UnitInformationStorageCGF",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV6formatyAA0C6StringVACyAA22UnitInformationStorageCGF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "includesActualByteCount",
+                    "printedName": "includesActualByteCount",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0Sbvp",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0Sbvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Bool",
+                            "printedName": "Swift.Bool",
+                            "usr": "s:Sb"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0Sbvg",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0Sbvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Set",
+                        "printedName": "Set()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Bool",
+                            "printedName": "Swift.Bool",
+                            "usr": "s:Sb"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0Sbvs",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0Sbvs",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "set"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Modify",
+                        "printedName": "Modify()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0SbvM",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0SbvM",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "isFromExtension": true,
+                        "accessorKind": "_modify"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Constructor",
+                    "name": "init",
+                    "printedName": "init(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Constructor",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV4fromAGyx__Gs7Decoder_p_tKcfc",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV4fromAGyx__Gs7Decoder_p_tKcfc",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "init_kind": "Designated"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "locale",
+                    "printedName": "locale",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvp",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Locale",
+                            "printedName": "Foundation.Locale",
+                            "usr": "s:10Foundation6LocaleV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvg",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Set",
+                        "printedName": "Set()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Locale",
+                            "printedName": "Foundation.Locale",
+                            "usr": "s:10Foundation6LocaleV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvs",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvs",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "set"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Modify",
+                        "printedName": "Modify()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvM",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvM",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "isFromExtension": true,
+                        "accessorKind": "_modify"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "spellsOutZero",
+                    "printedName": "spellsOutZero",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvp",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Bool",
+                            "printedName": "Swift.Bool",
+                            "usr": "s:Sb"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvg",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Set",
+                        "printedName": "Set()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Bool",
+                            "printedName": "Swift.Bool",
+                            "usr": "s:Sb"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvs",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvs",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "set"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Modify",
+                        "printedName": "Modify()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvM",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvM",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "isFromExtension": true,
+                        "accessorKind": "_modify"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "style",
+                    "printedName": "style",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Style",
+                        "printedName": "Foundation.ByteCountFormatStyle.Style",
+                        "usr": "s:10Foundation20ByteCountFormatStyleV0E0O"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovp",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Style",
+                            "printedName": "Foundation.ByteCountFormatStyle.Style",
+                            "usr": "s:10Foundation20ByteCountFormatStyleV0E0O"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovg",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Set",
+                        "printedName": "Set()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Style",
+                            "printedName": "Foundation.ByteCountFormatStyle.Style",
+                            "usr": "s:10Foundation20ByteCountFormatStyleV0E0O"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovs",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovs",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "set"
+                      },
+                      {
+                        "kind": "Accessor",
+                        "name": "Modify",
+                        "printedName": "Modify()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0OvM",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0OvM",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "isFromExtension": true,
+                        "accessorKind": "_modify"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Struct",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "conformances": [
+                  {
+                    "kind": "Conformance",
+                    "name": "Copyable",
+                    "printedName": "Copyable",
+                    "usr": "s:s8CopyableP",
+                    "mangledName": "$ss8CopyableP"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Decodable",
+                    "printedName": "Decodable",
+                    "usr": "s:Se",
+                    "mangledName": "$sSe"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Encodable",
+                    "printedName": "Encodable",
+                    "usr": "s:SE",
+                    "mangledName": "$sSE"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Equatable",
+                    "printedName": "Equatable",
+                    "usr": "s:SQ",
+                    "mangledName": "$sSQ"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Escapable",
+                    "printedName": "Escapable",
+                    "usr": "s:s9EscapableP",
+                    "mangledName": "$ss9EscapableP"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Hashable",
+                    "printedName": "Hashable",
+                    "usr": "s:SH",
+                    "mangledName": "$sSH"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV4fromAEyx_Gs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV4fromAEyx_Gs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              }
+            ],
+            "declKind": "Struct",
+            "usr": "s:10Foundation11MeasurementV15AttributedStyleV",
+            "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+            "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Decodable",
+                "printedName": "Decodable",
+                "usr": "s:Se",
+                "mangledName": "$sSe"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Encodable",
+                "printedName": "Encodable",
+                "usr": "s:SE",
+                "mangledName": "$sSE"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Hashable",
+                "printedName": "Hashable",
+                "usr": "s:SH",
+                "mangledName": "$sSH"
+              }
+            ]
+          },
+          {
+            "kind": "TypeDecl",
+            "name": "FormatStyle",
+            "printedName": "FormatStyle",
+            "children": [
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV2eeoiySbAEyx_G_AGtFZ",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV2eeoiySbAEyx_G_AGtFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV9hashValueSivp",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9hashValueSivp",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9hashValueSivg",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeDecl",
+                "name": "ByteCount",
+                "printedName": "ByteCount",
+                "children": [
+                  {
+                    "kind": "Function",
+                    "name": "hash",
+                    "printedName": "hash(into:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Hasher",
+                        "printedName": "Swift.Hasher",
+                        "paramValueOwnership": "InOut",
+                        "usr": "s:s6HasherV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV4hash4intoys6HasherVz_tF",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV4hash4intoys6HasherVz_tF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV2eeoiySbAGyx__G_AItFZ",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV2eeoiySbAGyx__G_AItFZ",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "implicit": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "allowedUnits",
+                    "printedName": "allowedUnits",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Units",
+                        "printedName": "Foundation.ByteCountFormatStyle.Units",
+                        "usr": "s:10Foundation20ByteCountFormatStyleV5UnitsV"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV12allowedUnitsAA0efcD0V0H0Vvp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV12allowedUnitsAA0efcD0V0H0Vvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Units",
+                            "printedName": "Foundation.ByteCountFormatStyle.Units",
+                            "usr": "s:10Foundation20ByteCountFormatStyleV5UnitsV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV12allowedUnitsAA0efcD0V0H0Vvg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV12allowedUnitsAA0efcD0V0H0Vvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "attributed",
+                    "printedName": "attributed",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV10attributedAC010AttributedD0VAFVyx__Gvp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV10attributedAC010AttributedD0VAFVyx__Gvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "ByteCount",
+                            "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle.ByteCount",
+                            "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV10attributedAC010AttributedD0VAFVyx__Gvg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV10attributedAC010AttributedD0VAFVyx__Gvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "byteCount",
+                    "printedName": "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Style",
+                        "printedName": "Foundation.ByteCountFormatStyle.Style",
+                        "usr": "s:10Foundation20ByteCountFormatStyleV0E0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Units",
+                        "printedName": "Foundation.ByteCountFormatStyle.Units",
+                        "usr": "s:10Foundation20ByteCountFormatStyleV5UnitsV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV04byteF05style12allowedUnits13spellsOutZero014includesActualeF0AGyx__GAA0efcD0V0D0O_AO0J0VS2btFZ",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV04byteF05style12allowedUnits13spellsOutZero014includesActualeF0AGyx__GAA0efcD0V0D0O_AO0J0VS2btFZ",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6encode2toys7Encoder_p_tKF",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV6encode2toys7Encoder_p_tKF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "format",
+                    "printedName": "format(_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Measurement",
+                        "printedName": "Foundation.Measurement<Foundation.UnitInformationStorage>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UnitInformationStorage",
+                            "printedName": "Foundation.UnitInformationStorage",
+                            "usr": "c:@M@Foundation@objc(cs)UnitInformationStorage"
+                          }
+                        ],
+                        "usr": "s:10Foundation11MeasurementV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6formatySSACyAA22UnitInformationStorageCGF",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV6formatySSACyAA22UnitInformationStorageCGF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "includesActualByteCount",
+                    "printedName": "includesActualByteCount",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV014includesActualeF0Sbvp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV014includesActualeF0Sbvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Bool",
+                            "printedName": "Swift.Bool",
+                            "usr": "s:Sb"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV014includesActualeF0Sbvg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV014includesActualeF0Sbvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Constructor",
+                    "name": "init",
+                    "printedName": "init(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Constructor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV4fromAGyx__Gs7Decoder_p_tKcfc",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV4fromAGyx__Gs7Decoder_p_tKcfc",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "init_kind": "Designated"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "locale",
+                    "printedName": "locale",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeAA6LocaleVvp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeAA6LocaleVvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Locale",
+                            "printedName": "Foundation.Locale",
+                            "usr": "s:10Foundation6LocaleV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeAA6LocaleVvg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeAA6LocaleVvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "spellsOutZero",
+                    "printedName": "spellsOutZero",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV13spellsOutZeroSbvp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV13spellsOutZeroSbvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Bool",
+                            "printedName": "Swift.Bool",
+                            "usr": "s:Sb"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV13spellsOutZeroSbvg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV13spellsOutZeroSbvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "style",
+                    "printedName": "style",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Style",
+                        "printedName": "Foundation.ByteCountFormatStyle.Style",
+                        "usr": "s:10Foundation20ByteCountFormatStyleV0E0O"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Style",
+                            "printedName": "Foundation.ByteCountFormatStyle.Style",
+                            "usr": "s:10Foundation20ByteCountFormatStyleV0E0O"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Struct",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "conformances": [
+                  {
+                    "kind": "Conformance",
+                    "name": "Copyable",
+                    "printedName": "Copyable",
+                    "usr": "s:s8CopyableP",
+                    "mangledName": "$ss8CopyableP"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Decodable",
+                    "printedName": "Decodable",
+                    "usr": "s:Se",
+                    "mangledName": "$sSe"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Encodable",
+                    "printedName": "Encodable",
+                    "usr": "s:SE",
+                    "mangledName": "$sSE"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Equatable",
+                    "printedName": "Equatable",
+                    "usr": "s:SQ",
+                    "mangledName": "$sSQ"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Escapable",
+                    "printedName": "Escapable",
+                    "usr": "s:s9EscapableP",
+                    "mangledName": "$ss9EscapableP"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Hashable",
+                    "printedName": "Hashable",
+                    "usr": "s:SH",
+                    "mangledName": "$sSH"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeDecl",
+                "name": "UnitWidth",
+                "printedName": "UnitWidth",
+                "children": [
+                  {
+                    "kind": "Function",
+                    "name": "hash",
+                    "printedName": "hash(into:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Hasher",
+                        "printedName": "Swift.Hasher",
+                        "paramValueOwnership": "InOut",
+                        "usr": "s:s6HasherV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV4hash4intoys6HasherVz_tF",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9UnitWidthV4hash4intoys6HasherVz_tF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnitWidth",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.UnitWidth",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnitWidth",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.UnitWidth",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV2eeoiySbAGyx__G_AItFZ",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9UnitWidthV2eeoiySbAGyx__G_AItFZ",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV9hashValueSivp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9UnitWidthV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "implicit": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV9hashValueSivg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9UnitWidthV9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "implicit": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV6encode2toys7Encoder_p_tKF",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9UnitWidthV6encode2toys7Encoder_p_tKF",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Constructor",
+                    "name": "init",
+                    "printedName": "init(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnitWidth",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.UnitWidth",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Constructor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV4fromAGyx__Gs7Decoder_p_tKcfc",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9UnitWidthV4fromAGyx__Gs7Decoder_p_tKcfc",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "init_kind": "Designated"
+                  }
+                ],
+                "declKind": "Struct",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9UnitWidthV",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "conformances": [
+                  {
+                    "kind": "Conformance",
+                    "name": "Copyable",
+                    "printedName": "Copyable",
+                    "usr": "s:s8CopyableP",
+                    "mangledName": "$ss8CopyableP"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Decodable",
+                    "printedName": "Decodable",
+                    "usr": "s:Se",
+                    "mangledName": "$sSe"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Encodable",
+                    "printedName": "Encodable",
+                    "usr": "s:SE",
+                    "mangledName": "$sSE"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Equatable",
+                    "printedName": "Equatable",
+                    "usr": "s:SQ",
+                    "mangledName": "$sSQ"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Escapable",
+                    "printedName": "Escapable",
+                    "usr": "s:s9EscapableP",
+                    "mangledName": "$ss9EscapableP"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Hashable",
+                    "printedName": "Hashable",
+                    "usr": "s:SH",
+                    "mangledName": "$sSH"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hidesScaleName",
+                "printedName": "hidesScaleName",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvp",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvg",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Set",
+                    "printedName": "Set()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvs",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvs",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "isFromExtension": true,
+                    "accessorKind": "set"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Modify",
+                    "printedName": "Modify()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvM",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvM",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "implicit": true,
+                    "isFromExtension": true,
+                    "accessorKind": "_modify"
+                  }
+                ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV4fromAEyx_Gs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV4fromAEyx_Gs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Var",
+                "name": "locale",
+                "printedName": "locale",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV6localeAA6LocaleVvp",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV6localeAA6LocaleVvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV6localeAA6LocaleVvg",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV6localeAA6LocaleVvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "numberFormatStyle",
+                "printedName": "numberFormatStyle",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.FloatingPointFormatStyle?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FloatingPointFormatStyle",
+                        "printedName": "Foundation.FloatingPointFormatStyle",
+                        "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV06numbercD0AA013FloatingPointcD0VSgvp",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV06numbercD0AA013FloatingPointcD0VSgvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "Foundation.FloatingPointFormatStyle?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "FloatingPointFormatStyle",
+                            "printedName": "Foundation.FloatingPointFormatStyle",
+                            "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV06numbercD0AA013FloatingPointcD0VSgvg",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV06numbercD0AA013FloatingPointcD0VSgvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Struct",
+            "usr": "s:10Foundation11MeasurementV11FormatStyleV",
+            "mangledName": "$s10Foundation11MeasurementV11FormatStyleV",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+            "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Decodable",
+                "printedName": "Decodable",
+                "usr": "s:Se",
+                "mangledName": "$sSe"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Encodable",
+                "printedName": "Encodable",
+                "usr": "s:SE",
+                "mangledName": "$sSE"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Hashable",
+                "printedName": "Hashable",
+                "usr": "s:SH",
+                "mangledName": "$sSH"
+              }
+            ]
+          },
+          {
             "kind": "Function",
             "name": "formatted",
             "printedName": "formatted()",
@@ -676753,2541 +678932,2541 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 176731,
+      "offset": 178522,
       "length": 10,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 176841,
+      "offset": 178632,
       "length": 11,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 176953,
+      "offset": 178744,
       "length": 10,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 176977,
+      "offset": 178768,
       "length": 8,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 176999,
+      "offset": 178790,
       "length": 8,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177021,
+      "offset": 178812,
       "length": 6,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177041,
+      "offset": 178832,
       "length": 7,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177062,
+      "offset": 178853,
       "length": 6,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177082,
+      "offset": 178873,
       "length": 8,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177104,
+      "offset": 178895,
       "length": 8,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177126,
+      "offset": 178917,
       "length": 8,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177148,
+      "offset": 178939,
       "length": 8,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177170,
+      "offset": 178961,
       "length": 10,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177194,
+      "offset": 178985,
       "length": 13,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177221,
+      "offset": 179012,
       "length": 11,
       "value": "13"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177335,
+      "offset": 179126,
       "length": 9,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177358,
+      "offset": 179149,
       "length": 6,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177465,
+      "offset": 179256,
       "length": 9,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177488,
+      "offset": 179279,
       "length": 10,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177512,
+      "offset": 179303,
       "length": 9,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177535,
+      "offset": 179326,
       "length": 8,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177557,
+      "offset": 179348,
       "length": 4,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177661,
+      "offset": 179452,
       "length": 6,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177681,
+      "offset": 179472,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177788,
+      "offset": 179579,
       "length": 9,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177811,
+      "offset": 179602,
       "length": 10,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177835,
+      "offset": 179626,
       "length": 6,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177855,
+      "offset": 179646,
       "length": 11,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177880,
+      "offset": 179671,
       "length": 10,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177904,
+      "offset": 179695,
       "length": 12,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177930,
+      "offset": 179721,
       "length": 6,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177950,
+      "offset": 179741,
       "length": 4,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177968,
+      "offset": 179759,
       "length": 7,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 177989,
+      "offset": 179780,
       "length": 8,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 178011,
+      "offset": 179802,
       "length": 11,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 178036,
+      "offset": 179827,
       "length": 7,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 178057,
+      "offset": 179848,
       "length": 4,
       "value": "13"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 178359,
+      "offset": 180150,
       "length": 10,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 178383,
+      "offset": 180174,
       "length": 9,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 181605,
+      "offset": 183396,
       "length": 8,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184569,
+      "offset": 186360,
       "length": 17,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184711,
+      "offset": 186502,
       "length": 3,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184728,
+      "offset": 186519,
       "length": 6,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184822,
+      "offset": 186613,
       "length": 7,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184843,
+      "offset": 186634,
       "length": 8,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184865,
+      "offset": 186656,
       "length": 14,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184893,
+      "offset": 186684,
       "length": 8,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184915,
+      "offset": 186706,
       "length": 7,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184936,
+      "offset": 186727,
       "length": 11,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184961,
+      "offset": 186752,
       "length": 20,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 184995,
+      "offset": 186786,
       "length": 4,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 185013,
+      "offset": 186804,
       "length": 8,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 185035,
+      "offset": 186826,
       "length": 17,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 185066,
+      "offset": 186857,
       "length": 4,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 185084,
+      "offset": 186875,
       "length": 7,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 185105,
+      "offset": 186896,
       "length": 10,
       "value": "13"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 186518,
+      "offset": 188309,
       "length": 3,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 186535,
+      "offset": 188326,
       "length": 2,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 189240,
+      "offset": 191031,
       "length": 5,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 189259,
+      "offset": 191050,
       "length": 4,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 189277,
+      "offset": 191068,
       "length": 4,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193268,
+      "offset": 195059,
       "length": 15,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193297,
+      "offset": 195088,
       "length": 7,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193318,
+      "offset": 195109,
       "length": 8,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193340,
+      "offset": 195131,
       "length": 9,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193438,
+      "offset": 195229,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193456,
+      "offset": 195247,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193475,
+      "offset": 195266,
       "length": 2,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193758,
+      "offset": 195549,
       "length": 6,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193778,
+      "offset": 195569,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193797,
+      "offset": 195588,
       "length": 11,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193822,
+      "offset": 195613,
       "length": 13,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193849,
+      "offset": 195640,
       "length": 15,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193878,
+      "offset": 195669,
       "length": 8,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193900,
+      "offset": 195691,
       "length": 12,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193926,
+      "offset": 195717,
       "length": 7,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193947,
+      "offset": 195738,
       "length": 8,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193969,
+      "offset": 195760,
       "length": 8,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 193991,
+      "offset": 195782,
       "length": 8,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 194013,
+      "offset": 195804,
       "length": 8,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 199467,
+      "offset": 201258,
       "length": 24,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 199505,
+      "offset": 201296,
       "length": 25,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 199544,
+      "offset": 201335,
       "length": 12,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 201381,
+      "offset": 203172,
       "length": 11,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 201406,
+      "offset": 203197,
       "length": 11,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 201431,
+      "offset": 203222,
       "length": 11,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 201456,
+      "offset": 203247,
       "length": 7,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 204670,
+      "offset": 206461,
       "length": 6,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 204690,
+      "offset": 206481,
       "length": 9,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 204713,
+      "offset": 206504,
       "length": 3,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 204730,
+      "offset": 206521,
       "length": 7,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 208757,
+      "offset": 210548,
       "length": 6,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 208904,
+      "offset": 210695,
       "length": 8,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 208926,
+      "offset": 210717,
       "length": 8,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 208948,
+      "offset": 210739,
       "length": 5,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 208967,
+      "offset": 210758,
       "length": 11,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 208992,
+      "offset": 210783,
       "length": 18,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 209024,
+      "offset": 210815,
       "length": 8,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 209046,
+      "offset": 210837,
       "length": 15,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 214604,
+      "offset": 216395,
       "length": 7,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 214625,
+      "offset": 216416,
       "length": 19,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 214658,
+      "offset": 216449,
       "length": 12,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 214684,
+      "offset": 216475,
       "length": 13,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 214711,
+      "offset": 216502,
       "length": 8,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217511,
+      "offset": 219302,
       "length": 14,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217539,
+      "offset": 219330,
       "length": 13,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217566,
+      "offset": 219357,
       "length": 9,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217700,
+      "offset": 219491,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217822,
+      "offset": 219613,
       "length": 28,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217864,
+      "offset": 219655,
       "length": 27,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217905,
+      "offset": 219696,
       "length": 23,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217942,
+      "offset": 219733,
       "length": 23,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 217979,
+      "offset": 219770,
       "length": 22,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218100,
+      "offset": 219891,
       "length": 10,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218124,
+      "offset": 219915,
       "length": 13,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218151,
+      "offset": 219942,
       "length": 9,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218174,
+      "offset": 219965,
       "length": 12,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218200,
+      "offset": 219991,
       "length": 14,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218228,
+      "offset": 220019,
       "length": 5,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218247,
+      "offset": 220038,
       "length": 5,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218266,
+      "offset": 220057,
       "length": 4,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218680,
+      "offset": 220471,
       "length": 23,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218717,
+      "offset": 220508,
       "length": 15,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218746,
+      "offset": 220537,
       "length": 4,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 218764,
+      "offset": 220555,
       "length": 7,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 219141,
+      "offset": 220932,
       "length": 15,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 219170,
+      "offset": 220961,
       "length": 16,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 219200,
+      "offset": 220991,
       "length": 12,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 219226,
+      "offset": 221017,
       "length": 16,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220686,
+      "offset": 222477,
       "length": 16,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220716,
+      "offset": 222507,
       "length": 14,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220744,
+      "offset": 222535,
       "length": 14,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220772,
+      "offset": 222563,
       "length": 12,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220798,
+      "offset": 222589,
       "length": 33,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220845,
+      "offset": 222636,
       "length": 13,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220872,
+      "offset": 222663,
       "length": 12,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 220898,
+      "offset": 222689,
       "length": 12,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 224103,
+      "offset": 225894,
       "length": 3,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 224120,
+      "offset": 225911,
       "length": 8,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225204,
+      "offset": 226995,
       "length": 12,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225230,
+      "offset": 227021,
       "length": 9,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225331,
+      "offset": 227122,
       "length": 11,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225356,
+      "offset": 227147,
       "length": 12,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225382,
+      "offset": 227173,
       "length": 12,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225483,
+      "offset": 227274,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225501,
+      "offset": 227292,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225520,
+      "offset": 227311,
       "length": 8,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225542,
+      "offset": 227333,
       "length": 8,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225564,
+      "offset": 227355,
       "length": 6,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225584,
+      "offset": 227375,
       "length": 2,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225669,
+      "offset": 227460,
       "length": 18,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225701,
+      "offset": 227492,
       "length": 15,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225730,
+      "offset": 227521,
       "length": 14,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225758,
+      "offset": 227549,
       "length": 7,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225779,
+      "offset": 227570,
       "length": 4,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225797,
+      "offset": 227588,
       "length": 7,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225818,
+      "offset": 227609,
       "length": 7,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225839,
+      "offset": 227630,
       "length": 10,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225863,
+      "offset": 227654,
       "length": 8,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 225989,
+      "offset": 227780,
       "length": 3,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 226006,
+      "offset": 227797,
       "length": 6,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 226026,
+      "offset": 227817,
       "length": 8,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 226048,
+      "offset": 227839,
       "length": 7,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 227993,
+      "offset": 229784,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 228011,
+      "offset": 229802,
       "length": 6,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 228031,
+      "offset": 229822,
       "length": 5,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 229718,
+      "offset": 231509,
       "length": 9,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 229741,
+      "offset": 231532,
       "length": 4,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 229759,
+      "offset": 231550,
       "length": 6,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 229779,
+      "offset": 231570,
       "length": 5,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 235217,
+      "offset": 237008,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 235235,
+      "offset": 237026,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 236707,
+      "offset": 238498,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 236725,
+      "offset": 238516,
       "length": 7,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 236746,
+      "offset": 238537,
       "length": 7,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 238749,
+      "offset": 240540,
       "length": 8,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 238771,
+      "offset": 240562,
       "length": 3,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 239030,
+      "offset": 240821,
       "length": 7,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 239127,
+      "offset": 240918,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 239145,
+      "offset": 240936,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 239164,
+      "offset": 240955,
       "length": 8,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 240928,
+      "offset": 242719,
       "length": 6,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 240948,
+      "offset": 242739,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 240967,
+      "offset": 242758,
       "length": 7,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 240988,
+      "offset": 242779,
       "length": 4,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 241006,
+      "offset": 242797,
       "length": 7,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 241027,
+      "offset": 242818,
       "length": 7,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 241048,
+      "offset": 242839,
       "length": 7,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 242237,
+      "offset": 244028,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 242255,
+      "offset": 244046,
       "length": 8,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 242277,
+      "offset": 244068,
       "length": 4,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 242295,
+      "offset": 244086,
       "length": 4,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 242313,
+      "offset": 244104,
       "length": 5,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 242332,
+      "offset": 244123,
       "length": 6,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 242352,
+      "offset": 244143,
       "length": 4,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 243823,
+      "offset": 245614,
       "length": 19,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 243856,
+      "offset": 245647,
       "length": 10,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 244083,
+      "offset": 245874,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 244101,
+      "offset": 245892,
       "length": 9,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 244124,
+      "offset": 245915,
       "length": 14,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 244292,
+      "offset": 246083,
       "length": 27,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 244333,
+      "offset": 246124,
       "length": 24,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 244615,
+      "offset": 246406,
       "length": 11,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 244640,
+      "offset": 246431,
       "length": 9,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245211,
+      "offset": 247002,
       "length": 22,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245247,
+      "offset": 247038,
       "length": 21,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245282,
+      "offset": 247073,
       "length": 13,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245440,
+      "offset": 247231,
       "length": 15,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245469,
+      "offset": 247260,
       "length": 13,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245575,
+      "offset": 247366,
       "length": 14,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245603,
+      "offset": 247394,
       "length": 12,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245629,
+      "offset": 247420,
       "length": 6,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245879,
+      "offset": 247670,
       "length": 9,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245902,
+      "offset": 247693,
       "length": 7,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 245923,
+      "offset": 247714,
       "length": 9,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246074,
+      "offset": 247865,
       "length": 3,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246091,
+      "offset": 247882,
       "length": 3,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246108,
+      "offset": 247899,
       "length": 3,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246125,
+      "offset": 247916,
       "length": 7,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246228,
+      "offset": 248019,
       "length": 11,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246253,
+      "offset": 248044,
       "length": 10,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246277,
+      "offset": 248068,
       "length": 7,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246423,
+      "offset": 248214,
       "length": 9,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246446,
+      "offset": 248237,
       "length": 19,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246479,
+      "offset": 248270,
       "length": 7,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246500,
+      "offset": 248291,
       "length": 23,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246537,
+      "offset": 248328,
       "length": 25,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246576,
+      "offset": 248367,
       "length": 13,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246603,
+      "offset": 248394,
       "length": 16,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246633,
+      "offset": 248424,
       "length": 13,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246660,
+      "offset": 248451,
       "length": 15,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246689,
+      "offset": 248480,
       "length": 13,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246716,
+      "offset": 248507,
       "length": 19,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 246749,
+      "offset": 248540,
       "length": 15,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247318,
+      "offset": 249109,
       "length": 14,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247346,
+      "offset": 249137,
       "length": 18,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247378,
+      "offset": 249169,
       "length": 16,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247408,
+      "offset": 249199,
       "length": 17,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247439,
+      "offset": 249230,
       "length": 15,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247468,
+      "offset": 249259,
       "length": 20,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247502,
+      "offset": 249293,
       "length": 7,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247523,
+      "offset": 249314,
       "length": 11,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247548,
+      "offset": 249339,
       "length": 14,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247576,
+      "offset": 249367,
       "length": 15,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247605,
+      "offset": 249396,
       "length": 16,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247635,
+      "offset": 249426,
       "length": 16,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247665,
+      "offset": 249456,
       "length": 17,
       "value": "13"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247696,
+      "offset": 249487,
       "length": 17,
       "value": "14"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247727,
+      "offset": 249518,
       "length": 9,
       "value": "15"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247750,
+      "offset": 249541,
       "length": 6,
       "value": "16"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247770,
+      "offset": 249561,
       "length": 10,
       "value": "17"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247794,
+      "offset": 249585,
       "length": 20,
       "value": "18"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247828,
+      "offset": 249619,
       "length": 8,
       "value": "19"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247955,
+      "offset": 249746,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247973,
+      "offset": 249764,
       "length": 5,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 247992,
+      "offset": 249783,
       "length": 3,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248106,
+      "offset": 249897,
       "length": 9,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248129,
+      "offset": 249920,
       "length": 20,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248163,
+      "offset": 249954,
       "length": 7,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248184,
+      "offset": 249975,
       "length": 8,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248206,
+      "offset": 249997,
       "length": 7,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248227,
+      "offset": 250018,
       "length": 18,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248259,
+      "offset": 250050,
       "length": 17,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248290,
+      "offset": 250081,
       "length": 7,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248311,
+      "offset": 250102,
       "length": 9,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248334,
+      "offset": 250125,
       "length": 19,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248367,
+      "offset": 250158,
       "length": 21,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 248402,
+      "offset": 250193,
       "length": 4,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 249817,
+      "offset": 251608,
       "length": 29,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 249860,
+      "offset": 251651,
       "length": 28,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 249902,
+      "offset": 251693,
       "length": 25,
       "value": "3"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 249941,
+      "offset": 251732,
       "length": 24,
       "value": "4"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 249979,
+      "offset": 251770,
       "length": 23,
       "value": "5"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250016,
+      "offset": 251807,
       "length": 21,
       "value": "6"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250051,
+      "offset": 251842,
       "length": 22,
       "value": "7"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250087,
+      "offset": 251878,
       "length": 22,
       "value": "8"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250123,
+      "offset": 251914,
       "length": 25,
       "value": "9"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250162,
+      "offset": 251953,
       "length": 25,
       "value": "10"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250201,
+      "offset": 251992,
       "length": 32,
       "value": "11"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250247,
+      "offset": 252038,
       "length": 23,
       "value": "12"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250284,
+      "offset": 252075,
       "length": 34,
       "value": "13"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250332,
+      "offset": 252123,
       "length": 33,
       "value": "14"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250379,
+      "offset": 252170,
       "length": 25,
       "value": "15"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250418,
+      "offset": 252209,
       "length": 27,
       "value": "16"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250459,
+      "offset": 252250,
       "length": 18,
       "value": "17"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250491,
+      "offset": 252282,
       "length": 34,
       "value": "18"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250539,
+      "offset": 252330,
       "length": 33,
       "value": "19"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250586,
+      "offset": 252377,
       "length": 18,
       "value": "20"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250618,
+      "offset": 252409,
       "length": 25,
       "value": "21"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250657,
+      "offset": 252448,
       "length": 19,
       "value": "22"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250690,
+      "offset": 252481,
       "length": 21,
       "value": "23"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250725,
+      "offset": 252516,
       "length": 22,
       "value": "24"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250761,
+      "offset": 252552,
       "length": 22,
       "value": "25"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250797,
+      "offset": 252588,
       "length": 21,
       "value": "26"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250832,
+      "offset": 252623,
       "length": 19,
       "value": "27"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250865,
+      "offset": 252656,
       "length": 19,
       "value": "28"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250898,
+      "offset": 252689,
       "length": 22,
       "value": "29"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250934,
+      "offset": 252725,
       "length": 22,
       "value": "30"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 250970,
+      "offset": 252761,
       "length": 18,
       "value": "31"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251002,
+      "offset": 252793,
       "length": 31,
       "value": "32"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251047,
+      "offset": 252838,
       "length": 31,
       "value": "33"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251092,
+      "offset": 252883,
       "length": 24,
       "value": "34"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251130,
+      "offset": 252921,
       "length": 18,
       "value": "35"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251162,
+      "offset": 252953,
       "length": 29,
       "value": "36"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251205,
+      "offset": 252996,
       "length": 30,
       "value": "37"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251249,
+      "offset": 253040,
       "length": 17,
       "value": "38"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251280,
+      "offset": 253071,
       "length": 15,
       "value": "39"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251309,
+      "offset": 253100,
       "length": 13,
       "value": "40"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251336,
+      "offset": 253127,
       "length": 21,
       "value": "41"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251371,
+      "offset": 253162,
       "length": 29,
       "value": "42"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251414,
+      "offset": 253205,
       "length": 24,
       "value": "43"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251452,
+      "offset": 253243,
       "length": 30,
       "value": "44"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251496,
+      "offset": 253287,
       "length": 31,
       "value": "45"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251541,
+      "offset": 253332,
       "length": 20,
       "value": "46"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251575,
+      "offset": 253366,
       "length": 24,
       "value": "47"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251613,
+      "offset": 253404,
       "length": 27,
       "value": "48"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251654,
+      "offset": 253445,
       "length": 15,
       "value": "49"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251683,
+      "offset": 253474,
       "length": 30,
       "value": "50"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251727,
+      "offset": 253518,
       "length": 23,
       "value": "51"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251764,
+      "offset": 253555,
       "length": 22,
       "value": "52"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251800,
+      "offset": 253591,
       "length": 15,
       "value": "53"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251829,
+      "offset": 253620,
       "length": 20,
       "value": "54"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251863,
+      "offset": 253654,
       "length": 28,
       "value": "55"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251905,
+      "offset": 253696,
       "length": 28,
       "value": "56"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251947,
+      "offset": 253738,
       "length": 32,
       "value": "57"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 251993,
+      "offset": 253784,
       "length": 31,
       "value": "58"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252038,
+      "offset": 253829,
       "length": 17,
       "value": "59"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252069,
+      "offset": 253860,
       "length": 25,
       "value": "60"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252108,
+      "offset": 253899,
       "length": 20,
       "value": "61"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252142,
+      "offset": 253933,
       "length": 10,
       "value": "62"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252166,
+      "offset": 253957,
       "length": 20,
       "value": "63"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252200,
+      "offset": 253991,
       "length": 24,
       "value": "64"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252238,
+      "offset": 254029,
       "length": 23,
       "value": "65"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252275,
+      "offset": 254066,
       "length": 16,
       "value": "66"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252305,
+      "offset": 254096,
       "length": 25,
       "value": "67"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252344,
+      "offset": 254135,
       "length": 28,
       "value": "68"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252386,
+      "offset": 254177,
       "length": 30,
       "value": "69"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252430,
+      "offset": 254221,
       "length": 36,
       "value": "70"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252480,
+      "offset": 254271,
       "length": 28,
       "value": "71"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252522,
+      "offset": 254313,
       "length": 31,
       "value": "72"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252567,
+      "offset": 254358,
       "length": 26,
       "value": "73"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252607,
+      "offset": 254398,
       "length": 19,
       "value": "74"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252640,
+      "offset": 254431,
       "length": 25,
       "value": "75"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252679,
+      "offset": 254470,
       "length": 37,
       "value": "76"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252730,
+      "offset": 254521,
       "length": 36,
       "value": "77"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252780,
+      "offset": 254571,
       "length": 29,
       "value": "78"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252823,
+      "offset": 254614,
       "length": 22,
       "value": "79"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252859,
+      "offset": 254650,
       "length": 18,
       "value": "80"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252891,
+      "offset": 254682,
       "length": 20,
       "value": "81"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252925,
+      "offset": 254716,
       "length": 20,
       "value": "82"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252959,
+      "offset": 254750,
       "length": 21,
       "value": "83"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 252994,
+      "offset": 254785,
       "length": 20,
       "value": "84"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253028,
+      "offset": 254819,
       "length": 21,
       "value": "85"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253063,
+      "offset": 254854,
       "length": 18,
       "value": "86"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253095,
+      "offset": 254886,
       "length": 20,
       "value": "87"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253129,
+      "offset": 254920,
       "length": 19,
       "value": "88"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253162,
+      "offset": 254953,
       "length": 16,
       "value": "89"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253192,
+      "offset": 254983,
       "length": 16,
       "value": "90"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253222,
+      "offset": 255013,
       "length": 23,
       "value": "91"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253259,
+      "offset": 255050,
       "length": 22,
       "value": "92"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253386,
+      "offset": 255177,
       "length": 5,
       "value": "1"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253405,
+      "offset": 255196,
       "length": 9,
       "value": "2"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 253428,
+      "offset": 255219,
       "length": 14,
       "value": "3"
     },

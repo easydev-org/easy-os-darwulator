@@ -181481,6 +181481,303 @@
     "Measurement"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct FormatStyle",
+   "title": [
+    "Measurement",
+    "FormatStyle"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV06numbercD0AA013FloatingPointcD0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var numberFormatStyle: FloatingPointFormatStyle? { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "numberFormatStyle"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hidesScaleName: Bool { get set }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "hidesScaleName"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV2eeoiySbAEyx_G_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Measurement<UnitType>.FormatStyle, rhs: Measurement<UnitType>.FormatStyle) -> Bool",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV4fromAEyx_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "locale"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ByteCount",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV014includesActualeF0Sbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var includesActualByteCount: Bool { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "includesActualByteCount"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV04byteF05style12allowedUnits13spellsOutZero014includesActualeF0AGyx__GAA0efcD0V0D0O_AO0J0VS2btFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func byteCount(style: Measurement<UnitType>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitType>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Measurement<UnitType>.FormatStyle.ByteCount",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV0D0a": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Style = ByteCountFormatStyle.Style",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "Style"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV10attributedAC010AttributedD0VAFVyx__Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: Measurement<UnitType>.AttributedStyle.ByteCount { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "attributed"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV12allowedUnitsAA0efcD0V0H0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowedUnits: Measurement<UnitType>.FormatStyle.ByteCount.Units { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "allowedUnits"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV13spellsOutZeroSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var spellsOutZero: Bool { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "spellsOutZero"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV2eeoiySbAGyx__G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Measurement<UnitType>.FormatStyle.ByteCount, rhs: Measurement<UnitType>.FormatStyle.ByteCount) -> Bool",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV4fromAGyx__Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5Unitsa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Units = ByteCountFormatStyle.Units",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "Units"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var style: Measurement<UnitType>.FormatStyle.ByteCount.Style { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "style"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6formatySSACyAA22UnitInformationStorageCGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Measurement<UnitInformationStorage>) -> String",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "format(_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "locale"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct UnitWidth",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV2eeoiySbAGyx__G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Measurement<UnitType>.FormatStyle.UnitWidth, rhs: Measurement<UnitType>.FormatStyle.UnitWidth) -> Bool",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV4fromAGyx__Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation11MeasurementV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181506,6 +181803,197 @@
    "title": [
     "Measurement",
     "ReferenceType"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AttributedStyle",
+   "title": [
+    "Measurement",
+    "AttributedStyle"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV2eeoiySbAEyx_G_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Measurement<UnitType>.AttributedStyle, rhs: Measurement<UnitType>.AttributedStyle) -> Bool",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV4fromAEyx_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ByteCount",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV014includesActualeF0Sbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var includesActualByteCount: Bool { get set }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "includesActualByteCount"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV0D0a": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Style = ByteCountFormatStyle.Style",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "Style"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allowedUnits: Measurement<UnitType>.AttributedStyle.ByteCount.Units { get set }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "allowedUnits"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV13spellsOutZeroSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var spellsOutZero: Bool { get set }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "spellsOutZero"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV2eeoiySbAGyx__G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Measurement<UnitType>.AttributedStyle.ByteCount, rhs: Measurement<UnitType>.AttributedStyle.ByteCount) -> Bool",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV4fromAGyx__Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5Unitsa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Units = ByteCountFormatStyle.Units",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "Units"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var style: Measurement<UnitType>.AttributedStyle.ByteCount.Style { get set }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "style"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6formatyAA0C6StringVACyAA22UnitInformationStorageCGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ value: Measurement<UnitInformationStorage>) -> AttributedString",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "format(_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale { get set }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "locale"
    ]
   },
   "s:10Foundation11MeasurementV16debugDescriptionSSvp": {
@@ -291355,6 +291843,59 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "Measurement",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV11FormatStyleV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV11FormatStyleV9ByteCountV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV15AttributedStyleV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
     "!=(_:_:)"
    ]
   },

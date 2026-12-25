@@ -408,10 +408,11 @@ def main():
                         x = x.replace("CGFloat", "Double")
                     if root in ("ListFormatStyle", "Date", "IntegerFormatStyle", "FloatingPointFormatStyle", "ByteCountFormatStyle", "Measurement", "Decimal", "FormatStyle", "PersonNameComponents", "URL"):
                         x = re.sub(r"^static func [a-zA-Z0-9_]+\([^)]*\) -> (?:ListFormatStyle<[^>]*>|Date\.[A-Za-z0-9_.]*|IntegerFormatStyle|FloatingPointFormatStyle|ByteCountFormatStyle|MeasurementFormatUnitUsage<[^>]*>|Measurement\.[A-Za-z0-9_.]*)$", lambda mo: re.sub(r" -> .*$", " -> " + root, mo.group(0)), x)
-                    if root in ("FloatingPointFormatStyle", "IntegerFormatStyle", "FormatStyle"):
+                    if root in ("FloatingPointFormatStyle", "IntegerFormatStyle", "FormatStyle", "Measurement"):
                         x = re.sub(r"^(?:static )?var number: (FloatingPointFormatStyle|IntegerFormatStyle)(?:<[^>]*>)?$", r"static var number: \1", x)
                         x = re.sub(r"-> (FloatingPointFormatStyle|IntegerFormatStyle)<[^>]*>", r"-> \1", x)
                         x = re.sub(r"output: Value\b", lambda mo: "output: " + ("Double" if root == "FloatingPointFormatStyle" else "Int64"), x)
+                        x = re.sub(r"\b(FloatingPointFormatStyle|IntegerFormatStyle)<[^>]*>", r"\1", x)
                     if root in ("Process", "Bundle"):
                         x = re.sub(r"^var arguments: \[String\]$", "var arguments: [String]?", x)
                         x = re.sub(r"^var currentDirectoryPath: String\?$", "var currentDirectoryPath: String", x)
