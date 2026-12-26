@@ -4079,3 +4079,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 91.3%（14,949/16,367，apple-only 1,418，ours-only 2,008，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
   ABI 基线 44,494 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8k — FormatStyle 家族 FormatInput/FormatOutput 类型别名（Date/Decimal/ByteCount/URL/Measurement，Foundation 91.6%）
+
+- `FoundationSurfaceP28.swift`：为 `Date.*FormatStyle`（`Date.FormatStyle`/`ISO8601FormatStyle`/
+  `VerbatimFormatStyle`/`Attributed`/`AttributedStyle`/`AnchoredRelative*` 等）、`Decimal.FormatStyle*`、
+  `ByteCountFormatStyle*`、`URL.FormatStyle`、`Measurement.FormatStyle*` 等补回 Apple 记录的
+  `FormatInput`/`FormatOutput` 类型别名（`Date`/`String`/`AttributedString`/`Decimal`/`Int64` 等）；
+  `render_type_decl` 与 `gen_member` 同步放开 `FormatInput`/`FormatOutput` 别名并解析泛型 `Value`。
+- 说明：曾尝试放开 enum 的 `hashValue`/`description`/`customMirror`，会导致 `foundation/values` 等
+  3 个 E2E 运行时 `SIGILL`（enum 的 `hashValue` 属于合成 witness），已回退保留原边界。
+- Conformance：**Foundation 91.6%（14,991/16,367，apple-only 1,376，ours-only 2,008，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.5%；host 82/82；
+  ABI 基线 44,536 符号；缺失顶层类型 3；全部门禁 PASS。

@@ -3013,6 +3013,10 @@ public extension ByteCountFormatStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Int64
+
+    public typealias FormatOutput = String
+
     public enum Style: Int, Hashable, Codable {
         case binary
         case decimal
@@ -3040,6 +3044,16 @@ public extension ByteCountFormatStyle {
         public var isEmpty: Bool { fatalError() }
     }
 
+}
+
+public extension ByteCountFormatStyle.Attributed {
+    public typealias FormatInput = Int64
+
+    public typealias FormatOutput = AttributedString
+
+}
+
+public extension ByteCountFormatStyle.Attributed {
 }
 
 public extension ByteCountFormatter {
@@ -3239,9 +3253,20 @@ public extension Date {
 public extension Date.AnchoredRelativeFormatStyle {
     public typealias Field = Date.RelativeFormatStyle.Field
 
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = String
+
     public typealias Presentation = Date.RelativeFormatStyle.Presentation
 
     public typealias UnitsStyle = Date.RelativeFormatStyle.UnitsStyle
+
+}
+
+public extension Date.AttributedStyle {
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = AttributedString
 
 }
 
@@ -3273,6 +3298,10 @@ public extension Date.ISO8601FormatStyle {
         case standard
     }
 
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = String
+
     public typealias ParseInput = String
 
     public typealias ParseOutput = Date
@@ -3296,6 +3325,10 @@ public extension Date.ISO8601FormatStyle {
 public extension Date.IntervalFormatStyle {
     public typealias DateStyle = Date.FormatStyle.DateStyle
 
+    public typealias FormatInput = Range<Date>
+
+    public typealias FormatOutput = String
+
     public typealias Symbol = Date.FormatStyle.Symbol
 
     public typealias TimeStyle = Date.FormatStyle.TimeStyle
@@ -3318,6 +3351,10 @@ public extension Date.ParseStrategy {
 public extension Date.RelativeFormatStyle {
     public typealias Field = Date.ComponentsFormatStyle.Field
 
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = String
+
     public struct Presentation: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -3336,13 +3373,27 @@ public extension Date.VerbatimFormatStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = String
+
     public typealias RegexOutput = Date
 
     public typealias Strategy = Date.ParseStrategy
 
 }
 
+public extension Date.VerbatimFormatStyle.Attributed {
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = AttributedString
+
+}
+
 public extension Date.AnchoredRelativeFormatStyle {
+}
+
+public extension Date.AttributedStyle {
 }
 
 public extension Date.FormatString {
@@ -3360,6 +3411,10 @@ public extension Date.FormatStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = String
+
     public typealias ParseInput = String
 
     public typealias ParseOutput = Date
@@ -3372,6 +3427,13 @@ public extension Date.FormatStyle {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
+
+}
+
+public extension Date.FormatStyle.Attributed {
+    public typealias FormatInput = Date
+
+    public typealias FormatOutput = AttributedString
 
 }
 
@@ -3516,6 +3578,9 @@ public extension Date.FormatStyle.Symbol.VerbatimHour {
 
 }
 
+public extension Date.FormatStyle.Attributed {
+}
+
 public extension Date.FormatStyle.Symbol {
 }
 
@@ -3556,6 +3621,12 @@ public extension Date.RelativeFormatStyle {
 }
 
 public extension Date.VerbatimFormatStyle {
+}
+
+public extension Date.VerbatimFormatStyle.Attributed {
+}
+
+public extension Date.VerbatimFormatStyle.Attributed {
 }
 
 public extension DateComponentsFormatter {
@@ -3652,6 +3723,10 @@ public extension Decimal.FormatStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Decimal
+
+    public typealias FormatOutput = String
+
     public struct Percent: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -3662,8 +3737,19 @@ public extension Decimal.FormatStyle {
 
 }
 
+public extension Decimal.FormatStyle.Attributed {
+    public typealias FormatInput = Decimal
+
+    public typealias FormatOutput = AttributedString
+
+}
+
 public extension Decimal.FormatStyle.Currency {
     public typealias Configuration = CurrencyFormatStyleConfiguration
+
+    public typealias FormatInput = Decimal
+
+    public typealias FormatOutput = String
 
     public typealias RegexOutput = Decimal
 
@@ -3673,6 +3759,10 @@ public extension Decimal.FormatStyle.Currency {
 public extension Decimal.FormatStyle.Percent {
     public typealias Configuration = NumberFormatStyleConfiguration
 
+    public typealias FormatInput = Decimal
+
+    public typealias FormatOutput = String
+
     public typealias RegexOutput = Decimal
 
 
@@ -3681,10 +3771,16 @@ public extension Decimal.FormatStyle.Percent {
 public extension Decimal.FormatStyle {
 }
 
+public extension Decimal.FormatStyle.Attributed {
+}
+
 public extension Decimal.FormatStyle.Currency {
 }
 
 public extension Decimal.FormatStyle.Percent {
+}
+
+public extension Decimal.FormatStyle.Attributed {
 }
 
 public extension Decimal.FormatStyle.Currency {
@@ -3967,6 +4063,10 @@ public extension FloatingPointFormatStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Double
+
+    public typealias FormatOutput = String
+
     public struct Percent: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -3976,8 +4076,19 @@ public extension FloatingPointFormatStyle {
 
 }
 
+public extension FloatingPointFormatStyle.Attributed {
+    public typealias FormatInput = Double
+
+    public typealias FormatOutput = AttributedString
+
+}
+
 public extension FloatingPointFormatStyle.Currency {
     public typealias Configuration = CurrencyFormatStyleConfiguration
+
+    public typealias FormatInput = Double
+
+    public typealias FormatOutput = String
 
 
 
@@ -3986,8 +4097,15 @@ public extension FloatingPointFormatStyle.Currency {
 public extension FloatingPointFormatStyle.Percent {
     public typealias Configuration = NumberFormatStyleConfiguration
 
+    public typealias FormatInput = Double
+
+    public typealias FormatOutput = String
 
 
+
+}
+
+public extension FloatingPointFormatStyle.Attributed {
 }
 
 public extension FloatingPointFormatStyle.Currency {
@@ -4053,6 +4171,10 @@ public extension IntegerFormatStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Int64
+
+    public typealias FormatOutput = String
+
     public struct Percent: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -4062,8 +4184,19 @@ public extension IntegerFormatStyle {
 
 }
 
+public extension IntegerFormatStyle.Attributed {
+    public typealias FormatInput = Int64
+
+    public typealias FormatOutput = AttributedString
+
+}
+
 public extension IntegerFormatStyle.Currency {
     public typealias Configuration = CurrencyFormatStyleConfiguration
+
+    public typealias FormatInput = Int64
+
+    public typealias FormatOutput = String
 
 
 
@@ -4072,8 +4205,15 @@ public extension IntegerFormatStyle.Currency {
 public extension IntegerFormatStyle.Percent {
     public typealias Configuration = NumberFormatStyleConfiguration
 
+    public typealias FormatInput = Int64
+
+    public typealias FormatOutput = String
 
 
+
+}
+
+public extension IntegerFormatStyle.Attributed {
 }
 
 public extension IntegerFormatStyle.Currency {
@@ -4205,6 +4345,10 @@ public extension LengthFormatter {
 }
 
 public extension ListFormatStyle {
+    public typealias FormatInput = Base
+
+    public typealias FormatOutput = String
+
     public enum ListType: Int, Hashable, Codable {
         case and
         case or
@@ -4463,9 +4607,17 @@ public extension Measurement.AttributedStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Measurement<UnitType>
+
+    public typealias FormatOutput = AttributedString
+
 }
 
 public extension Measurement.AttributedStyle.ByteCount {
+    public typealias FormatInput = Measurement<UnitInformationStorage>
+
+    public typealias FormatOutput = AttributedString
+
     public typealias Style = ByteCountFormatStyle.Style
 
     public typealias Units = ByteCountFormatStyle.Units
@@ -4478,6 +4630,10 @@ public extension Measurement.FormatStyle {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias FormatInput = Measurement<UnitType>
+
+    public typealias FormatOutput = String
+
     public struct UnitWidth: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -4486,6 +4642,10 @@ public extension Measurement.FormatStyle {
 }
 
 public extension Measurement.FormatStyle.ByteCount {
+    public typealias FormatInput = Measurement<UnitInformationStorage>
+
+    public typealias FormatOutput = String
+
     public typealias Style = ByteCountFormatStyle.Style
 
     public typealias Units = ByteCountFormatStyle.Units
@@ -5736,7 +5896,18 @@ public extension PersonNameComponents {
 
 }
 
+public extension PersonNameComponents.AttributedStyle {
+    public typealias FormatInput = PersonNameComponents
+
+    public typealias FormatOutput = AttributedString
+
+}
+
 public extension PersonNameComponents.FormatStyle {
+    public typealias FormatInput = PersonNameComponents
+
+    public typealias FormatOutput = String
+
     public typealias Strategy = PersonNameComponents.ParseStrategy
 
     public enum Style: Int, Hashable, Codable {
@@ -5753,6 +5924,9 @@ public extension PersonNameComponents.ParseStrategy {
 
     public typealias ParseOutput = PersonNameComponents
 
+}
+
+public extension PersonNameComponents.AttributedStyle {
 }
 
 public extension PersonNameComponents.FormatStyle {
@@ -6162,6 +6336,13 @@ public extension Stream {
 
 }
 
+public extension StringStyle {
+    public typealias FormatInput = String
+
+    public typealias FormatOutput = String
+
+}
+
 public extension TimeZone {
     public typealias NameStyle = NSTimeZone.NameStyle
 
@@ -6220,6 +6401,10 @@ public extension URL.FormatStyle {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
+
+    public typealias FormatInput = URL
+
+    public typealias FormatOutput = String
 
     public struct HostDisplayOption: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
@@ -17008,45 +17193,6 @@ public var NS_UnknownByteOrder: Int { fatalError() }
 // UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
-// FormatStyle family typealiases (Integer/FloatingPoint).
-public extension IntegerFormatStyle {
-    typealias FormatInput = Int64
-    typealias FormatOutput = String
-    typealias RegexOutput = Int64
-}
-public extension IntegerFormatStyle.Currency {
-    typealias FormatInput = Int64
-    typealias FormatOutput = String
-    typealias RegexOutput = Int64
-}
-public extension IntegerFormatStyle.Percent {
-    typealias FormatInput = Int64
-    typealias FormatOutput = String
-    typealias RegexOutput = Int64
-}
-public extension FloatingPointFormatStyle {
-    typealias FormatInput = Double
-    typealias FormatOutput = String
-    typealias RegexOutput = Double
-}
-public extension FloatingPointFormatStyle.Currency {
-    typealias FormatInput = Double
-    typealias FormatOutput = String
-    typealias RegexOutput = Double
-}
-public extension FloatingPointFormatStyle.Percent {
-    typealias FormatInput = Double
-    typealias FormatOutput = String
-    typealias RegexOutput = Double
-}
-public extension Measurement.FormatStyle {
-    typealias FormatInput = Measurement<UnitTemperature>
-    typealias FormatOutput = String
-}
-public extension Measurement.AttributedStyle {
-    typealias FormatInput = Measurement<UnitTemperature>
-    typealias FormatOutput = AttributedString
-}
 // Decimal (Clang-imported NSDecimal) conformance.
 extension Decimal: Comparable, Hashable {}
 // AsyncSequence conformances for the Async* sequence types and AsyncBytes.

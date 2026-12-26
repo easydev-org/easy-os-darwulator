@@ -181897,7 +181897,7 @@
   "s:10Foundation11MeasurementV11FormatStyleV0C5Inputa": {
    "access": "public",
    "kind": "swift.typealias",
-   "sig": "typealias FormatInput = Measurement<UnitTemperature>",
+   "sig": "typealias FormatInput = Measurement<UnitType>",
    "title": [
     "Measurement",
     "FormatStyle",
@@ -182084,6 +182084,28 @@
     "FormatStyle",
     "ByteCount",
     "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Measurement<UnitInformationStorage>",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "FormatOutput"
    ]
   },
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV0D0a": {
@@ -182377,7 +182399,7 @@
   "s:10Foundation11MeasurementV15AttributedStyleV11FormatInputa": {
    "access": "public",
    "kind": "swift.typealias",
-   "sig": "typealias FormatInput = Measurement<UnitTemperature>",
+   "sig": "typealias FormatInput = Measurement<UnitType>",
    "title": [
     "Measurement",
     "AttributedStyle",
@@ -182504,6 +182526,28 @@
     "AttributedStyle",
     "ByteCount",
     "Style"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV11FormatInputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Measurement<UnitInformationStorage>",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12FormatOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "FormatOutput"
    ]
   },
   "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12allowedUnitsAA0ef6FormatD0V0H0Vvp": {
@@ -184522,6 +184566,24 @@
    "sig": "struct StringStyle",
    "title": [
     "StringStyle"
+   ]
+  },
+  "s:10Foundation11StringStyleV11FormatInputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = String",
+   "title": [
+    "StringStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation11StringStyleV12FormatOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "StringStyle",
+    "FormatOutput"
    ]
   },
   "s:10Foundation11StringStyleV2eeoiySbAC_ACtFZ": {
@@ -202276,6 +202338,24 @@
     "ListFormatStyle",
     "ListType",
     "rawValue"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Base",
+   "title": [
+    "ListFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "ListFormatStyle",
+    "FormatOutput"
    ]
   },
   "s:10Foundation15ListFormatStyleV2eeoiySbACyxq_G_AEtFZ": {
@@ -222205,6 +222285,26 @@
     "Attributed"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV10AttributedV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -222282,15 +222382,6 @@
    "title": [
     "IntegerFormatStyle",
     "attributed"
-   ]
-  },
-  "s:10Foundation18IntegerFormatStyleV11RegexOutputa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias RegexOutput = Int64",
-   "title": [
-    "IntegerFormatStyle",
-    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV11signDisplaySbvp": {
@@ -222439,16 +222530,6 @@
     "IntegerFormatStyle",
     "Percent",
     "attributed"
-   ]
-  },
-  "s:10Foundation18IntegerFormatStyleV7PercentV11RegexOutputa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias RegexOutput = Int64",
-   "title": [
-    "IntegerFormatStyle",
-    "Percent",
-    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV13Configurationa": {
@@ -222697,16 +222778,6 @@
     "IntegerFormatStyle",
     "Currency",
     "attributed"
-   ]
-  },
-  "s:10Foundation18IntegerFormatStyleV8CurrencyV11RegexOutputa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias RegexOutput = Int64",
-   "title": [
-    "IntegerFormatStyle",
-    "Currency",
-    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV12currencyCodeSSvp": {
@@ -230142,6 +230213,24 @@
     "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Int64",
+   "title": [
+    "ByteCountFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "ByteCountFormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV0E0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -230228,6 +230317,26 @@
     "ByteCountFormatStyle",
     "Attributed",
     "includesActualByteCount"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV10AttributedV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Int64",
+   "title": [
+    "ByteCountFormatStyle",
+    "Attributed",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV10AttributedV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "ByteCountFormatStyle",
+    "Attributed",
+    "FormatOutput"
    ]
   },
   "s:10Foundation20ByteCountFormatStyleV10AttributedV12allowedUnitsAC0H0Vvp": {
@@ -232937,6 +233046,26 @@
     "FormatStyle"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV0E5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = PersonNameComponents",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV0E6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV11FormatStyleV0F0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -233286,6 +233415,26 @@
    "title": [
     "PersonNameComponents",
     "AttributedStyle"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV15AttributedStyleV11FormatInputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = PersonNameComponents",
+   "title": [
+    "PersonNameComponents",
+    "AttributedStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV15AttributedStyleV12FormatOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "PersonNameComponents",
+    "AttributedStyle",
+    "FormatOutput"
    ]
   },
   "s:10Foundation20PersonNameComponentsV15AttributedStyleV2eeoiySbAE_AEtFZ": {
@@ -243375,6 +243524,26 @@
     "Attributed"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV10AttributedV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -243452,15 +243621,6 @@
    "title": [
     "FloatingPointFormatStyle",
     "attributed"
-   ]
-  },
-  "s:10Foundation24FloatingPointFormatStyleV11RegexOutputa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias RegexOutput = Double",
-   "title": [
-    "FloatingPointFormatStyle",
-    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV": {
@@ -243660,16 +243820,6 @@
     "FloatingPointFormatStyle",
     "Percent",
     "attributed"
-   ]
-  },
-  "s:10Foundation24FloatingPointFormatStyleV7PercentV11RegexOutputa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias RegexOutput = Double",
-   "title": [
-    "FloatingPointFormatStyle",
-    "Percent",
-    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV13Configurationa": {
@@ -243918,16 +244068,6 @@
     "FloatingPointFormatStyle",
     "Currency",
     "attributed"
-   ]
-  },
-  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV11RegexOutputa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias RegexOutput = Double",
-   "title": [
-    "FloatingPointFormatStyle",
-    "Currency",
-    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV12currencyCodeSSvp": {
@@ -255882,6 +256022,26 @@
     "FormatStyle"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = URL",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation3URLV11FormatStyleV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV13parseStrategyAC05ParseF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -259149,6 +259309,26 @@
     "timeStyle"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV0bD0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -259244,6 +259424,28 @@
     "Date",
     "FormatStyle",
     "Attributed"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV10AttributedV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Attributed",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV10AttributedV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Attributed",
+    "FormatOutput"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV10AttributedV13discreteInput5afterACSgAC_tF": {
@@ -262810,6 +263012,26 @@
     "AttributedStyle"
    ]
   },
+  "s:10Foundation4DateV15AttributedStyleV11FormatInputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "AttributedStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV15AttributedStyleV12FormatOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "Date",
+    "AttributedStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation4DateV15AttributedStyleV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -263032,6 +263254,26 @@
     "ISO8601FormatStyle",
     "DateSeparator",
     "rawValue"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "FormatOutput"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV10ParseInputa": {
@@ -263530,6 +263772,26 @@
     "TimeStyle"
    ]
   },
+  "s:10Foundation4DateV19IntervalFormatStyleV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Range<Date>",
+   "title": [
+    "Date",
+    "IntervalFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV19IntervalFormatStyleV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Date",
+    "IntervalFormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation4DateV19IntervalFormatStyleV0bE0a": {
    "access": "public",
    "kind": "swift.typealias",
@@ -263867,6 +264129,26 @@
     "unitsStyle"
    ]
   },
+  "s:10Foundation4DateV19RelativeFormatStyleV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV19RelativeFormatStyleV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation4DateV19RelativeFormatStyleV12PresentationV": {
    "access": "public",
    "kind": "swift.struct",
@@ -264122,6 +264404,26 @@
     "attributedStyle"
    ]
   },
+  "s:10Foundation4DateV19VerbatimFormatStyleV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV": {
    "access": "public",
    "kind": "swift.struct",
@@ -264130,6 +264432,28 @@
     "Date",
     "VerbatimFormatStyle",
     "Attributed"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "Attributed",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "Attributed",
+    "FormatOutput"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV13discreteInput5afterACSgAC_tF": {
@@ -265127,6 +265451,26 @@
     "Date",
     "AnchoredRelativeFormatStyle",
     "unitsStyle"
+   ]
+  },
+  "s:10Foundation4DateV27AnchoredRelativeFormatStyleV0E5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Date",
+   "title": [
+    "Date",
+    "AnchoredRelativeFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation4DateV27AnchoredRelativeFormatStyleV0E6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Date",
+    "AnchoredRelativeFormatStyle",
+    "FormatOutput"
    ]
   },
   "s:10Foundation4DateV27AnchoredRelativeFormatStyleV12Presentationa": {
@@ -315122,6 +315466,26 @@
     "FormatStyle"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Decimal",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV": {
    "access": "public",
    "kind": "swift.struct",
@@ -315130,6 +315494,28 @@
     "Decimal",
     "FormatStyle",
     "Attributed"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Decimal",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Attributed",
+    "FormatInput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Attributed",
+    "FormatOutput"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV2eeoiySbAG_AGtFZ": {
@@ -315377,6 +315763,28 @@
     "Decimal",
     "FormatStyle",
     "Percent"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Decimal",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "FormatInput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "FormatOutput"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV10attributedAE10AttributedVvp": {
@@ -315639,6 +316047,28 @@
     "FormatStyle",
     "Currency",
     "localizedCurrency(code:locale:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Decimal",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "FormatInput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "FormatOutput"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV10attributedAE10AttributedVvp": {
