@@ -181894,6 +181894,26 @@
     "numberFormatStyle"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Measurement<UnitTemperature>",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV10attributedAC010AttributedD0Vyx_Gvp": {
    "access": "public",
    "kind": "swift.property",
@@ -182352,6 +182372,26 @@
    "title": [
     "Measurement",
     "AttributedStyle"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV11FormatInputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Measurement<UnitTemperature>",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV12FormatOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = AttributedString",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "FormatOutput"
    ]
   },
   "s:10Foundation11MeasurementV15AttributedStyleV13dynamicMemberqd__s15WritableKeyPathCyAC06FormatD0Vyx_Gqd__G_tcluip": {
@@ -221985,6 +222025,24 @@
     "localizedInteger(locale:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "IntegerFormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV10AttributedV": {
    "access": "public",
    "kind": "swift.struct",
@@ -222071,6 +222129,15 @@
    "title": [
     "IntegerFormatStyle",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV11signDisplaySbvp": {
@@ -222191,6 +222258,26 @@
     "localizedIntegerPercentage(locale:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV7PercentV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV7PercentV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -222199,6 +222286,16 @@
     "IntegerFormatStyle",
     "Percent",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV13Configurationa": {
@@ -222419,6 +222516,26 @@
     "localizedIntegerCurrency(code:locale:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -222427,6 +222544,16 @@
     "IntegerFormatStyle",
     "Currency",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV12currencyCodeSSvp": {
@@ -243032,6 +243159,24 @@
     "FloatingPointFormatStyle"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV10AttributedV": {
    "access": "public",
    "kind": "swift.struct",
@@ -243118,6 +243263,15 @@
    "title": [
     "FloatingPointFormatStyle",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV": {
@@ -243289,6 +243443,26 @@
     "Percent"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -243297,6 +243471,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV13Configurationa": {
@@ -243517,6 +243701,26 @@
     "Currency"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV0D5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatInput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "FormatInput"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV0D6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FormatOutput = String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "FormatOutput"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -243525,6 +243729,16 @@
     "FloatingPointFormatStyle",
     "Currency",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV12currencyCodeSSvp": {

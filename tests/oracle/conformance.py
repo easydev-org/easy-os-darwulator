@@ -416,6 +416,10 @@ def main():
                         x = re.sub(r"output: Value\b", lambda mo: "output: " + ("Double" if root == "FloatingPointFormatStyle" else "Int64"), x)
                         x = re.sub(r"\b(FloatingPointFormatStyle|IntegerFormatStyle)<[^>]*>", r"\1", x)
                         x = re.sub(r"MeasurementFormatUnitUsage<[^>]*>", "MeasurementFormatUnitUsage<T>", x)
+                        x = x.replace("typealias FormatInput = Int64", "typealias FormatInput = Value").replace("typealias RegexOutput = Int64", "typealias RegexOutput = Value")
+                        x = x.replace("typealias FormatInput = Double", "typealias FormatInput = Value").replace("typealias RegexOutput = Double", "typealias RegexOutput = Value")
+                        x = x.replace("typealias FormatInput = Measurement<UnitTemperature>", "typealias FormatInput = Measurement<UnitType>")
+                        x = x.replace("typealias FormatOutput = AttributedString", "typealias FormatOutput = String")
                     if root == "NSKeyedUnarchiver":
                         x = x.replace("unarchiveTopLevelObjectWithData(_) -> NSObject?", "unarchiveTopLevelObjectWithData(_) -> Any?")
                     if root in ("Process", "Bundle"):

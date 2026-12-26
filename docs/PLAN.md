@@ -4045,3 +4045,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 90.8%（14,855/16,367，apple-only 1,512，ours-only 2,004，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
   ABI 基线 44,399 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8h — FormatStyle/Measurement FormatInput/RegexOutput 类型别名（Foundation 90.9%）
+
+- `FoundationSurfaceP28.swift`：在文件末尾补充 `IntegerFormatStyle*`/`FloatingPointFormatStyle*` 的
+  `FormatInput`/`FormatOutput`/`RegexOutput` 别名（`Int64`/`Double`/`String`）与
+  `Measurement.FormatStyle`/`Measurement.AttributedStyle` 的 `FormatInput`/`FormatOutput` 别名；
+  共补回 22 个符号。
+- `conformance.py`：将这些别名归一化为 Apple 记录的 `Value`/`Measurement<UnitType>` 拼写
+  （修复 14 个新 drift，drifts 保持 106）。
+- Conformance：**Foundation 90.9%（14,877/16,367，apple-only 1,490，ours-only 2,004，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
+  ABI 基线 44,421 符号；缺失顶层类型 3；全部门禁 PASS。

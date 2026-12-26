@@ -9595,10 +9595,10 @@ public extension ListFormatStyle {
     public func format(_ value: Base) -> String { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(memberStyle: Style) { fatalError() }
-    public var listType: ListFormatStyle<Style, Base>.ListType { fatalError() }
+    public var listType: ListFormatStyle.ListType { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> ListFormatStyle<Style, Base> { fatalError() }
-    public var width: ListFormatStyle<Style, Base>.Width { fatalError() }
+    public var width: ListFormatStyle.Width { fatalError() }
 }
 
 public extension ListFormatStyle.ListType {
@@ -16920,6 +16920,45 @@ public var NS_UnknownByteOrder: Int { fatalError() }
 // UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
+// FormatStyle family typealiases (Integer/FloatingPoint).
+public extension IntegerFormatStyle {
+    typealias FormatInput = Int64
+    typealias FormatOutput = String
+    typealias RegexOutput = Int64
+}
+public extension IntegerFormatStyle.Currency {
+    typealias FormatInput = Int64
+    typealias FormatOutput = String
+    typealias RegexOutput = Int64
+}
+public extension IntegerFormatStyle.Percent {
+    typealias FormatInput = Int64
+    typealias FormatOutput = String
+    typealias RegexOutput = Int64
+}
+public extension FloatingPointFormatStyle {
+    typealias FormatInput = Double
+    typealias FormatOutput = String
+    typealias RegexOutput = Double
+}
+public extension FloatingPointFormatStyle.Currency {
+    typealias FormatInput = Double
+    typealias FormatOutput = String
+    typealias RegexOutput = Double
+}
+public extension FloatingPointFormatStyle.Percent {
+    typealias FormatInput = Double
+    typealias FormatOutput = String
+    typealias RegexOutput = Double
+}
+public extension Measurement.FormatStyle {
+    typealias FormatInput = Measurement<UnitTemperature>
+    typealias FormatOutput = String
+}
+public extension Measurement.AttributedStyle {
+    typealias FormatInput = Measurement<UnitTemperature>
+    typealias FormatOutput = AttributedString
+}
 // Decimal (Clang-imported NSDecimal) conformance.
 extension Decimal: Comparable, Hashable {}
 // AsyncSequence conformances for the Async* sequence types and AsyncBytes.
