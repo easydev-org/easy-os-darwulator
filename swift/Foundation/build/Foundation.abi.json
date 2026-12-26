@@ -713139,6 +713139,518 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "DataProtocol",
+        "printedName": "DataProtocol",
+        "children": [
+          {
+            "kind": "AssociatedType",
+            "name": "Regions",
+            "printedName": "Regions",
+            "declKind": "AssociatedType",
+            "usr": "s:10Foundation12DataProtocolP7RegionsQa",
+            "mangledName": "$s10Foundation12DataProtocolP7RegionsQa",
+            "moduleName": "Foundation",
+            "protocolReq": true
+          },
+          {
+            "kind": "Var",
+            "name": "regions",
+            "printedName": "regions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.Regions"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation12DataProtocolP7regions7RegionsQzvp",
+            "mangledName": "$s10Foundation12DataProtocolP7regions7RegionsQzvp",
+            "moduleName": "Foundation",
+            "protocolReq": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Regions"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation12DataProtocolP7regions7RegionsQzvg",
+                "mangledName": "$s10Foundation12DataProtocolP7regions7RegionsQzvg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.DataProtocol>",
+                "sugared_genericSig": "<Self where Self : Foundation.DataProtocol>",
+                "protocolReq": true,
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "copyBytes",
+            "printedName": "copyBytes(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableBufferPointer",
+                "printedName": "Swift.UnsafeMutableBufferPointer<τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:Sr"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DataProtocolPAAE9copyBytes2toSiSryqd__G_tlF",
+            "mangledName": "$s10Foundation12DataProtocolPAAE9copyBytes2toSiSryqd__G_tlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.DataProtocol>",
+            "sugared_genericSig": "<Self, DestinationType where Self : Foundation.DataProtocol>",
+            "declAttributes": [
+              "DiscardableResult"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "copyBytes",
+            "printedName": "copyBytes(to:count:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableBufferPointer",
+                "printedName": "Swift.UnsafeMutableBufferPointer<τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:Sr"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DataProtocolPAAE9copyBytes2to5countSiSryqd__G_SitlF",
+            "mangledName": "$s10Foundation12DataProtocolPAAE9copyBytes2to5countSiSryqd__G_SitlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.DataProtocol>",
+            "sugared_genericSig": "<Self, DestinationType where Self : Foundation.DataProtocol>",
+            "declAttributes": [
+              "DiscardableResult"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "copyBytes",
+            "printedName": "copyBytes(to:from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableBufferPointer",
+                "printedName": "Swift.UnsafeMutableBufferPointer<τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:Sr"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DataProtocolPAAE9copyBytes2to4fromySryqd__G_qd_0_tSXRd_0_5BoundQyd_0_5IndexRtzr0_lF",
+            "mangledName": "$s10Foundation12DataProtocolPAAE9copyBytes2to4fromySryqd__G_qd_0_tSXRd_0_5BoundQyd_0_5IndexRtzr0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_0_0 : Foundation.DataProtocol, τ_1_1 : Swift.RangeExpression, τ_0_0.Index == τ_1_1.Bound>",
+            "sugared_genericSig": "<Self, DestinationType, R where Self : Foundation.DataProtocol, R : Swift.RangeExpression, Self.Index == R.Bound>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "firstRange",
+            "printedName": "firstRange(of:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<τ_0_0.Index>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<τ_0_0.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Index"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DataProtocolPAAE10firstRange2ofSny5IndexQzGSgqd___tAaBRd__lF",
+            "mangledName": "$s10Foundation12DataProtocolPAAE10firstRange2ofSny5IndexQzGSgqd___tAaBRd__lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.DataProtocol, τ_1_0 : Foundation.DataProtocol>",
+            "sugared_genericSig": "<Self, D where Self : Foundation.DataProtocol, D : Foundation.DataProtocol>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "firstRange",
+            "printedName": "firstRange(of:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<τ_0_0.Index>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<τ_0_0.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Index"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DataProtocolPAAE10firstRange2of2inSny5IndexQzGSgqd___qd_0_tAaBRd__SXRd_0_5BoundQyd_0_AHRSr0_lF",
+            "mangledName": "$s10Foundation12DataProtocolPAAE10firstRange2of2inSny5IndexQzGSgqd___qd_0_tAaBRd__SXRd_0_5BoundQyd_0_AHRSr0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_0_0 : Foundation.DataProtocol, τ_1_0 : Foundation.DataProtocol, τ_1_1 : Swift.RangeExpression, τ_0_0.Index == τ_1_1.Bound>",
+            "sugared_genericSig": "<Self, D, R where Self : Foundation.DataProtocol, D : Foundation.DataProtocol, R : Swift.RangeExpression, Self.Index == R.Bound>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lastRange",
+            "printedName": "lastRange(of:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<τ_0_0.Index>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<τ_0_0.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Index"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DataProtocolPAAE9lastRange2ofSny5IndexQzGSgqd___tAaBRd__lF",
+            "mangledName": "$s10Foundation12DataProtocolPAAE9lastRange2ofSny5IndexQzGSgqd___tAaBRd__lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.DataProtocol, τ_1_0 : Foundation.DataProtocol>",
+            "sugared_genericSig": "<Self, D where Self : Foundation.DataProtocol, D : Foundation.DataProtocol>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lastRange",
+            "printedName": "lastRange(of:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<τ_0_0.Index>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<τ_0_0.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Index"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DataProtocolPAAE9lastRange2of2inSny5IndexQzGSgqd___qd_0_tAaBRd__SXRd_0_5BoundQyd_0_AHRSr0_lF",
+            "mangledName": "$s10Foundation12DataProtocolPAAE9lastRange2of2inSny5IndexQzGSgqd___qd_0_tAaBRd__SXRd_0_5BoundQyd_0_AHRSr0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0, τ_1_1 where τ_0_0 : Foundation.DataProtocol, τ_1_0 : Foundation.DataProtocol, τ_1_1 : Swift.RangeExpression, τ_0_0.Index == τ_1_1.Bound>",
+            "sugared_genericSig": "<Self, D, R where Self : Foundation.DataProtocol, D : Foundation.DataProtocol, R : Swift.RangeExpression, Self.Index == R.Bound>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:10Foundation12DataProtocolP",
+        "mangledName": "$s10Foundation12DataProtocolP",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0 : Swift.RandomAccessCollection, τ_0_0.Element == Swift.UInt8, τ_0_0.Regions : Swift.BidirectionalCollection, τ_0_0.Regions.Element : Foundation.ContiguousBytes, τ_0_0.Regions.Element : Foundation.DataProtocol, τ_0_0.Regions.Element.SubSequence : Foundation.ContiguousBytes>",
+        "sugared_genericSig": "<Self : Swift.RandomAccessCollection, Self.Element == Swift.UInt8, Self.Regions : Swift.BidirectionalCollection, Self.Regions.Element : Foundation.ContiguousBytes, Self.Regions.Element : Foundation.DataProtocol, Self.Regions.Element.SubSequence : Foundation.ContiguousBytes>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RandomAccessCollection",
+            "printedName": "RandomAccessCollection",
+            "usr": "s:Sk",
+            "mangledName": "$sSk"
+          },
+          {
+            "kind": "Conformance",
+            "name": "BidirectionalCollection",
+            "printedName": "BidirectionalCollection",
+            "usr": "s:SK",
+            "mangledName": "$sSK"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Collection",
+            "printedName": "Collection",
+            "usr": "s:Sl",
+            "mangledName": "$sSl"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sequence",
+            "printedName": "Sequence",
+            "usr": "s:ST",
+            "mangledName": "$sST"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "MutableDataProtocol",
+        "printedName": "MutableDataProtocol",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "resetBytes",
+            "printedName": "resetBytes(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19MutableDataProtocolP10resetBytes2inyqd___tSXRd__5BoundQyd__5IndexRtzlF",
+            "mangledName": "$s10Foundation19MutableDataProtocolP10resetBytes2inyqd___tSXRd__5BoundQyd__5IndexRtzlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.MutableDataProtocol, τ_1_0 : Swift.RangeExpression, τ_0_0.Index == τ_1_0.Bound>",
+            "sugared_genericSig": "<Self, R where Self : Foundation.MutableDataProtocol, R : Swift.RangeExpression, Self.Index == R.Bound>",
+            "protocolReq": true,
+            "declAttributes": [
+              "Mutating"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "Mutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:10Foundation19MutableDataProtocolP",
+        "mangledName": "$s10Foundation19MutableDataProtocolP",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0 : Foundation.DataProtocol, τ_0_0 : Swift.MutableCollection, τ_0_0 : Swift.RangeReplaceableCollection>",
+        "sugared_genericSig": "<Self : Foundation.DataProtocol, Self : Swift.MutableCollection, Self : Swift.RangeReplaceableCollection>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RangeReplaceableCollection",
+            "printedName": "RangeReplaceableCollection",
+            "usr": "s:Sm",
+            "mangledName": "$sSm"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Collection",
+            "printedName": "Collection",
+            "usr": "s:Sl",
+            "mangledName": "$sSl"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sequence",
+            "printedName": "Sequence",
+            "usr": "s:ST",
+            "mangledName": "$sST"
+          },
+          {
+            "kind": "Conformance",
+            "name": "MutableCollection",
+            "printedName": "MutableCollection",
+            "usr": "s:SM",
+            "mangledName": "$sSM"
+          },
+          {
+            "kind": "Conformance",
+            "name": "DataProtocol",
+            "printedName": "DataProtocol",
+            "usr": "s:10Foundation12DataProtocolP",
+            "mangledName": "$s10Foundation12DataProtocolP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RandomAccessCollection",
+            "printedName": "RandomAccessCollection",
+            "usr": "s:Sk",
+            "mangledName": "$sSk"
+          },
+          {
+            "kind": "Conformance",
+            "name": "BidirectionalCollection",
+            "printedName": "BidirectionalCollection",
+            "usr": "s:SK",
+            "mangledName": "$sSK"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "_NSEnumeratorIterator",
         "printedName": "_NSEnumeratorIterator",
         "children": [

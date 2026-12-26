@@ -4441,3 +4441,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.0%（15,868/16,367，apple-only 499，ours-only 2,155，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,624 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9o — DataProtocol/MutableDataProtocol 顶层类型补齐（Foundation 97.0%，缺失顶层类型 0）
+
+- `FoundationSurfaceP28.swift`：新增 `public protocol DataProtocol : RandomAccessCollection where Self.Element == UInt8`
+  （`associatedtype Regions`、`regions` 属性）+ `copyBytes`/`firstRange`/`lastRange` 扩展方法；
+  新增 `public protocol MutableDataProtocol : DataProtocol, MutableCollection, RangeReplaceableCollection`
+  （`resetBytes(in:)`）。共补回 11 个符号（`DataProtocol` 9 项 + `MutableDataProtocol` 2 项）。
+- 说明：带 `Self.SubSequence : DataProtocol` 约束的版本会触发 Swift 6.3.3 编译器 segfault（signal 11），
+  故省略该关联约束；`DataProtocol.Regions` 关联类型保留。Apple 顶层类型缺失从 2（DataProtocol、
+  MutableDataProtocol）降为 **0**（剩余 `Expression(_:)`/`Predicate(_:)` 为 freestanding macro，非类型）。
+- Conformance：**Foundation 97.0%（15,880/16,367，apple-only 487，ours-only 2,155，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,636 符号；全部门禁 PASS。

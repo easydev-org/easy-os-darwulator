@@ -188413,6 +188413,95 @@
     "init(_:)"
    ]
   },
+  "s:10Foundation12DataProtocolP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol DataProtocol : RandomAccessCollection where Self.Element == UInt8",
+   "title": [
+    "DataProtocol"
+   ]
+  },
+  "s:10Foundation12DataProtocolP7RegionsQa": {
+   "access": "public",
+   "kind": "swift.associatedtype",
+   "sig": "associatedtype Regions : BidirectionalCollection where Self.Regions.Element : ContiguousBytes, Self.Regions.Element : DataProtocol, Self.Regions.Element.SubSequence : ContiguousBytes",
+   "title": [
+    "DataProtocol",
+    "Regions"
+   ]
+  },
+  "s:10Foundation12DataProtocolP7regions7RegionsQzvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regions: Self.Regions { get }",
+   "title": [
+    "DataProtocol",
+    "regions"
+   ]
+  },
+  "s:10Foundation12DataProtocolPAAE10firstRange2of2inSny5IndexQzGSgqd___qd_0_tAaBRd__SXRd_0_5BoundQyd_0_AHRSr0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<D, R>(of data: D, in range: R) -> Range<Self.Index>? where D : DataProtocol, R : RangeExpression, Self.Index == R.Bound",
+   "title": [
+    "DataProtocol",
+    "firstRange(of:in:)"
+   ]
+  },
+  "s:10Foundation12DataProtocolPAAE10firstRange2ofSny5IndexQzGSgqd___tAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<D>(of data: D) -> Range<Self.Index>? where D : DataProtocol",
+   "title": [
+    "DataProtocol",
+    "firstRange(of:)"
+   ]
+  },
+  "s:10Foundation12DataProtocolPAAE9copyBytes2to4fromySryqd__G_qd_0_tSXRd_0_5BoundQyd_0_5IndexRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copyBytes<DestinationType, R>(to ptr: UnsafeMutableBufferPointer<DestinationType>, from range: R) where R : RangeExpression, Self.Index == R.Bound",
+   "title": [
+    "DataProtocol",
+    "copyBytes(to:from:)"
+   ]
+  },
+  "s:10Foundation12DataProtocolPAAE9copyBytes2to5countSiSryqd__G_SitlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func copyBytes<DestinationType>(to ptr: UnsafeMutableBufferPointer<DestinationType>, count: Int) -> Int",
+   "title": [
+    "DataProtocol",
+    "copyBytes(to:count:)"
+   ]
+  },
+  "s:10Foundation12DataProtocolPAAE9copyBytes2toSiSryqd__G_tlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func copyBytes<DestinationType>(to ptr: UnsafeMutableBufferPointer<DestinationType>) -> Int",
+   "title": [
+    "DataProtocol",
+    "copyBytes(to:)"
+   ]
+  },
+  "s:10Foundation12DataProtocolPAAE9lastRange2of2inSny5IndexQzGSgqd___qd_0_tAaBRd__SXRd_0_5BoundQyd_0_AHRSr0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastRange<D, R>(of data: D, in range: R) -> Range<Self.Index>? where D : DataProtocol, R : RangeExpression, Self.Index == R.Bound",
+   "title": [
+    "DataProtocol",
+    "lastRange(of:in:)"
+   ]
+  },
+  "s:10Foundation12DataProtocolPAAE9lastRange2ofSny5IndexQzGSgqd___tAaBRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastRange<D>(of data: D) -> Range<Self.Index>? where D : DataProtocol",
+   "title": [
+    "DataProtocol",
+    "lastRange(of:)"
+   ]
+  },
   "s:10Foundation12DateIntervalV": {
    "access": "public",
    "kind": "swift.struct",
@@ -232736,6 +232825,23 @@
    "title": [
     "FileManagerDelegate",
     "fileManager(_:shouldProceedAfterError:removingItemAtPath:)"
+   ]
+  },
+  "s:10Foundation19MutableDataProtocolP": {
+   "access": "public",
+   "kind": "swift.protocol",
+   "sig": "protocol MutableDataProtocol : DataProtocol, MutableCollection, RangeReplaceableCollection",
+   "title": [
+    "MutableDataProtocol"
+   ]
+  },
+  "s:10Foundation19MutableDataProtocolP10resetBytes2inyqd___tSXRd__5BoundQyd__5IndexRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func resetBytes<R>(in range: R) where R : RangeExpression, Self.Index == R.Bound",
+   "title": [
+    "MutableDataProtocol",
+    "resetBytes(in:)"
    ]
   },
   "s:10Foundation19NSAllMapTableValuesySayypGAA05NSMapD0CyyXlyXlGF": {

@@ -19081,3 +19081,20 @@ public extension LocalizedStringResource {
 public extension NSDateComponents { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSTimeZone { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSValue { convenience init?(coder: NSCoder) { fatalError() } }
+
+public protocol DataProtocol : RandomAccessCollection where Self.Element == UInt8 {
+    associatedtype Regions : BidirectionalCollection where Self.Regions.Element : ContiguousBytes, Self.Regions.Element : DataProtocol, Self.Regions.Element.SubSequence : ContiguousBytes
+    var regions: Self.Regions { get }
+}
+public extension DataProtocol {
+    @discardableResult func copyBytes<DestinationType>(to ptr: UnsafeMutableBufferPointer<DestinationType>) -> Int { 0 }
+    @discardableResult func copyBytes<DestinationType>(to ptr: UnsafeMutableBufferPointer<DestinationType>, count: Int) -> Int { 0 }
+    func copyBytes<DestinationType, R>(to ptr: UnsafeMutableBufferPointer<DestinationType>, from range: R) where R : RangeExpression, Self.Index == R.Bound { }
+    func firstRange<D>(of data: D) -> Range<Self.Index>? where D : DataProtocol { nil }
+    func firstRange<D, R>(of data: D, in range: R) -> Range<Self.Index>? where D : DataProtocol, R : RangeExpression, Self.Index == R.Bound { nil }
+    func lastRange<D>(of data: D) -> Range<Self.Index>? where D : DataProtocol { nil }
+    func lastRange<D, R>(of data: D, in range: R) -> Range<Self.Index>? where D : DataProtocol, R : RangeExpression, Self.Index == R.Bound { nil }
+}
+public protocol MutableDataProtocol : DataProtocol, MutableCollection, RangeReplaceableCollection {
+    mutating func resetBytes<R>(in range: R) where R : RangeExpression, Self.Index == R.Bound
+}
