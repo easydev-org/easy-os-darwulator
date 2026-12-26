@@ -270737,6 +270737,15 @@
     "init()"
    ]
   },
+  "s:10Foundation4DateV11description4withSSAA6LocaleVSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(with locale: Locale?) -> String",
+   "title": [
+    "Date",
+    "description(with:)"
+   ]
+  },
   "s:10Foundation4DateV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -274531,6 +274540,24 @@
     "hashValue"
    ]
   },
+  "s:10Foundation4DateV2peoiyyACz_SdtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += (lhs: inout Date, rhs: TimeInterval)",
+   "title": [
+    "Date",
+    "+=(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV2seoiyyACz_SdtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func -= (lhs: inout Date, rhs: TimeInterval)",
+   "title": [
+    "Date",
+    "-=(_:_:)"
+   ]
+  },
   "s:10Foundation4DateV3nowACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -274924,6 +274951,15 @@
    "title": [
     "UUID",
     "debugDescription"
+   ]
+  },
+  "s:10Foundation4UUIDV1loiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (lhs: UUID, rhs: UUID) -> Bool",
+   "title": [
+    "UUID",
+    "<(_:_:)"
    ]
   },
   "s:10Foundation4UUIDV2eeoiySbAC_ACtFZ": {
@@ -305986,6 +306022,15 @@
     ">(_:_:)"
    ]
   },
+  "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "UUID",
+    ">(_:_:)"
+   ]
+  },
   "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -306101,6 +306146,15 @@
    "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "Date",
+    ">=(_:_:)"
+   ]
+  },
+  "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "UUID",
     ">=(_:_:)"
    ]
   },
@@ -306222,6 +306276,15 @@
     "<=(_:_:)"
    ]
   },
+  "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "UUID",
+    "<=(_:_:)"
+   ]
+  },
   "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -306337,6 +306400,15 @@
    "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
    "title": [
     "Date",
+    "..<(_:_:)"
+   ]
+  },
+  "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
+   "title": [
+    "UUID",
     "..<(_:_:)"
    ]
   },
@@ -306458,6 +306530,15 @@
     "..<(_:)"
    ]
   },
+  "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Self) -> PartialRangeUpTo<Self>",
+   "title": [
+    "UUID",
+    "..<(_:)"
+   ]
+  },
   "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -306573,6 +306654,15 @@
    "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
    "title": [
     "Date",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
+   "title": [
+    "UUID",
     "...(_:)"
    ]
   },
@@ -306694,6 +306784,15 @@
     "...(_:_:)"
    ]
   },
+  "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self, maximum: Self) -> ClosedRange<Self>",
+   "title": [
+    "UUID",
+    "...(_:_:)"
+   ]
+  },
   "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation7RunLoopC17SchedulerTimeTypeV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -306809,6 +306908,15 @@
    "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
    "title": [
     "Date",
+    "...(_:)"
+   ]
+  },
+  "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:10Foundation4UUIDV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
+   "title": [
+    "UUID",
     "...(_:)"
    ]
   },

@@ -4297,3 +4297,11 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.2%（15,741/16,367，apple-only 626，ours-only 2,151，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,491 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9b — Date +=/-=/description(with:) + UUID Comparable（Foundation 96.2%）
+
+- `FoundationSurfaceP28.swift`：`Date` 补回 `+=`/`-=`（`TimeInterval`）与 `description(with:)`；`UUID`
+  声明 `Comparable` 一致性（`<`，从而自动获得 `...`/`..<` 等范围运算符，共 +11 符号）。
+- Conformance：**Foundation 96.2%（15,752/16,367，apple-only 615，ours-only 2,151，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,503 符号；缺失顶层类型 2；全部门禁 PASS。

@@ -18840,3 +18840,13 @@ public extension FloatingPointFormatStyle.Percent {
     typealias Strategy = FloatingPointParseStrategy<FloatingPointFormatStyle>
     var parseStrategy: FloatingPointParseStrategy<FloatingPointFormatStyle> { fatalError() }
 }
+
+// Date arithmetic/description and UUID Comparable.
+extension Date {
+    public static func += (lhs: inout Date, rhs: TimeInterval) { lhs.timeIntervalSince1970 += rhs }
+    public static func -= (lhs: inout Date, rhs: TimeInterval) { lhs.timeIntervalSince1970 -= rhs }
+    public func description(with locale: Locale?) -> String { fatalError() }
+}
+extension UUID: Comparable {
+    public static func < (lhs: UUID, rhs: UUID) -> Bool { fatalError() }
+}
