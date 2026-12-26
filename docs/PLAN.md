@@ -3997,3 +3997,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 90.2%（14,764/16,367，apple-only 1,603，ours-only 2,003，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
   ABI 基线 44,307 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8d — AttributeScopes 属性描述/编码、字面量初始化器、Measurement UnitType 具体化、FormatStyle parseStrategy（Foundation 90.4%）
+
+- `FoundationSurfaceP28.swift`：`AttributeScopes.FoundationAttributes.*Attribute` 补回 `description`/
+  `encode(_:to:)`/`decode(from:)`/`decodeMarkdown(from:)`（`Self.Value` 解析为属性自身的 `Value` 别名）；
+  `Locale.*`/`Date.FormatString` 等补回 `init(extendedGraphemeClusterLiteral:)`/`init(unicodeScalarLiteral:)`
+  字面量初始化器；`Measurement.FormatStyle*`/`Measurement.AttributedStyle*` 的成员把 `UnitType`
+  具体化为 `UnitTemperature`（补回 `format(_:)`/`locale(_:)`/`init(style:...)`/`FormatInput`/`usage`/`width` 等）；
+  `Decimal`/`Float`/`Integer`/`Date` 的 `FormatStyle` 补回 `parseStrategy`/`Strategy` 等（去掉对 `ParseStrategy`
+  的过度跳过）。
+- `conformance.py`：`MeasurementFormatUnitUsage<...>` 泛型参数归一化为 `MeasurementFormatUnitUsage<T>`。
+- Conformance：**Foundation 90.4%（14,801/16,367，apple-only 1,566，ours-only 2,003，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
+  ABI 基线 44,344 符号；缺失顶层类型 3；全部门禁 PASS。

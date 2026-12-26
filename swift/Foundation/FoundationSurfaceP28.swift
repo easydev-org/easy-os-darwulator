@@ -8248,8 +8248,10 @@ public extension Date.ComponentsFormatStyle {
 }
 
 public extension Date.FormatString {
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(stringInterpolation: Date.FormatString.StringInterpolation) { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
 }
 
 public extension Date.FormatString.StringInterpolation {
@@ -9655,8 +9657,10 @@ public extension Locale.Collation {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var searchRules: Locale.Collation { fatalError() }
     public static var standard: Locale.Collation { fatalError() }
 }
@@ -9686,8 +9690,10 @@ public extension Locale.Currency {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public var isISOCurrency: Bool { get { fatalError() } }
     public static var isoCurrencies: [Locale.Currency] { fatalError() }
     public static var unknown: Locale.Currency { fatalError() }
@@ -9843,8 +9849,10 @@ public extension Locale.MeasurementSystem {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var measurementSystems: [Locale.MeasurementSystem] { fatalError() }
     public static var metric: Locale.MeasurementSystem { fatalError() }
     public static var uk: Locale.MeasurementSystem { fatalError() }
@@ -9857,8 +9865,10 @@ public extension Locale.NumberingSystem {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
 }
 
 public extension Locale.Region {
@@ -9977,8 +9987,10 @@ public extension Locale.Region {
     public static var india: Locale.Region { fatalError() }
     public static var indonesia: Locale.Region { fatalError() }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var iran: Locale.Region { fatalError() }
     public static var iraq: Locale.Region { fatalError() }
     public static var ireland: Locale.Region { fatalError() }
@@ -10154,8 +10166,10 @@ public extension Locale.Script {
     public static var hiragana: Locale.Script { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public var isISOScript: Bool { get { fatalError() } }
     public static var japanese: Locale.Script { fatalError() }
     public static var kannada: Locale.Script { fatalError() }
@@ -10184,8 +10198,10 @@ public extension Locale.Subdivision {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static func subdivision(for region: Locale.Region) -> Locale.Subdivision { fatalError() }
 }
 
@@ -10194,8 +10210,10 @@ public extension Locale.Variant {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public static var posix: Locale.Variant { fatalError() }
 }
 
@@ -10206,8 +10224,10 @@ public extension Locale.Weekday {
 public extension LocalizedStringResource {
     public var bundle: LocalizedStringResource.BundleDescription { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
+    public init(unicodeScalarLiteral value: Self.ExtendedGraphemeClusterLiteralType) { fatalError() }
     public var key: String { fatalError() }
     public var locale: Locale { fatalError() }
     public var localizedStringResource: LocalizedStringResource { get { fatalError() } }
@@ -10293,7 +10313,10 @@ public extension Measurement {
 
 public extension Measurement.AttributedStyle {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ measurement: Measurement<UnitTemperature>) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public func locale(_ locale: Locale) -> Measurement.AttributedStyle { fatalError() }
+    public subscript<T>(dynamicMember key: WritableKeyPath<Measurement.FormatStyle, T>) -> T { get { fatalError() } set { fatalError() } }
 }
 
 public extension Measurement.AttributedStyle.ByteCount {
@@ -10302,17 +10325,26 @@ public extension Measurement.AttributedStyle.ByteCount {
     public func format(_ value: Measurement<UnitInformationStorage>) -> AttributedString { fatalError() }
     public var includesActualByteCount: Bool { get { fatalError() } set { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public init(style: Measurement.AttributedStyle.ByteCount.Style, allowedUnits: Measurement.AttributedStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public var locale: Locale { get { fatalError() } set { fatalError() } }
+    public func locale(_ locale: Locale) -> Measurement.AttributedStyle.ByteCount { fatalError() }
     public var spellsOutZero: Bool { get { fatalError() } set { fatalError() } }
     public var style: Measurement.AttributedStyle.ByteCount.Style { get { fatalError() } set { fatalError() } }
 }
 
 public extension Measurement.FormatStyle {
+    public var attributed: Measurement.AttributedStyle { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public func format(_ measurement: Measurement<UnitTemperature>) -> String { fatalError() }
     public var hidesScaleName: Bool { get { fatalError() } set { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public init(width: Measurement.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
+    public init(width: Measurement.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
     public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Measurement.FormatStyle { fatalError() }
     public var numberFormatStyle: FloatingPointFormatStyle? { fatalError() }
+    public var usage: MeasurementFormatUnitUsage<UnitTemperature>? { fatalError() }
+    public var width: Measurement.FormatStyle.UnitWidth { fatalError() }
 }
 
 public extension Measurement.FormatStyle.ByteCount {
@@ -10323,14 +10355,19 @@ public extension Measurement.FormatStyle.ByteCount {
     public func format(_ value: Measurement<UnitInformationStorage>) -> String { fatalError() }
     public var includesActualByteCount: Bool { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public init(style: Measurement.FormatStyle.ByteCount.Style, allowedUnits: Measurement.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
+    public func locale(_ locale: Locale) -> Measurement.FormatStyle.ByteCount { fatalError() }
     public var spellsOutZero: Bool { fatalError() }
     public var style: Measurement.FormatStyle.ByteCount.Style { fatalError() }
 }
 
 public extension Measurement.FormatStyle.UnitWidth {
+    public static var abbreviated: Measurement.FormatStyle.UnitWidth { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public static var narrow: Measurement.FormatStyle.UnitWidth { fatalError() }
+    public static var wide: Measurement.FormatStyle.UnitWidth { fatalError() }
 }
 
 public extension MeasurementFormatUnitUsage {

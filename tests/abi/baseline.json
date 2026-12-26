@@ -181857,6 +181857,16 @@
     "numberFormatStyle"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV10attributedAC010AttributedD0Vyx_Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var attributed: Measurement<UnitType>.AttributedStyle { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "attributed"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181897,6 +181907,46 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV5usageAA0bC9UnitUsageVyAA0F11TemperatureCGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var usage: MeasurementFormatUnitUsage<UnitTemperature>? { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "usage"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV5width6locale5usage06numbercD0AEyx_GAE9UnitWidthVyx__G_AA6LocaleVAA0bcI5UsageVyAA0I11TemperatureCGAA013FloatingPointcD0VSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(width: Measurement<UnitType>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?)",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "init(width:locale:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV5width6locale5usage14hidesScaleName06numbercD0AEyx_GAE9UnitWidthVyx__G_AA6LocaleVAA0bcL5UsageVyAA0L11TemperatureCGSbAA013FloatingPointcD0VSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(width: Measurement<UnitType>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?)",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "init(width:locale:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV5widthAE9UnitWidthVyx__Gvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var width: Measurement<UnitType>.FormatStyle.UnitWidth { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "width"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -181907,6 +181957,16 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV6formatySSACyAA15UnitTemperatureCGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ measurement: Measurement<UnitTemperature>) -> String",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "format(_:)"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV6localeAA6LocaleVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181915,6 +181975,16 @@
     "Measurement",
     "FormatStyle",
     "locale"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV6localeyAEyx_GAA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.FormatStyle",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "locale(_:)"
    ]
   },
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV": {
@@ -182037,6 +182107,17 @@
     "Units"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5style12allowedUnits13spellsOutZero014includesActualeF06localeAGyx__GAA0efcD0V0D0O_AO0I0VS2bAA6LocaleVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(style: Measurement<UnitType>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitType>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale)",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -182081,6 +182162,17 @@
     "locale"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeyAGyx__GAA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.FormatStyle.ByteCount",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "locale(_:)"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV": {
    "access": "public",
    "kind": "swift.struct",
@@ -182089,6 +182181,17 @@
     "Measurement",
     "FormatStyle",
     "UnitWidth"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV11abbreviatedAGyx__GvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var abbreviated: Measurement<UnitType>.FormatStyle.UnitWidth { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "abbreviated"
    ]
   },
   "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV2eeoiySbAGyx__G_AItFZ": {
@@ -182124,6 +182227,17 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV4wideAGyx__GvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var wide: Measurement<UnitType>.FormatStyle.UnitWidth { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "wide"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -182133,6 +182247,17 @@
     "FormatStyle",
     "UnitWidth",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV6narrowAGyx__GvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var narrow: Measurement<UnitType>.FormatStyle.UnitWidth { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "UnitWidth",
+    "narrow"
    ]
   },
   "s:10Foundation11MeasurementV11descriptionSSvp": {
@@ -182169,6 +182294,16 @@
    "title": [
     "Measurement",
     "AttributedStyle"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV13dynamicMemberqd__s15WritableKeyPathCyAC06FormatD0Vyx_Gqd__G_tcluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(dynamicMember key: WritableKeyPath<Measurement<UnitType>.FormatStyle, T>) -> T { get set }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "subscript(dynamicMember:)"
    ]
   },
   "s:10Foundation11MeasurementV15AttributedStyleV2eeoiySbAEyx_G_AGtFZ": {
@@ -182209,6 +182344,26 @@
     "Measurement",
     "AttributedStyle",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV6formatyAA0C6StringVACyAA15UnitTemperatureCGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func format(_ measurement: Measurement<UnitTemperature>) -> AttributedString",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "format(_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV6localeyAEyx_GAA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.AttributedStyle",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "locale(_:)"
    ]
   },
   "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV": {
@@ -182309,6 +182464,17 @@
     "Units"
    ]
   },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5style12allowedUnits13spellsOutZero014includesActualeF06localeAGyx__GAA0ef6FormatD0V0D0O_AO0I0VS2bAA6LocaleVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(style: Measurement<UnitType>.AttributedStyle.ByteCount.Style, allowedUnits: Measurement<UnitType>.AttributedStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale)",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)"
+   ]
+  },
   "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5styleAA0ef6FormatD0V0D0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -182351,6 +182517,17 @@
     "AttributedStyle",
     "ByteCount",
     "locale"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeyAGyx__GAA6LocaleVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.AttributedStyle.ByteCount",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "locale(_:)"
    ]
   },
   "s:10Foundation11MeasurementV16debugDescriptionSSvp": {
@@ -240844,6 +241021,15 @@
     "forClass(_:)"
    ]
   },
+  "s:10Foundation23LocalizedStringResourceV20unicodeScalarLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: LocalizedStringResource.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "LocalizedStringResource",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation23LocalizedStringResourceV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -240860,6 +241046,15 @@
    "title": [
     "LocalizedStringResource",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV30extendedGraphemeClusterLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: LocalizedStringResource.StringLiteralType)",
+   "title": [
+    "LocalizedStringResource",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation23LocalizedStringResourceV34ExtendedGraphemeClusterLiteralTypea": {
@@ -261534,6 +261729,16 @@
     "init(stringInterpolation:)"
    ]
   },
+  "s:10Foundation4DateV12FormatStringV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Date.FormatString.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Date",
+    "FormatString",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation4DateV12FormatStringV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -261552,6 +261757,16 @@
     "Date",
     "FormatString",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV12FormatStringV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Date.FormatString.StringLiteralType)",
+   "title": [
+    "Date",
+    "FormatString",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation4DateV12FormatStringV34ExtendedGraphemeClusterLiteralTypea": {
@@ -267752,6 +267967,16 @@
     "StringLiteralType"
    ]
   },
+  "s:10Foundation6LocaleV11SubdivisionV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.Subdivision.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "Subdivision",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV11SubdivisionV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -267770,6 +267995,16 @@
     "Locale",
     "Subdivision",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV11SubdivisionV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.Subdivision.StringLiteralType)",
+   "title": [
+    "Locale",
+    "Subdivision",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV11SubdivisionV34ExtendedGraphemeClusterLiteralTypea": {
@@ -269251,6 +269486,16 @@
     "StringLiteralType"
    ]
   },
+  "s:10Foundation6LocaleV15NumberingSystemV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.NumberingSystem.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "NumberingSystem",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV15NumberingSystemV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -269269,6 +269514,16 @@
     "Locale",
     "NumberingSystem",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV15NumberingSystemV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.NumberingSystem.StringLiteralType)",
+   "title": [
+    "Locale",
+    "NumberingSystem",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV15NumberingSystemV34ExtendedGraphemeClusterLiteralTypea": {
@@ -269524,6 +269779,16 @@
     "measurementSystems"
    ]
   },
+  "s:10Foundation6LocaleV17MeasurementSystemV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.MeasurementSystem.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "MeasurementSystem",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV17MeasurementSystemV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -269562,6 +269827,16 @@
     "Locale",
     "MeasurementSystem",
     "us"
+   ]
+  },
+  "s:10Foundation6LocaleV17MeasurementSystemV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.MeasurementSystem.StringLiteralType)",
+   "title": [
+    "Locale",
+    "MeasurementSystem",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV17MeasurementSystemV34ExtendedGraphemeClusterLiteralTypea": {
@@ -270715,6 +270990,16 @@
     "heardMcdonaldIslands"
    ]
   },
+  "s:10Foundation6LocaleV6RegionV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.Region.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "Region",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV6RegionV22centralAfricanRepublicAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -270803,6 +271088,16 @@
     "Locale",
     "Region",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV6RegionV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.Region.StringLiteralType)",
+   "title": [
+    "Locale",
+    "Region",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV6RegionV32southGeorgiaSouthSandwichIslandsAEvpZ": {
@@ -272574,6 +272869,16 @@
     "StringLiteralType"
    ]
   },
+  "s:10Foundation6LocaleV6ScriptV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.Script.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "Script",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV6ScriptV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -272592,6 +272897,16 @@
     "Locale",
     "Script",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV6ScriptV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.Script.StringLiteralType)",
+   "title": [
+    "Locale",
+    "Script",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV6ScriptV34ExtendedGraphemeClusterLiteralTypea": {
@@ -273022,6 +273337,16 @@
     "StringLiteralType"
    ]
   },
+  "s:10Foundation6LocaleV7VariantV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.Variant.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "Variant",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV7VariantV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -273040,6 +273365,16 @@
     "Locale",
     "Variant",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV7VariantV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.Variant.StringLiteralType)",
+   "title": [
+    "Locale",
+    "Variant",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV7VariantV34ExtendedGraphemeClusterLiteralTypea": {
@@ -273288,6 +273623,16 @@
     "StringLiteralType"
    ]
   },
+  "s:10Foundation6LocaleV8CurrencyV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.Currency.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "Currency",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV8CurrencyV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -273306,6 +273651,16 @@
     "Locale",
     "Currency",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV8CurrencyV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.Currency.StringLiteralType)",
+   "title": [
+    "Locale",
+    "Currency",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV8CurrencyV34ExtendedGraphemeClusterLiteralTypea": {
@@ -273772,6 +274127,16 @@
     "availableCollations"
    ]
   },
+  "s:10Foundation6LocaleV9CollationV20unicodeScalarLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: Locale.Collation.ExtendedGraphemeClusterLiteralType)",
+   "title": [
+    "Locale",
+    "Collation",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation6LocaleV9CollationV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -273790,6 +274155,16 @@
     "Locale",
     "Collation",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV9CollationV30extendedGraphemeClusterLiteralAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: Locale.Collation.StringLiteralType)",
+   "title": [
+    "Locale",
+    "Collation",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation6LocaleV9CollationV34ExtendedGraphemeClusterLiteralTypea": {
