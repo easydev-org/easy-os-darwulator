@@ -201935,6 +201935,18 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV9automaticAIvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var automatic: AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "Value",
+    "automatic"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O6decode4fromAG5ValueVs7Decoder_p_tKFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -219343,6 +219355,24 @@
     "data"
    ]
   },
+  "s:10Foundation17CachedURLResponseV5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(coder: NSCoder)",
+   "title": [
+    "CachedURLResponse",
+    "init(coder:)"
+   ]
+  },
+  "s:10Foundation17CachedURLResponseV8response4data8userInfo13storagePolicyAcA0C0C_AA4DataVSDys11AnyHashableVypGSgAA8URLCacheC07StorageI0Otcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(response: URLResponse, data: Data, userInfo: [AnyHashable : Any]? = nil, storagePolicy: URLCache.StoragePolicy = .allowed)",
+   "title": [
+    "CachedURLResponse",
+    "init(response:data:userInfo:storagePolicy:)"
+   ]
+  },
   "s:10Foundation17CachedURLResponseV8response4dataAcA13NSURLResponseC_AA4DataVtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -225011,6 +225041,15 @@
     "attributed"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "RegexOutput"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV11measurement5width5usage06numbercD0AcA11MeasurementV0cD0V9UnitWidthVyAA0J11TemperatureC__G_AA0icJ5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -225193,6 +225232,16 @@
     "IntegerFormatStyle",
     "Percent",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV11measurement5width5usage06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0K11TemperatureC__G_AA0jcK5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
@@ -225491,6 +225540,16 @@
     "IntegerFormatStyle",
     "Currency",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Int64",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "RegexOutput"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV11measurement5width5usage06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0K11TemperatureC__G_AA0jcK5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
@@ -248086,6 +248145,15 @@
     "attributed"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "RegexOutput"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV11measurement5width5usage06numberdE0AcA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGACSgtAA9DimensionCRbzlFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -248319,6 +248387,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0L11TemperatureC__G_AA0kdL5UsageVyxGACSgtAA9DimensionCRbzlFZ": {
@@ -248617,6 +248695,16 @@
     "FloatingPointFormatStyle",
     "Currency",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV11RegexOutputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RegexOutput = Double",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "RegexOutput"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0L11TemperatureC__G_AA0kdL5UsageVyxGACSgtAA9DimensionCRbzlFZ": {
@@ -289620,6 +289708,16 @@
     "customMirror"
    ]
   },
+  "s:10Foundation8CalendarV14DateComponentsV13ReferenceTypea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ReferenceType = NSDateComponents",
+   "title": [
+    "Calendar",
+    "DateComponents",
+    "ReferenceType"
+   ]
+  },
   "s:10Foundation8CalendarV14DateComponentsV14weekdayOrdinalSiSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -291356,6 +291454,15 @@
     "intersects(integersIn:)"
    ]
   },
+  "s:10Foundation8IndexSetV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<IndexSet>",
+   "title": [
+    "IndexSet",
+    "SubSequence"
+   ]
+  },
   "s:10Foundation8IndexSetV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -291671,6 +291778,15 @@
     "Element"
    ]
   },
+  "s:10Foundation8IndexSetV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = DefaultIndices<IndexSet>",
+   "title": [
+    "IndexSet",
+    "Indices"
+   ]
+  },
   "s:10Foundation8IndexSetV7indexesACSaySiG_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -291705,6 +291821,15 @@
    "title": [
     "IndexSet",
     "isEmpty"
+   ]
+  },
+  "s:10Foundation8IndexSetV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<IndexSet>",
+   "title": [
+    "IndexSet",
+    "Iterator"
    ]
   },
   "s:10Foundation8IndexSetV8contains10integersInSbAC_tF": {

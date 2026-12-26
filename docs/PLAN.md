@@ -4239,3 +4239,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 95.1%（15,567/16,367，apple-only 800，ours-only 2,048，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.0%；host 82/82；
   ABI 基线 45,162 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.8x — IndexSet 集合别名 + DateComponents.ReferenceType + RegexOutput/Strategy + CachedURLResponse init + LocalizedNumberFormatAttribute.Value.automatic（Foundation 95.2%）
+
+- `FoundationSurfaceP28.swift`：新增 `DateComponents.ReferenceType = NSDateComponents`、`IndexSet.Indices`/
+  `Iterator`/`SubSequence`、`IntegerFormatStyle*`/`FloatingPointFormatStyle*` 的 `RegexOutput`
+  （`Int64`/`Double`）、`CachedURLResponse.init?(coder:)` 与 `init(response:data:userInfo:storagePolicy:)`、
+  `AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value.automatic`。
+- 说明：`NSArray`/`NSSet`/`NSOrderedSet`/`NSIndexSet`/`NSEnumerator`/`NSData` 的 `Iterator`/`ArrayLiteralElement`
+  别名在并入 Foundation 模块后会破坏 `FoundationCollectionsP28` 的 `Collection`/`Sequence` 一致性，已回退；
+  `Decimal.FormatStyle` 的 `Strategy`/`parseStrategy` 需要 `FormatStyle` 一致性（当前结构未声明）暂未生成。
+- Conformance：**Foundation 95.2%（15,580/16,367，apple-only 787，ours-only 2,049，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.0%；host 82/82；
+  ABI 基线 45,175 符号；缺失顶层类型 2；全部门禁 PASS。

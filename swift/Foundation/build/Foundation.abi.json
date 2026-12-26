@@ -328953,6 +328953,105 @@
               "AccessControl"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.CachedURLResponse?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CachedURLResponse",
+                    "printedName": "Foundation.CachedURLResponse",
+                    "usr": "s:10Foundation17CachedURLResponseV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation17CachedURLResponseV5coderACSgAA7NSCoderC_tcfc",
+            "mangledName": "$s10Foundation17CachedURLResponseV5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(response:data:userInfo:storagePolicy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CachedURLResponse",
+                "printedName": "Foundation.CachedURLResponse",
+                "usr": "s:10Foundation17CachedURLResponseV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URLResponse",
+                "printedName": "Foundation.URLResponse",
+                "usr": "c:@M@Foundation@objc(cs)URLResponse"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.AnyHashable : Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.AnyHashable : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AnyHashable",
+                        "printedName": "Swift.AnyHashable",
+                        "usr": "s:s11AnyHashableV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StoragePolicy",
+                "printedName": "Foundation.URLCache.StoragePolicy",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation8URLCacheC13StoragePolicyO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation17CachedURLResponseV8response4data8userInfo13storagePolicyAcA0C0C_AA4DataVSDys11AnyHashableVypGSgAA8URLCacheC07StorageI0Otcfc",
+            "mangledName": "$s10Foundation17CachedURLResponseV8response4data8userInfo13storagePolicyAcA0C0C_AA4DataVSDys11AnyHashableVypGSgAA8URLCacheC07StorageI0Otcfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "init_kind": "Designated"
           }
         ],
         "declKind": "Struct",
@@ -383271,6 +383370,47 @@
                         "isFromExtension": true,
                         "throwing": true,
                         "init_kind": "Designated"
+                      },
+                      {
+                        "kind": "Var",
+                        "name": "automatic",
+                        "printedName": "automatic",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Value",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV"
+                          }
+                        ],
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV9automaticAIvpZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV9automaticAIvpZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Value",
+                                "printedName": "Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value",
+                                "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV9automaticAIvgZ",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV9automaticAIvgZ",
+                            "moduleName": "Foundation",
+                            "static": true,
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
                       }
                     ],
                     "declKind": "Struct",
@@ -730941,14 +731081,14 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 1134134,
+      "offset": 1135381,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1135108,
+      "offset": 1136355,
       "length": 4,
       "value": "true"
     },

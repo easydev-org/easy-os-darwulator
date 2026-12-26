@@ -18484,6 +18484,41 @@ public var NS_UnknownByteOrder: Int { fatalError() }
 public var kCFStringEncodingASCII: CFStringEncoding { fatalError() }
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
+// CachedURLResponse + LocalizedNumberFormatAttribute.Value.automatic.
+public extension CachedURLResponse {
+    init?(coder: NSCoder) { fatalError() }
+    init(response: URLResponse, data: Data, userInfo: [AnyHashable : Any]? = nil, storagePolicy: URLCache.StoragePolicy = .allowed) { fatalError() }
+}
+public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value {
+    static var automatic: Self { fatalError() }
+}
+// Additional collection/format typealiases.
+public extension DateComponents {
+    typealias ReferenceType = NSDateComponents
+}
+public extension IndexSet {
+    typealias Indices = DefaultIndices<IndexSet>
+    typealias Iterator = IndexingIterator<IndexSet>
+    typealias SubSequence = Slice<IndexSet>
+}
+public extension IntegerFormatStyle {
+    typealias RegexOutput = Int64
+}
+public extension IntegerFormatStyle.Currency {
+    typealias RegexOutput = Int64
+}
+public extension IntegerFormatStyle.Percent {
+    typealias RegexOutput = Int64
+}
+public extension FloatingPointFormatStyle {
+    typealias RegexOutput = Double
+}
+public extension FloatingPointFormatStyle.Currency {
+    typealias RegexOutput = Double
+}
+public extension FloatingPointFormatStyle.Percent {
+    typealias RegexOutput = Double
+}
 // CodableConfiguration property wrapper.
 @propertyWrapper
 public struct CodableConfiguration<T, ConfigurationProvider> where T : DecodableWithConfiguration, T : EncodableWithConfiguration, ConfigurationProvider : DecodingConfigurationProviding, ConfigurationProvider : EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration {
