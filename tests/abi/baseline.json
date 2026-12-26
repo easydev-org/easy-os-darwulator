@@ -174082,6 +174082,15 @@
     "resolve(withTimeout:)"
    ]
   },
+  "s:10Foundation10NetServiceC8delegateAA0bC8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NetServiceDelegate)? { get set }",
+   "title": [
+    "NetService",
+    "delegate"
+   ]
+  },
   "s:10Foundation10NetServiceC8hostNameSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -180155,6 +180164,15 @@
    "title": [
     "FileManager",
     "copyItem(atPath:toPath:)"
+   ]
+  },
+  "s:10Foundation11FileManagerC8delegateAA0bC8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any FileManagerDelegate)? { get set }",
+   "title": [
+    "FileManager",
+    "delegate"
    ]
   },
   "s:10Foundation11FileManagerC8linkItem2at2toyAA3URLV_AHtKF": {
@@ -192219,6 +192237,15 @@
     "isWord(inUserDictionaries:caseSensitive:)"
    ]
   },
+  "s:10Foundation13NSSpellServerC8delegateAA0bC8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NSSpellServerDelegate)? { get set }",
+   "title": [
+    "NSSpellServer",
+    "delegate"
+   ]
+  },
   "s:10Foundation13NSURLDownloadC10resumeData8delegate4pathAcA0D0V_AA0B8Delegate_pSgSStcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -203371,6 +203398,15 @@
     "init(forWritingWithMutableData:)"
    ]
   },
+  "s:10Foundation15NSKeyedArchiverC8delegateAA0bC8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NSKeyedArchiverDelegate)? { get set }",
+   "title": [
+    "NSKeyedArchiver",
+    "delegate"
+   ]
+  },
   "s:10Foundation15NSKeyedArchiverC9className3forSSSgyXlXp_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -203897,6 +203933,15 @@
    "title": [
     "NSMetadataQuery",
     "results"
+   ]
+  },
+  "s:10Foundation15NSMetadataQueryC8delegateAA0bC8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NSMetadataQueryDelegate)? { get set }",
+   "title": [
+    "NSMetadataQuery",
+    "delegate"
    ]
   },
   "s:10Foundation15NSMetadataQueryC9isStartedSbvp": {
@@ -218587,6 +218632,15 @@
     "unarchiveTopLevelObjectWithData(_:)"
    ]
   },
+  "s:10Foundation17NSKeyedUnarchiverC8delegateAA0bC8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NSKeyedUnarchiverDelegate)? { get set }",
+   "title": [
+    "NSKeyedUnarchiver",
+    "delegate"
+   ]
+  },
   "s:10Foundation17NSKeyedUnarchiverC8setClass_03forE4NameyyXlXpSg_SStF": {
    "access": "public",
    "kind": "swift.method",
@@ -219077,6 +219131,15 @@
    "title": [
     "NetServiceBrowser",
     "remove(from:forMode:)"
+   ]
+  },
+  "s:10Foundation17NetServiceBrowserC8delegateAA0bcD8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NetServiceBrowserDelegate)? { get set }",
+   "title": [
+    "NetServiceBrowser",
+    "delegate"
    ]
   },
   "s:10Foundation17NetServiceBrowserC8schedule2in7forModeyAA7RunLoopC_AH0H0VtF": {
@@ -241596,6 +241659,15 @@
     "key"
    ]
   },
+  "s:10Foundation23NSScriptObjectSpecifierC5childACSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var child: NSScriptObjectSpecifier? { get set }",
+   "title": [
+    "NSScriptObjectSpecifier",
+    "child"
+   ]
+  },
   "s:10Foundation23NSScriptObjectSpecifierC5coderACSgAA7NSCoderC_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -244809,6 +244881,15 @@
    "title": [
     "NSUserNotificationCenter",
     "deliver(_:)"
+   ]
+  },
+  "s:10Foundation24NSUserNotificationCenterC8delegateAA0bcD8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NSUserNotificationCenterDelegate)? { get set }",
+   "title": [
+    "NSUserNotificationCenter",
+    "delegate"
    ]
   },
   "s:10Foundation24NSValidationErrorMaximumSivp": {
@@ -268084,6 +268165,26 @@
     "LanguageCode"
    ]
   },
+  "s:10Foundation6LocaleV12LanguageCodeV0018norwegianBokml_xibAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var norwegianBokm\u00e5l: Locale.LanguageCode { get }",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "norwegianBokm\u00e5l"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV008mori_qsaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var m\u0101ori: Locale.LanguageCode { get }",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "m\u0101ori"
+   ]
+  },
   "s:10Foundation6LocaleV12LanguageCodeV03isoC5CodesSayAEGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -270068,6 +270169,66 @@
    "title": [
     "Locale",
     "Region"
+   ]
+  },
+  "s:10Foundation6LocaleV6RegionV0010curaao_zuaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var cura\u00e7ao: Locale.Region { get }",
+   "title": [
+    "Locale",
+    "Region",
+    "cura\u00e7ao"
+   ]
+  },
+  "s:10Foundation6LocaleV6RegionV0010runion_bvaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var r\u00e9union: Locale.Region { get }",
+   "title": [
+    "Locale",
+    "Region",
+    "r\u00e9union"
+   ]
+  },
+  "s:10Foundation6LocaleV6RegionV0014cteDIvoire_rbbAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var c\u00f4teDIvoire: Locale.Region { get }",
+   "title": [
+    "Locale",
+    "Region",
+    "c\u00f4teDIvoire"
+   ]
+  },
+  "s:10Foundation6LocaleV6RegionV0015landIslands_wIaAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var \u00e5landIslands: Locale.Region { get }",
+   "title": [
+    "Locale",
+    "Region",
+    "\u00e5landIslands"
+   ]
+  },
+  "s:10Foundation6LocaleV6RegionV0018saintBarthlemy_kkbAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var saintBarth\u00e9lemy: Locale.Region { get }",
+   "title": [
+    "Locale",
+    "Region",
+    "saintBarth\u00e9lemy"
+   ]
+  },
+  "s:10Foundation6LocaleV6RegionV0020soTomPrncipe_CbbCgycAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var s\u00e3oTom\u00e9Pr\u00edncipe: Locale.Region { get }",
+   "title": [
+    "Locale",
+    "Region",
+    "s\u00e3oTom\u00e9Pr\u00edncipe"
    ]
   },
   "s:10Foundation6LocaleV6RegionV010containingC0AESgvp": {
@@ -277521,6 +277682,15 @@
     "remove(from:forMode:)"
    ]
   },
+  "s:10Foundation6StreamC8delegateAA0B8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any StreamDelegate)? { get set }",
+   "title": [
+    "Stream",
+    "delegate"
+   ]
+  },
   "s:10Foundation6StreamC8property6forKeyypSgAC08PropertyE0V_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -278687,6 +278857,15 @@
    "title": [
     "NSCache",
     "object(forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCacheC8delegateAA0B8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any NSCacheDelegate)? { get set }",
+   "title": [
+    "NSCache",
+    "delegate"
    ]
   },
   "s:10Foundation7NSCacheC9setObject_6forKey4costyq__xSitF": {
@@ -291235,6 +291414,15 @@
    "title": [
     "XMLParser",
     "init(stream:)"
+   ]
+  },
+  "s:10Foundation9XMLParserC8delegateAA0B8Delegate_pSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var delegate: (any XMLParserDelegate)? { get set }",
+   "title": [
+    "XMLParser",
+    "delegate"
    ]
   },
   "s:10Foundation9XMLParserC8publicIDSSSgvp": {

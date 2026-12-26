@@ -9083,7 +9083,7 @@ public extension FileManager {
     public func createSymbolicLink(atPath path: String, withDestinationPath destPath: String) throws { fatalError() }
     public var currentDirectoryPath: String { get { fatalError() } }
     public class var `default`: FileManager { fatalError() }
-    // UNPARSED var: unowned(unsafe) var delegate: (any FileManagerDelegate)? { get set }
+    public var delegate: (any FileManagerDelegate)? { get { fatalError() } set { fatalError() } }
     public func destinationOfSymbolicLink(atPath path: String) throws -> String { fatalError() }
     public func displayName(atPath path: String) -> String { fatalError() }
     public func enumerator(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: FileManager.DirectoryEnumerationOptions, errorHandler handler: ((URL, any Error) -> Bool)?) -> FileManager.DirectoryEnumerator? { fatalError() }
@@ -9797,11 +9797,11 @@ public extension Locale.LanguageCode {
     public static var marathi: Locale.LanguageCode { fatalError() }
     public static var mongolian: Locale.LanguageCode { fatalError() }
     public static var multiple: Locale.LanguageCode { fatalError() }
-    // UNPARSED var: static var māori: Locale.LanguageCode { get }
+    public static var māori: Locale.LanguageCode { fatalError() }
     public static var navajo: Locale.LanguageCode { fatalError() }
     public static var nepali: Locale.LanguageCode { fatalError() }
     public static var norwegian: Locale.LanguageCode { fatalError() }
-    // UNPARSED var: static var norwegianBokmål: Locale.LanguageCode { get }
+    public static var norwegianBokmål: Locale.LanguageCode { fatalError() }
     public static var norwegianNynorsk: Locale.LanguageCode { fatalError() }
     public static var odia: Locale.LanguageCode { fatalError() }
     public static var pashto: Locale.LanguageCode { fatalError() }
@@ -9934,10 +9934,10 @@ public extension Locale.Region {
     public static var costaRica: Locale.Region { fatalError() }
     public static var croatia: Locale.Region { fatalError() }
     public static var cuba: Locale.Region { fatalError() }
-    // UNPARSED var: static var curaçao: Locale.Region { get }
+    public static var curaçao: Locale.Region { fatalError() }
     public static var cyprus: Locale.Region { fatalError() }
     public static var czechia: Locale.Region { fatalError() }
-    // UNPARSED var: static var côteDIvoire: Locale.Region { get }
+    public static var côteDIvoire: Locale.Region { fatalError() }
     public var debugDescription: String { get { fatalError() } }
     public static var denmark: Locale.Region { fatalError() }
     public static var diegoGarcia: Locale.Region { fatalError() }
@@ -10072,8 +10072,8 @@ public extension Locale.Region {
     public static var romania: Locale.Region { fatalError() }
     public static var russia: Locale.Region { fatalError() }
     public static var rwanda: Locale.Region { fatalError() }
-    // UNPARSED var: static var réunion: Locale.Region { get }
-    // UNPARSED var: static var saintBarthélemy: Locale.Region { get }
+    public static var réunion: Locale.Region { fatalError() }
+    public static var saintBarthélemy: Locale.Region { fatalError() }
     public static var saintHelena: Locale.Region { fatalError() }
     public static var saintKittsNevis: Locale.Region { fatalError() }
     public static var saintLucia: Locale.Region { fatalError() }
@@ -10104,7 +10104,7 @@ public extension Locale.Region {
     public static var svalbardJanMayen: Locale.Region { fatalError() }
     public static var sweden: Locale.Region { fatalError() }
     public static var switzerland: Locale.Region { fatalError() }
-    // UNPARSED var: static var sãoToméPríncipe: Locale.Region { get }
+    public static var sãoToméPríncipe: Locale.Region { fatalError() }
     public static var taiwan: Locale.Region { fatalError() }
     public static var tajikistan: Locale.Region { fatalError() }
     public static var tanzania: Locale.Region { fatalError() }
@@ -10140,7 +10140,7 @@ public extension Locale.Region {
     public static var yemen: Locale.Region { fatalError() }
     public static var zambia: Locale.Region { fatalError() }
     public static var zimbabwe: Locale.Region { fatalError() }
-    // UNPARSED var: static var ålandIslands: Locale.Region { get }
+    public static var ålandIslands: Locale.Region { fatalError() }
 }
 
 public extension Locale.Script {
@@ -10728,7 +10728,7 @@ public extension NSBinarySearchingOptions {
 
 public extension NSCache {
     public var countLimit: Int { get { fatalError() } set { fatalError() } }
-    // UNPARSED var: unowned(unsafe) var delegate: (NSCacheDelegate)? { get set }
+    public var delegate: (NSCacheDelegate)? { get { fatalError() } set { fatalError() } }
     public var evictsObjectsWithDiscardedContent: Bool { get { fatalError() } set { fatalError() } }
     public var name: String { get { fatalError() } set { fatalError() } }
     public func object(forKey key: KeyType) -> ObjectType? { fatalError() }
@@ -11759,7 +11759,7 @@ public extension NSKeyValueSharedObservers {
 public extension NSKeyedArchiver {
     public class func archiveRootObject(_ rootObject: Any, toFile path: String) -> Bool { fatalError() }
     public func className(for cls: AnyClass) -> String? { fatalError() }
-    // UNPARSED var: unowned(unsafe) var delegate: (NSKeyedArchiverDelegate)? { get set }
+    public var delegate: (NSKeyedArchiverDelegate)? { get { fatalError() } set { fatalError() } }
     public func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) { fatalError() }
     public func encodeConditionalObject(_ object: Any?, forKey key: String) { fatalError() }
     public func encodeEncodable<T>(_ value: T, forKey key: String) throws where T : Encodable { fatalError() }
@@ -11784,7 +11784,7 @@ public extension NSKeyedUnarchiver {
     public func decodeInt64(forKey key: String) -> Int64 { fatalError() }
     public func decodeTopLevelDecodable<T>(_ type: T.Type, forKey key: String) throws -> T? where T : Decodable { fatalError() }
     public var decodingFailurePolicy: NSCoder.DecodingFailurePolicy { get { fatalError() } set { fatalError() } }
-    // UNPARSED var: unowned(unsafe) var delegate: (NSKeyedUnarchiverDelegate)? { get set }
+    public var delegate: (NSKeyedUnarchiverDelegate)? { get { fatalError() } set { fatalError() } }
     public func finishDecoding() { fatalError() }
     public convenience init(forReadingFrom data: Data) throws { fatalError() }
     public convenience init(forReadingFromData data: Data) throws { fatalError() }
@@ -12022,7 +12022,7 @@ public extension NSMetadataItem {
 }
 
 public extension NSMetadataQuery {
-    // UNPARSED var: unowned(unsafe) var delegate: (NSMetadataQueryDelegate)? { get set }
+    public var delegate: (NSMetadataQueryDelegate)? { get { fatalError() } set { fatalError() } }
     public func disableUpdates() { fatalError() }
     public func enableUpdates() { fatalError() }
     public func enumerateResults(_ block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
@@ -12579,7 +12579,7 @@ public extension NSScriptExecutionContext {
 }
 
 public extension NSScriptObjectSpecifier {
-    // UNPARSED var: unowned(unsafe) var child: NSScriptObjectSpecifier? { get set }
+    public var child: NSScriptObjectSpecifier? { get { fatalError() } set { fatalError() } }
     public var container: NSScriptObjectSpecifier? { get { fatalError() } set { fatalError() } }
     public var containerClassDescription: NSScriptClassDescription? { get { fatalError() } set { fatalError() } }
     public var containerIsObjectBeingTested: Bool { get { fatalError() } set { fatalError() } }
@@ -12698,7 +12698,7 @@ public extension NSSpecifierTest {
 }
 
 public extension NSSpellServer {
-    // UNPARSED var: unowned(unsafe) var delegate: (NSSpellServerDelegate)? { get set }
+    public var delegate: (NSSpellServerDelegate)? { get { fatalError() } set { fatalError() } }
     public func isWord(inUserDictionaries word: String, caseSensitive flag: Bool) -> Bool { fatalError() }
     public func registerLanguage(_ language: String?, byVendor vendor: String?) -> Bool { fatalError() }
     public func run() { fatalError() }
@@ -13177,7 +13177,7 @@ public extension NSUserNotificationAction {
 
 public extension NSUserNotificationCenter {
     public class var `default`: NSUserNotificationCenter { fatalError() }
-    // UNPARSED var: unowned(unsafe) var delegate: (NSUserNotificationCenterDelegate)? { get set }
+    public var delegate: (NSUserNotificationCenterDelegate)? { get { fatalError() } set { fatalError() } }
     public func deliver(_ notification: NSUserNotification) { fatalError() }
     public var deliveredNotifications: [NSUserNotification] { get { fatalError() } }
     public func removeAllDeliveredNotifications() { fatalError() }
@@ -13302,7 +13302,7 @@ public extension NSXPCListenerEndpoint {
 public extension NetService {
     public var addresses: [Data]? { get { fatalError() } }
     public class func data(fromTXTRecord txtDictionary: [String : Data]) -> Data { fatalError() }
-    // UNPARSED var: unowned(unsafe) var delegate: (any NetServiceDelegate)? { get set }
+    public var delegate: (any NetServiceDelegate)? { get { fatalError() } set { fatalError() } }
     public class func dictionary(fromTXTRecord txtData: Data) -> [String : Data] { fatalError() }
     public var domain: String { get { fatalError() } }
     public class var errorCode: String { fatalError() }
@@ -13333,7 +13333,7 @@ public extension NetService.Options {
 }
 
 public extension NetServiceBrowser {
-    // UNPARSED var: unowned(unsafe) var delegate: (any NetServiceBrowserDelegate)? { get set }
+    public var delegate: (any NetServiceBrowserDelegate)? { get { fatalError() } set { fatalError() } }
     public var includesPeerToPeer: Bool { get { fatalError() } set { fatalError() } }
     public func remove(from aRunLoop: RunLoop, forMode mode: RunLoop.Mode) { fatalError() }
     public func schedule(in aRunLoop: RunLoop, forMode mode: RunLoop.Mode) { fatalError() }
@@ -13623,7 +13623,6 @@ public extension OperationQueue {
     public func schedule(after date: OperationQueue.SchedulerTimeType, tolerance: OperationQueue.SchedulerTimeType.Stride, _ action: @escaping () -> Void) { fatalError() }
     public func schedule(after date: OperationQueue.SchedulerTimeType, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) { fatalError() }
     public func schedule(options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) { fatalError() }
-    // UNPARSED var: unowned(unsafe) var underlyingQueue: dispatch_queue_t? { get set }
     public func waitUntilAllOperationsAreFinished() { fatalError() }
 }
 
@@ -14435,7 +14434,7 @@ public extension SocketPort {
 
 public extension Stream {
     public func close() { fatalError() }
-    // UNPARSED var: unowned(unsafe) var delegate: (any StreamDelegate)? { get set }
+    public var delegate: (any StreamDelegate)? { get { fatalError() } set { fatalError() } }
     public class func getBoundStreams(withBufferSize bufferSize: Int, inputStream: AutoreleasingUnsafeMutablePointer<InputStream?>?, outputStream: AutoreleasingUnsafeMutablePointer<OutputStream?>?) { fatalError() }
     public class func getStreamsTo(_ host: Host, port: Int, inputStream: AutoreleasingUnsafeMutablePointer<InputStream?>?, outputStream: AutoreleasingUnsafeMutablePointer<OutputStream?>?) { fatalError() }
     public class func getStreamsToHost(withName hostname: String, port: Int, inputStream: AutoreleasingUnsafeMutablePointer<InputStream?>?, outputStream: AutoreleasingUnsafeMutablePointer<OutputStream?>?) { fatalError() }
@@ -16152,7 +16151,7 @@ public extension XMLParser {
     public func abortParsing() { fatalError() }
     public var allowedExternalEntityURLs: Set<URL>? { get { fatalError() } set { fatalError() } }
     public var columnNumber: Int { get { fatalError() } }
-    // UNPARSED var: unowned(unsafe) var delegate: (any XMLParserDelegate)? { get set }
+    public var delegate: (any XMLParserDelegate)? { get { fatalError() } set { fatalError() } }
     public class var errorDomain: String { fatalError() }
     public var externalEntityResolvingPolicy: XMLParser.ExternalEntityResolvingPolicy { get { fatalError() } set { fatalError() } }
     public convenience init?(contentsOf url: URL) { fatalError() }

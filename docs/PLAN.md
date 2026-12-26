@@ -4011,3 +4011,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 90.4%（14,801/16,367，apple-only 1,566，ours-only 2,003，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
   ABI 基线 44,344 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8e — 修复 unowned/weak 与 Unicode 标识符成员解析（Foundation 90.6%）
+
+- `FoundationSurfaceP28.swift`：`split_mods` 去除 `unowned(unsafe)`/`unowned`/`weak` 修饰前缀；
+  `parse_var` 允许 Unicode 标识符（`Locale.Region.curaçao`/`côteDIvoire`/`réunion`/`saintBarthélemy`/
+  `sãoToméPríncipe`/`ålandIslands`、`Locale.LanguageCode.māori`/`norwegianBokmål` 等约 8 个），
+  并生成 `FileManager`/`NSCache`/`NSKeyedArchiver`/`NSKeyedUnarchiver`/`NSMetadataQuery`/`NSSpellServer`/
+  `NSUserNotificationCenter`/`NetService` 等的 `delegate` 属性（共补回 20 项）；跳过 `dispatch_queue_t` 参数成员。
+- Conformance：**Foundation 90.6%（14,821/16,367，apple-only 1,546，ours-only 2,003，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
+  ABI 基线 44,364 符号；缺失顶层类型 3；全部门禁 PASS。
