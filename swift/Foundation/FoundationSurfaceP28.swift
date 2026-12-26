@@ -18798,3 +18798,45 @@ extension FileHandle.AsyncBytes: AsyncSequence {}
 extension URL.AsyncBytes: AsyncSequence {}
 extension URLSession.AsyncBytes: AsyncSequence {}
 extension NotificationCenter.Notifications: AsyncSequence {}
+
+// IntegerFormatStyle / FloatingPointFormatStyle FormatStyle + Hashable/Codable conformance and Strategy members.
+extension IntegerFormatStyle: Foundation.FormatStyle {}
+extension IntegerFormatStyle.Currency: Foundation.FormatStyle {}
+extension IntegerFormatStyle.Percent: Foundation.FormatStyle {}
+extension IntegerFormatStyle: Hashable, Codable {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
+extension FloatingPointFormatStyle: Foundation.FormatStyle {}
+extension FloatingPointFormatStyle.Currency: Foundation.FormatStyle {}
+extension FloatingPointFormatStyle.Percent: Foundation.FormatStyle {}
+extension FloatingPointFormatStyle: Hashable, Codable {
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
+public extension IntegerFormatStyle {
+    typealias Strategy = IntegerParseStrategy<IntegerFormatStyle>
+    var parseStrategy: IntegerParseStrategy<IntegerFormatStyle> { fatalError() }
+}
+public extension IntegerFormatStyle.Currency {
+    typealias Strategy = IntegerParseStrategy<IntegerFormatStyle>
+    var parseStrategy: IntegerParseStrategy<IntegerFormatStyle> { fatalError() }
+}
+public extension IntegerFormatStyle.Percent {
+    typealias Strategy = IntegerParseStrategy<IntegerFormatStyle>
+    var parseStrategy: IntegerParseStrategy<IntegerFormatStyle> { fatalError() }
+}
+public extension FloatingPointFormatStyle {
+    typealias Strategy = FloatingPointParseStrategy<FloatingPointFormatStyle>
+    var parseStrategy: FloatingPointParseStrategy<FloatingPointFormatStyle> { fatalError() }
+}
+public extension FloatingPointFormatStyle.Currency {
+    typealias Strategy = FloatingPointParseStrategy<FloatingPointFormatStyle>
+    var parseStrategy: FloatingPointParseStrategy<FloatingPointFormatStyle> { fatalError() }
+}
+public extension FloatingPointFormatStyle.Percent {
+    typealias Strategy = FloatingPointParseStrategy<FloatingPointFormatStyle>
+    var parseStrategy: FloatingPointParseStrategy<FloatingPointFormatStyle> { fatalError() }
+}

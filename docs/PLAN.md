@@ -4286,3 +4286,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.1%（15,723/16,367，apple-only 644，ours-only 2,083，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,371 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9a — IntegerFormatStyle/FloatingPointFormatStyle FormatStyle+Hashable+Codable 一致性与 Strategy/parseStrategy（Foundation 96.2%）
+
+- `FoundationSurfaceP28.swift`：为 `IntegerFormatStyle`/`FloatingPointFormatStyle` 及其 `Currency`/`Percent`
+  子类型声明 `Foundation.FormatStyle` 一致性，为主类型补 `Hashable`/`Codable` 一致性；补回六者的
+  `Strategy`/`parseStrategy`（`IntegerParseStrategy<IntegerFormatStyle>`、
+  `FloatingPointParseStrategy<FloatingPointFormatStyle>`）与 `Hashable`/`Codable` 成员（共约 18 项）。
+- `conformance.py`：对 `IntegerParseStrategy<...>`/`FloatingPointParseStrategy<...>` 泛型参数做归一化。
+- Conformance：**Foundation 96.2%（15,741/16,367，apple-only 626，ours-only 2,151，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,491 符号；缺失顶层类型 2；全部门禁 PASS。

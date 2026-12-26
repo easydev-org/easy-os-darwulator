@@ -229219,6 +229219,61 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "parseStrategy",
+                "printedName": "parseStrategy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IntegerParseStrategy",
+                    "printedName": "Foundation.IntegerParseStrategy<Foundation.IntegerFormatStyle>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IntegerFormatStyle",
+                        "printedName": "Foundation.IntegerFormatStyle",
+                        "usr": "s:10Foundation18IntegerFormatStyleV"
+                      }
+                    ],
+                    "usr": "s:10Foundation20IntegerParseStrategyV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV13parseStrategyAA0b5ParseG0VyACGvp",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV13parseStrategyAA0b5ParseG0VyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IntegerParseStrategy",
+                        "printedName": "Foundation.IntegerParseStrategy<Foundation.IntegerFormatStyle>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "IntegerFormatStyle",
+                            "printedName": "Foundation.IntegerFormatStyle",
+                            "usr": "s:10Foundation18IntegerFormatStyleV"
+                          }
+                        ],
+                        "usr": "s:10Foundation20IntegerParseStrategyV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV13parseStrategyAA0b5ParseG0VyACGvg",
+                    "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV13parseStrategyAA0b5ParseG0VyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -229230,6 +229285,41 @@
             ],
             "isFromExtension": true,
             "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "FormatStyle",
+                "printedName": "FormatStyle",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatInput",
+                    "printedName": "FormatInput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int64",
+                        "printedName": "Swift.Int64",
+                        "usr": "s:s5Int64V"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatOutput",
+                    "printedName": "FormatOutput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:10Foundation11FormatStyleP",
+                "mangledName": "$s10Foundation11FormatStyleP"
+              },
               {
                 "kind": "Conformance",
                 "name": "Copyable",
@@ -230188,6 +230278,61 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "parseStrategy",
+                "printedName": "parseStrategy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IntegerParseStrategy",
+                    "printedName": "Foundation.IntegerParseStrategy<Foundation.IntegerFormatStyle>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IntegerFormatStyle",
+                        "printedName": "Foundation.IntegerFormatStyle",
+                        "usr": "s:10Foundation18IntegerFormatStyleV"
+                      }
+                    ],
+                    "usr": "s:10Foundation20IntegerParseStrategyV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV13parseStrategyAA0b5ParseG0VyACGvp",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV13parseStrategyAA0b5ParseG0VyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IntegerParseStrategy",
+                        "printedName": "Foundation.IntegerParseStrategy<Foundation.IntegerFormatStyle>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "IntegerFormatStyle",
+                            "printedName": "Foundation.IntegerFormatStyle",
+                            "usr": "s:10Foundation18IntegerFormatStyleV"
+                          }
+                        ],
+                        "usr": "s:10Foundation20IntegerParseStrategyV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV13parseStrategyAA0b5ParseG0VyACGvg",
+                    "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV13parseStrategyAA0b5ParseG0VyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -230199,6 +230344,41 @@
             ],
             "isFromExtension": true,
             "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "FormatStyle",
+                "printedName": "FormatStyle",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatInput",
+                    "printedName": "FormatInput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int64",
+                        "printedName": "Swift.Int64",
+                        "usr": "s:s5Int64V"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatOutput",
+                    "printedName": "FormatOutput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:10Foundation11FormatStyleP",
+                "mangledName": "$s10Foundation11FormatStyleP"
+              },
               {
                 "kind": "Conformance",
                 "name": "Copyable",
@@ -230908,6 +231088,146 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV4hash4intoys6HasherVz_tF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV4hash4intoys6HasherVz_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation18IntegerFormatStyleV4fromACs7Decoder_p_tKcfc",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV4fromACs7Decoder_p_tKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "parseStrategy",
+            "printedName": "parseStrategy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerParseStrategy",
+                "printedName": "Foundation.IntegerParseStrategy<Foundation.IntegerFormatStyle>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IntegerFormatStyle",
+                    "printedName": "Foundation.IntegerFormatStyle",
+                    "usr": "s:10Foundation18IntegerFormatStyleV"
+                  }
+                ],
+                "usr": "s:10Foundation20IntegerParseStrategyV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACGvp",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACGvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IntegerParseStrategy",
+                    "printedName": "Foundation.IntegerParseStrategy<Foundation.IntegerFormatStyle>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IntegerFormatStyle",
+                        "printedName": "Foundation.IntegerFormatStyle",
+                        "usr": "s:10Foundation18IntegerFormatStyleV"
+                      }
+                    ],
+                    "usr": "s:10Foundation20IntegerParseStrategyV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACGvg",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACGvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -230939,6 +231259,62 @@
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
             "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FormatStyle",
+            "printedName": "FormatStyle",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "FormatInput",
+                "printedName": "FormatInput",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "FormatOutput",
+                "printedName": "FormatOutput",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:10Foundation11FormatStyleP",
+            "mangledName": "$s10Foundation11FormatStyleP"
           }
         ]
       },
@@ -233249,6 +233625,61 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "parseStrategy",
+                "printedName": "parseStrategy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointParseStrategy",
+                    "printedName": "Foundation.FloatingPointParseStrategy<Foundation.FloatingPointFormatStyle>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FloatingPointFormatStyle",
+                        "printedName": "Foundation.FloatingPointFormatStyle",
+                        "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                      }
+                    ],
+                    "usr": "s:10Foundation26FloatingPointParseStrategyV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV13parseStrategyAA0bc5ParseH0VyACGvp",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV13parseStrategyAA0bc5ParseH0VyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FloatingPointParseStrategy",
+                        "printedName": "Foundation.FloatingPointParseStrategy<Foundation.FloatingPointFormatStyle>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "FloatingPointFormatStyle",
+                            "printedName": "Foundation.FloatingPointFormatStyle",
+                            "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                          }
+                        ],
+                        "usr": "s:10Foundation26FloatingPointParseStrategyV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV13parseStrategyAA0bc5ParseH0VyACGvg",
+                    "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV13parseStrategyAA0bc5ParseH0VyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -233260,6 +233691,41 @@
             ],
             "isFromExtension": true,
             "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "FormatStyle",
+                "printedName": "FormatStyle",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatInput",
+                    "printedName": "FormatInput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatOutput",
+                    "printedName": "FormatOutput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:10Foundation11FormatStyleP",
+                "mangledName": "$s10Foundation11FormatStyleP"
+              },
               {
                 "kind": "Conformance",
                 "name": "Copyable",
@@ -234218,6 +234684,61 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "parseStrategy",
+                "printedName": "parseStrategy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointParseStrategy",
+                    "printedName": "Foundation.FloatingPointParseStrategy<Foundation.FloatingPointFormatStyle>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FloatingPointFormatStyle",
+                        "printedName": "Foundation.FloatingPointFormatStyle",
+                        "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                      }
+                    ],
+                    "usr": "s:10Foundation26FloatingPointParseStrategyV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV13parseStrategyAA0bc5ParseH0VyACGvp",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV13parseStrategyAA0bc5ParseH0VyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FloatingPointParseStrategy",
+                        "printedName": "Foundation.FloatingPointParseStrategy<Foundation.FloatingPointFormatStyle>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "FloatingPointFormatStyle",
+                            "printedName": "Foundation.FloatingPointFormatStyle",
+                            "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                          }
+                        ],
+                        "usr": "s:10Foundation26FloatingPointParseStrategyV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV13parseStrategyAA0bc5ParseH0VyACGvg",
+                    "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV13parseStrategyAA0bc5ParseH0VyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -234229,6 +234750,41 @@
             ],
             "isFromExtension": true,
             "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "FormatStyle",
+                "printedName": "FormatStyle",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatInput",
+                    "printedName": "FormatInput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeWitness",
+                    "name": "FormatOutput",
+                    "printedName": "FormatOutput",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:10Foundation11FormatStyleP",
+                "mangledName": "$s10Foundation11FormatStyleP"
+              },
               {
                 "kind": "Conformance",
                 "name": "Copyable",
@@ -234910,6 +235466,146 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV4hash4intoys6HasherVz_tF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV4hash4intoys6HasherVz_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV4fromACs7Decoder_p_tKcfc",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV4fromACs7Decoder_p_tKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "parseStrategy",
+            "printedName": "parseStrategy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointParseStrategy",
+                "printedName": "Foundation.FloatingPointParseStrategy<Foundation.FloatingPointFormatStyle>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointFormatStyle",
+                    "printedName": "Foundation.FloatingPointFormatStyle",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                  }
+                ],
+                "usr": "s:10Foundation26FloatingPointParseStrategyV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvp",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FloatingPointParseStrategy",
+                    "printedName": "Foundation.FloatingPointParseStrategy<Foundation.FloatingPointFormatStyle>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FloatingPointFormatStyle",
+                        "printedName": "Foundation.FloatingPointFormatStyle",
+                        "usr": "s:10Foundation24FloatingPointFormatStyleV"
+                      }
+                    ],
+                    "usr": "s:10Foundation26FloatingPointParseStrategyV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvg",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -234940,6 +235636,62 @@
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
             "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FormatStyle",
+            "printedName": "FormatStyle",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "FormatInput",
+                "printedName": "FormatInput",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "FormatOutput",
+                "printedName": "FormatOutput",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:10Foundation11FormatStyleP",
+            "mangledName": "$s10Foundation11FormatStyleP"
           }
         ]
       },

@@ -181218,6 +181218,64 @@
     "components(style:fields:)"
    ]
   },
+  "s:10Foundation11FormatStylePAAE10components5style6fieldsxAA4DateV010ComponentsbC0V0C0V_ShyAJ5FieldVGSgtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "components(style:fields:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE10components5style6fieldsxAA4DateV010ComponentsbC0V0C0V_ShyAJ5FieldVGSgtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "components(style:fields:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE10components5style6fieldsxAA4DateV010ComponentsbC0V0C0V_ShyAJ5FieldVGSgtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "components(style:fields:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE10components5style6fieldsxAA4DateV010ComponentsbC0V0C0V_ShyAJ5FieldVGSgtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "components(style:fields:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE10components5style6fieldsxAA4DateV010ComponentsbC0V0C0V_ShyAJ5FieldVGSgtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "components(style:fields:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE10components5style6fieldsxAA4DateV010ComponentsbC0V0C0V_ShyAJ5FieldVGSgtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "components(style:fields:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE10components5style6fieldsxAA4DateV010ComponentsbC0V0C0V_ShyAJ5FieldVGSgtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.method",
@@ -181275,6 +181333,64 @@
    "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
    "title": [
     "StringStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "IntegerFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "FloatingPointFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "measurement(width:usage:numberFormatStyle:)"
    ]
   },
@@ -181338,6 +181454,64 @@
     "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.method",
@@ -181395,6 +181569,64 @@
    "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
    "title": [
     "StringStyle",
+    "timeDuration"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE12timeDurationAA4DateV010ComponentsbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "timeDuration"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE12timeDurationAA4DateV010ComponentsbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "timeDuration"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE12timeDurationAA4DateV010ComponentsbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "timeDuration"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE12timeDurationAA4DateV010ComponentsbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "timeDuration"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE12timeDurationAA4DateV010ComponentsbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "timeDuration"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE12timeDurationAA4DateV010ComponentsbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeDuration: Date.ComponentsFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "timeDuration"
    ]
   },
@@ -181458,6 +181690,64 @@
     "url"
    ]
   },
+  "s:10Foundation11FormatStylePAAE3urlAA3URLVABVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var url: URL.FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "url"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE3urlAA3URLVABVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var url: URL.FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "url"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE3urlAA3URLVABVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var url: URL.FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "url"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE3urlAA3URLVABVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var url: URL.FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "url"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE3urlAA3URLVABVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var url: URL.FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "url"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE3urlAA3URLVABVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var url: URL.FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "url"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE3urlAA3URLVABVvpZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.property",
@@ -181515,6 +181805,64 @@
    "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
    "title": [
     "StringStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "IntegerFormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "list(memberStyle:type:width:)"
    ]
   },
@@ -181578,6 +181926,64 @@
     "list(type:width:)"
    ]
   },
+  "s:10Foundation11FormatStylePAAE4list4type5widthxAA04ListbC0V0G4TypeOyAA06StringC0Vqd___G_AH5WidthOyALqd___GtSTRd__SS7ElementRtd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self where Base : Sequence, Base.Element == String",
+   "title": [
+    "IntegerFormatStyle",
+    "list(type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list4type5widthxAA04ListbC0V0G4TypeOyAA06StringC0Vqd___G_AH5WidthOyALqd___GtSTRd__SS7ElementRtd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self where Base : Sequence, Base.Element == String",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "list(type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list4type5widthxAA04ListbC0V0G4TypeOyAA06StringC0Vqd___G_AH5WidthOyALqd___GtSTRd__SS7ElementRtd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self where Base : Sequence, Base.Element == String",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "list(type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list4type5widthxAA04ListbC0V0G4TypeOyAA06StringC0Vqd___G_AH5WidthOyALqd___GtSTRd__SS7ElementRtd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self where Base : Sequence, Base.Element == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "list(type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list4type5widthxAA04ListbC0V0G4TypeOyAA06StringC0Vqd___G_AH5WidthOyALqd___GtSTRd__SS7ElementRtd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self where Base : Sequence, Base.Element == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "list(type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list4type5widthxAA04ListbC0V0G4TypeOyAA06StringC0Vqd___G_AH5WidthOyALqd___GtSTRd__SS7ElementRtd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self where Base : Sequence, Base.Element == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "list(type:width:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE4list4type5widthxAA04ListbC0V0G4TypeOyAA06StringC0Vqd___G_AH5WidthOyALqd___GtSTRd__SS7ElementRtd__lFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.method",
@@ -181635,6 +182041,64 @@
    "sig": "static func name(style: PersonNameComponents.FormatStyle.Style) -> Self",
    "title": [
     "StringStyle",
+    "name(style:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4name5stylexAA20PersonNameComponentsVABV0C0O_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func name(style: PersonNameComponents.FormatStyle.Style) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "name(style:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4name5stylexAA20PersonNameComponentsVABV0C0O_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func name(style: PersonNameComponents.FormatStyle.Style) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "name(style:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4name5stylexAA20PersonNameComponentsVABV0C0O_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func name(style: PersonNameComponents.FormatStyle.Style) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "name(style:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4name5stylexAA20PersonNameComponentsVABV0C0O_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func name(style: PersonNameComponents.FormatStyle.Style) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "name(style:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4name5stylexAA20PersonNameComponentsVABV0C0O_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func name(style: PersonNameComponents.FormatStyle.Style) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "name(style:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4name5stylexAA20PersonNameComponentsVABV0C0O_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func name(style: PersonNameComponents.FormatStyle.Style) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "name(style:)"
    ]
   },
@@ -181707,6 +182171,64 @@
     "number"
    ]
   },
+  "s:10Foundation11FormatStylePAAE6numberAA013FloatingPointbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var number: FloatingPointFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "number"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE6numberAA013FloatingPointbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var number: FloatingPointFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "number"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE6numberAA013FloatingPointbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var number: FloatingPointFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "number"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE6numberAA013FloatingPointbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var number: FloatingPointFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "number"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE6numberAA013FloatingPointbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var number: FloatingPointFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "number"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE6numberAA013FloatingPointbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var number: FloatingPointFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "number"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE6numberAA013FloatingPointbC0VvpZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.property",
@@ -181764,6 +182286,64 @@
    "sig": "static var iso8601: Date.ISO8601FormatStyle { get }",
    "title": [
     "StringStyle",
+    "iso8601"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7iso8601AA4DateV07ISO8601bC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var iso8601: Date.ISO8601FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "iso8601"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7iso8601AA4DateV07ISO8601bC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var iso8601: Date.ISO8601FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "iso8601"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7iso8601AA4DateV07ISO8601bC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var iso8601: Date.ISO8601FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "iso8601"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7iso8601AA4DateV07ISO8601bC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var iso8601: Date.ISO8601FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "iso8601"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7iso8601AA4DateV07ISO8601bC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var iso8601: Date.ISO8601FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "iso8601"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7iso8601AA4DateV07ISO8601bC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var iso8601: Date.ISO8601FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "iso8601"
    ]
   },
@@ -181827,6 +182407,64 @@
     "percent"
    ]
   },
+  "s:10Foundation11FormatStylePAAE7percentAA013FloatingPointbC0V7PercentVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var percent: FloatingPointFormatStyle.Percent { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "percent"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7percentAA013FloatingPointbC0V7PercentVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var percent: FloatingPointFormatStyle.Percent { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "percent"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7percentAA013FloatingPointbC0V7PercentVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var percent: FloatingPointFormatStyle.Percent { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "percent"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7percentAA013FloatingPointbC0V7PercentVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var percent: FloatingPointFormatStyle.Percent { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "percent"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7percentAA013FloatingPointbC0V7PercentVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var percent: FloatingPointFormatStyle.Percent { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "percent"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE7percentAA013FloatingPointbC0V7PercentVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var percent: FloatingPointFormatStyle.Percent { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "percent"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE7percentAA013FloatingPointbC0V7PercentVvpZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.property",
@@ -181884,6 +182522,64 @@
    "sig": "static func currency(code: String) -> Self",
    "title": [
     "StringStyle",
+    "currency(code:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "currency(code:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "currency(code:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "currency(code:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "currency(code:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "currency(code:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "currency(code:)"
    ]
   },
@@ -181947,6 +182643,64 @@
     "dateTime"
    ]
   },
+  "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var dateTime: Date.FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "dateTime"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var dateTime: Date.FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "dateTime"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var dateTime: Date.FormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "dateTime"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var dateTime: Date.FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "dateTime"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var dateTime: Date.FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "dateTime"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var dateTime: Date.FormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "dateTime"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.property",
@@ -182004,6 +182758,64 @@
    "sig": "static var interval: Date.IntervalFormatStyle { get }",
    "title": [
     "StringStyle",
+    "interval"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8intervalAA4DateV08IntervalbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var interval: Date.IntervalFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "interval"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8intervalAA4DateV08IntervalbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var interval: Date.IntervalFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "interval"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8intervalAA4DateV08IntervalbC0VvpZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var interval: Date.IntervalFormatStyle { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "interval"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8intervalAA4DateV08IntervalbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var interval: Date.IntervalFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "interval"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8intervalAA4DateV08IntervalbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var interval: Date.IntervalFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "interval"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8intervalAA4DateV08IntervalbC0VvpZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var interval: Date.IntervalFormatStyle { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "interval"
    ]
   },
@@ -182067,6 +182879,64 @@
     "relative(presentation:unitsStyle:)"
    ]
   },
+  "s:10Foundation11FormatStylePAAE8relative12presentation05unitsC0xAA4DateV08RelativebC0V12PresentationV_AJ05UnitsC0VtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "relative(presentation:unitsStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8relative12presentation05unitsC0xAA4DateV08RelativebC0V12PresentationV_AJ05UnitsC0VtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "relative(presentation:unitsStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8relative12presentation05unitsC0xAA4DateV08RelativebC0V12PresentationV_AJ05UnitsC0VtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "relative(presentation:unitsStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8relative12presentation05unitsC0xAA4DateV08RelativebC0V12PresentationV_AJ05UnitsC0VtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "relative(presentation:unitsStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8relative12presentation05unitsC0xAA4DateV08RelativebC0V12PresentationV_AJ05UnitsC0VtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "relative(presentation:unitsStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8relative12presentation05unitsC0xAA4DateV08RelativebC0V12PresentationV_AJ05UnitsC0VtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "relative(presentation:unitsStyle:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE8relative12presentation05unitsC0xAA4DateV08RelativebC0V12PresentationV_AJ05UnitsC0VtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.method",
@@ -182127,6 +182997,64 @@
     "verbatim(_:locale:timeZone:calendar:)"
    ]
   },
+  "s:10Foundation11FormatStylePAAE8verbatim_6locale8timeZone8calendarAA4DateV08VerbatimbC0VAI0B6StringV_AA6LocaleVSgAA04TimeG0VAA8CalendarVtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "verbatim(_:locale:timeZone:calendar:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8verbatim_6locale8timeZone8calendarAA4DateV08VerbatimbC0VAI0B6StringV_AA6LocaleVSgAA04TimeG0VAA8CalendarVtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "verbatim(_:locale:timeZone:calendar:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8verbatim_6locale8timeZone8calendarAA4DateV08VerbatimbC0VAI0B6StringV_AA6LocaleVSgAA04TimeG0VAA8CalendarVtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "verbatim(_:locale:timeZone:calendar:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8verbatim_6locale8timeZone8calendarAA4DateV08VerbatimbC0VAI0B6StringV_AA6LocaleVSgAA04TimeG0VAA8CalendarVtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "verbatim(_:locale:timeZone:calendar:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8verbatim_6locale8timeZone8calendarAA4DateV08VerbatimbC0VAI0B6StringV_AA6LocaleVSgAA04TimeG0VAA8CalendarVtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "verbatim(_:locale:timeZone:calendar:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8verbatim_6locale8timeZone8calendarAA4DateV08VerbatimbC0VAI0B6StringV_AA6LocaleVSgAA04TimeG0VAA8CalendarVtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "verbatim(_:locale:timeZone:calendar:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE8verbatim_6locale8timeZone8calendarAA4DateV08VerbatimbC0VAI0B6StringV_AA6LocaleVSgAA04TimeG0VAA8CalendarVtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
    "access": "public",
    "kind": "swift.type.method",
@@ -182184,6 +183112,64 @@
    "sig": "static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self",
    "title": [
     "StringStyle",
+    "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE9byteCount5style12allowedUnits13spellsOutZero018includesActualByteE0xAA0nebC0V0C0O_AJ0H0VS2btFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE9byteCount5style12allowedUnits13spellsOutZero018includesActualByteE0xAA0nebC0V0C0O_AJ0H0VS2btFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE9byteCount5style12allowedUnits13spellsOutZero018includesActualByteE0xAA0nebC0V0C0O_AJ0H0VS2btFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE9byteCount5style12allowedUnits13spellsOutZero018includesActualByteE0xAA0nebC0V0C0O_AJ0H0VS2btFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE9byteCount5style12allowedUnits13spellsOutZero018includesActualByteE0xAA0nebC0V0C0O_AJ0H0VS2btFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE9byteCount5style12allowedUnits13spellsOutZero018includesActualByteE0xAA0nebC0V0C0O_AJ0H0VS2btFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
     "byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)"
    ]
   },
@@ -225630,6 +226616,15 @@
     "Configuration"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: IntegerParseStrategy<IntegerFormatStyle> { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "parseStrategy"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV16decimalSeparator8strategyAcA06NumbercD13ConfigurationO07DecimalF15DisplayStrategyV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -225655,6 +226650,24 @@
    "title": [
     "IntegerFormatStyle",
     "groupingSeparator"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "IntegerFormatStyle",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "IntegerFormatStyle",
+    "hash(into:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV4list06memberD04type5widthACx_AA04ListcD0V0I4TypeOyxq__GAI5WidthOyxq__GtAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
@@ -225691,6 +226704,15 @@
    "title": [
     "IntegerFormatStyle",
     "scale(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "IntegerFormatStyle",
+    "encode(to:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV6formatySSs5Int64VF": {
@@ -225816,6 +226838,16 @@
     "IntegerFormatStyle",
     "Percent",
     "Configuration"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV13parseStrategyAA0b5ParseG0VyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: IntegerParseStrategy<IntegerFormatStyle> { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "parseStrategy"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF": {
@@ -225966,6 +226998,16 @@
     "IntegerFormatStyle",
     "Percent",
     "rounded(rule:increment:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV8Strategya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Strategy = IntegerParseStrategy<IntegerFormatStyle>",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "Strategy"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV8currency4codeAESS_tFZ": {
@@ -226146,6 +227188,16 @@
     "Configuration"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV13parseStrategyAA0b5ParseG0VyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: IntegerParseStrategy<IntegerFormatStyle> { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "parseStrategy"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumbercD13ConfigurationO07DecimalG15DisplayStrategyV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -226286,6 +227338,16 @@
     "rounded(rule:increment:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV8Strategya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Strategy = IntegerParseStrategy<IntegerFormatStyle>",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "Strategy"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV8currency4codeAESS_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -226344,6 +227406,15 @@
     "IntegerFormatStyle",
     "Currency",
     "precision(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8Strategya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Strategy = IntegerParseStrategy<IntegerFormatStyle>",
+   "title": [
+    "IntegerFormatStyle",
+    "Strategy"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8currency4codeACSS_tFZ": {
@@ -250008,6 +251079,15 @@
     "min"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: FloatingPointParseStrategy<FloatingPointFormatStyle> { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "parseStrategy"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV15localizedDouble6localeAcA6LocaleV_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -250062,6 +251142,24 @@
     "minFractionDigits"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "FloatingPointFormatStyle",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "FloatingPointFormatStyle",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV4list06memberE04type5widthACx_AA04ListdE0V0J4TypeOyxq__GAI5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -250096,6 +251194,15 @@
    "title": [
     "FloatingPointFormatStyle",
     "scale(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "FloatingPointFormatStyle",
+    "encode(to:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV6formatySSSdF": {
@@ -250211,6 +251318,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "Configuration"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV13parseStrategyAA0bc5ParseH0VyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: FloatingPointParseStrategy<FloatingPointFormatStyle> { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "parseStrategy"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF": {
@@ -250371,6 +251488,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "rounded(rule:increment:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV8Strategya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Strategy = FloatingPointParseStrategy<FloatingPointFormatStyle>",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "Strategy"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV8currency4codeAESS_tFZ": {
@@ -250541,6 +251668,16 @@
     "Configuration"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV13parseStrategyAA0bc5ParseH0VyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: FloatingPointParseStrategy<FloatingPointFormatStyle> { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "parseStrategy"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV16decimalSeparator8strategyAeA06NumberdE13ConfigurationO07DecimalH15DisplayStrategyV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -250681,6 +251818,16 @@
     "rounded(rule:increment:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8Strategya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Strategy = FloatingPointParseStrategy<FloatingPointFormatStyle>",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "Strategy"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8currency4codeAESS_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -250739,6 +251886,15 @@
     "FloatingPointFormatStyle",
     "Currency",
     "precision(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8Strategya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Strategy = FloatingPointParseStrategy<FloatingPointFormatStyle>",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Strategy"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8currency4codeACSS_tFZ": {

@@ -415,6 +415,7 @@ def main():
                         x = re.sub(r"-> (FloatingPointFormatStyle|IntegerFormatStyle)<[^>]*>", r"-> \1", x)
                         x = re.sub(r"output: Value\b", lambda mo: "output: " + ("Double" if root == "FloatingPointFormatStyle" else "Int64"), x)
                         x = re.sub(r"\b(FloatingPointFormatStyle|IntegerFormatStyle)<[^>]*>", r"\1", x)
+                        x = re.sub(r"(IntegerParseStrategy|FloatingPointParseStrategy)<(IntegerFormatStyle|FloatingPointFormatStyle)(?:\.[A-Za-z]+)?>", r"\1<\2>", x)
                         x = re.sub(r"MeasurementFormatUnitUsage<[^>]*>", "MeasurementFormatUnitUsage<T>", x)
                         x = x.replace("typealias FormatInput = Int64", "typealias FormatInput = Value").replace("typealias RegexOutput = Int64", "typealias RegexOutput = Value")
                         x = x.replace("typealias FormatInput = Double", "typealias FormatInput = Value").replace("typealias RegexOutput = Double", "typealias RegexOutput = Value")
