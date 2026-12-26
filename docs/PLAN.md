@@ -4252,3 +4252,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 95.2%（15,580/16,367，apple-only 787，ours-only 2,049，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.0%；host 82/82；
   ABI 基线 45,175 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.8y — PredicateExpressions init/description/encode/==/hash 成员（Foundation 95.9%）
+
+- `FoundationSurfaceP28.swift`：放开 `PredicateExpressions.*` 结构的 `init(...)`、`description`、`encode(to:)`、
+  `==`/`hash(into:)`（保留泛型 `where` 约束，`init` 参数使用保留的泛型参数；`CollectionRangeSubscript`
+  的 `range:` 参数仍跳过以避开 `Range` 冲突），共补回约 124 个成员；`PredicateExpressions.*` 现覆盖
+  `Arithmetic`/`Comparison`/`ClosedRange`/`Conditional`/`Filter`/`SequenceAllSatisfy`/`SequenceContainsWhere`/
+  `DictionaryKeySubscript`/`NilCoalesce`/`UnaryMinus`/`ForcedUnwrap` 等类型的构造与编码/哈希成员。
+- Conformance：**Foundation 95.9%（15,704/16,367，apple-only 663，ours-only 2,049，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,299 符号；缺失顶层类型 2；全部门禁 PASS。

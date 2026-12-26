@@ -237073,6 +237073,26 @@
     "CollectionContainsCollection"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V4base5otherAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(base: Base, other: Other)",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "init(base:other:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V4basexvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237113,6 +237133,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237140,6 +237170,16 @@
     "PredicateExpressions",
     "PredicateRegex",
     "RegexOutput"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B5RegexV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO0B5RegexV20stringRepresentationSSvp": {
@@ -237172,6 +237212,26 @@
     "regex"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO0B5RegexV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B5RegexVyAESg17_StringProcessing0D9Component_pcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(_ component: any RegexComponent)",
+   "title": [
+    "PredicateExpressions",
+    "PredicateRegex",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO0B8EvaluateV": {
    "access": "public",
    "kind": "swift.struct",
@@ -237179,6 +237239,16 @@
    "title": [
     "PredicateExpressions",
     "PredicateEvaluate"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO0B8EvaluateV4fromAEy_xq_q_Qp_QPGs7Decoder_p_tKcfc": {
@@ -237201,6 +237271,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO0B8EvaluateV9predicatexvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237220,6 +237300,16 @@
     "Arithmetic"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10ArithmeticV2opAC0D8OperatorOvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237228,6 +237318,16 @@
     "PredicateExpressions",
     "Arithmetic",
     "op"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV3lhs3rhs2opAEy_xq_Gx_q_AC0D8OperatorOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS, op: PredicateExpressions.ArithmeticOperator)",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "init(lhs:rhs:op:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO10ArithmeticV3lhsxvp": {
@@ -237270,6 +237370,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10ArithmeticV8evaluatey6OutputQzAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237289,6 +237399,16 @@
     "Comparison"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10ComparisonV2opAC0D8OperatorOvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237297,6 +237417,16 @@
     "PredicateExpressions",
     "Comparison",
     "op"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV3lhs3rhs2opAEy_xq_Gx_q_AC0D8OperatorOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS, op: PredicateExpressions.ComparisonOperator)",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "init(lhs:rhs:op:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO10ComparisonV3lhsxvp": {
@@ -237339,6 +237469,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10ComparisonV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237378,6 +237518,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10NilLiteralV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "NilLiteral",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10NilLiteralV8evaluateyxSgAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237395,6 +237545,16 @@
    "title": [
     "PredicateExpressions",
     "UnaryMinus"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO10UnaryMinusV4fromAEy_xGs7Decoder_p_tKcfc": {
@@ -237417,6 +237577,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10UnaryMinusV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237435,6 +237605,16 @@
     "PredicateExpressions",
     "UnaryMinus",
     "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusVyAEy_xGxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ wrapped: Wrapped)",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus",
+    "init(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO10VariableIDV": {
@@ -237476,6 +237656,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10VariableIDV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "VariableID",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ClosedRangeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -237483,6 +237673,16 @@
    "title": [
     "PredicateExpressions",
     "ClosedRange"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO11ClosedRangeV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
@@ -237493,6 +237693,16 @@
     "PredicateExpressions",
     "ClosedRange",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV5lower5upperAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lower: LHS, upper: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "init(lower:upper:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO11ClosedRangeV5lowerxvp": {
@@ -237525,6 +237735,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ClosedRangeV8evaluateySNy6OutputQzGAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237554,6 +237774,16 @@
     "trueBranch"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ConditionalV11falseBranchq0_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -237572,6 +237802,16 @@
     "PredicateExpressions",
     "Conditional",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV4test10trueBranch05falseG0AEy_xq_q0_Gx_q_q0_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(test: Test, trueBranch: If, falseBranch: Else)",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "init(test:trueBranch:falseBranch:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO11ConditionalV4testxvp": {
@@ -237594,6 +237834,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ConditionalV8evaluatey6OutputQy_AA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237611,6 +237861,26 @@
    "title": [
     "PredicateExpressions",
     "Conjunction"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO11ConjunctionV3lhsxvp": {
@@ -237653,6 +237923,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ConjunctionV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237670,6 +237950,26 @@
    "title": [
     "PredicateExpressions",
     "Disjunction"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO11DisjunctionV3lhsxvp": {
@@ -237712,6 +238012,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11DisjunctionV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237729,6 +238039,26 @@
    "title": [
     "PredicateExpressions",
     "IntDivision"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO11IntDivisionV3lhsxvp": {
@@ -237771,6 +238101,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11IntDivisionV8evaluatey6OutputQzAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237788,6 +238128,26 @@
    "title": [
     "PredicateExpressions",
     "NilCoalesce"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO11NilCoalesceV3lhsxvp": {
@@ -237830,6 +238190,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11NilCoalesceV8evaluatey6OutputQy_AA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237867,6 +238237,16 @@
     "ForcedUnwrap"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -237897,6 +238277,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV8evaluateyq_AA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237907,6 +238297,16 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapVyAEy_xq_Gxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ inner: Inner)",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO12IntRemainderV": {
    "access": "public",
    "kind": "swift.struct",
@@ -237914,6 +238314,26 @@
    "title": [
     "PredicateExpressions",
     "IntRemainder"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO12IntRemainderV3lhsxvp": {
@@ -237956,6 +238376,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO12IntRemainderV8evaluatey6OutputQzAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -237982,6 +238412,26 @@
    "title": [
     "PredicateExpressions",
     "FloatDivision"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO13FloatDivisionV3lhsxvp": {
@@ -238022,6 +238472,16 @@
     "PredicateExpressions",
     "FloatDivision",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO13FloatDivisionV8evaluatey6OutputQzAA0B8BindingsVKF": {
@@ -238088,6 +238548,16 @@
     "ConditionalCast"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15ConditionalCastV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -238118,6 +238588,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15ConditionalCastV8evaluateyq_SgAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -238128,6 +238608,16 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastVyAEy_xq_Gxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ input: Input)",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238135,6 +238625,16 @@
    "title": [
     "PredicateExpressions",
     "OptionalFlatMap"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV4fromAEy_xq_q0_q1_Gs7Decoder_p_tKcfc": {
@@ -238155,6 +238655,16 @@
     "PredicateExpressions",
     "OptionalFlatMap",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV7wrappedxvp": {
@@ -238206,6 +238716,16 @@
     "SequenceMaximum"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15SequenceMaximumV4fromAEy_xGs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -238224,6 +238744,26 @@
     "PredicateExpressions",
     "SequenceMaximum",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV8elementsAEy_xGx_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(elements: Elements)",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum",
+    "init(elements:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO15SequenceMaximumV8elementsxvp": {
@@ -238255,6 +238795,16 @@
     "SequenceMinimum"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15SequenceMinimumV4fromAEy_xGs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -238273,6 +238823,26 @@
     "PredicateExpressions",
     "SequenceMinimum",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV8elementsAEy_xGx_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(elements: Elements)",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum",
+    "init(elements:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO15SequenceMinimumV8elementsxvp": {
@@ -238331,6 +238901,16 @@
     "SequenceContains"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO16SequenceContainsV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -238351,6 +238931,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO16SequenceContainsV7elementq_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -238369,6 +238959,16 @@
     "PredicateExpressions",
     "SequenceContains",
     "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV8sequence7elementAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(sequence: LHS, element: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "init(sequence:element:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO16SequenceContainsV8sequencexvp": {
@@ -238589,6 +239189,16 @@
     "expression"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV4fromAEy_xq_q_Qp_QPq0_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -238597,6 +239207,16 @@
     "PredicateExpressions",
     "ExpressionEvaluate",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV8evaluateyq0_AA0B8BindingsVKF": {
@@ -238616,6 +239236,16 @@
    "title": [
     "PredicateExpressions",
     "SequenceAllSatisfy"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
@@ -238646,6 +239276,16 @@
     "PredicateExpressions",
     "SequenceAllSatisfy",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV7Elementa": {
@@ -238688,6 +239328,16 @@
     "variable"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV_7builderAEy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ sequence: LHS, builder: (PredicateExpressions.Variable<PredicateExpressions.SequenceAllSatisfy<LHS, RHS>.Element>) -> RHS)",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "init(_:builder:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238695,6 +239345,16 @@
    "title": [
     "PredicateExpressions",
     "SequenceStartsWith"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV4base6prefixAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(base: Base, prefix: Prefix)",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith",
+    "init(base:prefix:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV4basexvp": {
@@ -238725,6 +239385,16 @@
     "PredicateExpressions",
     "SequenceStartsWith",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV6prefixq_vp": {
@@ -238765,6 +239435,16 @@
     "StringContainsRegex"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO19StringContainsRegexV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringContainsRegex",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO19StringContainsRegexV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -238795,6 +239475,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO19StringContainsRegexV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringContainsRegex",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO19StringContainsRegexV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -238812,6 +239502,16 @@
    "title": [
     "PredicateExpressions",
     "SequenceContainsWhere"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
@@ -238842,6 +239542,16 @@
     "PredicateExpressions",
     "SequenceContainsWhere",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV7Elementa": {
@@ -238884,6 +239594,16 @@
     "variable"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV_7builderAEy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ sequence: LHS, builder: (PredicateExpressions.Variable<PredicateExpressions.SequenceContainsWhere<LHS, RHS>.Element>) -> RHS)",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "init(_:builder:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238891,6 +239611,16 @@
    "title": [
     "PredicateExpressions",
     "DictionaryKeySubscript"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV3keyq_vp": {
@@ -238923,6 +239653,26 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV7wrapped3keyAEy_xq_q0_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrapped: Wrapped, key: Key)",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "init(wrapped:key:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238942,6 +239692,16 @@
     "StringLocalizedCompare"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -238950,6 +239710,16 @@
     "PredicateExpressions",
     "StringLocalizedCompare",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV4root5otherAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(root: Root, other: Other)",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "init(root:other:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV4rootxvp": {
@@ -238982,6 +239752,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV8evaluateyAA16ComparisonResultOAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239010,6 +239790,16 @@
     "RangeExpressionContains"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -239020,6 +239810,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV5range7elementAEy_xq_GSX_p_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(range: any RangeExpression, element: Element)",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "init(range:element:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV5rangeSX_pvp": {
    "access": "public",
    "kind": "swift.property",
@@ -239028,6 +239828,16 @@
     "PredicateExpressions",
     "RangeExpressionContains",
     "range"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV7elementq_vp": {
@@ -239047,6 +239857,16 @@
    "title": [
     "PredicateExpressions",
     "CollectionIndexSubscript"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
@@ -239079,6 +239899,26 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV7wrapped5indexAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrapped: Wrapped, index: Index)",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "init(wrapped:index:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -239108,6 +239948,16 @@
     "CollectionRangeSubscript"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -239116,6 +239966,16 @@
     "PredicateExpressions",
     "CollectionRangeSubscript",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV7wrappedxvp": {
@@ -239137,6 +239997,16 @@
     "StringCaseInsensitiveCompare"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -239145,6 +240015,16 @@
     "PredicateExpressions",
     "StringCaseInsensitiveCompare",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV4root5otherAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(root: Root, other: Other)",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "init(root:other:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV4rootxvp": {
@@ -239177,6 +240057,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV8evaluateyAA16ComparisonResultOAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239205,6 +240095,16 @@
     "StringLocalizedStandardContains"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -239213,6 +240113,16 @@
     "PredicateExpressions",
     "StringLocalizedStandardContains",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV4root5otherAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(root: Root, other: Other)",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "init(root:other:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV4rootxvp": {
@@ -239245,6 +240155,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239271,6 +240191,16 @@
    "title": [
     "PredicateExpressions",
     "DictionaryKeyDefaultValueSubscript"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV3keyq_vp": {
@@ -239303,6 +240233,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV7defaultq0_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -239311,6 +240251,16 @@
     "PredicateExpressions",
     "DictionaryKeyDefaultValueSubscript",
     "default"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV7wrapped3key7defaultAEy_xq_q0_Gx_q_q0_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrapped: Wrapped, key: Key, default: Default)",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "init(wrapped:key:default:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV7wrappedxvp": {
@@ -239340,6 +240290,26 @@
    "title": [
     "PredicateExpressions",
     "Equal"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5EqualV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5EqualV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO5EqualV3lhsxvp": {
@@ -239382,6 +240352,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5EqualV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO5EqualV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239401,6 +240381,16 @@
     "Range"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5RangeV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO5RangeV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -239409,6 +240399,16 @@
     "PredicateExpressions",
     "Range",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5RangeV5lower5upperAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lower: LHS, upper: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "init(lower:upper:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO5RangeV5lowerxvp": {
@@ -239441,6 +240441,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5RangeV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO5RangeV8evaluateySny6OutputQzGAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239458,6 +240468,16 @@
    "title": [
     "PredicateExpressions",
     "Value"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5ValueV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Value",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO5ValueV4fromAEy_xGs7Decoder_p_tKcfc": {
@@ -239480,6 +240500,16 @@
     "value"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5ValueV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Value",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO5ValueV8evaluateyxAA0B8BindingsVF": {
    "access": "public",
    "kind": "swift.method",
@@ -239490,6 +240520,16 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5ValueVyAEy_xGxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ value: Output)",
+   "title": [
+    "PredicateExpressions",
+    "Value",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO6FilterV": {
    "access": "public",
    "kind": "swift.struct",
@@ -239497,6 +240537,16 @@
    "title": [
     "PredicateExpressions",
     "Filter"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO6FilterV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
@@ -239517,6 +240567,16 @@
     "PredicateExpressions",
     "Filter",
     "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO6FilterV6filterq_vp": {
@@ -239567,6 +240627,16 @@
     "PredicateExpressions",
     "Filter",
     "variable"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterVyAEy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ sequence: LHS, _ builder: (PredicateExpressions.Variable<PredicateExpressions.Filter<LHS, RHS>.Element>) -> RHS)",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "init(_:_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO7KeyPathV": {
@@ -239642,6 +240712,16 @@
     "bidirectionalCollectionLast"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "description"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO7KeyPathV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -239662,6 +240742,16 @@
     "kind"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV4root03keyE0AEy_xq_Gx_s8Sendable_sADCy6OutputQzq_GXctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(root: Root, keyPath: any KeyPath<Root.Output, Output> & Sendable)",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "init(root:keyPath:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO7KeyPathV4rootxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -239670,6 +240760,16 @@
     "PredicateExpressions",
     "KeyPath",
     "root"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "encode(to:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO7KeyPathV8evaluateyq_AA0B8BindingsVKF": {
@@ -239689,6 +240789,16 @@
    "title": [
     "PredicateExpressions",
     "Negation"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NegationV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Negation",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO8NegationV4fromAEy_xGs7Decoder_p_tKcfc": {
@@ -239711,6 +240821,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8NegationV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Negation",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8NegationV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -239731,6 +240851,16 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8NegationVyAEy_xGxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ wrapped: Wrapped)",
+   "title": [
+    "PredicateExpressions",
+    "Negation",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8NotEqualV": {
    "access": "public",
    "kind": "swift.struct",
@@ -239738,6 +240868,26 @@
    "title": [
     "PredicateExpressions",
     "NotEqual"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "description"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV3lhs3rhsAEy_xq_Gx_q_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lhs: LHS, rhs: RHS)",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "init(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO8NotEqualV3lhsxvp": {
@@ -239780,6 +240930,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8NotEqualV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239797,6 +240957,16 @@
    "title": [
     "PredicateExpressions",
     "Variable"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8VariableV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "Variable",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO8VariableV3keyAC0D2IDVvp": {
@@ -239819,6 +240989,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8VariableV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "Variable",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8VariableV8evaluateyxAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239836,6 +241016,16 @@
    "title": [
     "PredicateExpressions",
     "ForceCast"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9ForceCastV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO9ForceCastV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
@@ -239868,6 +241058,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO9ForceCastV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO9ForceCastV8evaluateyq_AA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239878,6 +241078,16 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO9ForceCastVyAEy_xq_Gxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ input: Input)",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO9TypeCheckV": {
    "access": "public",
    "kind": "swift.struct",
@@ -239885,6 +241095,16 @@
    "title": [
     "PredicateExpressions",
     "TypeCheck"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9TypeCheckV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck",
+    "description"
    ]
   },
   "s:10Foundation20PredicateExpressionsO9TypeCheckV4fromAEy_xq_Gs7Decoder_p_tKcfc": {
@@ -239917,6 +241137,16 @@
     "Output"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO9TypeCheckV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO9TypeCheckV8evaluateySbAA0B8BindingsVKF": {
    "access": "public",
    "kind": "swift.method",
@@ -239925,6 +241155,16 @@
     "PredicateExpressions",
     "TypeCheck",
     "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9TypeCheckVyAEy_xq_Gxcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ input: Input)",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck",
+    "init(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO9build_maxyAC15SequenceMaximumVy_xGxAA0B10ExpressionRzST6OutputRpzSLAI_7ElementRPzlFZ": {

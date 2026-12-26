@@ -15447,255 +15447,427 @@ public extension PredicateExpressions {
 }
 
 public extension PredicateExpressions.Arithmetic {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.Arithmetic<LHS, RHS>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS, op: PredicateExpressions.ArithmeticOperator) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var op: PredicateExpressions.ArithmeticOperator { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.ClosedRange {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> ClosedRange<LHS.Output> { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lower: LHS, upper: RHS) { fatalError() }
     public var lower: LHS { fatalError() }
     public var upper: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.CollectionContainsCollection {
     public var base: Base { fatalError() }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(base: Base, other: Other) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var other: Other { fatalError() }
 }
 
 public extension PredicateExpressions.CollectionIndexSubscript {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.CollectionIndexSubscript<Wrapped, Index>.Output { fatalError() }
     public var index: Index { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(wrapped: Wrapped, index: Index) { fatalError() }
     public var wrapped: Wrapped { fatalError() }
 }
 
 public extension PredicateExpressions.CollectionRangeSubscript {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var wrapped: Wrapped { fatalError() }
 }
 
 public extension PredicateExpressions.Comparison {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS, op: PredicateExpressions.ComparisonOperator) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var op: PredicateExpressions.ComparisonOperator { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.Conditional {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> If.Output { fatalError() }
     public var falseBranch: Else { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(test: Test, trueBranch: If, falseBranch: Else) { fatalError() }
     public var test: Test { fatalError() }
     public var trueBranch: If { fatalError() }
 }
 
 public extension PredicateExpressions.ConditionalCast {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.ConditionalCast<Input, Desired>.Output { fatalError() }
+    public init(_ input: Input) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var input: Input { fatalError() }
 }
 
 public extension PredicateExpressions.Conjunction {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.DictionaryKeyDefaultValueSubscript {
     public var `default`: Default { fatalError() }
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(wrapped: Wrapped, key: Key, default: Default) { fatalError() }
     public var key: Key { fatalError() }
     public var wrapped: Wrapped { fatalError() }
 }
 
 public extension PredicateExpressions.DictionaryKeySubscript {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(wrapped: Wrapped, key: Key) { fatalError() }
     public var key: Key { fatalError() }
     public var wrapped: Wrapped { fatalError() }
 }
 
 public extension PredicateExpressions.Disjunction {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.Equal {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.ExpressionEvaluate {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
     public var expression: Transformation { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
 }
 
 public extension PredicateExpressions.Filter {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.Filter<LHS, RHS>.Output { fatalError() }
     public var filter: RHS { fatalError() }
+    public init(_ sequence: LHS, _ builder: (PredicateExpressions.Variable<PredicateExpressions.Filter<LHS, RHS>.Element>) -> RHS) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var sequence: LHS { fatalError() }
     public var variable: PredicateExpressions.Variable<PredicateExpressions.Filter<LHS, RHS>.Element> { fatalError() }
 }
 
 public extension PredicateExpressions.FloatDivision {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.FloatDivision<LHS, RHS>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.ForceCast {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.ForceCast<Input, Desired>.Output { fatalError() }
+    public init(_ input: Input) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var input: Input { fatalError() }
 }
 
 public extension PredicateExpressions.ForcedUnwrap {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Wrapped { fatalError() }
+    public init(_ inner: Inner) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var inner: Inner { fatalError() }
 }
 
 public extension PredicateExpressions.IntDivision {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.IntDivision<LHS, RHS>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.IntRemainder {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.IntRemainder<LHS, RHS>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.KeyPath {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(root: Root, keyPath: any KeyPath<Root.Output, Output> & Sendable) { fatalError() }
     public var keyPath: any KeyPath<Root.Output, Output> & Sendable { fatalError() }
     public var kind: PredicateExpressions.KeyPath<Root, Output>.CommonKeyPathKind? { get { fatalError() } }
     public var root: Root { fatalError() }
 }
 
 public extension PredicateExpressions.Negation {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(_ wrapped: Wrapped) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var wrapped: Wrapped { fatalError() }
 }
 
 public extension PredicateExpressions.NilCoalesce {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.NilCoalesce<LHS, RHS>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.NilLiteral {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.NilLiteral<Wrapped>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
 }
 
 public extension PredicateExpressions.NotEqual {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lhs: LHS, rhs: RHS) { fatalError() }
     public var lhs: LHS { fatalError() }
     public var rhs: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.OptionalFlatMap {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.OptionalFlatMap<LHS, Wrapped, RHS, Result>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var transform: RHS { fatalError() }
     public var variable: PredicateExpressions.Variable<Wrapped> { fatalError() }
     public var wrapped: LHS { fatalError() }
 }
 
 public extension PredicateExpressions.PredicateEvaluate {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var predicate: Condition { fatalError() }
 }
 
 public extension PredicateExpressions.PredicateRegex {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init?(_ component: RegexComponent) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var regex: Regex<AnyRegexOutput> { get { fatalError() } }
     public var stringRepresentation: String { fatalError() }
 }
 
 public extension PredicateExpressions.Range {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Range<LHS.Output> { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(lower: LHS, upper: RHS) { fatalError() }
     public var lower: LHS { fatalError() }
     public var upper: RHS { fatalError() }
 }
 
 public extension PredicateExpressions.RangeExpressionContains {
+    public var description: String { get { fatalError() } }
     public var element: Element { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(range: RangeExpression, element: Element) { fatalError() }
     public var range: RangeExpression { fatalError() }
 }
 
 public extension PredicateExpressions.SequenceAllSatisfy {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceAllSatisfy<LHS, RHS>.Output { fatalError() }
+    public init(_ sequence: LHS, builder: (PredicateExpressions.Variable<PredicateExpressions.SequenceAllSatisfy<LHS, RHS>.Element>) -> RHS) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var sequence: LHS { fatalError() }
     public var test: RHS { fatalError() }
     public var variable: PredicateExpressions.Variable<PredicateExpressions.SequenceAllSatisfy<LHS, RHS>.Element> { fatalError() }
 }
 
 public extension PredicateExpressions.SequenceContains {
+    public var description: String { get { fatalError() } }
     public var element: RHS { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(sequence: LHS, element: RHS) { fatalError() }
     public var sequence: LHS { fatalError() }
 }
 
 public extension PredicateExpressions.SequenceContainsWhere {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceContainsWhere<LHS, RHS>.Output { fatalError() }
+    public init(_ sequence: LHS, builder: (PredicateExpressions.Variable<PredicateExpressions.SequenceContainsWhere<LHS, RHS>.Element>) -> RHS) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var sequence: LHS { fatalError() }
     public var test: RHS { fatalError() }
     public var variable: PredicateExpressions.Variable<PredicateExpressions.SequenceContainsWhere<LHS, RHS>.Element> { fatalError() }
 }
 
 public extension PredicateExpressions.SequenceMaximum {
+    public var description: String { get { fatalError() } }
     public var elements: Elements { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceMaximum<Elements>.Output { fatalError() }
+    public init(elements: Elements) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
 }
 
 public extension PredicateExpressions.SequenceMinimum {
+    public var description: String { get { fatalError() } }
     public var elements: Elements { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceMinimum<Elements>.Output { fatalError() }
+    public init(elements: Elements) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
 }
 
 public extension PredicateExpressions.SequenceStartsWith {
     public var base: Base { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(base: Base, prefix: Prefix) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var prefix: Prefix { fatalError() }
 }
 
 public extension PredicateExpressions.StringCaseInsensitiveCompare {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.StringCaseInsensitiveCompare<Root, Other>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(root: Root, other: Other) { fatalError() }
     public var other: Other { fatalError() }
     public var root: Root { fatalError() }
 }
 
 public extension PredicateExpressions.StringContainsRegex {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Bool { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var regex: Regex { fatalError() }
 }
 
 public extension PredicateExpressions.StringLocalizedCompare {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.StringLocalizedCompare<Root, Other>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(root: Root, other: Other) { fatalError() }
     public var other: Other { fatalError() }
     public var root: Root { fatalError() }
 }
 
 public extension PredicateExpressions.StringLocalizedStandardContains {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.StringLocalizedStandardContains<Root, Other>.Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+    public init(root: Root, other: Other) { fatalError() }
     public var other: Other { fatalError() }
     public var root: Root { fatalError() }
 }
 
 public extension PredicateExpressions.TypeCheck {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.TypeCheck<Input, Desired>.Output { fatalError() }
+    public init(_ input: Input) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var input: Input { fatalError() }
 }
 
 public extension PredicateExpressions.UnaryMinus {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.UnaryMinus<Wrapped>.Output { fatalError() }
+    public init(_ wrapped: Wrapped) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var wrapped: Wrapped { fatalError() }
 }
 
 public extension PredicateExpressions.Value {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) -> Output { fatalError() }
+    public init(_ value: Output) { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var value: Output { fatalError() }
 }
 
 public extension PredicateExpressions.Variable {
+    public var description: String { get { fatalError() } }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
     public func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
     public var key: PredicateExpressions.VariableID { fatalError() }
+}
+
+public extension PredicateExpressions.VariableID {
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
 }
 
 public extension PresentationIntent {
