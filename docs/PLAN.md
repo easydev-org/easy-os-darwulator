@@ -4022,3 +4022,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 90.6%（14,821/16,367，apple-only 1,546，ours-only 2,003，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
   ABI 基线 44,364 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8f — NSFormatter.Context.unknown + NSURLRequest 成员（Foundation 90.6%）
+
+- `FoundationSurfaceP28.swift`：`NSFormatter.Context` 增加 `unknown` 枚举值；为既有 `NSURLRequest`
+  补回 `allowsCellularAccess`/`cachePolicy`/`httpShouldHandleCookies`/`mainDocumentURL` 等 Apple 表面成员
+  （`NSMutableURLRequest` 仍无法在 extension 中覆盖 `@objc` 继承属性，保持跳过）。
+- 说明：实验性地为 Swift struct/enum 打开 stdlib 合成的 `==`/`Hashable`/`Codable`/`description`
+  扩展会覆盖编译器合成 witness 并导致 `foundation/values`、`foundation/extra`、`foundation/p27i` 运行时
+  `SIGILL`（132），已回退；该策略不可行。
+- Conformance：**Foundation 90.6%（14,823/16,367，apple-only 1,544，ours-only 2,004，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
+  ABI 基线 44,366 符号；缺失顶层类型 3；全部门禁 PASS。

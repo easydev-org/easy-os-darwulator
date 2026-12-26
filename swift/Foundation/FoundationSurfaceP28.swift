@@ -75,7 +75,7 @@ public typealias pid_t = Int32
 public typealias au_asid_t = Int32
 extension URLError: Error {}
 extension URLProtectionSpace: Hashable { public static func == (lhs: URLProtectionSpace, rhs: URLProtectionSpace) -> Bool { lhs === rhs }; public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) } }
-public extension NSFormatter { enum Context: Int, Hashable { case beginningOfSentence, dynamic, listItem, middleOfSentence, standalone }; enum UnitStyle: Int, Hashable { case `default`, short, medium, long, full } }
+public extension NSFormatter { enum Context: Int, Hashable { case beginningOfSentence, dynamic, listItem, middleOfSentence, standalone, unknown }; enum UnitStyle: Int, Hashable { case `default`, short, medium, long, full } }
 extension NotificationCenter.Publisher: Combine.Publisher { public typealias Output = Notification; public typealias Failure = Never; public func receive<S: Subscriber>(subscriber: S) where S.Input == Notification, S.Failure == Never {} }
 extension URLSession.DataTaskPublisher: Combine.Publisher { public typealias Output = (data: Data, response: URLResponse); public typealias Failure = URLError; public func receive<S: Subscriber>(subscriber: S) where S.Input == (data: Data, response: URLResponse), S.Failure == URLError {} }
 
@@ -12185,6 +12185,10 @@ public extension NSMutableString {
     public func deleteCharacters(in range: NSRange) { fatalError() }
     public func insert(_ aString: String, at loc: Int) { fatalError() }
     public func replaceCharacters(in range: NSRange, with aString: String) { fatalError() }
+}
+
+public extension NSMutableURLRequest {
+    public func addValue(_ value: String, forHTTPHeaderField field: String) { fatalError() }
 }
 
 public extension NSNameSpecifier {
