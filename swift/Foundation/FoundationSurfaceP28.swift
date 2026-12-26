@@ -105,6 +105,15 @@ public struct AlignmentOptions: OptionSet, Equatable {
     public var isEmpty: Bool { fatalError() }
 }
 
+public struct AsyncCharacterSequence<Base> where Base : AsyncSequence, Base.Element == UInt8 {
+}
+
+public struct AsyncLineSequence<Base> where Base : AsyncSequence, Base.Element == UInt8 {
+}
+
+public struct AsyncUnicodeScalarSequence<Base> where Base : AsyncSequence, Base.Element == UInt8 {
+}
+
 public struct AttributeContainer: Hashable {
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -2064,6 +2073,54 @@ public typealias uuid_t = (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt
 public extension AffineTransform {
     public typealias ReferenceType = NSAffineTransform
 
+}
+
+public extension AsyncCharacterSequence {
+    public struct AsyncIterator {
+    }
+
+    public typealias Element = Character
+
+}
+
+public extension AsyncCharacterSequence.AsyncIterator {
+    public typealias Element = Character
+
+}
+
+public extension AsyncCharacterSequence.AsyncIterator {
+}
+
+public extension AsyncLineSequence {
+    public struct AsyncIterator {
+    }
+
+    public typealias Element = String
+
+}
+
+public extension AsyncLineSequence.AsyncIterator {
+    public typealias Element = String
+
+}
+
+public extension AsyncLineSequence.AsyncIterator {
+}
+
+public extension AsyncUnicodeScalarSequence {
+    public struct AsyncIterator {
+    }
+
+    public typealias Element = UnicodeScalar
+
+}
+
+public extension AsyncUnicodeScalarSequence.AsyncIterator {
+    public typealias Element = UnicodeScalar
+
+}
+
+public extension AsyncUnicodeScalarSequence.AsyncIterator {
 }
 
 public extension AttributeContainer {
@@ -6600,6 +6657,60 @@ public extension AlignmentOptions {
     public static var alignWidthOutward: AlignmentOptions { fatalError() }
 }
 
+public extension AsyncCharacterSequence {
+    public func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult> { fatalError() }
+    public func contains(_ search: Self.Element) async rethrows -> Bool { fatalError() }
+    public func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool { fatalError() }
+    public func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self> { fatalError() }
+    public func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element? { fatalError() }
+    public func makeAsyncIterator() -> AsyncCharacterSequence<Base>.AsyncIterator { fatalError() }
+    public func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed> { fatalError() }
+    public func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self> { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result { fatalError() }
+}
+
+public extension AsyncCharacterSequence.AsyncIterator {
+    public mutating func next() async rethrows -> Character? { fatalError() }
+}
+
+public extension AsyncLineSequence {
+    public func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult> { fatalError() }
+    public func contains(_ search: Self.Element) async rethrows -> Bool { fatalError() }
+    public func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool { fatalError() }
+    public func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self> { fatalError() }
+    public func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element? { fatalError() }
+    public func makeAsyncIterator() -> AsyncLineSequence<Base>.AsyncIterator { fatalError() }
+    public func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed> { fatalError() }
+    public func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self> { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result { fatalError() }
+}
+
+public extension AsyncLineSequence.AsyncIterator {
+    public mutating func next() async rethrows -> String? { fatalError() }
+}
+
+public extension AsyncUnicodeScalarSequence {
+    public func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult> { fatalError() }
+    public func contains(_ search: Self.Element) async rethrows -> Bool { fatalError() }
+    public func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool { fatalError() }
+    public func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self> { fatalError() }
+    public func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element? { fatalError() }
+    public func makeAsyncIterator() -> AsyncUnicodeScalarSequence<Base>.AsyncIterator { fatalError() }
+    public func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed> { fatalError() }
+    public func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self> { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result { fatalError() }
+}
+
+public extension AsyncUnicodeScalarSequence.AsyncIterator {
+    public mutating func next() async rethrows -> UnicodeScalar? { fatalError() }
+}
+
 public extension AttributeContainer {
     public var description: String { get { fatalError() } }
     public func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
@@ -8872,7 +8983,10 @@ public extension FileHandle {
 }
 
 public extension FileHandle.AsyncBytes {
+    public var characters: AsyncCharacterSequence<Self> { get { fatalError() } }
+    public var lines: AsyncLineSequence<Self> { get { fatalError() } }
     public func makeAsyncIterator() -> FileHandle.AsyncBytes.Iterator { fatalError() }
+    public var unicodeScalars: AsyncUnicodeScalarSequence<Self> { get { fatalError() } }
 }
 
 public extension FileHandle.AsyncBytes.Iterator {
@@ -14130,6 +14244,7 @@ public extension URL {
     public init?(resource: URLResource) { fatalError() }
     public init?(string: String, encodingInvalidCharacters: Bool) { fatalError() }
     public static var libraryDirectory: URL { fatalError() }
+    public var lines: AsyncLineSequence<URL.AsyncBytes> { get { fatalError() } }
     public static var moviesDirectory: URL { fatalError() }
     public static var musicDirectory: URL { fatalError() }
     public static var picturesDirectory: URL { fatalError() }
@@ -14153,7 +14268,10 @@ public extension URL {
 }
 
 public extension URL.AsyncBytes {
+    public var characters: AsyncCharacterSequence<Self> { get { fatalError() } }
+    public var lines: AsyncLineSequence<Self> { get { fatalError() } }
     public func makeAsyncIterator() -> URL.AsyncBytes.AsyncIterator { fatalError() }
+    public var unicodeScalars: AsyncUnicodeScalarSequence<Self> { get { fatalError() } }
 }
 
 public extension URL.AsyncBytes.AsyncIterator {
@@ -14817,8 +14935,11 @@ public extension URLSession {
 }
 
 public extension URLSession.AsyncBytes {
+    public var characters: AsyncCharacterSequence<Self> { get { fatalError() } }
+    public var lines: AsyncLineSequence<Self> { get { fatalError() } }
     public func makeAsyncIterator() -> URLSession.AsyncBytes.Iterator { fatalError() }
     public var task: URLSessionDataTask { get { fatalError() } }
+    public var unicodeScalars: AsyncUnicodeScalarSequence<Self> { get { fatalError() } }
 }
 
 public extension URLSession.AsyncBytes.Iterator {
@@ -16298,3 +16419,19 @@ public var NS_LittleEndian: Int { fatalError() }
 public var NS_UnknownByteOrder: Int { fatalError() }
 // UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
+
+// AsyncSequence conformances for the Async* sequence types and AsyncBytes.
+extension AsyncCharacterSequence.AsyncIterator: AsyncIteratorProtocol {}
+extension AsyncLineSequence.AsyncIterator: AsyncIteratorProtocol {}
+extension AsyncUnicodeScalarSequence.AsyncIterator: AsyncIteratorProtocol {}
+extension FileHandle.AsyncBytes.Iterator: AsyncIteratorProtocol {}
+extension URL.AsyncBytes.AsyncIterator: AsyncIteratorProtocol {}
+extension URLSession.AsyncBytes.Iterator: AsyncIteratorProtocol {}
+extension NotificationCenter.Notifications.Iterator: AsyncIteratorProtocol {}
+extension AsyncCharacterSequence: AsyncSequence {}
+extension AsyncLineSequence: AsyncSequence {}
+extension AsyncUnicodeScalarSequence: AsyncSequence {}
+extension FileHandle.AsyncBytes: AsyncSequence {}
+extension URL.AsyncBytes: AsyncSequence {}
+extension URLSession.AsyncBytes: AsyncSequence {}
+extension NotificationCenter.Notifications: AsyncSequence {}

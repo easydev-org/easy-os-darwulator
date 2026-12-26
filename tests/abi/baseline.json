@@ -168769,6 +168769,36 @@
     "makeAsyncIterator()"
    ]
   },
+  "s:10Foundation10FileHandleC10AsyncBytesV10charactersAA0D17CharacterSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var characters: AsyncCharacterSequence<FileHandle.AsyncBytes> { get }",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "characters"
+   ]
+  },
+  "s:10Foundation10FileHandleC10AsyncBytesV14unicodeScalarsAA0D21UnicodeScalarSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var unicodeScalars: AsyncUnicodeScalarSequence<FileHandle.AsyncBytes> { get }",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "unicodeScalars"
+   ]
+  },
+  "s:10Foundation10FileHandleC10AsyncBytesV5linesAA0D12LineSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lines: AsyncLineSequence<FileHandle.AsyncBytes> { get }",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "lines"
+   ]
+  },
   "s:10Foundation10FileHandleC10AsyncBytesV8IteratorV": {
    "access": "public",
    "kind": "swift.struct",
@@ -175366,6 +175396,26 @@
     "makeAsyncIterator()"
    ]
   },
+  "s:10Foundation10URLSessionC10AsyncBytesV10charactersAA0C17CharacterSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var characters: AsyncCharacterSequence<URLSession.AsyncBytes> { get }",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "characters"
+   ]
+  },
+  "s:10Foundation10URLSessionC10AsyncBytesV14unicodeScalarsAA0C21UnicodeScalarSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var unicodeScalars: AsyncUnicodeScalarSequence<URLSession.AsyncBytes> { get }",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "unicodeScalars"
+   ]
+  },
   "s:10Foundation10URLSessionC10AsyncBytesV4taskAA0B8DataTaskCvp": {
    "access": "public",
    "kind": "swift.property",
@@ -175374,6 +175424,16 @@
     "URLSession",
     "AsyncBytes",
     "task"
+   ]
+  },
+  "s:10Foundation10URLSessionC10AsyncBytesV5linesAA0C12LineSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lines: AsyncLineSequence<URLSession.AsyncBytes> { get }",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "lines"
    ]
   },
   "s:10Foundation10URLSessionC10AsyncBytesV8IteratorV": {
@@ -214436,6 +214496,151 @@
     "sel_registerName(_:)"
    ]
   },
+  "s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AsyncLineSequence<Base> where Base : AsyncSequence, Base.Element == UInt8",
+   "title": [
+    "AsyncLineSequence"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV04makeB8IteratorAC0bF0Vyx_GyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeAsyncIterator() -> AsyncLineSequence<Base>.AsyncIterator",
+   "title": [
+    "AsyncLineSequence",
+    "makeAsyncIterator()"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AsyncIterator",
+   "title": [
+    "AsyncLineSequence",
+    "AsyncIterator"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV0B8IteratorV4nextSSSgyYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async rethrows -> String?",
+   "title": [
+    "AsyncLineSequence",
+    "AsyncIterator",
+    "next()"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV0B8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = String",
+   "title": [
+    "AsyncLineSequence",
+    "AsyncIterator",
+    "Element"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV10allSatisfyyS2bSSYaKXEYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (AsyncLineSequence<Base>.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "AsyncLineSequence",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV10compactMapy12_Concurrency0b7CompactfD0VyACyxGqd__Gqd__SgSSYaYbclF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (AsyncLineSequence<Base>.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<AsyncLineSequence<Base>, ElementOfResult>",
+   "title": [
+    "AsyncLineSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV3mapy12_Concurrency0b3MapD0VyACyxGqd__Gqd__SSYaYbclF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<Transformed>(_ transform: @escaping @Sendable (AsyncLineSequence<Base>.Element) async -> Transformed) -> AsyncMapSequence<AsyncLineSequence<Base>, Transformed>",
+   "title": [
+    "AsyncLineSequence",
+    "map(_:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV5first5whereSSSgSbSSYaKXE_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (AsyncLineSequence<Base>.Element) async throws -> Bool) async rethrows -> AsyncLineSequence<Base>.Element?",
+   "title": [
+    "AsyncLineSequence",
+    "first(where:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV6filtery12_Concurrency0b6FilterD0VyACyxGGSbSSYaYbcF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: @escaping @Sendable (AsyncLineSequence<Base>.Element) async -> Bool) -> AsyncFilterSequence<AsyncLineSequence<Base>>",
+   "title": [
+    "AsyncLineSequence",
+    "filter(_:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV6prefix5while12_Concurrency0b11PrefixWhileD0VyACyxGGSbSSYaYbc_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: @escaping @Sendable (AsyncLineSequence<Base>.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<AsyncLineSequence<Base>>",
+   "title": [
+    "AsyncLineSequence",
+    "prefix(while:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV6reduce4into_qd__qd___yqd__z_SStYaKXEtYaKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, AsyncLineSequence<Base>.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "AsyncLineSequence",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV6reduceyqd__qd___qd__qd___SStYaKXEtYaKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, AsyncLineSequence<Base>.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "AsyncLineSequence",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = String",
+   "title": [
+    "AsyncLineSequence",
+    "Element"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV8contains5whereS2bSSYaKXE_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (AsyncLineSequence<Base>.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "AsyncLineSequence",
+    "contains(where:)"
+   ]
+  },
+  "s:10Foundation17AsyncLineSequenceV8containsySbSSYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: AsyncLineSequence<Base>.Element) async rethrows -> Bool",
+   "title": [
+    "AsyncLineSequence",
+    "contains(_:)"
+   ]
+  },
   "s:10Foundation17CachedURLResponseV": {
    "access": "public",
    "kind": "swift.struct",
@@ -235431,6 +235636,151 @@
     "milligramsPerDeciliter"
    ]
   },
+  "s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AsyncCharacterSequence<Base> where Base : AsyncSequence, Base.Element == UInt8",
+   "title": [
+    "AsyncCharacterSequence"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV04makeB8IteratorAC0bF0Vyx_GyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeAsyncIterator() -> AsyncCharacterSequence<Base>.AsyncIterator",
+   "title": [
+    "AsyncCharacterSequence",
+    "makeAsyncIterator()"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AsyncIterator",
+   "title": [
+    "AsyncCharacterSequence",
+    "AsyncIterator"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV0B8IteratorV4nextSJSgyYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async rethrows -> Character?",
+   "title": [
+    "AsyncCharacterSequence",
+    "AsyncIterator",
+    "next()"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV0B8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Character",
+   "title": [
+    "AsyncCharacterSequence",
+    "AsyncIterator",
+    "Element"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV10allSatisfyyS2bSJYaKXEYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (AsyncCharacterSequence<Base>.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "AsyncCharacterSequence",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV10compactMapy12_Concurrency0b7CompactfD0VyACyxGqd__Gqd__SgSJYaYbclF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (AsyncCharacterSequence<Base>.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<AsyncCharacterSequence<Base>, ElementOfResult>",
+   "title": [
+    "AsyncCharacterSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV3mapy12_Concurrency0b3MapD0VyACyxGqd__Gqd__SJYaYbclF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<Transformed>(_ transform: @escaping @Sendable (AsyncCharacterSequence<Base>.Element) async -> Transformed) -> AsyncMapSequence<AsyncCharacterSequence<Base>, Transformed>",
+   "title": [
+    "AsyncCharacterSequence",
+    "map(_:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV5first5whereSJSgSbSJYaKXE_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (AsyncCharacterSequence<Base>.Element) async throws -> Bool) async rethrows -> AsyncCharacterSequence<Base>.Element?",
+   "title": [
+    "AsyncCharacterSequence",
+    "first(where:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV6filtery12_Concurrency0b6FilterD0VyACyxGGSbSJYaYbcF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: @escaping @Sendable (AsyncCharacterSequence<Base>.Element) async -> Bool) -> AsyncFilterSequence<AsyncCharacterSequence<Base>>",
+   "title": [
+    "AsyncCharacterSequence",
+    "filter(_:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV6prefix5while12_Concurrency0b11PrefixWhileD0VyACyxGGSbSJYaYbc_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: @escaping @Sendable (AsyncCharacterSequence<Base>.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<AsyncCharacterSequence<Base>>",
+   "title": [
+    "AsyncCharacterSequence",
+    "prefix(while:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV6reduce4into_qd__qd___yqd__z_SJtYaKXEtYaKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, AsyncCharacterSequence<Base>.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "AsyncCharacterSequence",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV6reduceyqd__qd___qd__qd___SJtYaKXEtYaKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, AsyncCharacterSequence<Base>.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "AsyncCharacterSequence",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Character",
+   "title": [
+    "AsyncCharacterSequence",
+    "Element"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV8contains5whereS2bSJYaKXE_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (AsyncCharacterSequence<Base>.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "AsyncCharacterSequence",
+    "contains(where:)"
+   ]
+  },
+  "s:10Foundation22AsyncCharacterSequenceV8containsySbSJYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: AsyncCharacterSequence<Base>.Element) async rethrows -> Bool",
+   "title": [
+    "AsyncCharacterSequence",
+    "contains(_:)"
+   ]
+  },
   "s:10Foundation22AttributeDynamicLookupO": {
    "access": "public",
    "kind": "swift.enum",
@@ -244495,6 +244845,151 @@
     "rawValue"
    ]
   },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AsyncUnicodeScalarSequence<Base> where Base : AsyncSequence, Base.Element == UInt8",
+   "title": [
+    "AsyncUnicodeScalarSequence"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV04makeB8IteratorAC0bG0Vyx_GyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeAsyncIterator() -> AsyncUnicodeScalarSequence<Base>.AsyncIterator",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "makeAsyncIterator()"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct AsyncIterator",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "AsyncIterator"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV0B8IteratorV4nexts0C0O0D0VSgyYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async rethrows -> UnicodeScalar?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "AsyncIterator",
+    "next()"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV0B8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UnicodeScalar",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "AsyncIterator",
+    "Element"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV10allSatisfyyS2bs0C0O0D0VYaKXEYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (AsyncUnicodeScalarSequence<Base>.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV10compactMapy12_Concurrency0b7CompactgE0VyACyxGqd__Gqd__Sgs0C0O0D0VYaYbclF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (AsyncUnicodeScalarSequence<Base>.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<AsyncUnicodeScalarSequence<Base>, ElementOfResult>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV3mapy12_Concurrency0b3MapE0VyACyxGqd__Gqd__s0C0O0D0VYaYbclF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<Transformed>(_ transform: @escaping @Sendable (AsyncUnicodeScalarSequence<Base>.Element) async -> Transformed) -> AsyncMapSequence<AsyncUnicodeScalarSequence<Base>, Transformed>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "map(_:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV5first5wheres0C0O0D0VSgSbAIYaKXE_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (AsyncUnicodeScalarSequence<Base>.Element) async throws -> Bool) async rethrows -> AsyncUnicodeScalarSequence<Base>.Element?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "first(where:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV6filtery12_Concurrency0b6FilterE0VyACyxGGSbs0C0O0D0VYaYbcF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(_ isIncluded: @escaping @Sendable (AsyncUnicodeScalarSequence<Base>.Element) async -> Bool) -> AsyncFilterSequence<AsyncUnicodeScalarSequence<Base>>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "filter(_:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV6prefix5while12_Concurrency0b11PrefixWhileE0VyACyxGGSbs0C0O0D0VYaYbc_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(while predicate: @escaping @Sendable (AsyncUnicodeScalarSequence<Base>.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<AsyncUnicodeScalarSequence<Base>>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "prefix(while:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV6reduce4into_qd__qd___yqd__z_s0C0O0D0VtYaKXEtYaKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, AsyncUnicodeScalarSequence<Base>.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV6reduceyqd__qd___qd__qd___s0C0O0D0VtYaKXEtYaKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, AsyncUnicodeScalarSequence<Base>.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UnicodeScalar",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "Element"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV8contains5whereS2bs0C0O0D0VYaKXE_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (AsyncUnicodeScalarSequence<Base>.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "contains(where:)"
+   ]
+  },
+  "s:10Foundation26AsyncUnicodeScalarSequenceV8containsySbs0C0O0D0VYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: AsyncUnicodeScalarSequence<Base>.Element) async rethrows -> Bool",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "contains(_:)"
+   ]
+  },
   "s:10Foundation26CodableAttributedStringKeya": {
    "access": "public",
    "kind": "swift.typealias",
@@ -252478,6 +252973,36 @@
     "next()"
    ]
   },
+  "s:10Foundation3URLV10AsyncBytesV10charactersAA0C17CharacterSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var characters: AsyncCharacterSequence<URL.AsyncBytes> { get }",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "characters"
+   ]
+  },
+  "s:10Foundation3URLV10AsyncBytesV14unicodeScalarsAA0C21UnicodeScalarSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var unicodeScalars: AsyncUnicodeScalarSequence<URL.AsyncBytes> { get }",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "unicodeScalars"
+   ]
+  },
+  "s:10Foundation3URLV10AsyncBytesV5linesAA0C12LineSequenceVyAEGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lines: AsyncLineSequence<URL.AsyncBytes> { get }",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "lines"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -254087,6 +254612,15 @@
    "title": [
     "URL",
     "user"
+   ]
+  },
+  "s:10Foundation3URLV5linesAA17AsyncLineSequenceVyAC0D5BytesVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lines: AsyncLineSequence<URL.AsyncBytes> { get }",
+   "title": [
+    "URL",
+    "lines"
    ]
   },
   "s:10Foundation3URLV5querySSSgvp": {
@@ -304315,6 +304849,1649 @@
    "title": [
     "InlinePresentationIntent",
     "init(from:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next7ElementQzSgyYa7FailureQzYKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "Iterator",
+    "next()"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next7ElementQzSgyYa7FailureQzYKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "Iterator",
+    "next()"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next7ElementQzSgyYa7FailureQzYKF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "AsyncLineSequence",
+    "AsyncIterator",
+    "next()"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next7ElementQzSgyYa7FailureQzYKF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "AsyncCharacterSequence",
+    "AsyncIterator",
+    "next()"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next7ElementQzSgyYa7FailureQzYKF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "AsyncIterator",
+    "next()"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next7ElementQzSgyYa7FailureQzYKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV0C8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "AsyncIterator",
+    "next()"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "Iterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "Iterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "AsyncLineSequence",
+    "AsyncIterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "Iterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "AsyncCharacterSequence",
+    "AsyncIterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV0B8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "AsyncIterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:ScI12_ConcurrencyE4next9isolation7ElementQzSgScA_pSgYi_tYa7FailureQzYKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV0C8IteratorV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next(isolation actor: isolated (any Actor)?) async throws(Self.Failure) -> Self.Element?",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "AsyncIterator",
+    "next(isolation:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10allSatisfyyS2b7ElementQzYaKXEYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10allSatisfyyS2b7ElementQzYaKXEYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10allSatisfyyS2b7ElementQzYaKXEYaKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10allSatisfyyS2b7ElementQzYaKXEYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func allSatisfy(_ predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "allSatisfy(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "AsyncLineSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "AsyncCharacterSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA012AsyncCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaclF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> ElementOfResult?) -> AsyncCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "AsyncLineSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "AsyncCharacterSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE10compactMapyAA020AsyncThrowingCompactC8SequenceVyxqd__Gqd__Sg7ElementQzYaKclF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func compactMap<ElementOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> ElementOfResult?) -> AsyncThrowingCompactMapSequence<Self, ElementOfResult>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "compactMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "AsyncLineSequence",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "AsyncCharacterSequence",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA16AsyncMapSequenceVyxqd__Gqd__7ElementQzYaclF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async -> Transformed) -> AsyncMapSequence<Self, Transformed>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "AsyncLineSequence",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "AsyncCharacterSequence",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3mapyAA24AsyncThrowingMapSequenceVyxqd__Gqd__7ElementQzYaKclF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func map<Transformed>(_ transform: @escaping @Sendable (Self.Element) async throws -> Transformed) -> AsyncThrowingMapSequence<Self, Transformed>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "map(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "AsyncLineSequence",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "AsyncCharacterSequence",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3max2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "max(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "AsyncLineSequence",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "AsyncCharacterSequence",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE3min2by7ElementQzSgSbAE_AEtYaKXE_tYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "min(by:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "AsyncLineSequence",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "AsyncCharacterSequence",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA22AsyncDropWhileSequenceVyxGSb7ElementQzYac_tF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncDropWhileSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "AsyncLineSequence",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "AsyncCharacterSequence",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE4drop5whileAA30AsyncThrowingDropWhileSequenceVyxGSb7ElementQzYaKc_tF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func drop(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingDropWhileSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "drop(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE5first5where7ElementQzSgSbAEYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "first(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE5first5where7ElementQzSgSbAEYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "first(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE5first5where7ElementQzSgSbAEYaKXE_tYaKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "first(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE5first5where7ElementQzSgSbAEYaKXE_tYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func first(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Self.Element?",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "first(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA19AsyncFilterSequenceVyxGSb7ElementQzYacF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA19AsyncFilterSequenceVyxGSb7ElementQzYacF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA19AsyncFilterSequenceVyxGSb7ElementQzYacF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA19AsyncFilterSequenceVyxGSb7ElementQzYacF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async -> Bool) -> AsyncFilterSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA27AsyncThrowingFilterSequenceVyxGSb7ElementQzYaKcF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingFilterSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA27AsyncThrowingFilterSequenceVyxGSb7ElementQzYaKcF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingFilterSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA27AsyncThrowingFilterSequenceVyxGSb7ElementQzYaKcF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingFilterSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6filteryAA27AsyncThrowingFilterSequenceVyxGSb7ElementQzYaKcF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func filter(_ isIncluded: @escaping @Sendable (Self.Element) async throws -> Bool) -> AsyncThrowingFilterSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "filter(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA24AsyncPrefixWhileSequenceVyxGSb7ElementQzYac_tKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA24AsyncPrefixWhileSequenceVyxGSb7ElementQzYac_tKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA24AsyncPrefixWhileSequenceVyxGSb7ElementQzYac_tKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA24AsyncPrefixWhileSequenceVyxGSb7ElementQzYac_tKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async -> Bool) rethrows -> AsyncPrefixWhileSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA32AsyncThrowingPrefixWhileSequenceVyxGSb7ElementQzYaKc_tKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) rethrows -> AsyncThrowingPrefixWhileSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA32AsyncThrowingPrefixWhileSequenceVyxGSb7ElementQzYaKc_tKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) rethrows -> AsyncThrowingPrefixWhileSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA32AsyncThrowingPrefixWhileSequenceVyxGSb7ElementQzYaKc_tKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) rethrows -> AsyncThrowingPrefixWhileSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefix5whileAA32AsyncThrowingPrefixWhileSequenceVyxGSb7ElementQzYaKc_tKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func prefix(while predicate: @escaping @Sendable (Self.Element) async throws -> Bool) rethrows -> AsyncThrowingPrefixWhileSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "prefix(while:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "AsyncLineSequence",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "AsyncCharacterSequence",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6prefixyAA19AsyncPrefixSequenceVyxGSiF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ count: Int) -> AsyncPrefixSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "prefix(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "AsyncLineSequence",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "AsyncCharacterSequence",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduce4into_qd__qd__n_yqd__z_7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) async throws -> Void) async rethrows -> Result",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "AsyncLineSequence",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "AsyncCharacterSequence",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE6reduceyqd__qd___qd__qd___7ElementQztYaKXEtYaKlF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) async throws -> Result) async rethrows -> Result",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "AsyncLineSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "AsyncCharacterSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA017AsyncThrowingFlatC8SequenceVyxqd__Gqd__7ElementQzYaKcSciRd__lF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async throws -> SegmentOfResult) -> AsyncThrowingFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "AsyncLineSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "AsyncCharacterSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__7FailureQyd__AHRtzlF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == SegmentOfResult.Failure",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "AsyncLineSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "AsyncCharacterSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtd__lF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, SegmentOfResult.Failure == Never",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "AsyncLineSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "AsyncCharacterSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE7flatMapyAA09AsyncFlatC8SequenceVyxqd__Gqd__7ElementQzYacSciRd__s5NeverO7FailureRtzAiJRtd__lF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@preconcurrency func flatMap<SegmentOfResult>(_ transform: @escaping @Sendable (Self.Element) async -> SegmentOfResult) -> AsyncFlatMapSequence<Self, SegmentOfResult> where SegmentOfResult : AsyncSequence, Self.Failure == Never, SegmentOfResult.Failure == Never",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "flatMap(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE8contains5whereS2b7ElementQzYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "contains(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE8contains5whereS2b7ElementQzYaKXE_tYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "contains(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE8contains5whereS2b7ElementQzYaKXE_tYaKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "contains(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE8contains5whereS2b7ElementQzYaKXE_tYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(where predicate: (Self.Element) async throws -> Bool) async rethrows -> Bool",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "contains(where:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "AsyncLineSequence",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "AsyncCharacterSequence",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencyE9dropFirstyAA09AsyncDropC8SequenceVyxGSiF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ count: Int = 1) -> AsyncDropFirstSequence<Self>",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "dropFirst(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3maxACSgyYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() async rethrows -> Self.Element?",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "max()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3maxACSgyYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() async rethrows -> Self.Element?",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "max()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3maxACSgyYaKF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() async rethrows -> Self.Element?",
+   "title": [
+    "AsyncLineSequence",
+    "max()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3maxACSgyYaKF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() async rethrows -> Self.Element?",
+   "title": [
+    "AsyncCharacterSequence",
+    "max()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3maxACSgyYaKF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() async rethrows -> Self.Element?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "max()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3maxACSgyYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max() async rethrows -> Self.Element?",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "max()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3minACSgyYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() async rethrows -> Self.Element?",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "min()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3minACSgyYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() async rethrows -> Self.Element?",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "min()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3minACSgyYaKF::SYNTHESIZED::s:10Foundation17AsyncLineSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() async rethrows -> Self.Element?",
+   "title": [
+    "AsyncLineSequence",
+    "min()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3minACSgyYaKF::SYNTHESIZED::s:10Foundation22AsyncCharacterSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() async rethrows -> Self.Element?",
+   "title": [
+    "AsyncCharacterSequence",
+    "min()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3minACSgyYaKF::SYNTHESIZED::s:10Foundation26AsyncUnicodeScalarSequenceV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() async rethrows -> Self.Element?",
+   "title": [
+    "AsyncUnicodeScalarSequence",
+    "min()"
+   ]
+  },
+  "s:Sci12_ConcurrencySL7ElementRpzrlE3minACSgyYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min() async rethrows -> Self.Element?",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "min()"
+   ]
+  },
+  "s:Sci12_ConcurrencySQ7ElementRpzrlE8containsySbACYaKF::SYNTHESIZED::s:10Foundation10FileHandleC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: Self.Element) async rethrows -> Bool",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "contains(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencySQ7ElementRpzrlE8containsySbACYaKF::SYNTHESIZED::s:10Foundation10URLSessionC10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: Self.Element) async rethrows -> Bool",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "contains(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencySQ7ElementRpzrlE8containsySbACYaKF::SYNTHESIZED::s:10Foundation18NotificationCenterC13NotificationsC": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: Self.Element) async rethrows -> Bool",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "contains(_:)"
+   ]
+  },
+  "s:Sci12_ConcurrencySQ7ElementRpzrlE8containsySbACYaKF::SYNTHESIZED::s:10Foundation3URLV10AsyncBytesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ search: Self.Element) async rethrows -> Bool",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "contains(_:)"
    ]
   },
   "s:SksE5index_8offsetBy07limitedC05IndexQzSgAE_SiAEtF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSArray": {

@@ -3899,3 +3899,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 88.0%（14,398/16,367，apple-only 1,969，ours-only 2,003，drifts 110，
   `baseline-drifts=1729 new=0 fixed=1361`）**；TOTAL coverage 91.0%；host 82/82；
   ABI 基线 43,774 符号；全部门禁 PASS。
+
+## P27.7x — AsyncCharacterSequence / AsyncLineSequence / AsyncUnicodeScalarSequence + AsyncSequence 一致性（Foundation 88.9%，缺失顶层类型 3）
+
+- `FoundationSurfaceP28.swift` 新增 `AsyncCharacterSequence<Base>`、`AsyncLineSequence<Base>`、
+  `AsyncUnicodeScalarSequence<Base>` 三个顶层类型（`AsyncIterator`/`Element` 别名与 `next()`），
+  并为 `AsyncCharacterSequence`/`AsyncLineSequence`/`AsyncUnicodeScalarSequence`、
+  `FileHandle.AsyncBytes`/`URL.AsyncBytes`/`URLSession.AsyncBytes`/`NotificationCenter.Notifications`
+  及其 `Iterator` 添加 `AsyncSequence`/`AsyncIteratorProtocol` 一致性；补回 AsyncBytes 与
+  Notifications 的 `AsyncSequence` 默认成员（`allSatisfy`/`compactMap`/`contains`/`drop*`/`filter`/
+  `first(where:)`/`flatMap`/`map`/`max`/`min`/`prefix*`/`reduce`/`characters`/`lines`/`unicodeScalars` 等）。
+- `conformance.py`：对 Async 序列包装类型（`AsyncCharacterSequence<...>` 等）的泛型参数做
+  `Self`→根类型归一化（消除 15 个新 drift）。
+- Conformance：**Foundation 88.9%（14,557/16,367，apple-only 1,810，ours-only 2,003，drifts 110，
+  `baseline-drifts=1729 new=0 fixed=1361`）**；TOTAL coverage 91.1%；host 82/82；
+  ABI 基线 44,001 符号；缺失顶层类型 6 → 3（剩余 `CodableConfiguration`、`DataProtocol`、`MutableDataProtocol`）；全部门禁 PASS。

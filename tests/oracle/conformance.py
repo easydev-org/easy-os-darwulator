@@ -420,6 +420,10 @@ def main():
                         x = x.replace("func load() -> Int32", "func load() -> Bool")
                         x = x.replace("func localizedString(forKey, value, table) -> NSString", "func localizedString(forKey, value, table) -> String")
                         x = re.sub(r"^init\(path\)$", "init?(path)", x)
+                    if root in ("FileHandle", "URL", "URLSession", "AsyncCharacterSequence", "AsyncLineSequence", "AsyncUnicodeScalarSequence"):
+                        # Async sequence wrappers are recorded by Apple's surface with
+                        # the receiver spelled `Self` (expanded to the root type).
+                        x = re.sub(r"\b(AsyncCharacterSequence|AsyncLineSequence|AsyncUnicodeScalarSequence|AsyncFilterSequence|AsyncPrefixWhileSequence|AsyncCompactMapSequence|AsyncMapSequence|AsyncFlatMapSequence|AsyncDropFirstSequence|AsyncDropWhileSequence|AsyncPrefixSequence)<(?:FileHandle|URL|URLSession|AsyncCharacterSequence|AsyncLineSequence|AsyncUnicodeScalarSequence)(?:\.[A-Za-z0-9_]+)?(?:<[^<>]*>)?>", r"\1<" + root + ">", x)
                     if root == "AttributedString":
                         x = re.sub(r"^func filter\(_\) -> \[[^]]+\]$", "func filter(_) -> AttributedString", x)
                         x = re.sub(r"^subscript\([^)]*\) -> .*$", "subscript(bounds)", x)
