@@ -4102,3 +4102,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 92.2%（15,088/16,367，apple-only 1,279，ours-only 2,008，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.6%；host 82/82；
   ABI 基线 44,645 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8m — FormatStyle 家族 list/measurement 工厂与 Measurement 路径（Foundation 92.6%）
+
+- `FoundationSurfaceP28.swift`：`FormatStyle` 家族（`Date.*FormatStyle`/`Decimal.FormatStyle*`/
+  `FloatingPointFormatStyle*`/`IntegerFormatStyle*`/`ByteCountFormatStyle*`/`URL.FormatStyle`）补回
+  `list(memberStyle:type:width:)`、`list(type:width:)` 与 `measurement(width:usage:hidesScaleName:numberFormatStyle:)`/
+  `measurement(width:usage:numberFormatStyle:)` 工厂（保留 `ListFormatStyle<MemberStyle, Base>` 泛型参数相对化
+  拼写，`Measurement.FormatStyle` 归一为 `Measurement<UnitTemperature>.FormatStyle`）；同时补回
+  `FloatingPointFormatStyle.Currency/Percent`、`IntegerFormatStyle.Currency/Percent` 的
+  `RegexOutput`/`Strategy`/`parseStrategy`/`regex` 成员。
+- Conformance：**Foundation 92.6%（15,154/16,367，apple-only 1,213，ours-only 2,008，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.6%；host 82/82；
+  ABI 基线 44,713 符号；缺失顶层类型 3；全部门禁 PASS。

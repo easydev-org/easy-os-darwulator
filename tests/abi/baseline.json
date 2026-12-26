@@ -181044,6 +181044,44 @@
     "components(style:fields:)"
    ]
   },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "FormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0I11TemperatureC__G_AA0hbI5UsageVyqd__GAA013FloatingPointbC0VSgtAA9DimensionCRbd__lFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self where UnitType : Dimension",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "FormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE11measurement5width5usage14hidesScaleName06numberbC0xAA11MeasurementVABV9UnitWidthVyAA0L11TemperatureC__G_AA0kbL5UsageVyAOGSbAA013FloatingPointbC0VSgtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE12timeDurationAA4DateV010ComponentsbC0VvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -181981,6 +182019,26 @@
     "attributed"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV11measurement5width5usage06numbercD0AEyx_GAE9UnitWidthVyqd____G_AA0bcI5UsageVyqd__GAA013FloatingPointcD0VSgtAA9DimensionCRbd__lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.FormatStyle where UnitTemperature : Dimension",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV11measurement5width5usage14hidesScaleName06numbercD0AEyx_GAE9UnitWidthVyAA0L11TemperatureC__G_AA0bcL5UsageVyAOGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.FormatStyle",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV14hidesScaleNameSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -182031,20 +182089,20 @@
     "usage"
    ]
   },
-  "s:10Foundation11MeasurementV11FormatStyleV5width6locale5usage06numbercD0AEyx_GAE9UnitWidthVyx__G_AA6LocaleVAA0bcI5UsageVyAA0I11TemperatureCGAA013FloatingPointcD0VSgtcfc": {
+  "s:10Foundation11MeasurementV11FormatStyleV5width6locale5usage06numbercD0AEyx_GAE9UnitWidthVyAA0I11TemperatureC__G_AA6LocaleVAA0bcI5UsageVyANGAA013FloatingPointcD0VSgtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(width: Measurement<UnitType>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?)",
+   "sig": "init(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?)",
    "title": [
     "Measurement",
     "FormatStyle",
     "init(width:locale:usage:numberFormatStyle:)"
    ]
   },
-  "s:10Foundation11MeasurementV11FormatStyleV5width6locale5usage14hidesScaleName06numbercD0AEyx_GAE9UnitWidthVyx__G_AA6LocaleVAA0bcL5UsageVyAA0L11TemperatureCGSbAA013FloatingPointcD0VSgtcfc": {
+  "s:10Foundation11MeasurementV11FormatStyleV5width6locale5usage14hidesScaleName06numbercD0AEyx_GAE9UnitWidthVyAA0L11TemperatureC__G_AA6LocaleVAA0bcL5UsageVyAOGSbAA013FloatingPointcD0VSgtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(width: Measurement<UnitType>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?)",
+   "sig": "init(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?)",
    "title": [
     "Measurement",
     "FormatStyle",
@@ -182091,10 +182149,10 @@
     "locale"
    ]
   },
-  "s:10Foundation11MeasurementV11FormatStyleV6localeyAEyx_GAA6LocaleVF": {
+  "s:10Foundation11MeasurementV11FormatStyleV6localeyAEyAA15UnitTemperatureC_GAA6LocaleVF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.FormatStyle",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitTemperature>.FormatStyle",
    "title": [
     "Measurement",
     "FormatStyle",
@@ -182135,7 +182193,7 @@
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV04byteF05style12allowedUnits13spellsOutZero014includesActualeF0AGyx__GAA0efcD0V0D0O_AO0J0VS2btFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func byteCount(style: Measurement<UnitType>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitType>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Measurement<UnitType>.FormatStyle.ByteCount",
+   "sig": "static func byteCount(style: Measurement<UnitTemperature>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Measurement<UnitType>.FormatStyle.ByteCount",
    "title": [
     "Measurement",
     "FormatStyle",
@@ -182185,6 +182243,28 @@
     "FormatStyle",
     "ByteCount",
     "attributed"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV11measurement5width5usage06numbercD0AGyx__GAE9UnitWidthVyqd____G_AA0bcK5UsageVyqd__GAA013FloatingPointcD0VSgtAA9DimensionCRbd__lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.FormatStyle.ByteCount where UnitTemperature : Dimension",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV11measurement5width5usage14hidesScaleName06numbercD0AGyx__GAE9UnitWidthVyAA0N11TemperatureC__G_AA0bcN5UsageVyAQGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.FormatStyle.ByteCount",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV12allowedUnitsAA0efcD0V0H0Vvp": {
@@ -182256,7 +182336,7 @@
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5style12allowedUnits13spellsOutZero014includesActualeF06localeAGyx__GAA0efcD0V0D0O_AO0I0VS2bAA6LocaleVtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(style: Measurement<UnitType>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitType>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale)",
+   "sig": "init(style: Measurement<UnitTemperature>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale)",
    "title": [
     "Measurement",
     "FormatStyle",
@@ -182308,10 +182388,10 @@
     "locale"
    ]
   },
-  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeyAGyx__GAA6LocaleVF": {
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV6localeyAGyAA15UnitTemperatureC__GAA6LocaleVF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.FormatStyle.ByteCount",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitTemperature>.FormatStyle.ByteCount",
    "title": [
     "Measurement",
     "FormatStyle",
@@ -182463,6 +182543,26 @@
     "FormatInput"
    ]
   },
+  "s:10Foundation11MeasurementV15AttributedStyleV11measurement5width5usage012numberFormatD0AEyx_GAC0iD0V9UnitWidthVyqd____G_AA0biJ5UsageVyqd__GAA013FloatingPointiD0VSgtAA9DimensionCRbd__lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.AttributedStyle where UnitTemperature : Dimension",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV11measurement5width5usage14hidesScaleName012numberFormatD0AEyx_GAC0lD0V9UnitWidthVyAA0M11TemperatureC__G_AA0blM5UsageVyAQGSbAA013FloatingPointlD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.AttributedStyle",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation11MeasurementV15AttributedStyleV12FormatOutputa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -182473,10 +182573,10 @@
     "FormatOutput"
    ]
   },
-  "s:10Foundation11MeasurementV15AttributedStyleV13dynamicMemberqd__s15WritableKeyPathCyAC06FormatD0Vyx_Gqd__G_tcluip": {
+  "s:10Foundation11MeasurementV15AttributedStyleV13dynamicMemberqd__s15WritableKeyPathCyAC06FormatD0VyAA15UnitTemperatureC_Gqd__G_tcluip": {
    "access": "public",
    "kind": "swift.subscript",
-   "sig": "subscript<T>(dynamicMember key: WritableKeyPath<Measurement<UnitType>.FormatStyle, T>) -> T { get set }",
+   "sig": "subscript<T>(dynamicMember key: WritableKeyPath<Measurement<UnitTemperature>.FormatStyle, T>) -> T { get set }",
    "title": [
     "Measurement",
     "AttributedStyle",
@@ -182533,10 +182633,10 @@
     "format(_:)"
    ]
   },
-  "s:10Foundation11MeasurementV15AttributedStyleV6localeyAEyx_GAA6LocaleVF": {
+  "s:10Foundation11MeasurementV15AttributedStyleV6localeyAEyAA15UnitTemperatureC_GAA6LocaleVF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.AttributedStyle",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitTemperature>.AttributedStyle",
    "title": [
     "Measurement",
     "AttributedStyle",
@@ -182594,6 +182694,28 @@
     "AttributedStyle",
     "ByteCount",
     "FormatInput"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV11measurement5width5usage012numberFormatD0AGyx__GAC0kD0V9UnitWidthVyqd____G_AA0bkL5UsageVyqd__GAA013FloatingPointkD0VSgtAA9DimensionCRbd__lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.AttributedStyle.ByteCount where UnitTemperature : Dimension",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV11measurement5width5usage14hidesScaleName012numberFormatD0AGyx__GAC0nD0V9UnitWidthVyAA0O11TemperatureC__G_AA0bnO5UsageVyASGSbAA013FloatingPointnD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Measurement<UnitType>.AttributedStyle.ByteCount",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV12FormatOutputa": {
@@ -182676,7 +182798,7 @@
   "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5style12allowedUnits13spellsOutZero014includesActualeF06localeAGyx__GAA0ef6FormatD0V0D0O_AO0I0VS2bAA6LocaleVtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(style: Measurement<UnitType>.AttributedStyle.ByteCount.Style, allowedUnits: Measurement<UnitType>.AttributedStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale)",
+   "sig": "init(style: Measurement<UnitTemperature>.AttributedStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.AttributedStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale)",
    "title": [
     "Measurement",
     "AttributedStyle",
@@ -182728,10 +182850,10 @@
     "locale"
    ]
   },
-  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeyAGyx__GAA6LocaleVF": {
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV6localeyAGyAA15UnitTemperatureC__GAA6LocaleVF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func locale(_ locale: Locale) -> Measurement<UnitType>.AttributedStyle.ByteCount",
+   "sig": "func locale(_ locale: Locale) -> Measurement<UnitTemperature>.AttributedStyle.ByteCount",
    "title": [
     "Measurement",
     "AttributedStyle",
@@ -202599,6 +202721,24 @@
    "title": [
     "ListFormatStyle",
     "FormatOutput"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV11measurement5width5usage06numbercD0ACyxq_GAA11MeasurementV0cD0V9UnitWidthVyAA0J11TemperatureC__G_AA0icJ5UsageVyqd__GAA013FloatingPointcD0VSgtAA9DimensionCRbd__lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> ListFormatStyle<Style, Base> where UnitType : Dimension",
+   "title": [
+    "ListFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV11measurement5width5usage14hidesScaleName06numbercD0ACyxq_GAA11MeasurementV0cD0V9UnitWidthVyAA0M11TemperatureC__G_AA0lcM5UsageVyAQGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> ListFormatStyle<Style, Base>",
+   "title": [
+    "ListFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation15ListFormatStyleV2eeoiySbACyxq_G_AEtFZ": {
@@ -222739,6 +222879,26 @@
     "FormatOutput"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV11measurement5width5usage06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0K11TemperatureC__G_AA0jcK5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle.Attributed where UnitType : Dimension",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV11measurement5width5usage14hidesScaleName06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0N11TemperatureC__G_AA0mcN5UsageVyARGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle.Attributed",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV10AttributedV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -222826,6 +222986,24 @@
    "title": [
     "IntegerFormatStyle",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV11measurement5width5usage06numbercD0AcA11MeasurementV0cD0V9UnitWidthVyAA0J11TemperatureC__G_AA0icJ5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle where UnitType : Dimension",
+   "title": [
+    "IntegerFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV11measurement5width5usage14hidesScaleName06numbercD0AcA11MeasurementV0cD0V9UnitWidthVyAA0M11TemperatureC__G_AA0lcM5UsageVyAPGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV11signDisplaySbvp": {
@@ -222974,6 +223152,26 @@
     "IntegerFormatStyle",
     "Percent",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV11measurement5width5usage06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0K11TemperatureC__G_AA0jcK5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle.Percent where UnitType : Dimension",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV11measurement5width5usage14hidesScaleName06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0N11TemperatureC__G_AA0mcN5UsageVyARGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV13Configurationa": {
@@ -223232,6 +223430,26 @@
     "IntegerFormatStyle",
     "Currency",
     "attributed"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV11measurement5width5usage06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0K11TemperatureC__G_AA0jcK5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle.Currency where UnitType : Dimension",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV11measurement5width5usage14hidesScaleName06numbercD0AeA11MeasurementV0cD0V9UnitWidthVyAA0N11TemperatureC__G_AA0mcN5UsageVyARGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV12currencyCodeSSvp": {
@@ -230887,6 +231105,26 @@
     "FormatOutput"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV10AttributedV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0L11TemperatureC__G_AA0kdL5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> ByteCountFormatStyle.Attributed where UnitType : Dimension",
+   "title": [
+    "ByteCountFormatStyle",
+    "Attributed",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV10AttributedV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0O11TemperatureC__G_AA0ndO5UsageVyARGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> ByteCountFormatStyle.Attributed",
+   "title": [
+    "ByteCountFormatStyle",
+    "Attributed",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV10AttributedV12allowedUnitsAC0H0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -231014,6 +231252,24 @@
    "title": [
     "ByteCountFormatStyle",
     "attributed"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV11measurement5width5usage06numberdE0AcA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> ByteCountFormatStyle where UnitType : Dimension",
+   "title": [
+    "ByteCountFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV11measurement5width5usage14hidesScaleName06numberdE0AcA11MeasurementV0dE0V9UnitWidthVyAA0N11TemperatureC__G_AA0mdN5UsageVyAPGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> ByteCountFormatStyle",
+   "title": [
+    "ByteCountFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation20ByteCountFormatStyleV12allowedUnitsAC0G0Vvp": {
@@ -233747,6 +234003,26 @@
     "attributed"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV11measurement5width5usage010hidesScaleC006numbereF0AeA11MeasurementVADV9UnitWidthVyAA0N11TemperatureC__G_AA0meN5UsageVyAQGSbAA013FloatingPointeF0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> PersonNameComponents.FormatStyle",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV11measurement5width5usage06numbereF0AeA11MeasurementVADV9UnitWidthVyAA0L11TemperatureC__G_AA0keL5UsageVyxGAA013FloatingPointeF0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> PersonNameComponents.FormatStyle where UnitType : Dimension",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV11FormatStyleV13parseStrategyAC05ParseH0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -234040,6 +234316,26 @@
     "PersonNameComponents",
     "AttributedStyle",
     "FormatInput"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV15AttributedStyleV11measurement5width5usage010hidesScaleC0012numberFormatF0AeA11MeasurementV0mF0V9UnitWidthVyAA0O11TemperatureC__G_AA0nmO5UsageVyARGSbAA013FloatingPointmF0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> PersonNameComponents.AttributedStyle",
+   "title": [
+    "PersonNameComponents",
+    "AttributedStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV15AttributedStyleV11measurement5width5usage012numberFormatF0AeA11MeasurementV0kF0V9UnitWidthVyAA0M11TemperatureC__G_AA0lkM5UsageVyxGAA013FloatingPointkF0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> PersonNameComponents.AttributedStyle where UnitType : Dimension",
+   "title": [
+    "PersonNameComponents",
+    "AttributedStyle",
+    "measurement(width:usage:numberFormatStyle:)"
    ]
   },
   "s:10Foundation20PersonNameComponentsV15AttributedStyleV12FormatOutputa": {
@@ -244223,6 +244519,26 @@
     "FormatOutput"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0L11TemperatureC__G_AA0kdL5UsageVyxGACSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle.Attributed where UnitType : Dimension",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0O11TemperatureC__G_AA0ndO5UsageVyARGSbACSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle.Attributed",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV10AttributedV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -244310,6 +244626,24 @@
    "title": [
     "FloatingPointFormatStyle",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV11measurement5width5usage06numberdE0AcA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGACSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle where UnitType : Dimension",
+   "title": [
+    "FloatingPointFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV11measurement5width5usage14hidesScaleName06numberdE0AcA11MeasurementV0dE0V9UnitWidthVyAA0N11TemperatureC__G_AA0mdN5UsageVyAPGSbACSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV": {
@@ -244509,6 +244843,26 @@
     "FloatingPointFormatStyle",
     "Percent",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0L11TemperatureC__G_AA0kdL5UsageVyxGACSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle.Percent where UnitType : Dimension",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0O11TemperatureC__G_AA0ndO5UsageVyARGSbACSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV13Configurationa": {
@@ -244767,6 +245121,26 @@
     "FloatingPointFormatStyle",
     "Currency",
     "attributed"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0L11TemperatureC__G_AA0kdL5UsageVyxGACSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle.Currency where UnitType : Dimension",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0O11TemperatureC__G_AA0ndO5UsageVyARGSbACSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV12currencyCodeSSvp": {
@@ -256957,6 +257331,26 @@
     "FormatOutput"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV11measurement5width5usage06numbercD0AeA11MeasurementVADV9UnitWidthVyAA0J11TemperatureC__G_AA0icJ5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> URL.FormatStyle where UnitType : Dimension",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation3URLV11FormatStyleV11measurement5width5usage14hidesScaleName06numbercD0AeA11MeasurementVADV9UnitWidthVyAA0M11TemperatureC__G_AA0lcM5UsageVyAQGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> URL.FormatStyle",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV13parseStrategyAC05ParseF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -260405,6 +260799,28 @@
     "FormatOutput"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV10AttributedV11measurement5width5usage06numbercD0AgA11MeasurementVADV9UnitWidthVyAA0K11TemperatureC__G_AA0jcK5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.FormatStyle.Attributed where UnitType : Dimension",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Attributed",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV10AttributedV11measurement5width5usage14hidesScaleName06numbercD0AgA11MeasurementVADV9UnitWidthVyAA0N11TemperatureC__G_AA0mcN5UsageVyASGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.FormatStyle.Attributed",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Attributed",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV10AttributedV13discreteInput5afterACSgAC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -260729,6 +261145,26 @@
     "Date",
     "FormatStyle",
     "RegexOutput"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV11measurement5width5usage06numbercD0AeA11MeasurementVADV9UnitWidthVyAA0J11TemperatureC__G_AA0icJ5UsageVyxGAA013FloatingPointcD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.FormatStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV11measurement5width5usage14hidesScaleName06numbercD0AeA11MeasurementVADV9UnitWidthVyAA0M11TemperatureC__G_AA0lcM5UsageVyAQGSbAA013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.FormatStyle",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV13discreteInput5afterACSgAC_tF": {
@@ -264300,6 +264736,26 @@
     "FormatInput"
    ]
   },
+  "s:10Foundation4DateV15AttributedStyleV11measurement5width5usage012numberFormatD0AeA11MeasurementV0iD0V9UnitWidthVyAA0K11TemperatureC__G_AA0jiK5UsageVyxGAA013FloatingPointiD0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.AttributedStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "AttributedStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV15AttributedStyleV11measurement5width5usage14hidesScaleName012numberFormatD0AeA11MeasurementV0lD0V9UnitWidthVyAA0N11TemperatureC__G_AA0mlN5UsageVyARGSbAA013FloatingPointlD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.AttributedStyle",
+   "title": [
+    "Date",
+    "AttributedStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation4DateV15AttributedStyleV12FormatOutputa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -264602,6 +265058,26 @@
     "Date",
     "ISO8601FormatStyle",
     "RegexOutput"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.ISO8601FormatStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0N11TemperatureC__G_AA0mdN5UsageVyARGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.ISO8601FormatStyle",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV13TimeSeparatorO": {
@@ -265100,6 +265576,26 @@
     "DateStyle"
    ]
   },
+  "s:10Foundation4DateV19IntervalFormatStyleV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.IntervalFormatStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "IntervalFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV19IntervalFormatStyleV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0N11TemperatureC__G_AA0mdN5UsageVyARGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.IntervalFormatStyle",
+   "title": [
+    "Date",
+    "IntervalFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation4DateV19IntervalFormatStyleV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -265458,6 +265954,26 @@
     "FormatOutput"
    ]
   },
+  "s:10Foundation4DateV19RelativeFormatStyleV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.RelativeFormatStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV19RelativeFormatStyleV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0N11TemperatureC__G_AA0mdN5UsageVyARGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.RelativeFormatStyle",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation4DateV19RelativeFormatStyleV12PresentationV": {
    "access": "public",
    "kind": "swift.struct",
@@ -265786,6 +266302,28 @@
     "FormatOutput"
    ]
   },
+  "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV11measurement5width5usage06numberdE0AgA11MeasurementV0dE0V9UnitWidthVyAA0L11TemperatureC__G_AA0kdL5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.VerbatimFormatStyle.Attributed where UnitType : Dimension",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "Attributed",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV11measurement5width5usage14hidesScaleName06numberdE0AgA11MeasurementV0dE0V9UnitWidthVyAA0O11TemperatureC__G_AA0ndO5UsageVyATGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.VerbatimFormatStyle.Attributed",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "Attributed",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV13discreteInput5afterACSgAC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -265947,6 +266485,26 @@
     "Date",
     "VerbatimFormatStyle",
     "RegexOutput"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.VerbatimFormatStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0N11TemperatureC__G_AA0mdN5UsageVyARGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.VerbatimFormatStyle",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV13discreteInput5afterACSgAC_tF": {
@@ -266394,6 +266952,26 @@
     "isPositive"
    ]
   },
+  "s:10Foundation4DateV21ComponentsFormatStyleV11measurement5width5usage06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0K11TemperatureC__G_AA0jdK5UsageVyxGAA013FloatingPointdE0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.ComponentsFormatStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV11measurement5width5usage14hidesScaleName06numberdE0AeA11MeasurementV0dE0V9UnitWidthVyAA0N11TemperatureC__G_AA0mdN5UsageVyARGSbAA013FloatingPointdE0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.ComponentsFormatStyle",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:10Foundation4DateV21ComponentsFormatStyleV12timeDurationAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -266822,6 +267400,26 @@
     "Date",
     "AnchoredRelativeFormatStyle",
     "FormatOutput"
+   ]
+  },
+  "s:10Foundation4DateV27AnchoredRelativeFormatStyleV11measurement5width5usage06numbereF0AeA11MeasurementV0eF0V9UnitWidthVyAA0L11TemperatureC__G_AA0keL5UsageVyxGAA013FloatingPointeF0VSgtAA9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Date.AnchoredRelativeFormatStyle where UnitType : Dimension",
+   "title": [
+    "Date",
+    "AnchoredRelativeFormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV27AnchoredRelativeFormatStyleV11measurement5width5usage14hidesScaleName06numbereF0AeA11MeasurementV0eF0V9UnitWidthVyAA0O11TemperatureC__G_AA0neO5UsageVyARGSbAA013FloatingPointeF0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Date.AnchoredRelativeFormatStyle",
+   "title": [
+    "Date",
+    "AnchoredRelativeFormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:10Foundation4DateV27AnchoredRelativeFormatStyleV12Presentationa": {
@@ -316650,6 +317248,28 @@
     "FormatOutput"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV11measurement5width5usage06numbercD0AgC11MeasurementVADV9UnitWidthVyAC0K11TemperatureC__G_AC0jcK5UsageVyxGAC013FloatingPointcD0VSgtAC9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle.Attributed where UnitType : Dimension",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Attributed",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV11measurement5width5usage14hidesScaleName06numbercD0AgC11MeasurementVADV9UnitWidthVyAC0N11TemperatureC__G_AC0mcN5UsageVyASGSbAC013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle.Attributed",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Attributed",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV2eeoiySbAG_AGtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -316745,6 +317365,26 @@
     "Decimal",
     "FormatStyle",
     "RegexOutput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV11measurement5width5usage06numbercD0AeC11MeasurementVADV9UnitWidthVyAC0J11TemperatureC__G_AC0icJ5UsageVyxGAC013FloatingPointcD0VSgtAC9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle where UnitType : Dimension",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV11measurement5width5usage14hidesScaleName06numbercD0AeC11MeasurementVADV9UnitWidthVyAC0M11TemperatureC__G_AC0lcM5UsageVyAQGSbAC013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV13Configurationa": {
@@ -316939,6 +317579,28 @@
     "FormatStyle",
     "Percent",
     "RegexOutput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV11measurement5width5usage06numbercD0AgC11MeasurementVADV9UnitWidthVyAC0K11TemperatureC__G_AC0jcK5UsageVyxGAC013FloatingPointcD0VSgtAC9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle.Percent where UnitType : Dimension",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV11measurement5width5usage14hidesScaleName06numbercD0AgC11MeasurementVADV9UnitWidthVyAC0N11TemperatureC__G_AC0mcN5UsageVyASGSbAC013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle.Percent",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV13Configurationa": {
@@ -317223,6 +317885,28 @@
     "FormatStyle",
     "Currency",
     "RegexOutput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV11measurement5width5usage06numbercD0AgC11MeasurementVADV9UnitWidthVyAC0K11TemperatureC__G_AC0jcK5UsageVyxGAC013FloatingPointcD0VSgtAC9DimensionCRbzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle.Currency where UnitType : Dimension",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "measurement(width:usage:numberFormatStyle:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV11measurement5width5usage14hidesScaleName06numbercD0AgC11MeasurementVADV9UnitWidthVyAC0N11TemperatureC__G_AC0mcN5UsageVyASGSbAC013FloatingPointcD0VSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Decimal.FormatStyle.Currency",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV12currencyCodeSSvp": {

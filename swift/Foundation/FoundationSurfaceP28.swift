@@ -7990,6 +7990,8 @@ public extension ByteCountFormatStyle {
     public init(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public var locale: Locale { get { fatalError() } set { fatalError() } }
     public func locale(_ locale: Locale) -> ByteCountFormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var spellsOutZero: Bool { get { fatalError() } set { fatalError() } }
     public var style: ByteCountFormatStyle.Style { get { fatalError() } set { fatalError() } }
 }
@@ -8004,6 +8006,8 @@ public extension ByteCountFormatStyle.Attributed {
     public init(from decoder: any Decoder) throws { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> ByteCountFormatStyle.Attributed { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var spellsOutZero: Bool { fatalError() }
     public var style: ByteCountFormatStyle.Style { fatalError() }
 }
@@ -8450,6 +8454,8 @@ public extension Date.AnchoredRelativeFormatStyle {
     public func input(before input: Date) -> Date? { fatalError() }
     public var locale: Locale { get { fatalError() } set { fatalError() } }
     public func locale(_ locale: Locale) -> Date.AnchoredRelativeFormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var presentation: Date.AnchoredRelativeFormatStyle.Presentation { get { fatalError() } set { fatalError() } }
     public var unitsStyle: Date.AnchoredRelativeFormatStyle.UnitsStyle { get { fatalError() } set { fatalError() } }
 }
@@ -8461,6 +8467,8 @@ public extension Date.AttributedStyle {
     public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> Date.AttributedStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
 }
 
 public extension Date.ComponentsFormatStyle {
@@ -8469,6 +8477,8 @@ public extension Date.ComponentsFormatStyle {
     public func discreteInput(before input: Range<Date>) -> Range<Date>? { fatalError() }
     public func input(after input: Range<Date>) -> Range<Date>? { fatalError() }
     public func input(before input: Range<Date>) -> Range<Date>? { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
 }
 
 public extension Date.FormatString {
@@ -8524,6 +8534,8 @@ public extension Date.FormatStyle {
     public func input(before input: Date) -> Date? { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Date.FormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func minute(_ format: Date.FormatStyle.Symbol.Minute) -> Date.FormatStyle { fatalError() }
     public func month(_ format: Date.FormatStyle.Symbol.Month) -> Date.FormatStyle { fatalError() }
     public func parse(_ value: String) throws -> Date { fatalError() }
@@ -8551,6 +8563,8 @@ public extension Date.FormatStyle.Attributed {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public func locale(_ locale: Locale) -> Date.FormatStyle.Attributed { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func minute(_ format: Date.FormatStyle.Symbol.Minute) -> Date.FormatStyle.Attributed { fatalError() }
     public func month(_ format: Date.FormatStyle.Symbol.Month) -> Date.FormatStyle.Attributed { fatalError() }
     public func quarter(_ format: Date.FormatStyle.Symbol.Quarter) -> Date.FormatStyle.Attributed { fatalError() }
@@ -8801,6 +8815,8 @@ public extension Date.ISO8601FormatStyle {
     public static func iso8601Date(timeZone: TimeZone, dateSeparator: Date.ISO8601FormatStyle.DateSeparator) -> Self { fatalError() }
     public static func iso8601WithTimeZone(includingFractionalSeconds: Bool, dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeSeparator: Date.ISO8601FormatStyle.TimeSeparator, timeZoneSeparator: Date.ISO8601FormatStyle.TimeZoneSeparator) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func month() -> Date.ISO8601FormatStyle { fatalError() }
     public func parse(_ value: String) throws -> Date { fatalError() }
     public var parseStrategy: Date.ISO8601FormatStyle { get { fatalError() } }
@@ -8843,6 +8859,8 @@ public extension Date.IntervalFormatStyle {
     public static var interval: Date.IntervalFormatStyle { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Date.IntervalFormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func minute() -> Date.IntervalFormatStyle { fatalError() }
     public func month(_ format: Date.IntervalFormatStyle.Symbol.Month) -> Date.IntervalFormatStyle { fatalError() }
     public func second() -> Date.IntervalFormatStyle { fatalError() }
@@ -8884,6 +8902,8 @@ public extension Date.RelativeFormatStyle {
     public init(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Date.RelativeFormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var presentation: Date.RelativeFormatStyle.Presentation { fatalError() }
     public static func relative(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle) -> Self { fatalError() }
     public var unitsStyle: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
@@ -8924,6 +8944,8 @@ public extension Date.VerbatimFormatStyle {
     public func input(before input: Date) -> Date? { fatalError() }
     public var locale: Locale? { fatalError() }
     public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var parseStrategy: Date.ParseStrategy { get { fatalError() } }
     public var timeZone: TimeZone { fatalError() }
     public static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle { fatalError() }
@@ -8940,6 +8962,8 @@ public extension Date.VerbatimFormatStyle.Attributed {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle.Attributed { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public subscript<T>(dynamicMember key: WritableKeyPath<Date.VerbatimFormatStyle, T>) -> T { get { fatalError() } set { fatalError() } }
 }
 
@@ -9127,6 +9151,8 @@ public extension Decimal.FormatStyle {
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle { fatalError() }
     public static func localizedDecimal(locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: Decimal.FormatStyle.Configuration.Notation) -> Decimal.FormatStyle { fatalError() }
     public static var number: Decimal.FormatStyle { fatalError() }
     public func precision(_ p: Decimal.FormatStyle.Configuration.Precision) -> Decimal.FormatStyle { fatalError() }
@@ -9141,6 +9167,8 @@ public extension Decimal.FormatStyle.Attributed {
     public func format(_ value: Decimal) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle.Attributed { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
 }
 
 public extension Decimal.FormatStyle.Currency {
@@ -9157,6 +9185,8 @@ public extension Decimal.FormatStyle.Currency {
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle.Currency { fatalError() }
     public static func localizedCurrency(code: Locale.Currency, locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: Decimal.FormatStyle.Currency.Configuration.Notation) -> Decimal.FormatStyle.Currency { fatalError() }
     public func precision(_ p: Decimal.FormatStyle.Currency.Configuration.Precision) -> Decimal.FormatStyle.Currency { fatalError() }
     public func presentation(_ p: Decimal.FormatStyle.Currency.Configuration.Presentation) -> Decimal.FormatStyle.Currency { fatalError() }
@@ -9177,6 +9207,8 @@ public extension Decimal.FormatStyle.Percent {
     public init(locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle.Percent { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: Decimal.FormatStyle.Percent.Configuration.Notation) -> Decimal.FormatStyle.Percent { fatalError() }
     public static var percent: Decimal.FormatStyle.Percent { fatalError() }
     public func precision(_ p: Decimal.FormatStyle.Percent.Configuration.Precision) -> Decimal.FormatStyle.Percent { fatalError() }
@@ -9503,6 +9535,8 @@ public extension FloatingPointFormatStyle {
     public var hashValue: Int { get { fatalError() } }
     public init(locale: Locale) { fatalError() }
     public static func localizedDouble(locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> FloatingPointFormatStyle { fatalError() }
     public static var number: FloatingPointFormatStyle { fatalError() }
     public func rounded(rule: NumberFormatStyleConfiguration.RoundingRule, increment: Double?) -> FloatingPointFormatStyle { fatalError() }
@@ -9517,6 +9551,8 @@ public extension FloatingPointFormatStyle.Attributed {
     public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Attributed { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
 }
 
 public extension FloatingPointFormatStyle.Currency {
@@ -9533,6 +9569,8 @@ public extension FloatingPointFormatStyle.Currency {
     public init(from decoder: any Decoder) throws { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: CurrencyFormatStyleConfiguration.Notation) -> FloatingPointFormatStyle.Currency { fatalError() }
     public func precision(_ p: CurrencyFormatStyleConfiguration.Precision) -> FloatingPointFormatStyle.Currency { fatalError() }
     public func presentation(_ p: CurrencyFormatStyleConfiguration.Presentation) -> FloatingPointFormatStyle.Currency { fatalError() }
@@ -9555,6 +9593,8 @@ public extension FloatingPointFormatStyle.Percent {
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Percent { fatalError() }
     public static func localizedDoublePercentage(locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: FloatingPointFormatStyle.Percent.Configuration.Notation) -> FloatingPointFormatStyle.Percent { fatalError() }
     public static var percent: FloatingPointFormatStyle.Percent { fatalError() }
     public func precision(_ p: FloatingPointFormatStyle.Percent.Configuration.Precision) -> FloatingPointFormatStyle.Percent { fatalError() }
@@ -9579,6 +9619,8 @@ public extension FormatStyle {
     public static var dateTime: Date.FormatStyle { fatalError() }
     public static var interval: Date.IntervalFormatStyle { fatalError() }
     public static var iso8601: Date.ISO8601FormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func name(style: PersonNameComponents.FormatStyle.Style) -> Self { fatalError() }
     public static var number: FloatingPointFormatStyle { fatalError() }
     public static var percent: FloatingPointFormatStyle.Percent { fatalError() }
@@ -9747,6 +9789,8 @@ public extension IntegerFormatStyle {
     public var hashValue: Int { get { fatalError() } }
     public init(locale: Locale) { fatalError() }
     public static func localizedInteger(locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> IntegerFormatStyle { fatalError() }
     public static var number: IntegerFormatStyle { fatalError() }
     public func precision(_ p: NumberFormatStyleConfiguration.Precision) -> IntegerFormatStyle { fatalError() }
@@ -9762,6 +9806,8 @@ public extension IntegerFormatStyle.Attributed {
     public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> IntegerFormatStyle.Attributed { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
 }
 
 public extension IntegerFormatStyle.Currency {
@@ -9779,6 +9825,8 @@ public extension IntegerFormatStyle.Currency {
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> IntegerFormatStyle.Currency { fatalError() }
     public static func localizedIntegerCurrency(code: Locale.Currency, locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: CurrencyFormatStyleConfiguration.Notation) -> IntegerFormatStyle.Currency { fatalError() }
     public func precision(_ p: CurrencyFormatStyleConfiguration.Precision) -> IntegerFormatStyle.Currency { fatalError() }
     public func presentation(_ p: CurrencyFormatStyleConfiguration.Presentation) -> IntegerFormatStyle.Currency { fatalError() }
@@ -9801,6 +9849,8 @@ public extension IntegerFormatStyle.Percent {
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> IntegerFormatStyle.Percent { fatalError() }
     public static func localizedIntegerPercentage(locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public func notation(_ notation: IntegerFormatStyle.Percent.Configuration.Notation) -> IntegerFormatStyle.Percent { fatalError() }
     public static var percent: IntegerFormatStyle.Percent { fatalError() }
     public func precision(_ p: IntegerFormatStyle.Percent.Configuration.Precision) -> IntegerFormatStyle.Percent { fatalError() }
@@ -9888,10 +9938,12 @@ public extension ListFormatStyle {
     public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(memberStyle: Style) { fatalError() }
-    public var listType: ListFormatStyle.ListType { fatalError() }
+    public var listType: ListFormatStyle<Style, Base>.ListType { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> ListFormatStyle<Style, Base> { fatalError() }
-    public var width: ListFormatStyle.Width { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public var width: ListFormatStyle<Style, Base>.Width { fatalError() }
 }
 
 public extension ListFormatStyle.ListType {
@@ -10648,8 +10700,10 @@ public extension Measurement.AttributedStyle {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ measurement: Measurement<UnitTemperature>) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
-    public func locale(_ locale: Locale) -> Measurement.AttributedStyle { fatalError() }
-    public subscript<T>(dynamicMember key: WritableKeyPath<Measurement.FormatStyle, T>) -> T { get { fatalError() } set { fatalError() } }
+    public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.AttributedStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public subscript<T>(dynamicMember key: WritableKeyPath<Measurement<UnitTemperature>.FormatStyle, T>) -> T { get { fatalError() } set { fatalError() } }
 }
 
 public extension Measurement.AttributedStyle.ByteCount {
@@ -10659,9 +10713,11 @@ public extension Measurement.AttributedStyle.ByteCount {
     public func format(_ value: Measurement<UnitInformationStorage>) -> AttributedString { fatalError() }
     public var includesActualByteCount: Bool { get { fatalError() } set { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
-    public init(style: Measurement.AttributedStyle.ByteCount.Style, allowedUnits: Measurement.AttributedStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
+    public init(style: Measurement<UnitTemperature>.AttributedStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.AttributedStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public var locale: Locale { get { fatalError() } set { fatalError() } }
-    public func locale(_ locale: Locale) -> Measurement.AttributedStyle.ByteCount { fatalError() }
+    public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.AttributedStyle.ByteCount { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var spellsOutZero: Bool { get { fatalError() } set { fatalError() } }
     public var style: Measurement.AttributedStyle.ByteCount.Style { get { fatalError() } set { fatalError() } }
 }
@@ -10673,10 +10729,12 @@ public extension Measurement.FormatStyle {
     public func format(_ measurement: Measurement<UnitTemperature>) -> String { fatalError() }
     public var hidesScaleName: Bool { get { fatalError() } set { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
-    public init(width: Measurement.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
-    public init(width: Measurement.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
+    public init(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
+    public init(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
     public var locale: Locale { fatalError() }
-    public func locale(_ locale: Locale) -> Measurement.FormatStyle { fatalError() }
+    public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.FormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var numberFormatStyle: FloatingPointFormatStyle? { fatalError() }
     public var usage: MeasurementFormatUnitUsage<UnitTemperature>? { fatalError() }
     public var width: Measurement.FormatStyle.UnitWidth { fatalError() }
@@ -10685,15 +10743,17 @@ public extension Measurement.FormatStyle {
 public extension Measurement.FormatStyle.ByteCount {
     public var allowedUnits: Measurement.FormatStyle.ByteCount.Units { fatalError() }
     public var attributed: Measurement.AttributedStyle.ByteCount { get { fatalError() } }
-    public static func byteCount(style: Measurement.FormatStyle.ByteCount.Style, allowedUnits: Measurement.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
+    public static func byteCount(style: Measurement<UnitTemperature>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Measurement<UnitInformationStorage>) -> String { fatalError() }
     public var includesActualByteCount: Bool { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
-    public init(style: Measurement.FormatStyle.ByteCount.Style, allowedUnits: Measurement.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
+    public init(style: Measurement<UnitTemperature>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
-    public func locale(_ locale: Locale) -> Measurement.FormatStyle.ByteCount { fatalError() }
+    public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.FormatStyle.ByteCount { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var spellsOutZero: Bool { fatalError() }
     public var style: Measurement.FormatStyle.ByteCount.Style { fatalError() }
 }
@@ -14238,6 +14298,8 @@ public extension PersonNameComponents.AttributedStyle {
     public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> PersonNameComponents.AttributedStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var style: PersonNameComponents.FormatStyle.Style { fatalError() }
 }
 
@@ -14251,6 +14313,8 @@ public extension PersonNameComponents.FormatStyle {
     public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> PersonNameComponents.FormatStyle { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func name(style: PersonNameComponents.FormatStyle.Style) -> Self { fatalError() }
     public var parseStrategy: PersonNameComponents.ParseStrategy { get { fatalError() } }
     public var style: PersonNameComponents.FormatStyle.Style { fatalError() }
@@ -15184,6 +15248,8 @@ public extension URL.FormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(scheme: URL.FormatStyle.ComponentDisplayOption, user: URL.FormatStyle.ComponentDisplayOption, password: URL.FormatStyle.ComponentDisplayOption, host: URL.FormatStyle.HostDisplayOption, port: URL.FormatStyle.ComponentDisplayOption, path: URL.FormatStyle.ComponentDisplayOption, query: URL.FormatStyle.ComponentDisplayOption, fragment: URL.FormatStyle.ComponentDisplayOption) { fatalError() }
     public func locale(_ locale: Locale) -> Self { fatalError() }
+    public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
+    public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public var parseStrategy: URL.ParseStrategy { get { fatalError() } }
     public func password(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
     public func path(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
