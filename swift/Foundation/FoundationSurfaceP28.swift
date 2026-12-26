@@ -12577,7 +12577,6 @@ public extension NSDecimalNumber {
     public func adding(_ decimalNumber: NSDecimalNumber) -> NSDecimalNumber { fatalError() }
     public func adding(_ decimalNumber: NSDecimalNumber, withBehavior behavior: (NSDecimalNumberBehaviors)?) -> NSDecimalNumber { fatalError() }
     public func compare(_ decimalNumber: NSNumber) -> ComparisonResult { fatalError() }
-    public var decimalValue: Decimal { get { fatalError() } }
     public class var defaultBehavior: NSDecimalNumberBehaviors { fatalError() }
     public func dividing(by decimalNumber: NSDecimalNumber) -> NSDecimalNumber { fatalError() }
     public func dividing(by decimalNumber: NSDecimalNumber, withBehavior behavior: (NSDecimalNumberBehaviors)?) -> NSDecimalNumber { fatalError() }

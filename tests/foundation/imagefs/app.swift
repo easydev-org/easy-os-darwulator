@@ -25,7 +25,7 @@ struct App {
         print("img2=dir=\(fm.isDirectory(atPath: UnsafePointer(dw_strdup("/usr/lib")!))) file=\(fm.fileExists(atPath: UnsafePointer(dw_strdup("/etc/hostname")!))) missing=\(fm.fileExists(atPath: UnsafePointer(dw_strdup("/etc/nope")!)) == 0) size=\(fm.fileSize(atPath: UnsafePointer(dw_strdup("/usr/lib/data.bin")!)))")
         let attrs = fm.attributesOfItem(atPath: UnsafePointer(dw_strdup("/usr/lib/data.bin")!))!
         let type = String(cString: attrs.stringForKey(NSString(utf8String: "NSFileType"))!.utf8String!)
-        print("img3=\(type) \(attrs.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue())")
+        print("img3=\(type) \(attrs.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue)")
         // read-only image: writes must fail and host files must stay hidden
         let w = NSString(utf8String: "x").writeToFile(UnsafePointer(dw_strdup("/etc/new.txt")!))
         print("img4=write=\(w) hostHidden=\(fm.fileExists(atPath: UnsafePointer(dw_strdup("/tmp/dw_foundation_test")!)) == 0)")

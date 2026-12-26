@@ -9,7 +9,7 @@ struct App {
         let att = NSTextAttachment(data: data, ofType: NSString(utf8String: "public.png"))
         att.setBounds(0, 0)
         let attStr = NSAttributedString.attributedString(with: att)
-        print("att1=\(String(cString: attStr.string().utf8String!)) \(attStr.length) \(attStr.containsAttachments()) \(attStr.attachmentAt(0) === att) \(att.contentsData()!.length) \(String(cString: att.fileType()!.utf8String!))")
+        print("att1=\(String(cString: attStr.string.utf8String!)) \(attStr.length) \(attStr.containsAttachments()) \(attStr.attachmentAt(0) === att) \(att.contentsData()!.length) \(String(cString: att.fileType()!.utf8String!))")
         let ma = NSMutableAttributedString(string: "abc\u{FFFC}xyz")
         let attrs = NSDictionary()
         attrs.setObject(att, forKey: NSString(utf8String: NSAttributedStringKey.attachment))
@@ -110,7 +110,7 @@ struct App {
         // directory attributes
         let da = fm.attributesOfItem(atPath: fmroot + "/sub", error: &err)!
         let dtype = String(cString: da.stringForKey(NSString(utf8String: "NSFileType"))!.utf8String!)
-        let dsize = da.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue()
+        let dsize = da.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue
         print("fmattr=\(miss == nil) \(sub != nil) \(dtype) \(dsize >= 0) \(err == nil)")
         _ = fm.removeItem(atPath: fmroot, error: nil)
     }

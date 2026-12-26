@@ -458,7 +458,7 @@ open class CALayer: NSObject {
             if let colors = grad.colors, !colors.isEmpty {
                 var locs: [CGFloat] = []
                 if let gl = grad.locations {
-                    for v in gl { locs.append(CGFloat(v.doubleValue())) }
+                    for v in gl { locs.append(CGFloat(v.doubleValue)) }
                 } else {
                     let n = max(1, colors.count - 1)
                     for i in 0..<colors.count { locs.append(CGFloat(i) / CGFloat(n)) }

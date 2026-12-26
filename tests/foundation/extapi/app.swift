@@ -18,7 +18,7 @@ struct App {
         print("str5=\(String(cString: repl.utf8String!)) sub=\(String(cString: NSString(utf8String: "abcdef").substringFromIndex(2).utf8String!)) \(String(cString: NSString(utf8String: "abcdef").substringToIndex(3).utf8String!))")
         let enc = NSString(utf8String: "hi").dataUsingEncoding(4)!
         let dec = NSString(data: enc, encoding: 4)!
-        print("str6=\(enc.length) \(String(cString: dec.utf8String!)) bool=\(NSString(utf8String: "yes").boolValue()) \(NSString(utf8String: "0").boolValue()) \(NSString(utf8String: "12.5").floatValue())")
+        print("str6=\(enc.length) \(String(cString: dec.utf8String!)) bool=\(NSString(utf8String: "yes").boolValue) \(NSString(utf8String: "0").boolValue) \(NSString(utf8String: "12.5").floatValue)")
 
         // ---- Base64 ----
         let bdata = NSData(bytes: [72, 101, 108, 108, 111], count: 5) // "Hello"

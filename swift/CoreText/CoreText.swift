@@ -534,7 +534,7 @@ public func CTLineCreateWithAttributedString(_ attr: NSAttributedString, default
                     color = _ctColorFromAttribute(c)
                 }
                 if let k = dict.objectForKey(NSString(utf8String: CTAttribute.kern)) as? NSNumber {
-                    kern = CGFloat(k.doubleValue())
+                    kern = CGFloat(k.doubleValue)
                 }
                 if let p = dict.objectForKey(NSString(utf8String: CTAttribute.paragraphStyle)) as? CTParagraphStyle {
                     style = p

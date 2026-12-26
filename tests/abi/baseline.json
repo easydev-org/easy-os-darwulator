@@ -153218,15 +153218,6 @@
     "isEqualToNumber(_:)"
    ]
   },
-  "c:@CM@Foundation@objc(cs)NSNumber(im)stringValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func stringValue() -> NSString",
-   "title": [
-    "NSNumber",
-    "stringValue()"
-   ]
-  },
   "c:@CM@Foundation@objc(cs)NSProcessInfo(im)activeProcessorCount": {
    "access": "public",
    "kind": "swift.method",
@@ -153344,15 +153335,6 @@
     "appendString(_:)"
    ]
   },
-  "c:@CM@Foundation@objc(cs)NSString(im)boolValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func boolValue() -> Int32",
-   "title": [
-    "NSString",
-    "boolValue()"
-   ]
-  },
   "c:@CM@Foundation@objc(cs)NSString(im)capitalizedString": {
    "access": "public",
    "kind": "swift.method",
@@ -153434,24 +153416,6 @@
     "dataUsingEncoding(_:)"
    ]
   },
-  "c:@CM@Foundation@objc(cs)NSString(im)doubleValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func doubleValue() -> Double",
-   "title": [
-    "NSString",
-    "doubleValue()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSString(im)floatValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func floatValue() -> Double",
-   "title": [
-    "NSString",
-    "floatValue()"
-   ]
-  },
   "c:@CM@Foundation@objc(cs)NSString(im)hasPrefix:": {
    "access": "public",
    "kind": "swift.method",
@@ -153477,24 +153441,6 @@
    "title": [
     "NSString",
     "init(data:encoding:)"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSString(im)intValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func intValue() -> Int32",
-   "title": [
-    "NSString",
-    "intValue()"
-   ]
-  },
-  "c:@CM@Foundation@objc(cs)NSString(im)integerValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func integerValue() -> Int64",
-   "title": [
-    "NSString",
-    "integerValue()"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSString(im)isEqualToString:": {
@@ -153666,6 +153612,51 @@
    "title": [
     "NSString",
     "uppercaseString()"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSString(py)boolValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var boolValue: Bool { get }",
+   "title": [
+    "NSString",
+    "boolValue"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSString(py)doubleValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var doubleValue: Double { get }",
+   "title": [
+    "NSString",
+    "doubleValue"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSString(py)floatValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var floatValue: Float { get }",
+   "title": [
+    "NSString",
+    "floatValue"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSString(py)intValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var intValue: Int32 { get }",
+   "title": [
+    "NSString",
+    "intValue"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSString(py)integerValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var integerValue: Int { get }",
+   "title": [
+    "NSString",
+    "integerValue"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSUUID(im)initWithUUIDString:": {
@@ -154213,15 +154204,6 @@
     "lengthInUTF16()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSAttributedString(im)string": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func string() -> NSString",
-   "title": [
-    "NSAttributedString",
-    "string()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSAttributedString(py)length": {
    "access": "public",
    "kind": "swift.property",
@@ -154229,6 +154211,15 @@
    "title": [
     "NSAttributedString",
     "length"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSAttributedString(py)string": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var string: String { get }",
+   "title": [
+    "NSAttributedString",
+    "string"
    ]
   },
   "c:@M@Foundation@objc(cs)NSBackgroundActivityScheduler": {
@@ -155520,31 +155511,31 @@
     "decimalNumberWithString(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSDecimalNumber(cm)notANumber": {
+  "c:@M@Foundation@objc(cs)NSDecimalNumber(cpy)notANumber": {
    "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func notANumber() -> NSDecimalNumber",
+   "kind": "swift.type.property",
+   "sig": "@objc class var notANumber: NSDecimalNumber { get }",
    "title": [
     "NSDecimalNumber",
-    "notANumber()"
+    "notANumber"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSDecimalNumber(cm)one": {
+  "c:@M@Foundation@objc(cs)NSDecimalNumber(cpy)one": {
    "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func one() -> NSDecimalNumber",
+   "kind": "swift.type.property",
+   "sig": "@objc class var one: NSDecimalNumber { get }",
    "title": [
     "NSDecimalNumber",
-    "one()"
+    "one"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSDecimalNumber(cm)zero": {
+  "c:@M@Foundation@objc(cs)NSDecimalNumber(cpy)zero": {
    "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func zero() -> NSDecimalNumber",
+   "kind": "swift.type.property",
+   "sig": "@objc class var zero: NSDecimalNumber { get }",
    "title": [
     "NSDecimalNumber",
-    "zero()"
+    "zero"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDecimalNumber(im)decimalNumberByAdding:": {
@@ -155601,24 +155592,6 @@
     "decimalString()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSDecimalNumber(im)doubleValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "override func doubleValue() -> Double",
-   "title": [
-    "NSDecimalNumber",
-    "doubleValue()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSDecimalNumber(im)intValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "override func intValue() -> Int64",
-   "title": [
-    "NSDecimalNumber",
-    "intValue()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSDecimalNumber(im)roundedString:": {
    "access": "public",
    "kind": "swift.method",
@@ -155626,6 +155599,24 @@
    "title": [
     "NSDecimalNumber",
     "roundedString(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDecimalNumber(py)doubleValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var doubleValue: Double { get }",
+   "title": [
+    "NSDecimalNumber",
+    "doubleValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDecimalNumber(py)intValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var intValue: Int { get }",
+   "title": [
+    "NSDecimalNumber",
+    "intValue"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDecimalNumberHandler": {
@@ -158261,24 +158252,6 @@
     "NSNumber"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSNumber(im)boolValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func boolValue() -> Int32",
-   "title": [
-    "NSNumber",
-    "boolValue()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSNumber(im)doubleValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func doubleValue() -> Double",
-   "title": [
-    "NSNumber",
-    "doubleValue()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSNumber(im)initWithBool:": {
    "access": "public",
    "kind": "swift.init",
@@ -158306,15 +158279,6 @@
     "init(int64:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSNumber(im)intValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func intValue() -> Int64",
-   "title": [
-    "NSNumber",
-    "intValue()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSNumber(im)isFloat": {
    "access": "public",
    "kind": "swift.method",
@@ -158322,6 +158286,60 @@
    "title": [
     "NSNumber",
     "isFloat()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)boolValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var boolValue: Bool { get }",
+   "title": [
+    "NSNumber",
+    "boolValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)decimalValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var decimalValue: Decimal { get }",
+   "title": [
+    "NSNumber",
+    "decimalValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)doubleValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var doubleValue: Double { get }",
+   "title": [
+    "NSNumber",
+    "doubleValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)floatValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var floatValue: Float { get }",
+   "title": [
+    "NSNumber",
+    "floatValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)intValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var intValue: Int { get }",
+   "title": [
+    "NSNumber",
+    "intValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)stringValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var stringValue: String { get }",
+   "title": [
+    "NSNumber",
+    "stringValue"
    ]
   },
   "c:@M@Foundation@objc(cs)NSNumberFormatter": {
@@ -161829,13 +161847,13 @@
     "init()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSUUID(im)uuidString": {
+  "c:@M@Foundation@objc(cs)NSUUID(py)uuidString": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func uuidString() -> NSString",
+   "kind": "swift.property",
+   "sig": "@objc var uuidString: String { get }",
    "title": [
     "NSUUID",
-    "uuidString()"
+    "uuidString"
    ]
   },
   "c:@M@Foundation@objc(cs)NSUbiquitousKeyValueStore": {
@@ -206743,15 +206761,6 @@
     "NSDecimalNumber",
     "RoundingMode",
     "init(rawValue:)"
-   ]
-  },
-  "s:10Foundation15NSDecimalNumberC12decimalValueSo0B0avp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var decimalValue: Decimal { get }",
-   "title": [
-    "NSDecimalNumber",
-    "decimalValue"
    ]
   },
   "s:10Foundation15NSDecimalNumberC13decimalStringACSS_tcfc": {

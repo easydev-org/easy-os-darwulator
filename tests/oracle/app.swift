@@ -44,7 +44,7 @@ struct OracleApp {
         // ---- JSON / plist round-trip ----
         let json = "{\"a\":1,\"b\":[true,false,null],\"c\":{\"d\":\"x\"}}"
         let obj = NSJSONSerialization.JSONObject(with: Data(Array(json.utf8)).ns, options: 0) as? NSDictionary
-        let n = obj?.numberForKey(NSString(utf8String: "a"))?.intValue() ?? -1
+        let n = obj?.numberForKey(NSString(utf8String: "a"))?.intValue ?? -1
         let arr = obj?.objectForKey(NSString(utf8String: "b")) as? NSArray
         let nested = obj?.objectForKey(NSString(utf8String: "c")) as? NSDictionary
         print("json=a=\(n) arr=\(arr?.count() ?? 0) d=\(nested?.stringForKey(NSString(utf8String: "d")).map { String(cString: $0.utf8String!) } ?? "")")

@@ -42,7 +42,7 @@ struct App {
 
         // NSURLComponents ObjC bridge
         let uc = NSURLComponentsObjC(string: NSString(utf8String: "https://u:p@example.com:8443/a/b?x=1&y=2#frag"))!
-        print("uc=\(String(cString: uc.scheme()!.utf8String!)) \(String(cString: uc.host()!.utf8String!)) \(uc.port()!.intValue()) \(String(cString: uc.path().utf8String!)) \(String(cString: uc.query()!.utf8String!)) \(String(cString: uc.fragment()!.utf8String!))")
+        print("uc=\(String(cString: uc.scheme()!.utf8String!)) \(String(cString: uc.host()!.utf8String!)) \(uc.port()!.intValue) \(String(cString: uc.path().utf8String!)) \(String(cString: uc.query()!.utf8String!)) \(String(cString: uc.fragment()!.utf8String!))")
         let qis = uc.queryItems()!
         print("ucq=\(qis.count()) \(qis.objectAt(0) is NSURLQueryItemObjC) \(uc.URL()!.absoluteString().map { String(cString: $0) } ?? "")")
         let asArr = NSMutableArray()

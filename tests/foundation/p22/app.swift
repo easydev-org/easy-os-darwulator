@@ -218,8 +218,8 @@ struct P22App {
             var jsonData = ""
             let tjson = sess.dataTask(with: NSURLRequest(url: jsonURL.ns)) { d, r, e in
                 if let d, let root = NSJSONSerialization.JSONObject(with: d, options: 0) as? NSDictionary {
-                    let okv = root.numberForKey(NSString(utf8String: "ok"))?.boolValue() ?? 0
-                    let nv = root.numberForKey(NSString(utf8String: "n"))?.intValue() ?? 0
+                    let okv = root.numberForKey(NSString(utf8String: "ok"))?.boolValue ?? false
+                    let nv = root.numberForKey(NSString(utf8String: "n"))?.intValue ?? 0
                     jsonData = "ok:\(okv):n:\(nv)"
                 }
             }

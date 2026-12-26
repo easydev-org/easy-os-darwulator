@@ -15,7 +15,7 @@ struct P12Test {
         let box = NSNumber(int64: 99)
         objc_setAssociatedObject(t, key, box, OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         let got = objc_getAssociatedObject(t, key) as? NSNumber
-        print("assoc=\(got?.intValue() ?? -1) same=\(got === box)")
+        print("assoc=\(got?.intValue ?? -1) same=\(got === box)")
         objc_setAssociatedObject(t, key, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         print("assoc2=\(objc_getAssociatedObject(t, key) == nil)")
         // dynamic method lookup / IMP roundtrip

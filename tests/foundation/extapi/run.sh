@@ -19,7 +19,7 @@ str2=Hello World Foo
 str3=prefix_common_
 str4=true true
 str5=a:b:c sub=cdef abc
-str6=2 hi bool=1 0 12.5
+str6=2 hi bool=true false 12.5
 b64=SGVsbG8=
 b64d=5 72 111 eq=1
 b64b=+/8A ign=true bad=true

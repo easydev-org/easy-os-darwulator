@@ -1098,7 +1098,7 @@ open class NSTableCellView: NSView {
         objectValue = v
         if let s = v as? String { textField?.stringValue = s }
         else if let s = v as? NSString { textField?.stringValue = String(cString: s.utf8String!) }
-        else if let n = v as? NSNumber { textField?.stringValue = "\(n.intValue())" }
+        else if let n = v as? NSNumber { textField?.stringValue = "\(n.intValue)" }
     }
 }
 
@@ -1432,7 +1432,7 @@ open class NSOutlineView: NSTableView {
     }
     public func _p18Same(_ a: Any, _ b: Any) -> Bool {
         if let sa = a as? String, let sb = b as? String { return sa == sb }
-        if let na = a as? NSNumber, let nb = b as? NSNumber { return na.intValue() == nb.intValue() }
+        if let na = a as? NSNumber, let nb = b as? NSNumber { return na.intValue == nb.intValue }
         if let x = a as AnyObject?, let y = b as AnyObject? { return x === y }
         return false
     }

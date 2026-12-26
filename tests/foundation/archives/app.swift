@@ -24,8 +24,8 @@ struct App {
         let un = NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(archived)!
         let ua = un as! NSArray
         let us = ua.objectAt(0) as! NSString
-        let unum = ua.numberAt(1)!.intValue()
-        let udbl = ua.numberAt(2)!.doubleValue()
+        let unum = ua.numberAt(1)!.intValue
+        let udbl = ua.numberAt(2)!.doubleValue
         let udict = ua.objectAt(3) as! NSDictionary
         let ustr = udict.stringForKey(NSString(utf8String: "str"))!
         print("unarch=\(ua.count()) \(String(cString: us.utf8String!)) \(unum) \(udbl) \(String(cString: ustr.utf8String!)) \(udict.count())")
@@ -73,7 +73,7 @@ struct App {
         let plist = proot.objectForKey(NSString(utf8String: "list")) as! NSArray
         var bad = 0
         if NSPropertyListSerialization.propertyList(with: NSData(bytes: [65, 66], count: 2), options: 0, format: nil, error: nil) == nil { bad = 1 }
-        print("plist=\(String(cString: pname.utf8String!)) \(proot.numberForKey(NSString(utf8String: "version"))!.intValue()) \(plist.count()) bad=\(bad) roundtrip=true")
+        print("plist=\(String(cString: pname.utf8String!)) \(proot.numberForKey(NSString(utf8String: "version"))!.intValue) \(plist.count()) bad=\(bad) roundtrip=true")
 
         // ---- NSURLSession ----
         let path = "/tmp/dw_arch_net.txt"

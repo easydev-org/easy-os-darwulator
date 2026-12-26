@@ -22,7 +22,7 @@ struct App {
         print("strfile2=\(threw)")
         // NSUUID(string:)
         let u = NSUUID(uuidString: NSString(utf8String: "12345678-9abc-def0-1234-56789abcdef0"))!
-        print("uuid=\(String(cString: u.uuidString().utf8String!)) bad=\(NSUUID(uuidString: NSString(utf8String: "not-a-uuid")) == nil) \(NSUUID.UUIDWithUUIDString(NSString(utf8String: "00000000-0000-0000-0000-000000000000")) != nil)")
+        print("uuid=\(String(cString: u.uuidString.utf8String!)) bad=\(NSUUID(uuidString: NSString(utf8String: "not-a-uuid")) == nil) \(NSUUID.UUIDWithUUIDString(NSString(utf8String: "00000000-0000-0000-0000-000000000000")) != nil)")
         // NSIndexPath extras
         let ia = NSArray()
         ia.addNumber(NSNumber(int64: 2)); ia.addNumber(NSNumber(int64: 5))

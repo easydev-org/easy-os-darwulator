@@ -13,7 +13,7 @@ class KVOObserver: NSObject {
     @objc(observeValueForKeyPath:ofObject:change:context:)
     func observe(_ keyPath: NSString?, of object: NSObject?, change: NSDictionary?, context: UnsafeMutableRawPointer?) {
         let kp = keyPath.map { String(cString: $0.utf8String!) } ?? "?"
-        let kind = (change?.objectForKey(NSString(utf8String: "kind")) as? NSNumber)?.intValue() ?? -1
+        let kind = (change?.objectForKey(NSString(utf8String: "kind")) as? NSNumber)?.intValue ?? -1
         events.append("\(kp):kind=\(kind):ctx=\(context != nil ? 1 : 0)")
     }
 }

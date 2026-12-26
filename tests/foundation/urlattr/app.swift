@@ -24,7 +24,7 @@ struct App {
         ma.addAttribute(NSString(utf8String: "color"), value: red, range: NSRange(location: 0, length: 5))
         let bold = NSString(utf8String: "bold")
         ma.addAttribute(font, value: bold, range: NSRange(location: 0, length: 5))
-        print("as1=\(String(cString: ma.string().utf8String!)) \(ma.length) \(String(cString: (ma.attribute(NSString(utf8String: "color"), atIndex: 1) as! NSString).utf8String!)) \(String(cString: (ma.attribute(font, atIndex: 4) as! NSString).utf8String!)) \(ma.attribute(NSString(utf8String: "color"), atIndex: 6) == nil)")
+        print("as1=\(String(cString: ma.string.utf8String!)) \(ma.length) \(String(cString: (ma.attribute(NSString(utf8String: "color"), atIndex: 1) as! NSString).utf8String!)) \(String(cString: (ma.attribute(font, atIndex: 4) as! NSString).utf8String!)) \(ma.attribute(NSString(utf8String: "color"), atIndex: 6) == nil)")
         var eff = NSRange(location: 0, length: 0)
         let a1 = ma.attributes(at: 2, effectiveRange: &eff)
         print("as2=\(a1!.count()) \(eff.location),\(eff.length)")
@@ -38,13 +38,13 @@ struct App {
         let ins = NSMutableAttributedString(string: "XX")
         ins.addAttribute(font, value: bold, range: NSRange(location: 0, length: 2))
         ma.insertAttributedString(ins, at: 5)
-        print("as5=\(String(cString: ma.string().utf8String!)) \(String(cString: (ma.attribute(font, atIndex: 5) as! NSString).utf8String!)) \(String(cString: (ma.attribute(font, atIndex: 6) as! NSString).utf8String!))")
+        print("as5=\(String(cString: ma.string.utf8String!)) \(String(cString: (ma.attribute(font, atIndex: 5) as! NSString).utf8String!)) \(String(cString: (ma.attribute(font, atIndex: 6) as! NSString).utf8String!))")
         ma.deleteCharacters(in: NSRange(location: 5, length: 2))
-        print("as6=\(String(cString: ma.string().utf8String!)) \(ma.length)")
+        print("as6=\(String(cString: ma.string.utf8String!)) \(ma.length)")
         let repl = NSMutableAttributedString(string: "abc")
         repl.addAttribute(NSString(utf8String: "k"), value: NSString(utf8String: "v"), range: NSRange(location: 0, length: 3))
         repl.replaceCharacters(in: NSRange(location: 1, length: 1), with: NSString(utf8String: "ZZZ"))
-        print("as7=\(String(cString: repl.string().utf8String!)) \(String(cString: (repl.attribute(NSString(utf8String: "k"), atIndex: 0) as! NSString).utf8String!)) \(String(cString: (repl.attribute(NSString(utf8String: "k"), atIndex: 3) as! NSString).utf8String!))")
+        print("as7=\(String(cString: repl.string.utf8String!)) \(String(cString: (repl.attribute(NSString(utf8String: "k"), atIndex: 0) as! NSString).utf8String!)) \(String(cString: (repl.attribute(NSString(utf8String: "k"), atIndex: 3) as! NSString).utf8String!))")
 
         // ---- NSFileManager richer API ----
         let fm = NSFileManager.defaultManager()
@@ -56,7 +56,7 @@ struct App {
         _ = fm.createDirectory(atPath: root + "/sub", withIntermediateDirectories: 0, attributes: nil, error: nil)
         _ = NSData(bytes: [98, 10], count: 2).writeToFile(root + "/sub/b.txt")
         let attrs = fm.attributesOfItem(atPath: f1, error: nil)!
-        print("fm1=\(attrs.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue()) \(String(cString: attrs.stringForKey(NSString(utf8String: "NSFileType"))!.utf8String!)) \(attrs.numberForKey(NSString(utf8String: "NSFileModificationDate"))!.doubleValue() > 0) \(attrs.numberForKey(NSString(utf8String: "NSFilePosixPermissions"))!.intValue() & 0o777) \(attrs.numberForKey(NSString(utf8String: "NSFileOwnerAccountID")) != nil)")
+        print("fm1=\(attrs.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue) \(String(cString: attrs.stringForKey(NSString(utf8String: "NSFileType"))!.utf8String!)) \(attrs.numberForKey(NSString(utf8String: "NSFileModificationDate"))!.doubleValue > 0) \(attrs.numberForKey(NSString(utf8String: "NSFilePosixPermissions"))!.intValue & 0o777) \(attrs.numberForKey(NSString(utf8String: "NSFileOwnerAccountID")) != nil)")
         var errPtr: UnsafeRawPointer? = nil
         let missing = fm.attributesOfItem(atPath: root + "/nope", error: &errPtr)
         let errObj = errPtr != nil ? Unmanaged<NSObject>.fromOpaque(errPtr!).takeUnretainedValue() as! NSError : nil

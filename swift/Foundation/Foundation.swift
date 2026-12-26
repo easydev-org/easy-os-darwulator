@@ -222,18 +222,30 @@ public class NSNumber: NSObject {
         cf = CFNumberCreate(nil, 6, &v)
     }
 
-    @objc public func intValue() -> Int64 {
+    @objc public var intValue: Int {
         if CFGetTypeID(cf) == CF_TYPE_BOOLEAN { return CFBooleanGetValue(cf) != 0 ? 1 : 0 }
         var v: Int64 = 0
         _ = CFNumberGetValue(cf, 4, &v)
-        return v
+        return Int(v)
     }
 
-    @objc public func doubleValue() -> Double {
+    @objc public var doubleValue: Double {
         var v: Double = 0
         _ = CFNumberGetValue(cf, 6, &v)
         return v
     }
+
+    @objc public var boolValue: Bool { return intValue != 0 }
+    @objc public var floatValue: Float { return Float(doubleValue) }
+    @objc public var stringValue: String {
+        if isFloat() != 0 {
+            let v = doubleValue
+            if v == v.rounded() && abs(v) < 1e15 { return String(Int64(v)) }
+            return String(v)
+        }
+        return String(intValue)
+    }
+    @objc public var decimalValue: Decimal { return Decimal(intValue) }
 
     @objc public func isFloat() -> Int32 { CFNumberIsFloatType(cf) ? 1 : 0 }
     @objc public init(bool value: Int32) {
@@ -241,7 +253,6 @@ public class NSNumber: NSObject {
         var v = Int64(value != 0 ? 1 : 0)
         cf = CFNumberCreate(nil, 4, &v)
     }
-    @objc public func boolValue() -> Int32 { return intValue() != 0 ? 1 : 0 }
     func cfValue() -> UnsafeRawPointer? { cf }
     deinit { if let c = cf { CFRelease(c) } }
 }
@@ -991,8 +1002,15 @@ extension NSString {
     @objc public func appendString(_ other: NSString) {
         CFStringAppend(cfValue(), other.cfValue())
     }
-    @objc public func intValue() -> Int32 { CFStringGetIntValue(cfValue()) }
-    @objc public func doubleValue() -> Double { CFStringGetDoubleValue(cfValue()) }
+    @objc public var intValue: Int32 { CFStringGetIntValue(cfValue()) }
+    @objc public var doubleValue: Double { CFStringGetDoubleValue(cfValue()) }
+    @objc public var floatValue: Float { Float(CFStringGetDoubleValue(cfValue())) }
+    @objc public var integerValue: Int { Int(CFStringGetIntValue(cfValue())) }
+    @objc public var boolValue: Bool {
+        let s = String(cString: utf8String!).lowercased()
+        if s == "yes" || s == "true" { return true }
+        return (Int64(_dwParseDouble(s) ?? 0) != 0)
+    }
 }
 
 extension NSArray {
@@ -1300,7 +1318,7 @@ public func dw_foundation_json_dict_int(_ d: UnsafeRawPointer?, _ key: UnsafePoi
     let v = CFDictionaryGetValue(d, k)
     if let k { CFRelease(k) }
     guard let v else { return 0 }
-    return NSNumber(int64: 0).adopt(v).intValue()
+    return Int64(NSNumber(int64: 0).adopt(v).intValue)
 }
 
 @_cdecl("dw_foundation_json_dict_get")
@@ -1329,7 +1347,7 @@ public func dw_foundation_json_arr_count(_ a: UnsafeRawPointer?) -> Int { return
 @_cdecl("dw_foundation_json_arr_num")
 public func dw_foundation_json_arr_num(_ a: UnsafeRawPointer?, _ i: Int) -> Double {
     guard let v = CFArrayGetValueAtIndex(a, i) else { return 0 }
-    return NSNumber(int64: 0).adopt(v).doubleValue()
+    return NSNumber(int64: 0).adopt(v).doubleValue
 }
 
 // ---- Additional Foundation classes: NSNull, NSValue, NSError, NSNotificationCenter,
@@ -1463,7 +1481,7 @@ public class NSError: NSObject {
         let k = NSString(utf8String: "NSUnderlyingErrorDomain")
         let ck = NSString(utf8String: "NSUnderlyingErrorCode")
         if let d = ui.stringForKey(k), let c = ui.numberForKey(ck) {
-            return NSError(domain: d.utf8String, code: c.intValue(), userInfo: nil)
+            return NSError(domain: d.utf8String, code: Int64(c.intValue), userInfo: nil)
         }
         return nil
     }
@@ -2355,7 +2373,7 @@ public class NSDateFormatter: NSObject {
 @_cdecl("dw_foundation_json_dict_strfield")
 public func dw_foundation_json_dict_strfield(_ d: UnsafeRawPointer?, _ key: UnsafePointer<CChar>?) -> Int64 {
     let s = dw_foundation_json_dict_str(d, key)
-    if let s { return Int64(NSString(utf8String: s).intValue()) }
+    if let s { return Int64(NSString(utf8String: s).intValue) }
     return 0
 }
 
@@ -2429,7 +2447,7 @@ public class NSSet: NSObject {
     static func keyOf(_ o: NSObject) -> String {
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(o).toOpaque())
         if dw_objc_isKindOf(raw, "NSString") { return "s:" + String(cString: (o as! NSString).utf8String!) }
-        if dw_objc_isKindOf(raw, "NSNumber") { return "n:" + String((o as! NSNumber).intValue()) }
+        if dw_objc_isKindOf(raw, "NSNumber") { return "n:" + String((o as! NSNumber).intValue) }
         return "p:\(Unmanaged.passUnretained(o).toOpaque())"
     }
     @objc public func count() -> Int { return items.count }
@@ -2475,7 +2493,7 @@ public class NSUUID: NSObject {
         bytes[6] = (bytes[6] & 0x0f) | 0x40
         bytes[8] = (bytes[8] & 0x3f) | 0x80
     }
-    @objc public func uuidString() -> NSString {
+    @objc public var uuidString: String {
         var s = ""
         for i in 0..<16 {
             if i == 4 || i == 6 || i == 8 || i == 10 { s += "-" }
@@ -2483,7 +2501,7 @@ public class NSUUID: NSObject {
             s.append(Character(UnicodeScalar(hex[Int(bytes[i] >> 4)])))
             s.append(Character(UnicodeScalar(hex[Int(bytes[i] & 0x0f)])))
         }
-        return NSString(utf8String: s)
+        return s
     }
     @objc public func getBytes(_ out: UnsafeMutablePointer<UInt8>?) -> Int32 {
         if let out { for i in 0..<16 { out[i] = bytes[i] } }
@@ -2513,7 +2531,7 @@ public class NSIndexPath: NSObject {
         var out: [Int] = []
         for i in 0..<indexes.count() {
             if let n = indexes.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(n).toOpaque()), "NSNumber") {
-                out.append(Int((n as! NSNumber).intValue()))
+                out.append(Int((n as! NSNumber).intValue))
             }
         }
         p.indexes = out
@@ -2662,7 +2680,7 @@ public struct UUID: Hashable, Equatable, CustomStringConvertible, Sendable {
         self.uuid = (out[0], out[1], out[2], out[3], out[4], out[5], out[6], out[7], out[8], out[9], out[10], out[11], out[12], out[13], out[14], out[15])
     }
     public var uuidString: String {
-        return String(cString: NSUUID().uuidString().utf8String!)
+        return NSUUID().uuidString
     }
     public var description: String { return uuidString }
     public var debugDescription: String { return uuidString }
@@ -3152,7 +3170,7 @@ public class NSNumberFormatter: NSObject {
 
     @objc public func stringFromNumber(_ n: NSNumber) -> NSString {
         let isFloat = n.isFloat() != 0
-        let v = isFloat ? n.doubleValue() : Double(n.intValue())
+        let v = isFloat ? n.doubleValue : Double(n.intValue)
         return NSString(utf8String: format(v, isFloat: isFloat))
     }
 
@@ -4716,8 +4734,8 @@ func _pFromObj(_ o: AnyObject?) -> _PVal {
     guard let o else { return .null }
     if let s = o as? NSString { return .string(String(cString: s.utf8String!)) }
     if let n = o as? NSNumber {
-        if n.isFloat() != 0 { return .double(n.doubleValue()) }
-        return .int(n.intValue())
+        if n.isFloat() != 0 { return .double(n.doubleValue) }
+        return .int(Int64(n.intValue))
     }
     if let a = o as? NSArray {
         var items: [_PVal] = []
@@ -5181,7 +5199,7 @@ public class NSAttributedString: NSObject {
     public convenience init(stringPtr: UnsafePointer<CChar>?, attributes: NSDictionary?) {
         self.init(string: stringPtr == nil ? "" : String(cString: stringPtr!), attributes: attributes)
     }
-    @objc public func string() -> NSString { return NSString(utf8String: stringValue) }
+    @objc public var string: String { return stringValue }
     @objc public var length: Int { return stringValue.count }
     /// `attributedStringWithAttachment:` class helper.
     @objc(attributedStringWithAttachment:)
@@ -6499,7 +6517,7 @@ private func keyedUIDValue(_ obj: NSObject?) -> Int? {
     if !dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(d).toOpaque()), "NSDictionary") { return nil }
     let dict = d as! NSDictionary
     guard let n = dict.numberForKey(keyedKey("CF$UID")) else { return nil }
-    return Int(n.intValue())
+    return Int(n.intValue)
 }
 
 /// Kind-checked cast helper for @objc Foundation classes (Swift `as?` dynamic
@@ -6589,7 +6607,7 @@ public class NSKeyedArchiver: NSObject {
             let n = obj as! NSNumber
             let e = NSDictionary()
             if n.isFloat() != 0 {
-                let d = NSNumber(double: n.doubleValue())
+                let d = NSNumber(double: n.doubleValue)
                 e.setObject(d, forKey: keyedKey("NS.double"))
             } else {
                 e.setObject(n, forKey: keyedKey("NS.int"))
@@ -6860,13 +6878,13 @@ public class NSKeyedUnarchiver: NSObject {
             return d.objectForKey(keyedKey("NS.string")) ?? keyedKey("")
         case "NSNumber":
             if let v = d.numberForKey(keyedKey("NS.int")) { return v }
-            if let v = d.numberForKey(keyedKey("NS.double")) { return NSNumber(double: v.doubleValue()) }
+            if let v = d.numberForKey(keyedKey("NS.double")) { return NSNumber(double: v.doubleValue) }
             return NSNumber(int64: 0)
         case "NSData":
             if let data = dwAs(d.objectForKey(keyedKey("NS.data")), "NSData", NSData.self) { return data }
             return NSData(bytes: nil, count: 0)
         case "NSDate":
-            let t = d.numberForKey(keyedKey("NS.time"))?.doubleValue() ?? 0
+            let t = d.numberForKey(keyedKey("NS.time"))?.doubleValue ?? 0
             let date = NSDate(timeIntervalSince1970: t)
             decoded[uid] = date
             return date
@@ -6881,7 +6899,7 @@ public class NSKeyedUnarchiver: NSObject {
             decoded[uid] = arr
             if let items = dwAs(d.objectForKey(keyedKey("NS.objects")), "NSArray", NSArray.self) {
                 for i in 0..<items.count() {
-                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue()), depth: depth + 1) { arr.addObject(o) }
+                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue), depth: depth + 1) { arr.addObject(o) }
                 }
             }
             return arr
@@ -6890,7 +6908,7 @@ public class NSKeyedUnarchiver: NSObject {
             decoded[uid] = os
             if let items = dwAs(d.objectForKey(keyedKey("NS.objects")), "NSArray", NSArray.self) {
                 for i in 0..<items.count() {
-                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue()), depth: depth + 1) { os.addObject(o) }
+                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue), depth: depth + 1) { os.addObject(o) }
                 }
             }
             return os
@@ -6899,7 +6917,7 @@ public class NSKeyedUnarchiver: NSObject {
             decoded[uid] = set
             if let items = dwAs(d.objectForKey(keyedKey("NS.objects")), "NSArray", NSArray.self) {
                 for i in 0..<items.count() {
-                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue()), depth: depth + 1) { set.add(o) }
+                    if let uidn = items.numberAt(i), let o = decodeUIDD(Int(uidn.intValue), depth: depth + 1) { set.add(o) }
                 }
             }
             return set
@@ -6911,9 +6929,9 @@ public class NSKeyedUnarchiver: NSObject {
                 let n = min(keys.count(), vals.count())
                 for i in 0..<n {
                     guard let ku = keys.numberAt(i), let vu = vals.numberAt(i) else { continue }
-                    if let ko = decodeUIDD(Int(ku.intValue()), depth: depth + 1),
+                    if let ko = decodeUIDD(Int(ku.intValue), depth: depth + 1),
                        let k = dwAs(ko, "NSString", NSString.self),
-                       let v = decodeUIDD(Int(vu.intValue()), depth: depth + 1) {
+                       let v = decodeUIDD(Int(vu.intValue), depth: depth + 1) {
                         out.setObject(v, forKey: k)
                     }
                 }
@@ -7254,8 +7272,8 @@ public class NSSortDescriptor: NSObject {
             let bs = String(cString: (b as! NSString).utf8String!)
             r = as_ < bs ? -1 : (as_ > bs ? 1 : 0)
         } else if dw_objc_isKindOf(araw, "NSNumber") && dw_objc_isKindOf(braw, "NSNumber") {
-            let av = (a as! NSNumber).doubleValue()
-            let bv = (b as! NSNumber).doubleValue()
+            let av = (a as! NSNumber).doubleValue
+            let bv = (b as! NSNumber).doubleValue
             r = av < bv ? -1 : (av > bv ? 1 : 0)
         } else {
             r = (a === b) ? 0 : (UInt(bitPattern: Unmanaged.passUnretained(a).toOpaque()) < UInt(bitPattern: Unmanaged.passUnretained(b).toOpaque()) ? -1 : 1)
@@ -7321,28 +7339,28 @@ public class NSDecimalNumber: NSNumber {
         super.init(int64: 0)
         self.text = decimalString
     }
-    @objc public class func notANumber() -> NSDecimalNumber { return NSDecimalNumber(decimalString: "NaN") }
-    @objc public class func zero() -> NSDecimalNumber { return NSDecimalNumber(decimalString: "0") }
-    @objc public class func one() -> NSDecimalNumber { return NSDecimalNumber(decimalString: "1") }
+    @objc public class var notANumber: NSDecimalNumber { return NSDecimalNumber(decimalString: "NaN") }
+    @objc public class var zero: NSDecimalNumber { return NSDecimalNumber(decimalString: "0") }
+    @objc public class var one: NSDecimalNumber { return NSDecimalNumber(decimalString: "1") }
     @objc public func decimalString() -> NSString { return NSString(utf8String: text) }
-    public override func doubleValue() -> Double { return _dwParseDouble(text) ?? 0.0 }
-    public override func intValue() -> Int64 { return Int64(doubleValue()) }
+    public override var doubleValue: Double { return _dwParseDouble(text) ?? 0.0 }
+    public override var intValue: Int { return Int(doubleValue) }
     @objc public func decimalNumberByAdding(_ other: NSDecimalNumber) -> NSDecimalNumber {
-        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() + other.doubleValue()))
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue + other.doubleValue))
     }
     @objc public func decimalNumberBySubtracting(_ other: NSDecimalNumber) -> NSDecimalNumber {
-        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() - other.doubleValue()))
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue - other.doubleValue))
     }
     @objc public func decimalNumberByMultiplying(by other: NSDecimalNumber) -> NSDecimalNumber {
-        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() * other.doubleValue()))
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue * other.doubleValue))
     }
     @objc public func decimalNumberByDividing(by other: NSDecimalNumber) -> NSDecimalNumber {
-        let d = other.doubleValue()
-        if d == 0 { return NSDecimalNumber.notANumber() }
-        return NSDecimalNumber(decimalString: formatDecimal(doubleValue() / d))
+        let d = other.doubleValue
+        if d == 0 { return NSDecimalNumber.notANumber }
+        return NSDecimalNumber(decimalString: formatDecimal(doubleValue / d))
     }
     @objc public func roundedString(_ scale: Int) -> NSString {
-        let v = doubleValue()
+        let v = doubleValue
         var mult = 1.0
         for _ in 0..<max(0, scale) { mult *= 10 }
         let r = (v * mult).rounded() / mult
@@ -7487,10 +7505,6 @@ extension NSString {
         }
         return NSRange(location: NSNotFound, length: 0)
     }
-    @objc public func integerValue() -> Int64 {
-        let s = String(cString: utf8String!)
-        return Int64(_dwParseDouble(s) ?? 0)
-    }
     @objc public func isEqualToString(_ other: NSString) -> Int32 {
         let a = utf8String.map { String(cString: $0) } ?? ""
         let b = other.utf8String.map { String(cString: $0) } ?? ""
@@ -7499,20 +7513,12 @@ extension NSString {
 }
 
 extension NSNumber {
-    @objc public func stringValue() -> NSString {
-        if isFloat() != 0 {
-            let v = doubleValue()
-            if v == v.rounded() && abs(v) < 1e15 { return NSString(utf8String: String(Int64(v))) }
-            return NSString(utf8String: String(v))
-        }
-        return NSString(utf8String: String(intValue()))
-    }
     @objc public func compare(_ other: NSNumber) -> Int32 {
-        let a = doubleValue(), b = other.doubleValue()
+        let a = doubleValue, b = other.doubleValue
         return a < b ? -1 : (a > b ? 1 : 0)
     }
     @objc public func isEqualToNumber(_ other: NSNumber) -> Int32 {
-        return doubleValue() == other.doubleValue() ? 1 : 0
+        return doubleValue == other.doubleValue ? 1 : 0
     }
 }
 
@@ -7584,7 +7590,7 @@ extension NSFileManager {
             if dw_fs_write_file(path, b, n) != 0 { return 0 }
             if let attr {
                 if let perm = attr.numberForKey(NSString(utf8String: "NSFilePosixPermissions")) {
-                    let mode = UInt32(perm.intValue())
+                    let mode = UInt32(perm.intValue)
                     _ = dw_fs_chmod(path, mode)
                 }
             }
@@ -7820,14 +7826,6 @@ extension NSString {
     @objc(stringByReplacingOccurrencesOfString:withString:)
     public func stringByReplacingOccurrencesOfString(_ t: NSString, withString r: NSString) -> NSString {
         return replacingOccurrences(of: t, with: r)
-    }
-    @objc public func boolValue() -> Int32 {
-        let s = String(cString: utf8String!).lowercased()
-        if s == "yes" || s == "true" { return 1 }
-        return (Int64(_dwParseDouble(s) ?? 0) != 0) ? 1 : 0
-    }
-    @objc public func floatValue() -> Double {
-        return _dwParseDouble(String(cString: utf8String!)) ?? 0
     }
 }
 
@@ -8161,7 +8159,7 @@ extension NSUserDefaults {
     }
     @objc public func stringForKey(_ key: NSString) -> NSString? { return string(key) }
     @objc public func boolForKey(_ key: NSString) -> Int32 {
-        if let n = values.numberForKey(key) { return n.intValue() != 0 ? 1 : 0 }
+        if let n = values.numberForKey(key) { return n.intValue != 0 ? 1 : 0 }
         if let s = string(key)?.utf8String.map({ String(cString: $0) }) {
             let l = s.lowercased()
             if l == "yes" || l == "true" { return 1 }
@@ -8173,7 +8171,7 @@ extension NSUserDefaults {
         values.setNumber(key, NSNumber(int64: v != 0 ? 1 : 0))
     }
     @objc public func doubleForKey(_ key: NSString) -> Double {
-        if let n = values.numberForKey(key) { return n.doubleValue() }
+        if let n = values.numberForKey(key) { return n.doubleValue }
         if let s = string(key)?.utf8String.map({ String(cString: $0) }) { return _dwParseDouble(s) ?? 0 }
         return 0
     }
@@ -8190,7 +8188,7 @@ extension NSUserDefaults {
 // NSUserDefaults.integer must also read NSNumber values written via setObject/setBool.
 extension NSUserDefaults {
     @objc public func integerForKey(_ key: NSString) -> Int64 {
-        if let n = values.numberForKey(key) { return n.intValue() }
+        if let n = values.numberForKey(key) { return Int64(n.intValue) }
         return integer(key)
     }
 }
@@ -8487,7 +8485,7 @@ extension NSProcessInfo {
     @objc public func systemUptime() -> Double { return dw_time_interval_since_1970() }
     @objc public func hostName() -> NSString { return NSString(utf8String: "localhost") }
     @objc public func operatingSystemVersionString() -> NSString { return NSString(utf8String: "Version 26.0 (darwulator)") }
-    @objc public func globallyUniqueString() -> NSString { return NSUUID().uuidString() }
+    @objc public func globallyUniqueString() -> NSString { return NSString(utf8String: NSUUID().uuidString) }
     @objc public func environment() -> NSDictionary {
         let d = NSMutableDictionary()
         if let p = dw_getenv_c("HOME") { d.setObject(NSString(utf8String: p), forKey: NSString(utf8String: "HOME")) }
@@ -8877,7 +8875,7 @@ public class NSURLComponentsObjC: NSObject {
     @objc public func host() -> NSString? { return comp.host.map { NSString(utf8String: $0) } }
     @objc public func setHost(_ s: NSString?) { comp.host = s?.utf8String.map { String(cString: $0) } }
     @objc public func port() -> NSNumber? { return comp.port.map { NSNumber(int64: Int64($0)) } }
-    @objc public func setPort(_ n: NSNumber?) { comp.port = n.map { Int($0.intValue()) } }
+    @objc public func setPort(_ n: NSNumber?) { comp.port = n.map { Int($0.intValue) } }
     @objc public func path() -> NSString { return NSString(utf8String: comp.path) }
     @objc public func setPath(_ s: NSString?) { comp.path = s?.utf8String.map { String(cString: $0) } ?? "" }
     @objc public func query() -> NSString? { return comp.query.map { NSString(utf8String: $0) } }
@@ -9031,8 +9029,8 @@ extension NSSet {
 private func _dwCStringFromObject(_ o: Any) -> String {
     if let s = o as? String { return s }
     if let n = o as? NSNumber {
-        if n.isFloat() != 0 { return String(n.doubleValue()) }
-        return String(n.intValue())
+        if n.isFloat() != 0 { return String(n.doubleValue) }
+        return String(n.intValue)
     }
     if let s = o as? NSString { return s.utf8String.map { String(cString: $0) } ?? "" }
     return "\(o)"
@@ -9078,7 +9076,7 @@ private func _dwFormatOne(_ spec: String, _ arg: Any) -> String {
     switch conv {
     case "@": return _dwCStringFromObject(arg)
     case "d", "i", "u", "D", "U":
-        if let n = arg as? NSNumber { return _dwFormatInt(n.intValue(), spec) }
+        if let n = arg as? NSNumber { return _dwFormatInt(Int64(n.intValue), spec) }
         if let i = arg as? Int { return _dwFormatInt(Int64(i), spec) }
         if let i = arg as? Int32 { return _dwFormatInt(Int64(i), spec) }
         if let i = arg as? Int64 { return _dwFormatInt(i, spec) }
@@ -9086,7 +9084,7 @@ private func _dwFormatOne(_ spec: String, _ arg: Any) -> String {
         return _dwFormatInt(Int64(_dwParseDouble(_dwCStringFromObject(arg)) ?? 0), spec)
     case "f", "F", "e", "E", "g", "G":
         let d: Double
-        if let n = arg as? NSNumber { d = n.doubleValue() }
+        if let n = arg as? NSNumber { d = n.doubleValue }
         else if let x = arg as? Double { d = x }
         else if let x = arg as? Float { d = Double(x) }
         else if let x = arg as? Int { d = Double(x) }
@@ -9116,12 +9114,12 @@ private func _dwFormatOne(_ spec: String, _ arg: Any) -> String {
     case "s":
         return _dwCStringFromObject(arg)
     case "c":
-        if let n = arg as? NSNumber { return String(UnicodeScalar(UInt8(n.intValue() & 0xff))) }
+        if let n = arg as? NSNumber { return String(UnicodeScalar(UInt8(n.intValue & 0xff))) }
         if let i = arg as? Int { return String(UnicodeScalar(UInt8(i & 0xff))) }
         return _dwCStringFromObject(arg)
     case "x", "X":
         var v: Int64 = 0
-        if let n = arg as? NSNumber { v = n.intValue() }
+        if let n = arg as? NSNumber { v = Int64(n.intValue) }
         else if let i = arg as? Int { v = Int64(i) }
         else if let i = arg as? Int64 { v = i }
         else { v = Int64(_dwCStringFromObject(arg)) ?? 0 }
@@ -9618,7 +9616,7 @@ public class NSExpression: NSObject {
                 if let s = argVal(0) as? NSString { return NSNumber(int64: Int64(s.length)) }
                 return NSNumber(int64: 0)
             case "abs:":
-                if let n = argVal(0) as? NSNumber { return NSNumber(double: Swift.abs(n.doubleValue())) }
+                if let n = argVal(0) as? NSNumber { return NSNumber(double: Swift.abs(n.doubleValue)) }
                 return nil
             case "lowercase:":
                 if let s = argVal(0) as? NSString { return s.lowercaseString() }
@@ -9629,21 +9627,21 @@ public class NSExpression: NSObject {
             case "add:to:", "sum:":
                 let vals = name == "sum:" ? (argVal(0) as? NSArray)?.allObjectsSwift() ?? [] : [argVal(0), argVal(1)].compactMap { $0 }
                 var sum = 0.0
-                for v in vals { if let n = v as? NSNumber { sum += n.doubleValue() } }
+                for v in vals { if let n = v as? NSNumber { sum += n.doubleValue } }
                 return NSNumber(double: sum)
             case "from:subtract:":
                 if let a = argVal(0) as? NSNumber, let b = argVal(1) as? NSNumber {
-                    return NSNumber(double: a.doubleValue() - b.doubleValue())
+                    return NSNumber(double: a.doubleValue - b.doubleValue)
                 }
                 return nil
             case "multiply:by:":
                 if let a = argVal(0) as? NSNumber, let b = argVal(1) as? NSNumber {
-                    return NSNumber(double: a.doubleValue() * b.doubleValue())
+                    return NSNumber(double: a.doubleValue * b.doubleValue)
                 }
                 return nil
             case "divide:by:":
                 if let a = argVal(0) as? NSNumber, let b = argVal(1) as? NSNumber {
-                    return NSNumber(double: a.doubleValue() / b.doubleValue())
+                    return NSNumber(double: a.doubleValue / b.doubleValue)
                 }
                 return nil
             default:

@@ -103,7 +103,7 @@ struct P27I {
 
         // ---- strings / numbers ----
         let num = NSNumber(int64: 42)
-        print("num=\(num.intValue()) dbl=\(NSNumber(double: 2.5).doubleValue())")
+        print("num=\(num.intValue) dbl=\(NSNumber(double: 2.5).doubleValue)")
 
         // ---- collections iteration (Array/Set/Dictionary conformances) ----
         let aset = NSSet()

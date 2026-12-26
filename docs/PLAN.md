@@ -4520,3 +4520,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.2%（15,913/16,367，apple-only 454，ours-only 2,155，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,663 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9u — 类体重构 Batch B：NSNumber/NSString/NSDecimalNumber/NSUUID/NSAttributedString 属性化（Foundation 97.3%）
+
+- `Foundation.swift`：`NSNumber.intValue`/`doubleValue`/`boolValue`/`floatValue`/`stringValue`/`decimalValue`
+  改为 `@objc var`；`NSString.intValue`/`doubleValue`/`floatValue`/`integerValue`/`boolValue` 改为 `@objc var`；
+  `NSDecimalNumber.notANumber`/`zero`/`one` 改为 `@objc class var`，`doubleValue`/`intValue` 改为覆盖属性；
+  `NSUUID.uuidString` 改为 `String` 属性；`NSAttributedString.string` 改为 `String` 属性。
+- 同步更新 swift/ 与 tests/ 调用点（`.intValue()`→`.intValue` 等），`CoreText`/`QuartzCore` 调用点一并更新，
+  重建 UI 栈与测试 Mach-O；调整 `extapi`/`p22` 期望输出（bool 由 `1`/`0` 改为 `true`/`false`）。
+- 共 +21 符号（Foundation common 15,908 → 15,929，apple-only 454 → 438，ours-only 2,155 → 2,147）。
+- Conformance：**Foundation 97.3%（15,929/16,367，apple-only 438，ours-only 2,147，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；
+  ABI 基线 45,664 符号；缺失顶层类型 0；全部门禁 PASS。

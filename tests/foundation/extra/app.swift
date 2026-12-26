@@ -25,9 +25,9 @@ struct App {
         print("fm1=\(mk) \(cp) eq=\(fm.contentsEqual(atPath: UnsafePointer(dw_strdup(f1.path)!), andPath: UnsafePointer(dw_strdup(f2.path)!)))")
         let mv = fm.moveItem(at: f2, to: URL(fileURLWithPath: base + "/sub/c.txt"))
         let attrs = fm.attributesOfItem(atPath: UnsafePointer(dw_strdup(base + "/sub/c.txt")!))!
-        let size = attrs.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue()
+        let size = attrs.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue
         let type = String(cString: attrs.stringForKey(NSString(utf8String: "NSFileType"))!.utf8String!)
-        let perms = attrs.numberForKey(NSString(utf8String: "NSFilePosixPermissions"))!.intValue()
+        let perms = attrs.numberForKey(NSString(utf8String: "NSFilePosixPermissions"))!.intValue
         print("fm2=\(mv) \(size) \(type) perms=\((perms & 0o777) == 0o644)")
         let urls = fm.contentsOfDirectory(at: URL(fileURLWithPath: base + "/sub"), includingPropertiesForKeys: nil, options: 0)!
         print("fm3=\(urls.count()) \(String(cString: urls.stringAt(0)!.utf8String!))")

@@ -40,19 +40,19 @@ struct App {
         print("s=\(String(cString: s.utf8String!)) len=\(iv("length", s))")
         let n = NSNumber(int64: -42)
         let d = NSNumber(double: 2.5)
-        print("num=\(iv("intValue", n)) dbl=\(d.doubleValue()) isf=\(n.isFloat())")
+        print("num=\(iv("intValue", n)) dbl=\(d.doubleValue) isf=\(n.isFloat())")
         let a = NSArray()
         a.addString(s)
         a.addNumber(n)
         let a0 = a.stringAt(0)!
         let a1 = a.numberAt(1)!
-        print("arr=\(iv("count", a)) s0=\(String(cString: a0.utf8String!)) n1=\(a1.intValue())")
+        print("arr=\(iv("count", a)) s0=\(String(cString: a0.utf8String!)) n1=\(a1.intValue)")
         let dict = NSDictionary()
         dict.setNumber(NSString(utf8String: "answer"), NSNumber(int64: 42))
         dict.setString(NSString(utf8String: "name"), s)
         let dn = dict.numberForKey(NSString(utf8String: "answer"))!
         let ds = dict.stringForKey(NSString(utf8String: "name"))!
-        print("dict=\(dict.count()) answer=\(dn.intValue()) name=\(String(cString: ds.utf8String!)) missing=\(dict.stringForKey(NSString(utf8String: "nope")) == nil)")
+        print("dict=\(dict.count()) answer=\(dn.intValue) name=\(String(cString: ds.utf8String!)) missing=\(dict.stringForKey(NSString(utf8String: "nope")) == nil)")
         var bytes: [UInt8] = [1, 2, 3, 250]
         let data = NSData(bytes: &bytes, count: bytes.count)
         let p = data.bytes()!
@@ -164,7 +164,7 @@ struct App {
         ma.addString(NSString(utf8String: "two"))
         ma.removeAll()
         ma.addNumber(NSNumber(int64: 5))
-        print("marr=\(ma.count()) \(ma.numberAt(0)!.intValue())")
+        print("marr=\(ma.count()) \(ma.numberAt(0)!.intValue)")
 
         let md = NSMutableDictionary()
         md.setString(NSString(utf8String: "k"), NSString(utf8String: "v"))
@@ -186,7 +186,7 @@ struct App {
         print("enum=\(en.nextObject() == nil)")
 
         let uuid = NSUUID()
-        let us = String(cString: uuid.uuidString().utf8String!)
+        let us = String(cString: uuid.uuidString.utf8String!)
         print("uuid=\(us.count) \(us.contains("-"))")
 
         let ip = NSIndexPath.indexPathWithIndexes(3, 7).appendingIndex(9)
@@ -213,7 +213,7 @@ struct App {
         let cs = NSCharacterSet.decimalDigitCharacterSet()
         print("charset=\(cs.contains(56)) \(cs.contains(97))")
         let nf = NSNumberFormatter()
-        print("nf=\(String(cString: nf.stringFromNumber(NSNumber(int64: 1234)).utf8String!)) \(nf.numberFromString(NSString(utf8String: "77"))!.intValue())")
+        print("nf=\(String(cString: nf.stringFromNumber(NSNumber(int64: 1234)).utf8String!)) \(nf.numberFromString(NSString(utf8String: "77"))!.intValue)")
         let c = objc_getClass("NSJSONSerialization")
         print("class=\(c.flatMap { class_getName($0) }.map { String(cString: $0) } ?? "nil")")
     }

@@ -16,12 +16,12 @@ struct App {
         let app = NSString(utf8String: "abc").stringByAppendingString(NSString(utf8String: "def"))
         let path = NSString(utf8String: "/tmp").stringByAppendingPathComponent(NSString(utf8String: "x.txt"))
         let r = s.rangeOfString(NSString(utf8String: "Darw"))
-        print("str=\(String(cString: up.utf8String!)) \(String(cString: lo.utf8String!)) \(pre) \(suf) \(String(cString: sub.utf8String!)) \(comps.count()) \(String(cString: comps.stringAt(1)!.utf8String!)) \(String(cString: rep.utf8String!)) \(String(cString: app.utf8String!)) \(String(cString: path.utf8String!)) \(r.location),\(r.length) \(s.rangeOfString(NSString(utf8String: "zzz")).location == NSNotFound) \(s.integerValue()) \(s.characterAtIndex(0))")
+        print("str=\(String(cString: up.utf8String!)) \(String(cString: lo.utf8String!)) \(pre) \(suf) \(String(cString: sub.utf8String!)) \(comps.count()) \(String(cString: comps.stringAt(1)!.utf8String!)) \(String(cString: rep.utf8String!)) \(String(cString: app.utf8String!)) \(String(cString: path.utf8String!)) \(r.location),\(r.length) \(s.rangeOfString(NSString(utf8String: "zzz")).location == NSNotFound) \(s.integerValue) \(s.characterAtIndex(0))")
 
         // ---- NSNumber / NSDecimalNumber ----
         let n = NSNumber(double: 2.5)
         let ni = NSNumber(int64: -7)
-        print("num=\(String(cString: ni.stringValue().utf8String!)) \(String(cString: n.stringValue().utf8String!)) \(n.compare(NSNumber(double: 1.0))) \(n.isEqualToNumber(NSNumber(double: 2.5)))")
+        print("num=\(String(cString: ni.stringValue.utf8String!)) \(String(cString: n.stringValue.utf8String!)) \(n.compare(NSNumber(double: 1.0))) \(n.isEqualToNumber(NSNumber(double: 2.5)))")
         let d1 = NSDecimalNumber.decimalNumberWithString(NSString(utf8String: "10.5"))
         let d2 = NSDecimalNumber.decimalNumberWithString(NSString(utf8String: "2.25"))
         let add = d1.decimalNumberByAdding(d2)
@@ -29,7 +29,7 @@ struct App {
         let mul = d1.decimalNumberByMultiplying(by: d2)
         let div = d1.decimalNumberByDividing(by: d2)
         let cmp = (d1 as NSNumber).compare(d2)
-        print("dec=\(String(cString: add.decimalString().utf8String!)) \(String(cString: subd.decimalString().utf8String!)) \(String(cString: mul.decimalString().utf8String!)) \(String(cString: div.decimalString().utf8String!)) \(d1.intValue()) \(d1.doubleValue()) \(cmp) \(String(cString: d1.decimalNumberByRoundingAccordingToBehavior(0).decimalString().utf8String!))")
+        print("dec=\(String(cString: add.decimalString().utf8String!)) \(String(cString: subd.decimalString().utf8String!)) \(String(cString: mul.decimalString().utf8String!)) \(String(cString: div.decimalString().utf8String!)) \(d1.intValue) \(d1.doubleValue) \(cmp) \(String(cString: d1.decimalNumberByRoundingAccordingToBehavior(0).decimalString().utf8String!))")
 
         // ---- NSEnumerator ----
         let arr = NSArray()
@@ -59,7 +59,7 @@ struct App {
         nums.addNumber(n1); nums.addNumber(n2); nums.addNumber(n3)
         let sorted = nums.sortedArrayUsingDescriptors(NSArray())
         let cmpSorted = nums.sortedArrayUsingComparator { a, b in
-            let av = (a as! NSNumber).intValue(), bv = (b as! NSNumber).intValue()
+            let av = (a as! NSNumber).intValue, bv = (b as! NSNumber).intValue
             return av < bv ? -1 : (av > bv ? 1 : 0)
         }
         let rows = NSArray()

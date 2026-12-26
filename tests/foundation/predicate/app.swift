@@ -88,9 +88,9 @@ struct App {
         nf.setMaximumFractionDigits(2)
         print("nf7=\(String(cString: nf.stringFromDouble(3.14159).utf8String!))")
         let back = nf.numberFromString(NSString(utf8String: "1,234.5"))
-        print("nf8=\(back?.doubleValue() ?? -1)")
+        print("nf8=\(back?.doubleValue ?? -1)")
         nf.setLocaleIdentifier("de_DE")
         let back2 = nf.numberFromString(NSString(utf8String: "1.234,5"))
-        print("nf9=\(back2?.doubleValue() ?? -1)")
+        print("nf9=\(back2?.doubleValue ?? -1)")
     }
 }

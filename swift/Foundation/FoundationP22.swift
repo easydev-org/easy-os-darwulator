@@ -1069,8 +1069,8 @@ private func _dwP22SerializeWrapper(_ w: NSFileWrapper) -> NSData? {
 }
 private func _dwP22DeserializeWrapper(_ w: NSFileWrapper, _ data: Data) -> Bool {
     guard let root = NSPropertyListSerialization.propertyList(with: data.ns, options: 0, format: nil, error: nil) as? NSDictionary else { return false }
-    if let n = root.numberForKey(NSString(utf8String: "dir")) { w.isDirectory = n.intValue() != 0 }
-    if let n = root.numberForKey(NSString(utf8String: "reg")) { w.isRegularFile = n.intValue() != 0 }
+    if let n = root.numberForKey(NSString(utf8String: "dir")) { w.isDirectory = n.intValue != 0 }
+    if let n = root.numberForKey(NSString(utf8String: "reg")) { w.isRegularFile = n.intValue != 0 }
     if let s = root.stringForKey(NSString(utf8String: "name"))?.utf8String {
         w.preferredFilename = String(cString: s); w.filename = w.preferredFilename
     }

@@ -85,8 +85,8 @@ struct App {
         ma.addAttribute(NSString(utf8String: "font"), value: NSString(utf8String: "bold"), range: NSRange(location: 0, length: 2))
         ma.appendAttributedString(NSAttributedString(string: "cd"))
         let font = ma.attribute(NSString(utf8String: "font"), atIndex: 1) as? NSString
-        print("attr=\(a.length) \(r.location),\(r.length) \(ma.length) \(String(cString: ma.string().utf8String!)) \(String(cString: font!.utf8String!))")
+        print("attr=\(a.length) \(r.location),\(r.length) \(ma.length) \(String(cString: ma.string.utf8String!)) \(String(cString: font!.utf8String!))")
         ma.replaceCharacters(in: NSRange(location: 1, length: 2), with: NSString(utf8String: "XY"))
-        print("attr2=\(String(cString: ma.string().utf8String!))")
+        print("attr2=\(String(cString: ma.string.utf8String!))")
     }
 }

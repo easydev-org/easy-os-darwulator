@@ -64,12 +64,12 @@ struct App {
         print("bplist1=\(bin.length > 40) \(String(magic))")
         var fmt = 0
         let root = NSPropertyListSerialization.propertyList(with: bin, options: 0, format: &fmt, error: nil) as! NSDictionary
-        print("bplist2=\(fmt) \(String(cString: root.stringForKey(NSString(utf8String: "name"))!.utf8String!)) \(root.numberForKey(NSString(utf8String: "version"))!.intValue()) \(root.numberForKey(NSString(utf8String: "neg"))!.intValue()) \(root.numberForKey(NSString(utf8String: "real"))!.doubleValue())")
+        print("bplist2=\(fmt) \(String(cString: root.stringForKey(NSString(utf8String: "name"))!.utf8String!)) \(root.numberForKey(NSString(utf8String: "version"))!.intValue) \(root.numberForKey(NSString(utf8String: "neg"))!.intValue) \(root.numberForKey(NSString(utf8String: "real"))!.doubleValue)")
         let blob = root.objectForKey(NSString(utf8String: "blob")) as! NSData
         let bb = blob.bytes()!
         print("bplist3=\(blob.length) \(bb[0]) \(bb[3]) \(root.objectForKey(NSString(utf8String: "list"))!.className().utf8String.map { String(cString: $0) } ?? "?")")
         let lista = root.objectForKey(NSString(utf8String: "list")) as! NSArray
-        print("bplist4=\(lista.count()) \(String(cString: lista.stringAt(0)!.utf8String!)) \(String(cString: lista.stringAt(1)!.utf8String!)) \(lista.numberAt(2)!.intValue())")
+        print("bplist4=\(lista.count()) \(String(cString: lista.stringAt(0)!.utf8String!)) \(String(cString: lista.stringAt(1)!.utf8String!)) \(lista.numberAt(2)!.intValue)")
         // roundtrip: binary from XML input and XML from binary input
         let xml = NSPropertyListSerialization.dataWithPropertyList(pl, format: 100, options: 0)!
         let fromXml = NSPropertyListSerialization.propertyList(with: bin, options: 0, format: nil, error: nil) as! NSDictionary

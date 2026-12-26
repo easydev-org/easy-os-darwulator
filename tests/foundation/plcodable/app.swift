@@ -83,7 +83,7 @@ struct App {
         // block predicate
         let blk = NSBlockPredicate.blockPredicateWithBlock { obj in
             guard let o = obj, let dd = o as? NSDictionary else { return 0 }
-            let v = dd.numberForKey(NSString(utf8String: "price"))?.intValue() ?? 0
+            let v = dd.numberForKey(NSString(utf8String: "price"))?.intValue ?? 0
             return v > 20 ? 1 : 0
         }
         print("blk=\(blk.evaluateWithObject(d1)) \(blk.evaluateWithObject(d2))")

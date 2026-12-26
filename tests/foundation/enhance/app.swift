@@ -83,7 +83,7 @@ struct App {
         let ud3 = NSKeyedUnarchiver(forReadingWith: a2.archivedData()!)
         ud3.setRequiresSecureCoding(1)
         let nv = ud3.decodeObject(ofClass: NSString(utf8String: "NSNumber"), forKey: NSString(utf8String: "n"))
-        print("sec5=\((nv as? NSNumber)?.intValue() ?? -1) \(a2.requiresSecureCodingValue()) \(ud3.requiresSecureCodingValue())")
+        print("sec5=\((nv as? NSNumber)?.intValue ?? -1) \(a2.requiresSecureCodingValue()) \(ud3.requiresSecureCodingValue())")
 
         // ---- NSFileManager enumerator(at:...errorHandler:) ----
         let fm = NSFileManager.defaultManager()
