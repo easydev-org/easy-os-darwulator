@@ -722534,6 +722534,138 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:format:lenient:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Currency",
+                "printedName": "Foundation.Decimal.FormatStyle.Currency",
+                "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So9NSDecimala10FoundationE_6format7lenientABSS_AbCE11FormatStyleV8CurrencyVSbtKcfc",
+            "mangledName": "$sSo9NSDecimala10FoundationE_6format7lenientABSS_AbCE11FormatStyleV8CurrencyVSbtKcfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(exactly:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Decimal?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So9NSDecimala10FoundationE7exactlyABSgx_tcSzRzlufc",
+            "mangledName": "$sSo9NSDecimala10FoundationE7exactlyABSgx_tcSzRzlufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Swift.BinaryInteger>",
+            "sugared_genericSig": "<T where T : Swift.BinaryInteger>",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Decimal?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decimal",
+                    "printedName": "Foundation.Decimal",
+                    "usr": "c:@SA@NSDecimal"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So9NSDecimala10FoundationEyABSgxcSzRzlufc",
+            "mangledName": "$sSo9NSDecimala10FoundationEyABSgxcSzRzlufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Swift.BinaryInteger>",
+            "sugared_genericSig": "<T where T : Swift.BinaryInteger>",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So9NSDecimala10FoundationEyABSicfc",
+            "mangledName": "$sSo9NSDecimala10FoundationEyABSicfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
             "kind": "TypeDecl",
             "name": "ParseStrategy",
             "printedName": "ParseStrategy",
@@ -735488,15 +735620,22 @@
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1146119,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 1148444,
+      "offset": 1148735,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1149418,
+      "offset": 1149709,
       "length": 4,
       "value": "true"
     },

@@ -18692,7 +18692,12 @@ public extension Decimal {
     func isTotallyOrdered(belowOrEqualTo other: Decimal) -> Bool { fatalError() }
     func formatted<S>(_ format: S) -> S.FormatOutput where S : Foundation.FormatStyle, S.FormatInput == Decimal { fatalError() }
     func encode(to encoder: any Encoder) throws { fatalError() }
+    init(_ value: String, format: Decimal.FormatStyle.Currency, lenient: Bool = false) throws { fatalError() }
+    init?<T>(exactly source: T) where T : BinaryInteger { fatalError() }
+    init?<T>(_ value: T) where T : BinaryInteger { fatalError() }
+    init(_ value: Int) { fatalError() }
 }
+
 // Additional collection/format typealiases.
 public extension DateComponents {
     typealias ReferenceType = NSDateComponents

@@ -4274,3 +4274,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.1%（15,721/16,367，apple-only 646，ours-only 2,083，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,367 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9 — Decimal 字符串/整数/策略初始化器（Foundation 96.1%）
+
+- `FoundationSurfaceP28.swift`：`Decimal` 扩展补回 `init(_:format:lenient:)`（`Decimal.FormatStyle.Currency`）、
+  `init?<T>(exactly:)`、`init?<T>(_:)`（`BinaryInteger`）、`init(_ value: Int)`；共 +2 个有效符号
+  （Foundation common 15,721 → 15,723，apple-only 646 → 644）。
+- 说明：`Decimal.init(_:strategy:)` 因 `Decimal.ParseStrategy<Format>` 与全局 `ParseStrategy` 关联类型
+  约束冲突（`S.ParseOutput` 无法解析）暂未生成；`AttributedString.CharacterView.init()`/
+  `LocalizationOptions.init()` 与编译器合成 `init()` 冲突，已回退。
+- Conformance：**Foundation 96.1%（15,723/16,367，apple-only 644，ours-only 2,083，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,371 符号；缺失顶层类型 2；全部门禁 PASS。

@@ -325101,6 +325101,15 @@
     "init(string:locale:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE7exactlyABSgx_tcSzRzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?<T>(exactly source: T) where T : BinaryInteger",
+   "title": [
+    "Decimal",
+    "init(exactly:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE7isEqual2toSbAB_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -325236,10 +325245,37 @@
     "magnitude"
    ]
   },
+  "s:So9NSDecimala10FoundationE_6format7lenientABSS_AbCE11FormatStyleV8CurrencyVSbtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ value: String, format: Decimal.FormatStyle.Currency, lenient: Bool = false) throws",
+   "title": [
+    "Decimal",
+    "init(_:format:lenient:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationEyABSdcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(_ value: Double)",
+   "title": [
+    "Decimal",
+    "init(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationEyABSgxcSzRzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?<T>(_ value: T) where T : BinaryInteger",
+   "title": [
+    "Decimal",
+    "init(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationEyABSicfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ value: Int)",
    "title": [
     "Decimal",
     "init(_:)"
