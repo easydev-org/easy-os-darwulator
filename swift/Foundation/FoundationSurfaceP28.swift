@@ -19135,3 +19135,22 @@ public extension ParseStrategy {
     static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale? = nil) -> Date.ParseStrategy { fatalError() }
     static var name: PersonNameComponents.ParseStrategy { fatalError() }
 }
+
+public extension NSNull { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSRegularExpression { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSTextCheckingResult { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSURLQueryItem { convenience init?(coder: NSCoder) { fatalError() } }
+public extension Unit { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSSortDescriptor {
+    convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool, comparator cmptr: @escaping (Any, Any) -> ComparisonResult) { fatalError() }
+}
+public extension NSMutableData {
+    var length: Int { get { fatalError() } set { } }
+}
+public typealias tls_ciphersuite_t = Int32
+public extension URLSessionTaskTransactionMetrics {
+    var negotiatedTLSCipherSuite: tls_ciphersuite_t? { fatalError() }
+}
+public extension NSURLRequest {
+    convenience init?(coder: NSCoder) { fatalError() }
+}

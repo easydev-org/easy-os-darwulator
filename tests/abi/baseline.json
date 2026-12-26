@@ -191405,6 +191405,15 @@
     "init(URL:cachePolicy:timeoutInterval:)"
    ]
   },
+  "s:10Foundation12NSURLRequestC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSURLRequest",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation12NSURLRequestC5value18forHTTPHeaderFieldSSSgSS_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -194569,6 +194578,15 @@
    "title": [
     "NSMutableData",
     "append(_:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC6lengthSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var length: Int { get set }",
+   "title": [
+    "NSMutableData",
+    "length"
    ]
   },
   "s:10Foundation13NSMutableDataC8compress5usingyAA6NSDataC20CompressionAlgorithmO_tKF": {
@@ -220652,6 +220670,15 @@
     "compare(_:to:)"
    ]
   },
+  "s:10Foundation16NSSortDescriptorC7keyPath9ascending10comparatorACs03KeyE0Cyxq_G_SbAA16ComparisonResultOyp_yptctcr0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool, comparator cmptr: @escaping (Any, Any) -> ComparisonResult)",
+   "title": [
+    "NSSortDescriptor",
+    "init(keyPath:ascending:comparator:)"
+   ]
+  },
   "s:10Foundation16NSSortDescriptorC7keyPath9ascendingACs03KeyE0Cyxq_G_Sbtcr0_lufc": {
    "access": "public",
    "kind": "swift.init",
@@ -226059,6 +226086,14 @@
    "title": [
     "XMLParserDelegate",
     "parser(_:foundUnparsedEntityDeclarationWithName:publicID:systemID:notationName:)"
+   ]
+  },
+  "s:10Foundation17tls_ciphersuite_ta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias tls_ciphersuite_t = Int32",
+   "title": [
+    "tls_ciphersuite_t"
    ]
   },
   "s:10Foundation18AEEventIDConstantsV": {
@@ -234356,6 +234391,15 @@
     "stringByReplacingMatches(in:options:range:withTemplate:)"
    ]
   },
+  "s:10Foundation19NSRegularExpressionC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSRegularExpression",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation19NSRegularExpressionC7OptionsV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238333,6 +238377,15 @@
    "title": [
     "NSTextCheckingResult",
     "date"
+   ]
+  },
+  "s:10Foundation20NSTextCheckingResultC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSTextCheckingResult",
+    "init(coder:)"
    ]
   },
   "s:10Foundation20NSTextCheckingResultC5range2atAA7NSRangeVSi_tF": {
@@ -263282,6 +263335,15 @@
     "domainResolutionProtocol"
    ]
   },
+  "s:10Foundation32URLSessionTaskTransactionMetricsC24negotiatedTLSCipherSuites5Int32VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var negotiatedTLSCipherSuite: tls_ciphersuite_t? { get }",
+   "title": [
+    "URLSessionTaskTransactionMetrics",
+    "negotiatedTLSCipherSuite"
+   ]
+  },
   "s:10Foundation32URLSessionTaskTransactionMetricsC25secureConnectionStartDateAA0I0VSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -276141,6 +276203,15 @@
     "init()"
    ]
   },
+  "s:10Foundation4UnitC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "Unit",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation4UnitC6symbolACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -288252,6 +288323,15 @@
    "sig": "func NSMinY(_ r: NSRect) -> Double",
    "title": [
     "NSMinY(_:)"
+   ]
+  },
+  "s:10Foundation6NSNullC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSNull",
+    "init(coder:)"
    ]
   },
   "s:10Foundation6NSPipeC10readHandleAA06NSFileD0Cvp": {
@@ -325193,6 +325273,15 @@
    "title": [
     "NSURLQueryItem",
     "name"
+   ]
+  },
+  "s:So14NSURLQueryItemC10FoundationE5coderABSgAC7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSURLQueryItem",
+    "init(coder:)"
    ]
   },
   "s:So14NSURLQueryItemC10FoundationE5valueSSSgvp": {

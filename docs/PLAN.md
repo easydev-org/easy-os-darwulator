@@ -4479,3 +4479,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.1%（15,896/16,367，apple-only 471，ours-only 2,155，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,652 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9r — NS* coder 初始化器 + NSSortDescriptor(keyPath:ascending:comparator:) + tls_ciphersuite_t（Foundation 97.2%）
+
+- `FoundationSurfaceP28.swift`：补回 `NSNull`/`NSRegularExpression`/`NSTextCheckingResult`/`NSURLQueryItem`/
+  `Unit`/`NSURLRequest.init(coder:)`、`NSMutableData.length`、`NSSortDescriptor.init(keyPath:ascending:comparator:)`；
+  新增 `tls_ciphersuite_t` shim，`URLSessionTaskTransactionMetrics.negotiatedTLSCipherSuite` 返回
+  `tls_ciphersuite_t?`（共 +9 符号）。
+- 说明：`NSSortDescriptor.ascending`/`key` 与 `Foundation.swift` 现有 `@objc func` 冲突，需类体重构。
+- Conformance：**Foundation 97.2%（15,905/16,367，apple-only 462，ours-only 2,156，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,662 符号；缺失顶层类型 0；全部门禁 PASS。
