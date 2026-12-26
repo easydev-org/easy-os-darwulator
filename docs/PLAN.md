@@ -4152,3 +4152,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 93.0%（15,224/16,367，apple-only 1,143，ours-only 2,015，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.7%；host 82/82；
   ABI 基线 44,783 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8q — AttributeScopes 属性 description/encode(_:to:) 与 Self.Value 归一（Foundation 93.5%）
+
+- `FoundationSurfaceP28.swift`：`AttributeScopes.FoundationAttributes.*Attribute` 补回 `description` 与
+  `encode(_:to:)`（此前被 enum 分支与 `_ops` 跳过；现在对 `AttributeScopes.*` 的 `encode(_:to:)`/`description`
+  放行，并保留 `decode(from:)`/`decodeMarkdown(from:)`）。
+- `conformance.py`：`AttributeScopes` 根下把 `__SELF__.Value`/`AttributeScopes.*.Value` 归一为 `ASVALUE`，
+  `AttributeScopes.*.ObjectiveCValue` 归一为 `ASOBJC`（匹配 `Self.ObjectiveCValue`）。
+- Conformance：**Foundation 93.5%（15,310/16,367，apple-only 1,057，ours-only 2,015，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.7%；host 82/82；
+  ABI 基线 44,869 符号；缺失顶层类型 3；全部门禁 PASS。

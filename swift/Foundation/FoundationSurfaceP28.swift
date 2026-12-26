@@ -7299,6 +7299,10 @@ public extension AttributeScopes.FoundationAttributes {
 }
 
 public extension AttributeScopes.FoundationAttributes.AgreementArgumentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementArgumentAttribute.Value { fatalError() }
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementArgumentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.AgreementArgumentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7307,6 +7311,10 @@ public extension AttributeScopes.FoundationAttributes.AgreementArgumentAttribute
 }
 
 public extension AttributeScopes.FoundationAttributes.AgreementConceptAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementConceptAttribute.Value { fatalError() }
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementConceptAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.AgreementConceptAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7315,6 +7323,9 @@ public extension AttributeScopes.FoundationAttributes.AgreementConceptAttribute 
 }
 
 public extension AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7322,6 +7333,9 @@ public extension AttributeScopes.FoundationAttributes.AlternateDescriptionAttrib
 }
 
 public extension AttributeScopes.FoundationAttributes.ByteCountAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ByteCountAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.ByteCountAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7329,6 +7343,9 @@ public extension AttributeScopes.FoundationAttributes.ByteCountAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.DateFieldAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.DateFieldAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7336,6 +7353,9 @@ public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.DurationFieldAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.DurationFieldAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7347,6 +7367,9 @@ public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute.Fie
 }
 
 public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ImageURLAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.ImageURLAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7354,7 +7377,10 @@ public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute.Value { fatalError() }
     public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributedString { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7365,6 +7391,10 @@ public extension AttributeScopes.FoundationAttributes.InflectionAlternativeAttri
 }
 
 public extension AttributeScopes.FoundationAttributes.InflectionRuleAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InflectionRuleAttribute.Value { fatalError() }
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InflectionRuleAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.InflectionRuleAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7373,6 +7403,9 @@ public extension AttributeScopes.FoundationAttributes.InflectionRuleAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7382,6 +7415,10 @@ public extension AttributeScopes.FoundationAttributes.InlinePresentationIntentAt
 }
 
 public extension AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute.Value { fatalError() }
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7390,6 +7427,9 @@ public extension AttributeScopes.FoundationAttributes.LanguageIdentifierAttribut
 }
 
 public extension AttributeScopes.FoundationAttributes.LinkAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LinkAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.LinkAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7399,6 +7439,10 @@ public extension AttributeScopes.FoundationAttributes.LinkAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value { fatalError() }
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7420,6 +7464,9 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
 }
 
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7427,6 +7474,9 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
 }
 
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7434,6 +7484,9 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
 }
 
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7441,6 +7494,9 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
 }
 
 public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7448,6 +7504,9 @@ public extension AttributeScopes.FoundationAttributes.LocalizedStringArgumentAtt
 }
 
 public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7455,7 +7514,9 @@ public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttr
 }
 
 public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MeasurementAttribute.Value { fatalError() }
     public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.MeasurementAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7467,6 +7528,10 @@ public extension AttributeScopes.FoundationAttributes.MeasurementAttribute.Compo
 }
 
 public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MorphologyAttribute.Value { fatalError() }
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MorphologyAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.MorphologyAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7482,6 +7547,9 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes {
 }
 
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7493,6 +7561,9 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Num
 }
 
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7504,10 +7575,15 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Sym
 }
 
 public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
+    public static func objectiveCValue(for value: AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value) throws -> Self.ObjectiveCValue { fatalError() }
     public static var runBoundaries: AttributedString.AttributeRunBoundaries? { fatalError() }
+    public static func value(for object: Self.ObjectiveCValue) throws -> AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value { fatalError() }
 }
 
 public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component {
@@ -7515,6 +7591,9 @@ public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribu
 }
 
 public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.PresentationIntentAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.PresentationIntentAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }
@@ -7522,6 +7601,10 @@ public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribut
 }
 
 public extension AttributeScopes.FoundationAttributes.ReferentConceptAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ReferentConceptAttribute.Value { fatalError() }
+    public static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ReferentConceptAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.ReferentConceptAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var markdownName: String { fatalError() }
@@ -7530,6 +7613,9 @@ public extension AttributeScopes.FoundationAttributes.ReferentConceptAttribute {
 }
 
 public extension AttributeScopes.FoundationAttributes.ReplacementIndexAttribute {
+    public static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ReplacementIndexAttribute.Value { fatalError() }
+    public var description: String { get { fatalError() } }
+    public static func encode(_ value: AttributeScopes.FoundationAttributes.ReplacementIndexAttribute.Value, to encoder: any Encoder) throws { fatalError() }
     public static var inheritedByAddedText: Bool { fatalError() }
     public static var invalidationConditions: Set<AttributedString.AttributeInvalidationCondition>? { fatalError() }
     public static var name: String { fatalError() }

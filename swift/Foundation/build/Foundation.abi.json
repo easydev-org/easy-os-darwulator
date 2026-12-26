@@ -372330,6 +372330,143 @@
                 "printedName": "AgreementArgumentAttribute",
                 "children": [
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "decodeMarkdown",
+                    "printedName": "decodeMarkdown(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -372629,6 +372766,143 @@
                 "printedName": "AgreementConceptAttribute",
                 "children": [
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "decodeMarkdown",
+                    "printedName": "decodeMarkdown(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -372927,6 +373201,113 @@
                 "name": "AlternateDescriptionAttribute",
                 "printedName": "AlternateDescriptionAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O6decode4fromSSs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O6decode4fromSSs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O6encode_2toySS_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O6encode_2toySS_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -374098,6 +374479,113 @@
                     ]
                   },
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O9ComponentO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O6decode4fromAG9ComponentOs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O6decode4fromAG9ComponentOs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O9ComponentO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O6encode_2toyAG9ComponentO_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O6encode_2toyAG9ComponentO_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -375188,6 +375676,113 @@
                     ]
                   },
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Field",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute.Field",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O6decode4fromAG0F0Os7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O6decode4fromAG0F0Os7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Field",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute.Field",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O6encode_2toyAG0F0O_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O6encode_2toyAG0F0O_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -375896,6 +376491,113 @@
                     ]
                   },
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Field",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O0F0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O6decode4fromAG0F0Os7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O6decode4fromAG0F0Os7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Field",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O0F0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O6encode_2toyAG0F0O_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O6encode_2toyAG0F0O_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -376150,6 +376852,113 @@
                 "name": "ImageURLAttribute",
                 "printedName": "ImageURLAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO6decode4fromAA3URLVs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO6decode4fromAA3URLVs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO6encode_2toyAA3URLV_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO6encode_2toyAA3URLV_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -376407,6 +377216,36 @@
                 "children": [
                   {
                     "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributedString",
+                        "printedName": "Foundation.AttributedString",
+                        "usr": "s:10Foundation16AttributedStringV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O6decode4fromAA16AttributedStringVs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O6decode4fromAA16AttributedStringVs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
                     "name": "decodeMarkdown",
                     "printedName": "decodeMarkdown(from:)",
                     "children": [
@@ -376426,6 +377265,83 @@
                     "declKind": "Func",
                     "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O14decodeMarkdown4fromAA16AttributedStringVs7Decoder_p_tKFZ",
                     "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O14decodeMarkdown4fromAA16AttributedStringVs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributedString",
+                        "printedName": "Foundation.AttributedString",
+                        "usr": "s:10Foundation16AttributedStringV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O6encode_2toyAA16AttributedStringV_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O6encode_2toyAA16AttributedStringV_s7Encoder_ptKFZ",
                     "moduleName": "Foundation",
                     "static": true,
                     "declAttributes": [
@@ -376795,6 +377711,143 @@
                 "printedName": "InflectionRuleAttribute",
                 "children": [
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "InflectionRule",
+                        "printedName": "Foundation.InflectionRule",
+                        "usr": "s:10Foundation14InflectionRuleO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O6decode4fromAA0eF0Os7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O6decode4fromAA0eF0Os7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "decodeMarkdown",
+                    "printedName": "decodeMarkdown(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "InflectionRule",
+                        "printedName": "Foundation.InflectionRule",
+                        "usr": "s:10Foundation14InflectionRuleO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O14decodeMarkdown4fromAA0eF0Os7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O14decodeMarkdown4fromAA0eF0Os7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "InflectionRule",
+                        "printedName": "Foundation.InflectionRule",
+                        "usr": "s:10Foundation14InflectionRuleO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O6encode_2toyAA0eF0O_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O6encode_2toyAA0eF0O_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -377093,6 +378146,113 @@
                 "name": "InlinePresentationIntentAttribute",
                 "printedName": "InlinePresentationIntentAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "InlinePresentationIntent",
+                        "printedName": "Foundation.InlinePresentationIntent",
+                        "usr": "s:10Foundation24InlinePresentationIntentV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O6decode4fromAA0efG0Vs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O6decode4fromAA0efG0Vs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "InlinePresentationIntent",
+                        "printedName": "Foundation.InlinePresentationIntent",
+                        "usr": "s:10Foundation24InlinePresentationIntentV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O6encode_2toyAA0efG0V_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O6encode_2toyAA0efG0V_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -377409,6 +378569,143 @@
                 "printedName": "LanguageIdentifierAttribute",
                 "children": [
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O6decode4fromSSs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O6decode4fromSSs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "decodeMarkdown",
+                    "printedName": "decodeMarkdown(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O14decodeMarkdown4fromSSs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O14decodeMarkdown4fromSSs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O6encode_2toySS_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O6encode_2toySS_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -377707,6 +379004,113 @@
                 "name": "LinkAttribute",
                 "printedName": "LinkAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O6decode4fromAA3URLVs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV04LinkB0O6decode4fromAA3URLVs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV04LinkB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV04LinkB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O6encode_2toyAA3URLV_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV04LinkB0O6encode_2toyAA3URLV_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -378242,6 +379646,143 @@
                     ]
                   },
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Value",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O6decode4fromAG5ValueVs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O6decode4fromAG5ValueVs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "decodeMarkdown",
+                    "printedName": "decodeMarkdown(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Value",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O14decodeMarkdown4fromAG5ValueVs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O14decodeMarkdown4fromAG5ValueVs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Value",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O6encode_2toyAG5ValueV_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O6encode_2toyAG5ValueV_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -378546,6 +380087,113 @@
                     "printedName": "LocalizedDateArgumentAttribute",
                     "children": [
                       {
+                        "kind": "Function",
+                        "name": "decode",
+                        "printedName": "decode(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Date",
+                            "printedName": "Foundation.Date",
+                            "usr": "s:10Foundation4DateV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O6decode4fromAA0H0Vs7Decoder_p_tKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O6decode4fromAA0H0Vs7Decoder_p_tKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
+                        "kind": "Var",
+                        "name": "description",
+                        "printedName": "description",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O11descriptionSSvp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O11descriptionSSvp",
+                        "moduleName": "Foundation",
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O11descriptionSSvg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O11descriptionSSvg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "encode",
+                        "printedName": "encode(_:to:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Date",
+                            "printedName": "Foundation.Date",
+                            "usr": "s:10Foundation4DateV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Encoder",
+                            "printedName": "any Swift.Encoder",
+                            "usr": "s:s7EncoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O6encode_2toyAA0H0V_s7Encoder_ptKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O6encode_2toyAA0H0V_s7Encoder_ptKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
                         "kind": "Var",
                         "name": "inheritedByAddedText",
                         "printedName": "inheritedByAddedText",
@@ -378800,6 +380448,129 @@
                     "name": "LocalizedDateIntervalArgumentAttribute",
                     "printedName": "LocalizedDateIntervalArgumentAttribute",
                     "children": [
+                      {
+                        "kind": "Function",
+                        "name": "decode",
+                        "printedName": "decode(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Range",
+                            "printedName": "Swift.Range<Foundation.Date>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Date",
+                                "printedName": "Foundation.Date",
+                                "usr": "s:10Foundation4DateV"
+                              }
+                            ],
+                            "usr": "s:Sn"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O6decode4fromSnyAA0H0VGs7Decoder_p_tKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O6decode4fromSnyAA0H0VGs7Decoder_p_tKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
+                        "kind": "Var",
+                        "name": "description",
+                        "printedName": "description",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O11descriptionSSvp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O11descriptionSSvp",
+                        "moduleName": "Foundation",
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O11descriptionSSvg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O11descriptionSSvg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "encode",
+                        "printedName": "encode(_:to:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Range",
+                            "printedName": "Swift.Range<Foundation.Date>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Date",
+                                "printedName": "Foundation.Date",
+                                "usr": "s:10Foundation4DateV"
+                              }
+                            ],
+                            "usr": "s:Sn"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Encoder",
+                            "printedName": "any Swift.Encoder",
+                            "usr": "s:s7EncoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O6encode_2toySnyAA0H0VG_s7Encoder_ptKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O6encode_2toySnyAA0H0VG_s7Encoder_ptKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
                       {
                         "kind": "Var",
                         "name": "inheritedByAddedText",
@@ -379471,6 +381242,113 @@
                         ]
                       },
                       {
+                        "kind": "Function",
+                        "name": "decode",
+                        "printedName": "decode(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Value",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute.Value",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O5ValueO"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O6decode4fromAI5ValueOs7Decoder_p_tKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O6decode4fromAI5ValueOs7Decoder_p_tKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
+                        "kind": "Var",
+                        "name": "description",
+                        "printedName": "description",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O11descriptionSSvp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O11descriptionSSvp",
+                        "moduleName": "Foundation",
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O11descriptionSSvg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O11descriptionSSvg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "encode",
+                        "printedName": "encode(_:to:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Value",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute.Value",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O5ValueO"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Encoder",
+                            "printedName": "any Swift.Encoder",
+                            "usr": "s:s7EncoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O6encode_2toyAI5ValueO_s7Encoder_ptKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O6encode_2toyAI5ValueO_s7Encoder_ptKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
                         "kind": "Var",
                         "name": "inheritedByAddedText",
                         "printedName": "inheritedByAddedText",
@@ -379725,6 +381603,113 @@
                     "name": "LocalizedURLArgumentAttribute",
                     "printedName": "LocalizedURLArgumentAttribute",
                     "children": [
+                      {
+                        "kind": "Function",
+                        "name": "decode",
+                        "printedName": "decode(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "URL",
+                            "printedName": "Foundation.URL",
+                            "usr": "s:10Foundation3URLV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O6decode4fromAA3URLVs7Decoder_p_tKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O6decode4fromAA3URLVs7Decoder_p_tKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
+                        "kind": "Var",
+                        "name": "description",
+                        "printedName": "description",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O11descriptionSSvp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O11descriptionSSvp",
+                        "moduleName": "Foundation",
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O11descriptionSSvg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O11descriptionSSvg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "encode",
+                        "printedName": "encode(_:to:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "URL",
+                            "printedName": "Foundation.URL",
+                            "usr": "s:10Foundation3URLV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Encoder",
+                            "printedName": "any Swift.Encoder",
+                            "usr": "s:s7EncoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O6encode_2toyAA3URLV_s7Encoder_ptKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O6encode_2toyAA3URLV_s7Encoder_ptKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
                       {
                         "kind": "Var",
                         "name": "inheritedByAddedText",
@@ -380174,6 +382159,113 @@
                 "name": "MarkdownSourcePositionAttribute",
                 "printedName": "MarkdownSourcePositionAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "MarkdownSourcePosition",
+                        "printedName": "Foundation.AttributedString.MarkdownSourcePosition",
+                        "usr": "s:10Foundation16AttributedStringV22MarkdownSourcePositionV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O6decode4fromAA16AttributedStringV0efG0Vs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O6decode4fromAA16AttributedStringV0efG0Vs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "MarkdownSourcePosition",
+                        "printedName": "Foundation.AttributedString.MarkdownSourcePosition",
+                        "usr": "s:10Foundation16AttributedStringV22MarkdownSourcePositionV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O6encode_2toyAA16AttributedStringV0efG0V_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O6encode_2toyAA16AttributedStringV0efG0V_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -380661,6 +382753,36 @@
                     ]
                   },
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.MeasurementAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V9ComponentO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V6decode4fromAG9ComponentOs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V6decode4fromAG9ComponentOs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "description",
                     "printedName": "description",
@@ -380701,6 +382823,41 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.MeasurementAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V9ComponentO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V6encode_2toyAG9ComponentO_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V6encode_2toyAG9ComponentO_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
                   },
                   {
                     "kind": "Var",
@@ -380957,6 +383114,143 @@
                 "name": "MorphologyAttribute",
                 "printedName": "MorphologyAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Morphology",
+                        "printedName": "Foundation.Morphology",
+                        "usr": "s:10Foundation10MorphologyV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O6decode4fromAA0E0Vs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O6decode4fromAA0E0Vs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "decodeMarkdown",
+                    "printedName": "decodeMarkdown(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Morphology",
+                        "printedName": "Foundation.Morphology",
+                        "usr": "s:10Foundation10MorphologyV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O14decodeMarkdown4fromAA0E0Vs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O14decodeMarkdown4fromAA0E0Vs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Morphology",
+                        "printedName": "Foundation.Morphology",
+                        "usr": "s:10Foundation10MorphologyV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O6encode_2toyAA0E0V_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O6encode_2toyAA0E0V_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -381491,6 +383785,113 @@
                             "mangledName": "$sSE"
                           }
                         ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "decode",
+                        "printedName": "decode(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "NumberPart",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O0eG0O"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O6decode4fromAI0eG0Os7Decoder_p_tKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O6decode4fromAI0eG0Os7Decoder_p_tKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
+                        "kind": "Var",
+                        "name": "description",
+                        "printedName": "description",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O11descriptionSSvp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O11descriptionSSvp",
+                        "moduleName": "Foundation",
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O11descriptionSSvg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O11descriptionSSvg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "encode",
+                        "printedName": "encode(_:to:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "NumberPart",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O0eG0O"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Encoder",
+                            "printedName": "any Swift.Encoder",
+                            "usr": "s:s7EncoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O6encode_2toyAI0eG0O_s7Encoder_ptKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O6encode_2toyAI0eG0O_s7Encoder_ptKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
                       },
                       {
                         "kind": "Var",
@@ -382088,6 +384489,113 @@
                             "mangledName": "$sSE"
                           }
                         ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "decode",
+                        "printedName": "decode(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Symbol",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O0G0O"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O6decode4fromAI0G0Os7Decoder_p_tKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O6decode4fromAI0G0Os7Decoder_p_tKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
+                      },
+                      {
+                        "kind": "Var",
+                        "name": "description",
+                        "printedName": "description",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O11descriptionSSvp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O11descriptionSSvp",
+                        "moduleName": "Foundation",
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O11descriptionSSvg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O11descriptionSSvg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Function",
+                        "name": "encode",
+                        "printedName": "encode(_:to:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Symbol",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O0G0O"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Encoder",
+                            "printedName": "any Swift.Encoder",
+                            "usr": "s:s7EncoderP"
+                          }
+                        ],
+                        "declKind": "Func",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O6encode_2toyAI0G0O_s7Encoder_ptKFZ",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O6encode_2toyAI0G0O_s7Encoder_ptKFZ",
+                        "moduleName": "Foundation",
+                        "static": true,
+                        "declAttributes": [
+                          "AccessControl"
+                        ],
+                        "isFromExtension": true,
+                        "throwing": true,
+                        "funcSelfKind": "NonMutating"
                       },
                       {
                         "kind": "Var",
@@ -382959,6 +385467,113 @@
                     ]
                   },
                   {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O6decode4fromAG0G0Os7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O6decode4fromAG0G0Os7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O6encode_2toyAG0G0O_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O6encode_2toyAG0G0O_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
                     "printedName": "inheritedByAddedText",
@@ -383123,6 +385738,36 @@
                     ]
                   },
                   {
+                    "kind": "Function",
+                    "name": "objectiveCValue",
+                    "printedName": "objectiveCValue(for:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSString",
+                        "printedName": "Foundation.NSString",
+                        "usr": "c:@M@Foundation@objc(cs)NSString"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O15objectiveCValue3forAA8NSStringCAG0G0O_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O15objectiveCValue3forAA8NSStringCAG0G0O_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
                     "kind": "Var",
                     "name": "runBoundaries",
                     "printedName": "runBoundaries",
@@ -383181,6 +385826,36 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "value",
+                    "printedName": "value(for:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Component",
+                        "printedName": "Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSString",
+                        "printedName": "Foundation.NSString",
+                        "usr": "c:@M@Foundation@objc(cs)NSString"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O5value3forAG0G0OAA8NSStringC_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O5value3forAG0G0OAA8NSStringC_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
                   }
                 ],
                 "declKind": "Enum",
@@ -383213,6 +385888,113 @@
                 "name": "PresentationIntentAttribute",
                 "printedName": "PresentationIntentAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PresentationIntent",
+                        "printedName": "Foundation.PresentationIntent",
+                        "usr": "s:10Foundation18PresentationIntentV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O6decode4fromAA0eF0Vs7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O6decode4fromAA0eF0Vs7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PresentationIntent",
+                        "printedName": "Foundation.PresentationIntent",
+                        "usr": "s:10Foundation18PresentationIntentV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O6encode_2toyAA0eF0V_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O6encode_2toyAA0eF0V_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -383468,6 +386250,143 @@
                 "name": "ReferentConceptAttribute",
                 "printedName": "ReferentConceptAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "decodeMarkdown",
+                    "printedName": "decodeMarkdown(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -383767,6 +386686,113 @@
                 "name": "ReplacementIndexAttribute",
                 "printedName": "ReplacementIndexAttribute",
                 "children": [
+                  {
+                    "kind": "Function",
+                    "name": "decode",
+                    "printedName": "decode(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O6decode4fromSis7Decoder_p_tKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(_:to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O6encode_2toySi_s7Encoder_ptKFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
                   {
                     "kind": "Var",
                     "name": "inheritedByAddedText",
@@ -718940,7 +721966,7 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1083023,
+      "offset": 1094430,
       "length": 4,
       "value": "true"
     },

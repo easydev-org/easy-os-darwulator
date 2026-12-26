@@ -422,6 +422,11 @@ def main():
                         x = x.replace("typealias FormatOutput = AttributedString", "typealias FormatOutput = String")
                     if root == "Decimal":
                         x = re.sub(r"\bF\b", "Format", x)
+                    if root == "AttributeScopes":
+                        x = re.sub(r"AttributeScopes\.(?:FoundationAttributes\.)?[A-Za-z0-9_.]*\.Value\b", "ASVALUE", x)
+                        x = x.replace("AttributeScopes.Value", "ASVALUE")
+                        x = re.sub(r"AttributeScopes\.(?:FoundationAttributes\.)?[A-Za-z0-9_.]*\.ObjectiveCValue\b", "ASOBJC", x)
+                        x = x.replace("AttributeScopes.ObjectiveCValue", "ASOBJC")
                     if root == "NSKeyedUnarchiver":
                         x = x.replace("unarchiveTopLevelObjectWithData(_) -> NSObject?", "unarchiveTopLevelObjectWithData(_) -> Any?")
                     if root in ("Process", "Bundle"):

@@ -198939,6 +198939,17 @@
     "MorphologyAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "description"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O12markdownNameSSvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -198959,6 +198970,17 @@
     "FoundationAttributes",
     "MorphologyAttribute",
     "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O14decodeMarkdown4fromAA0E0Vs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MorphologyAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "decodeMarkdown(from:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O20inheritedByAddedTextSbvpZ": {
@@ -199003,6 +199025,28 @@
     "FoundationAttributes",
     "MorphologyAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O6decode4fromAA0E0Vs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MorphologyAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV010MorphologyB0O6encode_2toyAA0E0V_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.MorphologyAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MorphologyAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V": {
@@ -199079,6 +199123,28 @@
     "FoundationAttributes",
     "MeasurementAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V6decode4fromAG9ComponentOs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MeasurementAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MeasurementAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V6encode_2toyAG9ComponentO_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.MeasurementAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MeasurementAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V9ComponentO": {
@@ -199289,6 +199355,18 @@
     "rawValue"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "description"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -199347,6 +199425,30 @@
     "NumberFormatAttributes",
     "SymbolAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O6decode4fromAI0G0Os7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O6encode_2toyAI0G0O_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O": {
@@ -199437,6 +199539,18 @@
     "rawValue"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "description"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -199495,6 +199609,30 @@
     "NumberFormatAttributes",
     "NumberPartAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O6decode4fromAI0eG0Os7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O6encode_2toyAI0eG0O_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V10numberPartAG0ehB0Ovp": {
@@ -199716,6 +199854,17 @@
     "rawValue"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "description"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -199771,6 +199920,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O6decode4fromAG0F0Os7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.DurationFieldAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O6encode_2toyAG0F0O_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.DurationFieldAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -199779,6 +199950,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "InflectionRuleAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O12markdownNameSSvpZ": {
@@ -199801,6 +199983,17 @@
     "FoundationAttributes",
     "InflectionRuleAttribute",
     "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O14decodeMarkdown4fromAA0eF0Os7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InflectionRuleAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "decodeMarkdown(from:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O20inheritedByAddedTextSbvpZ": {
@@ -199847,6 +200040,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O6decode4fromAA0eF0Os7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InflectionRuleAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV014InflectionRuleB0O6encode_2toyAA0eF0O_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.InflectionRuleAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionRuleAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -199855,6 +200070,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "ReferentConceptAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O12markdownNameSSvpZ": {
@@ -199877,6 +200103,17 @@
     "FoundationAttributes",
     "ReferentConceptAttribute",
     "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ReferentConceptAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "decodeMarkdown(from:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O20inheritedByAddedTextSbvpZ": {
@@ -199923,6 +200160,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O6decode4fromSis7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ReferentConceptAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV015ReferentConceptB0O6encode_2toySi_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.ReferentConceptAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReferentConceptAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -199931,6 +200190,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AgreementConceptAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O12markdownNameSSvpZ": {
@@ -199953,6 +200223,17 @@
     "FoundationAttributes",
     "AgreementConceptAttribute",
     "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementConceptAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "decodeMarkdown(from:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O20inheritedByAddedTextSbvpZ": {
@@ -199999,6 +200280,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O6decode4fromSis7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementConceptAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016AgreementConceptB0O6encode_2toySi_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.AgreementConceptAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementConceptAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200007,6 +200310,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "ReplacementIndexAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
@@ -200064,6 +200378,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O6decode4fromSis7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ReplacementIndexAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV016ReplacementIndexB0O6encode_2toySi_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.ReplacementIndexAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ReplacementIndexAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200072,6 +200408,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AgreementArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O12markdownNameSSvpZ": {
@@ -200094,6 +200441,17 @@
     "FoundationAttributes",
     "AgreementArgumentAttribute",
     "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O14decodeMarkdown4fromSis7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementArgumentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "decodeMarkdown(from:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O20inheritedByAddedTextSbvpZ": {
@@ -200140,6 +200498,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O6decode4fromSis7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AgreementArgumentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV017AgreementArgumentB0O6encode_2toySi_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.AgreementArgumentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AgreementArgumentAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200148,6 +200528,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "LanguageIdentifierAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O12markdownNameSSvpZ": {
@@ -200170,6 +200561,17 @@
     "FoundationAttributes",
     "LanguageIdentifierAttribute",
     "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O14decodeMarkdown4fromSSs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "decodeMarkdown(from:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O20inheritedByAddedTextSbvpZ": {
@@ -200216,6 +200618,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O6decode4fromSSs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018LanguageIdentifierB0O6encode_2toySS_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LanguageIdentifierAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200224,6 +200648,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "PresentationIntentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
@@ -200279,6 +200714,28 @@
     "FoundationAttributes",
     "PresentationIntentAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O6decode4fromAA0eF0Vs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.PresentationIntentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV018PresentationIntentB0O6encode_2toyAA0eF0V_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.PresentationIntentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PresentationIntentAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O": {
@@ -200422,6 +200879,17 @@
     "delimiter"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "description"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -200442,6 +200910,17 @@
     "FoundationAttributes",
     "PersonNameComponentAttribute",
     "ObjectiveCValue"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O15objectiveCValue3forAA8NSStringCAG0G0O_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func objectiveCValue(for value: AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value) throws -> AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.ObjectiveCValue",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "objectiveCValue(for:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O20inheritedByAddedTextSbvpZ": {
@@ -200488,6 +200967,39 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O5value3forAG0G0OAA8NSStringC_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func value(for object: AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.ObjectiveCValue) throws -> AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "value(for:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O6decode4fromAG0G0Os7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O6encode_2toyAG0G0O_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200496,6 +201008,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "AlternateDescriptionAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
@@ -200553,6 +201076,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O6decode4fromSSs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV020AlternateDescriptionB0O6encode_2toySS_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "AlternateDescriptionAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200561,6 +201106,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "InflectionAlternativeAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O12markdownNameSSvpZ": {
@@ -200673,6 +201229,28 @@
     "value(for:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O6decode4fromAA16AttributedStringVs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021InflectionAlternativeB0O6encode_2toyAA16AttributedStringV_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InflectionAlternativeAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200681,6 +201259,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "LocalizedNumberFormatAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O12markdownNameSSvpZ": {
@@ -200703,6 +201292,17 @@
     "FoundationAttributes",
     "LocalizedNumberFormatAttribute",
     "runBoundaries"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O14decodeMarkdown4fromAG5ValueVs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decodeMarkdown(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "decodeMarkdown(from:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O20inheritedByAddedTextSbvpZ": {
@@ -200809,6 +201409,28 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O6decode4fromAG5ValueVs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O6encode_2toyAG5ValueV_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200817,6 +201439,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "MarkdownSourcePositionAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
@@ -200874,6 +201507,28 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O6decode4fromAA16AttributedStringV0efG0Vs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV022MarkdownSourcePositionB0O6encode_2toyAA16AttributedStringV0efG0V_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MarkdownSourcePositionAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V": {
    "access": "public",
    "kind": "swift.struct",
@@ -200926,6 +201581,18 @@
     "FoundationAttributes",
     "LocalizedStringArgumentAttributes",
     "LocalizedURLArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O13runBoundariesAA010AttributedF0V0b3RunJ0OSgvpZ": {
@@ -200988,6 +201655,30 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O6decode4fromAA3URLVs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e11URLArgumentB0O6encode_2toyAA3URLV_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedURLArgumentAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -200997,6 +201688,18 @@
     "FoundationAttributes",
     "LocalizedStringArgumentAttributes",
     "LocalizedDateIntervalArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O13runBoundariesAA010AttributedF0V0b3RunK0OSgvpZ": {
@@ -201059,6 +201762,30 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O6decode4fromSnyAA0H0VGs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e12DateIntervalgB0O6encode_2toySnyAA0H0VG_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateIntervalArgumentAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -201068,6 +201795,18 @@
     "FoundationAttributes",
     "LocalizedStringArgumentAttributes",
     "LocalizedDateArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O13runBoundariesAA010AttributedF0V0b3RunJ0OSgvpZ": {
@@ -201130,6 +201869,30 @@
     "Value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O6decode4fromAA0H0Vs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e4DategB0O6encode_2toyAA0H0V_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedDateArgumentAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -201139,6 +201902,18 @@
     "FoundationAttributes",
     "LocalizedStringArgumentAttributes",
     "LocalizedNumericArgumentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedNumericArgumentAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O13runBoundariesAA010AttributedF0V0b3RunJ0OSgvpZ": {
@@ -201318,6 +202093,30 @@
     "decimal(_:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O6decode4fromAI5ValueOs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedNumericArgumentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V0e7NumericgB0O6encode_2toyAI5ValueO_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedStringArgumentAttributes",
+    "LocalizedNumericArgumentAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV023LocalizedStringArgumentD0V20localizedURLArgumentAG0eiB0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -201347,6 +202146,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "InlinePresentationIntentAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O13runBoundariesAA16AttributedStringV0b3RunI0OSgvpZ": {
@@ -201437,6 +202247,28 @@
     "value(for:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O6decode4fromAA0efG0Vs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV024InlinePresentationIntentB0O6encode_2toyAA0efG0V_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "InlinePresentationIntentAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -201445,6 +202277,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "LinkAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O13runBoundariesAA16AttributedStringV0b3RunG0OSgvpZ": {
@@ -201535,6 +202378,28 @@
     "value(for:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O6decode4fromAA3URLVs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.LinkAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV04LinkB0O6encode_2toyAA3URLV_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.LinkAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LinkAttribute",
+    "encode(_:to:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O": {
    "access": "public",
    "kind": "swift.enum",
@@ -201543,6 +202408,17 @@
     "AttributeScopes",
     "FoundationAttributes",
     "ByteCountAttribute"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "description"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
@@ -201729,6 +202605,28 @@
     "FoundationAttributes",
     "ByteCountAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O6decode4fromAG9ComponentOs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ByteCountAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O6encode_2toyAG9ComponentO_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.ByteCountAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O9ComponentO": {
@@ -202087,6 +202985,17 @@
     "dayOfYear"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "description"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -202140,6 +203049,28 @@
     "FoundationAttributes",
     "DateFieldAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O6decode4fromAG0F0Os7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.DateFieldAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O6encode_2toyAG0F0O_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.DateFieldAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV10morphologyAE010MorphologyB0Ovp": {
@@ -202222,6 +203153,17 @@
     "ImageURLAttribute"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "description"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO13runBoundariesAA16AttributedStringV0b3RunH0OSgvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -202275,6 +203217,28 @@
     "FoundationAttributes",
     "ImageURLAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO6decode4fromAA3URLVs7Decoder_p_tKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func decode(from decoder: any Decoder) throws -> AttributeScopes.FoundationAttributes.ImageURLAttribute.Value",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "decode(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV17ImageURLAttributeO6encode_2toyAA3URLV_s7Encoder_ptKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func encode(_ value: AttributeScopes.FoundationAttributes.ImageURLAttribute.Value, to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ImageURLAttribute",
+    "encode(_:to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV17agreementArgumentAE09AgreementfB0Ovp": {
