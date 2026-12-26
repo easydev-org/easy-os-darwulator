@@ -72909,6 +72909,61 @@
                 "moduleName": "Foundation",
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Date",
+                        "printedName": "Foundation.Date",
+                        "usr": "s:10Foundation4DateV"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation4DateV11FormatStyleV5regex17_StringProcessing5RegexVyACGvp",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV5regex17_StringProcessing5RegexVyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Date",
+                            "printedName": "Foundation.Date",
+                            "usr": "s:10Foundation4DateV"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation4DateV11FormatStyleV5regex17_StringProcessing5RegexVyACGvg",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV5regex17_StringProcessing5RegexVyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -80766,6 +80821,61 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Date",
+                        "printedName": "Foundation.Date",
+                        "usr": "s:10Foundation4DateV"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation4DateV18ISO8601FormatStyleV5regex17_StringProcessing5RegexVyACGvp",
+                "mangledName": "$s10Foundation4DateV18ISO8601FormatStyleV5regex17_StringProcessing5RegexVyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Date",
+                            "printedName": "Foundation.Date",
+                            "usr": "s:10Foundation4DateV"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation4DateV18ISO8601FormatStyleV5regex17_StringProcessing5RegexVyACGvg",
+                    "mangledName": "$s10Foundation4DateV18ISO8601FormatStyleV5regex17_StringProcessing5RegexVyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -82586,6 +82696,61 @@
                     "declKind": "Accessor",
                     "usr": "s:10Foundation4DateV13ParseStrategyV013twoDigitStartB0ACvg",
                     "mangledName": "$s10Foundation4DateV13ParseStrategyV013twoDigitStartB0ACvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Date",
+                        "printedName": "Foundation.Date",
+                        "usr": "s:10Foundation4DateV"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation4DateV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvp",
+                "mangledName": "$s10Foundation4DateV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Date",
+                            "printedName": "Foundation.Date",
+                            "usr": "s:10Foundation4DateV"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation4DateV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvg",
+                    "mangledName": "$s10Foundation4DateV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvg",
                     "moduleName": "Foundation",
                     "isFromExtension": true,
                     "accessorKind": "get"
@@ -86178,6 +86343,61 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Date",
+                        "printedName": "Foundation.Date",
+                        "usr": "s:10Foundation4DateV"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation4DateV19VerbatimFormatStyleV5regex17_StringProcessing5RegexVyACGvp",
+                "mangledName": "$s10Foundation4DateV19VerbatimFormatStyleV5regex17_StringProcessing5RegexVyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.Date>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Date",
+                            "printedName": "Foundation.Date",
+                            "usr": "s:10Foundation4DateV"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation4DateV19VerbatimFormatStyleV5regex17_StringProcessing5RegexVyACGvg",
+                    "mangledName": "$s10Foundation4DateV19VerbatimFormatStyleV5regex17_StringProcessing5RegexVyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -96221,6 +96441,61 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Foundation.URL>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation3URLV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvp",
+                "mangledName": "$s10Foundation3URLV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.URL>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "URL",
+                            "printedName": "Foundation.URL",
+                            "usr": "s:10Foundation3URLV"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation3URLV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvg",
+                    "mangledName": "$s10Foundation3URLV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -112617,6 +112892,48 @@
                 "accessorKind": "_modify"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(_:configuration:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_1.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11JSONEncoderC6encode_13configurationAA4DataVx_q_mtKAA26EncodableWithConfigurationRzAA08EncodingH9ProvidingR_0iH0Qy_AJRtzr0_lF",
+            "mangledName": "$s10Foundation11JSONEncoderC6encode_13configurationAA4DataVx_q_mtKAA26EncodableWithConfigurationRzAA08EncodingH9ProvidingR_0iH0Qy_AJRtzr0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, C where T : Foundation.EncodableWithConfiguration, C : Foundation.EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration>",
+            "declAttributes": [
+              "Final"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -448239,6 +448556,189 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:defaultValue:table:locale:bundle:comment:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizedStringResource",
+                "printedName": "Foundation.LocalizedStringResource",
+                "usr": "s:10Foundation23LocalizedStringResourceV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StaticString",
+                "printedName": "Swift.StaticString",
+                "usr": "s:s12StaticStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizationValue",
+                "printedName": "Foundation.LocalizationValue",
+                "usr": "s:10Foundation17LocalizationValueV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation6LocaleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "BundleDescription",
+                "printedName": "Foundation.LocalizedStringResource.BundleDescription",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation23LocalizedStringResourceV17BundleDescriptionO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.StaticString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StaticString",
+                    "printedName": "Swift.StaticString",
+                    "usr": "s:s12StaticStringV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation23LocalizedStringResourceV_12defaultValue5table6locale6bundle7commentACs06StaticC0V_AA012LocalizationF0VSSSgAA6LocaleVAC17BundleDescriptionOAJSgtcfc",
+            "mangledName": "$s10Foundation23LocalizedStringResourceV_12defaultValue5table6locale6bundle7commentACs06StaticC0V_AA012LocalizationF0VSSSgAA6LocaleVAC17BundleDescriptionOAJSgtcfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:table:locale:bundle:comment:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizedStringResource",
+                "printedName": "Foundation.LocalizedStringResource",
+                "usr": "s:10Foundation23LocalizedStringResourceV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizationValue",
+                "printedName": "Foundation.LocalizationValue",
+                "usr": "s:10Foundation17LocalizationValueV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation6LocaleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "BundleDescription",
+                "printedName": "Foundation.LocalizedStringResource.BundleDescription",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation23LocalizedStringResourceV17BundleDescriptionO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.StaticString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StaticString",
+                    "printedName": "Swift.StaticString",
+                    "usr": "s:s12StaticStringV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation23LocalizedStringResourceV_5table6locale6bundle7commentAcA17LocalizationValueV_SSSgAA6LocaleVAC17BundleDescriptionOs06StaticC0VSgtcfc",
+            "mangledName": "$s10Foundation23LocalizedStringResourceV_5table6locale6bundle7commentAcA17LocalizationValueV_SSSgAA6LocaleVAC17BundleDescriptionOs06StaticC0VSgtcfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "defaultValue",
+            "printedName": "defaultValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizationValue",
+                "printedName": "Foundation.LocalizationValue",
+                "usr": "s:10Foundation17LocalizationValueV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation23LocalizedStringResourceV12defaultValueAA012LocalizationF0Vvp",
+            "mangledName": "$s10Foundation23LocalizedStringResourceV12defaultValueAA012LocalizationF0Vvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LocalizationValue",
+                    "printedName": "Foundation.LocalizationValue",
+                    "usr": "s:10Foundation17LocalizationValueV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation23LocalizedStringResourceV12defaultValueAA012LocalizationF0Vvg",
+                "mangledName": "$s10Foundation23LocalizedStringResourceV12defaultValueAA012LocalizationF0Vvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -554897,6 +555397,176 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "schedule",
+            "printedName": "schedule(after:interval:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Cancellable",
+                "printedName": "any Combine.Cancellable",
+                "usr": "s:7Combine11CancellableP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SchedulerTimeType",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Stride",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType.Stride",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14OperationQueueC8schedule5after8interval_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AJ6StrideVyyYbctF",
+            "mangledName": "$s10Foundation14OperationQueueC8schedule5after8interval_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AJ6StrideVyyYbctF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "schedule",
+            "printedName": "schedule(after:interval:tolerance:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Cancellable",
+                "printedName": "any Combine.Cancellable",
+                "usr": "s:7Combine11CancellableP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SchedulerTimeType",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Stride",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType.Stride",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Stride",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType.Stride",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14OperationQueueC8schedule5after8interval9tolerance_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AK6StrideVAMyyYbctF",
+            "mangledName": "$s10Foundation14OperationQueueC8schedule5after8interval9tolerance_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AK6StrideVAMyyYbctF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "schedule",
+            "printedName": "schedule(after:interval:tolerance:options:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Cancellable",
+                "printedName": "any Combine.Cancellable",
+                "usr": "s:7Combine11CancellableP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SchedulerTimeType",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Stride",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType.Stride",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Stride",
+                "printedName": "Foundation.OperationQueue.SchedulerTimeType.Stride",
+                "usr": "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.OperationQueue.SchedulerOptions?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SchedulerOptions",
+                    "printedName": "Foundation.OperationQueue.SchedulerOptions",
+                    "usr": "s:10Foundation14OperationQueueC16SchedulerOptionsV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14OperationQueueC8schedule5after8interval9tolerance7options_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AL6StrideVAnC0K7OptionsVSgyyYbctF",
+            "mangledName": "$s10Foundation14OperationQueueC8schedule5after8interval9tolerance7options_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AL6StrideVAnC0K7OptionsVSgyyYbctF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -563698,6 +564368,31 @@
                 "accessorKind": "_modify"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "formatted",
+            "printedName": "formatted(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.FormatOutput"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PersonNameComponentsV9formattedy12FormatOutputQzxAA0F5StyleRzAC0F5InputRtzlF",
+            "mangledName": "$s10Foundation20PersonNameComponentsV9formattedy12FormatOutputQzxAA0F5StyleRzAC0F5InputRtzlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.PersonNameComponents>",
+            "sugared_genericSig": "<S where S : Foundation.FormatStyle, S.FormatInput == Foundation.PersonNameComponents>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -719959,6 +720654,61 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "regex",
+                    "printedName": "regex",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.Decimal>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decimal",
+                            "printedName": "Foundation.Decimal",
+                            "usr": "c:@SA@NSDecimal"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV5regex17_StringProcessing5RegexVyABGvp",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV5regex17_StringProcessing5RegexVyABGvp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Regex",
+                            "printedName": "_StringProcessing.Regex<Foundation.Decimal>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Decimal",
+                                "printedName": "Foundation.Decimal",
+                                "usr": "c:@SA@NSDecimal"
+                              }
+                            ],
+                            "usr": "s:17_StringProcessing5RegexV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV5regex17_StringProcessing5RegexVyABGvg",
+                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV5regex17_StringProcessing5RegexVyABGvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Struct",
@@ -720986,6 +721736,61 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "regex",
+                    "printedName": "regex",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.Decimal>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decimal",
+                            "printedName": "Foundation.Decimal",
+                            "usr": "c:@SA@NSDecimal"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV5regex17_StringProcessing5RegexVyABGvp",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV5regex17_StringProcessing5RegexVyABGvp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Regex",
+                            "printedName": "_StringProcessing.Regex<Foundation.Decimal>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Decimal",
+                                "printedName": "Foundation.Decimal",
+                                "usr": "c:@SA@NSDecimal"
+                              }
+                            ],
+                            "usr": "s:17_StringProcessing5RegexV"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV5regex17_StringProcessing5RegexVyABGvg",
+                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV5regex17_StringProcessing5RegexVyABGvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Struct",
@@ -721932,6 +722737,61 @@
                     "declKind": "Accessor",
                     "usr": "s:So9NSDecimala10FoundationE11FormatStyleV13parseStrategyAbCE05ParseF0Vy_AEGvg",
                     "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV13parseStrategyAbCE05ParseF0Vy_AEGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Foundation.Decimal>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decimal",
+                        "printedName": "Foundation.Decimal",
+                        "usr": "c:@SA@NSDecimal"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:So9NSDecimala10FoundationE11FormatStyleV5regex17_StringProcessing5RegexVyABGvp",
+                "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV5regex17_StringProcessing5RegexVyABGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Foundation.Decimal>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decimal",
+                            "printedName": "Foundation.Decimal",
+                            "usr": "c:@SA@NSDecimal"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV5regex17_StringProcessing5RegexVyABGvg",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV5regex17_StringProcessing5RegexVyABGvg",
                     "moduleName": "Foundation",
                     "isFromExtension": true,
                     "accessorKind": "get"

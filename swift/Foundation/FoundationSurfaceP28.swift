@@ -18920,3 +18920,30 @@ public extension NSMutableOrderedSet {
     func remove(_ anObject: Any, in range: NSRange) { fatalError() }
     func resetBytes(in range: NSRange) { fatalError() }
 }
+
+public extension Date.FormatStyle { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension Date.ISO8601FormatStyle { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension Date.ParseStrategy { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension Date.VerbatimFormatStyle { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension Decimal.FormatStyle { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension Decimal.FormatStyle.Currency { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension Decimal.FormatStyle.Percent { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension URL.ParseStrategy { var regex: Regex<Self.RegexOutput> { fatalError() } }
+
+public extension PersonNameComponents {
+    func formatted<S>(_ style: S) -> S.FormatOutput where S : Foundation.FormatStyle, S.FormatInput == PersonNameComponents { fatalError() }
+}
+
+public extension OperationQueue {
+    func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, _ action: @escaping @Sendable () -> Void) -> any Cancellable { fatalError() }
+    func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, _ action: @escaping @Sendable () -> Void) -> any Cancellable { fatalError() }
+    func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping @Sendable () -> Void) -> any Cancellable { fatalError() }
+}
+public extension JSONEncoder {
+    func encode<T, C>(_ value: T, configuration: C.Type) throws -> Data where T : EncodableWithConfiguration, C : EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration { fatalError() }
+}
+public extension LocalizedStringResource {
+    init(_ key: StaticString, defaultValue: LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: LocalizedStringResource.BundleDescription = .main, comment: StaticString? = nil) { fatalError() }
+    init(_ keyAndValue: LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: LocalizedStringResource.BundleDescription = .main, comment: StaticString? = nil) { fatalError() }
+    var defaultValue: LocalizationValue { fatalError() }
+}

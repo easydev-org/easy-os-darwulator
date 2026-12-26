@@ -4356,3 +4356,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.5%（15,790/16,367，apple-only 577，ours-only 2,153，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,545 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9g — regex 属性 + OperationQueue.schedule + JSONEncoder.encode(configuration:) + LocalizedStringResource init/defaultValue + PersonNameComponents.formatted（Foundation 96.6%）
+
+- `FoundationSurfaceP28.swift`：为 `Date.FormatStyle`/`Date.ISO8601FormatStyle`/`Date.ParseStrategy`/
+  `Date.VerbatimFormatStyle`/`Decimal.FormatStyle`/`Decimal.FormatStyle.Currency`/`Decimal.FormatStyle.Percent`/
+  `URL.ParseStrategy` 补回 `regex` 属性（8 项）；`OperationQueue` 补回 3 个 `schedule(after:interval:...)`
+  重载（返回 `any Cancellable`）；`JSONEncoder` 补回 `encode(_:configuration:)`；`LocalizedStringResource`
+  补回 2 个本地化初始化器与 `defaultValue`；`PersonNameComponents` 补回 `formatted(_:)`（共 +8 符号）。
+- `conformance.py`：`LocalizedStringResource.defaultValue` 归一化为 `String.LocalizationValue`。
+- Conformance：**Foundation 96.6%（15,806/16,367，apple-only 561，ours-only 2,153，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,561 符号；缺失顶层类型 2；全部门禁 PASS。

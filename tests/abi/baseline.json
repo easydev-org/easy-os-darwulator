@@ -183849,6 +183849,15 @@
     "Output"
    ]
   },
+  "s:10Foundation11JSONEncoderC6encode_13configurationAA4DataVx_q_mtKAA26EncodableWithConfigurationRzAA08EncodingH9ProvidingR_0iH0Qy_AJRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode<T, C>(_ value: T, configuration: C.Type) throws -> Data where T : EncodableWithConfiguration, C : EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration",
+   "title": [
+    "JSONEncoder",
+    "encode(_:configuration:)"
+   ]
+  },
   "s:10Foundation11JSONEncoderC6encodeyAA4DataVxKSERzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -198883,6 +198892,33 @@
    "title": [
     "OperationQueue",
     "progress"
+   ]
+  },
+  "s:10Foundation14OperationQueueC8schedule5after8interval9tolerance7options_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AL6StrideVAnC0K7OptionsVSgyyYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping @Sendable () -> Void) -> any Cancellable",
+   "title": [
+    "OperationQueue",
+    "schedule(after:interval:tolerance:options:_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC8schedule5after8interval9tolerance_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AK6StrideVAMyyYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, _ action: @escaping @Sendable () -> Void) -> any Cancellable",
+   "title": [
+    "OperationQueue",
+    "schedule(after:interval:tolerance:_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC8schedule5after8interval_7Combine11Cancellable_pAC17SchedulerTimeTypeV_AJ6StrideVyyYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, _ action: @escaping @Sendable () -> Void) -> any Cancellable",
+   "title": [
+    "OperationQueue",
+    "schedule(after:interval:_:)"
    ]
   },
   "s:10Foundation14OperationQueueC8schedule5after9tolerance7options_yAC17SchedulerTimeTypeV_AI6StrideVAC0H7OptionsVSgyyctF": {
@@ -238797,6 +238833,15 @@
     "formatted()"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV9formattedy12FormatOutputQzxAA0F5StyleRzAC0F5InputRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formatted<S>(_ style: S) -> S.FormatOutput where S : FormatStyle, S.FormatInput == PersonNameComponents",
+   "title": [
+    "PersonNameComponents",
+    "formatted(_:)"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -249078,6 +249123,15 @@
     "StringLiteralType"
    ]
   },
+  "s:10Foundation23LocalizedStringResourceV12defaultValueAA012LocalizationF0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var defaultValue: LocalizationValue { get }",
+   "title": [
+    "LocalizedStringResource",
+    "defaultValue"
+   ]
+  },
   "s:10Foundation23LocalizedStringResourceV13stringLiteralACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -249223,6 +249277,24 @@
    "title": [
     "LocalizedStringResource",
     "locale"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV_12defaultValue5table6locale6bundle7commentACs06StaticC0V_AA012LocalizationF0VSSSgAA6LocaleVAC17BundleDescriptionOAJSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ key: StaticString, defaultValue: LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: LocalizedStringResource.BundleDescription = .main, comment: StaticString? = nil)",
+   "title": [
+    "LocalizedStringResource",
+    "init(_:defaultValue:table:locale:bundle:comment:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV_5table6locale6bundle7commentAcA17LocalizationValueV_SSSgAA6LocaleVAC17BundleDescriptionOs06StaticC0VSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ keyAndValue: LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: LocalizedStringResource.BundleDescription = .main, comment: StaticString? = nil)",
+   "title": [
+    "LocalizedStringResource",
+    "init(_:table:locale:bundle:comment:)"
    ]
   },
   "s:10Foundation23NSAffineTransformStructV": {
@@ -265120,6 +265192,16 @@
     "query(_:)"
    ]
   },
+  "s:10Foundation3URLV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<URL.ParseStrategy.RegexOutput> { get }",
+   "title": [
+    "URL",
+    "ParseStrategy",
+    "regex"
+   ]
+  },
   "s:10Foundation3URLV13ParseStrategyV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -268263,6 +268345,16 @@
     "Date",
     "FormatStyle",
     "parse(_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV5regex17_StringProcessing5RegexVyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<Date.FormatStyle.RegexOutput> { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "regex"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV": {
@@ -271536,6 +271628,16 @@
     "parse(_:)"
    ]
   },
+  "s:10Foundation4DateV13ParseStrategyV5regex17_StringProcessing5RegexVyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<Date.ParseStrategy.RegexOutput> { get }",
+   "title": [
+    "Date",
+    "ParseStrategy",
+    "regex"
+   ]
+  },
   "s:10Foundation4DateV13ParseStrategyV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -272437,6 +272539,16 @@
     "Date",
     "ISO8601FormatStyle",
     "parse(_:)"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV5regex17_StringProcessing5RegexVyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<Date.ISO8601FormatStyle.RegexOutput> { get }",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "regex"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV6encode2toys7Encoder_p_tKF": {
@@ -273698,6 +273810,16 @@
     "Date",
     "VerbatimFormatStyle",
     "input(before:)"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV5regex17_StringProcessing5RegexVyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<Date.VerbatimFormatStyle.RegexOutput> { get }",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "regex"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV6encode2toys7Encoder_p_tKF": {
@@ -325276,6 +325398,16 @@
     "sign(strategy:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV5regex17_StringProcessing5RegexVyABGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<Decimal.FormatStyle.RegexOutput> { get }",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "regex"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV5scaleyAESdF": {
    "access": "public",
    "kind": "swift.method",
@@ -325519,6 +325651,17 @@
     "FormatStyle",
     "Percent",
     "sign(strategy:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV5regex17_StringProcessing5RegexVyABGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<Decimal.FormatStyle.Percent.RegexOutput> { get }",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "regex"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV5scaleyAGSdF": {
@@ -325902,6 +326045,17 @@
     "FormatStyle",
     "Currency",
     "sign(strategy:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV5regex17_StringProcessing5RegexVyABGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<Decimal.FormatStyle.Currency.RegexOutput> { get }",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "regex"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV5scaleyAGSdF": {
