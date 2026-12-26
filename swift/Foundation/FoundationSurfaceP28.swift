@@ -3361,6 +3361,8 @@ public extension Date {
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
 
+    public typealias Stride = TimeInterval
+
     public struct VerbatimFormatStyle: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -3868,7 +3870,11 @@ public extension Decimal {
 
     public typealias IntegerLiteralType = Int
 
+    public typealias Magnitude = Decimal
+
     public typealias RoundingMode = NSDecimalNumber.RoundingMode
+
+    public typealias Stride = Decimal
 
 }
 
@@ -4021,6 +4027,8 @@ public extension FileHandle {
 }
 
 public extension FileHandle.AsyncBytes {
+    public typealias AsyncIterator = FileHandle.AsyncBytes.Iterator
+
     public struct Iterator {
     }
 
@@ -4416,6 +4424,8 @@ public extension JSONDecoder {
         case secondsSince1970
     }
 
+    public typealias Input = Data
+
     public enum KeyDecodingStrategy {
         case convertFromSnakeCase
         case custom(@Sendable ([any CodingKey]) -> any CodingKey)
@@ -4455,6 +4465,8 @@ public extension JSONEncoder {
         case convertToString(positiveInfinity: String, negativeInfinity: String, nan: String)
         case `throw`
     }
+
+    public typealias Output = Data
 
 }
 
@@ -5293,6 +5305,8 @@ public extension NSData {
         public var isEmpty: Bool { fatalError() }
     }
 
+    public typealias Regions = [Data]
+
     public struct SearchOptions: OptionSet, Equatable {
         public let rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
@@ -5358,6 +5372,10 @@ public extension NSDecimalNumber {
 public extension NSDictionary {
     open class Iterator: NSObject {
     }
+
+    public typealias Key = Any
+
+    public typealias Value = Any
 
 }
 
@@ -5995,6 +6013,8 @@ public extension NotificationCenter {
 }
 
 public extension NotificationCenter.Notifications {
+    public typealias AsyncIterator = NotificationCenter.Notifications.Iterator
+
     public struct Iterator {
     }
 
@@ -6130,6 +6150,8 @@ public extension OperationQueue.SchedulerTimeType.Stride {
     public typealias FloatLiteralType = TimeInterval
 
     public typealias IntegerLiteralType = TimeInterval
+
+    public typealias Magnitude = TimeInterval
 
 }
 
@@ -6529,7 +6551,14 @@ public extension Progress {
 }
 
 public extension PropertyListDecoder {
+    public typealias Input = Data
+
     public typealias PropertyListFormat = PropertyListSerialization.PropertyListFormat
+
+}
+
+public extension PropertyListEncoder {
+    public typealias Output = Data
 
 }
 
@@ -6854,6 +6883,8 @@ public extension URLSession {
 }
 
 public extension URLSession.AsyncBytes {
+    public typealias AsyncIterator = URLSession.AsyncBytes.Iterator
+
     public struct Iterator {
     }
 

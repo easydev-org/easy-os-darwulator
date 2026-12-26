@@ -4140,3 +4140,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 92.9%（15,210/16,367，apple-only 1,157，ours-only 2,015，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.7%；host 82/82；
   ABI 基线 44,769 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8p — 更多类型别名与枚举 case（Strategy/RegexOutput/Stride/Magnitude/Regions/Key/Value/AsyncIterator/Input/Output，Foundation 93.0%）
+
+- `FoundationSurfaceP28.swift`：补回 `Date.Stride`、`Decimal.Magnitude/Stride`、`DateComponents.ReferenceType`、
+  `Decimal.FormatStyle*` 的 `Strategy`/`parseStrategy`、`FloatingPoint/IntegerFormatStyle*` 的 `RegexOutput`、
+  `JSONDecoder/PropertyListDecoder.Input`、`JSONEncoder/PropertyListEncoder.Output`、`NSData.Regions`、
+  `NSDictionary.Key/Value`、`FileHandle.AsyncBytes/NotificationCenter.Notifications/URLSession.AsyncBytes.AsyncIterator`；
+  同时补齐 `AttributeScopes` 等原始值 enum 中带 `rawValue` 的 `description`/`debugDescription`；
+  `FloatingPoint/IntegerFormatStyle*` 的 `Strategy`/`parseStrategy` 因缺少 `FormatStyle` 一致性声明仍跳过。
+- Conformance：**Foundation 93.0%（15,224/16,367，apple-only 1,143，ours-only 2,015，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.7%；host 82/82；
+  ABI 基线 44,783 符号；缺失顶层类型 3；全部门禁 PASS。

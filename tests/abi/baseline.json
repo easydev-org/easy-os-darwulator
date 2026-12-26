@@ -168769,6 +168769,16 @@
     "makeAsyncIterator()"
    ]
   },
+  "s:10Foundation10FileHandleC10AsyncBytesV0D8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias AsyncIterator = FileHandle.AsyncBytes.Iterator",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "AsyncIterator"
+   ]
+  },
   "s:10Foundation10FileHandleC10AsyncBytesV10charactersAA0D17CharacterSequenceVyAEGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -175830,6 +175840,16 @@
     "makeAsyncIterator()"
    ]
   },
+  "s:10Foundation10URLSessionC10AsyncBytesV0C8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias AsyncIterator = URLSession.AsyncBytes.Iterator",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "AsyncIterator"
+   ]
+  },
   "s:10Foundation10URLSessionC10AsyncBytesV10charactersAA0C17CharacterSequenceVyAEGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181700,6 +181720,15 @@
     "nonConformingFloatDecodingStrategy"
    ]
   },
+  "s:10Foundation11JSONDecoderC5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Input = Data",
+   "title": [
+    "JSONDecoder",
+    "Input"
+   ]
+  },
   "s:10Foundation11JSONDecoderC6decode_4fromxxm_AA4DataVtKSeRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -182013,6 +182042,15 @@
    "title": [
     "JSONEncoder",
     "nonConformingFloatEncodingStrategy"
+   ]
+  },
+  "s:10Foundation11JSONEncoderC6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Data",
+   "title": [
+    "JSONEncoder",
+    "Output"
    ]
   },
   "s:10Foundation11JSONEncoderC6encodeyAA4DataVxKSERzlF": {
@@ -187042,6 +187080,15 @@
     "withContiguousStorageIfAvailable(_:)"
    ]
   },
+  "s:10Foundation12NSDictionaryC3Keya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Key = Any",
+   "title": [
+    "NSDictionary",
+    "Key"
+   ]
+  },
   "s:10Foundation12NSDictionaryC3mapySayxGxyp3key_yp5valuet_tq_YKXEq_YKs5ErrorR_r0_lF": {
    "access": "public",
    "kind": "swift.method",
@@ -187058,6 +187105,15 @@
    "title": [
     "NSDictionary",
     "Index"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC5Valuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Value = Any",
+   "title": [
+    "NSDictionary",
+    "Value"
    ]
   },
   "s:10Foundation12NSDictionaryC5count5whereSiSbyp3key_yp5valuet_txYKXE_txYKs5ErrorRzlF": {
@@ -196587,6 +196643,17 @@
     "SchedulerTimeType",
     "Stride",
     "seconds(_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV9Magnitudea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Magnitude = TimeInterval",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    "Stride",
+    "Magnitude"
    ]
   },
   "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV9magnitudeSdvp": {
@@ -226222,6 +226289,16 @@
     "Notifications"
    ]
   },
+  "s:10Foundation18NotificationCenterC13NotificationsC13AsyncIteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias AsyncIterator = NotificationCenter.Notifications.Iterator",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "AsyncIterator"
+   ]
+  },
   "s:10Foundation18NotificationCenterC13NotificationsC17makeAsyncIteratorAE0G0VyF": {
    "access": "public",
    "kind": "swift.method",
@@ -230834,6 +230911,15 @@
     "PropertyListFormat"
    ]
   },
+  "s:10Foundation19PropertyListDecoderC5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Input = Data",
+   "title": [
+    "PropertyListDecoder",
+    "Input"
+   ]
+  },
   "s:10Foundation19PropertyListDecoderC6decode_4from6formatxxm_AA4DataVAA0bC13SerializationC0bC6FormatOztKSeRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -230914,6 +231000,15 @@
    "title": [
     "PropertyListEncoder",
     "outputFormat"
+   ]
+  },
+  "s:10Foundation19PropertyListEncoderC6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Data",
+   "title": [
+    "PropertyListEncoder",
+    "Output"
    ]
   },
   "s:10Foundation19PropertyListEncoderC6encodeyAA4DataVxKSERzlF": {
@@ -267940,6 +268035,15 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation4DateV6Stridea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Stride = TimeInterval",
+   "title": [
+    "Date",
+    "Stride"
+   ]
+  },
   "s:10Foundation4DateV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -279841,6 +279945,15 @@
    "title": [
     "NSData",
     "Indices"
+   ]
+  },
+  "s:10Foundation6NSDataC7Regionsa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Regions = [Data]",
+   "title": [
+    "NSData",
+    "Regions"
    ]
   },
   "s:10Foundation6NSDataC7flatMapySay7ElementQzGxs5UInt8VKXEKSTRzlF": {
@@ -319150,6 +319263,15 @@
     "radix"
    ]
   },
+  "s:So9NSDecimala10FoundationE6Stridea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Stride = Decimal",
+   "title": [
+    "Decimal",
+    "Stride"
+   ]
+  },
   "s:So9NSDecimala10FoundationE6divide2byyAB_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -319274,6 +319396,15 @@
    "title": [
     "Decimal",
     "subtract(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE9Magnitudea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Magnitude = Decimal",
+   "title": [
+    "Decimal",
+    "Magnitude"
    ]
   },
   "s:So9NSDecimala10FoundationE9formattedSSyF": {
