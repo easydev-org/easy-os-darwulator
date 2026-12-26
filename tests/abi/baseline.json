@@ -304234,6 +304234,16 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE13ParseStrategyV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "!=(_:_:)"
+   ]
+  },
   "s:ST10FoundationE6sorted5usingSay7ElementQzGqd___tAA14SortComparatorRd__8ComparedQyd__AERSlF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSArray": {
    "access": "public",
    "kind": "swift.method",
@@ -318676,6 +318686,135 @@
    "title": [
     "Decimal",
     "RoundingMode"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct ParseStrategy<F> where F : FormatStyle, F.FormatInput == Decimal",
+   "title": [
+    "Decimal",
+    "ParseStrategy"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV0C5Inputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ParseInput = String",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "ParseInput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV0C6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ParseOutput = Decimal",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "ParseOutput"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV11formatStylexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var formatStyle: F",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "formatStyle"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV2eeoiySbAEy_xG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Decimal.ParseStrategy<F>, b: Decimal.ParseStrategy<F>) -> Bool",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "==(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV4fromAEy_xGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "init(from:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "hash(into:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV5fixed6format8timeZone6localeAC4DateVADVAK12FormatStringV_AC04TimeH0VAC6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Date.ParseStrategy",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "fixed(format:timeZone:locale:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV5parseyABSSKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func parse(_ value: String) throws -> F.FormatInput",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "parse(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "encode(to:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV6format7lenientAEy_xGx_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: F, lenient: Bool = true)",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "init(format:lenient:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV7lenientSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lenient: Bool",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "lenient"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE13ParseStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Decimal",
+    "ParseStrategy",
+    "hashValue"
    ]
   },
   "s:So9NSDecimala10FoundationE14isSignalingNaNSbvp": {

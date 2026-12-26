@@ -705983,6 +705983,541 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "TypeDecl",
+            "name": "ParseStrategy",
+            "printedName": "ParseStrategy",
+            "children": [
+              {
+                "kind": "Var",
+                "name": "formatStyle",
+                "printedName": "formatStyle",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV11formatStylexvp",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV11formatStylexvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "HasStorage",
+                  "AccessControl"
+                ],
+                "hasStorage": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV11formatStylexvg",
+                    "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV11formatStylexvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                    "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                    "implicit": true,
+                    "accessorKind": "get"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Set",
+                    "printedName": "Set()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV11formatStylexvs",
+                    "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV11formatStylexvs",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                    "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                    "implicit": true,
+                    "accessorKind": "set"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Modify",
+                    "printedName": "Modify()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV11formatStylexvM",
+                    "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV11formatStylexvM",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                    "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                    "implicit": true,
+                    "accessorKind": "_modify"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "lenient",
+                "printedName": "lenient",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV7lenientSbvp",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV7lenientSbvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "HasStorage",
+                  "AccessControl"
+                ],
+                "hasStorage": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV7lenientSbvg",
+                    "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV7lenientSbvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                    "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                    "implicit": true,
+                    "accessorKind": "get"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Set",
+                    "printedName": "Set()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV7lenientSbvs",
+                    "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV7lenientSbvs",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                    "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                    "implicit": true,
+                    "accessorKind": "set"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Modify",
+                    "printedName": "Modify()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV7lenientSbvM",
+                    "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV7lenientSbvM",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                    "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                    "implicit": true,
+                    "accessorKind": "_modify"
+                  }
+                ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(format:lenient:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Decimal.ParseStrategy<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "hasDefaultArg": true,
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV6format7lenientAEy_xGx_Sbtcfc",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV6format7lenientAEy_xGx_Sbtcfc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Function",
+                "name": "parse",
+                "printedName": "parse(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.FormatInput"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV5parseyABSSKF",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV5parseyABSSKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "fixed",
+                "printedName": "fixed(format:timeZone:locale:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Date.ParseStrategy",
+                    "usr": "s:10Foundation4DateV13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatString",
+                    "printedName": "Foundation.Date.FormatString",
+                    "usr": "s:10Foundation4DateV12FormatStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Locale?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV5fixed6format8timeZone6localeAC4DateVADVAK12FormatStringV_AC04TimeH0VAC6LocaleVSgtFZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV5fixed6format8timeZone6localeAC4DateVADVAK12FormatStringV_AC04TimeH0VAC6LocaleVSgtFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Decimal.ParseStrategy<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV4fromAEy_xGs7Decoder_p_tKcfc",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV4fromAEy_xGs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Decimal.ParseStrategy<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Decimal.ParseStrategy<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV2eeoiySbAEy_xG_AGtFZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV2eeoiySbAEy_xG_AGtFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV4hash4intoys6HasherVz_tF",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV9hashValueSivp",
+                "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV9hashValueSivp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV9hashValueSivg",
+                    "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+                    "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Struct",
+            "usr": "s:So9NSDecimala10FoundationE13ParseStrategyV",
+            "mangledName": "$sSo9NSDecimala10FoundationE13ParseStrategyV",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.Decimal>",
+            "sugared_genericSig": "<F where F : Foundation.FormatStyle, F.FormatInput == Foundation.Decimal>",
+            "isFromExtension": true,
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Hashable",
+                "printedName": "Hashable",
+                "usr": "s:SH",
+                "mangledName": "$sSH"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -718401,6 +718936,13 @@
       "offset": 267746,
       "length": 14,
       "value": "3"
+    },
+    {
+      "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1082344,
+      "length": 4,
+      "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/vendor\/ComparisonResult.swift",

@@ -420,6 +420,8 @@ def main():
                         x = x.replace("typealias FormatInput = Double", "typealias FormatInput = Value").replace("typealias RegexOutput = Double", "typealias RegexOutput = Value")
                         x = x.replace("typealias FormatInput = Measurement<UnitTemperature>", "typealias FormatInput = Measurement<UnitType>")
                         x = x.replace("typealias FormatOutput = AttributedString", "typealias FormatOutput = String")
+                    if root == "Decimal":
+                        x = re.sub(r"\bF\b", "Format", x)
                     if root == "NSKeyedUnarchiver":
                         x = x.replace("unarchiveTopLevelObjectWithData(_) -> NSObject?", "unarchiveTopLevelObjectWithData(_) -> Any?")
                     if root in ("Process", "Bundle"):

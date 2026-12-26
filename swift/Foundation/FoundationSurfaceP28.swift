@@ -17739,6 +17739,25 @@ public var NS_UnknownByteOrder: Int { fatalError() }
 // UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
+// Decimal.ParseStrategy generic parse strategy.
+public extension Decimal {
+    struct ParseStrategy<F> where F : Foundation.FormatStyle, F.FormatInput == Decimal {
+        public typealias ParseInput = String
+        public typealias ParseOutput = Decimal
+        public var formatStyle: F
+        public var lenient: Bool
+        public init(format: F, lenient: Bool = true) { self.formatStyle = format; self.lenient = lenient }
+        public func parse(_ value: String) throws -> F.FormatInput { fatalError() }
+        public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Date.ParseStrategy { fatalError() }
+        public func encode(to encoder: any Encoder) throws { fatalError() }
+        public init(from decoder: any Decoder) throws { fatalError() }
+    }
+}
+extension Decimal.ParseStrategy: Equatable, Hashable where F : Hashable {
+    public static func == (a: Decimal.ParseStrategy<F>, b: Decimal.ParseStrategy<F>) -> Bool { fatalError() }
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public var hashValue: Int { fatalError() }
+}
 // Decimal (Clang-imported NSDecimal) conformance.
 extension Decimal: Comparable, Hashable {}
 // AsyncSequence conformances for the Async* sequence types and AsyncBytes.

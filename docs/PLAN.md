@@ -4129,3 +4129,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 92.8%（15,196/16,367，apple-only 1,171，ours-only 2,015，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.6%；host 82/82；
   ABI 基线 44,755 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8o — Decimal.ParseStrategy 泛型解析策略（Foundation 92.9%）
+
+- `FoundationSurfaceP28.swift`：在 `Decimal` 扩展中建模 `ParseStrategy<F>`（`F : Foundation.FormatStyle,
+  F.FormatInput == Decimal`）：`ParseInput = String`/`ParseOutput = Decimal`/`formatStyle`/`lenient`/
+  `init(format:lenient:)`/`parse(_:)`/`fixed(format:timeZone:locale:)`/Codable 方法与
+  `Equatable, Hashable` 条件一致性；同时解锁 `Decimal.FormatStyle*` 的 `Strategy`/`parseStrategy` 成员。
+- `conformance.py`：`Decimal` 根下把泛型参数 `F` 归一为 Apple 记录的 `Format` 拼写。
+- Conformance：**Foundation 92.9%（15,210/16,367，apple-only 1,157，ours-only 2,015，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.7%；host 82/82；
+  ABI 基线 44,769 符号；缺失顶层类型 3；全部门禁 PASS。
