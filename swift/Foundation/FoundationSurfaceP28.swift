@@ -11470,7 +11470,10 @@ public extension NSAffineTransformStruct {
 }
 
 public extension NSAppleEventDescriptor {
+    public var aeDesc: UnsafePointer<AEDesc>? { get { fatalError() } }
+    public class func appleEvent(withEventClass eventClass: AEEventClass, eventID: AEEventID, targetDescriptor: NSAppleEventDescriptor?, returnID: AEReturnID, transactionID: AETransactionID) -> NSAppleEventDescriptor { fatalError() }
     public func attributeDescriptor(forKeyword keyword: AEKeyword) -> NSAppleEventDescriptor? { fatalError() }
+    public func coerce(toDescriptorType descriptorType: DescType) -> NSAppleEventDescriptor? { fatalError() }
     public class func currentProcess() -> NSAppleEventDescriptor { fatalError() }
     public var data: Data { get { fatalError() } }
     public var dateValue: Date? { get { fatalError() } }
@@ -11480,12 +11483,17 @@ public extension NSAppleEventDescriptor {
     public var eventID: AEEventID { get { fatalError() } }
     public var fileURLValue: URL? { get { fatalError() } }
     public func forKeyword(_ keyword: AEKeyword) -> NSAppleEventDescriptor? { fatalError() }
+    public convenience init(AEDescNoCopy aeDesc: UnsafePointer<AEDesc>) { fatalError() }
+    public convenience init(aeDescNoCopy aeDesc: UnsafePointer<AEDesc>) { fatalError() }
     public convenience init(applicationURL: URL) { fatalError() }
     public convenience init(boolean: Bool) { fatalError() }
     public convenience init(bundleIdentifier: String) { fatalError() }
     public convenience init(date: Date) { fatalError() }
+    public convenience init?(descriptorType: DescType, bytes: UnsafeRawPointer?, length byteCount: Int) { fatalError() }
+    public convenience init?(descriptorType: DescType, data: Data?) { fatalError() }
     public convenience init(double doubleValue: Double) { fatalError() }
     public convenience init(enumCode enumerator: OSType) { fatalError() }
+    public convenience init(eventClass: AEEventClass, eventID: AEEventID, targetDescriptor: NSAppleEventDescriptor?, returnID: AEReturnID, transactionID: AETransactionID) { fatalError() }
     public convenience init(fileURL: URL) { fatalError() }
     public convenience init(int32 signedInt: Int32) { fatalError() }
     public convenience init(listDescriptor: ()) { fatalError() }
@@ -11502,10 +11510,12 @@ public extension NSAppleEventDescriptor {
     public func remove(at index: Int) { fatalError() }
     public func remove(withKeyword keyword: AEKeyword) { fatalError() }
     public func removeParamDescriptor(withKeyword keyword: AEKeyword) { fatalError() }
+    public var returnID: AEReturnID { get { fatalError() } }
     public func sendEvent(options sendOptions: NSAppleEventDescriptor.SendOptions, timeout timeoutInSeconds: TimeInterval) throws -> NSAppleEventDescriptor { fatalError() }
     public func setAttribute(_ descriptor: NSAppleEventDescriptor, forKeyword keyword: AEKeyword) { fatalError() }
     public func setDescriptor(_ descriptor: NSAppleEventDescriptor, forKeyword keyword: AEKeyword) { fatalError() }
     public func setParam(_ descriptor: NSAppleEventDescriptor, forKeyword keyword: AEKeyword) { fatalError() }
+    public var transactionID: AETransactionID { get { fatalError() } }
     public var typeCodeValue: OSType { get { fatalError() } }
 }
 
@@ -13452,6 +13462,7 @@ public extension NSProtocolChecker {
 
 public extension NSProxy {
     public var debugDescription: String { get { fatalError() } }
+    public func forwardInvocation(_ invocation: NSInvocation) { fatalError() }
 }
 
 public extension NSQuitCommand {
@@ -15692,6 +15703,8 @@ public extension TimeZone {
 
 public extension Timer {
     public convenience init(fireDate date: Date, interval ti: TimeInterval, target t: Any, selector s: Selector, userInfo ui: Any?, repeats rep: Bool) { fatalError() }
+    public convenience init(timeInterval ti: TimeInterval, invocation: NSInvocation, repeats yesOrNo: Bool) { fatalError() }
+    public class func scheduledTimer(timeInterval ti: TimeInterval, invocation: NSInvocation, repeats yesOrNo: Bool) -> Timer { fatalError() }
 }
 
 public extension Timer.TimerPublisher {
@@ -15983,7 +15996,11 @@ public extension URLComponents {
 public extension URLCredential {
     public var certificates: [Any] { get { fatalError() } }
     public var hasPassword: Bool { get { fatalError() } }
+    public var identity: SecIdentity? { get { fatalError() } }
     public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init(forTrust trust: SecTrust) { fatalError() }
+    public convenience init(identity: SecIdentity, certificates certArray: [Any]?, persistence: URLCredential.Persistence) { fatalError() }
+    public convenience init(trust: SecTrust) { fatalError() }
     public convenience init(user: String, password: String, persistence: URLCredential.Persistence) { fatalError() }
     public var password: String? { get { fatalError() } }
     public var persistence: URLCredential.Persistence { get { fatalError() } }
@@ -16043,6 +16060,7 @@ public extension URLError {
     public static var errorDomain: String { fatalError() }
     public var errorUserInfo: [String : Any] { get { fatalError() } }
     public var failingURL: URL? { get { fatalError() } }
+    public var failureURLPeerTrust: SecTrust? { get { fatalError() } }
     public var failureURLString: String? { get { fatalError() } }
     public static var fileDoesNotExist: URLError.Code { fatalError() }
     public static var fileIsDirectory: URLError.Code { fatalError() }
@@ -16167,6 +16185,7 @@ public extension URLProtectionSpace {
     public var proxyType: String? { get { fatalError() } }
     public var realm: String? { get { fatalError() } }
     public var receivesCredentialSecurely: Bool { get { fatalError() } }
+    public var serverTrust: SecTrust? { get { fatalError() } }
 }
 
 public extension URLProtocol {
@@ -18040,6 +18059,7 @@ public var NS_BigEndian: Int { fatalError() }
 public var NS_LittleEndian: Int { fatalError() }
 public var NS_UnknownByteOrder: Int { fatalError() }
 // UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
+public var kCFStringEncodingASCII: CFStringEncoding { fatalError() }
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
 // StringStyle FormatStyle conformance.

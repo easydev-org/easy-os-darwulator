@@ -300406,6 +300406,146 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "aeDesc",
+            "printedName": "aeDesc",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafePointer<Foundation.AEDesc>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafePointer",
+                    "printedName": "Swift.UnsafePointer<Foundation.AEDesc>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AEDesc",
+                        "printedName": "Foundation.AEDesc",
+                        "usr": "s:10Foundation6AEDescV"
+                      }
+                    ],
+                    "usr": "s:SP"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC6aeDescSPyAA6AEDescVGSgvp",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC6aeDescSPyAA6AEDescVGSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UnsafePointer<Foundation.AEDesc>?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnsafePointer",
+                        "printedName": "Swift.UnsafePointer<Foundation.AEDesc>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "AEDesc",
+                            "printedName": "Foundation.AEDesc",
+                            "usr": "s:10Foundation6AEDescV"
+                          }
+                        ],
+                        "usr": "s:SP"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation22NSAppleEventDescriptorC6aeDescSPyAA6AEDescVGSgvg",
+                "mangledName": "$s10Foundation22NSAppleEventDescriptorC6aeDescSPyAA6AEDescVGSgvg",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "Final"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "appleEvent",
+            "printedName": "appleEvent(withEventClass:eventID:targetDescriptor:returnID:transactionID:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAppleEventDescriptor",
+                "printedName": "Foundation.NSAppleEventDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AEEventClass",
+                "printedName": "Foundation.AEEventClass",
+                "usr": "s:10Foundation12AEEventClassV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AEEventID",
+                "printedName": "Foundation.AEEventID",
+                "usr": "s:10Foundation9AEEventIDV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSAppleEventDescriptor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSAppleEventDescriptor",
+                    "printedName": "Foundation.NSAppleEventDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int16",
+                "printedName": "Swift.Int16",
+                "usr": "s:s5Int16V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC05appleC004withC5Class7eventID06targetD006returnI0011transactionI0AcA07AEEventG0V_AA0mI0VACSgs5Int16Vs5Int32VtFZ",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC05appleC004withC5Class7eventID06targetD006returnI0011transactionI0AcA07AEEventG0V_AA0mI0VACSgs5Int16Vs5Int32VtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Function",
             "name": "attributeDescriptor",
             "printedName": "attributeDescriptor(forKeyword:)",
@@ -300434,6 +300574,43 @@
             "declKind": "Func",
             "usr": "s:10Foundation22NSAppleEventDescriptorC09attributeD010forKeywordACSgAA9AEKeywordV_tF",
             "mangledName": "$s10Foundation22NSAppleEventDescriptorC09attributeD010forKeywordACSgAA9AEKeywordV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "coerce",
+            "printedName": "coerce(toDescriptorType:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSAppleEventDescriptor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSAppleEventDescriptor",
+                    "printedName": "Foundation.NSAppleEventDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC6coerce02toD4TypeACSgs6UInt32V_tF",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC6coerce02toD4TypeACSgs6UInt32V_tF",
             "moduleName": "Foundation",
             "declAttributes": [
               "Final",
@@ -300860,6 +301037,80 @@
           {
             "kind": "Constructor",
             "name": "init",
+            "printedName": "init(AEDescNoCopy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAppleEventDescriptor",
+                "printedName": "Foundation.NSAppleEventDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<Foundation.AEDesc>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AEDesc",
+                    "printedName": "Foundation.AEDesc",
+                    "usr": "s:10Foundation6AEDescV"
+                  }
+                ],
+                "usr": "s:SP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC12AEDescNoCopyACSPyAA0E0VG_tcfc",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC12AEDescNoCopyACSPyAA0E0VG_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(aeDescNoCopy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAppleEventDescriptor",
+                "printedName": "Foundation.NSAppleEventDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<Foundation.AEDesc>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AEDesc",
+                    "printedName": "Foundation.AEDesc",
+                    "usr": "s:10Foundation6AEDescV"
+                  }
+                ],
+                "usr": "s:SP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC12aeDescNoCopyACSPyAA6AEDescVG_tcfc",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC12aeDescNoCopyACSPyAA6AEDescVG_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
             "printedName": "init(applicationURL:)",
             "children": [
               {
@@ -300976,6 +301227,114 @@
           {
             "kind": "Constructor",
             "name": "init",
+            "printedName": "init(descriptorType:bytes:length:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSAppleEventDescriptor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSAppleEventDescriptor",
+                    "printedName": "Foundation.NSAppleEventDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeRawPointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeRawPointer",
+                    "printedName": "Swift.UnsafeRawPointer",
+                    "usr": "s:SV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC14descriptorType5bytes6lengthACSgs6UInt32V_SVSgSitcfc",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC14descriptorType5bytes6lengthACSgs6UInt32V_SVSgSitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(descriptorType:data:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSAppleEventDescriptor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSAppleEventDescriptor",
+                    "printedName": "Foundation.NSAppleEventDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Data?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC14descriptorType4dataACSgs6UInt32V_AA4DataVSgtcfc",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC14descriptorType4dataACSgs6UInt32V_AA4DataVSgtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
             "printedName": "init(double:)",
             "children": [
               {
@@ -301023,6 +301382,67 @@
             "declKind": "Constructor",
             "usr": "s:10Foundation22NSAppleEventDescriptorC8enumCodeACs6UInt32V_tcfc",
             "mangledName": "$s10Foundation22NSAppleEventDescriptorC8enumCodeACs6UInt32V_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(eventClass:eventID:targetDescriptor:returnID:transactionID:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAppleEventDescriptor",
+                "printedName": "Foundation.NSAppleEventDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AEEventClass",
+                "printedName": "Foundation.AEEventClass",
+                "usr": "s:10Foundation12AEEventClassV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AEEventID",
+                "printedName": "Foundation.AEEventID",
+                "usr": "s:10Foundation9AEEventIDV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSAppleEventDescriptor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSAppleEventDescriptor",
+                    "printedName": "Foundation.NSAppleEventDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int16",
+                "printedName": "Swift.Int16",
+                "usr": "s:s5Int16V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC10eventClass0E2ID06targetD006returnG0011transactionG0AcA07AEEventF0V_AA0kG0VACSgs5Int16Vs5Int32Vtcfc",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC10eventClass0E2ID06targetD006returnG0011transactionG0AcA07AEEventF0V_AA0kG0VACSgs5Int16Vs5Int32Vtcfc",
             "moduleName": "Foundation",
             "declAttributes": [
               "Convenience",
@@ -301533,6 +301953,52 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Var",
+            "name": "returnID",
+            "printedName": "returnID",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int16",
+                "printedName": "Swift.Int16",
+                "usr": "s:s5Int16V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC8returnIDs5Int16Vvp",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC8returnIDs5Int16Vvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int16",
+                    "printedName": "Swift.Int16",
+                    "usr": "s:s5Int16V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation22NSAppleEventDescriptorC8returnIDs5Int16Vvg",
+                "mangledName": "$s10Foundation22NSAppleEventDescriptorC8returnIDs5Int16Vvg",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "Final"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Function",
             "name": "sendEvent",
             "printedName": "sendEvent(options:timeout:)",
@@ -301669,6 +302135,52 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "transactionID",
+            "printedName": "transactionID",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC13transactionIDs5Int32Vvp",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC13transactionIDs5Int32Vvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int32",
+                    "printedName": "Swift.Int32",
+                    "usr": "s:s5Int32V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation22NSAppleEventDescriptorC13transactionIDs5Int32Vvg",
+                "mangledName": "$s10Foundation22NSAppleEventDescriptorC13transactionIDs5Int32Vvg",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "Final"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           },
           {
             "kind": "Var",
@@ -367618,6 +368130,88 @@
             ],
             "isFromExtension": true,
             "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(timeInterval:invocation:repeats:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Timer",
+                "printedName": "Foundation.Timer",
+                "usr": "c:@M@Foundation@objc(cs)Timer"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSInvocation",
+                "printedName": "Foundation.NSInvocation",
+                "usr": "c:@M@Foundation@objc(cs)NSInvocation"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation5TimerC12timeInterval10invocation7repeatsACSd_AA12NSInvocationCSbtcfc",
+            "mangledName": "$s10Foundation5TimerC12timeInterval10invocation7repeatsACSd_AA12NSInvocationCSbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "scheduledTimer",
+            "printedName": "scheduledTimer(timeInterval:invocation:repeats:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Timer",
+                "printedName": "Foundation.Timer",
+                "usr": "c:@M@Foundation@objc(cs)Timer"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSInvocation",
+                "printedName": "Foundation.NSInvocation",
+                "usr": "c:@M@Foundation@objc(cs)NSInvocation"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation5TimerC09scheduledB012timeInterval10invocation7repeatsACSd_AA12NSInvocationCSbtFZ",
+            "mangledName": "$s10Foundation5TimerC09scheduledB012timeInterval10invocation7repeatsACSd_AA12NSInvocationCSbtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -502400,6 +502994,33 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "forwardInvocation",
+            "printedName": "forwardInvocation(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSInvocation",
+                "printedName": "Foundation.NSInvocation",
+                "usr": "c:@M@Foundation@objc(cs)NSInvocation"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation7NSProxyC17forwardInvocationyyAA12NSInvocationCF",
+            "mangledName": "$s10Foundation7NSProxyC17forwardInvocationyyAA12NSInvocationCF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -601643,6 +602264,64 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "identity",
+            "printedName": "identity",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13URLCredentialC8identitys13OpaquePointerVSgvp",
+            "mangledName": "$s10Foundation13URLCredentialC8identitys13OpaquePointerVSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.OpaquePointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OpaquePointer",
+                        "printedName": "Swift.OpaquePointer",
+                        "usr": "s:s13OpaquePointerV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13URLCredentialC8identitys13OpaquePointerVSgvg",
+                "mangledName": "$s10Foundation13URLCredentialC8identitys13OpaquePointerVSgvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init(coder:)",
@@ -601671,6 +602350,120 @@
             "declKind": "Constructor",
             "usr": "s:10Foundation13URLCredentialC5coderACSgAA7NSCoderC_tcfc",
             "mangledName": "$s10Foundation13URLCredentialC5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(forTrust:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "URLCredential",
+                "printedName": "Foundation.URLCredential",
+                "usr": "c:@M@Foundation@objc(cs)URLCredential"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation13URLCredentialC8forTrustACs13OpaquePointerV_tcfc",
+            "mangledName": "$s10Foundation13URLCredentialC8forTrustACs13OpaquePointerV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(identity:certificates:persistence:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "URLCredential",
+                "printedName": "Foundation.URLCredential",
+                "usr": "c:@M@Foundation@objc(cs)URLCredential"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Persistence",
+                "printedName": "Foundation.URLCredential.Persistence",
+                "usr": "s:10Foundation13URLCredentialC11PersistenceO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation13URLCredentialC8identity12certificates11persistenceACs13OpaquePointerV_SayypGSgAC11PersistenceOtcfc",
+            "mangledName": "$s10Foundation13URLCredentialC8identity12certificates11persistenceACs13OpaquePointerV_SayypGSgAC11PersistenceOtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(trust:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "URLCredential",
+                "printedName": "Foundation.URLCredential",
+                "usr": "c:@M@Foundation@objc(cs)URLCredential"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation13URLCredentialC5trustACs13OpaquePointerV_tcfc",
+            "mangledName": "$s10Foundation13URLCredentialC5trustACs13OpaquePointerV_tcfc",
             "moduleName": "Foundation",
             "declAttributes": [
               "Convenience",
@@ -607168,6 +607961,64 @@
           },
           {
             "kind": "Var",
+            "name": "failureURLPeerTrust",
+            "printedName": "failureURLPeerTrust",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation8URLErrorV19failureURLPeerTrusts13OpaquePointerVSgvp",
+            "mangledName": "$s10Foundation8URLErrorV19failureURLPeerTrusts13OpaquePointerVSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.OpaquePointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OpaquePointer",
+                        "printedName": "Swift.OpaquePointer",
+                        "usr": "s:s13OpaquePointerV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation8URLErrorV19failureURLPeerTrusts13OpaquePointerVSgvg",
+                "mangledName": "$s10Foundation8URLErrorV19failureURLPeerTrusts13OpaquePointerVSgvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "failureURLString",
             "printedName": "failureURLString",
             "children": [
@@ -610178,6 +611029,64 @@
                 "declKind": "Accessor",
                 "usr": "s:10Foundation18URLProtectionSpaceC26receivesCredentialSecurelySbvg",
                 "mangledName": "$s10Foundation18URLProtectionSpaceC26receivesCredentialSecurelySbvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "serverTrust",
+            "printedName": "serverTrust",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation18URLProtectionSpaceC11serverTrusts13OpaquePointerVSgvp",
+            "mangledName": "$s10Foundation18URLProtectionSpaceC11serverTrusts13OpaquePointerVSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.OpaquePointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OpaquePointer",
+                        "printedName": "Swift.OpaquePointer",
+                        "usr": "s:s13OpaquePointerV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18URLProtectionSpaceC11serverTrusts13OpaquePointerVSgvg",
+                "mangledName": "$s10Foundation18URLProtectionSpaceC11serverTrusts13OpaquePointerVSgvg",
                 "moduleName": "Foundation",
                 "isFromExtension": true,
                 "accessorKind": "get"
@@ -699822,6 +700731,47 @@
         ]
       },
       {
+        "kind": "Var",
+        "name": "kCFStringEncodingASCII",
+        "printedName": "kCFStringEncodingASCII",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt32",
+            "printedName": "Swift.UInt32",
+            "usr": "s:s6UInt32V"
+          }
+        ],
+        "declKind": "Var",
+        "usr": "s:10Foundation22kCFStringEncodingASCIIs6UInt32Vvp",
+        "mangledName": "$s10Foundation22kCFStringEncodingASCIIs6UInt32Vvp",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "accessors": [
+          {
+            "kind": "Accessor",
+            "name": "Get",
+            "printedName": "Get()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              }
+            ],
+            "declKind": "Accessor",
+            "usr": "s:10Foundation22kCFStringEncodingASCIIs6UInt32Vvg",
+            "mangledName": "$s10Foundation22kCFStringEncodingASCIIs6UInt32Vvg",
+            "moduleName": "Foundation",
+            "accessorKind": "get"
+          }
+        ]
+      },
+      {
         "kind": "Function",
         "name": "pow",
         "printedName": "pow(_:_:)",
@@ -699850,8 +700800,7 @@
         "mangledName": "$s10Foundation3powySo9NSDecimalaAD_SitF",
         "moduleName": "Foundation",
         "declAttributes": [
-          "AccessControl",
-          "RawDocComment"
+          "AccessControl"
         ],
         "funcSelfKind": "NonMutating"
       },
@@ -728077,14 +729026,14 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 1114626,
+      "offset": 1116631,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1115600,
+      "offset": 1117605,
       "length": 4,
       "value": "true"
     },

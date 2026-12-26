@@ -4190,3 +4190,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 94.4%（15,447/16,367，apple-only 920，ours-only 2,048，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.9%；host 82/82；
   ABI 基线 45,042 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8t — _missing_names 清理（移除已 shim 类型引用，Foundation 94.5%）
+
+- `gen_foundation2.py`：`_missing_names` 移除已由 shim 提供的 `SecTrust`/`xpc_object_t`/`NSInvocation`/
+  `AEDesc`/`DescType`/`AEReturnID`/`AETransactionID`/`CFStringEncoding`/`SecIdentity`/`SecCertificate`/
+  `SecKey`/`SecPolicy`，避免引用这些类型的成员（`URLCredential.init(trust:)`、`NSAppleEventDescriptor`
+  的 `AEDesc`/`DescType`/`AEReturnID`/`AETransactionID` 成员、`NSXPCInterface` 的 `xpc_type_t` 成员、
+  `URLSessionConfiguration.tls*Protocol`、`NSScriptCommandDescription` 的 `NSZone` 成员等约 20 项）被
+  `_refs_missing` 误判跳过；`NSRangePointer` 改为不再作为 bad token（由已有 `AppKit`/`Foundation` 类型提供）。
+- Conformance：**Foundation 94.5%（15,467/16,367，apple-only 900，ours-only 2,048，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.9%；host 82/82；
+  ABI 基线 45,062 符号；缺失顶层类型 3；全部门禁 PASS。

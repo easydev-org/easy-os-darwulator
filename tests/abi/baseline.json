@@ -194085,6 +194085,42 @@
     "init(coder:)"
    ]
   },
+  "s:10Foundation13URLCredentialC5trustACs13OpaquePointerV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(trust: SecTrust)",
+   "title": [
+    "URLCredential",
+    "init(trust:)"
+   ]
+  },
+  "s:10Foundation13URLCredentialC8forTrustACs13OpaquePointerV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(forTrust trust: SecTrust)",
+   "title": [
+    "URLCredential",
+    "init(forTrust:)"
+   ]
+  },
+  "s:10Foundation13URLCredentialC8identity12certificates11persistenceACs13OpaquePointerV_SayypGSgAC11PersistenceOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identity: SecIdentity, certificates certArray: [Any]?, persistence: URLCredential.Persistence)",
+   "title": [
+    "URLCredential",
+    "init(identity:certificates:persistence:)"
+   ]
+  },
+  "s:10Foundation13URLCredentialC8identitys13OpaquePointerVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var identity: SecIdentity? { get }",
+   "title": [
+    "URLCredential",
+    "identity"
+   ]
+  },
   "s:10Foundation13URLCredentialC8passwordSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -229554,6 +229590,15 @@
     "SocketNativeHandle"
    ]
   },
+  "s:10Foundation18URLProtectionSpaceC11serverTrusts13OpaquePointerVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var serverTrust: SecTrust? { get }",
+   "title": [
+    "URLProtectionSpace",
+    "serverTrust"
+   ]
+  },
   "s:10Foundation18URLProtectionSpaceC18distinguishedNamesSayAA4DataVGSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -241953,6 +241998,15 @@
     "sendEvent(options:timeout:)"
    ]
   },
+  "s:10Foundation22NSAppleEventDescriptorC05appleC004withC5Class7eventID06targetD006returnI0011transactionI0AcA07AEEventG0V_AA0mI0VACSgs5Int16Vs5Int32VtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func appleEvent(withEventClass eventClass: AEEventClass, eventID: AEEventID, targetDescriptor: NSAppleEventDescriptor?, returnID: AEReturnID, transactionID: AETransactionID) -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor",
+    "appleEvent(withEventClass:eventID:targetDescriptor:returnID:transactionID:)"
+   ]
+  },
   "s:10Foundation22NSAppleEventDescriptorC05paramD010forKeywordACSgAA9AEKeywordV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -242103,6 +242157,15 @@
    "title": [
     "NSAppleEventDescriptor",
     "descriptor(withInt32:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC10eventClass0E2ID06targetD006returnG0011transactionG0AcA07AEEventF0V_AA0kG0VACSgs5Int16Vs5Int32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(eventClass: AEEventClass, eventID: AEEventID, targetDescriptor: NSAppleEventDescriptor?, returnID: AEReturnID, transactionID: AETransactionID)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "init(eventClass:eventID:targetDescriptor:returnID:transactionID:)"
    ]
   },
   "s:10Foundation22NSAppleEventDescriptorC10eventClassAA07AEEventF0Vvp": {
@@ -242439,6 +242502,24 @@
     "stringValue"
    ]
   },
+  "s:10Foundation22NSAppleEventDescriptorC12AEDescNoCopyACSPyAA0E0VG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(AEDescNoCopy aeDesc: UnsafePointer<AEDesc>)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "init(AEDescNoCopy:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC12aeDescNoCopyACSPyAA6AEDescVG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(aeDescNoCopy aeDesc: UnsafePointer<AEDesc>)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "init(aeDescNoCopy:)"
+   ]
+  },
   "s:10Foundation22NSAppleEventDescriptorC12booleanValueSbSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -242493,6 +242574,15 @@
     "numberOfItems()"
    ]
   },
+  "s:10Foundation22NSAppleEventDescriptorC13transactionIDs5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var transactionID: AETransactionID { get }",
+   "title": [
+    "NSAppleEventDescriptor",
+    "transactionID"
+   ]
+  },
   "s:10Foundation22NSAppleEventDescriptorC13typeCodeValues6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -242518,6 +242608,24 @@
    "title": [
     "NSAppleEventDescriptor",
     "currentProcess()"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC14descriptorType4dataACSgs6UInt32V_AA4DataVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(descriptorType: DescType, data: Data?)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "init(descriptorType:data:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC14descriptorType5bytes6lengthACSgs6UInt32V_SVSgSitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(descriptorType: DescType, bytes: UnsafeRawPointer?, length byteCount: Int)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "init(descriptorType:bytes:length:)"
    ]
   },
   "s:10Foundation22NSAppleEventDescriptorC14descriptorTypeAC0dF0Ovp": {
@@ -242628,6 +242736,24 @@
     "items"
    ]
   },
+  "s:10Foundation22NSAppleEventDescriptorC6aeDescSPyAA6AEDescVGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var aeDesc: UnsafePointer<AEDesc>? { get }",
+   "title": [
+    "NSAppleEventDescriptor",
+    "aeDesc"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC6coerce02toD4TypeACSgs6UInt32V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func coerce(toDescriptorType descriptorType: DescType) -> NSAppleEventDescriptor?",
+   "title": [
+    "NSAppleEventDescriptor",
+    "coerce(toDescriptorType:)"
+   ]
+  },
   "s:10Foundation22NSAppleEventDescriptorC6doubleACSd_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -242734,6 +242860,15 @@
    "title": [
     "NSAppleEventDescriptor",
     "init(enumCode:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC8returnIDs5Int16Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var returnID: AEReturnID { get }",
+   "title": [
+    "NSAppleEventDescriptor",
+    "returnID"
    ]
   },
   "s:10Foundation22NSAppleEventDescriptorC8setParam_10forKeywordyAC_AA9AEKeywordVtF": {
@@ -244370,6 +244505,14 @@
    "title": [
     "UnitInformationStorage",
     "zettabits"
+   ]
+  },
+  "s:10Foundation22kCFStringEncodingASCIIs6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.var",
+   "sig": "var kCFStringEncodingASCII: CFStringEncoding { get }",
+   "title": [
+    "kCFStringEncodingASCII"
    ]
   },
   "s:10Foundation22objc_AssociationPolicya": {
@@ -272527,6 +272670,15 @@
     "isFileURL"
    ]
   },
+  "s:10Foundation5TimerC09scheduledB012timeInterval10invocation7repeatsACSd_AA12NSInvocationCSbtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func scheduledTimer(timeInterval ti: TimeInterval, invocation: NSInvocation, repeats yesOrNo: Bool) -> Timer",
+   "title": [
+    "Timer",
+    "scheduledTimer(timeInterval:invocation:repeats:)"
+   ]
+  },
   "s:10Foundation5TimerC09scheduledB012timeInterval6target8selector8userInfo7repeatsACSd_ypSVypSgSbtFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -273411,6 +273563,15 @@
    "title": [
     "Timer",
     "invalidate()"
+   ]
+  },
+  "s:10Foundation5TimerC12timeInterval10invocation7repeatsACSd_AA12NSInvocationCSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(timeInterval ti: TimeInterval, invocation: NSInvocation, repeats yesOrNo: Bool)",
+   "title": [
+    "Timer",
+    "init(timeInterval:invocation:repeats:)"
    ]
   },
   "s:10Foundation5TimerC12timeInterval6target8selector8userInfo7repeatsACSd_ypSVypSgSbtcfc": {
@@ -285639,6 +285800,15 @@
     "debugDescription"
    ]
   },
+  "s:10Foundation7NSProxyC17forwardInvocationyyAA12NSInvocationCF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func forwardInvocation(_ invocation: NSInvocation)",
+   "title": [
+    "NSProxy",
+    "forwardInvocation(_:)"
+   ]
+  },
   "s:10Foundation7NSRangeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -294757,6 +294927,15 @@
    "title": [
     "URLError",
     "cannotParseResponse"
+   ]
+  },
+  "s:10Foundation8URLErrorV19failureURLPeerTrusts13OpaquePointerVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var failureURLPeerTrust: SecTrust? { get }",
+   "title": [
+    "URLError",
+    "failureURLPeerTrust"
    ]
   },
   "s:10Foundation8URLErrorV19resourceUnavailableAC4CodeVvpZ": {
