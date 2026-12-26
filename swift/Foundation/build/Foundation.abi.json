@@ -7122,6 +7122,944 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(CString:encoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSString",
+                    "printedName": "Foundation.NSString",
+                    "usr": "c:@M@Foundation@objc(cs)NSString"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<Swift.Int8>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int8",
+                    "printedName": "Swift.Int8",
+                    "usr": "s:s4Int8V"
+                  }
+                ],
+                "usr": "s:SP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC7CString8encodingACSgSPys4Int8VG_Sutcfc",
+            "mangledName": "$s10Foundation8NSStringC7CString8encodingACSgSPys4Int8VG_Sutcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bytes:length:encoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSString",
+                    "printedName": "Foundation.NSString",
+                    "usr": "c:@M@Foundation@objc(cs)NSString"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeRawPointer",
+                "printedName": "Swift.UnsafeRawPointer",
+                "usr": "s:SV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC5bytes6length8encodingACSgSV_SiSutcfc",
+            "mangledName": "$s10Foundation8NSStringC5bytes6length8encodingACSgSV_SiSutcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bytesNoCopy:length:encoding:deallocator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSString",
+                    "printedName": "Foundation.NSString",
+                    "usr": "c:@M@Foundation@objc(cs)NSString"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.UnsafeMutableRawPointer, Swift.Int) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.UnsafeMutableRawPointer, Swift.Int) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.UnsafeMutableRawPointer, Swift.Int)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UnsafeMutableRawPointer",
+                            "printedName": "Swift.UnsafeMutableRawPointer",
+                            "usr": "s:Sv"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC11bytesNoCopy6length8encoding11deallocatorACSgSv_SiSuySv_SitcSgtcfc",
+            "mangledName": "$s10Foundation8NSStringC11bytesNoCopy6length8encoding11deallocatorACSgSv_SiSuySv_SitcSgtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bytesNoCopy:length:encoding:freeWhenDone:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSString",
+                    "printedName": "Foundation.NSString",
+                    "usr": "c:@M@Foundation@objc(cs)NSString"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC11bytesNoCopy6length8encoding12freeWhenDoneACSgSv_SiSuSbtcfc",
+            "mangledName": "$s10Foundation8NSStringC11bytesNoCopy6length8encoding12freeWhenDoneACSgSv_SiSuSbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(cString:encoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSString",
+                    "printedName": "Foundation.NSString",
+                    "usr": "c:@M@Foundation@objc(cs)NSString"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<Swift.Int8>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int8",
+                    "printedName": "Swift.Int8",
+                    "usr": "s:s4Int8V"
+                  }
+                ],
+                "usr": "s:SP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC7cString8encodingACSgSPys4Int8VG_Sutcfc",
+            "mangledName": "$s10Foundation8NSStringC7cString8encodingACSgSPys4Int8VG_Sutcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(characters:length:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<Swift.UInt16>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt16",
+                    "printedName": "Swift.UInt16",
+                    "usr": "s:s6UInt16V"
+                  }
+                ],
+                "usr": "s:SP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC10characters6lengthACSPys6UInt16VG_Sitcfc",
+            "mangledName": "$s10Foundation8NSStringC10characters6lengthACSPys6UInt16VG_Sitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(charactersNoCopy:length:deallocator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutablePointer",
+                "printedName": "Swift.UnsafeMutablePointer<Swift.UInt16>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt16",
+                    "printedName": "Swift.UInt16",
+                    "usr": "s:s6UInt16V"
+                  }
+                ],
+                "usr": "s:Sp"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.UnsafeMutablePointer<Swift.UInt16>, Swift.Int) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.UnsafeMutablePointer<Swift.UInt16>, Swift.Int) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.UnsafeMutablePointer<Swift.UInt16>, Swift.Int)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UnsafeMutablePointer",
+                            "printedName": "Swift.UnsafeMutablePointer<Swift.UInt16>",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "UInt16",
+                                "printedName": "Swift.UInt16",
+                                "usr": "s:s6UInt16V"
+                              }
+                            ],
+                            "usr": "s:Sp"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC16charactersNoCopy6length11deallocatorACSpys6UInt16VG_SiyAI_SitcSgtcfc",
+            "mangledName": "$s10Foundation8NSStringC16charactersNoCopy6length11deallocatorACSpys6UInt16VG_SiyAI_SitcSgtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(charactersNoCopy:length:freeWhenDone:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutablePointer",
+                "printedName": "Swift.UnsafeMutablePointer<Swift.UInt16>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt16",
+                    "printedName": "Swift.UInt16",
+                    "usr": "s:s6UInt16V"
+                  }
+                ],
+                "usr": "s:Sp"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC16charactersNoCopy6length12freeWhenDoneACSpys6UInt16VG_SiSbtcfc",
+            "mangledName": "$s10Foundation8NSStringC16charactersNoCopy6length12freeWhenDoneACSpys6UInt16VG_SiSbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:encoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC10contentsOf8encodingAcA3URLV_SutKcfc",
+            "mangledName": "$s10Foundation8NSStringC10contentsOf8encodingAcA3URLV_SutKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:usedEncoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeMutablePointer<Swift.UInt>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutablePointer",
+                    "printedName": "Swift.UnsafeMutablePointer<Swift.UInt>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt",
+                        "printedName": "Swift.UInt",
+                        "usr": "s:Su"
+                      }
+                    ],
+                    "usr": "s:Sp"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC10contentsOf12usedEncodingAcA3URLV_SpySuGSgtKcfc",
+            "mangledName": "$s10Foundation8NSStringC10contentsOf12usedEncodingAcA3URLV_SpySuGSgtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfFile:encoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC14contentsOfFile8encodingACSS_SutKcfc",
+            "mangledName": "$s10Foundation8NSStringC14contentsOfFile8encodingACSS_SutKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfFile:usedEncoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeMutablePointer<Swift.UInt>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutablePointer",
+                    "printedName": "Swift.UnsafeMutablePointer<Swift.UInt>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt",
+                        "printedName": "Swift.UInt",
+                        "usr": "s:Su"
+                      }
+                    ],
+                    "usr": "s:Sp"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC14contentsOfFile12usedEncodingACSS_SpySuGSgtKcfc",
+            "mangledName": "$s10Foundation8NSStringC14contentsOfFile12usedEncodingACSS_SpySuGSgtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:encoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC13contentsOfURL8encodingAcA0E0V_SutKcfc",
+            "mangledName": "$s10Foundation8NSStringC13contentsOfURL8encodingAcA0E0V_SutKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:usedEncoding:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeMutablePointer<Swift.UInt>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutablePointer",
+                    "printedName": "Swift.UnsafeMutablePointer<Swift.UInt>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt",
+                        "printedName": "Swift.UInt",
+                        "usr": "s:Su"
+                      }
+                    ],
+                    "usr": "s:Sp"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC13contentsOfURL12usedEncodingAcA0E0V_SpySuGSgtKcfc",
+            "mangledName": "$s10Foundation8NSStringC13contentsOfURL12usedEncodingAcA0E0V_SpySuGSgtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(format:arguments:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CVaListPointer",
+                "printedName": "Swift.CVaListPointer",
+                "usr": "s:s14CVaListPointerV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC6format9argumentsACSS_s14CVaListPointerVtcfc",
+            "mangledName": "$s10Foundation8NSStringC6format9argumentsACSS_s14CVaListPointerVtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(format:locale:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Locale?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[any Swift.CVarArg]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CVarArg",
+                    "printedName": "any Swift.CVarArg",
+                    "usr": "s:s7CVarArgP"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC6format6locale_A2C_AA6LocaleVSgs7CVarArg_pdtcfc",
+            "mangledName": "$s10Foundation8NSStringC6format6locale_A2C_AA6LocaleVSgs7CVarArg_pdtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(format:locale:arguments:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Any?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CVaListPointer",
+                "printedName": "Swift.CVaListPointer",
+                "usr": "s:s14CVaListPointerV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC6format6locale9argumentsACSS_ypSgs14CVaListPointerVtcfc",
+            "mangledName": "$s10Foundation8NSStringC6format6locale9argumentsACSS_ypSgs14CVaListPointerVtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(string:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC6stringACSS_tcfc",
+            "mangledName": "$s10Foundation8NSStringC6stringACSS_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(stringLiteral:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:@M@Foundation@objc(cs)NSString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StaticString",
+                "printedName": "Swift.StaticString",
+                "usr": "s:s12StaticStringV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation8NSStringC13stringLiteralACs12StaticStringV_tcfc",
+            "mangledName": "$s10Foundation8NSStringC13stringLiteralACs12StaticStringV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
             "kind": "Var",
             "name": "isAbsolutePath",
             "printedName": "isAbsolutePath",
@@ -12226,6 +13164,407 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(array:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC5arrayACSayypG_tcfc",
+            "mangledName": "$s10Foundation7NSArrayC5arrayACSayypG_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(array:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC5array9copyItemsACSayypG_Sbtcfc",
+            "mangledName": "$s10Foundation7NSArrayC5array9copyItemsACSayypG_Sbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(arrayLiteral:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC12arrayLiteralACypd_tcfc",
+            "mangledName": "$s10Foundation7NSArrayC12arrayLiteralACypd_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSArray?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSArray",
+                    "printedName": "Foundation.NSArray",
+                    "usr": "c:@M@Foundation@objc(cs)NSArray"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC10contentsOfACSgAA3URLV_tcfc",
+            "mangledName": "$s10Foundation7NSArrayC10contentsOfACSgAA3URLV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:error:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC10contentsOf5errorAcA3URLV_yttKcfc",
+            "mangledName": "$s10Foundation7NSArrayC10contentsOf5errorAcA3URLV_yttKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSArray?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSArray",
+                    "printedName": "Foundation.NSArray",
+                    "usr": "c:@M@Foundation@objc(cs)NSArray"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC14contentsOfFileACSgSS_tcfc",
+            "mangledName": "$s10Foundation7NSArrayC14contentsOfFileACSgSS_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSArray?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSArray",
+                    "printedName": "Foundation.NSArray",
+                    "usr": "c:@M@Foundation@objc(cs)NSArray"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC13contentsOfURLACSgAA0E0V_tcfc",
+            "mangledName": "$s10Foundation7NSArrayC13contentsOfURLACSgAA0E0V_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:error:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC13contentsOfURL5errorAcA0E0V_yttKcfc",
+            "mangledName": "$s10Foundation7NSArrayC13contentsOfURL5errorAcA0E0V_yttKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(object:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC6objectACyp_tcfc",
+            "mangledName": "$s10Foundation7NSArrayC6objectACyp_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC7objectsACypd_tcfc",
+            "mangledName": "$s10Foundation7NSArrayC7objectsACypd_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:count:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSArray",
+                "printedName": "Foundation.NSArray",
+                "usr": "c:@M@Foundation@objc(cs)NSArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<AnyObject>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "AnyObject"
+                  }
+                ],
+                "usr": "s:SP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSArrayC7objects5countACSPyyXlG_Sitcfc",
+            "mangledName": "$s10Foundation7NSArrayC7objects5countACSPyyXlG_Sitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
             "kind": "Function",
             "name": "isEqual",
             "printedName": "isEqual(to:)",
@@ -15983,6 +17322,481 @@
             "isFromExtension": true,
             "throwing": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSDictionary?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDictionary",
+                    "printedName": "Foundation.NSDictionary",
+                    "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC10contentsOfACSgAA3URLV_tcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC10contentsOfACSgAA3URLV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:error:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC10contentsOf5errorAcA3URLV_yttKcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC10contentsOf5errorAcA3URLV_yttKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSDictionary?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDictionary",
+                    "printedName": "Foundation.NSDictionary",
+                    "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC14contentsOfFileACSgSS_tcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC14contentsOfFileACSgSS_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSDictionary?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDictionary",
+                    "printedName": "Foundation.NSDictionary",
+                    "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC13contentsOfURLACSgAA0E0V_tcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC13contentsOfURLACSgAA0E0V_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:error:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC13contentsOfURL5errorAcA0E0V_yttKcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC13contentsOfURL5errorAcA0E0V_yttKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(dictionary:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.AnyHashable : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC10dictionaryACSDys11AnyHashableVypG_tcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC10dictionaryACSDys11AnyHashableVypG_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(dictionary:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.AnyHashable : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC10dictionary9copyItemsACSDys11AnyHashableVypG_Sbtcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC10dictionary9copyItemsACSDys11AnyHashableVypG_Sbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(dictionaryLiteral:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[(Any, Any)]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Any, Any)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC17dictionaryLiteralACyp_yptd_tcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC17dictionaryLiteralACyp_yptd_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(object:forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCopying",
+                "printedName": "any Foundation.NSCopying",
+                "usr": "s:10Foundation9NSCopyingP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC6object6forKeyACyp_AA9NSCopying_ptcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC6object6forKeyACyp_AA9NSCopying_ptcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:forKeys:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[any Foundation.NSCopying]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSCopying",
+                    "printedName": "any Foundation.NSCopying",
+                    "usr": "s:10Foundation9NSCopyingP"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC7objects7forKeysACSayypG_SayAA9NSCopying_pGtcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC7objects7forKeysACSayypG_SayAA9NSCopying_pGtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:forKeys:count:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDictionary",
+                "printedName": "Foundation.NSDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafePointer<AnyObject>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafePointer",
+                    "printedName": "Swift.UnsafePointer<AnyObject>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "AnyObject"
+                      }
+                    ],
+                    "usr": "s:SP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafePointer<any Foundation.NSCopying>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafePointer",
+                    "printedName": "Swift.UnsafePointer<any Foundation.NSCopying>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSCopying",
+                        "printedName": "any Foundation.NSCopying",
+                        "usr": "s:10Foundation9NSCopyingP"
+                      }
+                    ],
+                    "usr": "s:SP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSDictionaryC7objects7forKeys5countACSPyyXlGSg_SPyAA9NSCopying_pGSgSitcfc",
+            "mangledName": "$s10Foundation12NSDictionaryC7objects7forKeys5countACSPyyXlGSg_SPyAA9NSCopying_pGSgSitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           },
           {
             "kind": "Function",
@@ -24285,6 +26099,533 @@
             "isFromExtension": true,
             "throwing": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(base64Encoded:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSData?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSData",
+                    "printedName": "Foundation.NSData",
+                    "usr": "c:@M@Foundation@objc(cs)NSData"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Base64DecodingOptions",
+                "printedName": "Foundation.NSData.Base64DecodingOptions",
+                "usr": "s:10Foundation6NSDataC21Base64DecodingOptionsV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC13base64Encoded7optionsACSgAA4DataV_AC21Base64DecodingOptionsVtcfc",
+            "mangledName": "$s10Foundation6NSDataC13base64Encoded7optionsACSgAA4DataV_AC21Base64DecodingOptionsVtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(base64EncodedData:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSData?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSData",
+                    "printedName": "Foundation.NSData",
+                    "usr": "c:@M@Foundation@objc(cs)NSData"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Base64DecodingOptions",
+                "printedName": "Foundation.NSData.Base64DecodingOptions",
+                "usr": "s:10Foundation6NSDataC21Base64DecodingOptionsV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC17base64EncodedData7optionsACSgAA0E0V_AC21Base64DecodingOptionsVtcfc",
+            "mangledName": "$s10Foundation6NSDataC17base64EncodedData7optionsACSgAA0E0V_AC21Base64DecodingOptionsVtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bytes:length:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeRawPointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeRawPointer",
+                    "printedName": "Swift.UnsafeRawPointer",
+                    "usr": "s:SV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC5bytes6lengthACSVSg_Sitcfc",
+            "mangledName": "$s10Foundation6NSDataC5bytes6lengthACSVSg_Sitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bytesNoCopy:length:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC11bytesNoCopy6lengthACSv_Sitcfc",
+            "mangledName": "$s10Foundation6NSDataC11bytesNoCopy6lengthACSv_Sitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bytesNoCopy:length:deallocator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.UnsafeMutableRawPointer, Swift.Int) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.UnsafeMutableRawPointer, Swift.Int) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.UnsafeMutableRawPointer, Swift.Int)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UnsafeMutableRawPointer",
+                            "printedName": "Swift.UnsafeMutableRawPointer",
+                            "usr": "s:Sv"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC11bytesNoCopy6length11deallocatorACSv_SiySv_SitcSgtcfc",
+            "mangledName": "$s10Foundation6NSDataC11bytesNoCopy6length11deallocatorACSv_SiySv_SitcSgtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bytesNoCopy:length:freeWhenDone:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC11bytesNoCopy6length12freeWhenDoneACSv_SiSbtcfc",
+            "mangledName": "$s10Foundation6NSDataC11bytesNoCopy6length12freeWhenDoneACSv_SiSbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSData?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSData",
+                    "printedName": "Foundation.NSData",
+                    "usr": "c:@M@Foundation@objc(cs)NSData"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC10contentsOfACSgAA3URLV_tcfc",
+            "mangledName": "$s10Foundation6NSDataC10contentsOfACSgAA3URLV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ReadingOptions",
+                "printedName": "Foundation.NSData.ReadingOptions",
+                "usr": "s:10Foundation6NSDataC14ReadingOptionsV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC10contentsOf7optionsAcA3URLV_AC14ReadingOptionsVtKcfc",
+            "mangledName": "$s10Foundation6NSDataC10contentsOf7optionsAcA3URLV_AC14ReadingOptionsVtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfFile:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ReadingOptions",
+                "printedName": "Foundation.NSData.ReadingOptions",
+                "usr": "s:10Foundation6NSDataC14ReadingOptionsV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC14contentsOfFile7optionsACSS_AC14ReadingOptionsVtKcfc",
+            "mangledName": "$s10Foundation6NSDataC14contentsOfFile7optionsACSS_AC14ReadingOptionsVtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfMappedFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSData?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSData",
+                    "printedName": "Foundation.NSData",
+                    "usr": "c:@M@Foundation@objc(cs)NSData"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC20contentsOfMappedFileACSgSS_tcfc",
+            "mangledName": "$s10Foundation6NSDataC20contentsOfMappedFileACSgSS_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSData?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSData",
+                    "printedName": "Foundation.NSData",
+                    "usr": "c:@M@Foundation@objc(cs)NSData"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC13contentsOfURLACSgAA0E0V_tcfc",
+            "mangledName": "$s10Foundation6NSDataC13contentsOfURLACSgAA0E0V_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOfURL:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ReadingOptions",
+                "printedName": "Foundation.NSData.ReadingOptions",
+                "usr": "s:10Foundation6NSDataC14ReadingOptionsV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC13contentsOfURL7optionsAcA0E0V_AC14ReadingOptionsVtKcfc",
+            "mangledName": "$s10Foundation6NSDataC13contentsOfURL7optionsAcA0E0V_AC14ReadingOptionsVtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(data:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDataC4dataAcA4DataV_tcfc",
+            "mangledName": "$s10Foundation6NSDataC4dataAcA4DataV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           },
           {
             "kind": "Var",
@@ -50515,6 +52856,228 @@
             "isFromExtension": true,
             "throwing": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(arrayLiteral:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSet",
+                "printedName": "Foundation.NSSet",
+                "usr": "c:@M@Foundation@objc(cs)NSSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation5NSSetC12arrayLiteralACypd_tcfc",
+            "mangledName": "$s10Foundation5NSSetC12arrayLiteralACypd_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(object:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSet",
+                "printedName": "Foundation.NSSet",
+                "usr": "c:@M@Foundation@objc(cs)NSSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation5NSSetC6objectACyp_tcfc",
+            "mangledName": "$s10Foundation5NSSetC6objectACyp_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSet",
+                "printedName": "Foundation.NSSet",
+                "usr": "c:@M@Foundation@objc(cs)NSSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation5NSSetC7objectsACypd_tcfc",
+            "mangledName": "$s10Foundation5NSSetC7objectsACypd_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:count:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSet",
+                "printedName": "Foundation.NSSet",
+                "usr": "c:@M@Foundation@objc(cs)NSSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<AnyObject>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "AnyObject"
+                  }
+                ],
+                "usr": "s:SP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation5NSSetC7objects5countACSPyyXlG_Sitcfc",
+            "mangledName": "$s10Foundation5NSSetC7objects5countACSPyyXlG_Sitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(set:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSet",
+                "printedName": "Foundation.NSSet",
+                "usr": "c:@M@Foundation@objc(cs)NSSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation5NSSetC3setACShys11AnyHashableVG_tcfc",
+            "mangledName": "$s10Foundation5NSSetC3setACShys11AnyHashableVG_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(set:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSet",
+                "printedName": "Foundation.NSSet",
+                "usr": "c:@M@Foundation@objc(cs)NSSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation5NSSetC3set9copyItemsACShys11AnyHashableVG_Sbtcfc",
+            "mangledName": "$s10Foundation5NSSetC3set9copyItemsACShys11AnyHashableVG_Sbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           },
           {
             "kind": "Function",
@@ -169947,6 +172510,93 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(indexSet:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSIndexSet",
+                "printedName": "Foundation.NSIndexSet",
+                "usr": "c:@M@Foundation@objc(cs)NSIndexSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation10NSIndexSetC05indexC0AcA05IndexC0V_tcfc",
+            "mangledName": "$s10Foundation10NSIndexSetC05indexC0AcA05IndexC0V_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(indexesIn:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSIndexSet",
+                "printedName": "Foundation.NSIndexSet",
+                "usr": "c:@M@Foundation@objc(cs)NSIndexSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation10NSIndexSetC9indexesInAcA7NSRangeV_tcfc",
+            "mangledName": "$s10Foundation10NSIndexSetC9indexesInAcA7NSRangeV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(indexesInRange:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSIndexSet",
+                "printedName": "Foundation.NSIndexSet",
+                "usr": "c:@M@Foundation@objc(cs)NSIndexSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation10NSIndexSetC14indexesInRangeAcA7NSRangeV_tcfc",
+            "mangledName": "$s10Foundation10NSIndexSetC14indexesInRangeAcA7NSRangeV_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
             "kind": "Function",
             "name": "intersects",
             "printedName": "intersects(in:)",
@@ -175855,6 +178505,208 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation18NSAttributedStringCyAcA010AttributedC0Vcfc",
+            "mangledName": "$s10Foundation18NSAttributedStringCyAcA010AttributedC0Vcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:including:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation18NSAttributedStringC_9includingAcA010AttributedC0V_xmtKcAA14AttributeScopeRzlufc",
+            "mangledName": "$s10Foundation18NSAttributedStringC_9includingAcA010AttributedC0V_xmtKcAA14AttributeScopeRzlufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributeScope>",
+            "sugared_genericSig": "<S where S : Foundation.AttributeScope>",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(attributedString:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation18NSAttributedStringC010attributedC0A2C_tcfc",
+            "mangledName": "$s10Foundation18NSAttributedStringC010attributedC0A2C_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(contentsOf:options:baseURL:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MarkdownParsingOptions",
+                "printedName": "Foundation.AttributedString.MarkdownParsingOptions",
+                "usr": "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation18NSAttributedStringC10contentsOf7options7baseURLAcA0H0V_AA010AttributedC0V22MarkdownParsingOptionsVAHSgtKcfc",
+            "mangledName": "$s10Foundation18NSAttributedStringC10contentsOf7options7baseURLAcA0H0V_AA010AttributedC0V22MarkdownParsingOptionsVAHSgtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(markdown:options:baseURL:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAttributedString",
+                "printedName": "Foundation.NSAttributedString",
+                "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MarkdownParsingOptions",
+                "printedName": "Foundation.AttributedString.MarkdownParsingOptions",
+                "usr": "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation18NSAttributedStringC8markdown7options7baseURLACSS_AA010AttributedC0V22MarkdownParsingOptionsVAA0G0VSgtKcfc",
+            "mangledName": "$s10Foundation18NSAttributedStringC8markdown7options7baseURLACSS_AA010AttributedC0V22MarkdownParsingOptionsVAA0G0VSgtKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Convenience"
+          },
+          {
             "kind": "Function",
             "name": "isEqual",
             "printedName": "isEqual(to:)",
@@ -177929,6 +180781,423 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(array:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC5array9copyItemsACSayypG_Sbtcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC5array9copyItemsACSayypG_Sbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(array:range:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC5array5range9copyItemsACSayypG_AA7NSRangeVSbtcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC5array5range9copyItemsACSayypG_AA7NSRangeVSbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(arrayLiteral:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC12arrayLiteralACypd_tcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC12arrayLiteralACypd_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(object:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC6objectACyp_tcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC6objectACyp_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC7objectsACypd_tcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC7objectsACypd_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(objects:count:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<AnyObject>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "AnyObject"
+                  }
+                ],
+                "usr": "s:SP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC7objects5countACSPyyXlG_Sitcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC7objects5countACSPyyXlG_Sitcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(orderedSet:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC07orderedC0A2C_tcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC07orderedC0A2C_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(orderedSet:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC07orderedC09copyItemsA2C_Sbtcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC07orderedC09copyItemsA2C_Sbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(orderedSet:range:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC07orderedC05range9copyItemsA2C_AA7NSRangeVSbtcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC07orderedC05range9copyItemsA2C_AA7NSRangeVSbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(set:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC3setACShys11AnyHashableVG_tcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC3setACShys11AnyHashableVG_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(set:copyItems:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSOrderedSet",
+                "printedName": "Foundation.NSOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<Swift.AnyHashable>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnyHashable",
+                    "printedName": "Swift.AnyHashable",
+                    "usr": "s:s11AnyHashableV"
+                  }
+                ],
+                "usr": "s:Sh"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSOrderedSetC3set9copyItemsACShys11AnyHashableVG_Sbtcfc",
+            "mangledName": "$s10Foundation12NSOrderedSetC3set9copyItemsACShys11AnyHashableVG_Sbtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           },
           {
             "kind": "Function",
@@ -194997,6 +198266,47 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(URL:cachePolicy:timeoutInterval:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSURLRequest",
+                "printedName": "Foundation.NSURLRequest",
+                "usr": "c:@M@Foundation@objc(cs)NSURLRequest"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CachePolicy",
+                "printedName": "Foundation.NSURLRequest.CachePolicy",
+                "usr": "s:10Foundation12NSURLRequestC11CachePolicyO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSURLRequestC3URL11cachePolicy15timeoutIntervalAcaDV_AC05CacheE0OSdtcfc",
+            "mangledName": "$s10Foundation12NSURLRequestC3URL11cachePolicy15timeoutIntervalAcaDV_AC05CacheE0OSdtcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           },
           {
             "kind": "Var",

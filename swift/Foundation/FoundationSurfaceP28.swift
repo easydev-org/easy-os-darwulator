@@ -10504,6 +10504,17 @@ public extension NSArray {
     public func indexesOfObjects(at s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexesOfObjects(options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexesOfObjects(passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
+    public convenience init(array: [Any]) { fatalError() }
+    public convenience init(array: [Any], copyItems flag: Bool) { fatalError() }
+    public convenience init(arrayLiteral elements: Any...) { fatalError() }
+    public convenience init?(contentsOf url: URL) { fatalError() }
+    public convenience init(contentsOf url: URL, error: ()) throws { fatalError() }
+    public convenience init?(contentsOfFile path: String) { fatalError() }
+    public convenience init?(contentsOfURL url: URL) { fatalError() }
+    public convenience init(contentsOfURL url: URL, error: ()) throws { fatalError() }
+    public convenience init(object anObject: Any) { fatalError() }
+    public convenience init(objects elements: Any...) { fatalError() }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { fatalError() }
     public func isEqual(to otherArray: [Any]) -> Bool { fatalError() }
     public var lastObject: Any? { get { fatalError() } }
     public func map<T, E>(_ transform: (Any) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
@@ -10543,6 +10554,11 @@ public extension NSAttributedString {
     public func enumerateAttribute(_ attrName: NSAttributedString.Key, in enumerationRange: NSRange, options opts: NSAttributedString.EnumerationOptions, using block: (Any?, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateAttributes(in enumerationRange: NSRange, options opts: NSAttributedString.EnumerationOptions, using block: ([NSAttributedString.Key : Any], NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func inflecting() -> NSAttributedString { fatalError() }
+    public convenience init(_ attrStr: AttributedString) { fatalError() }
+    public convenience init<S>(_ attrStr: AttributedString, including scope: S.Type) throws where S : AttributeScope { fatalError() }
+    public convenience init(attributedString attrStr: NSAttributedString) { fatalError() }
+    public convenience init(contentsOf url: URL, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
+    public convenience init(markdown: String, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
     public func isEqual(to other: NSAttributedString) -> Bool { fatalError() }
 }
 
@@ -10915,6 +10931,19 @@ public extension NSData {
     public var indices: Range<Int> { get { fatalError() } }
     public func indices(of element: UInt8) -> RangeSet<Int> { fatalError() }
     public func indices(where predicate: (UInt8) throws -> Bool) rethrows -> RangeSet<Int> { fatalError() }
+    public convenience init?(base64Encoded base64Data: Data, options: NSData.Base64DecodingOptions) { fatalError() }
+    public convenience init?(base64EncodedData base64Data: Data, options: NSData.Base64DecodingOptions) { fatalError() }
+    public convenience init(bytes: UnsafeRawPointer?, length: Int) { fatalError() }
+    public convenience init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int) { fatalError() }
+    public convenience init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)?) { fatalError() }
+    public convenience init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, freeWhenDone b: Bool) { fatalError() }
+    public convenience init?(contentsOf url: URL) { fatalError() }
+    public convenience init(contentsOf url: URL, options readOptionsMask: NSData.ReadingOptions) throws { fatalError() }
+    public convenience init(contentsOfFile path: String, options readOptionsMask: NSData.ReadingOptions) throws { fatalError() }
+    public convenience init?(contentsOfMappedFile path: String) { fatalError() }
+    public convenience init?(contentsOfURL url: URL) { fatalError() }
+    public convenience init(contentsOfURL url: URL, options readOptionsMask: NSData.ReadingOptions) throws { fatalError() }
+    public convenience init(data: Data) { fatalError() }
     public var isEmpty: Bool { get { fatalError() } }
     public func isEqual(to other: Data) -> Bool { fatalError() }
     public var last: UInt8? { get { fatalError() } }
@@ -11112,6 +11141,17 @@ public extension NSDictionary {
     public func first(where predicate: ((key: Any, value: Any)) throws -> Bool) rethrows -> (key: Any, value: Any)? { fatalError() }
     public func flatMap<SegmentOfResult>(_ transform: ((key: Any, value: Any)) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
     public func forEach(_ body: ((key: Any, value: Any)) throws -> Void) rethrows { fatalError() }
+    public convenience init?(contentsOf url: URL) { fatalError() }
+    public convenience init(contentsOf url: URL, error: ()) throws { fatalError() }
+    public convenience init?(contentsOfFile path: String) { fatalError() }
+    public convenience init?(contentsOfURL url: URL) { fatalError() }
+    public convenience init(contentsOfURL url: URL, error: ()) throws { fatalError() }
+    public convenience init(dictionary otherDictionary: [AnyHashable : Any]) { fatalError() }
+    public convenience init(dictionary otherDictionary: [AnyHashable : Any], copyItems flag: Bool) { fatalError() }
+    public convenience init(dictionaryLiteral elements: (Any, Any)...) { fatalError() }
+    public convenience init(object: Any, forKey key: NSCopying) { fatalError() }
+    public convenience init(objects: [Any], forKeys keys: [NSCopying]) { fatalError() }
+    public convenience init(objects: UnsafePointer<AnyObject>?, forKeys keys: UnsafePointer<NSCopying>?, count cnt: Int) { fatalError() }
     public func isEqual(to otherDictionary: [AnyHashable : Any]) -> Bool { fatalError() }
     public func keysOfEntries(options opts: NSEnumerationOptions, passingTest predicate: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Set<AnyHashable> { fatalError() }
     public func keysOfEntries(passingTest predicate: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Set<AnyHashable> { fatalError() }
@@ -11471,6 +11511,9 @@ public extension NSIndexSet {
     public func indexGreaterThanOrEqual(to value: Int) -> Int { fatalError() }
     public func indexLessThanIndex(_ value: Int) -> Int { fatalError() }
     public func indexLessThanOrEqual(to value: Int) -> Int { fatalError() }
+    public convenience init(indexSet: IndexSet) { fatalError() }
+    public convenience init(indexesIn range: NSRange) { fatalError() }
+    public convenience init(indexesInRange range: NSRange) { fatalError() }
     public func intersects(in range: NSRange) -> Bool { fatalError() }
     public func isEqual(to indexSet: IndexSet) -> Bool { fatalError() }
     public func map<T, E>(_ transform: (Int) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
@@ -12105,6 +12148,17 @@ public extension NSOrderedSet {
     public func indexes(ofObjectsAt s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexes(ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexes(options opts: NSEnumerationOptions, ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
+    public convenience init(array set: [Any], copyItems flag: Bool) { fatalError() }
+    public convenience init(array set: [Any], range: NSRange, copyItems flag: Bool) { fatalError() }
+    public convenience init(arrayLiteral elements: Any...) { fatalError() }
+    public convenience init(object: Any) { fatalError() }
+    public convenience init(objects elements: Any...) { fatalError() }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { fatalError() }
+    public convenience init(orderedSet set: NSOrderedSet) { fatalError() }
+    public convenience init(orderedSet set: NSOrderedSet, copyItems flag: Bool) { fatalError() }
+    public convenience init(orderedSet set: NSOrderedSet, range: NSRange, copyItems flag: Bool) { fatalError() }
+    public convenience init(set: Set<AnyHashable>) { fatalError() }
+    public convenience init(set: Set<AnyHashable>, copyItems flag: Bool) { fatalError() }
     public func intersects(_ other: NSOrderedSet) -> Bool { fatalError() }
     public func intersectsSet(_ set: Set<AnyHashable>) -> Bool { fatalError() }
     public func isEqual(to other: NSOrderedSet) -> Bool { fatalError() }
@@ -12427,6 +12481,12 @@ public extension NSSet {
     public func first(where predicate: (Any) throws -> Bool) rethrows -> Any? { fatalError() }
     public func flatMap<SegmentOfResult>(_ transform: (Any) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
     public func forEach(_ body: (Any) throws -> Void) rethrows { fatalError() }
+    public convenience init(arrayLiteral elements: Any...) { fatalError() }
+    public convenience init(object: Any) { fatalError() }
+    public convenience init(objects elements: Any...) { fatalError() }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { fatalError() }
+    public convenience init(set: Set<AnyHashable>) { fatalError() }
+    public convenience init(set: Set<AnyHashable>, copyItems flag: Bool) { fatalError() }
     public func intersects(_ otherSet: Set<AnyHashable>) -> Bool { fatalError() }
     public func isEqual(to otherSet: Set<AnyHashable>) -> Bool { fatalError() }
     public func isSubset(of otherSet: Set<AnyHashable>) -> Bool { fatalError() }
@@ -12520,6 +12580,25 @@ public extension NSString {
     public func getFileSystemRepresentation(_ cname: UnsafeMutablePointer<CChar>, maxLength max: Int) -> Bool { fatalError() }
     public func getLineStart(_ startPtr: UnsafeMutablePointer<Int>?, end lineEndPtr: UnsafeMutablePointer<Int>?, contentsEnd contentsEndPtr: UnsafeMutablePointer<Int>?, for range: NSRange) { fatalError() }
     public func getParagraphStart(_ startPtr: UnsafeMutablePointer<Int>?, end parEndPtr: UnsafeMutablePointer<Int>?, contentsEnd contentsEndPtr: UnsafeMutablePointer<Int>?, for range: NSRange) { fatalError() }
+    public convenience init?(CString cString: UnsafePointer<CChar>, encoding enc: UInt) { fatalError() }
+    public convenience init?(bytes: UnsafeRawPointer, length len: Int, encoding: UInt) { fatalError() }
+    public convenience init?(bytesNoCopy bytes: UnsafeMutableRawPointer, length len: Int, encoding: UInt, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)?) { fatalError() }
+    public convenience init?(bytesNoCopy bytes: UnsafeMutableRawPointer, length len: Int, encoding: UInt, freeWhenDone freeBuffer: Bool) { fatalError() }
+    public convenience init?(cString nullTerminatedCString: UnsafePointer<CChar>, encoding: UInt) { fatalError() }
+    public convenience init(characters: UnsafePointer<unichar>, length: Int) { fatalError() }
+    public convenience init(charactersNoCopy chars: UnsafeMutablePointer<unichar>, length len: Int, deallocator: ((UnsafeMutablePointer<unichar>, Int) -> Void)?) { fatalError() }
+    public convenience init(charactersNoCopy characters: UnsafeMutablePointer<unichar>, length: Int, freeWhenDone freeBuffer: Bool) { fatalError() }
+    public convenience init(contentsOf url: URL, encoding enc: UInt) throws { fatalError() }
+    public convenience init(contentsOf url: URL, usedEncoding enc: UnsafeMutablePointer<UInt>?) throws { fatalError() }
+    public convenience init(contentsOfFile path: String, encoding enc: UInt) throws { fatalError() }
+    public convenience init(contentsOfFile path: String, usedEncoding enc: UnsafeMutablePointer<UInt>?) throws { fatalError() }
+    public convenience init(contentsOfURL url: URL, encoding enc: UInt) throws { fatalError() }
+    public convenience init(contentsOfURL url: URL, usedEncoding enc: UnsafeMutablePointer<UInt>?) throws { fatalError() }
+    public convenience init(format: String, arguments argList: CVaListPointer) { fatalError() }
+    public convenience init(format: NSString, locale: Locale?, _ args: any CVarArg...) { fatalError() }
+    public convenience init(format: String, locale: Any?, arguments argList: CVaListPointer) { fatalError() }
+    public convenience init(string aString: String) { fatalError() }
+    public convenience init(stringLiteral value: StaticString) { fatalError() }
     public var isAbsolutePath: Bool { get { fatalError() } }
     public func isEqual(to aString: String) -> Bool { fatalError() }
     public var lastPathComponent: String { get { fatalError() } }
@@ -12825,6 +12904,7 @@ public extension NSURLRequest {
     public var httpBodyStream: InputStream? { get { fatalError() } }
     public var httpShouldHandleCookies: Bool { get { fatalError() } }
     public var httpShouldUsePipelining: Bool { get { fatalError() } }
+    public convenience init(URL: URL, cachePolicy: NSURLRequest.CachePolicy, timeoutInterval: TimeInterval) { fatalError() }
     public var mainDocumentURL: URL? { get { fatalError() } }
     public var networkServiceType: NSURLRequest.NetworkServiceType { get { fatalError() } }
     public var requiresDNSSECValidation: Bool { get { fatalError() } }

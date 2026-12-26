@@ -3932,3 +3932,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 89.0%（14,561/16,367，apple-only 1,806，ours-only 2,003，drifts 107，
   `baseline-drifts=1729 new=0 fixed=1364`）**；TOTAL coverage 91.1%；host 82/82；
   ABI 基线 44,076 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.7z — 修复父类 init 被后代同名成员误抑制（Foundation 89.5%）
+
+- 生成器中 `_PLAN_EXISTING` 的后代冲突检查把 `init` 的基名当成普通成员名：`NSArray`/`NSString`/
+  `NSData`/`NSDictionary`/`NSSet`/`NSOrderedSet`/`NSIndexSet`/`NSNumber` 等类的 `init(array:)`/
+  `init(string:)`/`init(contentsOf:)`/`init(dictionary:)`/`init(set:)`/`init(booleanLiteral:)` 等
+  全部因 `NSMutableArray` 等子类含 `init` 被抑制；现对 `bn == "init"` 跳过后代名冲突检查，
+  补回约 80 个桥接类初始化器。
+- Conformance：**Foundation 89.5%（14,641/16,367，apple-only 1,726，ours-only 2,003，drifts 107，
+  `baseline-drifts=1729 new=0 fixed=1364`）**；TOTAL coverage 91.2%；host 82/82；
+  ABI 基线 44,156 符号；缺失顶层类型 3；全部门禁 PASS。

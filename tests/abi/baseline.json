@@ -172023,6 +172023,15 @@
     "component(_:from:)"
    ]
   },
+  "s:10Foundation10NSIndexSetC05indexC0AcA05IndexC0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(indexSet: IndexSet)",
+   "title": [
+    "NSIndexSet",
+    "init(indexSet:)"
+   ]
+  },
   "s:10Foundation10NSIndexSetC05indexC18WithIndexesInRangeyAcA7NSRangeVFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -172084,6 +172093,15 @@
    "title": [
     "NSIndexSet",
     "countOfIndexes(in:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC14indexesInRangeAcA7NSRangeV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(indexesInRange range: NSRange)",
+   "title": [
+    "NSIndexSet",
+    "init(indexesInRange:)"
    ]
   },
   "s:10Foundation10NSIndexSetC15enumerateRanges2in7options5usingyAA7NSRangeV_AA20NSEnumerationOptionsVyAI_SpySbGtXEtF": {
@@ -172444,6 +172462,15 @@
    "title": [
     "NSIndexSet",
     "enumerate(_:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC9indexesInAcA7NSRangeV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(indexesIn range: NSRange)",
+   "title": [
+    "NSIndexSet",
+    "init(indexesIn:)"
    ]
   },
   "s:10Foundation10NSIndexSetCyS2icip": {
@@ -185919,6 +185946,42 @@
     "compactMap(_:)"
    ]
   },
+  "s:10Foundation12NSDictionaryC10contentsOf5errorAcA3URLV_yttKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOf url: URL, error: ()) throws",
+   "title": [
+    "NSDictionary",
+    "init(contentsOf:error:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC10contentsOfACSgAA3URLV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOf url: URL)",
+   "title": [
+    "NSDictionary",
+    "init(contentsOf:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC10dictionary9copyItemsACSDys11AnyHashableVypG_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(dictionary otherDictionary: [AnyHashable : Any], copyItems flag: Bool)",
+   "title": [
+    "NSDictionary",
+    "init(dictionary:copyItems:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC10dictionaryACSDys11AnyHashableVypG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(dictionary otherDictionary: [AnyHashable : Any])",
+   "title": [
+    "NSDictionary",
+    "init(dictionary:)"
+   ]
+  },
   "s:10Foundation12NSDictionaryC10startIndexSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -185946,6 +186009,24 @@
     "sharedKeySet(forKeys:)"
    ]
   },
+  "s:10Foundation12NSDictionaryC13contentsOfURL5errorAcA0E0V_yttKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfURL url: URL, error: ()) throws",
+   "title": [
+    "NSDictionary",
+    "init(contentsOfURL:error:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC13contentsOfURLACSgAA0E0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfURL url: URL)",
+   "title": [
+    "NSDictionary",
+    "init(contentsOfURL:)"
+   ]
+  },
   "s:10Foundation12NSDictionaryC13elementsEqual_2bySbx_Sbyp3key_yp5valuet_7ElementQztKXEtKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -185971,6 +186052,15 @@
    "title": [
     "NSDictionary",
     "keysOfEntries(options:passingTest:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC14contentsOfFileACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfFile path: String)",
+   "title": [
+    "NSDictionary",
+    "init(contentsOfFile:)"
    ]
   },
   "s:10Foundation12NSDictionaryC15fileHFSTypeCodes6UInt32VyF": {
@@ -186025,6 +186115,15 @@
    "title": [
     "NSDictionary",
     "objectEnumerator()"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC17dictionaryLiteralACyp_yptd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(dictionaryLiteral elements: (Any, Any)...)",
+   "title": [
+    "NSDictionary",
+    "init(dictionaryLiteral:)"
    ]
   },
   "s:10Foundation12NSDictionaryC17keysSortedByValue10comparatorSayypGAA16ComparisonResultOyp_yptXE_tF": {
@@ -186270,6 +186369,15 @@
     "filter(_:)"
    ]
   },
+  "s:10Foundation12NSDictionaryC6object6forKeyACyp_AA9NSCopying_ptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(object: Any, forKey key: any NSCopying)",
+   "title": [
+    "NSDictionary",
+    "init(object:forKey:)"
+   ]
+  },
   "s:10Foundation12NSDictionaryC6prefix5whileSayyp3key_yp5valuetGSbypAF_ypAGt_tKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -186376,6 +186484,24 @@
    "title": [
     "NSDictionary",
     "objects(forKeys:notFoundMarker:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC7objects7forKeys5countACSPyyXlGSg_SPyAA9NSCopying_pGSgSitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: UnsafePointer<AnyObject>?, forKeys keys: UnsafePointer<any NSCopying>?, count cnt: Int)",
+   "title": [
+    "NSDictionary",
+    "init(objects:forKeys:count:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC7objects7forKeysACSayypG_SayAA9NSCopying_pGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: [Any], forKeys keys: [any NSCopying])",
+   "title": [
+    "NSDictionary",
+    "init(objects:forKeys:)"
    ]
   },
   "s:10Foundation12NSDictionaryC8IteratorC": {
@@ -187376,6 +187502,33 @@
     "intersectsSet(_:)"
    ]
   },
+  "s:10Foundation12NSOrderedSetC07orderedC05range9copyItemsA2C_AA7NSRangeVSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(orderedSet set: NSOrderedSet, range: NSRange, copyItems flag: Bool)",
+   "title": [
+    "NSOrderedSet",
+    "init(orderedSet:range:copyItems:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC07orderedC09copyItemsA2C_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(orderedSet set: NSOrderedSet, copyItems flag: Bool)",
+   "title": [
+    "NSOrderedSet",
+    "init(orderedSet:copyItems:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC07orderedC0A2C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(orderedSet set: NSOrderedSet)",
+   "title": [
+    "NSOrderedSet",
+    "init(orderedSet:)"
+   ]
+  },
   "s:10Foundation12NSOrderedSetC10allSatisfyyS2bypKXEKF": {
    "access": "public",
    "kind": "swift.method",
@@ -187437,6 +187590,15 @@
    "title": [
     "NSOrderedSet",
     "sortedArray(options:usingComparator:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC12arrayLiteralACypd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(arrayLiteral elements: Any...)",
+   "title": [
+    "NSOrderedSet",
+    "init(arrayLiteral:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC13elementsEqual_2bySbx_Sbyp_7ElementQztKXEtKSTRzlF": {
@@ -187520,6 +187682,24 @@
     "map(_:)"
    ]
   },
+  "s:10Foundation12NSOrderedSetC3set9copyItemsACShys11AnyHashableVG_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(set: Set<AnyHashable>, copyItems flag: Bool)",
+   "title": [
+    "NSOrderedSet",
+    "init(set:copyItems:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC3setACShys11AnyHashableVG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(set: Set<AnyHashable>)",
+   "title": [
+    "NSOrderedSet",
+    "init(set:)"
+   ]
+  },
   "s:10Foundation12NSOrderedSetC5Indexa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -187527,6 +187707,24 @@
    "title": [
     "NSOrderedSet",
     "Index"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5array5range9copyItemsACSayypG_AA7NSRangeVSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(array set: [Any], range: NSRange, copyItems flag: Bool)",
+   "title": [
+    "NSOrderedSet",
+    "init(array:range:copyItems:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5array9copyItemsACSayypG_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(array set: [Any], copyItems flag: Bool)",
+   "title": [
+    "NSOrderedSet",
+    "init(array:copyItems:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC5arrayACSaySo8NSObjectCG_tcfc": {
@@ -187590,6 +187788,15 @@
    "title": [
     "NSOrderedSet",
     "filter(_:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC6objectACyp_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(object: Any)",
+   "title": [
+    "NSOrderedSet",
+    "init(object:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC6prefix5whileSayypGSbypKXE_tKF": {
@@ -187716,6 +187923,24 @@
    "title": [
     "NSOrderedSet",
     "objects(at:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC7objects5countACSPyyXlG_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+   "title": [
+    "NSOrderedSet",
+    "init(objects:count:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC7objectsACypd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects elements: Any...)",
+   "title": [
+    "NSOrderedSet",
+    "init(objects:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC8contains5whereS2bypKXE_tKF": {
@@ -188212,6 +188437,15 @@
    "title": [
     "NSURLRequest",
     "allowsConstrainedNetworkAccess"
+   ]
+  },
+  "s:10Foundation12NSURLRequestC3URL11cachePolicy15timeoutIntervalAcaDV_AC05CacheE0OSdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(URL: URL, cachePolicy: NSURLRequest.CachePolicy, timeoutInterval: TimeInterval)",
+   "title": [
+    "NSURLRequest",
+    "init(URL:cachePolicy:timeoutInterval:)"
    ]
   },
   "s:10Foundation12NSURLRequestC5value18forHTTPHeaderFieldSSSgSS_tF": {
@@ -221512,6 +221746,15 @@
     "current"
    ]
   },
+  "s:10Foundation18NSAttributedStringC010attributedC0A2C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(attributedString attrStr: NSAttributedString)",
+   "title": [
+    "NSAttributedString",
+    "init(attributedString:)"
+   ]
+  },
   "s:10Foundation18NSAttributedStringC07rangeOfC0yAA7NSRangeVAA8NSStringCF": {
    "access": "public",
    "kind": "swift.method",
@@ -221528,6 +221771,15 @@
    "title": [
     "NSAttributedString",
     "attributes(at:effectiveRange:)"
+   ]
+  },
+  "s:10Foundation18NSAttributedStringC10contentsOf7options7baseURLAcA0H0V_AA010AttributedC0V22MarkdownParsingOptionsVAHSgtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOf url: URL, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws",
+   "title": [
+    "NSAttributedString",
+    "init(contentsOf:options:baseURL:)"
    ]
   },
   "s:10Foundation18NSAttributedStringC10inflectingACyF": {
@@ -222016,6 +222268,15 @@
     "isEqual(to:)"
    ]
   },
+  "s:10Foundation18NSAttributedStringC8markdown7options7baseURLACSS_AA010AttributedC0V22MarkdownParsingOptionsVAA0G0VSgtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(markdown: String, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws",
+   "title": [
+    "NSAttributedString",
+    "init(markdown:options:baseURL:)"
+   ]
+  },
   "s:10Foundation18NSAttributedStringC9attribute_2at14effectiveRangeSo8NSObjectCSgAA8NSStringC_SiSpyAA7NSRangeVGSgtF": {
    "access": "public",
    "kind": "swift.method",
@@ -222023,6 +222284,24 @@
    "title": [
     "NSAttributedString",
     "attribute(_:at:effectiveRange:)"
+   ]
+  },
+  "s:10Foundation18NSAttributedStringC_9includingAcA010AttributedC0V_xmtKcAA14AttributeScopeRzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init<S>(_ attrStr: AttributedString, including scope: S.Type) throws where S : AttributeScope",
+   "title": [
+    "NSAttributedString",
+    "init(_:including:)"
+   ]
+  },
+  "s:10Foundation18NSAttributedStringCyAcA010AttributedC0Vcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(_ attrStr: AttributedString)",
+   "title": [
+    "NSAttributedString",
+    "init(_:)"
    ]
   },
   "s:10Foundation18NSBuddhistCalendarSSvp": {
@@ -263645,6 +263924,15 @@
     "sortedArray(using:)"
    ]
   },
+  "s:10Foundation5NSSetC12arrayLiteralACypd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(arrayLiteral elements: Any...)",
+   "title": [
+    "NSSet",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:10Foundation5NSSetC13addingObjects4fromShys11AnyHashableVGSayypG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -263706,6 +263994,24 @@
    "title": [
     "NSSet",
     "map(_:)"
+   ]
+  },
+  "s:10Foundation5NSSetC3set9copyItemsACShys11AnyHashableVG_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(set: Set<AnyHashable>, copyItems flag: Bool)",
+   "title": [
+    "NSSet",
+    "init(set:copyItems:)"
+   ]
+  },
+  "s:10Foundation5NSSetC3setACShys11AnyHashableVG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(set: Set<AnyHashable>)",
+   "title": [
+    "NSSet",
+    "init(set:)"
    ]
   },
   "s:10Foundation5NSSetC5Indexa": {
@@ -263787,6 +264093,15 @@
    "title": [
     "NSSet",
     "member(_:)"
+   ]
+  },
+  "s:10Foundation5NSSetC6objectACyp_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(object: Any)",
+   "title": [
+    "NSSet",
+    "init(object:)"
    ]
   },
   "s:10Foundation5NSSetC6prefix5whileSayypGSbypKXE_tKF": {
@@ -263888,6 +264203,15 @@
     "objects(passingTest:)"
    ]
   },
+  "s:10Foundation5NSSetC7objects5countACSPyyXlG_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+   "title": [
+    "NSSet",
+    "init(objects:count:)"
+   ]
+  },
   "s:10Foundation5NSSetC7objects7options11passingTestShys11AnyHashableVGAA20NSEnumerationOptionsV_Sbyp_SpySbGtXEtF": {
    "access": "public",
    "kind": "swift.method",
@@ -263895,6 +264219,15 @@
    "title": [
     "NSSet",
     "objects(options:passingTest:)"
+   ]
+  },
+  "s:10Foundation5NSSetC7objectsACypd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects elements: Any...)",
+   "title": [
+    "NSSet",
+    "init(objects:)"
    ]
   },
   "s:10Foundation5NSSetC8contains5whereS2bypKXE_tKF": {
@@ -272695,6 +273028,24 @@
     "compressed(using:)"
    ]
   },
+  "s:10Foundation6NSDataC10contentsOf7optionsAcA3URLV_AC14ReadingOptionsVtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOf url: URL, options readOptionsMask: NSData.ReadingOptions) throws",
+   "title": [
+    "NSData",
+    "init(contentsOf:options:)"
+   ]
+  },
+  "s:10Foundation6NSDataC10contentsOfACSgAA3URLV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOf url: URL)",
+   "title": [
+    "NSData",
+    "init(contentsOf:)"
+   ]
+  },
   "s:10Foundation6NSDataC10firstIndex2ofSiSgs5UInt8V_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -272720,6 +273071,33 @@
    "title": [
     "NSData",
     "startIndex"
+   ]
+  },
+  "s:10Foundation6NSDataC11bytesNoCopy6length11deallocatorACSv_SiySv_SitcSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)?)",
+   "title": [
+    "NSData",
+    "init(bytesNoCopy:length:deallocator:)"
+   ]
+  },
+  "s:10Foundation6NSDataC11bytesNoCopy6length12freeWhenDoneACSv_SiSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, freeWhenDone b: Bool)",
+   "title": [
+    "NSData",
+    "init(bytesNoCopy:length:freeWhenDone:)"
+   ]
+  },
+  "s:10Foundation6NSDataC11bytesNoCopy6lengthACSv_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int)",
+   "title": [
+    "NSData",
+    "init(bytesNoCopy:length:)"
    ]
   },
   "s:10Foundation6NSDataC12decompressed5usingACXDAC20CompressionAlgorithmO_tKF": {
@@ -272928,6 +273306,33 @@
     "NSData",
     "SearchOptions",
     "init(_:)"
+   ]
+  },
+  "s:10Foundation6NSDataC13base64Encoded7optionsACSgAA4DataV_AC21Base64DecodingOptionsVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(base64Encoded base64Data: Data, options: NSData.Base64DecodingOptions)",
+   "title": [
+    "NSData",
+    "init(base64Encoded:options:)"
+   ]
+  },
+  "s:10Foundation6NSDataC13contentsOfURL7optionsAcA0E0V_AC14ReadingOptionsVtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfURL url: URL, options readOptionsMask: NSData.ReadingOptions) throws",
+   "title": [
+    "NSData",
+    "init(contentsOfURL:options:)"
+   ]
+  },
+  "s:10Foundation6NSDataC13contentsOfURLACSgAA0E0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfURL url: URL)",
+   "title": [
+    "NSData",
+    "init(contentsOfURL:)"
    ]
   },
   "s:10Foundation6NSDataC13elementsEqual_2bySbx_Sbs5UInt8V_7ElementQztKXEtKSTRzlF": {
@@ -273455,6 +273860,15 @@
     "init(_:)"
    ]
   },
+  "s:10Foundation6NSDataC14contentsOfFile7optionsACSS_AC14ReadingOptionsVtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfFile path: String, options readOptionsMask: NSData.ReadingOptions) throws",
+   "title": [
+    "NSData",
+    "init(contentsOfFile:options:)"
+   ]
+  },
   "s:10Foundation6NSDataC14enumerateBytesyyySV_AA7NSRangeVSpySbGtXEF": {
    "access": "public",
    "kind": "swift.method",
@@ -273489,6 +273903,15 @@
    "title": [
     "NSData",
     "base64EncodedData(options:)"
+   ]
+  },
+  "s:10Foundation6NSDataC17base64EncodedData7optionsACSgAA0E0V_AC21Base64DecodingOptionsVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(base64EncodedData base64Data: Data, options: NSData.Base64DecodingOptions)",
+   "title": [
+    "NSData",
+    "init(base64EncodedData:options:)"
    ]
   },
   "s:10Foundation6NSDataC17removingSubrangesys18DiscontiguousSliceVyACGs8RangeSetVySiGF": {
@@ -273575,6 +273998,15 @@
     "NSData",
     "CompressionAlgorithm",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation6NSDataC20contentsOfMappedFileACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfMappedFile path: String)",
+   "title": [
+    "NSData",
+    "init(contentsOfMappedFile:)"
    ]
   },
   "s:10Foundation6NSDataC21Base64DecodingOptionsV": {
@@ -274012,6 +274444,15 @@
     "map(_:)"
    ]
   },
+  "s:10Foundation6NSDataC4dataAcA4DataV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(data: Data)",
+   "title": [
+    "NSData",
+    "init(data:)"
+   ]
+  },
   "s:10Foundation6NSDataC4drop5whiles5SliceVyACGSbs5UInt8VKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -274046,6 +274487,15 @@
    "title": [
     "NSData",
     "Index"
+   ]
+  },
+  "s:10Foundation6NSDataC5bytes6lengthACSVSg_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(bytes: UnsafeRawPointer?, length: Int)",
+   "title": [
+    "NSData",
+    "init(bytes:length:)"
    ]
   },
   "s:10Foundation6NSDataC5count5whereSiSbs5UInt8VxYKXE_txYKs5ErrorRzlF": {
@@ -276100,6 +276550,24 @@
     "compactMap(_:)"
    ]
   },
+  "s:10Foundation7NSArrayC10contentsOf5errorAcA3URLV_yttKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOf url: URL, error: ()) throws",
+   "title": [
+    "NSArray",
+    "init(contentsOf:error:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC10contentsOfACSgAA3URLV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOf url: URL)",
+   "title": [
+    "NSArray",
+    "init(contentsOf:)"
+   ]
+  },
   "s:10Foundation7NSArrayC10lastObjectypSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -276163,6 +276631,15 @@
     "sortedArray(_:context:)"
    ]
   },
+  "s:10Foundation7NSArrayC12arrayLiteralACypd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(arrayLiteral elements: Any...)",
+   "title": [
+    "NSArray",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:10Foundation7NSArrayC13addingObjects4fromSayypGAF_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -276170,6 +276647,24 @@
    "title": [
     "NSArray",
     "addingObjects(from:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC13contentsOfURL5errorAcA0E0V_yttKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfURL url: URL, error: ()) throws",
+   "title": [
+    "NSArray",
+    "init(contentsOfURL:error:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC13contentsOfURLACSgAA0E0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfURL url: URL)",
+   "title": [
+    "NSArray",
+    "init(contentsOfURL:)"
    ]
   },
   "s:10Foundation7NSArrayC13elementsEqual_2bySbx_Sbyp_7ElementQztKXEtKSTRzlF": {
@@ -276206,6 +276701,15 @@
    "title": [
     "NSArray",
     "indexOfObject(options:passingTest:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC14contentsOfFileACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfFile path: String)",
+   "title": [
+    "NSArray",
+    "init(contentsOfFile:)"
    ]
   },
   "s:10Foundation7NSArrayC15sortedArrayHintAA4DataVvp": {
@@ -276361,6 +276865,24 @@
     "Index"
    ]
   },
+  "s:10Foundation7NSArrayC5array9copyItemsACSayypG_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(array: [Any], copyItems flag: Bool)",
+   "title": [
+    "NSArray",
+    "init(array:copyItems:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC5arrayACSayypG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(array: [Any])",
+   "title": [
+    "NSArray",
+    "init(array:)"
+   ]
+  },
   "s:10Foundation7NSArrayC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -276440,6 +276962,15 @@
    "title": [
     "NSArray",
     "filter(_:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC6objectACyp_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(object anObject: Any)",
+   "title": [
+    "NSArray",
+    "init(object:)"
    ]
   },
   "s:10Foundation7NSArrayC6prefix5whileSayypGSbypKXE_tKF": {
@@ -276539,6 +277070,24 @@
    "title": [
     "NSArray",
     "objects(at:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC7objects5countACSPyyXlG_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+   "title": [
+    "NSArray",
+    "init(objects:count:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC7objectsACypd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects elements: Any...)",
+   "title": [
+    "NSArray",
+    "init(objects:)"
    ]
   },
   "s:10Foundation7NSArrayC8contains5whereS2bypKXE_tKF": {
@@ -283225,6 +283774,15 @@
     "uintValue"
    ]
   },
+  "s:10Foundation8NSStringC10characters6lengthACSPys6UInt16VG_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(characters: UnsafePointer<unichar>, length: Int)",
+   "title": [
+    "NSString",
+    "init(characters:length:)"
+   ]
+  },
   "s:10Foundation8NSStringC10components11separatedBySaySSGAA12CharacterSetV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -283234,6 +283792,24 @@
     "components(separatedBy:)"
    ]
   },
+  "s:10Foundation8NSStringC10contentsOf12usedEncodingAcA3URLV_SpySuGSgtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOf url: URL, usedEncoding enc: UnsafeMutablePointer<UInt>?) throws",
+   "title": [
+    "NSString",
+    "init(contentsOf:usedEncoding:)"
+   ]
+  },
+  "s:10Foundation8NSStringC10contentsOf8encodingAcA3URLV_SutKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOf url: URL, encoding enc: UInt) throws",
+   "title": [
+    "NSString",
+    "init(contentsOf:encoding:)"
+   ]
+  },
   "s:10Foundation8NSStringC10getCString_9maxLength8encodingSbSpys4Int8VG_SiSutF": {
    "access": "public",
    "kind": "swift.method",
@@ -283241,6 +283817,24 @@
    "title": [
     "NSString",
     "getCString(_:maxLength:encoding:)"
+   ]
+  },
+  "s:10Foundation8NSStringC11bytesNoCopy6length8encoding11deallocatorACSgSv_SiSuySv_SitcSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(bytesNoCopy bytes: UnsafeMutableRawPointer, length len: Int, encoding: UInt, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)?)",
+   "title": [
+    "NSString",
+    "init(bytesNoCopy:length:encoding:deallocator:)"
+   ]
+  },
+  "s:10Foundation8NSStringC11bytesNoCopy6length8encoding12freeWhenDoneACSgSv_SiSuSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(bytesNoCopy bytes: UnsafeMutableRawPointer, length len: Int, encoding: UInt, freeWhenDone freeBuffer: Bool)",
+   "title": [
+    "NSString",
+    "init(bytesNoCopy:length:encoding:freeWhenDone:)"
    ]
   },
   "s:10Foundation8NSStringC11capitalized4withSSAA6LocaleVSg_tF": {
@@ -283286,6 +283880,24 @@
    "title": [
     "NSString",
     "propertyList()"
+   ]
+  },
+  "s:10Foundation8NSStringC13contentsOfURL12usedEncodingAcA0E0V_SpySuGSgtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfURL url: URL, usedEncoding enc: UnsafeMutablePointer<UInt>?) throws",
+   "title": [
+    "NSString",
+    "init(contentsOfURL:usedEncoding:)"
+   ]
+  },
+  "s:10Foundation8NSStringC13contentsOfURL8encodingAcA0E0V_SutKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfURL url: URL, encoding enc: UInt) throws",
+   "title": [
+    "NSString",
+    "init(contentsOfURL:encoding:)"
    ]
   },
   "s:10Foundation8NSStringC13getCharacters_5rangeySpys6UInt16VG_AA7NSRangeVtF": {
@@ -283349,6 +283961,15 @@
    "title": [
     "NSString",
     "rangeOfString(_:)"
+   ]
+  },
+  "s:10Foundation8NSStringC13stringLiteralACs12StaticStringV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(stringLiteral value: StaticString)",
+   "title": [
+    "NSString",
+    "init(stringLiteral:)"
    ]
   },
   "s:10Foundation8NSStringC14CompareOptionsV": {
@@ -283539,6 +284160,24 @@
     "canBeConverted(to:)"
    ]
   },
+  "s:10Foundation8NSStringC14contentsOfFile12usedEncodingACSS_SpySuGSgtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfFile path: String, usedEncoding enc: UnsafeMutablePointer<UInt>?) throws",
+   "title": [
+    "NSString",
+    "init(contentsOfFile:usedEncoding:)"
+   ]
+  },
+  "s:10Foundation8NSStringC14contentsOfFile8encodingACSS_SutKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentsOfFile path: String, encoding enc: UInt) throws",
+   "title": [
+    "NSString",
+    "init(contentsOfFile:encoding:)"
+   ]
+  },
   "s:10Foundation8NSStringC14enumerateLinesyyySS_SpySbGtcF": {
    "access": "public",
    "kind": "swift.method",
@@ -283609,6 +284248,24 @@
    "title": [
     "NSString",
     "fastestEncoding"
+   ]
+  },
+  "s:10Foundation8NSStringC16charactersNoCopy6length11deallocatorACSpys6UInt16VG_SiyAI_SitcSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(charactersNoCopy chars: UnsafeMutablePointer<unichar>, length len: Int, deallocator: ((UnsafeMutablePointer<unichar>, Int) -> Void)?)",
+   "title": [
+    "NSString",
+    "init(charactersNoCopy:length:deallocator:)"
+   ]
+  },
+  "s:10Foundation8NSStringC16charactersNoCopy6length12freeWhenDoneACSpys6UInt16VG_SiSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(charactersNoCopy characters: UnsafeMutablePointer<unichar>, length: Int, freeWhenDone freeBuffer: Bool)",
+   "title": [
+    "NSString",
+    "init(charactersNoCopy:length:freeWhenDone:)"
    ]
   },
   "s:10Foundation8NSStringC16rangeOfCharacter4fromAA7NSRangeVAA0E3SetV_tF": {
@@ -284548,6 +285205,15 @@
     "path(withComponents:)"
    ]
   },
+  "s:10Foundation8NSStringC5bytes6length8encodingACSgSV_SiSutcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(bytes: UnsafeRawPointer, length len: Int, encoding: UInt)",
+   "title": [
+    "NSString",
+    "init(bytes:length:encoding:)"
+   ]
+  },
   "s:10Foundation8NSStringC5range2ofAA7NSRangeVSS_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -284575,6 +285241,33 @@
     "write(toFile:atomically:encoding:)"
    ]
   },
+  "s:10Foundation8NSStringC6format6locale9argumentsACSS_ypSgs14CVaListPointerVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(format: String, locale: Any?, arguments argList: CVaListPointer)",
+   "title": [
+    "NSString",
+    "init(format:locale:arguments:)"
+   ]
+  },
+  "s:10Foundation8NSStringC6format6locale_A2C_AA6LocaleVSgs7CVarArg_pdtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(format: NSString, locale: Locale?, _ args: any CVarArg...)",
+   "title": [
+    "NSString",
+    "init(format:locale:_:)"
+   ]
+  },
+  "s:10Foundation8NSStringC6format9argumentsACSS_s14CVaListPointerVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(format: String, arguments argList: CVaListPointer)",
+   "title": [
+    "NSString",
+    "init(format:arguments:)"
+   ]
+  },
   "s:10Foundation8NSStringC6format_ACSS_ypdtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -284584,6 +285277,24 @@
     "init(format:_:)"
    ]
   },
+  "s:10Foundation8NSStringC6stringACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(string aString: String)",
+   "title": [
+    "NSString",
+    "init(string:)"
+   ]
+  },
+  "s:10Foundation8NSStringC7CString8encodingACSgSPys4Int8VG_Sutcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(CString cString: UnsafePointer<CChar>, encoding enc: UInt)",
+   "title": [
+    "NSString",
+    "init(CString:encoding:)"
+   ]
+  },
   "s:10Foundation8NSStringC7cString5usingSPys4Int8VGSgSu_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -284591,6 +285302,15 @@
    "title": [
     "NSString",
     "cString(using:)"
+   ]
+  },
+  "s:10Foundation8NSStringC7cString8encodingACSgSPys4Int8VG_Sutcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(cString nullTerminatedCString: UnsafePointer<CChar>, encoding: UInt)",
+   "title": [
+    "NSString",
+    "init(cString:encoding:)"
    ]
   },
   "s:10Foundation8NSStringC7isEqual2toSbSS_tF": {
