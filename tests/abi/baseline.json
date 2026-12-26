@@ -293941,6 +293941,15 @@
     "lastIndex(of:)"
    ]
   },
+  "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Decimal",
+    ">(_:_:)"
+   ]
+  },
   "s:SLsE1goiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -294048,6 +294057,15 @@
    "title": [
     "IndexPath",
     ">(_:_:)"
+   ]
+  },
+  "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Decimal",
+    ">=(_:_:)"
    ]
   },
   "s:SLsE2geoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
@@ -294159,6 +294177,15 @@
     ">=(_:_:)"
    ]
   },
+  "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Decimal",
+    "<=(_:_:)"
+   ]
+  },
   "s:SLsE2leoiySbx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -294266,6 +294293,15 @@
    "title": [
     "IndexPath",
     "<=(_:_:)"
+   ]
+  },
+  "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Self, maximum: Self) -> Range<Self>",
+   "title": [
+    "Decimal",
+    "..<(_:_:)"
    ]
   },
   "s:SLsE3zzloiySnyxGx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
@@ -294377,6 +294413,15 @@
     "..<(_:_:)"
    ]
   },
+  "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Self) -> PartialRangeUpTo<Self>",
+   "title": [
+    "Decimal",
+    "..<(_:)"
+   ]
+  },
   "s:SLsE3zzlopys16PartialRangeUpToVyxGxFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -294484,6 +294529,15 @@
    "title": [
     "IndexPath",
     "..<(_:)"
+   ]
+  },
+  "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self) -> PartialRangeFrom<Self>",
+   "title": [
+    "Decimal",
+    "...(_:)"
    ]
   },
   "s:SLsE3zzzoPys16PartialRangeFromVyxGxFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
@@ -294595,6 +294649,15 @@
     "...(_:)"
    ]
   },
+  "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Self, maximum: Self) -> ClosedRange<Self>",
+   "title": [
+    "Decimal",
+    "...(_:_:)"
+   ]
+  },
   "s:SLsE3zzzoiySNyxGx_xtFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -294702,6 +294765,15 @@
    "title": [
     "IndexPath",
     "...(_:_:)"
+   ]
+  },
+  "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (maximum: Self) -> PartialRangeThrough<Self>",
+   "title": [
+    "Decimal",
+    "...(_:)"
    ]
   },
   "s:SLsE3zzzopys19PartialRangeThroughVyxGxFZ::SYNTHESIZED::s:10Foundation11MeasurementV": {
@@ -295044,6 +295116,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "URLProtectionSpace",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::c:@SA@NSDecimal": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "Decimal",
     "!=(_:_:)"
    ]
   },
@@ -313660,6 +313741,78 @@
     "floatingPointClass"
    ]
   },
+  "s:So9NSDecimala10FoundationE1doiyA2B_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func / (lhs: Decimal, rhs: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "/(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE1goiySbAB_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: Decimal, rhs: Decimal) -> Bool",
+   "title": [
+    "Decimal",
+    ">(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE1loiySbAB_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func < (x: Decimal, y: Decimal) -> Bool",
+   "title": [
+    "Decimal",
+    "<(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE1moiyA2B_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func * (lhs: Decimal, rhs: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "*(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE1poiyA2B_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + (lhs: Decimal, rhs: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "+(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE1popyA2BFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + (x: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "+(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE1soiyA2B_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func - (lhs: Decimal, rhs: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "-(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE1sopyA2BFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func - (operand: Decimal) -> Decimal",
+   "title": [
+    "Decimal",
+    "-(_:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE20leastFiniteMagnitudeABvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -313696,6 +313849,60 @@
     "greatestFiniteMagnitude"
    ]
   },
+  "s:So9NSDecimala10FoundationE2deoiyyABz_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func /= (lhs: inout Decimal, rhs: Decimal)",
+   "title": [
+    "Decimal",
+    "/=(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE2eeoiySbAB_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (x: Decimal, y: Decimal) -> Bool",
+   "title": [
+    "Decimal",
+    "==(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE2geoiySbAB_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: Decimal, rhs: Decimal) -> Bool",
+   "title": [
+    "Decimal",
+    ">=(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE2leoiySbAB_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: Decimal, rhs: Decimal) -> Bool",
+   "title": [
+    "Decimal",
+    "<=(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE2meoiyyABz_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func *= (lhs: inout Decimal, rhs: Decimal)",
+   "title": [
+    "Decimal",
+    "*=(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE2peoiyyABz_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += (lhs: inout Decimal, rhs: Decimal)",
+   "title": [
+    "Decimal",
+    "+=(_:_:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE2piABvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -313703,6 +313910,15 @@
    "title": [
     "Decimal",
     "pi"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE2seoiyyABz_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func -= (lhs: inout Decimal, rhs: Decimal)",
+   "title": [
+    "Decimal",
+    "-=(_:_:)"
    ]
   },
   "s:So9NSDecimala10FoundationE3addyyABF": {
@@ -313730,6 +313946,51 @@
    "title": [
     "Decimal",
     "ulp"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE3zzloiySnyABGAB_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (minimum: Decimal, maximum: Decimal) -> Range<Decimal>",
+   "title": [
+    "Decimal",
+    "..<(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE3zzlopys16PartialRangeUpToVyABGABFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ..< (maximum: Decimal) -> PartialRangeUpTo<Decimal>",
+   "title": [
+    "Decimal",
+    "..<(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE3zzzoiySNyABGAB_ABtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Decimal, maximum: Decimal) -> ClosedRange<Decimal>",
+   "title": [
+    "Decimal",
+    "...(_:_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE3zzzopys16PartialRangeFromVyABGABFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ... (minimum: Decimal) -> PartialRangeFrom<Decimal>",
+   "title": [
+    "Decimal",
+    "...(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Decimal",
+    "hash(into:)"
    ]
   },
   "s:So9NSDecimala10FoundationE4signs17FloatingPointSignOvp": {
@@ -313892,6 +314153,24 @@
    "title": [
     "Decimal",
     "subtract(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE9formattedSSyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formatted() -> String",
+   "title": [
+    "Decimal",
+    "formatted()"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Decimal",
+    "hashValue"
    ]
   },
   "s:So9NSDecimala10FoundationE9magnitudeABvp": {

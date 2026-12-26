@@ -3974,3 +3974,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 89.9%（14,711/16,367，apple-only 1,656，ours-only 2,003，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.2%；host 82/82；
   ABI 基线 44,226 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8b — Decimal 运算符与 Comparable/Hashable 一致性（Foundation 90.0%）
+
+- `FoundationSurfaceP28.swift`：放开 Clang 导入类型 `Decimal` 的算术/比较/范围运算符
+  （`+`/`-`/`*`/`/`/`+=`/`-=`/`*=`/`/=`/前缀 `-`/`<=`/`>=`/`>`/`...`/`..<`/`==`/`<`/`hash(into:)`/`hashValue`）
+  与 `formatted()`；在文件末尾为 `Decimal` 补充 `extension Decimal: Comparable, Hashable {}` 一致性声明；
+  `gen_member` 正确把单参数 `...`/`..<` 生成为 `prefix` 运算符。
+- Conformance：**Foundation 90.0%（14,734/16,367，apple-only 1,633，ours-only 2,003，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
+  ABI 基线 44,257 符号；缺失顶层类型 3；全部门禁 PASS。

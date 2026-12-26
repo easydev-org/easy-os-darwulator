@@ -8729,13 +8729,35 @@ public extension DateIntervalFormatter {
 }
 
 public extension Decimal {
+    public static func *(lhs: Decimal, rhs: Decimal) -> Decimal { fatalError() }
+    public static func *=(lhs: inout Decimal, rhs: Decimal) { fatalError() }
+    public static prefix func +(x: Self) -> Self { fatalError() }
+    public static func +(lhs: Decimal, rhs: Decimal) -> Decimal { fatalError() }
+    public static func +=(lhs: inout Self, rhs: Self) { fatalError() }
+    public static prefix func -(operand: Self) -> Self { fatalError() }
+    public static func -(lhs: Decimal, rhs: Decimal) -> Decimal { fatalError() }
+    public static func -=(lhs: inout Self, rhs: Self) { fatalError() }
+    public static prefix func ...(minimum: Self) -> PartialRangeFrom<Self> { fatalError() }
+    public static func ...(minimum: Self, maximum: Self) -> ClosedRange<Self> { fatalError() }
+    public static prefix func ..<(maximum: Self) -> PartialRangeUpTo<Self> { fatalError() }
+    public static func ..<(minimum: Self, maximum: Self) -> Range<Self> { fatalError() }
+    public static func /(lhs: Decimal, rhs: Decimal) -> Decimal { fatalError() }
+    public static func /=(lhs: inout Decimal, rhs: Decimal) { fatalError() }
+    public static func <(x: Self, y: Self) -> Bool { fatalError() }
+    public static func <=(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func ==(x: Self, y: Self) -> Bool { fatalError() }
+    public static func >(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >=(lhs: Self, rhs: Self) -> Bool { fatalError() }
     public mutating func add(_ other: Decimal) { fatalError() }
     public func advanced(by n: Decimal) -> Decimal { fatalError() }
     public func distance(to other: Decimal) -> Decimal { fatalError() }
     public mutating func divide(by other: Decimal) { fatalError() }
     public var exponent: Int { get { fatalError() } }
     public var floatingPointClass: FloatingPointClassification { get { fatalError() } }
+    public func formatted() -> String { fatalError() }
     public static var greatestFiniteMagnitude: Decimal { fatalError() }
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var isCanonical: Bool { get { fatalError() } }
     public var isFinite: Bool { get { fatalError() } }
     public var isInfinite: Bool { get { fatalError() } }
@@ -16776,6 +16798,8 @@ public var NS_UnknownByteOrder: Int { fatalError() }
 // UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
+// Decimal (Clang-imported NSDecimal) conformance.
+extension Decimal: Comparable, Hashable {}
 // AsyncSequence conformances for the Async* sequence types and AsyncBytes.
 extension AsyncCharacterSequence.AsyncIterator: AsyncIteratorProtocol {}
 extension AsyncLineSequence.AsyncIterator: AsyncIteratorProtocol {}
