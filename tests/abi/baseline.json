@@ -173853,6 +173853,24 @@
     "connection"
    ]
   },
+  "s:10Foundation10NSXPCCoderC15decodeXPCObject6ofType6forKeys13OpaquePointerVSgAH_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeXPCObject(ofType type: xpc_type_t, forKey key: String) -> xpc_object_t?",
+   "title": [
+    "NSXPCCoder",
+    "decodeXPCObject(ofType:forKey:)"
+   ]
+  },
+  "s:10Foundation10NSXPCCoderC15encodeXPCObject_6forKeyys13OpaquePointerV_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encodeXPCObject(_ xpcObject: xpc_object_t, forKey key: String)",
+   "title": [
+    "NSXPCCoder",
+    "encodeXPCObject(_:forKey:)"
+   ]
+  },
   "s:10Foundation10NSXPCCoderC8userInfoAA16NSObjectProtocol_pSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -192413,6 +192431,14 @@
    "sig": "func imp_getBlock(_ imp: IMP?) -> UnsafeRawPointer?",
    "title": [
     "imp_getBlock(_:)"
+   ]
+  },
+  "s:10Foundation12xpc_object_ta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias xpc_object_t = OpaquePointer",
+   "title": [
+    "xpc_object_t"
    ]
   },
   "s:10Foundation13CustomNSErrorP": {
@@ -231090,6 +231116,15 @@
     "tryReduce(_:_:)"
    ]
   },
+  "s:10Foundation18NotificationCenterC9publisher3for6objectAC9PublisherVAA14NSNotificationC4NameV_yXlSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func publisher(for name: Notification.Name, object: AnyObject? = nil) -> NotificationCenter.Publisher",
+   "title": [
+    "NotificationCenter",
+    "publisher(for:object:)"
+   ]
+  },
   "s:10Foundation18PresentationIntentV": {
    "access": "public",
    "kind": "swift.struct",
@@ -234924,6 +234959,15 @@
    "title": [
     "PropertyListDecoder",
     "decode(_:from:configuration:)"
+   ]
+  },
+  "s:10Foundation19PropertyListDecoderC6decode_4from6format13configurationxxm_AA4DataVAA0bC13SerializationC0bC6FormatOzAA34AttributeScopeCodableConfigurationVtKAA013DecodableWithO0RzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decode<T>(_ type: T.Type, from data: Data, format: inout PropertyListDecoder.PropertyListFormat, configuration: AttributeScopeCodableConfiguration) throws -> T where T : DecodableWithConfiguration",
+   "title": [
+    "PropertyListDecoder",
+    "decode(_:from:format:configuration:)"
    ]
   },
   "s:10Foundation19PropertyListDecoderC6decode_4from6formatxxm_AA4DataVAA0bC13SerializationC0bC6FormatOztKSeRzlF": {
@@ -253905,6 +253949,15 @@
    "sig": "struct ScopedAttributeContainer<S> where S : AttributeScope",
    "title": [
     "ScopedAttributeContainer"
+   ]
+  },
+  "s:10Foundation24ScopedAttributeContainerV13dynamicMember5ValueQyd__Sgs7KeyPathCyxqd__G_tcAA016AttributedStringH0Rd__s8SendableAFRQluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(dynamicMember keyPath: KeyPath<S, T>) -> T.Value? where T : AttributedStringKey, T.Value : Sendable { get }",
+   "title": [
+    "ScopedAttributeContainer",
+    "subscript(dynamicMember:)"
    ]
   },
   "s:10Foundation24URLSessionStreamDelegateP": {

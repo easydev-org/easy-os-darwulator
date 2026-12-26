@@ -221363,6 +221363,61 @@
             "isFromExtension": true,
             "throwing": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "decode",
+            "printedName": "decode(_:from:format:configuration:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PropertyListFormat",
+                "printedName": "Foundation.PropertyListSerialization.PropertyListFormat",
+                "paramValueOwnership": "InOut",
+                "usr": "s:10Foundation25PropertyListSerializationC0bC6FormatO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributeScopeCodableConfiguration",
+                "printedName": "Foundation.AttributeScopeCodableConfiguration",
+                "usr": "s:10Foundation34AttributeScopeCodableConfigurationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19PropertyListDecoderC6decode_4from6format13configurationxxm_AA4DataVAA0bC13SerializationC0bC6FormatOzAA34AttributeScopeCodableConfigurationVtKAA013DecodableWithO0RzlF",
+            "mangledName": "$s10Foundation19PropertyListDecoderC6decode_4from6format13configurationxxm_AA4DataVAA0bC13SerializationC0bC6FormatOzAA34AttributeScopeCodableConfigurationVtKAA013DecodableWithO0RzlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.DecodableWithConfiguration>",
+            "sugared_genericSig": "<T where T : Foundation.DecodableWithConfiguration>",
+            "declAttributes": [
+              "Final"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -530730,6 +530785,75 @@
                 "accessorKind": "_modify"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "decodeXPCObject",
+            "printedName": "decodeXPCObject(ofType:forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation10NSXPCCoderC15decodeXPCObject6ofType6forKeys13OpaquePointerVSgAH_SStF",
+            "mangledName": "$s10Foundation10NSXPCCoderC15decodeXPCObject6ofType6forKeys13OpaquePointerVSgAH_SStF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "encodeXPCObject",
+            "printedName": "encodeXPCObject(_:forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation10NSXPCCoderC15encodeXPCObject_6forKeyys13OpaquePointerV_SStF",
+            "mangledName": "$s10Foundation10NSXPCCoderC15encodeXPCObject_6forKeyys13OpaquePointerV_SStF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -543594,6 +543718,45 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "publisher",
+            "printedName": "publisher(for:object:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Publisher",
+                "printedName": "Foundation.NotificationCenter.Publisher",
+                "usr": "s:10Foundation18NotificationCenterC9PublisherV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Name",
+                "printedName": "Foundation.NSNotification.Name",
+                "usr": "s:10Foundation14NSNotificationC4NameV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "AnyObject?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "AnyObject"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18NotificationCenterC9publisher3for6objectAC9PublisherVAA14NSNotificationC4NameV_yXlSgtF",
+            "mangledName": "$s10Foundation18NotificationCenterC9publisher3for6objectAC9PublisherVAA14NSNotificationC4NameV_yXlSgtF",
+            "moduleName": "Foundation",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
@@ -602627,6 +602790,101 @@
         "kind": "TypeDecl",
         "name": "ScopedAttributeContainer",
         "printedName": "ScopedAttributeContainer",
+        "children": [
+          {
+            "kind": "Subscript",
+            "name": "subscript",
+            "printedName": "subscript(dynamicMember:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_1_0.Value?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_1_0.Value"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_1_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_1_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              }
+            ],
+            "declKind": "Subscript",
+            "usr": "s:10Foundation24ScopedAttributeContainerV13dynamicMember5ValueQyd__Sgs7KeyPathCyxqd__G_tcAA016AttributedStringH0Rd__s8SendableAFRQluip",
+            "mangledName": "$s10Foundation24ScopedAttributeContainerV13dynamicMember5ValueQyd__Sgs7KeyPathCyxqd__G_tcAA016AttributedStringH0Rd__s8SendableAFRQluip",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.AttributeScope, τ_1_0 : Foundation.AttributedStringKey, τ_1_0.Value : Swift.Sendable>",
+            "sugared_genericSig": "<S, T where S : Foundation.AttributeScope, T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_1_0.Value?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_1_0.Value"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "KeyPath",
+                    "printedName": "Swift.KeyPath<τ_0_0, τ_1_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ],
+                    "usr": "s:s7KeyPathC"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation24ScopedAttributeContainerV13dynamicMember5ValueQyd__Sgs7KeyPathCyxqd__G_tcAA016AttributedStringH0Rd__s8SendableAFRQluig",
+                "mangledName": "$s10Foundation24ScopedAttributeContainerV13dynamicMember5ValueQyd__Sgs7KeyPathCyxqd__G_tcAA016AttributedStringH0Rd__s8SendableAFRQluig",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.AttributeScope, τ_1_0 : Foundation.AttributedStringKey, τ_1_0.Value : Swift.Sendable>",
+                "sugared_genericSig": "<S, T where S : Foundation.AttributeScope, T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
         "declKind": "Struct",
         "usr": "s:10Foundation24ScopedAttributeContainerV",
         "mangledName": "$s10Foundation24ScopedAttributeContainerV",
@@ -742221,49 +742479,49 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1149709,
+      "offset": 1149755,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1154249,
+      "offset": 1154295,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1154320,
+      "offset": 1154366,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1154395,
+      "offset": 1154441,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1154466,
+      "offset": 1154512,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1154537,
+      "offset": 1154583,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1154608,
+      "offset": 1154654,
       "length": 4,
       "value": "true"
     },

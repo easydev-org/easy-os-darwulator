@@ -18757,6 +18757,7 @@ public typealias SecTrust = OpaquePointer
 public typealias CFStringEncoding = UInt32
 public typealias SSLProtocol = Int32
 public typealias xpc_type_t = OpaquePointer
+public typealias xpc_object_t = OpaquePointer
 public typealias tls_protocol_version_t = Int32
 public typealias SecIdentity = OpaquePointer
 public typealias SecCertificate = OpaquePointer
@@ -19048,4 +19049,20 @@ public extension NSURLQueryItem {
 public extension NSTextCheckingResult {
     func range(withName name: String) -> NSRange { fatalError() }
     var replacementString: String? { fatalError() }
+}
+
+public extension NotificationCenter {
+    func publisher(for name: Notification.Name, object: AnyObject? = nil) -> NotificationCenter.Publisher { fatalError() }
+}
+public extension ScopedAttributeContainer {
+    subscript<T>(dynamicMember keyPath: KeyPath<S, T>) -> T.Value? where T : AttributedStringKey, T.Value : Sendable { fatalError() }
+}
+
+public extension PropertyListDecoder {
+    func decode<T>(_ type: T.Type, from data: Data, format: inout PropertyListDecoder.PropertyListFormat, configuration: AttributeScopeCodableConfiguration) throws -> T where T : DecodableWithConfiguration { fatalError() }
+}
+
+public extension NSXPCCoder {
+    func decodeXPCObject(ofType type: xpc_type_t, forKey key: String) -> xpc_object_t? { fatalError() }
+    func encodeXPCObject(_ xpcObject: xpc_object_t, forKey key: String) { fatalError() }
 }

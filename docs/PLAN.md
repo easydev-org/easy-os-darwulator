@@ -4421,3 +4421,11 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.9%（15,852/16,367，apple-only 515，ours-only 2,154，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,607 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9m — NSXPCCoder xpc_object_t shim + decodeXPCObject/encodeXPCObject（Foundation 96.9%）
+
+- `FoundationSurfaceP28.swift`：新增 `public typealias xpc_object_t = OpaquePointer` shim；为 `NSXPCCoder`
+  补回 `decodeXPCObject(ofType:forKey:)` 与 `encodeXPCObject(_:forKey:)`（+2 符号）。
+- Conformance：**Foundation 96.9%（15,857/16,367，apple-only 510，ours-only 2,155，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,613 符号；缺失顶层类型 2；全部门禁 PASS。
