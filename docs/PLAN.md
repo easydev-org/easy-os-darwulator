@@ -4454,3 +4454,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.0%（15,880/16,367，apple-only 487，ours-only 2,155，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,636 符号；全部门禁 PASS。
+
+## P27.9p — NS* coder 初始化器 / NSAppleEventDescriptor.list / CollectionRangeSubscript + RangeExpressionContains（Foundation 97.1%）
+
+- `FoundationSurfaceP28.swift`：补回 `NSAttributedString.init(coder:)`、`NSAppleEventDescriptor.init(coder:)`/
+  `list()`、`NSDate.init(coder:)`、`NSError.init(coder:)`、`NSSortDescriptor.init(coder:)`/
+  `init(keyPath:ascending:)`；`PredicateExpressions.CollectionRangeSubscript` 补回 `Output`/`range`/
+  `init(wrapped:range:)`/`evaluate(_:)`；`PredicateExpressions.RangeExpressionContains` 补回
+  `Output`/`evaluate(_:)`（共 +13 符号）。
+- `conformance.py`：`PredicateExpressions.CollectionRangeSubscript.range` 的 `Range<...>` 泛参归一为 `Range`。
+- 说明：`NSAttributedString.string`/`length`、`NSAppleEventDescriptor.numberOfItems` 与现有 `@objc func`
+  冲突，需类体重构。
+- Conformance：**Foundation 97.1%（15,893/16,367，apple-only 474，ours-only 2,155，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,649 符号；缺失顶层类型 0；全部门禁 PASS。

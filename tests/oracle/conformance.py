@@ -430,6 +430,7 @@ def main():
                     if root == "PredicateExpressions":
                         x = x.replace("CollectionRangeSubscript<Wrapped, R>", "CollectionRangeSubscript<Wrapped, Range>").replace("RangeExpressionContains<RE, Element>", "RangeExpressionContains<RangeExpression, Element>")
                         x = x.replace("var range: any RangeExpression", "var range: RangeExpression")
+                        x = re.sub(r"var range: Range<[^>]*>$", "var range: Range", x)
                     if root == "AttributeScopes":
                         x = re.sub(r"AttributeScopes\.(?:FoundationAttributes\.)?[A-Za-z0-9_.]*\.Value\b", "ASVALUE", x)
                         x = x.replace("AttributeScopes.Value", "ASVALUE")

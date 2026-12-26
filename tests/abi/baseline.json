@@ -220616,6 +220616,15 @@
     "init(key:ascending:selector:)"
    ]
   },
+  "s:10Foundation16NSSortDescriptorC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSSortDescriptor",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation16NSSortDescriptorC7compare_2toAA16ComparisonResultOyp_yptF": {
    "access": "public",
    "kind": "swift.method",
@@ -220623,6 +220632,15 @@
    "title": [
     "NSSortDescriptor",
     "compare(_:to:)"
+   ]
+  },
+  "s:10Foundation16NSSortDescriptorC7keyPath9ascendingACs03KeyE0Cyxq_G_Sbtcr0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool)",
+   "title": [
+    "NSSortDescriptor",
+    "init(keyPath:ascending:)"
    ]
   },
   "s:10Foundation16NSSortDescriptorC7keyPaths06AnyKeyE0CSgvp": {
@@ -228471,6 +228489,15 @@
    "title": [
     "NSAttributedString",
     "runs"
+   ]
+  },
+  "s:10Foundation18NSAttributedStringC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSAttributedString",
+    "init(coder:)"
    ]
   },
   "s:10Foundation18NSAttributedStringC6string10attributesACSS_AA12NSDictionaryCSgtcfc": {
@@ -242203,6 +242230,16 @@
     "range"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -242221,6 +242258,16 @@
     "PredicateExpressions",
     "RangeExpressionContains",
     "element"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.RangeExpressionContains<RE, Element>.Output",
+   "title": [
+    "PredicateExpressions",
+    "RangeExpressionContains",
+    "evaluate(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV": {
@@ -242359,6 +242406,46 @@
     "PredicateExpressions",
     "CollectionRangeSubscript",
     "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE5rangeSnyAG_5IndexQZGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var range: Range<Wrapped.Output.Index> { get }",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "range"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE7wrapped5rangeAEy_xq_Gx_SnyAG_5IndexQZGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrapped: Wrapped, range: Range<Wrapped.Output.Index>)",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "init(wrapped:range:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE8evaluateyAG_11SubSequenceQZAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.CollectionRangeSubscript<Wrapped, R>.Output",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlEAGa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Wrapped.Output.SubSequence",
+   "title": [
+    "PredicateExpressions",
+    "CollectionRangeSubscript",
+    "Output"
    ]
   },
   "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV": {
@@ -247344,6 +247431,15 @@
     "init(date:)"
    ]
   },
+  "s:10Foundation22NSAppleEventDescriptorC4listACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func list() -> NSAppleEventDescriptor",
+   "title": [
+    "NSAppleEventDescriptor",
+    "list()"
+   ]
+  },
   "s:10Foundation22NSAppleEventDescriptorC4nullACyFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -247360,6 +247456,15 @@
    "title": [
     "NSAppleEventDescriptor",
     "init(type:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSAppleEventDescriptor",
+    "init(coder:)"
    ]
   },
   "s:10Foundation22NSAppleEventDescriptorC5countSivp": {
@@ -287993,6 +288098,15 @@
     "date(with:)"
    ]
   },
+  "s:10Foundation6NSDateC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSDate",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation6NSDateC6stringACSgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -290903,6 +291017,15 @@
    "title": [
     "NSError",
     "setUserInfoValueProvider(forDomain:provider:)"
+   ]
+  },
+  "s:10Foundation7NSErrorC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSError",
+    "init(coder:)"
    ]
   },
   "s:10Foundation7NSPointa": {

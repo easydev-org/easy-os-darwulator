@@ -40312,6 +40312,42 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSDate?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDate",
+                    "printedName": "Foundation.NSDate",
+                    "usr": "c:@M@Foundation@objc(cs)NSDate"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation6NSDateC5coderACSgAA7NSCoderC_tcfc",
+            "mangledName": "$s10Foundation6NSDateC5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           }
         ],
         "declKind": "Class",
@@ -43717,6 +43753,42 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSError?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSError",
+                    "printedName": "Foundation.NSError",
+                    "usr": "c:@M@Foundation@objc(cs)NSError"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation7NSErrorC5coderACSgAA7NSCoderC_tcfc",
+            "mangledName": "$s10Foundation7NSErrorC5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           }
         ],
         "declKind": "Class",
@@ -188113,6 +188185,42 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSAttributedString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSAttributedString",
+                    "printedName": "Foundation.NSAttributedString",
+                    "usr": "c:@M@Foundation@objc(cs)NSAttributedString"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation18NSAttributedStringC5coderACSgAA7NSCoderC_tcfc",
+            "mangledName": "$s10Foundation18NSAttributedStringC5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           }
         ],
         "declKind": "Class",
@@ -215637,6 +215745,90 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSSortDescriptor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSSortDescriptor",
+                    "printedName": "Foundation.NSSortDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSSortDescriptor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation16NSSortDescriptorC5coderACSgAA7NSCoderC_tcfc",
+            "mangledName": "$s10Foundation16NSSortDescriptorC5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(keyPath:ascending:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSSortDescriptor",
+                "printedName": "Foundation.NSSortDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSSortDescriptor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation16NSSortDescriptorC7keyPath9ascendingACs03KeyE0Cyxq_G_Sbtcr0_lufc",
+            "mangledName": "$s10Foundation16NSSortDescriptorC7keyPath9ascendingACs03KeyE0Cyxq_G_Sbtcr0_lufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<Root, Value>",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           }
         ],
         "declKind": "Class",
@@ -306904,6 +307096,65 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSAppleEventDescriptor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSAppleEventDescriptor",
+                    "printedName": "Foundation.NSAppleEventDescriptor",
+                    "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC5coderACSgAA7NSCoderC_tcfc",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "list",
+            "printedName": "list()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSAppleEventDescriptor",
+                "printedName": "Foundation.NSAppleEventDescriptor",
+                "usr": "c:@M@Foundation@objc(cs)NSAppleEventDescriptor"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation22NSAppleEventDescriptorC4listACyFZ",
+            "mangledName": "$s10Foundation22NSAppleEventDescriptorC4listACyFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "Final"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -574095,6 +574346,139 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(wrapped:range:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionRangeSubscript",
+                    "printedName": "Foundation.PredicateExpressions.CollectionRangeSubscript<τ_0_0, τ_0_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<τ_0_0.Output.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Output.Index"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE7wrapped5rangeAEy_xq_Gx_SnyAG_5IndexQZGtcfc",
+                "mangledName": "$s10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE7wrapped5rangeAEy_xq_Gx_SnyAG_5IndexQZGtcfc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_0.Output : Swift.Collection>",
+                "sugared_genericSig": "<Wrapped, R where Wrapped : Foundation.PredicateExpression, Wrapped.Output : Swift.Collection>",
+                "isFromExtension": true,
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Var",
+                "name": "range",
+                "printedName": "range",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<τ_0_0.Output.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Output.Index"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE5rangeSnyAG_5IndexQZGvp",
+                "mangledName": "$s10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE5rangeSnyAG_5IndexQZGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Range",
+                        "printedName": "Swift.Range<τ_0_0.Output.Index>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "DependentMember",
+                            "printedName": "τ_0_0.Output.Index"
+                          }
+                        ],
+                        "usr": "s:Sn"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE5rangeSnyAG_5IndexQZGvg",
+                    "mangledName": "$s10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE5rangeSnyAG_5IndexQZGvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_0.Output : Swift.Collection>",
+                    "sugared_genericSig": "<Wrapped, R where Wrapped : Foundation.PredicateExpression, Wrapped.Output : Swift.Collection>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "evaluate",
+                "printedName": "evaluate(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Output.SubSequence"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PredicateBindings",
+                    "printedName": "Foundation.PredicateBindings",
+                    "usr": "s:10Foundation17PredicateBindingsV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE8evaluateyAG_11SubSequenceQZAA0B8BindingsVKF",
+                "mangledName": "$s10Foundation20PredicateExpressionsO24CollectionRangeSubscriptVA2A0B10ExpressionRzSl6OutputRpzrlE8evaluateyAG_11SubSequenceQZAA0B8BindingsVKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_0.Output : Swift.Collection>",
+                "sugared_genericSig": "<Wrapped, R where Wrapped : Foundation.PredicateExpression, Wrapped.Output : Swift.Collection>",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -582550,6 +582934,34 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "evaluate",
+                "printedName": "evaluate(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PredicateBindings",
+                    "printedName": "Foundation.PredicateBindings",
+                    "usr": "s:10Foundation17PredicateBindingsV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV8evaluateySbAA0B8BindingsVKF",
+                "mangledName": "$s10Foundation20PredicateExpressionsO23RangeExpressionContainsV8evaluateySbAA0B8BindingsVKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1>",
+                "sugared_genericSig": "<RE, Element>",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",

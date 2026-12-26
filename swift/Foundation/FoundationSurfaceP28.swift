@@ -19098,3 +19098,31 @@ public extension DataProtocol {
 public protocol MutableDataProtocol : DataProtocol, MutableCollection, RangeReplaceableCollection {
     mutating func resetBytes<R>(in range: R) where R : RangeExpression, Self.Index == R.Bound
 }
+
+public extension NSAttributedString {
+    convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension NSAppleEventDescriptor {
+    convenience init?(coder: NSCoder) { fatalError() }
+    class func list() -> NSAppleEventDescriptor { fatalError() }
+}
+public extension NSDate {
+    convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension NSError {
+    convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension NSSortDescriptor {
+    convenience init?(coder: NSCoder) { fatalError() }
+    convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool) { fatalError() }
+}
+public extension PredicateExpressions.CollectionRangeSubscript where Wrapped : PredicateExpression, Wrapped.Output : Collection {
+    typealias Output = Wrapped.Output.SubSequence
+    init(wrapped: Wrapped, range: Range<Wrapped.Output.Index>) { fatalError() }
+    var range: Range<Wrapped.Output.Index> { fatalError() }
+    func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
+}
+public extension PredicateExpressions.RangeExpressionContains {
+    typealias Output = Bool
+    func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
+}
