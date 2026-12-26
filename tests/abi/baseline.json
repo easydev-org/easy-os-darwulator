@@ -236847,7 +236847,7 @@
   "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct CollectionContainsCollection<Base, Other>",
+   "sig": "struct CollectionContainsCollection<Base, Other> where Base : PredicateExpression, Other : PredicateExpression, Base.Output : Collection, Other.Output : Collection, Base.Output.Element : Equatable, Base.Output.Element == Other.Output.Element",
    "title": [
     "PredicateExpressions",
     "CollectionContainsCollection"
@@ -236881,6 +236881,26 @@
     "PredicateExpressions",
     "CollectionContainsCollection",
     "other"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO018CollectionContainsD0V8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "CollectionContainsCollection",
+    "evaluate(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO0B5RegexV": {
@@ -236951,6 +236971,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO0B8EvaluateV9predicatexvp": {
    "access": "public",
    "kind": "swift.property",
@@ -236964,7 +236994,7 @@
   "s:10Foundation20PredicateExpressionsO10ArithmeticV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Arithmetic<LHS, RHS>",
+   "sig": "struct Arithmetic<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Numeric, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "Arithmetic"
@@ -237010,10 +237040,30 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = LHS.Output",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ArithmeticV8evaluatey6OutputQzAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.Arithmetic<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "Arithmetic",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10ComparisonV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Comparison<LHS, RHS>",
+   "sig": "struct Comparison<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Comparable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "Comparison"
@@ -237059,6 +237109,26 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10ComparisonV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "Comparison",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10NilLiteralV": {
    "access": "public",
    "kind": "swift.struct",
@@ -237078,10 +237148,30 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10NilLiteralV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Optional<Wrapped>",
+   "title": [
+    "PredicateExpressions",
+    "NilLiteral",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10NilLiteralV8evaluateyxSgAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.NilLiteral<Wrapped>.Output",
+   "title": [
+    "PredicateExpressions",
+    "NilLiteral",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10UnaryMinusV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct UnaryMinus<Wrapped>",
+   "sig": "struct UnaryMinus<Wrapped> where Wrapped : PredicateExpression, Wrapped.Output : SignedNumeric",
    "title": [
     "PredicateExpressions",
     "UnaryMinus"
@@ -237097,6 +237187,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Wrapped.Output",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO10UnaryMinusV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237105,6 +237205,16 @@
     "PredicateExpressions",
     "UnaryMinus",
     "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO10UnaryMinusV8evaluatey6OutputQzAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.UnaryMinus<Wrapped>.Output",
+   "title": [
+    "PredicateExpressions",
+    "UnaryMinus",
+    "evaluate(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO10VariableIDV": {
@@ -237149,7 +237259,7 @@
   "s:10Foundation20PredicateExpressionsO11ClosedRangeV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct ClosedRange<LHS, RHS>",
+   "sig": "struct ClosedRange<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Comparable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "ClosedRange"
@@ -237185,10 +237295,30 @@
     "upper"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = ClosedRange<LHS.Output>",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ClosedRangeV8evaluateySNy6OutputQzGAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> ClosedRange<LHS.Output>",
+   "title": [
+    "PredicateExpressions",
+    "ClosedRange",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ConditionalV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Conditional<Test, If, Else>",
+   "sig": "struct Conditional<Test, If, Else> where Test : PredicateExpression, If : PredicateExpression, Else : PredicateExpression, Test.Output == Bool, If.Output == Else.Output",
    "title": [
     "PredicateExpressions",
     "Conditional"
@@ -237234,10 +237364,30 @@
     "test"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = If.Output",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConditionalV8evaluatey6OutputQy_AA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> If.Output",
+   "title": [
+    "PredicateExpressions",
+    "Conditional",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ConjunctionV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Conjunction<LHS, RHS>",
+   "sig": "struct Conjunction<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == Bool, RHS.Output == Bool",
    "title": [
     "PredicateExpressions",
     "Conjunction"
@@ -237273,10 +237423,30 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11ConjunctionV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "Conjunction",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11DisjunctionV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Disjunction<LHS, RHS>",
+   "sig": "struct Disjunction<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == Bool, RHS.Output == Bool",
    "title": [
     "PredicateExpressions",
     "Disjunction"
@@ -237312,10 +237482,30 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11DisjunctionV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "Disjunction",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11IntDivisionV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct IntDivision<LHS, RHS>",
+   "sig": "struct IntDivision<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : BinaryInteger, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "IntDivision"
@@ -237351,10 +237541,30 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = LHS.Output",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11IntDivisionV8evaluatey6OutputQzAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.IntDivision<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "IntDivision",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11NilCoalesceV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct NilCoalesce<LHS, RHS>",
+   "sig": "struct NilCoalesce<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == RHS.Output?",
    "title": [
     "PredicateExpressions",
     "NilCoalesce"
@@ -237390,19 +237600,39 @@
     "init(from:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO11build_Equal3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = RHS.Output",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11NilCoalesceV8evaluatey6OutputQy_AA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.NilCoalesce<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "NilCoalesce",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11build_Equal3lhs3rhsAC0E0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_SQ6OutputRpzAKQy_ALRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Equal<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Equal<LHS, RHS>",
+   "sig": "static func build_Equal<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Equal<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Equatable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_Equal(lhs:rhs:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO11build_Range5lower5upperAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO11build_Range5lower5upperAC0E0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_SL6OutputRpzAKQy_ALRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Range<LHS, RHS>(lower: LHS, upper: RHS) -> PredicateExpressions.Range<LHS, RHS>",
+   "sig": "static func build_Range<LHS, RHS>(lower: LHS, upper: RHS) -> PredicateExpressions.Range<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Comparable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_Range(lower:upper:)"
@@ -237411,7 +237641,7 @@
   "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct ForcedUnwrap<Inner, Wrapped>",
+   "sig": "struct ForcedUnwrap<Inner, Wrapped> where Inner : PredicateExpression, Inner.Output == Wrapped?",
    "title": [
     "PredicateExpressions",
     "ForcedUnwrap"
@@ -237437,10 +237667,30 @@
     "inner"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Wrapped",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV8evaluateyq_AA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Wrapped",
+   "title": [
+    "PredicateExpressions",
+    "ForcedUnwrap",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO12IntRemainderV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct IntRemainder<LHS, RHS>",
+   "sig": "struct IntRemainder<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : BinaryInteger, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "IntRemainder"
@@ -237476,10 +237726,30 @@
     "init(from:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO12build_starts_4withAC18SequenceStartsWithVy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = LHS.Output",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12IntRemainderV8evaluatey6OutputQzAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.IntRemainder<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "IntRemainder",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO12build_starts_4withAC18SequenceStartsWithVy_xq_Gx_q_tAA0B10ExpressionRzAaIR_ST6OutputRpzSTAJRp_SQAJ_7ElementRPzAJ_AMQY_ANRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_starts<Base, Prefix>(_ base: Base, with prefix: Prefix) -> PredicateExpressions.SequenceStartsWith<Base, Prefix>",
+   "sig": "static func build_starts<Base, Prefix>(_ base: Base, with prefix: Prefix) -> PredicateExpressions.SequenceStartsWith<Base, Prefix> where Base : PredicateExpression, Prefix : PredicateExpression, Base.Output : Sequence, Prefix.Output : Sequence, Base.Output.Element : Equatable, Base.Output.Element == Prefix.Output.Element",
    "title": [
     "PredicateExpressions",
     "build_starts(_:with:)"
@@ -237488,7 +237758,7 @@
   "s:10Foundation20PredicateExpressionsO13FloatDivisionV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct FloatDivision<LHS, RHS>",
+   "sig": "struct FloatDivision<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : FloatingPoint, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "FloatDivision"
@@ -237524,46 +237794,66 @@
     "init(from:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO13build_flatMapyAC012OptionalFlatF0Vy_xq0_q_q1_Gx_q_AC8VariableVy_q0_GXEtr2_lFZ": {
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = LHS.Output",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13FloatDivisionV8evaluatey6OutputQzAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.FloatDivision<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "FloatDivision",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13build_flatMapyAC012OptionalFlatF0Vy_xq0_q_q1_Gx_q_AC8VariableVy_q0_GXEtAA0B10ExpressionRzAaKR_q0_Sg6OutputRtzr2_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_flatMap<LHS, RHS, Wrapped, Result>(_ wrapped: LHS, _ builder: (PredicateExpressions.Variable<Wrapped>) -> RHS) -> PredicateExpressions.OptionalFlatMap<LHS, Wrapped, RHS, Result>",
+   "sig": "static func build_flatMap<LHS, RHS, Wrapped, Result>(_ wrapped: LHS, _ builder: (PredicateExpressions.Variable<Wrapped>) -> RHS) -> PredicateExpressions.OptionalFlatMap<LHS, Wrapped, RHS, Result> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == Wrapped?",
    "title": [
     "PredicateExpressions",
     "build_flatMap(_:_:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO14build_Division3lhs3rhsAC05FloatE0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO14build_Division3lhs3rhsAC05FloatE0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_SF6OutputRpzAKQy_ALRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Division<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.FloatDivision<LHS, RHS>",
+   "sig": "static func build_Division<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.FloatDivision<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : FloatingPoint, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_Division(lhs:rhs:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO14build_NegationyAC0E0Vy_xGxlFZ": {
+  "s:10Foundation20PredicateExpressionsO14build_NegationyAC0E0Vy_xGxAA0B10ExpressionRzSb6OutputRtzlFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Negation<T>(_ wrapped: T) -> PredicateExpressions.Negation<T>",
+   "sig": "static func build_Negation<T>(_ wrapped: T) -> PredicateExpressions.Negation<T> where T : PredicateExpression, T.Output == Bool",
    "title": [
     "PredicateExpressions",
     "build_Negation(_:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO14build_NotEqual3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO14build_NotEqual3lhs3rhsAC0eF0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_SQ6OutputRpzAKQy_ALRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_NotEqual<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.NotEqual<LHS, RHS>",
+   "sig": "static func build_NotEqual<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.NotEqual<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Equatable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_NotEqual(lhs:rhs:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO14build_containsyAC16SequenceContainsVy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO14build_containsyAC16SequenceContainsVy_xq_Gx_q_tAA0B10ExpressionRzAaHR_ST6OutputRpzSQAIRp_AI_7ElementQZAKRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_contains<LHS, RHS>(_ lhs: LHS, _ rhs: RHS) -> PredicateExpressions.SequenceContains<LHS, RHS>",
+   "sig": "static func build_contains<LHS, RHS>(_ lhs: LHS, _ rhs: RHS) -> PredicateExpressions.SequenceContains<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output : Equatable, RHS.Output == LHS.Output.Element",
    "title": [
     "PredicateExpressions",
     "build_contains(_:_:)"
@@ -237572,7 +237862,7 @@
   "s:10Foundation20PredicateExpressionsO15ConditionalCastV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct ConditionalCast<Input, Desired>",
+   "sig": "struct ConditionalCast<Input, Desired> where Input : PredicateExpression",
    "title": [
     "PredicateExpressions",
     "ConditionalCast"
@@ -237598,10 +237888,30 @@
     "input"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Optional<Desired>",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15ConditionalCastV8evaluateyq_SgAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.ConditionalCast<Input, Desired>.Output",
+   "title": [
+    "PredicateExpressions",
+    "ConditionalCast",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct OptionalFlatMap<LHS, Wrapped, RHS, Result>",
+   "sig": "struct OptionalFlatMap<LHS, Wrapped, RHS, Result> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == Wrapped?",
    "title": [
     "PredicateExpressions",
     "OptionalFlatMap"
@@ -237617,6 +237927,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Optional<Result>",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237625,6 +237945,16 @@
     "PredicateExpressions",
     "OptionalFlatMap",
     "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV8evaluateyq1_SgAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.OptionalFlatMap<LHS, Wrapped, RHS, Result>.Output",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "evaluate(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV8variableAC8VariableVy_q_Gvp": {
@@ -237650,7 +237980,7 @@
   "s:10Foundation20PredicateExpressionsO15SequenceMaximumV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct SequenceMaximum<Elements>",
+   "sig": "struct SequenceMaximum<Elements> where Elements : PredicateExpression, Elements.Output : Sequence, Elements.Output.Element : Comparable",
    "title": [
     "PredicateExpressions",
     "SequenceMaximum"
@@ -237666,6 +237996,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Optional<Elements.Output.Element>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15SequenceMaximumV8elementsxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237676,10 +238016,20 @@
     "elements"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15SequenceMaximumV8evaluatey6Output_7ElementQZSgAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceMaximum<Elements>.Output",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMaximum",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15SequenceMinimumV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct SequenceMinimum<Elements>",
+   "sig": "struct SequenceMinimum<Elements> where Elements : PredicateExpression, Elements.Output : Sequence, Elements.Output.Element : Comparable",
    "title": [
     "PredicateExpressions",
     "SequenceMinimum"
@@ -237695,6 +238045,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Optional<Elements.Output.Element>",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15SequenceMinimumV8elementsxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -237705,19 +238065,29 @@
     "elements"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO15build_Remainder3lhs3rhsAC03IntE0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO15SequenceMinimumV8evaluatey6Output_7ElementQZSgAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceMinimum<Elements>.Output",
+   "title": [
+    "PredicateExpressions",
+    "SequenceMinimum",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15build_Remainder3lhs3rhsAC03IntE0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_Sz6OutputRpzAKQy_ALRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Remainder<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.IntRemainder<LHS, RHS>",
+   "sig": "static func build_Remainder<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.IntRemainder<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : BinaryInteger, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_Remainder(lhs:rhs:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO15build_subscript__7defaultAC34DictionaryKeyDefaultValueSubscriptVy_xq_q0_Gx_q_q0_tr1_lFZ": {
+  "s:10Foundation20PredicateExpressionsO15build_subscript__7defaultAC34DictionaryKeyDefaultValueSubscriptVy_xq_q0_Gx_q_q0_tAA0B10ExpressionRzAaIR_AaIR0_SDy6OutputQy_AJQy0_GAJRtzSHAKRQr1_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_subscript<Wrapped, Key, Default>(_ wrapped: Wrapped, _ key: Key, default: Default) -> PredicateExpressions.DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default>",
+   "sig": "static func build_subscript<Wrapped, Key, Default>(_ wrapped: Wrapped, _ key: Key, default: Default) -> PredicateExpressions.DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default> where Wrapped : PredicateExpression, Key : PredicateExpression, Default : PredicateExpression, Wrapped.Output == [Key.Output : Default.Output], Key.Output : Hashable",
    "title": [
     "PredicateExpressions",
     "build_subscript(_:_:default:)"
@@ -237735,7 +238105,7 @@
   "s:10Foundation20PredicateExpressionsO16SequenceContainsV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct SequenceContains<LHS, RHS>",
+   "sig": "struct SequenceContains<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output : Equatable, RHS.Output == LHS.Output.Element",
    "title": [
     "PredicateExpressions",
     "SequenceContains"
@@ -237751,6 +238121,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO16SequenceContainsV7elementq_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -237759,6 +238139,16 @@
     "PredicateExpressions",
     "SequenceContains",
     "element"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16SequenceContainsV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContains",
+    "evaluate(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO16SequenceContainsV8sequencexvp": {
@@ -237771,19 +238161,19 @@
     "sequence"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO16build_Arithmetic3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO16build_Arithmetic3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtAA0B10ExpressionRzAaMR_Sj6OutputRpzANQy_AORSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Arithmetic<LHS, RHS>(lhs: LHS, rhs: RHS, op: PredicateExpressions.ArithmeticOperator) -> PredicateExpressions.Arithmetic<LHS, RHS>",
+   "sig": "static func build_Arithmetic<LHS, RHS>(lhs: LHS, rhs: RHS, op: PredicateExpressions.ArithmeticOperator) -> PredicateExpressions.Arithmetic<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Numeric, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_Arithmetic(lhs:rhs:op:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO16build_Comparison3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO16build_Comparison3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtAA0B10ExpressionRzAaMR_SL6OutputRpzANQy_AORSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Comparison<LHS, RHS>(lhs: LHS, rhs: RHS, op: PredicateExpressions.ComparisonOperator) -> PredicateExpressions.Comparison<LHS, RHS>",
+   "sig": "static func build_Comparison<LHS, RHS>(lhs: LHS, rhs: RHS, op: PredicateExpressions.ComparisonOperator) -> PredicateExpressions.Comparison<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Comparable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_Comparison(lhs:rhs:op:)"
@@ -237798,55 +238188,55 @@
     "build_NilLiteral()"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxlFZ": {
+  "s:10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxAA0B10ExpressionRzs13SignedNumeric6OutputRpzlFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_UnaryMinus<T>(_ inner: T) -> PredicateExpressions.UnaryMinus<T>",
+   "sig": "static func build_UnaryMinus<T>(_ inner: T) -> PredicateExpressions.UnaryMinus<T> where T : PredicateExpression, T.Output : SignedNumeric",
    "title": [
     "PredicateExpressions",
     "build_UnaryMinus(_:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO17build_ClosedRange5lower5upperAC0eF0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO17build_ClosedRange5lower5upperAC0eF0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_SL6OutputRpzAKQy_ALRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_ClosedRange<LHS, RHS>(lower: LHS, upper: RHS) -> PredicateExpressions.ClosedRange<LHS, RHS>",
+   "sig": "static func build_ClosedRange<LHS, RHS>(lower: LHS, upper: RHS) -> PredicateExpressions.ClosedRange<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Comparable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "build_ClosedRange(lower:upper:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO17build_ConditionalyAC0E0Vy_xq_q0_Gx_q_q0_tr1_lFZ": {
+  "s:10Foundation20PredicateExpressionsO17build_ConditionalyAC0E0Vy_xq_q0_Gx_q_q0_tAA0B10ExpressionRzAaHR_AaHR0_Sb6OutputRtzAIQy0_AIRt_r1_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Conditional<Test, If, Else>(_ test: Test, _ trueBranch: If, _ falseBranch: Else) -> PredicateExpressions.Conditional<Test, If, Else>",
+   "sig": "static func build_Conditional<Test, If, Else>(_ test: Test, _ trueBranch: If, _ falseBranch: Else) -> PredicateExpressions.Conditional<Test, If, Else> where Test : PredicateExpression, If : PredicateExpression, Else : PredicateExpression, Test.Output == Bool, If.Output == Else.Output",
    "title": [
     "PredicateExpressions",
     "build_Conditional(_:_:_:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO17build_Conjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO17build_Conjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_Sb6OutputRtzSbAKRt_r0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Conjunction<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Conjunction<LHS, RHS>",
+   "sig": "static func build_Conjunction<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Conjunction<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == Bool, RHS.Output == Bool",
    "title": [
     "PredicateExpressions",
     "build_Conjunction(lhs:rhs:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO17build_Disjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO17build_Disjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_Sb6OutputRtzSbAKRt_r0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_Disjunction<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Disjunction<LHS, RHS>",
+   "sig": "static func build_Disjunction<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Disjunction<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == Bool, RHS.Output == Bool",
    "title": [
     "PredicateExpressions",
     "build_Disjunction(lhs:rhs:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO17build_NilCoalesce3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO17build_NilCoalesce3lhs3rhsAC0eF0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_6OutputQy_SgAKRtzr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_NilCoalesce<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.NilCoalesce<LHS, RHS>",
+   "sig": "static func build_NilCoalesce<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.NilCoalesce<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output == RHS.Output?",
    "title": [
     "PredicateExpressions",
     "build_NilCoalesce(lhs:rhs:)"
@@ -237989,10 +238379,20 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV8evaluateyq0_AA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Output",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct SequenceAllSatisfy<LHS, RHS>",
+   "sig": "struct SequenceAllSatisfy<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output == Bool",
    "title": [
     "PredicateExpressions",
     "SequenceAllSatisfy"
@@ -238018,6 +238418,36 @@
     "test"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = LHS.Output.Element",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "Element"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceAllSatisfy<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV8sequencexvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238028,10 +238458,20 @@
     "sequence"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV8variableAC8VariableVy_6Output_7ElementQZGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var variable: PredicateExpressions.Variable<PredicateExpressions.SequenceAllSatisfy<LHS, RHS>.Element> { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceAllSatisfy",
+    "variable"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct SequenceStartsWith<Base, Prefix>",
+   "sig": "struct SequenceStartsWith<Base, Prefix> where Base : PredicateExpression, Prefix : PredicateExpression, Base.Output : Sequence, Prefix.Output : Sequence, Base.Output.Element : Equatable, Base.Output.Element == Prefix.Output.Element",
    "title": [
     "PredicateExpressions",
     "SequenceStartsWith"
@@ -238057,6 +238497,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV6prefixq_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -238067,10 +238517,20 @@
     "prefix"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO18build_ForcedUnwrapyAC0eF0Vy_xq_Gxr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "SequenceStartsWith",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18build_ForcedUnwrapyAC0eF0Vy_xq_GxAA0B10ExpressionRzq_Sg6OutputRtzr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_ForcedUnwrap<Inner, Wrapped>(_ inner: Inner) -> PredicateExpressions.ForcedUnwrap<Inner, Wrapped>",
+   "sig": "static func build_ForcedUnwrap<Inner, Wrapped>(_ inner: Inner) -> PredicateExpressions.ForcedUnwrap<Inner, Wrapped> where Inner : PredicateExpression, Inner.Output == Wrapped?",
    "title": [
     "PredicateExpressions",
     "build_ForcedUnwrap(_:)"
@@ -238079,7 +238539,7 @@
   "s:10Foundation20PredicateExpressionsO19StringContainsRegexV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct StringContainsRegex<Subject, Regex>",
+   "sig": "struct StringContainsRegex<Subject, Regex> where Subject : PredicateExpression, Regex : PredicateExpression, Subject.Output : BidirectionalCollection, Regex.Output : RegexComponent, Subject.Output.SubSequence == Substring",
    "title": [
     "PredicateExpressions",
     "StringContainsRegex"
@@ -238105,10 +238565,30 @@
     "regex"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO19StringContainsRegexV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "StringContainsRegex",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO19StringContainsRegexV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "StringContainsRegex",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct SequenceContainsWhere<LHS, RHS>",
+   "sig": "struct SequenceContainsWhere<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output == Bool",
    "title": [
     "PredicateExpressions",
     "SequenceContainsWhere"
@@ -238134,6 +238614,36 @@
     "test"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = LHS.Output.Element",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "Element"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.SequenceContainsWhere<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV8sequencexvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238144,10 +238654,20 @@
     "sequence"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV8variableAC8VariableVy_6Output_7ElementQZGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var variable: PredicateExpressions.Variable<PredicateExpressions.SequenceContainsWhere<LHS, RHS>.Element> { get }",
+   "title": [
+    "PredicateExpressions",
+    "SequenceContainsWhere",
+    "variable"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct DictionaryKeySubscript<Wrapped, Key, Value>",
+   "sig": "struct DictionaryKeySubscript<Wrapped, Key, Value> where Wrapped : PredicateExpression, Key : PredicateExpression, Wrapped.Output == [Key.Output : Value], Key.Output : Hashable",
    "title": [
     "PredicateExpressions",
     "DictionaryKeySubscript"
@@ -238173,6 +238693,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Optional<Value>",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238186,7 +238716,7 @@
   "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct StringLocalizedCompare<Root, Other>",
+   "sig": "struct StringLocalizedCompare<Root, Other> where Root : PredicateExpression, Other : PredicateExpression, Root.Output : StringProtocol, Other.Output : StringProtocol",
    "title": [
     "PredicateExpressions",
     "StringLocalizedCompare"
@@ -238222,10 +238752,30 @@
     "other"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO22build_localizedCompareyAC015StringLocalizedF0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = ComparisonResult",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV8evaluateyAA16ComparisonResultOAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.StringLocalizedCompare<Root, Other>.Output",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedCompare",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22build_localizedCompareyAC015StringLocalizedF0Vy_xq_Gx_q_tAA0B10ExpressionRzAaHR_Sy6OutputRpzSyAIRp_r0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_localizedCompare<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringLocalizedCompare<Root, Other>",
+   "sig": "static func build_localizedCompare<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringLocalizedCompare<Root, Other> where Root : PredicateExpression, Other : PredicateExpression, Root.Output : StringProtocol, Other.Output : StringProtocol",
    "title": [
     "PredicateExpressions",
     "build_localizedCompare(_:_:)"
@@ -238234,7 +238784,7 @@
   "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct RangeExpressionContains<RangeExpression, Element>",
+   "sig": "struct RangeExpressionContains<RE, Element>",
    "title": [
     "PredicateExpressions",
     "RangeExpressionContains"
@@ -238250,10 +238800,10 @@
     "init(from:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV5rangexvp": {
+  "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV5rangeSX_pvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var range: RangeExpression { get }",
+   "sig": "var range: any RangeExpression { get }",
    "title": [
     "PredicateExpressions",
     "RangeExpressionContains",
@@ -238273,7 +238823,7 @@
   "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct CollectionIndexSubscript<Wrapped, Index>",
+   "sig": "struct CollectionIndexSubscript<Wrapped, Index> where Wrapped : PredicateExpression, Index : PredicateExpression, Wrapped.Output : Collection, Index.Output == Wrapped.Output.Index",
    "title": [
     "PredicateExpressions",
     "CollectionIndexSubscript"
@@ -238299,6 +238849,16 @@
     "index"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Wrapped.Output.Element",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238309,10 +238869,20 @@
     "wrapped"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO24CollectionIndexSubscriptV8evaluatey6Output_7ElementQZAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.CollectionIndexSubscript<Wrapped, Index>.Output",
+   "title": [
+    "PredicateExpressions",
+    "CollectionIndexSubscript",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct CollectionRangeSubscript<Wrapped, Range>",
+   "sig": "struct CollectionRangeSubscript<Wrapped, R>",
    "title": [
     "PredicateExpressions",
     "CollectionRangeSubscript"
@@ -238328,16 +238898,6 @@
     "init(from:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV5rangeq_vp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var range: Range { get }",
-   "title": [
-    "PredicateExpressions",
-    "CollectionRangeSubscript",
-    "range"
-   ]
-  },
   "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238351,7 +238911,7 @@
   "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct StringCaseInsensitiveCompare<Root, Other>",
+   "sig": "struct StringCaseInsensitiveCompare<Root, Other> where Root : PredicateExpression, Other : PredicateExpression, Root.Output : StringProtocol, Other.Output : StringProtocol",
    "title": [
     "PredicateExpressions",
     "StringCaseInsensitiveCompare"
@@ -238387,10 +238947,30 @@
     "other"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO28build_caseInsensitiveCompareyAC010StringCasefG0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = ComparisonResult",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV8evaluateyAA16ComparisonResultOAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.StringCaseInsensitiveCompare<Root, Other>.Output",
+   "title": [
+    "PredicateExpressions",
+    "StringCaseInsensitiveCompare",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO28build_caseInsensitiveCompareyAC010StringCasefG0Vy_xq_Gx_q_tAA0B10ExpressionRzAaHR_Sy6OutputRpzSyAIRp_r0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_caseInsensitiveCompare<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringCaseInsensitiveCompare<Root, Other>",
+   "sig": "static func build_caseInsensitiveCompare<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringCaseInsensitiveCompare<Root, Other> where Root : PredicateExpression, Other : PredicateExpression, Root.Output : StringProtocol, Other.Output : StringProtocol",
    "title": [
     "PredicateExpressions",
     "build_caseInsensitiveCompare(_:_:)"
@@ -238399,7 +238979,7 @@
   "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct StringLocalizedStandardContains<Root, Other>",
+   "sig": "struct StringLocalizedStandardContains<Root, Other> where Root : PredicateExpression, Other : PredicateExpression, Root.Output : StringProtocol, Other.Output : StringProtocol",
    "title": [
     "PredicateExpressions",
     "StringLocalizedStandardContains"
@@ -238435,10 +239015,30 @@
     "other"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO31build_localizedStandardContainsyAC015StringLocalizedfG0Vy_xq_Gx_q_tr0_lFZ": {
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.StringLocalizedStandardContains<Root, Other>.Output",
+   "title": [
+    "PredicateExpressions",
+    "StringLocalizedStandardContains",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31build_localizedStandardContainsyAC015StringLocalizedfG0Vy_xq_Gx_q_tAA0B10ExpressionRzAaHR_Sy6OutputRpzSyAIRp_r0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_localizedStandardContains<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringLocalizedStandardContains<Root, Other>",
+   "sig": "static func build_localizedStandardContains<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringLocalizedStandardContains<Root, Other> where Root : PredicateExpression, Other : PredicateExpression, Root.Output : StringProtocol, Other.Output : StringProtocol",
    "title": [
     "PredicateExpressions",
     "build_localizedStandardContains(_:_:)"
@@ -238447,7 +239047,7 @@
   "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default>",
+   "sig": "struct DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default> where Wrapped : PredicateExpression, Key : PredicateExpression, Default : PredicateExpression, Wrapped.Output == [Key.Output : Default.Output], Key.Output : Hashable",
    "title": [
     "PredicateExpressions",
     "DictionaryKeyDefaultValueSubscript"
@@ -238473,6 +239073,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Default.Output",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV7defaultq0_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -238493,10 +239103,20 @@
     "wrapped"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV8evaluatey6OutputQy0_AA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default>.Output",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeyDefaultValueSubscript",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO5EqualV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Equal<LHS, RHS>",
+   "sig": "struct Equal<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Equatable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "Equal"
@@ -238532,10 +239152,30 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5EqualV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5EqualV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "Equal",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO5RangeV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Range<LHS, RHS>",
+   "sig": "struct Range<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Comparable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "Range"
@@ -238571,6 +239211,26 @@
     "upper"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5RangeV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Range<LHS.Output>",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO5RangeV8evaluateySny6OutputQzGAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Range<LHS.Output>",
+   "title": [
+    "PredicateExpressions",
+    "Range",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO5ValueV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238600,10 +239260,20 @@
     "value"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO5ValueV8evaluateyxAA0B8BindingsVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) -> Output",
+   "title": [
+    "PredicateExpressions",
+    "Value",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO6FilterV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Filter<LHS, RHS>",
+   "sig": "struct Filter<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output == Bool",
    "title": [
     "PredicateExpressions",
     "Filter"
@@ -238619,6 +239289,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO6FilterV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = [PredicateExpressions.Filter<LHS, RHS>.Element]",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO6FilterV6filterq_vp": {
    "access": "public",
    "kind": "swift.property",
@@ -238627,6 +239307,26 @@
     "PredicateExpressions",
     "Filter",
     "filter"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = LHS.Output.Element",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "Element"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO6FilterV8evaluateySay6Output_7ElementQZGAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.Filter<LHS, RHS>.Output",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "evaluate(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO6FilterV8sequencexvp": {
@@ -238639,13 +239339,33 @@
     "sequence"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO6FilterV8variableAC8VariableVy_6Output_7ElementQZGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var variable: PredicateExpressions.Variable<PredicateExpressions.Filter<LHS, RHS>.Element> { get }",
+   "title": [
+    "PredicateExpressions",
+    "Filter",
+    "variable"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO7KeyPathV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct KeyPath<Root, Output>",
+   "sig": "struct KeyPath<Root, Output> where Root : PredicateExpression",
    "title": [
     "PredicateExpressions",
     "KeyPath"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV03keyE0s8Sendable_sADCy6OutputQzq_GXcvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var keyPath: any KeyPath<Root.Output, Output> & Sendable { get }",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "keyPath"
    ]
   },
   "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO": {
@@ -238658,7 +239378,7 @@
     "CommonKeyPathKind"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO15collectionCountyAGy_xq__GAImr0_lF": {
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO15collectionCountyAGy_xq__GAImAA0B10ExpressionRzr0_lF": {
    "access": "public",
    "kind": "swift.enum.case",
    "sig": "case collectionCount",
@@ -238669,7 +239389,7 @@
     "collectionCount"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO15collectionFirstyAGy_xq__GAImr0_lF": {
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO15collectionFirstyAGy_xq__GAImAA0B10ExpressionRzr0_lF": {
    "access": "public",
    "kind": "swift.enum.case",
    "sig": "case collectionFirst",
@@ -238680,7 +239400,7 @@
     "collectionFirst"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO17collectionIsEmptyyAGy_xq__GAImr0_lF": {
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO17collectionIsEmptyyAGy_xq__GAImAA0B10ExpressionRzr0_lF": {
    "access": "public",
    "kind": "swift.enum.case",
    "sig": "case collectionIsEmpty",
@@ -238691,7 +239411,7 @@
     "collectionIsEmpty"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO27bidirectionalCollectionLastyAGy_xq__GAImr0_lF": {
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO27bidirectionalCollectionLastyAGy_xq__GAImAA0B10ExpressionRzr0_lF": {
    "access": "public",
    "kind": "swift.enum.case",
    "sig": "case bidirectionalCollectionLast",
@@ -238732,10 +239452,20 @@
     "root"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV8evaluateyq_AA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Output",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8NegationV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct Negation<Wrapped>",
+   "sig": "struct Negation<Wrapped> where Wrapped : PredicateExpression, Wrapped.Output == Bool",
    "title": [
     "PredicateExpressions",
     "Negation"
@@ -238751,6 +239481,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8NegationV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "Negation",
+    "Output"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8NegationV7wrappedxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238761,10 +239501,20 @@
     "wrapped"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8NegationV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "Negation",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8NotEqualV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct NotEqual<LHS, RHS>",
+   "sig": "struct NotEqual<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Equatable, LHS.Output == RHS.Output",
    "title": [
     "PredicateExpressions",
     "NotEqual"
@@ -238800,6 +239550,26 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO8NotEqualV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "NotEqual",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO8VariableV": {
    "access": "public",
    "kind": "swift.struct",
@@ -238829,10 +239599,20 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO8VariableV8evaluateyxAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> Output",
+   "title": [
+    "PredicateExpressions",
+    "Variable",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO9ForceCastV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct ForceCast<Input, Desired>",
+   "sig": "struct ForceCast<Input, Desired> where Input : PredicateExpression",
    "title": [
     "PredicateExpressions",
     "ForceCast"
@@ -238858,10 +239638,30 @@
     "input"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO9ForceCastV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Desired",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9ForceCastV8evaluateyq_AA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.ForceCast<Input, Desired>.Output",
+   "title": [
+    "PredicateExpressions",
+    "ForceCast",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO9TypeCheckV": {
    "access": "public",
    "kind": "swift.struct",
-   "sig": "struct TypeCheck<Input, Desired>",
+   "sig": "struct TypeCheck<Input, Desired> where Input : PredicateExpression",
    "title": [
     "PredicateExpressions",
     "TypeCheck"
@@ -238887,19 +239687,39 @@
     "input"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO9build_maxyAC15SequenceMaximumVy_xGxlFZ": {
+  "s:10Foundation20PredicateExpressionsO9TypeCheckV6Outputa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Output = Bool",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck",
+    "Output"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9TypeCheckV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.TypeCheck<Input, Desired>.Output",
+   "title": [
+    "PredicateExpressions",
+    "TypeCheck",
+    "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9build_maxyAC15SequenceMaximumVy_xGxAA0B10ExpressionRzST6OutputRpzSLAI_7ElementRPzlFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_max<Elements>(_ elements: Elements) -> PredicateExpressions.SequenceMaximum<Elements>",
+   "sig": "static func build_max<Elements>(_ elements: Elements) -> PredicateExpressions.SequenceMaximum<Elements> where Elements : PredicateExpression, Elements.Output : Sequence, Elements.Output.Element : Comparable",
    "title": [
     "PredicateExpressions",
     "build_max(_:)"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO9build_minyAC15SequenceMinimumVy_xGxlFZ": {
+  "s:10Foundation20PredicateExpressionsO9build_minyAC15SequenceMinimumVy_xGxAA0B10ExpressionRzST6OutputRpzSLAI_7ElementRPzlFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_min<Elements>(_ elements: Elements) -> PredicateExpressions.SequenceMinimum<Elements>",
+   "sig": "static func build_min<Elements>(_ elements: Elements) -> PredicateExpressions.SequenceMinimum<Elements> where Elements : PredicateExpression, Elements.Output : Sequence, Elements.Output.Element : Comparable",
    "title": [
     "PredicateExpressions",
     "build_min(_:)"

@@ -422,6 +422,9 @@ def main():
                         x = x.replace("typealias FormatOutput = AttributedString", "typealias FormatOutput = String")
                     if root == "Decimal":
                         x = re.sub(r"\bF\b", "Format", x)
+                    if root == "PredicateExpressions":
+                        x = x.replace("CollectionRangeSubscript<Wrapped, R>", "CollectionRangeSubscript<Wrapped, Range>").replace("RangeExpressionContains<RE, Element>", "RangeExpressionContains<RangeExpression, Element>")
+                        x = x.replace("var range: any RangeExpression", "var range: RangeExpression")
                     if root == "AttributeScopes":
                         x = re.sub(r"AttributeScopes\.(?:FoundationAttributes\.)?[A-Za-z0-9_.]*\.Value\b", "ASVALUE", x)
                         x = x.replace("AttributeScopes.Value", "ASVALUE")

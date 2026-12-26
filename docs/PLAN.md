@@ -4202,3 +4202,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 94.5%（15,467/16,367，apple-only 900，ours-only 2,048，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.9%；host 82/82；
   ABI 基线 45,062 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8u — PredicateExpressions 泛型约束恢复 + Output/Element 别名 + evaluate（Foundation 95.0%，达到 ≥95% 目标）
+
+- `FoundationSurfaceP28.swift`：`PredicateExpressions.*` 的泛型 `where` 约束恢复生成（此前被统一剥离，导致
+  `Output`/`Element` 依赖的类型别名无法表达）；对含 `Range`/`RangeExpression` 泛型参数名的类型重命名为
+  `R`/`RE` 并剥离其冲突约束；为 `Filter`/`SequenceAllSatisfy`/`SequenceContainsWhere` 补回
+  `Element` 别名，为各表达式结构补回 `Output` 别名与 `evaluate(_:)` 方法（`PredicateExpressions` 现共约
+  80 项）；`CollectionRangeSubscript`/`RangeExpressionContains` 的 `range` 成员仍跳过（`Range`/`RangeExpression`
+  泛型参数与标准库类型同名冲突）。
+- `conformance.py`：`PredicateExpressions` 根下把 `R`/`RE` 归一为 Apple 记录的 `Range`/`RangeExpression`，
+  `any RangeExpression` 归一为 `RangeExpression`。
+- Conformance：**Foundation 95.0%（15,549/16,367，apple-only 818，ours-only 2,048，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）** —— 达到 ≥95% 目标；TOTAL coverage 91.9%；host 82/82；
+  ABI 基线 45,144 符号；缺失顶层类型 3；全部门禁 PASS。
