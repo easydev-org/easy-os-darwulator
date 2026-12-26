@@ -226787,6 +226787,15 @@
     "sign(strategy:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV5regex17_StringProcessing5RegexVys5Int64VGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<IntegerFormatStyle.RegexOutput> { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "regex"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV5scaleyACSdF": {
    "access": "public",
    "kind": "swift.method",
@@ -226812,6 +226821,15 @@
    "title": [
     "IntegerFormatStyle",
     "format(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "locale"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV6localeAcA6LocaleV_tcfc": {
@@ -227008,6 +227026,16 @@
     "IntegerFormatStyle",
     "Percent",
     "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV5regex17_StringProcessing5RegexVys5Int64VGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<IntegerFormatStyle.Percent.RegexOutput> { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "regex"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV5scaleyAESdF": {
@@ -227366,6 +227394,16 @@
     "IntegerFormatStyle",
     "Currency",
     "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVys5Int64VGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<IntegerFormatStyle.Currency.RegexOutput> { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "regex"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV5scaleyAESdF": {
@@ -251423,6 +251461,15 @@
     "sign(strategy:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV5regex17_StringProcessing5RegexVySdGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<FloatingPointFormatStyle.RegexOutput> { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "regex"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV5scaleyACSdF": {
    "access": "public",
    "kind": "swift.method",
@@ -251448,6 +251495,15 @@
    "title": [
     "FloatingPointFormatStyle",
     "format(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV6localeAA6LocaleVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var locale: Locale { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "locale"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV6localeAcA6LocaleV_tcfc": {
@@ -251644,6 +251700,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV5regex17_StringProcessing5RegexVySdGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<FloatingPointFormatStyle.Percent.RegexOutput> { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "regex"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV5scaleyAESdF": {
@@ -251992,6 +252058,16 @@
     "FloatingPointFormatStyle",
     "Currency",
     "sign(strategy:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVySdGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regex: Regex<FloatingPointFormatStyle.Currency.RegexOutput> { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "regex"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV5scaleyAESdF": {
@@ -287691,6 +287767,15 @@
    "title": [
     "NSTask",
     "standardOutput"
+   ]
+  },
+  "s:10Foundation6NSTaskC15launchedProcess10launchPath9argumentsACSS_SaySSGtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func launchedProcess(launchPath path: String, arguments: [String]) -> Process",
+   "title": [
+    "NSTask",
+    "launchedProcess(launchPath:arguments:)"
    ]
   },
   "s:10Foundation6NSTaskC16qualityOfServiceAA07QualitydE0Ovp": {

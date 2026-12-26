@@ -4368,3 +4368,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.6%（15,806/16,367，apple-only 561，ours-only 2,153，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,561 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9h — Integer/FloatingPointFormatStyle locale+regex + Process.launchedProcess（Foundation 96.6%）
+
+- `FoundationSurfaceP28.swift`：`IntegerFormatStyle`/`FloatingPointFormatStyle` 及其 `Currency`/`Percent`
+  补回 `locale`/`regex` 属性（8 项）；`Process` 补回 `launchedProcess(launchPath:arguments:)`（+1）。
+- 说明：`Process.isRunning`/`terminationStatus`/`terminationReason`/`processIdentifier` 与 `FoundationP22.swift`
+  中现有 `@objc func name()` 冲突（同一模块），需类体重构。
+- Conformance：**Foundation 96.6%（15,815/16,367，apple-only 552，ours-only 2,154，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,570 符号；缺失顶层类型 2；全部门禁 PASS。

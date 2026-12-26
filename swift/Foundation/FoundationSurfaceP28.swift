@@ -18947,3 +18947,20 @@ public extension LocalizedStringResource {
     init(_ keyAndValue: LocalizationValue, table: String? = nil, locale: Locale = .current, bundle: LocalizedStringResource.BundleDescription = .main, comment: StaticString? = nil) { fatalError() }
     var defaultValue: LocalizationValue { fatalError() }
 }
+
+public extension FloatingPointFormatStyle {
+    var locale: Locale { fatalError() }
+    var regex: Regex<Self.RegexOutput> { fatalError() }
+}
+public extension FloatingPointFormatStyle.Currency { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension FloatingPointFormatStyle.Percent { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension IntegerFormatStyle {
+    var locale: Locale { fatalError() }
+    var regex: Regex<Self.RegexOutput> { fatalError() }
+}
+public extension IntegerFormatStyle.Currency { var regex: Regex<Self.RegexOutput> { fatalError() } }
+public extension IntegerFormatStyle.Percent { var regex: Regex<Self.RegexOutput> { fatalError() } }
+
+public extension Process {
+    class func launchedProcess(launchPath path: String, arguments: [String]) -> Process { fatalError() }
+}

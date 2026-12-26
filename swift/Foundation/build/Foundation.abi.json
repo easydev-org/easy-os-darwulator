@@ -230630,6 +230630,61 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Swift.Int64>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int64",
+                        "printedName": "Swift.Int64",
+                        "usr": "s:s5Int64V"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVys5Int64VGvp",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVys5Int64VGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Swift.Int64>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int64",
+                            "printedName": "Swift.Int64",
+                            "usr": "s:s5Int64V"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVys5Int64VGvg",
+                    "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVys5Int64VGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -231689,6 +231744,61 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Swift.Int64>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int64",
+                        "printedName": "Swift.Int64",
+                        "usr": "s:s5Int64V"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV5regex17_StringProcessing5RegexVys5Int64VGvp",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV5regex17_StringProcessing5RegexVys5Int64VGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Swift.Int64>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int64",
+                            "printedName": "Swift.Int64",
+                            "usr": "s:s5Int64V"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV5regex17_StringProcessing5RegexVys5Int64VGvg",
+                    "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV5regex17_StringProcessing5RegexVys5Int64VGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -232579,6 +232689,100 @@
                 "declKind": "Accessor",
                 "usr": "s:10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACGvg",
                 "mangledName": "$s10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACGvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "locale",
+            "printedName": "locale",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "usr": "s:10Foundation6LocaleV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation18IntegerFormatStyleV6localeAA6LocaleVvp",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV6localeAA6LocaleVvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18IntegerFormatStyleV6localeAA6LocaleVvg",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV6localeAA6LocaleVvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "regex",
+            "printedName": "regex",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Regex",
+                "printedName": "_StringProcessing.Regex<Swift.Int64>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "usr": "s:17_StringProcessing5RegexV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation18IntegerFormatStyleV5regex17_StringProcessing5RegexVys5Int64VGvp",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV5regex17_StringProcessing5RegexVys5Int64VGvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Swift.Int64>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int64",
+                        "printedName": "Swift.Int64",
+                        "usr": "s:s5Int64V"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18IntegerFormatStyleV5regex17_StringProcessing5RegexVys5Int64VGvg",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV5regex17_StringProcessing5RegexVys5Int64VGvg",
                 "moduleName": "Foundation",
                 "isFromExtension": true,
                 "accessorKind": "get"
@@ -235036,6 +235240,61 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Swift.Double>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVySdGvp",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVySdGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Swift.Double>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Double",
+                            "printedName": "Swift.Double",
+                            "usr": "s:Sd"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVySdGvg",
+                    "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV5regex17_StringProcessing5RegexVySdGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -236095,6 +236354,61 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Var",
+                "name": "regex",
+                "printedName": "regex",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Swift.Double>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV5regex17_StringProcessing5RegexVySdGvp",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV5regex17_StringProcessing5RegexVySdGvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Regex",
+                        "printedName": "_StringProcessing.Regex<Swift.Double>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Double",
+                            "printedName": "Swift.Double",
+                            "usr": "s:Sd"
+                          }
+                        ],
+                        "usr": "s:17_StringProcessing5RegexV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV5regex17_StringProcessing5RegexVySdGvg",
+                    "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV5regex17_StringProcessing5RegexVySdGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -236957,6 +237271,100 @@
                 "declKind": "Accessor",
                 "usr": "s:10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvg",
                 "mangledName": "$s10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "locale",
+            "printedName": "locale",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "usr": "s:10Foundation6LocaleV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV6localeAA6LocaleVvp",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV6localeAA6LocaleVvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV6localeAA6LocaleVvg",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV6localeAA6LocaleVvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "regex",
+            "printedName": "regex",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Regex",
+                "printedName": "_StringProcessing.Regex<Swift.Double>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:17_StringProcessing5RegexV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV5regex17_StringProcessing5RegexVySdGvp",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV5regex17_StringProcessing5RegexVySdGvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Regex",
+                    "printedName": "_StringProcessing.Regex<Swift.Double>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:17_StringProcessing5RegexV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV5regex17_StringProcessing5RegexVySdGvg",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV5regex17_StringProcessing5RegexVySdGvg",
                 "moduleName": "Foundation",
                 "isFromExtension": true,
                 "accessorKind": "get"
@@ -318646,6 +319054,46 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "launchedProcess",
+            "printedName": "launchedProcess(launchPath:arguments:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSTask",
+                "printedName": "Foundation.NSTask",
+                "usr": "c:@M@Foundation@objc(cs)NSTask"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6NSTaskC15launchedProcess10launchPath9argumentsACSS_SaySSGtFZ",
+            "mangledName": "$s10Foundation6NSTaskC15launchedProcess10launchPath9argumentsACSS_SaySSGtFZ",
+            "moduleName": "Foundation",
+            "static": true,
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
