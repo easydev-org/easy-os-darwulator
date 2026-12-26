@@ -425,6 +425,8 @@ def main():
                         x = re.sub(r"\bF\b", "Format", x)
                     if root == "LocalizedStringResource":
                         x = x.replace("var defaultValue: LocalizationValue", "var defaultValue: String.LocalizationValue")
+                        x = x.replace("typealias StringInterpolation = LocalizationValue.StringInterpolation", "typealias StringInterpolation = String.LocalizationValue.StringInterpolation")
+                        x = x.replace("init(stringInterpolation: LocalizationValue.StringInterpolation)", "init(stringInterpolation: String.LocalizationValue.StringInterpolation)")
                     if root == "PredicateExpressions":
                         x = x.replace("CollectionRangeSubscript<Wrapped, R>", "CollectionRangeSubscript<Wrapped, Range>").replace("RangeExpressionContains<RE, Element>", "RangeExpressionContains<RangeExpression, Element>")
                         x = x.replace("var range: any RangeExpression", "var range: RangeExpression")

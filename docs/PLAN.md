@@ -4429,3 +4429,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.9%（15,857/16,367，apple-only 510，ours-only 2,155，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,613 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9n — 零散 shim 补齐（Foundation 97.0%）
+
+- `FoundationSurfaceP28.swift`：补回 `Dimension.baseUnit()`、`IndexPath.sort(using:)`、
+  `InflectionRule.init(morphology:)`、`NSMutableString.init(capacity:)`、
+  `JSONDecoder.decode(_:from:configuration:)`、`Predicate.encode(to:configuration:)`、
+  `LocalizedStringResource.StringInterpolation` + `init(stringInterpolation:)`、
+  `NSDateComponents.init(coder:)`、`NSTimeZone.init(coder:)`、`NSValue.init(coder:)`（共 +6 有效符号）。
+- `conformance.py`：`LocalizedStringResource.StringInterpolation`/`init(stringInterpolation:)` 归一化为 `String.LocalizationValue.*`。
+- Conformance：**Foundation 97.0%（15,868/16,367，apple-only 499，ours-only 2,155，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,624 符号；缺失顶层类型 2；全部门禁 PASS。

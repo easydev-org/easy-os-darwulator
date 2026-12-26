@@ -173514,6 +173514,15 @@
     "name"
    ]
   },
+  "s:10Foundation10NSTimeZoneC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSTimeZone",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation10NSTimeZoneC5localAA04TimeC0VvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -183541,6 +183550,15 @@
    "title": [
     "JSONDecoder",
     "Input"
+   ]
+  },
+  "s:10Foundation11JSONDecoderC6decode_4from13configurationxxm_AA4DataVq_mtKAA26DecodableWithConfigurationRzAA08DecodingI9ProvidingR_0jI0Qy_AKRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decode<T, C>(_ type: T.Type, from data: Data, configuration: C.Type) throws -> T where T : DecodableWithConfiguration, C : DecodingConfigurationProviding, T.DecodingConfiguration == C.DecodingConfiguration",
+   "title": [
+    "JSONDecoder",
+    "decode(_:from:configuration:)"
    ]
   },
   "s:10Foundation11JSONDecoderC6decode_4fromxxm_AA4DataVtKSeRzlF": {
@@ -196018,6 +196036,15 @@
     "canInflect(language:)"
    ]
   },
+  "s:10Foundation14InflectionRuleO10morphologyAcA10MorphologyV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(morphology: Morphology)",
+   "title": [
+    "InflectionRule",
+    "init(morphology:)"
+   ]
+  },
   "s:10Foundation14InflectionRuleO2eeoiySbAC_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -208183,6 +208210,15 @@
     "insert(_:at:)"
    ]
   },
+  "s:10Foundation15NSMutableStringC8capacityACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(capacity: Int)",
+   "title": [
+    "NSMutableString",
+    "init(capacity:)"
+   ]
+  },
   "s:10Foundation15NSNameSpecifierC25containerClassDescription0dC03key4nameAcA08NSScripteF0C_AA0i6ObjectC0CSgS2Stcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -219871,6 +219907,15 @@
    "title": [
     "NSDateComponents",
     "year"
+   ]
+  },
+  "s:10Foundation16NSDateComponentsC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSDateComponents",
+    "init(coder:)"
    ]
   },
   "s:10Foundation16NSDateComponentsC5monthSiSgvp": {
@@ -249521,6 +249566,15 @@
     "StringLiteralType"
    ]
   },
+  "s:10Foundation23LocalizedStringResourceV0C13Interpolationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias StringInterpolation = LocalizationValue.StringInterpolation",
+   "title": [
+    "LocalizedStringResource",
+    "StringInterpolation"
+   ]
+  },
   "s:10Foundation23LocalizedStringResourceV12defaultValueAA012LocalizationF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -249576,6 +249630,15 @@
     "LocalizedStringResource",
     "BundleDescription",
     "forClass(_:)"
+   ]
+  },
+  "s:10Foundation23LocalizedStringResourceV19stringInterpolationACs07DefaultcF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringInterpolation: LocalizationValue.StringInterpolation)",
+   "title": [
+    "LocalizedStringResource",
+    "init(stringInterpolation:)"
    ]
   },
   "s:10Foundation23LocalizedStringResourceV20unicodeScalarLiteralACSS_tcfc": {
@@ -290896,6 +290959,15 @@
     "init(bytes:objCType:)"
    ]
   },
+  "s:10Foundation7NSValueC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSValue",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation7NSValueC5pointACSo7CGPointV_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -301385,6 +301457,15 @@
     "baseUnit"
    ]
   },
+  "s:10Foundation9DimensionC8baseUnitACyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func baseUnit() -> Dimension",
+   "title": [
+    "Dimension",
+    "baseUnit()"
+   ]
+  },
   "s:10Foundation9DimensionC9converterAA13UnitConverterCvp": {
    "access": "public",
    "kind": "swift.property",
@@ -301597,6 +301678,15 @@
    "title": [
     "IndexPath",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation9IndexPathV4sort5usingyx_tSTRzAA14SortComparatorR_7ElementQzRs_Si8ComparedRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func sort<S, Comparator>(using comparators: S) where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Comparator.Compared == Int",
+   "title": [
+    "IndexPath",
+    "sort(using:)"
    ]
   },
   "s:10Foundation9IndexPathV5countSivp": {
@@ -302776,6 +302866,15 @@
    "title": [
     "Predicate",
     "false"
+   ]
+  },
+  "s:10Foundation9PredicateV6encode2to13configurationys7Encoder_p_AA34AttributeScopeCodableConfigurationVtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws",
+   "title": [
+    "Predicate",
+    "encode(to:configuration:)"
    ]
   },
   "s:10Foundation9PredicateV6encode2toys7Encoder_p_tKF": {

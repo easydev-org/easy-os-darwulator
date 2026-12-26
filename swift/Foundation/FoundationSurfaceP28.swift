@@ -19066,3 +19066,18 @@ public extension NSXPCCoder {
     func decodeXPCObject(ofType type: xpc_type_t, forKey key: String) -> xpc_object_t? { fatalError() }
     func encodeXPCObject(_ xpcObject: xpc_object_t, forKey key: String) { fatalError() }
 }
+
+public extension Dimension { class func baseUnit() -> Dimension { fatalError() } }
+public extension IndexPath { mutating func sort<S, Comparator>(using comparators: S) where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared { fatalError() } }
+public extension InflectionRule { init(morphology: Morphology) { fatalError() } }
+public extension NSMutableString { convenience init(capacity: Int) { fatalError() } }
+public extension JSONDecoder { func decode<T, C>(_ type: T.Type, from data: Data, configuration: C.Type) throws -> T where T : DecodableWithConfiguration, C : DecodingConfigurationProviding, T.DecodingConfiguration == C.DecodingConfiguration { fatalError() } }
+public extension Predicate { func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() } }
+
+public extension LocalizedStringResource {
+    typealias StringInterpolation = LocalizationValue.StringInterpolation
+    init(stringInterpolation: LocalizationValue.StringInterpolation) { fatalError() }
+}
+public extension NSDateComponents { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSTimeZone { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSValue { convenience init?(coder: NSCoder) { fatalError() } }
