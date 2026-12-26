@@ -18664,6 +18664,35 @@ public extension CachedURLResponse {
 public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value {
     static var automatic: Self { fatalError() }
 }
+// Decimal.FormatStyle FormatStyle conformance + Decimal helpers.
+extension Decimal.FormatStyle: Foundation.FormatStyle {}
+extension Decimal.FormatStyle.Currency: Foundation.FormatStyle {}
+extension Decimal.FormatStyle.Percent: Foundation.FormatStyle {}
+public extension Decimal.FormatStyle {
+    typealias Strategy = Decimal.ParseStrategy<Decimal.FormatStyle>
+    var parseStrategy: Decimal.ParseStrategy<Decimal.FormatStyle> { fatalError() }
+}
+public extension Decimal.FormatStyle.Currency {
+    typealias Strategy = Decimal.ParseStrategy<Decimal.FormatStyle.Currency>
+    var parseStrategy: Decimal.ParseStrategy<Decimal.FormatStyle.Currency> { fatalError() }
+}
+public extension Decimal.FormatStyle.Percent {
+    typealias Strategy = Decimal.ParseStrategy<Decimal.FormatStyle.Percent>
+    var parseStrategy: Decimal.ParseStrategy<Decimal.FormatStyle.Percent> { fatalError() }
+}
+public extension Decimal {
+    init(_ value: Double) { fatalError() }
+    init(floatLiteral value: Double) { fatalError() }
+    init(integerLiteral value: Int) { fatalError() }
+    init(sign: FloatingPointSign, exponent: Int, significand: Decimal) { fatalError() }
+    init(signOf: Decimal, magnitudeOf magnitude: Decimal) { fatalError() }
+    func isEqual(to other: Decimal) -> Bool { fatalError() }
+    func isLess(than other: Decimal) -> Bool { fatalError() }
+    func isLessThanOrEqualTo(_ other: Decimal) -> Bool { fatalError() }
+    func isTotallyOrdered(belowOrEqualTo other: Decimal) -> Bool { fatalError() }
+    func formatted<S>(_ format: S) -> S.FormatOutput where S : Foundation.FormatStyle, S.FormatInput == Decimal { fatalError() }
+    func encode(to encoder: any Encoder) throws { fatalError() }
+}
 // Additional collection/format typealiases.
 public extension DateComponents {
     typealias ReferenceType = NSDateComponents

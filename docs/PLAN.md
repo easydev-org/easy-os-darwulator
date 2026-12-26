@@ -4263,3 +4263,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 95.9%（15,704/16,367，apple-only 663，ours-only 2,049，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,299 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.8z — Decimal.FormatStyle FormatStyle 一致性 + Decimal 构造/比较/格式化成员（Foundation 96.1%）
+
+- `FoundationSurfaceP28.swift`：为 `Decimal.FormatStyle`/`Decimal.FormatStyle.Currency`/`Decimal.FormatStyle.Percent`
+  声明 `Foundation.FormatStyle` 一致性；补回三者的 `Strategy`/`parseStrategy` 成员；为 `Decimal`
+  补回 `init(_:)`/`init(floatLiteral:)`/`init(integerLiteral:)`/`init(sign:exponent:significand:)`/
+  `init(signOf:magnitudeOf:)`/`isEqual(to:)`/`isLess(than:)`/`isLessThanOrEqualTo(_:)`/
+  `isTotallyOrdered(belowOrEqualTo:)`/`formatted(_:)`/`encode(to:)`（共 17 项）。
+- Conformance：**Foundation 96.1%（15,721/16,367，apple-only 646，ours-only 2,083，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,367 符号；缺失顶层类型 2；全部门禁 PASS。
