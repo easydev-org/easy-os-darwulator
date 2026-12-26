@@ -181220,6 +181220,25 @@
     "url"
    ]
   },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4list06memberC04type5widthxqd___AA04ListbC0V0H4TypeOyqd__qd_0__GAI5WidthOyqd__qd_0__GtAaBRd__STRd_0_7ElementQyd_0_0B5InputRtd__SS0B6OutputRtd__r0_lFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE4name5stylexAA20PersonNameComponentsVABV0C0O_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -182197,6 +182216,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV4list06memberD04type5widthAEyx_Gqd___AA04ListcD0V0I4TypeOyqd__qd_0__GAL5WidthOyqd__qd_0__GtAaDRd__STRd_0_7ElementQyd_0_0C5InputRtd__SS0C6OutputRtd__r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Measurement<UnitType>.FormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV5usageAA0bC9UnitUsageVyAA0F11TemperatureCGSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -182438,6 +182467,17 @@
     "FormatStyle",
     "ByteCount",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV4list06memberD04type5widthAGyx__Gqd___AA04ListcD0V0K4TypeOyqd__qd_0__GAN5WidthOyqd__qd_0__GtAaDRd__STRd_0_7ElementQyd_0_0C5InputRtd__SS0C6OutputRtd__r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Measurement<UnitType>.FormatStyle.ByteCount where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5Unitsa": {
@@ -182731,6 +182771,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation11MeasurementV15AttributedStyleV4list06memberD04type5widthAEyx_Gqd___AA010ListFormatD0V0I4TypeOyqd__qd_0__GAL5WidthOyqd__qd_0__GtAA0jD0Rd__STRd_0_7ElementQyd_0_0J5InputRtd__SS0J6OutputRtd__r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Measurement<UnitType>.AttributedStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation11MeasurementV15AttributedStyleV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -182900,6 +182950,17 @@
     "AttributedStyle",
     "ByteCount",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV4list06memberD04type5widthAGyx__Gqd___AA010ListFormatD0V0K4TypeOyqd__qd_0__GAN5WidthOyqd__qd_0__GtAA0lD0Rd__STRd_0_7ElementQyd_0_0L5InputRtd__SS0L6OutputRtd__r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Measurement<UnitType>.AttributedStyle.ByteCount where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV5Unitsa": {
@@ -203951,6 +204012,15 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation15ListFormatStyleV4list06memberD04type5widthACyxq_Gqd___AC0B4TypeOyqd__qd_0__GAC5WidthOyqd__qd_0__GtAA0cD0Rd__STRd_0_7ElementQyd_0_0C5InputRtd__SS0C6OutputRtd__r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> ListFormatStyle<Style, Base> where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "ListFormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation15ListFormatStyleV5WidthO": {
    "access": "public",
    "kind": "swift.enum",
@@ -208728,6 +208798,16 @@
     "trimPrefix(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<AttributedString.CharacterView>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "SubSequence"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV11removeFirstSJyF": {
    "access": "public",
    "kind": "swift.method",
@@ -209268,6 +209348,16 @@
     "Element"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = DefaultIndices<AttributedString.CharacterView>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "Indices"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV7flatMapySay7ElementQzGxSJKXEKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -209346,6 +209436,16 @@
     "AttributedString",
     "CharacterView",
     "replace(_:with:maxReplacements:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<AttributedString.CharacterView>",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "Iterator"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV8contains5whereS2bSJKXE_tKF": {
@@ -209670,6 +209770,16 @@
     "formIntersection(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17FormattingOptionsV19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = AttributedString.FormattingOptions",
+   "title": [
+    "AttributedString",
+    "FormattingOptions",
+    "ArrayLiteralElement"
+   ]
+  },
   "s:10Foundation16AttributedStringV17FormattingOptionsV19symmetricDifferenceyA2EF": {
    "access": "public",
    "kind": "swift.method",
@@ -209740,6 +209850,16 @@
     "update(with:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17FormattingOptionsV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = AttributedString.FormattingOptions",
+   "title": [
+    "AttributedString",
+    "FormattingOptions",
+    "Element"
+   ]
+  },
   "s:10Foundation16AttributedStringV17FormattingOptionsV7isEmptySbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -209748,6 +209868,16 @@
     "AttributedString",
     "FormattingOptions",
     "isEmpty"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17FormattingOptionsV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = UInt",
+   "title": [
+    "AttributedString",
+    "FormattingOptions",
+    "RawValue"
    ]
   },
   "s:10Foundation16AttributedStringV17FormattingOptionsV8containsySbAEF": {
@@ -209957,6 +210087,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "trimPrefix(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<AttributedString.UnicodeScalarView>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "SubSequence"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV11removeFirsts0D0O0E0VyF": {
@@ -210499,6 +210639,16 @@
     "Element"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = DefaultIndices<AttributedString.UnicodeScalarView>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "Indices"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV7flatMapySay7ElementQzGxs0D0O0E0VKXEKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -210577,6 +210727,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "replace(_:with:maxReplacements:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<AttributedString.UnicodeScalarView>",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "Iterator"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV8contains5whereS2bs0D0O0E0VKXE_tKF": {
@@ -210981,6 +211141,16 @@
     "formIntersection(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV20InterpolationOptionsV19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = AttributedString.InterpolationOptions",
+   "title": [
+    "AttributedString",
+    "InterpolationOptions",
+    "ArrayLiteralElement"
+   ]
+  },
   "s:10Foundation16AttributedStringV20InterpolationOptionsV19symmetricDifferenceyA2EF": {
    "access": "public",
    "kind": "swift.method",
@@ -211051,6 +211221,16 @@
     "update(with:)"
    ]
   },
+  "s:10Foundation16AttributedStringV20InterpolationOptionsV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = AttributedString.InterpolationOptions",
+   "title": [
+    "AttributedString",
+    "InterpolationOptions",
+    "Element"
+   ]
+  },
   "s:10Foundation16AttributedStringV20InterpolationOptionsV7isEmptySbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -211059,6 +211239,16 @@
     "AttributedString",
     "InterpolationOptions",
     "isEmpty"
+   ]
+  },
+  "s:10Foundation16AttributedStringV20InterpolationOptionsV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = UInt",
+   "title": [
+    "AttributedString",
+    "InterpolationOptions",
+    "RawValue"
    ]
   },
   "s:10Foundation16AttributedStringV20InterpolationOptionsV8containsySbAEF": {
@@ -224144,6 +224334,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV4list06memberD04type5widthAEx_AA04ListcD0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> IntegerFormatStyle.Attributed where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV10AttributedV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -224264,6 +224464,15 @@
    "title": [
     "IntegerFormatStyle",
     "groupingSeparator"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV4list06memberD04type5widthACx_AA04ListcD0V0I4TypeOyxq__GAI5WidthOyxq__GtAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> IntegerFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "IntegerFormatStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV4sign8strategyAcA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF": {
@@ -224437,6 +224646,16 @@
     "IntegerFormatStyle",
     "Percent",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV7PercentV4list06memberD04type5widthAEx_AA04ListcD0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> IntegerFormatStyle.Percent where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV7PercentV4sign8strategyAeA06NumbercD13ConfigurationO19SignDisplayStrategyV_tF": {
@@ -224745,6 +224964,16 @@
     "IntegerFormatStyle",
     "Currency",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV4list06memberD04type5widthAEx_AA04ListcD0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0cD0RzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> IntegerFormatStyle.Currency where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV4sign8strategyAeA0ecD13ConfigurationO19SignDisplayStrategyV_tF": {
@@ -232439,6 +232668,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV10AttributedV4list06memberE04type5widthAEx_AA04ListdE0V0K4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> ByteCountFormatStyle.Attributed where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "ByteCountFormatStyle",
+    "Attributed",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV10AttributedV5styleAC0E0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -232581,6 +232820,15 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV4list06memberE04type5widthACx_AA04ListdE0V0J4TypeOyxq__GAI5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> ByteCountFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "ByteCountFormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV5UnitsV": {
    "access": "public",
    "kind": "swift.struct",
@@ -232628,6 +232876,16 @@
     "ByteCountFormatStyle",
     "Units",
     "formIntersection(_:)"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV5UnitsV19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = ByteCountFormatStyle.Units",
+   "title": [
+    "ByteCountFormatStyle",
+    "Units",
+    "ArrayLiteralElement"
    ]
   },
   "s:10Foundation20ByteCountFormatStyleV5UnitsV19symmetricDifferenceyA2EF": {
@@ -232800,6 +233058,16 @@
     "update(with:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV5UnitsV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = ByteCountFormatStyle.Units",
+   "title": [
+    "ByteCountFormatStyle",
+    "Units",
+    "Element"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV5UnitsV7defaultAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -232818,6 +233086,16 @@
     "ByteCountFormatStyle",
     "Units",
     "isEmpty"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV5UnitsV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = UInt",
+   "title": [
+    "ByteCountFormatStyle",
+    "Units",
+    "RawValue"
    ]
   },
   "s:10Foundation20ByteCountFormatStyleV5UnitsV8containsySbAEF": {
@@ -235338,6 +235616,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV4list06memberF04type5widthAEx_AA04ListeF0V0K4TypeOyxq__GAK5WidthOyxq__GtAaDRzSTR_7ElementQy_0E5InputRtzSS0E6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> PersonNameComponents.FormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV11FormatStyleV4name5styleA2E0F0O_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -235651,6 +235939,16 @@
     "PersonNameComponents",
     "AttributedStyle",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV15AttributedStyleV4list06memberF04type5widthAEx_AA010ListFormatF0V0K4TypeOyxq__GAK5WidthOyxq__GtAA0lF0RzSTR_7ElementQy_0L5InputRtzSS0L6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> PersonNameComponents.AttributedStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "PersonNameComponents",
+    "AttributedStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation20PersonNameComponentsV15AttributedStyleV5style6localeAeC06FormatF0V0F0O_AA6LocaleVtcfc": {
@@ -245844,6 +246142,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV4list06memberE04type5widthAEx_AA04ListdE0V0K4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> FloatingPointFormatStyle.Attributed where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV10AttributedV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -246027,6 +246335,15 @@
     "minFractionDigits"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV4list06memberE04type5widthACx_AA04ListdE0V0J4TypeOyxq__GAI5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> FloatingPointFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV4sign8strategyAcA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -246198,6 +246515,16 @@
     "FloatingPointFormatStyle",
     "Percent",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV4list06memberE04type5widthAEx_AA04ListdE0V0K4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> FloatingPointFormatStyle.Percent where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV4sign8strategyAeA06NumberdE13ConfigurationO19SignDisplayStrategyV_tF": {
@@ -246496,6 +246823,16 @@
     "FloatingPointFormatStyle",
     "Currency",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV4list06memberE04type5widthAEx_AA04ListdE0V0K4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> FloatingPointFormatStyle.Currency where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV4sign8strategyAeA0fdE13ConfigurationO19SignDisplayStrategyV_tF": {
@@ -258970,6 +259307,16 @@
     "host(_:)"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV4list06memberD04type5widthAEx_AA04ListcD0V0I4TypeOyxq__GAK5WidthOyxq__GtAaDRzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> URL.FormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV4pathyA2E22ComponentDisplayOptionVF": {
    "access": "public",
    "kind": "swift.method",
@@ -262217,6 +262564,17 @@
     "hour(_:)"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV10AttributedV4list06memberD04type5widthAGx_AA04ListcD0V0J4TypeOyxq__GAM5WidthOyxq__GtAaDRzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.FormatStyle.Attributed where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Attributed",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV10AttributedV4weekyAgE6SymbolV4WeekVF": {
    "access": "public",
    "kind": "swift.method",
@@ -262551,6 +262909,16 @@
     "Date",
     "FormatStyle",
     "hour(_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV4list06memberD04type5widthAEx_AA04ListcD0V0I4TypeOyxq__GAK5WidthOyxq__GtAaDRzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.FormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV4weekyA2E6SymbolV4WeekVF": {
@@ -266082,6 +266450,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation4DateV15AttributedStyleV4list06memberD04type5widthAEx_AA010ListFormatD0V0I4TypeOyxq__GAK5WidthOyxq__GtAA0jD0RzSTR_7ElementQy_0J5InputRtzSS0J6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.AttributedStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "AttributedStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation4DateV15AttributedStyleV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -266688,6 +267066,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation4DateV18ISO8601FormatStyleV4list06memberE04type5widthAEx_AA04ListdE0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.ISO8601FormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation4DateV18ISO8601FormatStyleV4time26includingFractionalSecondsAESb_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -266984,6 +267372,16 @@
     "Date",
     "IntervalFormatStyle",
     "hour(_:)"
+   ]
+  },
+  "s:10Foundation4DateV19IntervalFormatStyleV4list06memberE04type5widthAEx_AA04ListdE0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.IntervalFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "IntervalFormatStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation4DateV19IntervalFormatStyleV4yearAEyF": {
@@ -267471,6 +267869,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation4DateV19RelativeFormatStyleV4list06memberE04type5widthAEx_AA04ListdE0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.RelativeFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation4DateV19RelativeFormatStyleV5Fielda": {
    "access": "public",
    "kind": "swift.typealias",
@@ -267720,6 +268128,17 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV4list06memberE04type5widthAGx_AA04ListdE0V0K4TypeOyxq__GAM5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.VerbatimFormatStyle.Attributed where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "Attributed",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV5input5afterACSgAC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -267895,6 +268314,16 @@
     "Date",
     "VerbatimFormatStyle",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV4list06memberE04type5widthAEx_AA04ListdE0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.VerbatimFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV5input5afterACSgAC_tF": {
@@ -268360,6 +268789,16 @@
     "Date",
     "ComponentsFormatStyle",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DateV21ComponentsFormatStyleV4list06memberE04type5widthAEx_AA04ListdE0V0J4TypeOyxq__GAK5WidthOyxq__GtAA0dE0RzSTR_7ElementQy_0D5InputRtzSS0D6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.ComponentsFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation4DateV21ComponentsFormatStyleV5FieldV": {
@@ -268840,6 +269279,16 @@
     "Date",
     "AnchoredRelativeFormatStyle",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DateV27AnchoredRelativeFormatStyleV4list06memberF04type5widthAEx_AA04ListeF0V0K4TypeOyxq__GAK5WidthOyxq__GtAA0eF0RzSTR_7ElementQy_0E5InputRtzSS0E6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Date.AnchoredRelativeFormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Date",
+    "AnchoredRelativeFormatStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:10Foundation4DateV27AnchoredRelativeFormatStyleV5Fielda": {
@@ -294794,6 +295243,15 @@
     "Index"
    ]
   },
+  "s:10Foundation9IndexPathV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = IndexPath",
+   "title": [
+    "IndexPath",
+    "SubSequence"
+   ]
+  },
   "s:10Foundation9IndexPathV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -294846,6 +295304,15 @@
    "title": [
     "IndexPath",
     "debugDescription"
+   ]
+  },
+  "s:10Foundation9IndexPathV19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = IndexPath.Element",
+   "title": [
+    "IndexPath",
+    "ArrayLiteralElement"
    ]
   },
   "s:10Foundation9IndexPathV1goiySbAC_ACtFZ": {
@@ -295044,6 +295511,15 @@
    "title": [
     "IndexPath",
     "init(indexes:)"
+   ]
+  },
+  "s:10Foundation9IndexPathV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<IndexPath>",
+   "title": [
+    "IndexPath",
+    "Iterator"
    ]
   },
   "s:10Foundation9IndexPathV8dropLastACyF": {
@@ -318826,6 +319302,17 @@
     "hash(into:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV4list06memberD04type5widthAGx_AC04ListcD0V0J4TypeOyxq__GAM5WidthOyxq__GtAcDRzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Decimal.FormatStyle.Attributed where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Attributed",
+    "list(memberStyle:type:width:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV6encode2toys7Encoder_p_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -318968,6 +319455,16 @@
     "Decimal",
     "FormatStyle",
     "hash(into:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV4list06memberD04type5widthAEx_AC04ListcD0V0I4TypeOyxq__GAK5WidthOyxq__GtAcDRzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Decimal.FormatStyle where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV4sign8strategyAeC06NumbercD13ConfigurationO19SignDisplayStrategyV_tF": {
@@ -319179,6 +319676,17 @@
     "FormatStyle",
     "Percent",
     "hash(into:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV4list06memberD04type5widthAGx_AC04ListcD0V0J4TypeOyxq__GAM5WidthOyxq__GtAcDRzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Decimal.FormatStyle.Percent where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV4sign8strategyAgC06NumbercD13ConfigurationO19SignDisplayStrategyV_tF": {
@@ -319518,6 +320026,17 @@
     "FormatStyle",
     "Currency",
     "hash(into:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV4list06memberD04type5widthAGx_AC04ListcD0V0J4TypeOyxq__GAM5WidthOyxq__GtAcDRzSTR_7ElementQy_0C5InputRtzSS0C6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Decimal.FormatStyle.Currency where MemberStyle : FormatStyle, Base : Sequence, MemberStyle.FormatInput == Base.Element, MemberStyle.FormatOutput == String",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "list(memberStyle:type:width:)"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV4sign8strategyAgC0ecD13ConfigurationO19SignDisplayStrategyV_tF": {

@@ -4163,3 +4163,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 93.5%（15,310/16,367，apple-only 1,057，ours-only 2,015，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.7%；host 82/82；
   ABI 基线 44,869 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8r — FormatStyle list 工厂 + AttributedString 视图/OptionSet 别名（Foundation 93.9%）
+
+- `FoundationSurfaceP28.swift`：放开 `FormatStyle` 家族（含 `ByteCountFormatStyle`/`Date.*FormatStyle`/
+  `Decimal.FormatStyle*`/`FloatingPointFormatStyle*`/`IntegerFormatStyle*`/`URL.FormatStyle`）的
+  `list(memberStyle:type:width:)`/`list(type:width:)` 工厂（约 16 项）；为
+  `AttributedString.CharacterView`/`UnicodeScalarView` 补回 `Indices`/`Iterator`/`SubSequence` 别名，
+  为 `AttributedString.FormattingOptions`/`InterpolationOptions`、`ByteCountFormatStyle.Units`、
+  `IndexPath` 补回 `ArrayLiteralElement`/`Element`/`RawValue`，为 `JSONEncoder.OutputFormatting` 补回
+  `ArrayLiteralElement`/`Element`/`RawValue`（共约 20 项）。
+- 说明：`NSArray`/`NSOrderedSet`/`NSSet`/`NSIndexSet`/`NSEnumerator` 的 `Iterator`/`ArrayLiteralElement`
+  别名与 `FoundationCollectionsP28` 的 Collection 一致性冲突（`NSArray` 不再满足 `Collection`），已回退。
+- Conformance：**Foundation 93.9%（15,361/16,367，apple-only 1,006，ours-only 2,015，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.8%；host 82/82；
+  ABI 基线 44,921 符号；缺失顶层类型 3；全部门禁 PASS。
