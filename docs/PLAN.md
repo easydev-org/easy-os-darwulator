@@ -4563,3 +4563,19 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.6%（15,974/16,367，apple-only 393，ours-only 2,148，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
   ABI 基线 45,690 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9x — 类体重构 Batch E：NSURLRequest/NSMutableURLRequest 全部属性（Foundation 97.7%）
+
+- `Foundation.swift`：重构 `NSURLRequest` 类体为属性接口：`url: URL?`、`httpMethod: String?`、
+  `timeoutInterval: TimeInterval`、`httpBody: Data?`、`httpBodyStream: InputStream?`、
+  `allHTTPHeaderFields: [String: String]?`、`cachePolicy: NSURLRequest.CachePolicy`、
+  `allowsCellularAccess`/`allowsConstrainedNetworkAccess`/`allowsExpensiveNetworkAccess`/`allowsPersistentDNS`/
+  `assumesHTTP3Capable`/`attribution`/`mainDocumentURL`/`networkServiceType`/`requiresDNSSECValidation`/
+  `httpShouldHandleCookies`/`httpShouldUsePipelining`，内部存储改 `_url`/`_method`/`_timeout` 等；
+  `NSMutableURLRequest` 逐个 `override var`（可读写）。
+- 保留 `URL()`/`HTTPBody()`/`mutableCopy()` 等 ObjC 方法及 `setHTTPMethod`/`setHTTPBody`；
+  `nsurlSessionPerform` 改用内部存储。
+- 共 +22 符号（Foundation common 15,974 → 15,996，apple-only 393 → 371，ours-only 2,148 → 2,147）。
+- Conformance：**Foundation 97.7%（15,996/16,367，apple-only 371，ours-only 2,147，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
+  ABI 基线 45,710 符号；缺失顶层类型 0；全部门禁 PASS。

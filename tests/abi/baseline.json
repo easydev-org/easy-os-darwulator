@@ -158060,6 +158060,105 @@
     "init(url:cachePolicy:timeoutInterval:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)allHTTPHeaderFields": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var allHTTPHeaderFields: [String : String]? { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "allHTTPHeaderFields"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)allowsCellularAccess": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var allowsCellularAccess: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "allowsCellularAccess"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)allowsConstrainedNetworkAccess": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var allowsConstrainedNetworkAccess: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "allowsConstrainedNetworkAccess"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)allowsExpensiveNetworkAccess": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var allowsExpensiveNetworkAccess: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "allowsExpensiveNetworkAccess"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)allowsPersistentDNS": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var allowsPersistentDNS: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "allowsPersistentDNS"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)assumesHTTP3Capable": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var assumesHTTP3Capable: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "assumesHTTP3Capable"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)httpMethod": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var httpMethod: String? { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "httpMethod"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)httpShouldHandleCookies": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var httpShouldHandleCookies: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "httpShouldHandleCookies"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)httpShouldUsePipelining": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var httpShouldUsePipelining: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "httpShouldUsePipelining"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)requiresDNSSECValidation": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var requiresDNSSECValidation: Bool { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "requiresDNSSECValidation"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableURLRequest(py)timeoutInterval": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var timeoutInterval: TimeInterval { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "timeoutInterval"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSNameSpecifier": {
    "access": "open",
    "kind": "swift.class",
@@ -161528,22 +161627,22 @@
     "URL()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURLRequest(im)allHTTPHeaderFields": {
+  "c:@M@Foundation@objc(cs)NSURLRequest(im)allHTTPHeaderFieldsValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func allHTTPHeaderFields() -> NSDictionary?",
+   "sig": "@objc func allHTTPHeaderFieldsValue() -> NSDictionary?",
    "title": [
     "NSURLRequest",
-    "allHTTPHeaderFields()"
+    "allHTTPHeaderFieldsValue()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURLRequest(im)httpMethod": {
+  "c:@M@Foundation@objc(cs)NSURLRequest(im)httpMethodValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func httpMethod() -> NSString",
+   "sig": "@objc func httpMethodValue() -> NSString",
    "title": [
     "NSURLRequest",
-    "httpMethod()"
+    "httpMethodValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURLRequest(im)init": {
@@ -161582,15 +161681,6 @@
     "mutableCopy()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURLRequest(im)setAllHTTPHeaderFields:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func setAllHTTPHeaderFields(_ h: NSDictionary?)",
-   "title": [
-    "NSURLRequest",
-    "setAllHTTPHeaderFields(_:)"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSURLRequest(im)setHTTPBody:": {
    "access": "public",
    "kind": "swift.method",
@@ -161609,22 +161699,112 @@
     "setHTTPMethod(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURLRequest(im)setTimeoutInterval:": {
+  "c:@M@Foundation@objc(cs)NSURLRequest(im)timeoutIntervalValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func setTimeoutInterval(_ t: Double)",
+   "sig": "@objc func timeoutIntervalValue() -> Double",
    "title": [
     "NSURLRequest",
-    "setTimeoutInterval(_:)"
+    "timeoutIntervalValue()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURLRequest(im)timeoutInterval": {
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)allHTTPHeaderFields": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func timeoutInterval() -> Double",
+   "kind": "swift.property",
+   "sig": "@objc var allHTTPHeaderFields: [String : String]? { get set }",
    "title": [
     "NSURLRequest",
-    "timeoutInterval()"
+    "allHTTPHeaderFields"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)allowsCellularAccess": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var allowsCellularAccess: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "allowsCellularAccess"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)allowsConstrainedNetworkAccess": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var allowsConstrainedNetworkAccess: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "allowsConstrainedNetworkAccess"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)allowsExpensiveNetworkAccess": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var allowsExpensiveNetworkAccess: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "allowsExpensiveNetworkAccess"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)allowsPersistentDNS": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var allowsPersistentDNS: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "allowsPersistentDNS"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)assumesHTTP3Capable": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var assumesHTTP3Capable: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "assumesHTTP3Capable"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)httpMethod": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var httpMethod: String? { get set }",
+   "title": [
+    "NSURLRequest",
+    "httpMethod"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)httpShouldHandleCookies": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var httpShouldHandleCookies: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "httpShouldHandleCookies"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)httpShouldUsePipelining": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var httpShouldUsePipelining: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "httpShouldUsePipelining"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)requiresDNSSECValidation": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var requiresDNSSECValidation: Bool { get set }",
+   "title": [
+    "NSURLRequest",
+    "requiresDNSSECValidation"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURLRequest(py)timeoutInterval": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var timeoutInterval: TimeInterval { get set }",
+   "title": [
+    "NSURLRequest",
+    "timeoutInterval"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURLResponse": {
@@ -191362,7 +191542,7 @@
   "s:10Foundation12NSURLRequestC11attributionAC11AttributionOvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var attribution: NSURLRequest.Attribution { get }",
+   "sig": "var attribution: NSURLRequest.Attribution { get set }",
    "title": [
     "NSURLRequest",
     "attribution"
@@ -191371,7 +191551,7 @@
   "s:10Foundation12NSURLRequestC11cachePolicyAC05CacheD0Ovp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var cachePolicy: NSURLRequest.CachePolicy { get }",
+   "sig": "var cachePolicy: NSURLRequest.CachePolicy { get set }",
    "title": [
     "NSURLRequest",
     "cachePolicy"
@@ -191380,7 +191560,7 @@
   "s:10Foundation12NSURLRequestC14httpBodyStreamAA05InputE0CSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var httpBodyStream: InputStream? { get }",
+   "sig": "var httpBodyStream: InputStream? { get set }",
    "title": [
     "NSURLRequest",
     "httpBodyStream"
@@ -191389,7 +191569,7 @@
   "s:10Foundation12NSURLRequestC15mainDocumentURLAA0E0VSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var mainDocumentURL: URL? { get }",
+   "sig": "var mainDocumentURL: URL? { get set }",
    "title": [
     "NSURLRequest",
     "mainDocumentURL"
@@ -191507,37 +191687,10 @@
   "s:10Foundation12NSURLRequestC18networkServiceTypeAC07NetworkdE0Ovp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var networkServiceType: NSURLRequest.NetworkServiceType { get }",
+   "sig": "var networkServiceType: NSURLRequest.NetworkServiceType { get set }",
    "title": [
     "NSURLRequest",
     "networkServiceType"
-   ]
-  },
-  "s:10Foundation12NSURLRequestC19allowsPersistentDNSSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var allowsPersistentDNS: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "allowsPersistentDNS"
-   ]
-  },
-  "s:10Foundation12NSURLRequestC19assumesHTTP3CapableSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var assumesHTTP3Capable: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "assumesHTTP3Capable"
-   ]
-  },
-  "s:10Foundation12NSURLRequestC20allowsCellularAccessSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var allowsCellularAccess: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "allowsCellularAccess"
    ]
   },
   "s:10Foundation12NSURLRequestC20supportsSecureCodingSbvpZ": {
@@ -191549,24 +191702,6 @@
     "supportsSecureCoding"
    ]
   },
-  "s:10Foundation12NSURLRequestC23httpShouldHandleCookiesSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var httpShouldHandleCookies: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "httpShouldHandleCookies"
-   ]
-  },
-  "s:10Foundation12NSURLRequestC23httpShouldUsePipeliningSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var httpShouldUsePipelining: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "httpShouldUsePipelining"
-   ]
-  },
   "s:10Foundation12NSURLRequestC23valueForHTTPHeaderFieldyAA8NSStringCSgAFF": {
    "access": "public",
    "kind": "swift.method",
@@ -191576,33 +191711,6 @@
     "valueForHTTPHeaderField(_:)"
    ]
   },
-  "s:10Foundation12NSURLRequestC24requiresDNSSECValidationSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var requiresDNSSECValidation: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "requiresDNSSECValidation"
-   ]
-  },
-  "s:10Foundation12NSURLRequestC28allowsExpensiveNetworkAccessSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var allowsExpensiveNetworkAccess: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "allowsExpensiveNetworkAccess"
-   ]
-  },
-  "s:10Foundation12NSURLRequestC30allowsConstrainedNetworkAccessSbvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var allowsConstrainedNetworkAccess: Bool { get }",
-   "title": [
-    "NSURLRequest",
-    "allowsConstrainedNetworkAccess"
-   ]
-  },
   "s:10Foundation12NSURLRequestC3URL11cachePolicy15timeoutIntervalAcaDV_AC05CacheE0OSdtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -191610,6 +191718,15 @@
    "title": [
     "NSURLRequest",
     "init(URL:cachePolicy:timeoutInterval:)"
+   ]
+  },
+  "s:10Foundation12NSURLRequestC3urlAA3URLVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var url: URL? { get set }",
+   "title": [
+    "NSURLRequest",
+    "url"
    ]
   },
   "s:10Foundation12NSURLRequestC5coderACSgAA7NSCoderC_tcfc": {
@@ -191642,7 +191759,7 @@
   "s:10Foundation12NSURLRequestC8httpBodyAA4DataVSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var httpBody: Data? { get }",
+   "sig": "var httpBody: Data? { get set }",
    "title": [
     "NSURLRequest",
     "httpBody"
@@ -234032,6 +234149,60 @@
     "sortRange(_:options:usingComparator:)"
    ]
   },
+  "s:10Foundation19NSMutableURLRequestC11attributionAA12NSURLRequestC11AttributionOvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var attribution: NSURLRequest.Attribution { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "attribution"
+   ]
+  },
+  "s:10Foundation19NSMutableURLRequestC11cachePolicyAA12NSURLRequestC05CacheE0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var cachePolicy: NSURLRequest.CachePolicy { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "cachePolicy"
+   ]
+  },
+  "s:10Foundation19NSMutableURLRequestC14httpBodyStreamAA05InputF0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var httpBodyStream: InputStream? { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "httpBodyStream"
+   ]
+  },
+  "s:10Foundation19NSMutableURLRequestC15mainDocumentURLAA0F0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var mainDocumentURL: URL? { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "mainDocumentURL"
+   ]
+  },
+  "s:10Foundation19NSMutableURLRequestC18networkServiceTypeAA12NSURLRequestC07NetworkeF0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var networkServiceType: NSURLRequest.NetworkServiceType { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "networkServiceType"
+   ]
+  },
+  "s:10Foundation19NSMutableURLRequestC3urlAA3URLVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var url: URL? { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "url"
+   ]
+  },
   "s:10Foundation19NSMutableURLRequestC8addValue_18forHTTPHeaderFieldySS_SStF": {
    "access": "public",
    "kind": "swift.method",
@@ -234039,6 +234210,15 @@
    "title": [
     "NSMutableURLRequest",
     "addValue(_:forHTTPHeaderField:)"
+   ]
+  },
+  "s:10Foundation19NSMutableURLRequestC8httpBodyAA4DataVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var httpBody: Data? { get set }",
+   "title": [
+    "NSMutableURLRequest",
+    "httpBody"
    ]
   },
   "s:10Foundation19NSNotificationQueueC18notificationCenterAcA0bE0C_tcfc": {

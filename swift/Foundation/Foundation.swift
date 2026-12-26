@@ -7000,46 +7000,104 @@ public class NSKeyedUnarchiver: NSObject {
 
 @objc(NSURLRequest)
 public class NSURLRequest: NSObject {
-    var url: NSURL? = nil
-    var method: String = "GET"
-    var timeout: Double = 60.0
-    var body: NSData? = nil
-    var headers: NSDictionary? = nil
+    var _url: NSURL? = nil
+    var _method: String = "GET"
+    var _timeout: Double = 60.0
+    var _body: NSData? = nil
+    var _headers: NSDictionary? = nil
+    var _cachePolicy: NSURLRequest.CachePolicy = .useProtocolCachePolicy
+    var _allowsCellularAccess: Bool = true
+    var _allowsConstrainedNetworkAccess: Bool = true
+    var _allowsExpensiveNetworkAccess: Bool = true
+    var _allowsPersistentDNS: Bool = true
+    var _assumesHTTP3Capable: Bool = false
+    var _attribution: NSURLRequest.Attribution = .developer
+    var _mainDocumentURL: Foundation.URL? = nil
+    var _networkServiceType: NSURLRequest.NetworkServiceType = .default
+    var _requiresDNSSECValidation: Bool = false
+    var _httpShouldHandleCookies: Bool = true
+    var _httpShouldUsePipelining: Bool = false
+    var _httpBodyStream: InputStream? = nil
 
     @objc public override init() {
         super.init()
     }
     @objc(initWithURL:) public init(url: NSURL?) {
         super.init()
-        self.url = url
+        self._url = url
     }
     @objc(initWithURL:cachePolicy:timeoutInterval:) public init(url: NSURL?, cachePolicy: Int, timeoutInterval: Double) {
         super.init()
-        self.url = url
-        self.timeout = timeoutInterval
+        self._url = url
+        self._timeout = timeoutInterval
     }
-    @objc public func URL() -> NSURL? { return url }
-    @objc public func httpMethod() -> NSString { return NSString(utf8String: method) }
-    @objc public func setHTTPMethod(_ m: NSString) { method = m.utf8String.map { String(cString: $0) } ?? "GET" }
-    @objc public func timeoutInterval() -> Double { return timeout }
-    @objc public func setTimeoutInterval(_ t: Double) { timeout = t }
-    @objc public func HTTPBody() -> NSData? { return body }
-    @objc public func setHTTPBody(_ d: NSData?) { body = d }
-    @objc(HTTPBodyData) public func httpBodyData() -> NSData? { return body }
-    @objc public func allHTTPHeaderFields() -> NSDictionary? { return headers }
-    @objc public func setAllHTTPHeaderFields(_ h: NSDictionary?) { headers = h }
-    public func valueForHTTPHeaderField(_ f: NSString) -> NSString? { return headers?.stringForKey(f) }
+    public var url: Foundation.URL? {
+        get { return _url.map { Foundation.URL($0) } }
+        set { _url = newValue.map { $0.ns } }
+    }
+    @objc public var httpMethod: String? {
+        get { return _method }
+        set { _method = newValue ?? "GET" }
+    }
+    @objc public var timeoutInterval: TimeInterval {
+        get { return _timeout }
+        set { _timeout = newValue }
+    }
+    public var httpBody: Data? {
+        get { return _body.map { Data($0) } }
+        set { _body = newValue.map { $0.ns } }
+    }
+    public var httpBodyStream: InputStream? {
+        get { return _httpBodyStream }
+        set { _httpBodyStream = newValue }
+    }
+    @objc public var allHTTPHeaderFields: [String : String]? {
+        get {
+            guard let h = _headers else { return nil }
+            var out: [String: String] = [:]
+            for k in h.allKeysArray().allObjectsSwift() {
+                if let ks = k as? NSString, let s = ks.utf8String, let v = h.stringForKey(ks), let p = v.utf8String { out[String(cString: s)] = String(cString: p) }
+            }
+            return out
+        }
+        set {
+            let d = NSMutableDictionary()
+            if let n = newValue { for (k, v) in n { d.setObject(NSString(utf8String: v), forKey: NSString(utf8String: k)) } }
+            _headers = d
+        }
+    }
+    public var cachePolicy: NSURLRequest.CachePolicy { get { return _cachePolicy } set { _cachePolicy = newValue } }
+    @objc public var allowsCellularAccess: Bool { get { return _allowsCellularAccess } set { _allowsCellularAccess = newValue } }
+    @objc public var allowsExpensiveNetworkAccess: Bool { get { return _allowsExpensiveNetworkAccess } set { _allowsExpensiveNetworkAccess = newValue } }
+    @objc public var allowsConstrainedNetworkAccess: Bool { get { return _allowsConstrainedNetworkAccess } set { _allowsConstrainedNetworkAccess = newValue } }
+    @objc public var allowsPersistentDNS: Bool { get { return _allowsPersistentDNS } set { _allowsPersistentDNS = newValue } }
+    @objc public var assumesHTTP3Capable: Bool { get { return _assumesHTTP3Capable } set { _assumesHTTP3Capable = newValue } }
+    public var attribution: NSURLRequest.Attribution { get { return _attribution } set { _attribution = newValue } }
+    public var mainDocumentURL: Foundation.URL? { get { return _mainDocumentURL } set { _mainDocumentURL = newValue } }
+    public var networkServiceType: NSURLRequest.NetworkServiceType { get { return _networkServiceType } set { _networkServiceType = newValue } }
+    @objc public var requiresDNSSECValidation: Bool { get { return _requiresDNSSECValidation } set { _requiresDNSSECValidation = newValue } }
+    @objc public var httpShouldHandleCookies: Bool { get { return _httpShouldHandleCookies } set { _httpShouldHandleCookies = newValue } }
+    @objc public var httpShouldUsePipelining: Bool { get { return _httpShouldUsePipelining } set { _httpShouldUsePipelining = newValue } }
+    @objc public func URL() -> NSURL? { return _url }
+    @objc public func httpMethodValue() -> NSString { return NSString(utf8String: _method) }
+    @objc public func setHTTPMethod(_ m: NSString) { _method = m.utf8String.map { String(cString: $0) } ?? "GET" }
+    @objc public func timeoutIntervalValue() -> Double { return _timeout }
+    @objc public func HTTPBody() -> NSData? { return _body }
+    @objc public func setHTTPBody(_ d: NSData?) { _body = d }
+    @objc(HTTPBodyData) public func httpBodyData() -> NSData? { return _body }
+    @objc public func allHTTPHeaderFieldsValue() -> NSDictionary? { return _headers }
+    public func valueForHTTPHeaderField(_ f: NSString) -> NSString? { return _headers?.stringForKey(f) }
     public func setValue(_ v: NSString?, forHTTPHeaderField f: NSString) {
-        if headers == nil { headers = NSDictionary() }
-        if let v { headers!.setObject(v, forKey: f) }
+        if _headers == nil { _headers = NSDictionary() }
+        if let v { _headers!.setObject(v, forKey: f) }
     }
     public class func request(with url: NSURL?) -> NSURLRequest { return NSURLRequest(url: url) }
     @objc public func mutableCopy() -> NSMutableURLRequest {
-        let m = NSMutableURLRequest(url: url)
-        m.method = method
-        m.timeout = timeout
-        m.body = body
-        m.headers = headers
+        let m = NSMutableURLRequest(url: _url)
+        m._method = _method
+        m._timeout = _timeout
+        m._body = _body
+        m._headers = _headers
         return m
     }
 }
@@ -7051,6 +7109,24 @@ public class NSMutableURLRequest: NSURLRequest {
     @objc public override init(url: NSURL?, cachePolicy: Int, timeoutInterval: Double) {
         super.init(url: url, cachePolicy: cachePolicy, timeoutInterval: timeoutInterval)
     }
+    public override var url: Foundation.URL? { get { return super.url } set { super.url = newValue } }
+    @objc public override var httpMethod: String? { get { return super.httpMethod } set { super.httpMethod = newValue } }
+    @objc public override var timeoutInterval: TimeInterval { get { return super.timeoutInterval } set { super.timeoutInterval = newValue } }
+    public override var httpBody: Data? { get { return super.httpBody } set { super.httpBody = newValue } }
+    public override var httpBodyStream: InputStream? { get { return super.httpBodyStream } set { super.httpBodyStream = newValue } }
+    @objc public override var allHTTPHeaderFields: [String : String]? { get { return super.allHTTPHeaderFields } set { super.allHTTPHeaderFields = newValue } }
+    public override var cachePolicy: NSURLRequest.CachePolicy { get { return super.cachePolicy } set { super.cachePolicy = newValue } }
+    @objc public override var allowsCellularAccess: Bool { get { return super.allowsCellularAccess } set { super.allowsCellularAccess = newValue } }
+    @objc public override var allowsExpensiveNetworkAccess: Bool { get { return super.allowsExpensiveNetworkAccess } set { super.allowsExpensiveNetworkAccess = newValue } }
+    @objc public override var allowsConstrainedNetworkAccess: Bool { get { return super.allowsConstrainedNetworkAccess } set { super.allowsConstrainedNetworkAccess = newValue } }
+    @objc public override var allowsPersistentDNS: Bool { get { return super.allowsPersistentDNS } set { super.allowsPersistentDNS = newValue } }
+    @objc public override var assumesHTTP3Capable: Bool { get { return super.assumesHTTP3Capable } set { super.assumesHTTP3Capable = newValue } }
+    public override var attribution: NSURLRequest.Attribution { get { return super.attribution } set { super.attribution = newValue } }
+    public override var mainDocumentURL: Foundation.URL? { get { return super.mainDocumentURL } set { super.mainDocumentURL = newValue } }
+    public override var networkServiceType: NSURLRequest.NetworkServiceType { get { return super.networkServiceType } set { super.networkServiceType = newValue } }
+    @objc public override var requiresDNSSECValidation: Bool { get { return super.requiresDNSSECValidation } set { super.requiresDNSSECValidation = newValue } }
+    @objc public override var httpShouldHandleCookies: Bool { get { return super.httpShouldHandleCookies } set { super.httpShouldHandleCookies = newValue } }
+    @objc public override var httpShouldUsePipelining: Bool { get { return super.httpShouldUsePipelining } set { super.httpShouldUsePipelining = newValue } }
 }
 
 @objc(NSURLResponse)
@@ -7099,7 +7175,7 @@ public class NSHTTPURLResponse: NSURLResponse {
 }
 
 private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse?, NSError?) {
-    guard let u = req.url else {
+    guard let u = req._url else {
         let ui = NSDictionary()
         ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "unsupported URL"))
         return (nil, nil, NSError(domain: "NSURLErrorDomain", code: -1002, userInfo: ui))
@@ -7107,8 +7183,8 @@ private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse
     // Real HTTP(S) path over the host socket layer (net_shims).
     if let absP = u.absoluteStringCString(), let absStr = String(validatingUTF8: absP),
        absStr.hasPrefix("http://") || absStr.hasPrefix("https://") {
-        let method = String(cString: req.httpMethod().utf8String!)
-        let body: Data? = req.HTTPBody().map { Data($0) }
+        let method = req._method
+        let body: Data? = req._body.map { Data($0) }
         let res = _dwNetHTTP(absStr, method: method, body: body)
         if res.error != 0 {
             let ui = NSDictionary()

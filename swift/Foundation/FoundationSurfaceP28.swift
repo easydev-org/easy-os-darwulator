@@ -14480,21 +14480,7 @@ public extension NSURLDownload {
 }
 
 public extension NSURLRequest {
-    public var allowsCellularAccess: Bool { get { fatalError() } }
-    public var allowsConstrainedNetworkAccess: Bool { get { fatalError() } }
-    public var allowsExpensiveNetworkAccess: Bool { get { fatalError() } }
-    public var allowsPersistentDNS: Bool { get { fatalError() } }
-    public var assumesHTTP3Capable: Bool { get { fatalError() } }
-    public var attribution: NSURLRequest.Attribution { get { fatalError() } }
-    public var cachePolicy: NSURLRequest.CachePolicy { get { fatalError() } }
-    public var httpBody: Data? { get { fatalError() } }
-    public var httpBodyStream: InputStream? { get { fatalError() } }
-    public var httpShouldHandleCookies: Bool { get { fatalError() } }
-    public var httpShouldUsePipelining: Bool { get { fatalError() } }
     public convenience init(URL: URL, cachePolicy: NSURLRequest.CachePolicy, timeoutInterval: TimeInterval) { fatalError() }
-    public var mainDocumentURL: URL? { get { fatalError() } }
-    public var networkServiceType: NSURLRequest.NetworkServiceType { get { fatalError() } }
-    public var requiresDNSSECValidation: Bool { get { fatalError() } }
     public class var supportsSecureCoding: Bool { fatalError() }
     public func value(forHTTPHeaderField field: String) -> String? { fatalError() }
 }

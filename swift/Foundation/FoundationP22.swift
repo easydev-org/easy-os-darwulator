@@ -1180,16 +1180,16 @@ public class NSURLCache: NSObject {
     }
     @objc public class func sharedURLCache() -> NSURLCache { return _shared! }
     public func cachedResponse(for request: NSURLRequest) -> CachedURLResponse? {
-        guard let u = request.url?.absoluteStringCString().map({ String(cString: $0) }) else { return nil }
+        guard let u = request.url?.absoluteString else { return nil }
         guard let (d, r) = store[u] else { return nil }
         return CachedURLResponse(response: r, data: d)
     }
     public func storeCachedResponse(_ cachedResponse: CachedURLResponse, for request: NSURLRequest) {
-        guard let u = request.url?.absoluteStringCString().map({ String(cString: $0) }) else { return }
+        guard let u = request.url?.absoluteString else { return }
         store[u] = (cachedResponse.data, cachedResponse.response)
     }
     public func removeCachedResponse(for request: NSURLRequest) {
-        if let u = request.url?.absoluteStringCString().map({ String(cString: $0) }) { store.removeValue(forKey: u) }
+        if let u = request.url?.absoluteString { store.removeValue(forKey: u) }
     }
     public func removeAllCachedResponses() { store.removeAll() }
     @objc public func cachedResponseCount() -> Int { return store.count }

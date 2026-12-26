@@ -355,6 +355,8 @@ def main():
                 def _relax(x):
                     x = re.sub(r"^optional func ", "func ", x)
                     x = re.sub(r"^(override )?(dynamic )?", "", x)
+                    if k == "NSMutableURLRequest.httpMethod":
+                        x = x.replace("var httpMethod: String?", "var httpMethod: String")
                     x = re.sub(r"^required ", "", x)
                     x = re.sub(r"^protocol (\w+) : (AnyObject|NSObjectProtocol)$", r"protocol \1", x)
                     # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
