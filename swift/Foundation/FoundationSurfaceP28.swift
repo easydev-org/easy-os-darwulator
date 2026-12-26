@@ -7711,9 +7711,13 @@ public extension AttributedString {
     public init(contentsOf url: URL, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
     public init(extendedGraphemeClusterLiteral value: String) { fatalError() }
     public init(localized resource: LocalizedStringResource) { fatalError() }
+    public init(localized key: StaticString, defaultValue: LocalizationValue, options: AttributedString.LocalizationOptions, table: String?, bundle: Bundle?, locale: Locale?, comment: StaticString?) { fatalError() }
+    public init<S>(localized key: StaticString, defaultValue: LocalizationValue, options: AttributedString.LocalizationOptions, table: String?, bundle: Bundle?, locale: Locale?, comment: StaticString?, including scope: S.Type) where S : AttributeScope { fatalError() }
     public init<S>(localized resource: LocalizedStringResource, including scope: S.Type) where S : AttributeScope { fatalError() }
     public init(localized resource: LocalizedStringResource, options: AttributedString.LocalizationOptions) { fatalError() }
     public init<S>(localized resource: LocalizedStringResource, options: AttributedString.LocalizationOptions, including scope: S.Type) where S : AttributeScope { fatalError() }
+    public init(localized key: LocalizationValue, options: AttributedString.LocalizationOptions, table: String?, bundle: Bundle?, locale: Locale?, comment: StaticString?) { fatalError() }
+    public init<S>(localized key: LocalizationValue, options: AttributedString.LocalizationOptions, table: String?, bundle: Bundle?, locale: Locale?, comment: StaticString?, including scope: S.Type) where S : AttributeScope { fatalError() }
     public init<S>(markdown: Data, including scope: S.Type, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws where S : AttributeScope { fatalError() }
     public init(markdown: Data, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
     public init(unicodeScalarLiteral value: String) { fatalError() }
@@ -8492,6 +8496,7 @@ public extension ByteCountFormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { get { fatalError() } set { fatalError() } }
     public func locale(_ locale: Locale) -> ByteCountFormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -8509,6 +8514,7 @@ public extension ByteCountFormatStyle.Attributed {
     public var includesActualByteCount: Bool { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> ByteCountFormatStyle.Attributed { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -8958,6 +8964,7 @@ public extension Date.AnchoredRelativeFormatStyle {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { get { fatalError() } set { fatalError() } }
     public func locale(_ locale: Locale) -> Date.AnchoredRelativeFormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -8973,6 +8980,7 @@ public extension Date.AttributedStyle {
     public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Date.AttributedStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -8985,6 +8993,7 @@ public extension Date.ComponentsFormatStyle {
     public func input(after input: Range<Date>) -> Range<Date>? { fatalError() }
     public func input(before input: Range<Date>) -> Range<Date>? { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
 }
@@ -9041,6 +9050,7 @@ public extension Date.FormatStyle {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Date.FormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9072,6 +9082,7 @@ public extension Date.FormatStyle.Attributed {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Date.FormatStyle.Attributed { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9325,6 +9336,7 @@ public extension Date.ISO8601FormatStyle {
     public static func iso8601Date(timeZone: TimeZone, dateSeparator: Date.ISO8601FormatStyle.DateSeparator) -> Self { fatalError() }
     public static func iso8601WithTimeZone(includingFractionalSeconds: Bool, dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeSeparator: Date.ISO8601FormatStyle.TimeSeparator, timeZoneSeparator: Date.ISO8601FormatStyle.TimeZoneSeparator) -> Self { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Self { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9369,6 +9381,7 @@ public extension Date.IntervalFormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var interval: Date.IntervalFormatStyle { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Date.IntervalFormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9413,6 +9426,7 @@ public extension Date.RelativeFormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Date.RelativeFormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9456,6 +9470,7 @@ public extension Date.VerbatimFormatStyle {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale? { fatalError() }
     public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9476,6 +9491,7 @@ public extension Date.VerbatimFormatStyle.Attributed {
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle.Attributed { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9664,6 +9680,7 @@ public extension Decimal.FormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle { fatalError() }
     public static func localizedDecimal(locale: Locale) -> Self { fatalError() }
@@ -9683,6 +9700,7 @@ public extension Decimal.FormatStyle.Attributed {
     public func format(_ value: Decimal) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle.Attributed { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9700,6 +9718,7 @@ public extension Decimal.FormatStyle.Currency {
     public init(code: String, locale: Locale) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle.Currency { fatalError() }
     public static func localizedCurrency(code: Locale.Currency, locale: Locale) -> Self { fatalError() }
@@ -9724,6 +9743,7 @@ public extension Decimal.FormatStyle.Percent {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Decimal.FormatStyle.Percent { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -9749,6 +9769,8 @@ public extension Dimension {
 }
 
 public extension DistributedNotificationCenter {
+    public func addObserver(_ observer: Any, selector aSelector: Selector, name aName: NSNotification.Name?, object anObject: String?) { fatalError() }
+    public func addObserver(_ observer: Any, selector: Selector, name: NSNotification.Name?, object: String?, suspensionBehavior: DistributedNotificationCenter.SuspensionBehavior) { fatalError() }
     public class func `default`() -> DistributedNotificationCenter { fatalError() }
     public class func forType(_ notificationCenterType: DistributedNotificationCenter.CenterType) -> DistributedNotificationCenter { fatalError() }
     public convenience init(forType notificationCenterType: DistributedNotificationCenter.CenterType) { fatalError() }
@@ -10054,6 +10076,7 @@ public extension FloatingPointFormatStyle {
     public var hashValue: Int { get { fatalError() } }
     public init(locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public static func localizedDouble(locale: Locale) -> Self { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -10071,6 +10094,7 @@ public extension FloatingPointFormatStyle.Attributed {
     public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Attributed { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -10089,6 +10113,7 @@ public extension FloatingPointFormatStyle.Currency {
     public init(code: String, locale: Locale) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Currency { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -10113,6 +10138,7 @@ public extension FloatingPointFormatStyle.Percent {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Percent { fatalError() }
     public static func localizedDoublePercentage(locale: Locale) -> Self { fatalError() }
@@ -10143,6 +10169,7 @@ public extension FormatStyle {
     public static var interval: Date.IntervalFormatStyle { fatalError() }
     public static var iso8601: Date.ISO8601FormatStyle { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func name(style: PersonNameComponents.FormatStyle.Style) -> Self { fatalError() }
@@ -10313,6 +10340,7 @@ public extension IntegerFormatStyle {
     public var hashValue: Int { get { fatalError() } }
     public init(locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public static func localizedInteger(locale: Locale) -> Self { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -10331,6 +10359,7 @@ public extension IntegerFormatStyle.Attributed {
     public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> IntegerFormatStyle.Attributed { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -10349,6 +10378,7 @@ public extension IntegerFormatStyle.Currency {
     public init(code: String, locale: Locale) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> IntegerFormatStyle.Currency { fatalError() }
     public static func localizedIntegerCurrency(code: Locale.Currency, locale: Locale) -> Self { fatalError() }
@@ -10374,6 +10404,7 @@ public extension IntegerFormatStyle.Percent {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> IntegerFormatStyle.Percent { fatalError() }
     public static func localizedIntegerPercentage(locale: Locale) -> Self { fatalError() }
@@ -10467,6 +10498,7 @@ public extension ListFormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(memberStyle: Style) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var listType: ListFormatStyle<Style, Base>.ListType { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> ListFormatStyle<Style, Base> { fatalError() }
@@ -11230,6 +11262,7 @@ public extension Measurement.AttributedStyle {
     public func format(_ measurement: Measurement<UnitTemperature>) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.AttributedStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitTemperature>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -11245,6 +11278,7 @@ public extension Measurement.AttributedStyle.ByteCount {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: Measurement<UnitTemperature>.AttributedStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.AttributedStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { get { fatalError() } set { fatalError() } }
     public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.AttributedStyle.ByteCount { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -11263,6 +11297,7 @@ public extension Measurement.FormatStyle {
     public init(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
     public init(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, locale: Locale, usage: MeasurementFormatUnitUsage<UnitTemperature>, numberFormatStyle: FloatingPointFormatStyle?) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.FormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -11283,6 +11318,7 @@ public extension Measurement.FormatStyle.ByteCount {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: Measurement<UnitTemperature>.FormatStyle.ByteCount.Style, allowedUnits: Measurement<UnitTemperature>.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> Measurement<UnitTemperature>.FormatStyle.ByteCount { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -11586,6 +11622,7 @@ public extension NSArray {
     public func sortedArray(_ comparator: (Any, Any, UnsafeMutableRawPointer?) -> Int, context: UnsafeMutableRawPointer?, hint: Data?) -> [Any] { fatalError() }
     public func sortedArray(comparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
     public func sortedArray(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
+    public func sortedArray(using comparator: Selector) -> [Any] { fatalError() }
     public var sortedArrayHint: Data { get { fatalError() } }
     public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Any) throws -> Bool) rethrows -> [ArraySlice<Any>] { fatalError() }
     public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Any, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
@@ -11604,7 +11641,9 @@ public extension NSAssertionHandler {
 }
 
 public extension NSAttributedString {
+    public func attribute(_ attrName: NSAttributedString.Key, at location: Int, longestEffectiveRange range: NSRangePointer?, in rangeLimit: NSRange) -> Any? { fatalError() }
     public func attributedSubstring(from range: NSRange) -> NSAttributedString { fatalError() }
+    public func attributes(at location: Int, longestEffectiveRange range: NSRangePointer?, in rangeLimit: NSRange) -> [NSAttributedString.Key : Any] { fatalError() }
     public func enumerateAttribute(_ attrName: NSAttributedString.Key, in enumerationRange: NSRange, options opts: NSAttributedString.EnumerationOptions, using block: (Any?, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateAttributes(in enumerationRange: NSRange, options opts: NSAttributedString.EnumerationOptions, using block: ([NSAttributedString.Key : Any], NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func inflecting() -> NSAttributedString { fatalError() }
@@ -11908,6 +11947,8 @@ public extension NSCoder {
 
 public extension NSComparisonPredicate {
     public var comparisonPredicateModifier: NSComparisonPredicate.Modifier { get { fatalError() } }
+    public var customSelector: Selector? { get { fatalError() } }
+    public convenience init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, customSelector selector: Selector) { fatalError() }
     public convenience init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, modifier: NSComparisonPredicate.Modifier, type: NSComparisonPredicate.Operator, options: NSComparisonPredicate.Options) { fatalError() }
     public var predicateOperatorType: NSComparisonPredicate.Operator { get { fatalError() } }
 }
@@ -12231,6 +12272,7 @@ public extension NSDictionary {
     public func keysOfEntries(passingTest predicate: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Set<AnyHashable> { fatalError() }
     public func keysSortedByValue(comparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
     public func keysSortedByValue(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
+    public func keysSortedByValue(using comparator: Selector) -> [Any] { fatalError() }
     public func map<T, E>(_ transform: ((key: Any, value: Any)) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
     public func objectEnumerator() -> NSEnumerator { fatalError() }
     public func objects(forKeys keys: [Any], notFoundMarker marker: Any) -> [Any] { fatalError() }
@@ -12591,6 +12633,7 @@ public extension NSIndexSet {
     public func first(where predicate: (Int) throws -> Bool) rethrows -> Int? { fatalError() }
     public func flatMap<SegmentOfResult>(_ transform: (Int) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
     public func forEach(_ body: (Int) throws -> Void) rethrows { fatalError() }
+    public func getIndexes(_ indexBuffer: UnsafeMutablePointer<Int>, maxCount bufferSize: Int, inIndexRange range: NSRangePointer?) -> Int { fatalError() }
     public func index(in range: NSRange, options opts: NSEnumerationOptions, passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func index(options opts: NSEnumerationOptions, passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func index(passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
@@ -12804,10 +12847,15 @@ public extension NSLinguisticTagger {
     public func enumerateTags(in range: NSRange, scheme tagScheme: NSLinguisticTagScheme, options opts: NSLinguisticTagger.Options, using block: (NSLinguisticTag?, NSRange, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateTags(in range: NSRange, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, using block: (NSLinguisticTag?, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public convenience init(tagSchemes: [NSLinguisticTagScheme], options opts: Int) { fatalError() }
+    public func orthography(at charIndex: Int, effectiveRange: NSRangePointer?) -> NSOrthography? { fatalError() }
+    public func possibleTags(at charIndex: Int, scheme tagScheme: String, tokenRange: NSRangePointer?, sentenceRange: NSRangePointer?, scores: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> [String]? { fatalError() }
     public func sentenceRange(for range: NSRange) -> NSRange { fatalError() }
     public func setOrthography(_ orthography: NSOrthography?, range: NSRange) { fatalError() }
     public var string: String? { get { fatalError() } set { fatalError() } }
     public func stringEdited(in newRange: NSRange, changeInLength delta: Int) { fatalError() }
+    public func tag(at charIndex: Int, scheme: NSLinguisticTagScheme, tokenRange: NSRangePointer?, sentenceRange: NSRangePointer?) -> NSLinguisticTag? { fatalError() }
+    public func tag(at charIndex: Int, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, tokenRange: NSRangePointer?) -> NSLinguisticTag? { fatalError() }
+    public class func tag(for string: String, at charIndex: Int, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, orthography: NSOrthography?, tokenRange: NSRangePointer?) -> NSLinguisticTag? { fatalError() }
     public var tagSchemes: [NSLinguisticTagScheme] { get { fatalError() } }
     public class func tags(for string: String, range: NSRange, unit: NSLinguisticTaggerUnit, scheme: NSLinguisticTagScheme, options: NSLinguisticTagger.Options, orthography: NSOrthography?, tokenRanges: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> [NSLinguisticTag] { fatalError() }
     public func tags(in range: NSRange, scheme tagScheme: String, options opts: NSLinguisticTagger.Options, tokenRanges: AutoreleasingUnsafeMutablePointer<NSArray?>?) -> [String] { fatalError() }
@@ -13036,6 +13084,7 @@ public extension NSMutableArray {
     public func sort(_ compare: (Any, Any, UnsafeMutableRawPointer?) -> Int, context: UnsafeMutableRawPointer?) { fatalError() }
     public func sort(comparator cmptr: (Any, Any) -> ComparisonResult) { fatalError() }
     public func sort(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) { fatalError() }
+    public func sort(using comparator: Selector) { fatalError() }
 }
 
 public extension NSMutableAttributedString {
@@ -13131,6 +13180,7 @@ public extension NSMutableSet {
 
 public extension NSMutableString {
     public func appendFormat(_ format: NSString, _ args: any CVarArg...) { fatalError() }
+    public func applyTransform(_ transform: StringTransform, reverse: Bool, range: NSRange, updatedRange resultingRange: NSRangePointer?) -> Bool { fatalError() }
     public func deleteCharacters(in range: NSRange) { fatalError() }
     public func insert(_ aString: String, at loc: Int) { fatalError() }
     public func replaceCharacters(in range: NSRange, with aString: String) { fatalError() }
@@ -13395,6 +13445,8 @@ public extension NSPredicate {
 }
 
 public extension NSProtocolChecker {
+    public convenience init(target anObject: NSObject, protocol aProtocol: Protocol) { fatalError() }
+    public var `protocol`: Protocol { get { fatalError() } }
     public var target: NSObject? { get { fatalError() } }
 }
 
@@ -13477,6 +13529,7 @@ public extension NSScriptClassDescription {
     public func isLocationRequiredToCreate(forKey toManyRelationshipKey: String) -> Bool { fatalError() }
     public func key(withAppleEventCode appleEventCode: FourCharCode) -> String? { fatalError() }
     public func matchesAppleEventCode(_ appleEventCode: FourCharCode) -> Bool { fatalError() }
+    public func selector(forCommand commandDescription: NSScriptCommandDescription) -> Selector? { fatalError() }
     public var suiteName: String? { get { fatalError() } }
     public var superclass: NSScriptClassDescription? { get { fatalError() } }
     public func supportsCommand(_ commandDescription: NSScriptCommandDescription) -> Bool { fatalError() }
@@ -13485,6 +13538,7 @@ public extension NSScriptClassDescription {
 
 public extension NSScriptCoercionHandler {
     public func coerceValue(_ value: Any, to toClass: AnyClass) -> Any? { fatalError() }
+    public func registerCoercer(_ coercer: Any, selector: Selector, toConvertFrom fromClass: AnyClass, to toClass: AnyClass) { fatalError() }
     public class func shared() -> NSScriptCoercionHandler { fatalError() }
 }
 
@@ -13519,6 +13573,7 @@ public extension NSScriptCommandDescription {
     public var commandClassName: String { get { fatalError() } }
     public var commandName: String { get { fatalError() } }
     public func createCommandInstance() -> NSScriptCommand { fatalError() }
+    public func createCommandInstance(with zone: NSZone?) -> NSScriptCommand { fatalError() }
     public convenience init?(coder inCoder: NSCoder) { fatalError() }
     public convenience init?(suiteName: String, commandName: String, dictionary commandDeclaration: [AnyHashable : Any]?) { fatalError() }
     public func isOptionalArgument(withName argumentName: String) -> Bool { fatalError() }
@@ -13639,8 +13694,10 @@ public extension NSSortDescriptor {
     public var comparator: Comparator { get { fatalError() } }
     public func compare(_ object1: Any, to object2: Any) -> ComparisonResult { fatalError() }
     public convenience init(key: String?, ascending: Bool, comparator cmptr: @escaping Comparator) { fatalError() }
+    public convenience init(key: String?, ascending: Bool, selector: Selector?) { fatalError() }
     public var keyPath: AnyKeyPath? { get { fatalError() } }
     public var reversedSortDescriptor: Any { get { fatalError() } }
+    public var selector: Selector? { get { fatalError() } }
 }
 
 public extension NSSortOptions {
@@ -13696,6 +13753,7 @@ public extension NSString {
     public var fastestEncoding: UInt { get { fatalError() } }
     public var fileSystemRepresentation: UnsafePointer<CChar> { get { fatalError() } }
     public func folding(options: NSString.CompareOptions, locale: Locale?) -> String { fatalError() }
+    public func getBytes(_ buffer: UnsafeMutableRawPointer?, maxLength maxBufferCount: Int, usedLength usedBufferCount: UnsafeMutablePointer<Int>?, encoding: UInt, options: NSString.EncodingConversionOptions, range: NSRange, remaining leftover: NSRangePointer?) -> Bool { fatalError() }
     public func getCString(_ buffer: UnsafeMutablePointer<CChar>, maxLength maxBufferCount: Int, encoding: UInt) -> Bool { fatalError() }
     public func getCharacters(_ buffer: UnsafeMutablePointer<unichar>) { fatalError() }
     public func getCharacters(_ buffer: UnsafeMutablePointer<unichar>, range: NSRange) { fatalError() }
@@ -13851,6 +13909,7 @@ public extension NSTextCheckingResult {
     public class func phoneNumberCheckingResult(range: NSRange, phoneNumber: String) -> NSTextCheckingResult { fatalError() }
     public class func quoteCheckingResult(range: NSRange, replacementString: String) -> NSTextCheckingResult { fatalError() }
     public var regularExpression: NSRegularExpression? { get { fatalError() } }
+    public class func regularExpressionCheckingResult(ranges: NSRangePointer, count: Int, regularExpression: NSRegularExpression) -> NSTextCheckingResult { fatalError() }
     public class func replacementCheckingResult(range: NSRange, replacementString: String) -> NSTextCheckingResult { fatalError() }
     public var resultType: NSTextCheckingResult.CheckingType { get { fatalError() } }
     public class func spellCheckingResult(range: NSRange) -> NSTextCheckingResult { fatalError() }
@@ -14263,6 +14322,18 @@ public extension NSXPCConnection.Options {
     public static var privileged: NSXPCConnection.Options { fatalError() }
 }
 
+public extension NSXPCInterface {
+    public func classes(for sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> Set<AnyHashable> { fatalError() }
+    public func forSelector(_ sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> NSXPCInterface? { fatalError() }
+    public convenience init(with protocol: Protocol) { fatalError() }
+    public convenience init(withProtocol protocol: Protocol) { fatalError() }
+    public var `protocol`: Protocol { get { fatalError() } set { fatalError() } }
+    public func setClasses(_ classes: Set<AnyHashable>, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { fatalError() }
+    public func setInterface(_ ifc: NSXPCInterface, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { fatalError() }
+    public func setXPCType(_ type: xpc_type_t, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { fatalError() }
+    public func xpcType(for sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> xpc_type_t? { fatalError() }
+}
+
 public extension NSXPCListener {
     public func activate() { fatalError() }
     public class func anonymous() -> NSXPCListener { fatalError() }
@@ -14336,6 +14407,7 @@ public extension Notification {
 }
 
 public extension NotificationCenter {
+    public func addObserver(_ observer: Any, selector aSelector: Selector, name aName: NSNotification.Name?, object anObject: Any?) { fatalError() }
     public func addObserver(forName name: NSNotification.Name?, object obj: Any?, queue: OperationQueue?, using block: @escaping @Sendable (Notification) -> Void) -> NSObjectProtocol { fatalError() }
     public class var `default`: NotificationCenter { fatalError() }
     public func notifications(named name: Notification.Name, object: (any AnyObject & Sendable)?) -> NotificationCenter.Notifications { fatalError() }
@@ -14830,6 +14902,7 @@ public extension PersonNameComponents.AttributedStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> PersonNameComponents.AttributedStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -14846,6 +14919,7 @@ public extension PersonNameComponents.FormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> PersonNameComponents.FormatStyle { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -15575,8 +15649,10 @@ public extension Thread {
     public func cancel() { fatalError() }
     public class var current: Thread { fatalError() }
     public class func detachNewThread(_ block: @escaping @Sendable () -> Void) { fatalError() }
+    public class func detachNewThreadSelector(_ selector: Selector, toTarget target: Any, with argument: Any?) { fatalError() }
     public class func exit() { fatalError() }
     public convenience init(block: @escaping @Sendable () -> Void) { fatalError() }
+    public convenience init(target: Any, selector: Selector, object argument: Any?) { fatalError() }
     public var isCancelled: Bool { get { fatalError() } }
     public var isExecuting: Bool { get { fatalError() } }
     public var isFinished: Bool { get { fatalError() } }
@@ -15612,6 +15688,10 @@ public extension TimeZone {
     public var nextDaylightSavingTimeTransition: Date? { get { fatalError() } }
     public func nextDaylightSavingTimeTransition(after date: Date) -> Date? { fatalError() }
     public static var timeZoneDataVersion: String { fatalError() }
+}
+
+public extension Timer {
+    public convenience init(fireDate date: Date, interval ti: TimeInterval, target t: Any, selector s: Selector, userInfo ui: Any?, repeats rep: Bool) { fatalError() }
 }
 
 public extension Timer.TimerPublisher {
@@ -15783,6 +15863,7 @@ public extension URL.FormatStyle {
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(scheme: URL.FormatStyle.ComponentDisplayOption, user: URL.FormatStyle.ComponentDisplayOption, password: URL.FormatStyle.ComponentDisplayOption, host: URL.FormatStyle.HostDisplayOption, port: URL.FormatStyle.ComponentDisplayOption, path: URL.FormatStyle.ComponentDisplayOption, query: URL.FormatStyle.ComponentDisplayOption, fragment: URL.FormatStyle.ComponentDisplayOption) { fatalError() }
     public static func list<MemberStyle, Base>(memberStyle: MemberStyle, type: ListFormatStyle<MemberStyle, Base>.ListType, width: ListFormatStyle<MemberStyle, Base>.Width) -> Self { fatalError() }
+    public static func list<Base>(type: ListFormatStyle<StringStyle, Base>.ListType, width: ListFormatStyle<StringStyle, Base>.Width) -> Self { fatalError() }
     public func locale(_ locale: Locale) -> Self { fatalError() }
     public static func measurement(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitTemperature>, hidesScaleName: Bool, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
     public static func measurement<UnitType>(width: Measurement<UnitTemperature>.FormatStyle.UnitWidth, usage: MeasurementFormatUnitUsage<UnitType>, numberFormatStyle: FloatingPointFormatStyle?) -> Self { fatalError() }
@@ -16566,6 +16647,10 @@ public extension URLSessionConfiguration {
     public var shouldUseExtendedBackgroundIdleMode: Bool { get { fatalError() } set { fatalError() } }
     public var timeoutIntervalForRequest: TimeInterval { get { fatalError() } set { fatalError() } }
     public var timeoutIntervalForResource: TimeInterval { get { fatalError() } set { fatalError() } }
+    public var tlsMaximumSupportedProtocol: SSLProtocol { get { fatalError() } set { fatalError() } }
+    public var tlsMaximumSupportedProtocolVersion: tls_protocol_version_t { get { fatalError() } set { fatalError() } }
+    public var tlsMinimumSupportedProtocol: SSLProtocol { get { fatalError() } set { fatalError() } }
+    public var tlsMinimumSupportedProtocolVersion: tls_protocol_version_t { get { fatalError() } set { fatalError() } }
     public var urlCache: URLCache? { get { fatalError() } set { fatalError() } }
     public var urlCredentialStorage: URLCredentialStorage? { get { fatalError() } set { fatalError() } }
     public var waitsForConnectivity: Bool { get { fatalError() } set { fatalError() } }
@@ -16650,6 +16735,7 @@ public extension URLSessionTaskTransactionMetrics {
     public var isReusedConnection: Bool { get { fatalError() } }
     public var localAddress: String? { get { fatalError() } }
     public var localPort: Int? { get { fatalError() } }
+    public var negotiatedTLSProtocolVersion: tls_protocol_version_t? { get { fatalError() } }
     public var networkProtocolName: String? { get { fatalError() } }
     public class func new() -> Self { fatalError() }
     public var remoteAddress: String? { get { fatalError() } }
@@ -16734,6 +16820,7 @@ public extension UndoManager {
     public var redoMenuItemTitle: String { get { fatalError() } }
     public func redoMenuTitle(forUndoActionName actionName: String) -> String { fatalError() }
     public func registerUndo<TargetType>(withTarget target: TargetType, handler: @escaping @Sendable (TargetType) -> Void) where TargetType : AnyObject { fatalError() }
+    public func registerUndo(withTarget target: Any, selector: Selector, object: Any?) { fatalError() }
     public func removeAllActions() { fatalError() }
     public func removeAllActions(withTarget target: Any) { fatalError() }
     public var runLoopModes: [RunLoop.Mode] { get { fatalError() } set { fatalError() } }
@@ -17955,6 +18042,30 @@ public var NS_UnknownByteOrder: Int { fatalError() }
 // UNPARSED top: @freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
+// StringStyle FormatStyle conformance.
+extension StringStyle: FormatStyle {}
+// Extra Foundation type shims (C/Apple types referenced by the recorded surface).
+public struct LocalizationValue: ExpressibleByStringLiteral, ExpressibleByStringInterpolation {
+    public init(stringLiteral: String) {}
+    public init(stringInterpolation: DefaultStringInterpolation) {}
+}
+public struct AEDesc {
+    public var descriptorType: DescType = 0
+    public var dataHandle: UnsafeMutableRawPointer? = nil
+}
+public typealias DescType = UInt32
+public typealias AEReturnID = Int16
+public typealias AETransactionID = Int32
+public class NSInvocation: NSObject {}
+public typealias SecTrust = OpaquePointer
+public typealias CFStringEncoding = UInt32
+public typealias SSLProtocol = Int32
+public typealias xpc_type_t = OpaquePointer
+public typealias tls_protocol_version_t = Int32
+public typealias SecIdentity = OpaquePointer
+public typealias SecCertificate = OpaquePointer
+public typealias SecKey = OpaquePointer
+public typealias SecPolicy = OpaquePointer
 // Decimal.ParseStrategy generic parse strategy.
 public extension Decimal {
     struct ParseStrategy<F> where F : Foundation.FormatStyle, F.FormatInput == Decimal {

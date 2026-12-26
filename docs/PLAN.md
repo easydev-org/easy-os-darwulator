@@ -4178,3 +4178,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 93.9%（15,361/16,367，apple-only 1,006，ours-only 2,015，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.8%；host 82/82；
   ABI 基线 44,921 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8s — 缺失类型 shim（Selector/Protocol/AEDesc/NSInvocation/SecTrust/StringStyle/LocalizationValue 等，Foundation 94.4%）
+
+- `FoundationSurfaceP28.swift`：补充 `LocalizationValue`、`AEDesc`、`DescType`、`AEReturnID`、`AETransactionID`、
+  `NSInvocation`、`SecTrust`、`CFStringEncoding`、`SSLProtocol`、`xpc_type_t`、`tls_protocol_version_t`、
+  `SecIdentity`/`SecCertificate`/`SecKey`/`SecPolicy` 类型 shim；`StringStyle` 声明 `FormatStyle` 一致性；
+  `String.LocalizationValue` 归一为 `LocalizationValue`；`NSProxy.responds(to:)` 跳过（与 NSObject 继承冲突）；
+  放开对 `Selector`/`Protocol`/`NSRangePointer`/`LocalizationValue`/`AEDesc`/`DescType`/`AEReturnID`/
+  `AETransactionID`/`NSInvocation`/`SecTrust`/`CFStringEncoding`/`SSLProtocol`/`xpc_type_t` 的成员生成（约 23 项）。
+- Conformance：**Foundation 94.4%（15,447/16,367，apple-only 920，ours-only 2,048，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.9%；host 82/82；
+  ABI 基线 45,042 符号；缺失顶层类型 3；全部门禁 PASS。
