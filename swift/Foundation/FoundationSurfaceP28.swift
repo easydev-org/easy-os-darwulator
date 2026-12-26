@@ -4073,6 +4073,11 @@ public extension EnergyFormatter {
 
 }
 
+public extension ErrorUserInfoKey {
+    public typealias RawValue = String
+
+}
+
 public extension Expression {
     public typealias DecodingConfiguration = PredicateCodableConfiguration
 
@@ -4089,12 +4094,25 @@ public extension FileHandle {
 public extension FileHandle.AsyncBytes {
     public typealias AsyncIterator = FileHandle.AsyncBytes.Iterator
 
+    public typealias Element = UInt8
+
     public struct Iterator {
     }
 
 }
 
+public extension FileHandle.AsyncBytes.Iterator {
+    public typealias Element = UInt8
+
+}
+
 public extension FileHandle.AsyncBytes {
+}
+
+public extension FileHandle.AsyncBytes.Iterator {
+}
+
+public extension FileHandle.AsyncBytes.Iterator {
 }
 
 public extension FileManager {
@@ -4395,11 +4413,7 @@ public extension IndexPath {
 }
 
 public extension IndexSet {
-    public typealias Indices = DefaultIndices<IndexSet>
-
-    public typealias Iterator = IndexingIterator<IndexSet>
-
-    public typealias SubSequence = Slice<IndexSet>
+    public typealias ArrayLiteralElement = IndexSet.Element
 
 }
 
@@ -6081,12 +6095,25 @@ public extension NotificationCenter {
 public extension NotificationCenter.Notifications {
     public typealias AsyncIterator = NotificationCenter.Notifications.Iterator
 
+    public typealias Element = Notification
+
     public struct Iterator {
     }
 
 }
 
+public extension NotificationCenter.Notifications.Iterator {
+    public typealias Element = Notification
+
+}
+
 public extension NotificationCenter.Notifications {
+}
+
+public extension NotificationCenter.Notifications.Iterator {
+}
+
+public extension NotificationCenter.Notifications.Iterator {
 }
 
 public extension NotificationQueue {
@@ -7087,6 +7114,13 @@ public extension URL.AsyncBytes {
     public struct AsyncIterator {
     }
 
+    public typealias Element = UInt8
+
+}
+
+public extension URL.AsyncBytes.AsyncIterator {
+    public typealias Element = UInt8
+
 }
 
 public extension URL.FormatStyle {
@@ -7145,6 +7179,12 @@ public extension URL.ParseStrategy {
 }
 
 public extension URL.AsyncBytes {
+}
+
+public extension URL.AsyncBytes.AsyncIterator {
+}
+
+public extension URL.AsyncBytes.AsyncIterator {
 }
 
 public extension URL.FormatStyle {
@@ -7208,12 +7248,20 @@ public extension URLError.BackgroundTaskCancelledReason {
 
 }
 
+public extension URLError.Code {
+    public typealias RawValue = Int
+
+}
+
 public extension URLError.NetworkUnavailableReason {
     public typealias RawValue = Int
 
 }
 
 public extension URLError.BackgroundTaskCancelledReason {
+}
+
+public extension URLError.Code {
 }
 
 public extension URLError.NetworkUnavailableReason {
@@ -7267,12 +7315,25 @@ public extension URLSession {
 public extension URLSession.AsyncBytes {
     public typealias AsyncIterator = URLSession.AsyncBytes.Iterator
 
+    public typealias Element = UInt8
+
     public struct Iterator {
     }
 
 }
 
+public extension URLSession.AsyncBytes.Iterator {
+    public typealias Element = UInt8
+
+}
+
 public extension URLSession.AsyncBytes {
+}
+
+public extension URLSession.AsyncBytes.Iterator {
+}
+
+public extension URLSession.AsyncBytes.Iterator {
 }
 
 public extension URLSessionTask {

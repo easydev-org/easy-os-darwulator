@@ -4228,3 +4228,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 95.1%（15,559/16,367，apple-only 808，ours-only 2,048，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.9%；host 82/82；
   ABI 基线 45,154 符号；缺失顶层类型 2（`DataProtocol`/`MutableDataProtocol`）；全部门禁 PASS。
+
+## P27.8w — AsyncBytes/Notifications Element 别名 + DateComponents.ReferenceType + ErrorUserInfoKey/URLError.Code.RawValue（Foundation 95.1%）
+
+- `FoundationSurfaceP28.swift`：为 `FileHandle.AsyncBytes`、`URL.AsyncBytes`、`URLSession.AsyncBytes`、
+  `NotificationCenter.Notifications` 及其 `Iterator` 补回 `Element` 别名；`DateComponents.ReferenceType =
+  NSDateComponents`、`ErrorUserInfoKey.RawValue = String`、`URLError.Code.RawValue = Int`、`IndexSet.ArrayLiteralElement`。
+- 说明：`JSONEncoder.OutputFormatting` 的 `Element`/`RawValue` 与 `OptionSet` 合成成员冲突（破坏 OptionSet
+  一致性），`CharacterSet` 的 `Element` 与 `SetAlgebra` 冲突，均已回退不生成。
+- Conformance：**Foundation 95.1%（15,567/16,367，apple-only 800，ours-only 2,048，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.0%；host 82/82；
+  ABI 基线 45,162 符号；缺失顶层类型 2；全部门禁 PASS。

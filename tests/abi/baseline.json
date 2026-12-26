@@ -168825,6 +168825,16 @@
     "lines"
    ]
   },
+  "s:10Foundation10FileHandleC10AsyncBytesV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UInt8",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "Element"
+   ]
+  },
   "s:10Foundation10FileHandleC10AsyncBytesV8IteratorV": {
    "access": "public",
    "kind": "swift.struct",
@@ -168844,6 +168854,17 @@
     "AsyncBytes",
     "Iterator",
     "next()"
+   ]
+  },
+  "s:10Foundation10FileHandleC10AsyncBytesV8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UInt8",
+   "title": [
+    "FileHandle",
+    "AsyncBytes",
+    "Iterator",
+    "Element"
    ]
   },
   "s:10Foundation10FileHandleC10nullDeviceACvpZ": {
@@ -175915,6 +175936,16 @@
     "lines"
    ]
   },
+  "s:10Foundation10URLSessionC10AsyncBytesV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UInt8",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "Element"
+   ]
+  },
   "s:10Foundation10URLSessionC10AsyncBytesV8IteratorV": {
    "access": "public",
    "kind": "swift.struct",
@@ -175934,6 +175965,17 @@
     "AsyncBytes",
     "Iterator",
     "next()"
+   ]
+  },
+  "s:10Foundation10URLSessionC10AsyncBytesV8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UInt8",
+   "title": [
+    "URLSession",
+    "AsyncBytes",
+    "Iterator",
+    "Element"
    ]
   },
   "s:10Foundation10URLSessionC10streamTask12withHostName4portAA0b6StreamD0CSS_SitF": {
@@ -217554,6 +217596,15 @@
     "filePathErrorKey"
    ]
   },
+  "s:10Foundation16ErrorUserInfoKeyV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "ErrorUserInfoKey",
+    "RawValue"
+   ]
+  },
   "s:10Foundation16ErrorUserInfoKeyV8rawValueACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -228160,6 +228211,16 @@
     "makeAsyncIterator()"
    ]
   },
+  "s:10Foundation18NotificationCenterC13NotificationsC7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Notification",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "Element"
+   ]
+  },
   "s:10Foundation18NotificationCenterC13NotificationsC8IteratorV": {
    "access": "public",
    "kind": "swift.struct",
@@ -228179,6 +228240,17 @@
     "Notifications",
     "Iterator",
     "next()"
+   ]
+  },
+  "s:10Foundation18NotificationCenterC13NotificationsC8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Notification",
+   "title": [
+    "NotificationCenter",
+    "Notifications",
+    "Iterator",
+    "Element"
    ]
   },
   "s:10Foundation18NotificationCenterC13notifications5named6objectAC13NotificationsCAA14NSNotificationC4NameV_s8Sendable_XlSgtF": {
@@ -260761,6 +260833,17 @@
     "next()"
    ]
   },
+  "s:10Foundation3URLV10AsyncBytesV0C8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UInt8",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "AsyncIterator",
+    "Element"
+   ]
+  },
   "s:10Foundation3URLV10AsyncBytesV10charactersAA0C17CharacterSequenceVyAEGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -260789,6 +260872,16 @@
     "URL",
     "AsyncBytes",
     "lines"
+   ]
+  },
+  "s:10Foundation3URLV10AsyncBytesV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = UInt8",
+   "title": [
+    "URL",
+    "AsyncBytes",
+    "Element"
    ]
   },
   "s:10Foundation3URLV11FormatStyleV": {
@@ -291263,15 +291356,6 @@
     "intersects(integersIn:)"
    ]
   },
-  "s:10Foundation8IndexSetV11SubSequencea": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias SubSequence = Slice<IndexSet>",
-   "title": [
-    "IndexSet",
-    "SubSequence"
-   ]
-  },
   "s:10Foundation8IndexSetV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -291360,6 +291444,15 @@
    "title": [
     "IndexSet",
     "integerGreaterThan(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = IndexSet.Element",
+   "title": [
+    "IndexSet",
+    "ArrayLiteralElement"
    ]
   },
   "s:10Foundation8IndexSetV19symmetricDifferenceyA2CF": {
@@ -291578,15 +291671,6 @@
     "Element"
    ]
   },
-  "s:10Foundation8IndexSetV7Indicesa": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias Indices = DefaultIndices<IndexSet>",
-   "title": [
-    "IndexSet",
-    "Indices"
-   ]
-  },
   "s:10Foundation8IndexSetV7indexesACSaySiG_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -291621,15 +291705,6 @@
    "title": [
     "IndexSet",
     "isEmpty"
-   ]
-  },
-  "s:10Foundation8IndexSetV8Iteratora": {
-   "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias Iterator = IndexingIterator<IndexSet>",
-   "title": [
-    "IndexSet",
-    "Iterator"
    ]
   },
   "s:10Foundation8IndexSetV8contains10integersInSbAC_tF": {
@@ -296740,6 +296815,16 @@
     "URLError",
     "Code",
     "unknown"
+   ]
+  },
+  "s:10Foundation8URLErrorV4CodeV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "URLError",
+    "Code",
+    "RawValue"
    ]
   },
   "s:10Foundation8URLErrorV4CodeV8rawValueAESi_tcfc": {
