@@ -172221,6 +172221,24 @@
     "first(where:)"
    ]
   },
+  "s:10Foundation10NSIndexSetC5index11passingTestSiSbSi_SpySbGtXE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+   "title": [
+    "NSIndexSet",
+    "index(passingTest:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC5index2in7options11passingTestSiAA7NSRangeV_AA20NSEnumerationOptionsVSbSi_SpySbGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(in range: NSRange, options opts: NSEnumerationOptions, passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+   "title": [
+    "NSIndexSet",
+    "index(in:options:passingTest:)"
+   ]
+  },
   "s:10Foundation10NSIndexSetC5index5afterS2i_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -172228,6 +172246,15 @@
    "title": [
     "NSIndexSet",
     "index(after:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC5index7options11passingTestSiAA20NSEnumerationOptionsV_SbSi_SpySbGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(options opts: NSEnumerationOptions, passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+   "title": [
+    "NSIndexSet",
+    "index(options:passingTest:)"
    ]
   },
   "s:10Foundation10NSIndexSetC5split9maxSplits25omittingEmptySubsequences14whereSeparatorSays10ArraySliceVySiGGSi_S2bSiKXEtKF": {
@@ -178225,6 +178252,15 @@
    "title": [
     "FileManager",
     "createFile(atPath:contents:attributes:)"
+   ]
+  },
+  "s:10Foundation11FileManagerC10enumerator2at26includingPropertiesForKeys7options12errorHandlerAC19DirectoryEnumeratorCSgAA3URLV_SayAA14URLResourceKeyVGSgAC0M18EnumerationOptionsVSbAM_s5Error_ptcSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerator(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: FileManager.DirectoryEnumerationOptions, errorHandler handler: ((URL, any Error) -> Bool)?) -> FileManager.DirectoryEnumerator?",
+   "title": [
+    "FileManager",
+    "enumerator(at:includingPropertiesForKeys:options:errorHandler:)"
    ]
   },
   "s:10Foundation11FileManagerC10enumerator6atPathAC19DirectoryEnumeratorCSgSS_tF": {
@@ -185473,6 +185509,15 @@
     "symmetricDifference(_:)"
    ]
   },
+  "s:10Foundation12CharacterSetV20bitmapRepresentationAA4DataVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bitmapRepresentation: Data { get }",
+   "title": [
+    "CharacterSet",
+    "bitmapRepresentation"
+   ]
+  },
   "s:10Foundation12CharacterSetV20bitmapRepresentationAcA4DataV_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -185624,6 +185669,15 @@
    "title": [
     "CharacterSet",
     "contains(_:)"
+   ]
+  },
+  "s:10Foundation12CharacterSetV8invertedACvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var inverted: CharacterSet { get }",
+   "title": [
+    "CharacterSet",
+    "inverted"
    ]
   },
   "s:10Foundation12CharacterSetV8newlinesACvpZ": {
@@ -185989,6 +186043,15 @@
    "title": [
     "NSDictionary",
     "startIndex"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC12customMirrors0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customMirror: Mirror { get }",
+   "title": [
+    "NSDictionary",
+    "customMirror"
    ]
   },
   "s:10Foundation12NSDictionaryC12makeIteratorAC0D0CyF": {
@@ -187565,6 +187628,15 @@
     "startIndex"
    ]
   },
+  "s:10Foundation12NSOrderedSetC11addObserver_10forKeyPath7options7contextySo8NSObjectC_SSAA26NSKeyValueObservingOptionsVSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSOrderedSet",
+    "addObserver(_:forKeyPath:options:context:)"
+   ]
+  },
   "s:10Foundation12NSOrderedSetC11sortedArray10comparatorSayypGAA16ComparisonResultOyp_yptXE_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -187752,6 +187824,42 @@
    "title": [
     "NSOrderedSet",
     "first(where:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5index10ofObjectAt7options11passingTestSiAA05IndexC0V_AA20NSEnumerationOptionsVSbyp_SiSpySbGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(ofObjectAt s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+   "title": [
+    "NSOrderedSet",
+    "index(ofObjectAt:options:passingTest:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5index19ofObjectPassingTestSiSbyp_SiSpySbGtXE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(ofObjectPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+   "title": [
+    "NSOrderedSet",
+    "index(ofObjectPassingTest:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5index2of13inSortedRange7options15usingComparatorSiyp_AA7NSRangeVAA24NSBinarySearchingOptionsVAA16ComparisonResultOyp_yptXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(of object: Any, inSortedRange range: NSRange, options opts: NSBinarySearchingOptions, usingComparator cmp: (Any, Any) -> ComparisonResult) -> Int",
+   "title": [
+    "NSOrderedSet",
+    "index(of:inSortedRange:options:usingComparator:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5index_19ofObjectPassingTestSiAA20NSEnumerationOptionsV_Sbyp_SiSpySbGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(_ opts: NSEnumerationOptions, ofObjectPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+   "title": [
+    "NSOrderedSet",
+    "index(_:ofObjectPassingTest:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC5itemsSaySo8NSObjectCGvp": {
@@ -203032,6 +203140,15 @@
     "setClassName(_:for:)"
    ]
   },
+  "s:10Foundation15NSKeyedArchiverC15encodeEncodable_6forKeyyx_SStKSERzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encodeEncodable<T>(_ value: T, forKey key: String) throws where T : Encodable",
+   "title": [
+    "NSKeyedArchiver",
+    "encodeEncodable(_:forKey:)"
+   ]
+  },
   "s:10Foundation15NSKeyedArchiverC17archiveRootObject_6toFileSbyp_SStFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -208447,6 +208564,15 @@
     "init(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV20unicodeScalarLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unicodeScalarLiteral value: String)",
+   "title": [
+    "AttributedString",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV21DecodingConfigurationa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -208905,6 +209031,15 @@
     "AttributedString",
     "AttributeInvalidationCondition",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV30extendedGraphemeClusterLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(extendedGraphemeClusterLiteral value: String)",
+   "title": [
+    "AttributedString",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation16AttributedStringV34ExtendedGraphemeClusterLiteralTypea": {
@@ -217733,6 +217868,15 @@
     "init(forReadingFrom:)"
    ]
   },
+  "s:10Foundation17NSKeyedUnarchiverC15decodeDecodable_6forKeyxSgxm_SStSeRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeDecodable<T>(_ type: T.Type, forKey key: String) -> T? where T : Decodable",
+   "title": [
+    "NSKeyedUnarchiver",
+    "decodeDecodable(_:forKey:)"
+   ]
+  },
   "s:10Foundation17NSKeyedUnarchiverC15unarchiveObject4withSo8NSObjectCSgAA6NSDataC_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -217758,6 +217902,15 @@
    "title": [
     "NSKeyedUnarchiver",
     "unarchiveObject(ofClasses:from:)"
+   ]
+  },
+  "s:10Foundation17NSKeyedUnarchiverC16unarchivedObject7ofClass4fromxSgxm_AA4DataVtKSo8NSObjectCRbzAA8NSCodingRzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func unarchivedObject<DecodedObjectType>(ofClass cls: DecodedObjectType.Type, from data: Data) throws -> DecodedObjectType? where DecodedObjectType : NSObject, DecodedObjectType : NSCoding",
+   "title": [
+    "NSKeyedUnarchiver",
+    "unarchivedObject(ofClass:from:)"
    ]
   },
   "s:10Foundation17NSKeyedUnarchiverC16unarchivedObject9ofClasses4fromypShys11AnyHashableVG_AA4DataVtKFZ": {
@@ -217787,6 +217940,24 @@
     "requiresSecureCoding"
    ]
   },
+  "s:10Foundation17NSKeyedUnarchiverC20unarchivedDictionary10ofKeyClass06objectH04fromSDyxq_GSgxm_q_mAA4DataVtKSo8NSObjectCRbzAA9NSCopyingRzAA14NSSecureCodingRzSHRzAMRb_AaOR_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func unarchivedDictionary<DecodedKey, DecodedObject>(ofKeyClass keyClass: DecodedKey.Type, objectClass: DecodedObject.Type, from data: Data) throws -> [DecodedKey : DecodedObject]? where DecodedKey : NSObject, DecodedKey : NSCopying, DecodedKey : NSSecureCoding, DecodedKey : Hashable, DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+   "title": [
+    "NSKeyedUnarchiver",
+    "unarchivedDictionary(ofKeyClass:objectClass:from:)"
+   ]
+  },
+  "s:10Foundation17NSKeyedUnarchiverC20unarchivedDictionary13keysOfClasses07objectsgH04fromSDys11AnyHashableVypGSgSayyXlXpG_AlA4DataVtKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func unarchivedDictionary(keysOfClasses keyClasses: [AnyClass], objectsOfClasses objectClasses: [AnyClass], from data: Data) throws -> [AnyHashable : Any]?",
+   "title": [
+    "NSKeyedUnarchiver",
+    "unarchivedDictionary(keysOfClasses:objectsOfClasses:from:)"
+   ]
+  },
   "s:10Foundation17NSKeyedUnarchiverC21decodingFailurePolicyAA7NSCoderC08DecodingeF0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -217794,6 +217965,33 @@
    "title": [
     "NSKeyedUnarchiver",
     "decodingFailurePolicy"
+   ]
+  },
+  "s:10Foundation17NSKeyedUnarchiverC23decodeTopLevelDecodable_6forKeyxSgxm_SStKSeRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeTopLevelDecodable<T>(_ type: T.Type, forKey key: String) throws -> T? where T : Decodable",
+   "title": [
+    "NSKeyedUnarchiver",
+    "decodeTopLevelDecodable(_:forKey:)"
+   ]
+  },
+  "s:10Foundation17NSKeyedUnarchiverC24unarchivedArrayOfObjects7ofClass4fromSayxGSgxm_AA4DataVtKSo8NSObjectCRbzAA14NSSecureCodingRzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func unarchivedArrayOfObjects<DecodedObject>(ofClass cls: DecodedObject.Type, from data: Data) throws -> [DecodedObject]? where DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+   "title": [
+    "NSKeyedUnarchiver",
+    "unarchivedArrayOfObjects(ofClass:from:)"
+   ]
+  },
+  "s:10Foundation17NSKeyedUnarchiverC24unarchivedArrayOfObjects9ofClasses4fromSayypGSgSayyXlXpG_AA4DataVtKFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func unarchivedArrayOfObjects(ofClasses classes: [AnyClass], from data: Data) throws -> [Any]?",
+   "title": [
+    "NSKeyedUnarchiver",
+    "unarchivedArrayOfObjects(ofClasses:from:)"
    ]
   },
   "s:10Foundation17NSKeyedUnarchiverC31unarchiveTopLevelObjectWithData_5errorSo8NSObjectCSgAA6NSDataC_SpySVSgGSgtFZ": {
@@ -263903,6 +264101,15 @@
     "description"
    ]
   },
+  "s:10Foundation4UUIDV12customMirrors0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customMirror: Mirror { get }",
+   "title": [
+    "UUID",
+    "customMirror"
+   ]
+  },
   "s:10Foundation4UUIDV13ReferenceTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -263937,6 +264144,15 @@
    "title": [
     "UUID",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation4UUIDV4uuidACs5UInt8V_A15Ft_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(uuid: uuid_t)",
+   "title": [
+    "UUID",
+    "init(uuid:)"
    ]
   },
   "s:10Foundation4UUIDV4uuids5UInt8V_A15Ftvp": {
@@ -264131,6 +264347,15 @@
     "startIndex"
    ]
   },
+  "s:10Foundation5NSSetC11addObserver_10forKeyPath7options7contextySo8NSObjectC_SSAA26NSKeyValueObservingOptionsVSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSSet",
+    "addObserver(_:forKeyPath:options:context:)"
+   ]
+  },
   "s:10Foundation5NSSetC11sortedArray5usingSayypGSayAA16NSSortDescriptorCG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -264147,6 +264372,15 @@
    "title": [
     "NSSet",
     "init(arrayLiteral:)"
+   ]
+  },
+  "s:10Foundation5NSSetC12customMirrors0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customMirror: Mirror { get }",
+   "title": [
+    "NSSet",
+    "customMirror"
    ]
   },
   "s:10Foundation5NSSetC13addingObjects4fromShys11AnyHashableVGSayypG_tF": {
@@ -274750,6 +274984,51 @@
     "first"
    ]
   },
+  "s:10Foundation6NSDataC5index2ofSiSgs5UInt8V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(of element: UInt8) -> Int?",
+   "title": [
+    "NSData",
+    "index(of:)"
+   ]
+  },
+  "s:10Foundation6NSDataC5index5afterS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(after i: Int) -> Int",
+   "title": [
+    "NSData",
+    "index(after:)"
+   ]
+  },
+  "s:10Foundation6NSDataC5index6beforeS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(before i: Int) -> Int",
+   "title": [
+    "NSData",
+    "index(before:)"
+   ]
+  },
+  "s:10Foundation6NSDataC5index_8offsetBy07limitedE0SiSgSi_S2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(_ i: Int, offsetBy distance: Int, limitedBy limit: Int) -> Int?",
+   "title": [
+    "NSData",
+    "index(_:offsetBy:limitedBy:)"
+   ]
+  },
+  "s:10Foundation6NSDataC5index_8offsetByS2i_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(_ i: Int, offsetBy distance: Int.Stride) -> Int",
+   "title": [
+    "NSData",
+    "index(_:offsetBy:)"
+   ]
+  },
   "s:10Foundation6NSDataC5range2of7options2inAA7NSRangeVAA4DataV_AC13SearchOptionsVAItF": {
    "access": "public",
    "kind": "swift.method",
@@ -274991,6 +275270,15 @@
    "title": [
     "NSData",
     "isEqual(to:)"
+   ]
+  },
+  "s:10Foundation6NSDataC7regionsSayAA4DataVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regions: [Data] { get }",
+   "title": [
+    "NSData",
+    "regions"
    ]
   },
   "s:10Foundation6NSDataC7subdata4withAA4DataVAA7NSRangeV_tF": {
@@ -276802,6 +277090,24 @@
     "startIndex"
    ]
   },
+  "s:10Foundation7NSArrayC11addObserver_10forKeyPath7options7contextySo8NSObjectC_SSAA26NSKeyValueObservingOptionsVSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSArray",
+    "addObserver(_:forKeyPath:options:context:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC11addObserver_11toObjectsAt10forKeyPath7options7contextySo8NSObjectC_AA8IndexSetVSSAA26NSKeyValueObservingOptionsVSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addObserver(_ observer: NSObject, toObjectsAt indexes: IndexSet, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSArray",
+    "addObserver(_:toObjectsAt:forKeyPath:options:context:)"
+   ]
+  },
   "s:10Foundation7NSArrayC11firstObjectypSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -276854,6 +277160,15 @@
    "title": [
     "NSArray",
     "init(arrayLiteral:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC12customMirrors0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customMirror: Mirror { get }",
+   "title": [
+    "NSArray",
+    "customMirror"
    ]
   },
   "s:10Foundation7NSArrayC13addingObjects4fromSayypGAF_tF": {
@@ -277115,6 +277430,33 @@
    "title": [
     "NSArray",
     "first(where:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC5index2of13inSortedRange7options15usingComparatorSiyp_AA7NSRangeVAA24NSBinarySearchingOptionsVAA16ComparisonResultOyp_yptXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(of obj: Any, inSortedRange r: NSRange, options opts: NSBinarySearchingOptions, usingComparator cmp: (Any, Any) -> ComparisonResult) -> Int",
+   "title": [
+    "NSArray",
+    "index(of:inSortedRange:options:usingComparator:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC5index2of2inSiyp_AA7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(of anObject: Any, in range: NSRange) -> Int",
+   "title": [
+    "NSArray",
+    "index(of:in:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC5index2ofSiyp_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func index(of anObject: Any) -> Int",
+   "title": [
+    "NSArray",
+    "index(of:)"
    ]
   },
   "s:10Foundation7NSArrayC5split9maxSplits25omittingEmptySubsequences14whereSeparatorSays10ArraySliceVyypGGSi_S2bypKXEtKF": {
@@ -277701,6 +278043,15 @@
     "decodeDouble(forKey:)"
    ]
   },
+  "s:10Foundation7NSCoderC12decodeObject2of6forKeyypSgSayyXlXpGSg_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeObject(of classes: [AnyClass]?, forKey key: String) -> Any?",
+   "title": [
+    "NSCoder",
+    "decodeObject(of:forKey:)"
+   ]
+  },
   "s:10Foundation7NSCoderC12decodeObject6forKeyypSgSS_tF": {
    "access": "open",
    "kind": "swift.method",
@@ -277764,6 +278115,24 @@
     "allowedClasses"
    ]
   },
+  "s:10Foundation7NSCoderC16decodeDictionary12withKeyClass06objectG003forF0SDyxq_GSgxm_q_mSStSo8NSObjectCRbzAA9NSCopyingRzAA14NSSecureCodingRzSHRzAKRb_AaMR_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeDictionary<DecodedKey, DecodedObject>(withKeyClass keyClass: DecodedKey.Type, objectClass: DecodedObject.Type, forKey key: String) -> [DecodedKey : DecodedObject]? where DecodedKey : NSObject, DecodedKey : NSCopying, DecodedKey : NSSecureCoding, DecodedKey : Hashable, DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+   "title": [
+    "NSCoder",
+    "decodeDictionary(withKeyClass:objectClass:forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC16decodeDictionary17withKeysOfClasses07objectsgH06forKeySDys11AnyHashableVypGSgSayyXlXpG_ALSStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeDictionary(withKeysOfClasses keyClasses: [AnyClass], objectsOfClasses classes: [AnyClass], forKey key: String) -> [AnyHashable : Any]?",
+   "title": [
+    "NSCoder",
+    "decodeDictionary(withKeysOfClasses:objectsOfClasses:forKey:)"
+   ]
+  },
   "s:10Foundation7NSCoderC16encodeRootObjectyyypF": {
    "access": "public",
    "kind": "swift.method",
@@ -277825,6 +278194,51 @@
    "title": [
     "NSCoder",
     "encodePropertyList(_:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC20decodeArrayOfObjects7ofClass6forKeySayxGSgxm_SStSo8NSObjectCRbzAA14NSSecureCodingRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeArrayOfObjects<DecodedObject>(ofClass cls: DecodedObject.Type, forKey key: String) -> [DecodedObject]? where DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+   "title": [
+    "NSCoder",
+    "decodeArrayOfObjects(ofClass:forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC20decodeArrayOfObjects9ofClasses6forKeySayypGSgSayyXlXpG_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeArrayOfObjects(ofClasses classes: [AnyClass], forKey key: String) -> [Any]?",
+   "title": [
+    "NSCoder",
+    "decodeArrayOfObjects(ofClasses:forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC20decodeTopLevelObject2of6forKeyypSgSayyXlXpGSg_SStKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeTopLevelObject(of classes: [AnyClass]?, forKey key: String) throws -> Any?",
+   "title": [
+    "NSCoder",
+    "decodeTopLevelObject(of:forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC20decodeTopLevelObject6forKeyypSgSS_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeTopLevelObject(forKey key: String) throws -> Any?",
+   "title": [
+    "NSCoder",
+    "decodeTopLevelObject(forKey:)"
+   ]
+  },
+  "s:10Foundation7NSCoderC20decodeTopLevelObjectypSgyKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decodeTopLevelObject() throws -> Any?",
+   "title": [
+    "NSCoder",
+    "decodeTopLevelObject()"
    ]
   },
   "s:10Foundation7NSCoderC20requiresSecureCodingSbvp": {
@@ -277945,6 +278359,24 @@
    "title": [
     "NSError",
     "UserInfoKey"
+   ]
+  },
+  "s:10Foundation7NSErrorC21userInfoValueProvider9forDomainypSgs5Error_p_SStYbcSgSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func userInfoValueProvider(forDomain errorDomain: String) -> (@Sendable (any Error, String) -> Any?)?",
+   "title": [
+    "NSError",
+    "userInfoValueProvider(forDomain:)"
+   ]
+  },
+  "s:10Foundation7NSErrorC24setUserInfoValueProvider9forDomain8providerySS_ypSgs5Error_p_SStYbcSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func setUserInfoValueProvider(forDomain errorDomain: String, provider: (@Sendable (any Error, String) -> Any?)?)",
+   "title": [
+    "NSError",
+    "setUserInfoValueProvider(forDomain:provider:)"
    ]
   },
   "s:10Foundation7NSPointa": {
@@ -283846,6 +284278,15 @@
     "init(unsignedInt:)"
    ]
   },
+  "s:10Foundation8NSNumberC12floatLiteralACSd_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(floatLiteral value: Double)",
+   "title": [
+    "NSNumber",
+    "init(floatLiteral:)"
+   ]
+  },
   "s:10Foundation8NSNumberC12unsignedCharACs5UInt8V_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -283862,6 +284303,24 @@
    "title": [
     "NSNumber",
     "init(unsignedShort:)"
+   ]
+  },
+  "s:10Foundation8NSNumberC14booleanLiteralACSb_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(booleanLiteral value: Bool)",
+   "title": [
+    "NSNumber",
+    "init(booleanLiteral:)"
+   ]
+  },
+  "s:10Foundation8NSNumberC14integerLiteralACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(integerLiteral value: Int)",
+   "title": [
+    "NSNumber",
+    "init(integerLiteral:)"
    ]
   },
   "s:10Foundation8NSNumberC15unsignedIntegerACSu_tcfc": {
@@ -308537,15 +308996,6 @@
     "index(_:offsetBy:limitedBy:)"
    ]
   },
-  "s:SksE5index_8offsetBy07limitedC05IndexQzSgAE_SiAEtF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSData": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func index(_ i: Self.Index, offsetBy distance: Int, limitedBy limit: Self.Index) -> Self.Index?",
-   "title": [
-    "NSData",
-    "index(_:offsetBy:limitedBy:)"
-   ]
-  },
   "s:SksE5index_8offsetBy07limitedC05IndexQzSgAE_SiAEtF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSOrderedSet": {
    "access": "public",
    "kind": "swift.method",
@@ -308602,15 +309052,6 @@
     "index(after:)"
    ]
   },
-  "s:SksSx5IndexRpzSnyABG7IndicesRtzSiAA_6StrideRTzrlE5index5afterA2B_tF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSData": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func index(after i: Self.Index) -> Self.Index",
-   "title": [
-    "NSData",
-    "index(after:)"
-   ]
-  },
   "s:SksSx5IndexRpzSnyABG7IndicesRtzSiAA_6StrideRTzrlE5index5afterA2B_tF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSOrderedSet": {
    "access": "public",
    "kind": "swift.method",
@@ -308638,15 +309079,6 @@
     "index(before:)"
    ]
   },
-  "s:SksSx5IndexRpzSnyABG7IndicesRtzSiAA_6StrideRTzrlE5index6beforeA2B_tF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSData": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func index(before i: Self.Index) -> Self.Index",
-   "title": [
-    "NSData",
-    "index(before:)"
-   ]
-  },
   "s:SksSx5IndexRpzSnyABG7IndicesRtzSiAA_6StrideRTzrlE5index6beforeA2B_tF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSOrderedSet": {
    "access": "public",
    "kind": "swift.method",
@@ -308671,15 +309103,6 @@
    "sig": "func index(_ i: Self.Index, offsetBy distance: Self.Index.Stride) -> Self.Index",
    "title": [
     "NSArray",
-    "index(_:offsetBy:)"
-   ]
-  },
-  "s:SksSx5IndexRpzSnyABG7IndicesRtzSiAA_6StrideRTzrlE5index_8offsetByA2B_SitF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSData": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func index(_ i: Self.Index, offsetBy distance: Self.Index.Stride) -> Self.Index",
-   "title": [
-    "NSData",
     "index(_:offsetBy:)"
    ]
   },
@@ -311161,15 +311584,6 @@
    "title": [
     "IndexPath",
     "firstIndex(of:)"
-   ]
-  },
-  "s:SlsSQ7ElementRpzrlE5index2of5IndexQzSgAB_tF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSData": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func index(of element: Self.Element) -> Self.Index?",
-   "title": [
-    "NSData",
-    "index(of:)"
    ]
   },
   "s:SlsSQ7ElementRpzrlE5index2of5IndexQzSgAB_tF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSIndexSet": {

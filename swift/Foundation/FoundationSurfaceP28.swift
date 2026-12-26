@@ -7013,12 +7013,14 @@ public extension AttributedString {
     public init<S>(_ nsStr: NSAttributedString, including scope: S.Type) throws where S : AttributeScope { fatalError() }
     public init<S>(contentsOf url: URL, including scope: S.Type, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws where S : AttributeScope { fatalError() }
     public init(contentsOf url: URL, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
+    public init(extendedGraphemeClusterLiteral value: String) { fatalError() }
     public init(localized resource: LocalizedStringResource) { fatalError() }
     public init<S>(localized resource: LocalizedStringResource, including scope: S.Type) where S : AttributeScope { fatalError() }
     public init(localized resource: LocalizedStringResource, options: AttributedString.LocalizationOptions) { fatalError() }
     public init<S>(localized resource: LocalizedStringResource, options: AttributedString.LocalizationOptions, including scope: S.Type) where S : AttributeScope { fatalError() }
     public init<S>(markdown: Data, including scope: S.Type, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws where S : AttributeScope { fatalError() }
     public init(markdown: Data, options: AttributedString.MarkdownParsingOptions, baseURL: URL?) throws { fatalError() }
+    public init(unicodeScalarLiteral value: String) { fatalError() }
     public mutating func insert(_ s: AttributedStringProtocol, at index: AttributedString.Index) { fatalError() }
     public mutating func mergeAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) { fatalError() }
     public func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString { fatalError() }
@@ -7912,6 +7914,7 @@ public extension Calendar.RecurrenceRule.Month {
 
 public extension CharacterSet {
     public static var alphanumerics: CharacterSet { fatalError() }
+    public var bitmapRepresentation: Data { get { fatalError() } }
     public static var capitalizedLetters: CharacterSet { fatalError() }
     public static var controlCharacters: CharacterSet { fatalError() }
     public var debugDescription: String { get { fatalError() } }
@@ -7927,6 +7930,7 @@ public extension CharacterSet {
     public init(from decoder: any Decoder) throws { fatalError() }
     public mutating func insert(charactersIn string: String) { fatalError() }
     public mutating func invert() { fatalError() }
+    public var inverted: CharacterSet { get { fatalError() } }
     public static var letters: CharacterSet { fatalError() }
     public static var lowercaseLetters: CharacterSet { fatalError() }
     public static var newlines: CharacterSet { fatalError() }
@@ -9016,6 +9020,7 @@ public extension FileManager {
     // UNPARSED var: unowned(unsafe) var delegate: (any FileManagerDelegate)? { get set }
     public func destinationOfSymbolicLink(atPath path: String) throws -> String { fatalError() }
     public func displayName(atPath path: String) -> String { fatalError() }
+    public func enumerator(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: FileManager.DirectoryEnumerationOptions, errorHandler handler: ((URL, any Error) -> Bool)?) -> FileManager.DirectoryEnumerator? { fatalError() }
     public func enumerator(atPath path: String) -> FileManager.DirectoryEnumerator? { fatalError() }
     public func evictUbiquitousItem(at url: URL) throws { fatalError() }
     public func fileExists(atPath path: String) -> Bool { fatalError() }
@@ -10476,6 +10481,8 @@ public extension NSArchiver {
 }
 
 public extension NSArray {
+    public func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?) { fatalError() }
+    public func addObserver(_ observer: NSObject, toObjectsAt indexes: IndexSet, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?) { fatalError() }
     public func adding(_ anObject: Any) -> [Any] { fatalError() }
     public func addingObjects(from otherArray: [Any]) -> [Any] { fatalError() }
     public func allSatisfy(_ predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
@@ -10484,6 +10491,7 @@ public extension NSArray {
     public func contains(_ anObject: Any) -> Bool { fatalError() }
     public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
     public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public var customMirror: Mirror { get { fatalError() } }
     public func dropLast(_ k: Int) -> [Any] { fatalError() }
     public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
@@ -10496,6 +10504,9 @@ public extension NSArray {
     public func firstObjectCommon(with otherArray: [Any]) -> Any? { fatalError() }
     public func flatMap<SegmentOfResult>(_ transform: (Any) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
     public func forEach(_ body: (Any) throws -> Void) rethrows { fatalError() }
+    public func index(of anObject: Any) -> Int { fatalError() }
+    public func index(of anObject: Any, in range: NSRange) -> Int { fatalError() }
+    public func index(of obj: Any, inSortedRange r: NSRange, options opts: NSBinarySearchingOptions, usingComparator cmp: (Any, Any) -> ComparisonResult) -> Int { fatalError() }
     public func indexOfObject(at s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func indexOfObject(options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func indexOfObject(passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
@@ -10803,16 +10814,21 @@ public extension NSCoder {
     public var allowedClasses: Set<AnyHashable>? { get { fatalError() } }
     public func containsValue(forKey key: String) -> Bool { fatalError() }
     public func decodeArray(ofObjCType itemType: UnsafePointer<CChar>, count: Int, at array: UnsafeMutableRawPointer) { fatalError() }
+    public func decodeArrayOfObjects<DecodedObject>(ofClass cls: DecodedObject.Type, forKey key: String) -> [DecodedObject]? where DecodedObject : NSObject, DecodedObject : NSSecureCoding { fatalError() }
+    public func decodeArrayOfObjects(ofClasses classes: [AnyClass], forKey key: String) -> [Any]? { fatalError() }
     public func decodeBool(forKey key: String) -> Bool { fatalError() }
     public func decodeBytes(forKey key: String, returnedLength lengthp: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>? { fatalError() }
     public func decodeBytes(withReturnedLength lengthp: UnsafeMutablePointer<Int>) -> UnsafeMutableRawPointer? { fatalError() }
     public func decodeCInt(forKey key: String) -> Int32 { fatalError() }
     public func decodeData() -> Data? { fatalError() }
+    public func decodeDictionary<DecodedKey, DecodedObject>(withKeyClass keyClass: DecodedKey.Type, objectClass: DecodedObject.Type, forKey key: String) -> [DecodedKey : DecodedObject]? where DecodedKey : NSObject, DecodedKey : NSCopying, DecodedKey : NSSecureCoding, DecodedObject : NSObject, DecodedObject : NSSecureCoding { fatalError() }
+    public func decodeDictionary(withKeysOfClasses keyClasses: [AnyClass], objectsOfClasses classes: [AnyClass], forKey key: String) -> [AnyHashable : Any]? { fatalError() }
     public func decodeDouble(forKey key: String) -> Double { fatalError() }
     public func decodeFloat(forKey key: String) -> Float { fatalError() }
     public func decodeInt32(forKey key: String) -> Int32 { fatalError() }
     public func decodeInt64(forKey key: String) -> Int64 { fatalError() }
     public func decodeInteger(forKey key: String) -> Int { fatalError() }
+    public func decodeObject(of classes: [AnyClass]?, forKey key: String) -> Any? { fatalError() }
     public func decodePoint() -> NSPoint { fatalError() }
     public func decodePoint(forKey key: String) -> NSPoint { fatalError() }
     public func decodePropertyList() -> Any? { fatalError() }
@@ -10821,6 +10837,9 @@ public extension NSCoder {
     public func decodeRect(forKey key: String) -> NSRect { fatalError() }
     public func decodeSize() -> NSSize { fatalError() }
     public func decodeSize(forKey key: String) -> NSSize { fatalError() }
+    public func decodeTopLevelObject() throws -> Any? { fatalError() }
+    public func decodeTopLevelObject(forKey key: String) throws -> Any? { fatalError() }
+    public func decodeTopLevelObject(of classes: [AnyClass]?, forKey key: String) throws -> Any? { fatalError() }
     public func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer) { fatalError() }
     public func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer, size: Int) { fatalError() }
     public var decodingFailurePolicy: NSCoder.DecodingFailurePolicy { get { fatalError() } }
@@ -10928,6 +10947,11 @@ public extension NSData {
     public func getBytes(_ buffer: UnsafeMutableRawPointer) { fatalError() }
     public func getBytes(_ buffer: UnsafeMutableRawPointer, length: Int) { fatalError() }
     public func getBytes(_ buffer: UnsafeMutableRawPointer, range: NSRange) { fatalError() }
+    public func index(_ i: Int, offsetBy distance: Int.Stride) -> Int { fatalError() }
+    public func index(_ i: Int, offsetBy distance: Int, limitedBy limit: Int) -> Int? { fatalError() }
+    public func index(after i: Int) -> Int { fatalError() }
+    public func index(before i: Int) -> Int { fatalError() }
+    public func index(of element: UInt8) -> Int? { fatalError() }
     public var indices: Range<Int> { get { fatalError() } }
     public func indices(of element: UInt8) -> RangeSet<Int> { fatalError() }
     public func indices(where predicate: (UInt8) throws -> Bool) rethrows -> RangeSet<Int> { fatalError() }
@@ -10960,6 +10984,7 @@ public extension NSData {
     public func range(of dataToFind: Data, options mask: NSData.SearchOptions, in searchRange: NSRange) -> NSRange { fatalError() }
     public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, UInt8) throws -> Result) rethrows -> Result { fatalError() }
     public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, UInt8) throws -> ()) rethrows -> Result { fatalError() }
+    public var regions: [Data] { get { fatalError() } }
     public func removingSubranges(_ subranges: RangeSet<Int>) -> DiscontiguousSlice<NSData> { fatalError() }
     public func shuffled() -> [UInt8] { fatalError() }
     public func shuffled<T>(using generator: inout T) -> [UInt8] where T : RandomNumberGenerator { fatalError() }
@@ -11116,6 +11141,7 @@ public extension NSDictionary {
     public func compactMap<ElementOfResult>(_ transform: ((key: Any, value: Any)) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
     public func contains(where predicate: ((key: Any, value: Any)) throws -> Bool) rethrows -> Bool { fatalError() }
     public func count<E>(where predicate: ((key: Any, value: Any)) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public var customMirror: Mirror { get { fatalError() } }
     public var descriptionInStringsFileFormat: String { get { fatalError() } }
     public func dropLast(_ k: Int) -> [(key: Any, value: Any)] { fatalError() }
     public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: ((key: Any, value: Any), OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
@@ -11229,6 +11255,11 @@ public extension NSEnumerator {
     public func suffix(_ maxLength: Int) -> [Any] { fatalError() }
     public var underestimatedCount: Int { get { fatalError() } }
     public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Any>) throws -> R) rethrows -> R? { fatalError() }
+}
+
+public extension NSError {
+    public class func setUserInfoValueProvider(forDomain errorDomain: String, provider: (@Sendable (any Error, String) -> Any?)?) { fatalError() }
+    public class func userInfoValueProvider(forDomain errorDomain: String) -> (@Sendable (any Error, String) -> Any?)? { fatalError() }
 }
 
 public extension NSException {
@@ -11507,6 +11538,9 @@ public extension NSIndexSet {
     public func first(where predicate: (Int) throws -> Bool) rethrows -> Int? { fatalError() }
     public func flatMap<SegmentOfResult>(_ transform: (Int) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
     public func forEach(_ body: (Int) throws -> Void) rethrows { fatalError() }
+    public func index(in range: NSRange, options opts: NSEnumerationOptions, passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
+    public func index(options opts: NSEnumerationOptions, passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
+    public func index(passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func indexGreaterThanIndex(_ value: Int) -> Int { fatalError() }
     public func indexGreaterThanOrEqual(to value: Int) -> Int { fatalError() }
     public func indexLessThanIndex(_ value: Int) -> Int { fatalError() }
@@ -11619,6 +11653,7 @@ public extension NSKeyedArchiver {
     // UNPARSED var: unowned(unsafe) var delegate: (NSKeyedArchiverDelegate)? { get set }
     public func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) { fatalError() }
     public func encodeConditionalObject(_ object: Any?, forKey key: String) { fatalError() }
+    public func encodeEncodable<T>(_ value: T, forKey key: String) throws where T : Encodable { fatalError() }
     public var encodedData: Data { get { fatalError() } }
     public convenience init(forWritingWithMutableData data: NSMutableData) { fatalError() }
     public convenience init(requiringSecureCoding requiresSecureCoding: Bool) { fatalError() }
@@ -11633,10 +11668,12 @@ public extension NSKeyedArchiverDelegate {
 public extension NSKeyedUnarchiver {
     public func decodeBool(forKey key: String) -> Bool { fatalError() }
     public func decodeBytes(forKey key: String, returnedLength lengthp: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>? { fatalError() }
+    public func decodeDecodable<T>(_ type: T.Type, forKey key: String) -> T? where T : Decodable { fatalError() }
     public func decodeDouble(forKey key: String) -> Double { fatalError() }
     public func decodeFloat(forKey key: String) -> Float { fatalError() }
     public func decodeInt32(forKey key: String) -> Int32 { fatalError() }
     public func decodeInt64(forKey key: String) -> Int64 { fatalError() }
+    public func decodeTopLevelDecodable<T>(_ type: T.Type, forKey key: String) throws -> T? where T : Decodable { fatalError() }
     public var decodingFailurePolicy: NSCoder.DecodingFailurePolicy { get { fatalError() } set { fatalError() } }
     // UNPARSED var: unowned(unsafe) var delegate: (NSKeyedUnarchiverDelegate)? { get set }
     public func finishDecoding() { fatalError() }
@@ -11644,6 +11681,11 @@ public extension NSKeyedUnarchiver {
     public convenience init(forReadingFromData data: Data) throws { fatalError() }
     public func setClass(_ cls: AnyClass?, forClassName codedName: String) { fatalError() }
     public class func unarchiveObject(withFile path: String) -> Any? { fatalError() }
+    public static func unarchivedArrayOfObjects<DecodedObject>(ofClass cls: DecodedObject.Type, from data: Data) throws -> [DecodedObject]? where DecodedObject : NSObject, DecodedObject : NSSecureCoding { fatalError() }
+    public static func unarchivedArrayOfObjects(ofClasses classes: [AnyClass], from data: Data) throws -> [Any]? { fatalError() }
+    public static func unarchivedDictionary(keysOfClasses keyClasses: [AnyClass], objectsOfClasses objectClasses: [AnyClass], from data: Data) throws -> [AnyHashable : Any]? { fatalError() }
+    public static func unarchivedDictionary<DecodedKey, DecodedObject>(ofKeyClass keyClass: DecodedKey.Type, objectClass: DecodedObject.Type, from data: Data) throws -> [DecodedKey : DecodedObject]? where DecodedKey : NSObject, DecodedKey : NSCopying, DecodedKey : NSSecureCoding, DecodedObject : NSObject, DecodedObject : NSSecureCoding { fatalError() }
+    public static func unarchivedObject<DecodedObjectType>(ofClass cls: DecodedObjectType.Type, from data: Data) throws -> DecodedObjectType? where DecodedObjectType : NSObject, DecodedObjectType : NSCoding { fatalError() }
     public class func unarchivedObject(ofClasses classes: Set<AnyHashable>, from data: Data) throws -> Any { fatalError() }
 }
 
@@ -12078,10 +12120,13 @@ public extension NSNotification.Name {
 }
 
 public extension NSNumber {
+    public convenience init(booleanLiteral value: Bool) { fatalError() }
     public convenience init(char value: CChar) { fatalError() }
     public convenience init(float value: Float) { fatalError() }
+    public convenience init(floatLiteral value: Double) { fatalError() }
     public convenience init(int value: Int32) { fatalError() }
     public convenience init(integer value: Int) { fatalError() }
+    public convenience init(integerLiteral value: Int) { fatalError() }
     public convenience init(longLong value: Int64) { fatalError() }
     public convenience init(short value: Int16) { fatalError() }
     public convenience init(unsignedChar value: UInt8) { fatalError() }
@@ -12131,6 +12176,7 @@ public extension NSOrderedCollectionDifferenceCalculationOptions {
 }
 
 public extension NSOrderedSet {
+    public func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?) { fatalError() }
     public func allSatisfy(_ predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
     public func compactMap<ElementOfResult>(_ transform: (Any) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
     public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
@@ -12145,6 +12191,10 @@ public extension NSOrderedSet {
     public func first(where predicate: (Any) throws -> Bool) rethrows -> Any? { fatalError() }
     public func flatMap<SegmentOfResult>(_ transform: (Any) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
     public func forEach(_ body: (Any) throws -> Void) rethrows { fatalError() }
+    public func index(_ opts: NSEnumerationOptions, ofObjectPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
+    public func index(of object: Any, inSortedRange range: NSRange, options opts: NSBinarySearchingOptions, usingComparator cmp: (Any, Any) -> ComparisonResult) -> Int { fatalError() }
+    public func index(ofObjectAt s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
+    public func index(ofObjectPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func indexes(ofObjectsAt s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexes(ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexes(options opts: NSEnumerationOptions, ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
@@ -12466,12 +12516,14 @@ public extension NSSecureUnarchiveFromDataTransformer {
 }
 
 public extension NSSet {
+    public func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: NSKeyValueObservingOptions, context: UnsafeMutableRawPointer?) { fatalError() }
     public func adding(_ anObject: Any) -> Set<AnyHashable> { fatalError() }
     public func addingObjects(from other: [Any]) -> Set<AnyHashable> { fatalError() }
     public func allSatisfy(_ predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
     public func compactMap<ElementOfResult>(_ transform: (Any) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
     public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
     public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public var customMirror: Mirror { get { fatalError() } }
     public func dropLast(_ k: Int) -> [Any] { fatalError() }
     public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
@@ -15478,6 +15530,11 @@ public extension URLUbiquitousSharedItemPermissions {
 public extension URLUbiquitousSharedItemRole {
     public static var owner: URLUbiquitousSharedItemRole { fatalError() }
     public static var participant: URLUbiquitousSharedItemRole { fatalError() }
+}
+
+public extension UUID {
+    public var customMirror: Mirror { get { fatalError() } }
+    public init(uuid: uuid_t) { fatalError() }
 }
 
 public extension UndoManager {

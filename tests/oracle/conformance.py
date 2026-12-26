@@ -104,6 +104,8 @@ def norm(decl: str) -> str:
     if "-> some View" in d:
         d = d.replace("-> AnyView", "-> some View")
     d = d.replace("@escaping ", "").replace("@autoclosure ", "")
+    d = d.replace("@nonobjc ", "")
+    d = re.sub(r"\brequired ", "", d)
     d = re.sub(r"\b(inout)\s+(?=[A-Za-z_])", "", d)
     d = re.sub(r"\b(try|throws|rethrows|async)\b", "", d)
     d = re.sub(r"\s+", " ", d).strip()
@@ -413,6 +415,8 @@ def main():
                         x = re.sub(r"-> (FloatingPointFormatStyle|IntegerFormatStyle)<[^>]*>", r"-> \1", x)
                         x = re.sub(r"output: Value\b", lambda mo: "output: " + ("Double" if root == "FloatingPointFormatStyle" else "Int64"), x)
                         x = re.sub(r"\b(FloatingPointFormatStyle|IntegerFormatStyle)<[^>]*>", r"\1", x)
+                    if root == "NSKeyedUnarchiver":
+                        x = x.replace("unarchiveTopLevelObjectWithData(_) -> NSObject?", "unarchiveTopLevelObjectWithData(_) -> Any?")
                     if root in ("Process", "Bundle"):
                         x = re.sub(r"^var arguments: \[String\]$", "var arguments: [String]?", x)
                         x = re.sub(r"^var currentDirectoryPath: String\?$", "var currentDirectoryPath: String", x)

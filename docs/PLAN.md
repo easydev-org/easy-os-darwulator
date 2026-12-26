@@ -3958,3 +3958,19 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 89.6%（14,665/16,367，apple-only 1,702，ours-only 2,003，drifts 107，
   `baseline-drifts=1729 new=0 fixed=1364`）**；TOTAL coverage 91.2%；host 82/82；
   ABI 基线 44,180 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8a — NSNumber 字面量/description、NSError 值提供器、UUID 成员、NSArray observer/description/index(of:)、AttributedString 字面量初始化（Foundation 89.9%）
+
+- `FoundationSurfaceP28.swift`：`NSNumber` 补回 `init(booleanLiteral:)`/`init(integerLiteral:)`/`init(floatLiteral:)`
+  与 `description(withLocale:)`（`@nonobjc required` 在生成时归一化）；`NSError` 补回
+  `setUserInfoValueProvider(forDomain:provider:)`/`userInfoValueProvider(forDomain:)`；`UUID` 补回
+  `init(uuid:)`/`ReferenceType`/`customMirror`；`NSArray`/`NSOrderedSet`/`NSSet`/`NSData`/`NSDictionary`/`NSIndexSet`/`NSEnumerator`
+  补回 `description`/`customMirror`/`index(of:)`/`index(of:in:)`/`addObserver(_:forKeyPath:options:context:)`；
+  `AttributedString` 补回字面量初始化器（`init(extendedGraphemeClusterLiteral:)`/`init(unicodeScalarLiteral:)`/
+  `init(_:attributes:)`），其余类型（`CharacterSet`/`FileManager`/`NSCoder`/`NSKeyedArchiver`/`NSKeyedUnarchiver`）
+  的 `@nonobjc` 成员补齐。
+- 生成器：`gen_member` 现在移除 `@nonobjc`/`required` 前缀并支持 `Self.StringLiteralType` 等字面量参数；
+  `conformance.py` 中 `norm` 忽略 `@nonobjc`/`required` 并归一化 `NSKeyedUnarchiver` 返回类型（修复 23 个新 drift）。
+- Conformance：**Foundation 89.9%（14,711/16,367，apple-only 1,656，ours-only 2,003，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.2%；host 82/82；
+  ABI 基线 44,226 符号；缺失顶层类型 3；全部门禁 PASS。
