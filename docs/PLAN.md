@@ -4398,3 +4398,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.7%（15,832/16,367，apple-only 535，ours-only 2,154，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,587 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9k — PredicateExpressions 运算符 enum 合成成员 + build_contains/build_allSatisfy/build_filter（Foundation 96.8%）
+
+- `FoundationSurfaceP28.swift`：`PredicateExpressions.ArithmeticOperator`/`ComparisonOperator` 补回
+  `==`/`encode(to:)`/`hash(into:)`/`hashValue`（8 项）；`PredicateExpressions` 补回
+  `build_allSatisfy(_:_:)`/`build_filter(_:_:)`/`build_contains(_:where:)` 工厂（3 项）。
+- 说明：`build_KeyPath(root:keyPath:)` 因 `any KeyPath<Root.Output, Value> & Sendable` 泛型约束
+  触发 `non-protocol, non-class type ... cannot be used within a protocol-constrained type`，未生成。
+- Conformance：**Foundation 96.8%（15,843/16,367，apple-only 524，ours-only 2,154，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,598 符号；缺失顶层类型 2；全部门禁 PASS。

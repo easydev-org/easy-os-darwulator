@@ -572046,6 +572046,32 @@
                 "moduleName": "Foundation"
               },
               {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ArithmeticOperator",
+                    "printedName": "Foundation.PredicateExpressions.ArithmeticOperator",
+                    "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
                 "kind": "Function",
                 "name": "==",
                 "printedName": "==(_:_:)",
@@ -572074,47 +572100,33 @@
                 "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
                   }
                 ],
-                "declKind": "Var",
-                "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivp",
-                "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivp",
+                "declKind": "Func",
+                "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO6encode2toys7Encoder_p_tKF",
                 "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivg",
-                    "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -572138,59 +572150,47 @@
                 "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Constructor",
-                "name": "init",
-                "printedName": "init(from:)",
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "ArithmeticOperator",
-                    "printedName": "Foundation.PredicateExpressions.ArithmeticOperator",
-                    "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Decoder",
-                    "printedName": "any Swift.Decoder",
-                    "usr": "s:s7DecoderP"
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
                   }
                 ],
-                "declKind": "Constructor",
-                "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO4fromAEs7Decoder_p_tKcfc",
-                "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO4fromAEs7Decoder_p_tKcfc",
+                "declKind": "Var",
+                "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivp",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivp",
                 "moduleName": "Foundation",
-                "implicit": true,
-                "throwing": true,
-                "init_kind": "Designated"
-              },
-              {
-                "kind": "Function",
-                "name": "encode",
-                "printedName": "encode(to:)",
-                "children": [
+                "isFromExtension": true,
+                "accessors": [
                   {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Encoder",
-                    "printedName": "any Swift.Encoder",
-                    "usr": "s:s7EncoderP"
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivg",
+                    "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
                   }
-                ],
-                "declKind": "Func",
-                "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO6encode2toys7Encoder_p_tKF",
-                "mangledName": "$s10Foundation20PredicateExpressionsO18ArithmeticOperatorO6encode2toys7Encoder_p_tKF",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "throwing": true,
-                "funcSelfKind": "NonMutating"
+                ]
               }
             ],
             "declKind": "Enum",
@@ -573962,6 +573962,32 @@
                 "moduleName": "Foundation"
               },
               {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComparisonOperator",
+                    "printedName": "Foundation.PredicateExpressions.ComparisonOperator",
+                    "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
                 "kind": "Function",
                 "name": "==",
                 "printedName": "==(_:_:)",
@@ -573990,47 +574016,33 @@
                 "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
                   }
                 ],
-                "declKind": "Var",
-                "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivp",
-                "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivp",
+                "declKind": "Func",
+                "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO6encode2toys7Encoder_p_tKF",
                 "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivg",
-                    "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -574054,59 +574066,47 @@
                 "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Constructor",
-                "name": "init",
-                "printedName": "init(from:)",
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "ComparisonOperator",
-                    "printedName": "Foundation.PredicateExpressions.ComparisonOperator",
-                    "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Decoder",
-                    "printedName": "any Swift.Decoder",
-                    "usr": "s:s7DecoderP"
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
                   }
                 ],
-                "declKind": "Constructor",
-                "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO4fromAEs7Decoder_p_tKcfc",
-                "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO4fromAEs7Decoder_p_tKcfc",
+                "declKind": "Var",
+                "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivp",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivp",
                 "moduleName": "Foundation",
-                "implicit": true,
-                "throwing": true,
-                "init_kind": "Designated"
-              },
-              {
-                "kind": "Function",
-                "name": "encode",
-                "printedName": "encode(to:)",
-                "children": [
+                "isFromExtension": true,
+                "accessors": [
                   {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Encoder",
-                    "printedName": "any Swift.Encoder",
-                    "usr": "s:s7EncoderP"
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivg",
+                    "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
                   }
-                ],
-                "declKind": "Func",
-                "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO6encode2toys7Encoder_p_tKF",
-                "mangledName": "$s10Foundation20PredicateExpressionsO18ComparisonOperatorO6encode2toys7Encoder_p_tKF",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "throwing": true,
-                "funcSelfKind": "NonMutating"
+                ]
               }
             ],
             "declKind": "Enum",
@@ -587634,6 +587634,207 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_allSatisfy",
+            "printedName": "build_allSatisfy(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SequenceAllSatisfy",
+                "printedName": "Foundation.PredicateExpressions.SequenceAllSatisfy<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO18SequenceAllSatisfyV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.PredicateExpressions.Variable<τ_0_0.Output.Element>) -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Variable",
+                    "printedName": "Foundation.PredicateExpressions.Variable<τ_0_0.Output.Element>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Output.Element"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO8VariableV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO16build_allSatisfyyAC011SequenceAllF0Vy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaNR_STAJRpzSbAJRt_r0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO16build_allSatisfyyAC011SequenceAllF0Vy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaNR_STAJRpzSbAJRt_r0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_1 : Foundation.PredicateExpression, τ_0_0.Output : Swift.Sequence, τ_0_1.Output == Swift.Bool>",
+            "sugared_genericSig": "<LHS, RHS where LHS : Foundation.PredicateExpression, RHS : Foundation.PredicateExpression, LHS.Output : Swift.Sequence, RHS.Output == Swift.Bool>",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_filter",
+            "printedName": "build_filter(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Filter",
+                "printedName": "Foundation.PredicateExpressions.Filter<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO6FilterV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.PredicateExpressions.Variable<τ_0_0.Output.Element>) -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Variable",
+                    "printedName": "Foundation.PredicateExpressions.Variable<τ_0_0.Output.Element>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Output.Element"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO8VariableV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO12build_filteryAC6FilterVy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaNR_STAJRpzSbAJRt_r0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO12build_filteryAC6FilterVy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaNR_STAJRpzSbAJRt_r0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_1 : Foundation.PredicateExpression, τ_0_0.Output : Swift.Sequence, τ_0_1.Output == Swift.Bool>",
+            "sugared_genericSig": "<LHS, RHS where LHS : Foundation.PredicateExpression, RHS : Foundation.PredicateExpression, LHS.Output : Swift.Sequence, RHS.Output == Swift.Bool>",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_contains",
+            "printedName": "build_contains(_:where:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SequenceContainsWhere",
+                "printedName": "Foundation.PredicateExpressions.SequenceContainsWhere<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO21SequenceContainsWhereV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.PredicateExpressions.Variable<τ_0_0.Output.Element>) -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Variable",
+                    "printedName": "Foundation.PredicateExpressions.Variable<τ_0_0.Output.Element>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Output.Element"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO8VariableV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO14build_contains_5whereAC21SequenceContainsWhereVy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaOR_STAKRpzSbAKRt_r0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO14build_contains_5whereAC21SequenceContainsWhereVy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaOR_STAKRpzSbAKRt_r0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_1 : Foundation.PredicateExpression, τ_0_0.Output : Swift.Sequence, τ_0_1.Output == Swift.Bool>",
+            "sugared_genericSig": "<LHS, RHS where LHS : Foundation.PredicateExpression, RHS : Foundation.PredicateExpression, LHS.Output : Swift.Sequence, RHS.Output == Swift.Bool>",
+            "static": true,
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }

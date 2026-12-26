@@ -240402,6 +240402,15 @@
     "evaluate(_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO12build_filteryAC6FilterVy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaNR_STAJRpzSbAJRt_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_filter<LHS, RHS>(_ lhs: LHS, _ builder: (PredicateExpressions.Variable<LHS.Output.Element>) -> RHS) -> PredicateExpressions.Filter<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output == Bool",
+   "title": [
+    "PredicateExpressions",
+    "build_filter(_:_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO12build_starts_4withAC18SequenceStartsWithVy_xq_Gx_q_tAA0B10ExpressionRzAaIR_ST6OutputRpzSTAJRp_SQAJ_7ElementRPzAJ_AMQY_ANRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -240534,6 +240543,15 @@
    "title": [
     "PredicateExpressions",
     "build_NotEqual(lhs:rhs:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO14build_contains_5whereAC21SequenceContainsWhereVy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaOR_STAKRpzSbAKRt_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_contains<LHS, RHS>(_ lhs: LHS, where builder: (PredicateExpressions.Variable<LHS.Output.Element>) -> RHS) -> PredicateExpressions.SequenceContainsWhere<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output == Bool",
+   "title": [
+    "PredicateExpressions",
+    "build_contains(_:where:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO14build_containsyAC16SequenceContainsVy_xq_Gx_q_tAA0B10ExpressionRzAaHR_ST6OutputRpzSQAIRp_AI_7ElementQZAKRSr0_lFZ": {
@@ -241023,6 +241041,15 @@
     "build_UnaryMinus(_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO16build_allSatisfyyAC011SequenceAllF0Vy_xq_Gx_q_AC8VariableVy_6Output_7ElementQZGXEtAA0B10ExpressionRzAaNR_STAJRpzSbAJRt_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_allSatisfy<LHS, RHS>(_ lhs: LHS, _ builder: (PredicateExpressions.Variable<LHS.Output.Element>) -> RHS) -> PredicateExpressions.SequenceAllSatisfy<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output == Bool",
+   "title": [
+    "PredicateExpressions",
+    "build_allSatisfy(_:_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO17build_ClosedRange5lower5upperAC0eF0Vy_xq_Gx_q_tAA0B10ExpressionRzAaJR_SL6OutputRpzAKQy_ALRSr0_lFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -241077,6 +241104,16 @@
     "ArithmeticOperator"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PredicateExpressions.ArithmeticOperator, b: PredicateExpressions.ArithmeticOperator) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO3addyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -241097,6 +241134,26 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO8multiplyyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -241115,6 +241172,16 @@
     "PredicateExpressions",
     "ArithmeticOperator",
     "subtract"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PredicateExpressions",
+    "ArithmeticOperator",
+    "hashValue"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO": {
@@ -241156,6 +241223,16 @@
     "greaterThanOrEqual"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PredicateExpressions.ComparisonOperator, b: PredicateExpressions.ComparisonOperator) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO4fromAEs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -241166,6 +241243,26 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO8lessThanyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -241174,6 +241271,16 @@
     "PredicateExpressions",
     "ComparisonOperator",
     "lessThan"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PredicateExpressions",
+    "ComparisonOperator",
+    "hashValue"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV": {
