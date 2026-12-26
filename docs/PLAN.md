@@ -4490,3 +4490,19 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.2%（15,905/16,367，apple-only 462，ours-only 2,156，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,662 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9s — 类体重构试点：NSDate.timeIntervalSince1970/Now/ReferenceDate 属性化（Foundation 97.2%）
+
+- `Foundation.swift`：把 `NSDate.timeIntervalSince1970()` 改为 `@objc public var timeIntervalSince1970: Double`；
+  `NSDate.timeIntervalSinceNow()` 改为 `@objc public var timeIntervalSinceNow: Double`；新增
+  `@objc public class var timeIntervalSinceReferenceDate: Double`。ObjC selector 保持不变（`timeIntervalSince1970`/
+  `timeIntervalSinceNow`/`timeIntervalSinceReferenceDate`），Swift 侧暴露为属性。
+- 同步更新 `Foundation.swift`/`FoundationP22.swift` 内部调用点（`.timeIntervalSince1970()` → `.timeIntervalSince1970`）
+  及 8 个 foundation 测试源；`/disks/work/rebuild_tests.sh` 增加 `-I swift/CoreGraphics/CGGeometry`
+  以支持重建测试 Mach-O。
+- 共 +3 符号（Foundation common 15,905 → 15,908，apple-only 462 → 459）。
+- 验证了「`@objc func name()` → `@objc var name`」类体重构路线可行，后续按同样方式处理 NSString.length/
+  utf8String、NSNumber.intValue/doubleValue、NSData.length 等大项。
+- Conformance：**Foundation 97.2%（15,908/16,367，apple-only 459，ours-only 2,155，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,663 符号；缺失顶层类型 0；全部门禁 PASS。

@@ -22,7 +22,7 @@ struct App {
         // parse with locale names
         df.setLocaleIdentifier("de_DE")
         let d = df.date(from: NSString(utf8String: "Mittwoch, 1 Mai 2024"))
-        print("parse=\(d?.timeIntervalSince1970() == 1714521600.0)")
+        print("parse=\(d?.timeIntervalSince1970 == 1714521600.0)")
         df.setDateFormat("EEE, d MMM yyyy")
         df.setLocaleIdentifier("fr_FR")
         print("short=\(String(cString: df.stringFromDate(t)!.utf8String()!))")

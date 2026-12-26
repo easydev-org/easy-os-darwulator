@@ -35,7 +35,7 @@ struct App {
         df.setLocaleIdentifier("en_US"); df.setDateStyle(2); df.setTimeStyle(0)
         let s = df.stringFromDate(t)!
         let back = df.date(from: s)
-        print("ds7=\(back?.timeIntervalSince1970() == 1714521600.0)")
+        print("ds7=\(back?.timeIntervalSince1970 == 1714521600.0)")
 
         // ---- NSFileManager URL error-out ----
         let fm = NSFileManager.defaultManager()

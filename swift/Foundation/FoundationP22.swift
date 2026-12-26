@@ -185,7 +185,7 @@ public class NSISO8601DateFormatter: NSFormatter {
         return Date(timeIntervalSince1970: Double(epoch - Int64(tzOff)) + frac)
     }
     @objc public func stringFromDate(_ date: NSDate) -> NSString {
-        return NSString(utf8String: string(from: Date(timeIntervalSince1970: date.timeIntervalSince1970())))
+        return NSString(utf8String: string(from: Date(timeIntervalSince1970: date.timeIntervalSince1970)))
     }
     @objc public func dateFromString(_ s: NSString) -> NSDate? {
         guard let p = s.utf8String(), let d = date(from: String(cString: p)) else { return nil }

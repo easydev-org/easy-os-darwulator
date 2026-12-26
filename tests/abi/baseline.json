@@ -152570,6 +152570,15 @@
     "isEqualToData(_:)"
    ]
   },
+  "c:@CM@Foundation@objc(cs)NSDate(cpy)timeIntervalSinceReferenceDate": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "@objc class var timeIntervalSinceReferenceDate: Double { get }",
+   "title": [
+    "NSDate",
+    "timeIntervalSinceReferenceDate"
+   ]
+  },
   "c:@CM@Foundation@objc(cs)NSDate(im)dateByAddingTimeInterval:": {
    "access": "public",
    "kind": "swift.method",
@@ -152615,13 +152624,13 @@
     "timeIntervalSinceDate(_:)"
    ]
   },
-  "c:@CM@Foundation@objc(cs)NSDate(im)timeIntervalSinceNow": {
+  "c:@CM@Foundation@objc(cs)NSDate(py)timeIntervalSinceNow": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func timeIntervalSinceNow() -> Double",
+   "kind": "swift.property",
+   "sig": "@objc var timeIntervalSinceNow: Double { get }",
    "title": [
     "NSDate",
-    "timeIntervalSinceNow()"
+    "timeIntervalSinceNow"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSDictionary(im)allValues": {
@@ -155021,13 +155030,13 @@
     "init(timeIntervalSince1970:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSDate(im)timeIntervalSince1970": {
+  "c:@M@Foundation@objc(cs)NSDate(py)timeIntervalSince1970": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func timeIntervalSince1970() -> Double",
+   "kind": "swift.property",
+   "sig": "@objc var timeIntervalSince1970: Double { get }",
    "title": [
     "NSDate",
-    "timeIntervalSince1970()"
+    "timeIntervalSince1970"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDateComponents": {

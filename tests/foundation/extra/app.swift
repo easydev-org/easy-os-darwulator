@@ -45,7 +45,7 @@ struct App {
         df.setTimeZoneOffset(-5 * 3600)
         print("df2=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
         let parsed = df.date(from: NSString(utf8String: "2024-05-01T00:00:00-0500"))
-        print("df3=\(parsed?.timeIntervalSince1970() ?? -1)")
+        print("df3=\(parsed?.timeIntervalSince1970 ?? -1)")
         df.setTimeZoneOffset(0)
         df.setDateFormat("yyyy-DDD")
         print("df4=\(String(cString: df.stringFromDate(t)!.utf8String()!))")

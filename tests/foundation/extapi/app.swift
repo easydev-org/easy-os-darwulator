@@ -158,7 +158,7 @@ struct App {
         print("pi=\(pi.processorCount()) \(String(cString: pi.hostName().utf8String()!)) \(pi.environment().objectForKey(NSString(utf8String: "TZ")) != nil) \(String(cString: pi.globallyUniqueString().utf8String()!).count == 36)")
         let d0 = NSDate(timeIntervalSince1970: 100)
         let d1 = NSDate.dateWithTimeIntervalSince1970(103)
-        print("date=\(d1.timeIntervalSinceDate(d0)) \(d0.earlierDate(d1).timeIntervalSince1970()) \(d1.laterDate(d0).timeIntervalSince1970()) \(d0.isEqualToDate(NSDate(timeIntervalSince1970: 100))) \(d0.dateByAddingTimeInterval(2).timeIntervalSince1970()) \(NSDate.distantPastDate().timeIntervalSince1970() < 0)")
+        print("date=\(d1.timeIntervalSinceDate(d0)) \(d0.earlierDate(d1).timeIntervalSince1970) \(d1.laterDate(d0).timeIntervalSince1970) \(d0.isEqualToDate(NSDate(timeIntervalSince1970: 100))) \(d0.dateByAddingTimeInterval(2).timeIntervalSince1970) \(NSDate.distantPastDate().timeIntervalSince1970 < 0)")
         print("path=\(NSHomeDirectory()) \(NSTemporaryDirectory()) \(NSUserName())")
         let st = "  Hello,World  "
         print("swiftstr=\(st.trimmingCharacters(in: ws).capitalized) \("a.b.c".components(separatedBy: ".").count) \("hello".replacingOccurrences(of: "l", with: "L")) \("hello".range(of: "ell") != nil) \("abc".commonPrefix(with: "abd")) \("hello".data(using: 4)!.count)")

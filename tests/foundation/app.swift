@@ -80,7 +80,7 @@ struct App {
 
         let date = NSDate()
         let d2 = NSDate(timeIntervalSince1970: 42)
-        print("time=\(date.timeIntervalSince1970() > 0) cmp=\(date.compare(d2)) t42=\(d2.timeIntervalSince1970())")
+        print("time=\(date.timeIntervalSince1970 > 0) cmp=\(date.compare(d2)) t42=\(d2.timeIntervalSince1970)")
         let pi = NSProcessInfo.processInfo()
         print("proc=\(pi.argumentCount() >= 1) args=\(pi.arguments().count() >= 1) name=\(String(cString: pi.processName().utf8String()!).hasSuffix("darwulator-rt"))")
         let rm = fm.removeItem(atPath: dir)
@@ -199,7 +199,7 @@ struct App {
         // ---- Swift value types (Date/UUID/Data/URL) + NSThread/NSException/NSCharacterSet/NSNumberFormatter ----
         let vd1 = Date(timeIntervalSince1970: 1000)
         let vd2 = vd1.addingTimeInterval(2.5)
-        print("date=\(vd2.timeIntervalSince1970) \(vd2.timeIntervalSince(vd1)) \(vd1 < vd2) \(vd2.nsDate.timeIntervalSince1970() == 1002.5)")
+        print("date=\(vd2.timeIntervalSince1970) \(vd2.timeIntervalSince(vd1)) \(vd1 < vd2) \(vd2.nsDate.timeIntervalSince1970 == 1002.5)")
         let uu = UUID()
         print("uuidv=\(withUnsafeBytes(of: uu.uuid) { $0.count }) \(uu.uuidString.count == 36)")
         var dv = Data([1, 2, 3])

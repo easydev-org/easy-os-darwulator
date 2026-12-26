@@ -918,7 +918,7 @@ public class NSDate: NSObject {
 
     @objc public class func date() -> NSDate { return NSDate() }
 
-    @objc public func timeIntervalSince1970() -> Double { return t }
+    @objc public var timeIntervalSince1970: Double { return t }
 
     @objc public func compare(_ other: NSDate) -> Int32 {
         if t < other.t { return -1 }
@@ -2125,7 +2125,7 @@ public class NSDateFormatter: NSObject {
     /// SSS, a) in the formatter's time zone.
     @objc public func stringFromDate(_ d: NSDate) -> NSString? {
         var raw = [Int32](repeating: 0, count: 7)
-        dw_time_components(d.timeIntervalSince1970() + Double(tzOffset), &raw)
+        dw_time_components(d.timeIntervalSince1970 + Double(tzOffset), &raw)
         let year = Int(raw[0]), month = Int(raw[1]), day = Int(raw[2])
         let hour = Int(raw[3]), minute = Int(raw[4]), second = Int(raw[5]), wd = Int(raw[6])
         let effective = explicitFormat ? fmt : ((dateStyle != 0 || timeStyle != 0) ? styleFormat() : fmt)
@@ -2172,7 +2172,7 @@ public class NSDateFormatter: NSObject {
             case "s":
                 out += n >= 2 ? Self.pad(second, 2) : String(second)
             case "S":
-                let frac = Int((d.timeIntervalSince1970() - d.timeIntervalSince1970().rounded(.down)) * 1000.0)
+                let frac = Int((d.timeIntervalSince1970 - d.timeIntervalSince1970.rounded(.down)) * 1000.0)
                 out += Self.pad(frac, max(3, n))
             case "a":
                 out += hour < 12 ? "AM" : "PM"
@@ -2191,12 +2191,12 @@ public class NSDateFormatter: NSObject {
             case "D":
                 // day of year (1-based)
                 let yStart = dw_epoch_from_civil(Int32(year), 1, 1, 0, 0, 0)
-                let doy = Int((d.timeIntervalSince1970() + Double(self.tzOffset) - yStart) / 86400) + 1
+                let doy = Int((d.timeIntervalSince1970 + Double(self.tzOffset) - yStart) / 86400) + 1
                 out += Self.pad(doy, max(1, n))
             case "w":
                 // week of year (US: week containing Jan 1 is week 1)
                 let yStart = dw_epoch_from_civil(Int32(year), 1, 1, 0, 0, 0)
-                let doy = Int((d.timeIntervalSince1970() + Double(self.tzOffset) - yStart) / 86400)
+                let doy = Int((d.timeIntervalSince1970 + Double(self.tzOffset) - yStart) / 86400)
                 var raw2 = [Int32](repeating: 0, count: 7)
                 dw_time_components(yStart, &raw2)
                 let jan1wd = Int(raw2[6])
@@ -2604,7 +2604,7 @@ public struct Date: Comparable, Equatable, Hashable, Codable, Sendable {
     public mutating func addTimeInterval(_ timeInterval: TimeInterval) { timeIntervalSince1970 += timeInterval }
     public func timeIntervalSince(_ date: Date) -> TimeInterval { timeIntervalSince1970 - date.timeIntervalSince1970 }
     public var nsDate: NSDate { NSDate(timeIntervalSince1970: timeIntervalSince1970) }
-    public init(_ ns: NSDate) { self.timeIntervalSince1970 = ns.timeIntervalSince1970() }
+    public init(_ ns: NSDate) { self.timeIntervalSince1970 = ns.timeIntervalSince1970 }
     public func hash(into hasher: inout Hasher) { hasher.combine(timeIntervalSince1970) }
     public init(from decoder: Decoder) throws {
         let c = try decoder.singleValueContainer()
@@ -4306,7 +4306,7 @@ public class NSCalendar: NSObject {
         if unitFlags & 0x1000 != 0 {
             // week of year (US: week containing Jan 1 is week 1)
             let yStart = dw_epoch_from_civil(Int32(v.year ?? 1970), 1, 1, 0, 0, 0)
-            let doy = Int((date.timeIntervalSince1970() + Double(calendar.timeZone.secondsFromGMT) - yStart) / 86400)
+            let doy = Int((date.timeIntervalSince1970 + Double(calendar.timeZone.secondsFromGMT) - yStart) / 86400)
             var raw = [Int32](repeating: 0, count: 7)
             dw_time_components(yStart, &raw)
             c.weekOfYear = (doy + Int(raw[6])) / 7 + 1
@@ -5845,7 +5845,7 @@ public class NSDateComponentsFormatter: NSObject {
         return NSString(utf8String: format(seconds: secs))
     }
     @objc public func stringFromDate(_ from: NSDate, to to: NSDate) -> NSString? {
-        return stringFromTimeInterval(to.timeIntervalSince1970() - from.timeIntervalSince1970())
+        return stringFromTimeInterval(to.timeIntervalSince1970 - from.timeIntervalSince1970)
     }
     @objc public class func localizedStringFromTimeInterval(_ ti: Double, unitsStyle style: Int) -> NSString? {
         let f = NSDateComponentsFormatter()
@@ -6590,7 +6590,7 @@ public class NSKeyedArchiver: NSObject {
         if dw_objc_isKindOf(raw, "NSDate") {
             let d = obj as! NSDate
             let e = NSDictionary()
-            e.setObject(NSNumber(double: d.timeIntervalSince1970()), forKey: keyedKey("NS.time"))
+            e.setObject(NSNumber(double: d.timeIntervalSince1970), forKey: keyedKey("NS.time"))
             let uid = addEntry(e, class: "NSDate")
             objectUIDs[ptr] = uid
             return uid
@@ -8492,8 +8492,11 @@ extension NSDate {
     @objc public func dateByAddingTimeInterval(_ t: Double) -> NSDate {
         return NSDate(timeIntervalSince1970: self.t + t)
     }
-    @objc public func timeIntervalSinceNow() -> Double {
+    @objc public var timeIntervalSinceNow: Double {
         return t - dw_time_interval_since_1970()
+    }
+    @objc public class var timeIntervalSinceReferenceDate: Double {
+        return dw_time_interval_since_1970() - 978307200.0
     }
     @objc public func timeIntervalSinceDate(_ other: NSDate) -> Double {
         return t - other.t

@@ -11,7 +11,7 @@ struct App {
         let c2 = NSDateComponents()
         c2.setYear(2024); c2.setMonth(5); c2.setDay(1)
         let back = cal.date(from: c2)
-        print("nsdate=\(back?.timeIntervalSince1970() ?? -1)")
+        print("nsdate=\(back?.timeIntervalSince1970 ?? -1)")
         let add = NSDateComponents()
         add.setMonth(2); add.setDay(0)
         let plus = cal.date(byAdding: add, to: d)!
@@ -25,7 +25,7 @@ struct App {
         let c3 = NSDateComponents()
         c3.setYear(2024); c3.setMonth(5); c3.setDay(1); c3.setHour(8)
         let d3 = cal.date(from: c3)!
-        print("nsround=\(d3.timeIntervalSince1970() == 1714521600.0)")
+        print("nsround=\(d3.timeIntervalSince1970 == 1714521600.0)")
         // Invalid month must fail (rolls over or nil; report normalized result)
         let bad = NSDateComponents()
         bad.setYear(2024); bad.setMonth(13); bad.setDay(1)
