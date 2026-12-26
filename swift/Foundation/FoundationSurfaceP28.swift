@@ -7000,6 +7000,7 @@ public extension AttributedString {
     public static func +=(lhs: inout AttributedString, rhs: AttributedString) { fatalError() }
     public mutating func append(_ s: AttributedStringProtocol) { fatalError() }
     public var characters: AttributedString.CharacterView { get { fatalError() } set { fatalError() } }
+    public var description: String { get { fatalError() } }
     public var endIndex: AttributedString.Index { get { fatalError() } }
     public func index(_ i: AttributedString.Index, offsetByCharacters distance: Int) -> AttributedString.Index { fatalError() }
     public func index(_ i: AttributedString.Index, offsetByRuns distance: Int) -> AttributedString.Index { fatalError() }
@@ -7857,6 +7858,7 @@ public extension ByteCountFormatter.Units {
 public extension Calendar {
     public var amSymbol: String { get { fatalError() } }
     public func compare(_ date1: Date, to date2: Date, toGranularity component: Calendar.Component) -> ComparisonResult { fatalError() }
+    public var customMirror: Mirror { get { fatalError() } }
     public func date(_ date: Date, matchesComponents components: DateComponents) -> Bool { fatalError() }
     public func date(byAdding components: DateComponents, to date: Date, wrappingComponents: Bool) -> Date? { fatalError() }
     public func date(byAdding component: Calendar.Component, value: Int, to date: Date, wrappingComponents: Bool) -> Date? { fatalError() }
@@ -7869,8 +7871,11 @@ public extension Calendar {
     public func dates(byAdding components: DateComponents, startingAt start: Date, in range: Range<Date>?, wrappingComponents: Bool) -> Any & Sequence<Date> { fatalError() }
     public func dates(byAdding component: Calendar.Component, value: Int, startingAt start: Date, in range: Range<Date>?, wrappingComponents: Bool) -> Any & Sequence<Date> { fatalError() }
     public func dates(byMatching components: DateComponents, startingAt start: Date, in range: Range<Date>?, matchingPolicy: Calendar.MatchingPolicy, repeatedTimePolicy: Calendar.RepeatedTimePolicy, direction: Calendar.SearchDirection) -> Any & Sequence<Date> { fatalError() }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public func enumerateDates(startingAfter start: Date, matching components: DateComponents, matchingPolicy: Calendar.MatchingPolicy, repeatedTimePolicy: Calendar.RepeatedTimePolicy, direction: Calendar.SearchDirection, using block: (Date?, Bool, inout Bool) -> Void) { fatalError() }
     public var eraSymbols: [String] { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public func isDate(_ date1: Date, equalTo date2: Date, toGranularity component: Calendar.Component) -> Bool { fatalError() }
     public func isDateInToday(_ date: Date) -> Bool { fatalError() }
     public func isDateInTomorrow(_ date: Date) -> Bool { fatalError() }
@@ -8209,8 +8214,12 @@ public extension Date {
     public func ISO8601Format(_ style: Date.ISO8601FormatStyle) -> String { fatalError() }
     public func advanced(by n: TimeInterval) -> Date { fatalError() }
     public func compare(_ other: Date) -> ComparisonResult { fatalError() }
+    public var customMirror: Mirror { get { fatalError() } }
     public var customPlaygroundQuickLook: PlaygroundQuickLook { get { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public func distance(to other: Date) -> TimeInterval { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(timeInterval: TimeInterval, since date: Date) { fatalError() }
     public static var timeIntervalBetween1970AndReferenceDate: Double { fatalError() }
 }
@@ -8297,6 +8306,7 @@ public extension Date.FormatStyle {
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func era(_ format: Date.FormatStyle.Symbol.Era) -> Date.FormatStyle { fatalError() }
     public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public func hour(_ format: Date.FormatStyle.Symbol.Hour) -> Date.FormatStyle { fatalError() }
     public init(date: Date.FormatStyle.DateStyle?, time: Date.FormatStyle.TimeStyle?, locale: Locale, calendar: Calendar, timeZone: TimeZone, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
@@ -8689,9 +8699,13 @@ public extension Date.VerbatimFormatStyle.Attributed {
 
 public extension DateComponents {
     public var calendar: Calendar? { get { fatalError() } set { fatalError() } }
+    public var customMirror: Mirror { get { fatalError() } }
     public var date: Date? { get { fatalError() } }
     public var dayOfYear: Int? { get { fatalError() } set { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public var era: Int? { get { fatalError() } set { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public var isLeapMonth: Bool? { get { fatalError() } set { fatalError() } }
     public var isValidDate: Bool { get { fatalError() } }
     public func isValidDate(in calendar: Calendar) -> Bool { fatalError() }
@@ -8775,6 +8789,13 @@ public extension DateFormatter {
     public var veryShortStandaloneWeekdaySymbols: [String]! { get { fatalError() } set { fatalError() } }
     public var veryShortWeekdaySymbols: [String]! { get { fatalError() } set { fatalError() } }
     public var weekdaySymbols: [String]! { get { fatalError() } set { fatalError() } }
+}
+
+public extension DateInterval {
+    public var customMirror: Mirror { get { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
 }
 
 public extension DateIntervalFormatter {
@@ -9227,6 +9248,7 @@ public extension FloatingPointFormatStyle {
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Double)? { fatalError() }
     public static func currency(code: String) -> Self { fatalError() }
     public func decimalSeparator(strategy: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> FloatingPointFormatStyle { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(locale: Locale) { fatalError() }
     public static func localizedDouble(locale: Locale) -> Self { fatalError() }
     public func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> FloatingPointFormatStyle { fatalError() }
@@ -9425,6 +9447,10 @@ public extension ISO8601DateFormatter.Options {
     public static var withYear: ISO8601DateFormatter.Options { fatalError() }
 }
 
+public extension IndexPath {
+    public var hashValue: Int { get { fatalError() } }
+}
+
 public extension InflectionRule {
     public static func canInflect(language: String) -> Bool { fatalError() }
     public static var canInflectPreferredLocalization: Bool { fatalError() }
@@ -9458,6 +9484,7 @@ public extension IntegerFormatStyle {
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Int64)? { fatalError() }
     public static func currency(code: String) -> Self { fatalError() }
     public func decimalSeparator(strategy: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy) -> IntegerFormatStyle { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(locale: Locale) { fatalError() }
     public static func localizedInteger(locale: Locale) -> Self { fatalError() }
     public func notation(_ notation: NumberFormatStyleConfiguration.Notation) -> IntegerFormatStyle { fatalError() }
@@ -9634,10 +9661,14 @@ public extension Locale {
     public var currency: Locale.Currency? { get { fatalError() } }
     public var currencyCode: String? { get { fatalError() } }
     public var currencySymbol: String? { get { fatalError() } }
+    public var customMirror: Mirror { get { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
     public var decimalSeparator: String? { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public var exemplarCharacterSet: CharacterSet? { get { fatalError() } }
     public var firstDayOfWeek: Locale.Weekday { get { fatalError() } }
     public var groupingSeparator: String? { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public var hourCycle: Locale.HourCycle { get { fatalError() } }
     public init(components: Locale.Components) { fatalError() }
     public init(languageCode: Locale.LanguageCode?, script: Locale.Script?, languageRegion: Locale.Region?) { fatalError() }
@@ -9727,6 +9758,7 @@ public extension Locale.HourCycle {
 public extension Locale.Language {
     public var characterDirection: Locale.LanguageDirection { get { fatalError() } }
     public func hasCommonParent(with language: Locale.Language) -> Bool { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(components: Locale.Language.Components) { fatalError() }
     public init(languageCode: Locale.LanguageCode?, script: Locale.Script?, region: Locale.Region?) { fatalError() }
     public func isEquivalent(to language: Locale.Language) -> Bool { fatalError() }
@@ -9772,6 +9804,7 @@ public extension Locale.LanguageCode {
     public static var croatian: Locale.LanguageCode { fatalError() }
     public static var czech: Locale.LanguageCode { fatalError() }
     public static var danish: Locale.LanguageCode { fatalError() }
+    public var debugDescription: String { get { fatalError() } }
     public static var dhivehi: Locale.LanguageCode { fatalError() }
     public static var dogri: Locale.LanguageCode { fatalError() }
     public static var dutch: Locale.LanguageCode { fatalError() }
@@ -9785,6 +9818,7 @@ public extension Locale.LanguageCode {
     public static var german: Locale.LanguageCode { fatalError() }
     public static var greek: Locale.LanguageCode { fatalError() }
     public static var gujarati: Locale.LanguageCode { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var hawaiian: Locale.LanguageCode { fatalError() }
     public static var hebrew: Locale.LanguageCode { fatalError() }
     public static var hindi: Locale.LanguageCode { fatalError() }
@@ -10626,6 +10660,7 @@ public extension NSArray {
     public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
     public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
     public var customMirror: Mirror { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public func dropLast(_ k: Int) -> [Any] { fatalError() }
     public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
@@ -11061,6 +11096,7 @@ public extension NSData {
     public func count<E>(where predicate: (UInt8) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
     public class func dataWithContentsOfMappedFile(_ path: String) -> Any? { fatalError() }
     public func decompressed(using algorithm: NSData.CompressionAlgorithm) throws -> Self { fatalError() }
+    public var description: String { get { fatalError() } }
     public func distance(from start: Int, to end: Int) -> Int.Stride { fatalError() }
     public func drop(while predicate: (UInt8) throws -> Bool) rethrows -> Slice<NSData> { fatalError() }
     public func dropFirst(_ k: Int) -> Slice<NSData> { fatalError() }
@@ -11276,6 +11312,7 @@ public extension NSDictionary {
     public func contains(where predicate: ((key: Any, value: Any)) throws -> Bool) rethrows -> Bool { fatalError() }
     public func count<E>(where predicate: ((key: Any, value: Any)) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
     public var customMirror: Mirror { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public var descriptionInStringsFileFormat: String { get { fatalError() } }
     public func dropLast(_ k: Int) -> [(key: Any, value: Any)] { fatalError() }
     public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: ((key: Any, value: Any), OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
@@ -12319,6 +12356,7 @@ public extension NSOrderedSet {
     public func compactMap<ElementOfResult>(_ transform: (Any) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
     public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
     public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public var description: String { get { fatalError() } }
     public func dropLast(_ k: Int) -> [Any] { fatalError() }
     public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
@@ -12662,6 +12700,7 @@ public extension NSSet {
     public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
     public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
     public var customMirror: Mirror { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public func dropLast(_ k: Int) -> [Any] { fatalError() }
     public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
@@ -14409,6 +14448,10 @@ public extension RunLoop {
     public func cancelPerformSelectors(withTarget target: Any) { fatalError() }
 }
 
+public extension RunLoop.SchedulerTimeType {
+    public var hashValue: Int { get { fatalError() } }
+}
+
 public extension RunLoop.SchedulerTimeType.Stride {
     public var timeInterval: TimeInterval { get { fatalError() } }
 }
@@ -14605,7 +14648,11 @@ public extension TimeZone {
     public func abbreviation(for date: Date) -> String? { fatalError() }
     public static var abbreviationDictionary: [String : String] { fatalError() }
     public static var autoupdatingCurrent: TimeZone { fatalError() }
+    public var customMirror: Mirror { get { fatalError() } }
     public func daylightSavingTimeOffset(for date: Date) -> TimeInterval { fatalError() }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public init?(abbreviation: String) { fatalError() }
     public func isDaylightSavingTime(for date: Date) -> Bool { fatalError() }
     public static var knownTimeZoneIdentifiers: [String] { fatalError() }
@@ -14717,12 +14764,15 @@ public extension URL {
     public static func currentDirectory() -> URL { fatalError() }
     public var customPlaygroundQuickLook: PlaygroundQuickLook { get { fatalError() } }
     public var dataRepresentation: Data { get { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
     public mutating func deleteLastPathComponent() { fatalError() }
     public mutating func deletePathExtension() { fatalError() }
+    public var description: String { get { fatalError() } }
     public static var desktopDirectory: URL { fatalError() }
     public static var documentsDirectory: URL { fatalError() }
     public static var downloadsDirectory: URL { fatalError() }
     public func formatted() -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var homeDirectory: URL { fatalError() }
     public static func homeDirectory(forUser user: String) -> URL? { fatalError() }
     public init?(dataRepresentation: Data, relativeTo url: URL?, isAbsolute: Bool) { fatalError() }
@@ -14866,7 +14916,11 @@ public extension URLCache {
 }
 
 public extension URLComponents {
+    public var customMirror: Mirror { get { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
     public var encodedHost: String? { get { fatalError() } set { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public init?(string: String, encodingInvalidCharacters: Bool) { fatalError() }
     public init?(url: URL, resolvingAgainstBaseURL resolve: Bool) { fatalError() }
     public var percentEncodedFragment: String? { get { fatalError() } set { fatalError() } }
@@ -15088,6 +15142,13 @@ public extension URLProtocol {
     public func stopLoading() { fatalError() }
     public var task: URLSessionTask? { get { fatalError() } }
     public class func unregisterClass(_ protocolClass: AnyClass) { fatalError() }
+}
+
+public extension URLQueryItem {
+    public var customMirror: Mirror { get { fatalError() } }
+    public var debugDescription: String { get { fatalError() } }
+    public var description: String { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
 }
 
 public extension URLRequest {

@@ -4057,3 +4057,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 90.9%（14,877/16,367，apple-only 1,490，ours-only 2,004，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
   ABI 基线 44,421 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8i — Swift struct/enum 安全合成成员（hashValue/description/customMirror/<=/>/>=/.../..<，Foundation 91.2%）
+
+- `FoundationSurfaceP28.swift`：为 Swift `struct`/`enum` 补回不覆盖编译合成 witness 的成员：
+  `hashValue`、`description`、`debugDescription`、`customMirror`、`<=`、`>`、`>=`、`...`、`..<`
+  （共约 56 个符号，覆盖 `Date`/`Locale`/`Calendar`/`TimeZone`/`URLComponents`/`DateComponents`/
+  `DateInterval`/`UUID`/`AttributeScopes.*Attribute` 等）；仍跳过会覆盖合成 witness 的
+  `==`/`hash(into:)`/`encode(to:)`/`init(from:)`/`<`（上文已验证会引发运行时 SIGILL）。
+- Conformance：**Foundation 91.2%（14,926/16,367，apple-only 1,441，ours-only 2,008，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
+  ABI 基线 44,470 符号；缺失顶层类型 3；全部门禁 PASS。
