@@ -13,24 +13,24 @@ struct App {
         df.setLocaleIdentifier("en_US")
         df.setDateStyle(2)   // medium
         df.setTimeStyle(0)
-        print("ds1=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("ds1=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setDateStyle(3)   // long
-        print("ds2=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("ds2=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setDateStyle(4)   // full
-        print("ds3=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("ds3=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setDateStyle(2); df.setTimeStyle(1) // medium date + short time
-        print("ds4=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("ds4=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setLocaleIdentifier("de_DE")
         df.setDateStyle(3); df.setTimeStyle(0)
-        print("ds5=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("ds5=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setLocaleIdentifier("ja_JP")
         df.setDateStyle(4); df.setTimeStyle(0)
-        print("ds6=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("ds6=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         // template
         let tpl = NSDateFormatter.dateFormatFromTemplate("yyyyMMdd", options: 0, locale: "en_US")!
-        print("tpl=\(String(cString: tpl.utf8String()!))")
+        print("tpl=\(String(cString: tpl.utf8String!))")
         let tplDe = NSDateFormatter.dateFormatFromTemplate("yyyyMMdd", options: 0, locale: "de_DE")!
-        print("tpl2=\(String(cString: tplDe.utf8String()!))")
+        print("tpl2=\(String(cString: tplDe.utf8String!))")
         // style parse round trip
         df.setLocaleIdentifier("en_US"); df.setDateStyle(2); df.setTimeStyle(0)
         let s = df.stringFromDate(t)!
@@ -53,7 +53,7 @@ struct App {
         _ = NSString(utf8String: "x").writeToFile(UnsafePointer(dw_strdup(f.path)!))
         let cp = fm.copyItem(at: f, to: URL(fileURLWithPath: base + "/b.txt"), error: &err)
         let list = fm.contentsOfDirectory(at: u, includingPropertiesForKeys: nil, options: 0, error: &err)!
-        print("url2=\(cp) \(list.count()) \(String(cString: list.stringAt(0)!.utf8String()!))")
+        print("url2=\(cp) \(list.count()) \(String(cString: list.stringAt(0)!.utf8String!))")
         _ = fm.removeItem(atPath: UnsafePointer(dw_strdup(base)!))
 
         // ---- NSIndexSet / NSMutableIndexSet ----
@@ -85,8 +85,8 @@ struct App {
         ma.addAttribute(NSString(utf8String: "font"), value: NSString(utf8String: "bold"), range: NSRange(location: 0, length: 2))
         ma.appendAttributedString(NSAttributedString(string: "cd"))
         let font = ma.attribute(NSString(utf8String: "font"), atIndex: 1) as? NSString
-        print("attr=\(a.length()) \(r.location),\(r.length) \(ma.length()) \(String(cString: ma.string().utf8String()!)) \(String(cString: font!.utf8String()!))")
+        print("attr=\(a.length) \(r.location),\(r.length) \(ma.length) \(String(cString: ma.string().utf8String!)) \(String(cString: font!.utf8String!))")
         ma.replaceCharacters(in: NSRange(location: 1, length: 2), with: NSString(utf8String: "XY"))
-        print("attr2=\(String(cString: ma.string().utf8String()!))")
+        print("attr2=\(String(cString: ma.string().utf8String!))")
     }
 }

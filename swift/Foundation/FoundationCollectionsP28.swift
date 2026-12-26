@@ -6,7 +6,7 @@ extension NSData: RandomAccessCollection {
     public typealias Element = UInt8
     public typealias Index = Int
     public var startIndex: Int { 0 }
-    public var endIndex: Int { length() }
+    public var endIndex: Int { length }
     public subscript(i: Int) -> UInt8 { bytes()![i] }
 }
 extension NSArray: RandomAccessCollection {

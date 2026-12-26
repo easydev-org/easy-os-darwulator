@@ -19144,9 +19144,6 @@ public extension Unit { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSSortDescriptor {
     convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool, comparator cmptr: @escaping (Any, Any) -> ComparisonResult) { fatalError() }
 }
-public extension NSMutableData {
-    var length: Int { get { fatalError() } set { } }
-}
 public typealias tls_ciphersuite_t = Int32
 public extension URLSessionTaskTransactionMetrics {
     var negotiatedTLSCipherSuite: tls_ciphersuite_t? { fatalError() }

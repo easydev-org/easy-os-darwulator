@@ -168,8 +168,8 @@ public class NSString: NSObject {
         cf = CFStringCreateWithCString(nil, utf8String, 0x08000100)
     }
 
-    @objc public func length() -> Int { CFStringGetLength(cf) }
-    @objc(UTF8String) public func utf8String() -> UnsafePointer<CChar>? { CFStringGetCStringPtr(cf, 0x08000100) }
+    @objc public var length: Int { CFStringGetLength(cf) }
+    @objc(UTF8String) public var utf8String: UnsafePointer<CChar>? { CFStringGetCStringPtr(cf, 0x08000100) }
     @objc public func isEqual(_ other: UnsafeRawPointer?) -> Int32 { CFEqual(cf, other) ? 1 : 0 }
     @objc public func copy() -> NSString {
         let o = NSString()
@@ -191,7 +191,7 @@ public class NSString: NSObject {
     }
 
     @objc public func writeToFile(_ path: UnsafePointer<CChar>?) -> Int32 {
-        guard let s = utf8String() else { return 0 }
+        guard let s = utf8String else { return 0 }
         return dw_fs_write_file(path, s, dw_strlen_c(s)) == 0 ? 1 : 0
     }
     @objc public class func stringWithUTF8String(_ p: UnsafePointer<CChar>?) -> NSString {
@@ -363,11 +363,11 @@ public class NSDictionary: NSObject {
         else if dw_objc_isKindOf(raw, "NSData") {
             let v = obj as! NSData; registerCFWrapper(v.cfValue(), v); CFDictionarySetValue(cf, key.cfValue(), v.cfValue())
         }
-        else if let k = key.utf8String() { extras[String(cString: k)] = obj }
+        else if let k = key.utf8String { extras[String(cString: k)] = obj }
     }
     @objc public func objectForKey(_ key: NSString) -> NSObject? {
         if let p = CFDictionaryGetValue(cf, key.cfValue()) { return wrapCF(p) }
-        if let k = key.utf8String() { return extras[String(cString: k)] }
+        if let k = key.utf8String { return extras[String(cString: k)] }
         return nil
     }
 
@@ -415,7 +415,7 @@ public class NSData: NSObject {
         cf = CFDataCreate(nil, bytes, count)
     }
 
-    @objc public func length() -> Int { CFDataGetLength(cf) }
+    @objc public var length: Int { CFDataGetLength(cf) }
     @objc public func bytes() -> UnsafePointer<UInt8>? { CFDataGetBytePtr(cf) }
 
     /// `NSData(contentsOfFile:)` — nil when the file cannot be read.
@@ -428,7 +428,7 @@ public class NSData: NSObject {
 
     /// `data.writeToFile(path)` — 1 on success, 0 on failure.
     @objc public func writeToFile(_ path: UnsafePointer<CChar>?) -> Int32 {
-        let n = length()
+        let n = length
         let r = dw_fs_write_file(path, bytes(), n)
         return r == 0 ? 1 : 0
     }
@@ -583,7 +583,7 @@ public class NSURL: NSObject {
         guard let p = dupCString(CFURLCopyResolvedFileSystemPath(cf)) else { return self }
         let r = NSString(utf8String: p)
         dw_free_raw(UnsafeMutableRawPointer(mutating: p))
-        let s = CFStringCreateWithCString(nil, r.utf8String(), 0x08000100)
+        let s = CFStringCreateWithCString(nil, r.utf8String, 0x08000100)
         let u = CFURLCreateWithFileSystemPath(nil, s, 0, 0)
         if let s { CFRelease(s) }
         return u == nil ? self : NSURL(rawCF: u)
@@ -602,7 +602,7 @@ public func dw_nsstring_new(_ s: UnsafePointer<CChar>) -> UnsafeMutableRawPointe
 
 @_cdecl("dw_nsstring_cstr")
 public func dw_nsstring_cstr(_ p: UnsafeMutableRawPointer) -> UnsafePointer<CChar>? {
-    return Unmanaged<NSString>.fromOpaque(p).takeUnretainedValue().utf8String()
+    return Unmanaged<NSString>.fromOpaque(p).takeUnretainedValue().utf8String
 }
 
 @_cdecl("dw_nsurl_new")
@@ -745,7 +745,7 @@ public class NSFileManager: NSObject {
         let urls = NSArray()
         let n = names.count()
         for i in 0..<n {
-            if let name = names.stringAt(i)?.utf8String() {
+            if let name = names.stringAt(i)?.utf8String {
                 let full = url.path + "/" + String(cString: name)
                 urls.addString(NSString(utf8String: full))
             }
@@ -765,9 +765,9 @@ public class NSFileManager: NSObject {
     }
     @objc public func contentsEqual(atPath p1: UnsafePointer<CChar>?, andPath p2: UnsafePointer<CChar>?) -> Int32 {
         guard let a = NSData(contentsOfFile: p1), let b = NSData(contentsOfFile: p2) else { return 0 }
-        if a.length() != b.length() { return 0 }
+        if a.length != b.length { return 0 }
         let pa = a.bytes()!, pb = b.bytes()!
-        for i in 0..<a.length() { if pa[i] != pb[i] { return 0 } }
+        for i in 0..<a.length { if pa[i] != pb[i] { return 0 } }
         return 1
     }
     // ---- error-out variants (NSError** semantics; NSCocoaErrorDomain codes) ----
@@ -865,7 +865,7 @@ public class NSFileManager: NSObject {
         guard let names else { return nil }
         let urls = NSArray()
         for i in 0..<names.count() {
-            if let n = names.stringAt(i)?.utf8String() {
+            if let n = names.stringAt(i)?.utf8String {
                 urls.addString(NSString(utf8String: url.path + "/" + String(cString: n)))
             }
         }
@@ -1010,7 +1010,7 @@ extension NSObject {
     }
     @objc public func isKindOfClassNamed(_ name: NSString) -> Int32 {
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())
-        return dw_objc_isKindOf(raw, name.utf8String().map { String(cString: $0) } ?? "") ? 1 : 0
+        return dw_objc_isKindOf(raw, name.utf8String.map { String(cString: $0) } ?? "") ? 1 : 0
     }
     // ---- Key-Value Coding / Observing (minimal) ----
     private static var _kvoStore: [String: [(NSObject, String, UnsafeMutableRawPointer?)]] = [:]
@@ -1090,7 +1090,7 @@ extension NSObject {
 
 }
 
-func _dwNSStringString(_ s: NSString) -> String { return String(cString: s.utf8String()!) }
+func _dwNSStringString(_ s: NSString) -> String { return String(cString: s.utf8String!) }
 
 // ---- NSMutableString / NSMutableArray / NSMutableDictionary / NSMutableData ----
 
@@ -1220,8 +1220,8 @@ func unwrapCF(_ obj: NSObject) -> UnsafeRawPointer? {
 @objc(NSJSONSerialization)
 public class NSJSONSerialization: NSObject {
     @objc(JSONObjectWithData:options:) public class func JSONObject(with data: NSData, options: Int) -> NSObject? {
-        guard let bytes = data.bytes(), data.length() > 0 else { return nil }
-        guard let root = dw_cf_json_parse(bytes, data.length()) else { return nil }
+        guard let bytes = data.bytes(), data.length > 0 else { return nil }
+        guard let root = dw_cf_json_parse(bytes, data.length) else { return nil }
         let wrapped = wrapCF(root)
         CFRelease(root)
         return wrapped
@@ -1260,7 +1260,7 @@ public class NSJSONSerialization: NSObject {
     }
     @objc public class func writeJSONObject(_ obj: NSObject, toBuffer buffer: UnsafeMutablePointer<UInt8>?, maxLength: Int) -> Int {
         guard let d = data(withJSONObject: obj, options: 0), let p = d.bytes() else { return -1 }
-        let n = d.length()
+        let n = d.length
         if n > maxLength { return -1 }
         if let buffer { for i in 0..<n { buffer[i] = p[i] } }
         return n
@@ -1463,7 +1463,7 @@ public class NSError: NSObject {
         let k = NSString(utf8String: "NSUnderlyingErrorDomain")
         let ck = NSString(utf8String: "NSUnderlyingErrorCode")
         if let d = ui.stringForKey(k), let c = ui.numberForKey(ck) {
-            return NSError(domain: d.utf8String(), code: c.intValue(), userInfo: nil)
+            return NSError(domain: d.utf8String, code: c.intValue(), userInfo: nil)
         }
         return nil
     }
@@ -1475,7 +1475,7 @@ public class NSError: NSObject {
     }
     @objc public func descriptionString() -> NSString {
         let dom: String = errorDomain().map { String(cString: $0) } ?? ""
-        let desc = String(cString: localizedDescription().utf8String()!)
+        let desc = String(cString: localizedDescription().utf8String!)
         return NSString(utf8String: "Error Domain=\(dom) Code=\(code) \"\(desc)\"")
     }
     @objc public class func errorWithDomain(_ domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?) -> NSError {
@@ -1542,17 +1542,17 @@ public class NSNotificationCenter: NSObject {
     @objc public func postNotificationName(_ name: NSString) {
         let note = NSNotification(name: name, object: nil, userInfo: nil)
         CFNotificationCenterPostNotification(cf, name.cfValue(), nil, nil, 1)
-        NSNotificationCenter.deliver(note, name: String(cString: name.utf8String()!), object: nil)
+        NSNotificationCenter.deliver(note, name: String(cString: name.utf8String!), object: nil)
     }
     @objc public func postNotificationName(_ name: NSString, object: NSObject?) {
         let note = NSNotification(name: name, object: object, userInfo: nil)
         CFNotificationCenterPostNotification(cf, name.cfValue(), nil, nil, 1)
-        NSNotificationCenter.deliver(note, name: String(cString: name.utf8String()!), object: object)
+        NSNotificationCenter.deliver(note, name: String(cString: name.utf8String!), object: object)
     }
     @objc public func postNotification(_ note: NSNotification) {
         let n = note.name()
         CFNotificationCenterPostNotification(cf, n.cfValue(), nil, nil, 1)
-        NSNotificationCenter.deliver(note, name: String(cString: n.utf8String()!), object: note.object())
+        NSNotificationCenter.deliver(note, name: String(cString: n.utf8String!), object: note.object())
     }
     @objc public func addObserverRaw(_ observer: UnsafeRawPointer?, _ callback: UnsafeRawPointer?, _ name: NSString?) {
         CFNotificationCenterAddObserver(cf, observer, callback, name?.cfValue(), nil, 0)
@@ -1574,7 +1574,7 @@ public class NSNotificationCenter: NSObject {
 
     @objc public func addObserver(_ observer: NSObject, selector: UnsafePointer<CChar>?, name: NSString?, object: NSObject?) {
         let sel = selector.map { String(cString: $0) }
-        let nm = name.map { String(cString: $0.utf8String()!) }
+        let nm = name.map { String(cString: $0.utf8String!) }
         let raw: AnyObject = observer
         NSNotificationCenter.entries.append(ObserverEntry(owner: observer, ownerRaw: raw, name: nm, selector: sel, block: nil))
         // Also wire the Rust CFNotificationCenter so native posts are delivered.
@@ -1584,7 +1584,7 @@ public class NSNotificationCenter: NSObject {
     /// Block-based observer API. Returns a token that can be passed to
     /// `removeObserver(_:)`; the block receives the posted NSNotification.
     @objc public func addObserverForName(_ name: NSString?, object: NSObject?, queue: NSOperationQueue?, usingBlock block: @escaping @convention(block) (NSNotification) -> Void) -> NSObject {
-        let nm = name.map { String(cString: $0.utf8String()!) }
+        let nm = name.map { String(cString: $0.utf8String!) }
         let owner = NSObject()!
         NSNotificationCenter.entries.append(ObserverEntry(owner: owner, ownerRaw: owner, name: nm, selector: nil, block: { note in block(note) }))
         return owner
@@ -1848,7 +1848,7 @@ public class NSUserDefaults: NSObject {
         return nil
     }
     @objc public func integer(_ key: NSString) -> Int64 {
-        return dw_foundation_json_dict_strfield(values.cfValue(), key.utf8String())
+        return dw_foundation_json_dict_strfield(values.cfValue(), key.utf8String)
     }
     @objc public func removeObject(_ key: NSString) { values.removeObjectForKey(key) }
 
@@ -1903,7 +1903,7 @@ public class NSFileHandle: NSObject {
         guard let p else { return nil }
         let h = NSFileHandle(contentsOfFile: p)
         if dw_fs_exists(p) == 0 { _ = NSData(bytes: nil, count: 0).writeToFile(p) }
-        h.offset = h.data.length()
+        h.offset = h.data.length
         return h
     }
     @objc(fileHandleForUpdatingAtPath:) public class func fileHandleForUpdating(atPath p: UnsafePointer<CChar>?) -> NSFileHandle? {
@@ -1911,7 +1911,7 @@ public class NSFileHandle: NSObject {
         return NSFileHandle(contentsOfFile: p)
     }
     @objc public func readDataOfLength(_ n: Int) -> NSData? {
-        let total = data.length()
+        let total = data.length
         if offset >= total { return NSData(bytes: nil, count: 0) }
         let k = min(n, total - offset)
         let d = NSData(bytes: data.bytes()! + offset, count: k)
@@ -1919,7 +1919,7 @@ public class NSFileHandle: NSObject {
         return d
     }
     @objc public func readDataToEndOfFile() -> NSData? {
-        return readDataOfLength(data.length() - offset)
+        return readDataOfLength(data.length - offset)
     }
     @objc public func seekToOffset(_ o: Int) -> Int32 { offset = o; return 1 }
     @objc public func offsetInFile() -> Int { return offset }
@@ -2220,7 +2220,7 @@ public class NSDateFormatter: NSObject {
     /// fields yyyy/yy/MM/M/dd/d/HH/H/mm/m/ss/s, plus MMM/MMMM and EEE/EEEE
     /// which are matched and skipped). Returns nil on mismatch.
     @objc(dateFromString:) public func date(from string: NSString) -> NSDate? {
-        guard let sp = string.utf8String() else { return nil }
+        guard let sp = string.utf8String else { return nil }
         let src = Array(String(cString: sp))
         let effective = explicitFormat ? fmt : ((dateStyle != 0 || timeStyle != 0) ? styleFormat() : fmt)
         let pat = Array(effective)
@@ -2376,6 +2376,25 @@ public class NSMutableData: NSData {
     @objc public init() {
         super.init(bytes: nil, count: 0)
     }
+    @objc public override var length: Int {
+        get { CFDataGetLength(cf) }
+        set {
+            let oldLen = CFDataGetLength(cf)
+            if newValue <= oldLen {
+                if newValue == 0 { setCF(CFDataCreate(nil, nil, 0)); return }
+                setCF(CFDataCreate(nil, CFDataGetBytePtr(cf), newValue))
+                return
+            }
+            let buf = dw_malloc(newValue)
+            if oldLen > 0 { _ = dw_memcpy(buf, UnsafeRawPointer(CFDataGetBytePtr(cf)), oldLen) }
+            if newValue > oldLen {
+                let p = buf!.assumingMemoryBound(to: UInt8.self)
+                for i in oldLen..<newValue { p[i] = 0 }
+            }
+            setCF(CFDataCreate(nil, buf?.assumingMemoryBound(to: UInt8.self), newValue))
+            dw_free_raw(buf)
+        }
+    }
     @objc public func appendBytes(_ bytes: UnsafePointer<UInt8>?, length: Int) {
         let oldLen = CFDataGetLength(cf)
         let newLen = oldLen + length
@@ -2409,7 +2428,7 @@ public class NSSet: NSObject {
     }
     static func keyOf(_ o: NSObject) -> String {
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(o).toOpaque())
-        if dw_objc_isKindOf(raw, "NSString") { return "s:" + String(cString: (o as! NSString).utf8String()!) }
+        if dw_objc_isKindOf(raw, "NSString") { return "s:" + String(cString: (o as! NSString).utf8String!) }
         if dw_objc_isKindOf(raw, "NSNumber") { return "n:" + String((o as! NSNumber).intValue()) }
         return "p:\(Unmanaged.passUnretained(o).toOpaque())"
     }
@@ -2501,7 +2520,7 @@ public class NSIndexPath: NSObject {
         return p
     }
     @objc public func indexAt(_ pos: Int) -> Int { return pos < indexes.count ? indexes[pos] : 0 }
-    @objc public func length() -> Int { return indexes.count }
+    @objc public var length: Int { return indexes.count }
     @objc public func appendingIndex(_ i: Int) -> NSIndexPath {
         let p = NSIndexPath(); p.indexes = indexes + [i]; return p
     }
@@ -2531,14 +2550,14 @@ extension NSBundle {
     @objc(bundlePath) public func bundlePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_rootPath)!) }
     @objc(resourcePath) public func resourcePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_resourcesPath)!) }
     @objc(pathForResource:) public func pathForResource(_ name: NSString) -> UnsafePointer<CChar>? {
-        let p = _resourcesPath + "/" + String(cString: name.utf8String()!)
+        let p = _resourcesPath + "/" + String(cString: name.utf8String!)
         return UnsafePointer(dw_strdup(p)!)
     }
     @objc(pathForResource:ofType:)
     public func pathForResource(_ name: NSString, ofType ext: NSString?) -> UnsafePointer<CChar>? {
-        let nm = String(cString: name.utf8String()!)
+        let nm = String(cString: name.utf8String!)
         var suffix = nm
-        if let ext, let e = ext.utf8String() { suffix += "." + String(cString: e) }
+        if let ext, let e = ext.utf8String { suffix += "." + String(cString: e) }
         for base in [_resourcesPath, _rootPath, _contentsPath] {
             let full = base + "/" + suffix
             if full.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(full)!) }
@@ -2643,7 +2662,7 @@ public struct UUID: Hashable, Equatable, CustomStringConvertible, Sendable {
         self.uuid = (out[0], out[1], out[2], out[3], out[4], out[5], out[6], out[7], out[8], out[9], out[10], out[11], out[12], out[13], out[14], out[15])
     }
     public var uuidString: String {
-        return String(cString: NSUUID().uuidString().utf8String()!)
+        return String(cString: NSUUID().uuidString().utf8String!)
     }
     public var description: String { return uuidString }
     public var debugDescription: String { return uuidString }
@@ -2703,11 +2722,11 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
     public func makeIterator() -> Data.Iterator {
         return Iterator(self, at: startIndex)
     }
-    public var count: Int { ns.length() }
+    public var count: Int { ns.length }
     public var startIndex: Int { 0 }
-    public var endIndex: Int { ns.length() }
+    public var endIndex: Int { ns.length }
     public var bytes: [UInt8] {
-        let n = ns.length()
+        let n = ns.length
         if n == 0 { return [] }
         let p = ns.bytes()!
         return (0..<n).map { p[$0] }
@@ -2731,19 +2750,19 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
     public mutating func append(_ other: Data) {
         let old = ns
         let nd = NSMutableData()
-        nd.appendBytes(old.bytes(), length: old.length())
-        nd.appendBytes(other.ns.bytes(), length: other.ns.length())
+        nd.appendBytes(old.bytes(), length: old.length)
+        nd.appendBytes(other.ns.bytes(), length: other.ns.length)
         ns = nd
     }
     public mutating func append(contentsOf bytes: [UInt8]) {
         let nd = NSMutableData()
-        nd.appendBytes(ns.bytes(), length: ns.length())
+        nd.appendBytes(ns.bytes(), length: ns.length)
         nd.appendBytes(bytes, length: bytes.count)
         ns = nd
     }
     public mutating func append<S: Sequence>(contentsOf elements: S) where S.Element == UInt8 {
         let nd = NSMutableData()
-        nd.appendBytes(ns.bytes(), length: ns.length())
+        nd.appendBytes(ns.bytes(), length: ns.length)
         let arr = Array(elements)
         nd.appendBytes(arr, length: arr.count)
         ns = nd
@@ -2870,7 +2889,7 @@ public struct URL: Equatable, Hashable, Codable {
     public var pathComponents: [String] {
         let arr = ns.pathComponents()
         var out: [String] = []
-        for i in 0..<arr.count() { if let s = arr.stringAt(i)?.utf8String() { out.append(String(cString: s)) } }
+        for i in 0..<arr.count() { if let s = arr.stringAt(i)?.utf8String { out.append(String(cString: s)) } }
         return out
     }
     public var standardizedFileURL: URL { return URL(ns.standardizedURL()) }
@@ -2878,7 +2897,7 @@ public struct URL: Equatable, Hashable, Codable {
     public func resolvingSymlinksInPath() -> URL { return URL(ns.resolvingSymlinksInPathURL()) }
     public var query: String? { return ns.query() }
     public var fragment: String? { return ns.fragment() }
-    public var scheme: String? { return ns.schemeString().flatMap { $0.utf8String().map { String(cString: $0) } } }
+    public var scheme: String? { return ns.schemeString().flatMap { $0.utf8String.map { String(cString: $0) } } }
     public func checkResourceIsReachable() throws -> Bool { return true }
     public var resourceValues: URLResourceValues { return URLResourceValues() }
     public static func == (a: URL, b: URL) -> Bool { a.absoluteString == b.absoluteString }
@@ -3145,7 +3164,7 @@ public class NSNumberFormatter: NSObject {
     }
 
     @objc public func numberFromString(_ s: NSString) -> NSNumber? {
-        guard let sp = s.utf8String() else { return nil }
+        guard let sp = s.utf8String else { return nil }
         let raw = String(cString: sp)
         let (groupSep, decSep) = symbols()
         let cur = currencySymbol()
@@ -3835,7 +3854,7 @@ public class NSLocale: NSObject {
     @objc public func languageCode() -> NSString { return NSString(utf8String: locale.languageCode ?? "en") }
     @objc public func regionCode() -> NSString { return NSString(utf8String: locale.regionCode ?? "US") }
     @objc public func objectForKey(_ key: NSString) -> NSString? {
-        let k = String(cString: key.utf8String()!)
+        let k = String(cString: key.utf8String!)
         if k == "NSLocaleLanguageCode" { return languageCode() }
         if k == "NSLocaleCountryCode" { return regionCode() }
         return nil
@@ -4079,7 +4098,7 @@ public class ISO8601DateFormatter: NSObject {
     }
     public func date(from string: NSString) -> Date? {
         // Accepts "YYYY-MM-DDTHH:MM:SSZ" or "YYYY-MM-DD"
-        guard let p = string.utf8String() else { return nil }
+        guard let p = string.utf8String else { return nil }
         let s = String(cString: p)
         var parts: [Int] = []
         var cur = ""
@@ -4120,7 +4139,7 @@ public class NSStream: NSObject {
         return Int64(length)
     }
     @objc public func readInto(_ buf: UnsafeMutablePointer<UInt8>?, maxLength: Int) -> Int64 {
-        let total = data.length()
+        let total = data.length
         if readPos >= total { return 0 }
         let n = min(maxLength, total - readPos)
         if let buf { for i in 0..<n { buf[i] = data.bytes()![readPos + i] } }
@@ -4128,7 +4147,7 @@ public class NSStream: NSObject {
         return Int64(n)
     }
     @objc public func propertyForKey(_ key: NSString) -> NSObject? {
-        if key.utf8String().map { String(cString: $0) } == "NSStreamData" { return data }
+        if key.utf8String.map { String(cString: $0) } == "NSStreamData" { return data }
         return nil
     }
 }
@@ -4137,7 +4156,7 @@ public class NSStream: NSObject {
 public class NSInputStream: NSStream {
     @objc public class func inputStreamWithData(_ d: NSData) -> NSInputStream {
         let s = NSInputStream()
-        s.data.appendBytes(d.bytes(), length: d.length())
+        s.data.appendBytes(d.bytes(), length: d.length)
         return s
     }
     @objc public class func inputStreamWithFileAtPath(_ p: UnsafePointer<CChar>?) -> NSInputStream? {
@@ -4150,7 +4169,7 @@ public class NSInputStream: NSStream {
         return s
     }
     @objc public func hasBytesAvailable() -> Int32 {
-        return readPos < data.length() ? 1 : 0
+        return readPos < data.length ? 1 : 0
     }
 }
 
@@ -4695,7 +4714,7 @@ func _pResolveKey(_ path: [String], _ obj: AnyObject?) -> _PVal {
 
 func _pFromObj(_ o: AnyObject?) -> _PVal {
     guard let o else { return .null }
-    if let s = o as? NSString { return .string(String(cString: s.utf8String()!)) }
+    if let s = o as? NSString { return .string(String(cString: s.utf8String!)) }
     if let n = o as? NSNumber {
         if n.isFloat() != 0 { return .double(n.doubleValue()) }
         return .int(n.intValue())
@@ -4706,7 +4725,7 @@ func _pFromObj(_ o: AnyObject?) -> _PVal {
         return .array(items)
     }
     if o is NSNull { return .null }
-    if let s = o as? NSString { return .string(String(cString: s.utf8String()!)) }
+    if let s = o as? NSString { return .string(String(cString: s.utf8String!)) }
     return .null
 }
 
@@ -5108,7 +5127,7 @@ public class NSTextAttachment: NSObject {
     @objc(initWithData:ofType:) public init(data: NSData?, ofType type: NSString?) {
         super.init()
         contents = data
-        if let t = type?.utf8String() { fileName = String(cString: t) }
+        if let t = type?.utf8String { fileName = String(cString: t) }
     }
     @objc public func contentsData() -> NSData? { return contents }
     @objc public func fileType() -> NSString? {
@@ -5163,7 +5182,7 @@ public class NSAttributedString: NSObject {
         self.init(string: stringPtr == nil ? "" : String(cString: stringPtr!), attributes: attributes)
     }
     @objc public func string() -> NSString { return NSString(utf8String: stringValue) }
-    @objc public func length() -> Int { return stringValue.count }
+    @objc public var length: Int { return stringValue.count }
     /// `attributedStringWithAttachment:` class helper.
     @objc(attributedStringWithAttachment:)
     public class func attributedString(with attachment: NSTextAttachment) -> NSAttributedString {
@@ -5240,7 +5259,7 @@ public class NSAttributedString: NSObject {
         for (r, d) in runs where r.length > 0 { body(r, d) }
     }
     public func rangeOfString(_ s: NSString) -> NSRange {
-        guard let p = s.utf8String() else { return NSRange(location: NSNotFound, length: 0) }
+        guard let p = s.utf8String else { return NSRange(location: NSNotFound, length: 0) }
         let needle = String(cString: p)
         let hay = Array(stringValue), nd = Array(needle)
         if nd.isEmpty { return NSRange(location: 0, length: 0) }
@@ -5435,8 +5454,8 @@ public class NSMutableAttributedString: NSAttributedString {
     public func replaceCharacters(in range: NSRange, with string: NSString) {
         let chars = Array(stringValue)
         let s = range.location, l = range.length
-        guard s >= 0, l >= 0, s + l <= chars.count, let p = string.utf8String() else { return }
-        let replLen = string.length()
+        guard s >= 0, l >= 0, s + l <= chars.count, let p = string.utf8String else { return }
+        let replLen = string.length
         stringValue = String(chars[0..<s]) + String(cString: p) + String(chars[(s + l)...])
         let delta = replLen - l
         var out: [(NSRange, NSDictionary)] = []
@@ -6181,7 +6200,7 @@ public class NSRegularExpression: NSObject {
     @objc public class func escapedPattern(for string: NSString) -> NSString {
         var out = ""
         let specials: Set<Character> = ["\\", ".", "*", "+", "?", "[", "]", "(", ")", "{", "}", "^", "$", "|", "-"]
-        let s = String(cString: string.utf8String()!)
+        let s = String(cString: string.utf8String!)
         for c in s { if specials.contains(c) { out.append("\\") }; out.append(c) }
         return NSString(utf8String: out)
     }
@@ -6212,7 +6231,7 @@ public class NSRegularExpression: NSObject {
     }
 
     private func textArray(_ s: NSString) -> [Character] {
-        guard let p = s.utf8String() else { return [] }
+        guard let p = s.utf8String else { return [] }
         return Array(String(cString: p))
     }
 
@@ -6235,7 +6254,7 @@ public class NSRegularExpression: NSObject {
 
     public func replacementString(for result: NSTextCheckingResult, in s: NSString, offset: Int, template: NSString) -> NSString {
         let text = textArray(s)
-        let tpl = template.utf8String().map { String(cString: $0) } ?? ""
+        let tpl = template.utf8String.map { String(cString: $0) } ?? ""
         var out = ""
         var i = tpl.startIndex
         while i < tpl.endIndex {
@@ -6275,7 +6294,7 @@ public class NSRegularExpression: NSObject {
             ri += 1
             if r.range.location < cursor { continue }
             if r.range.location > cursor { out += String(text[cursor..<r.range.location]) }
-            out += String(cString: replacementString(for: r, in: s, offset: 0, template: template).utf8String()!)
+            out += String(cString: replacementString(for: r, in: s, offset: 0, template: template).utf8String!)
             cursor = r.range.location + r.range.length
         }
         if cursor < text.count { out += String(text[cursor...]) }
@@ -6317,10 +6336,10 @@ public class NSNotificationQueue: NSObject {
         enqueue(note, style: postingStyle, coalesceMask: coalesceMask)
     }
     private func enqueue(_ note: NSNotification, style: Int, coalesceMask: Int) {
-        let name = String(cString: note.name().utf8String()!)
+        let name = String(cString: note.name().utf8String!)
         if coalesceMask != 0 {
             queue.removeAll { existing in
-                let en = String(cString: existing.name().utf8String()!)
+                let en = String(cString: existing.name().utf8String!)
                 if en != name { return false }
                 if coalesceMask & 2 != 0 {
                     let a = existing.object()
@@ -6340,7 +6359,7 @@ public class NSNotificationQueue: NSObject {
     @objc public func dequeueNotifications(matching note: NSNotification, coalesceMask: Int) {
         queue.removeAll { existing in
             let a = existing.name(), b = note.name()
-            if String(cString: a.utf8String()!) != String(cString: b.utf8String()!) { return false }
+            if String(cString: a.utf8String!) != String(cString: b.utf8String!) { return false }
             if coalesceMask & 2 != 0 { return existing.object() === note.object() }
             return true
         }
@@ -6765,7 +6784,7 @@ public class NSKeyedUnarchiver: NSObject {
         let n = classes.count()
         if n == 0 { return true }
         for i in 0..<n {
-            if let name = classes.stringAt(i), let p = name.utf8String() {
+            if let name = classes.stringAt(i), let p = name.utf8String {
                 if dw_objc_isKindOf(raw, String(cString: p)) { return true }
             }
         }
@@ -6793,7 +6812,7 @@ public class NSKeyedUnarchiver: NSObject {
         guard let obj else { return nil }
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
         if dw_objc_isKindOf(raw, "NSString") {
-            let s = (obj as! NSString).utf8String().map { String(cString: $0) } ?? ""
+            let s = (obj as! NSString).utf8String.map { String(cString: $0) } ?? ""
             if s == "$null" { return NSNull() }
             return obj
         }
@@ -6820,7 +6839,7 @@ public class NSKeyedUnarchiver: NSObject {
         let nraw = UnsafeRawPointer(Unmanaged.passUnretained(no).toOpaque())
         guard dw_objc_isKindOf(nraw, "NSString") else { return "" }
         let n = no as! NSString
-        guard let p = n.utf8String() else { return "" }
+        guard let p = n.utf8String else { return "" }
         return String(cString: p)
     }
 
@@ -6853,7 +6872,7 @@ public class NSKeyedUnarchiver: NSObject {
             return date
         case "NSURL":
             let raws = dwAs(d.objectForKey(keyedKey("NS.relative")), "NSString", NSString.self)
-            let rel = raws?.utf8String().map { String(cString: $0) } ?? ""
+            let rel = raws?.utf8String.map { String(cString: $0) } ?? ""
             let u = rel.withCString { p in NSURL(filePath: p) }
             decoded[uid] = u
             return u
@@ -6932,7 +6951,7 @@ public class NSURLRequest: NSObject {
     }
     @objc public func URL() -> NSURL? { return url }
     @objc public func httpMethod() -> NSString { return NSString(utf8String: method) }
-    @objc public func setHTTPMethod(_ m: NSString) { method = m.utf8String().map { String(cString: $0) } ?? "GET" }
+    @objc public func setHTTPMethod(_ m: NSString) { method = m.utf8String.map { String(cString: $0) } ?? "GET" }
     @objc public func timeoutInterval() -> Double { return timeout }
     @objc public func setTimeoutInterval(_ t: Double) { timeout = t }
     @objc public func HTTPBody() -> NSData? { return body }
@@ -6976,9 +6995,9 @@ public class NSURLResponse: NSObject {
     public init(url: NSURL?, mimeType: NSString?, expectedContentLength: Int64, textEncodingName: NSString?) {
         super.init()
         self.url = url
-        if let m = mimeType?.utf8String() { self.mime = String(cString: m) }
+        if let m = mimeType?.utf8String { self.mime = String(cString: m) }
         self.expectedLen = expectedContentLength
-        self.encodingName = textEncodingName?.utf8String().map { String(cString: $0) }
+        self.encodingName = textEncodingName?.utf8String.map { String(cString: $0) }
     }
     @objc public override init() { super.init() }
     @objc public func URL() -> NSURL? { return url }
@@ -7019,7 +7038,7 @@ private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse
     // Real HTTP(S) path over the host socket layer (net_shims).
     if let absP = u.absoluteString(), let absStr = String(validatingUTF8: absP),
        absStr.hasPrefix("http://") || absStr.hasPrefix("https://") {
-        let method = String(cString: req.httpMethod().utf8String()!)
+        let method = String(cString: req.httpMethod().utf8String!)
         let body: Data? = req.HTTPBody().map { Data($0) }
         let res = _dwNetHTTP(absStr, method: method, body: body)
         if res.error != 0 {
@@ -7041,7 +7060,7 @@ private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse
     let path = String(cString: p)
     if let d = NSData(contentsOfFile: p) {
         let resp = NSHTTPURLResponse(url: u, statusCode: 200, httpVersion: NSString(utf8String: "HTTP/1.1"), headerFields: NSDictionary())
-        resp.expectedLen = Int64(d.length())
+        resp.expectedLen = Int64(d.length)
         return (d, resp, nil)
     }
     let ui = NSDictionary()
@@ -7207,7 +7226,7 @@ public class NSSortDescriptor: NSObject {
 
     @objc(initWithKey:ascending:) public init(key: NSString, ascending: Bool) {
         super.init()
-        self.key = key.utf8String().map { String(cString: $0) } ?? ""
+        self.key = key.utf8String.map { String(cString: $0) } ?? ""
         self.ascendingOrder = ascending
     }
     @objc public func keyString() -> NSString { return NSString(utf8String: key) }
@@ -7231,8 +7250,8 @@ public class NSSortDescriptor: NSObject {
         let braw = UnsafeRawPointer(Unmanaged.passUnretained(b).toOpaque())
         var r: Int32 = 0
         if dw_objc_isKindOf(araw, "NSString") && dw_objc_isKindOf(braw, "NSString") {
-            let as_ = String(cString: (a as! NSString).utf8String()!)
-            let bs = String(cString: (b as! NSString).utf8String()!)
+            let as_ = String(cString: (a as! NSString).utf8String!)
+            let bs = String(cString: (b as! NSString).utf8String!)
             r = as_ < bs ? -1 : (as_ > bs ? 1 : 0)
         } else if dw_objc_isKindOf(araw, "NSNumber") && dw_objc_isKindOf(braw, "NSNumber") {
             let av = (a as! NSNumber).doubleValue()
@@ -7295,7 +7314,7 @@ extension NSArray {
 public class NSDecimalNumber: NSNumber {
     var text: String = "0"
     @objc public class func decimalNumberWithString(_ s: NSString?) -> NSDecimalNumber {
-        let t = s?.utf8String().map { String(cString: $0) } ?? "0"
+        let t = s?.utf8String.map { String(cString: $0) } ?? "0"
         return NSDecimalNumber(decimalString: t)
     }
     public init(decimalString: String) {
@@ -7330,7 +7349,7 @@ public class NSDecimalNumber: NSNumber {
         return NSString(utf8String: formatDecimal(r))
     }
     @objc public func decimalNumberByRoundingAccordingToBehavior(_ scale: Int) -> NSDecimalNumber {
-        return NSDecimalNumber(decimalString: String(cString: roundedString(scale).utf8String()!))
+        return NSDecimalNumber(decimalString: String(cString: roundedString(scale).utf8String!))
     }
     private func formatDecimal(_ v: Double) -> String {
         if v.isNaN { return "NaN" }
@@ -7353,45 +7372,45 @@ public class NSDecimalNumber: NSNumber {
 
 extension NSString {
     @objc public func stringByAppendingString(_ other: NSString) -> NSString {
-        let a = String(cString: utf8String()!)
-        let b = String(cString: other.utf8String()!)
+        let a = String(cString: utf8String!)
+        let b = String(cString: other.utf8String!)
         return NSString(utf8String: a + b)
     }
     @objc public func stringByAppendingPathComponent(_ comp: NSString) -> NSString {
-        let a = String(cString: utf8String()!)
-        let b = String(cString: comp.utf8String()!)
+        let a = String(cString: utf8String!)
+        let b = String(cString: comp.utf8String!)
         if a.hasSuffix("/") { return NSString(utf8String: a + b) }
         return NSString(utf8String: a + "/" + b)
     }
     @objc public func hasPrefix(_ p: NSString) -> Int32 {
-        let a = Array(String(cString: utf8String()!))
-        let pr = Array(String(cString: p.utf8String()!))
+        let a = Array(String(cString: utf8String!))
+        let pr = Array(String(cString: p.utf8String!))
         if pr.count > a.count { return 0 }
         for i in 0..<pr.count where a[i] != pr[i] { return 0 }
         return 1
     }
     @objc public func hasSuffix(_ p: NSString) -> Int32 {
-        let a = Array(String(cString: utf8String()!))
-        let sf = Array(String(cString: p.utf8String()!))
+        let a = Array(String(cString: utf8String!))
+        let sf = Array(String(cString: p.utf8String!))
         if sf.count > a.count { return 0 }
         let off = a.count - sf.count
         for i in 0..<sf.count where a[off + i] != sf[i] { return 0 }
         return 1
     }
     @objc public func substring(_ start: Int) -> NSString {
-        let a = Array(String(cString: utf8String()!))
+        let a = Array(String(cString: utf8String!))
         if start < 0 || start > a.count { return NSString(utf8String: "") }
         return NSString(utf8String: String(a[start...]))
     }
     @objc public func substringWithRange(_ location: Int, _ length: Int) -> NSString {
-        let a = Array(String(cString: utf8String()!))
+        let a = Array(String(cString: utf8String!))
         if location < 0 || location > a.count { return NSString(utf8String: "") }
         let end = min(a.count, location + length)
         return NSString(utf8String: String(a[location..<end]))
     }
     @objc public func componentsSeparatedByString(_ sep: NSString) -> NSArray {
-        let s = String(cString: utf8String()!)
-        let d = String(cString: sep.utf8String()!)
+        let s = String(cString: utf8String!)
+        let d = String(cString: sep.utf8String!)
         let arr = NSArray()
         var cur = ""
         let sc = Array(s), dc = Array(d)
@@ -7414,7 +7433,7 @@ extension NSString {
         return arr
     }
     @objc public func uppercaseString() -> NSString {
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         var out = ""
         for c in s {
             let u = c.asciiValue.map { $0 >= 97 && $0 <= 122 ? Character(UnicodeScalar($0 - 32)) : c } ?? c
@@ -7423,7 +7442,7 @@ extension NSString {
         return NSString(utf8String: out)
     }
     @objc public func lowercaseString() -> NSString {
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         var out = ""
         for c in s {
             let l = c.asciiValue.map { $0 >= 65 && $0 <= 90 ? Character(UnicodeScalar($0 + 32)) : c } ?? c
@@ -7432,15 +7451,15 @@ extension NSString {
         return NSString(utf8String: out)
     }
     @objc public func characterAtIndex(_ i: Int) -> UInt16 {
-        let a = Array(String(cString: utf8String()!))
+        let a = Array(String(cString: utf8String!))
         if i < 0 || i >= a.count { return 0 }
         let scalar = a[i].unicodeScalars.first?.value ?? 0
         return UInt16(truncatingIfNeeded: scalar)
     }
     @objc public func replacingOccurrences(of target: NSString, with replacement: NSString) -> NSString {
-        let s = Array(String(cString: utf8String()!))
-        let t = Array(String(cString: target.utf8String()!))
-        let r = String(cString: replacement.utf8String()!)
+        let s = Array(String(cString: utf8String!))
+        let t = Array(String(cString: target.utf8String!))
+        let r = String(cString: replacement.utf8String!)
         if t.isEmpty { return self }
         var out = ""
         var i = 0
@@ -7456,8 +7475,8 @@ extension NSString {
         return NSString(utf8String: out)
     }
     public func rangeOfString(_ needle: NSString) -> NSRange {
-        let s = Array(String(cString: utf8String()!))
-        let t = Array(String(cString: needle.utf8String()!))
+        let s = Array(String(cString: utf8String!))
+        let t = Array(String(cString: needle.utf8String!))
         if t.isEmpty { return NSRange(location: 0, length: 0) }
         if t.count <= s.count {
             for i in 0...(s.count - t.count) {
@@ -7469,12 +7488,12 @@ extension NSString {
         return NSRange(location: NSNotFound, length: 0)
     }
     @objc public func integerValue() -> Int64 {
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         return Int64(_dwParseDouble(s) ?? 0)
     }
     @objc public func isEqualToString(_ other: NSString) -> Int32 {
-        let a = utf8String().map { String(cString: $0) } ?? ""
-        let b = other.utf8String().map { String(cString: $0) } ?? ""
+        let a = utf8String.map { String(cString: $0) } ?? ""
+        let b = other.utf8String.map { String(cString: $0) } ?? ""
         return a == b ? 1 : 0
     }
 }
@@ -7560,7 +7579,7 @@ extension NSFileManager {
     /// `createFileAtPath:contents:attributes:` — create/overwrite a regular file.
     @objc public func createFile(atPath path: UnsafePointer<CChar>?, contents data: NSData?, attributes attr: NSDictionary?) -> Int32 {
         if let data {
-            let n = data.length()
+            let n = data.length
             let b = data.bytes()
             if dw_fs_write_file(path, b, n) != 0 { return 0 }
             if let attr {
@@ -7735,7 +7754,7 @@ extension String {
 func dw_getenv_c(_ name: UnsafePointer<CChar>?) -> UnsafePointer<CChar>?
 
 private func _dwStringBytes(_ s: NSString) -> [UInt8] {
-    guard let p = s.utf8String() else { return [] }
+    guard let p = s.utf8String else { return [] }
     let n = dw_strlen_c(p)
     let bp = UnsafeRawPointer(p).assumingMemoryBound(to: UInt8.self)
     return (0..<n).map { bp[$0] }
@@ -7749,7 +7768,7 @@ extension NSString {
         return NSData(bytes: bytes, count: bytes.count)
     }
     @objc(initWithData:encoding:) public convenience init?(data: NSData, encoding: Int) {
-        let n = data.length()
+        let n = data.length
         let p = data.bytes()
         let buf = dw_malloc(n + 1)!.assumingMemoryBound(to: CChar.self)
         if n > 0, let p { _ = dw_memcpy(buf, UnsafeRawPointer(p), n) }
@@ -7758,7 +7777,7 @@ extension NSString {
         dw_free_raw(UnsafeMutableRawPointer(buf))
     }
     @objc public func stringByTrimmingCharactersInSet(_ set: NSCharacterSet) -> NSString {
-        let chars = Array(String(cString: utf8String()!))
+        let chars = Array(String(cString: utf8String!))
         var lo = 0, hi = chars.count
         func inSet(_ c: Character) -> Bool {
             let sc = c.unicodeScalars.first!.value
@@ -7769,7 +7788,7 @@ extension NSString {
         return NSString(utf8String: String(chars[lo..<hi]))
     }
     @objc public func capitalizedString() -> NSString {
-        let chars = Array(String(cString: utf8String()!))
+        let chars = Array(String(cString: utf8String!))
         var out = ""
         var newWord = true
         for c in chars {
@@ -7784,14 +7803,14 @@ extension NSString {
         return NSString(utf8String: out)
     }
     @objc public func commonPrefix(with other: NSString) -> NSString {
-        let a = Array(String(cString: utf8String()!)), b = Array(String(cString: other.utf8String()!))
+        let a = Array(String(cString: utf8String!)), b = Array(String(cString: other.utf8String!))
         var i = 0
         while i < a.count && i < b.count && a[i] == b[i] { i += 1 }
         return NSString(utf8String: String(a[0..<i]))
     }
     @objc public func caseInsensitiveCompare(_ other: NSString) -> Int32 {
-        let a = String(cString: utf8String()!).lowercased()
-        let b = String(cString: other.utf8String()!).lowercased()
+        let a = String(cString: utf8String!).lowercased()
+        let b = String(cString: other.utf8String!).lowercased()
         if a < b { return -1 }
         if a > b { return 1 }
         return 0
@@ -7803,12 +7822,12 @@ extension NSString {
         return replacingOccurrences(of: t, with: r)
     }
     @objc public func boolValue() -> Int32 {
-        let s = String(cString: utf8String()!).lowercased()
+        let s = String(cString: utf8String!).lowercased()
         if s == "yes" || s == "true" { return 1 }
         return (Int64(_dwParseDouble(s) ?? 0) != 0) ? 1 : 0
     }
     @objc public func floatValue() -> Double {
-        return _dwParseDouble(String(cString: utf8String()!)) ?? 0
+        return _dwParseDouble(String(cString: utf8String!)) ?? 0
     }
 }
 
@@ -7863,7 +7882,7 @@ private func _dwBase64Decode(_ str: String, ignoreUnknown: Bool) -> [UInt8]? {
 
 extension NSData {
     public func subdataWithRange(_ r: NSRange) -> NSData {
-        let total = length()
+        let total = length
         let loc = Swift.max(0, Swift.min(r.location, total))
         let len = Swift.max(0, Swift.min(r.length, total - loc))
         if len == 0 { return NSData(bytes: nil, count: 0) }
@@ -7871,7 +7890,7 @@ extension NSData {
     }
     @objc public func base64EncodedStringWithOptions(_ options: Int) -> NSString {
         let p = bytes()
-        let n = length()
+        let n = length
         let src: [UInt8] = (p != nil && n > 0) ? (0..<n).map { p![$0] } : []
         return NSString(utf8String: _dwBase64Encode(src))
     }
@@ -7882,12 +7901,12 @@ extension NSData {
     }
     @objc(initWithBase64EncodedString:options:)
     public convenience init?(base64EncodedString s: NSString, options: Int) {
-        guard let dec = _dwBase64Decode(String(cString: s.utf8String()!), ignoreUnknown: options & 1 != 0) else { return nil }
+        guard let dec = _dwBase64Decode(String(cString: s.utf8String!), ignoreUnknown: options & 1 != 0) else { return nil }
         self.init(bytes: dec, count: dec.count)
     }
     @objc public func isEqualToData(_ other: NSData) -> Int32 {
-        if length() != other.length() { return 0 }
-        let n = length()
+        if length != other.length { return 0 }
+        let n = length
         let a = bytes(), b = other.bytes()
         for i in 0..<n where a![i] != b![i] { return 0 }
         return 1
@@ -7896,23 +7915,13 @@ extension NSData {
 
 extension NSMutableData {
     @objc public func appendData(_ other: NSData) {
-        appendBytes(other.bytes(), length: other.length())
+        appendBytes(other.bytes(), length: other.length)
     }
     @objc public func setData(_ other: NSData) {
-        appendBytes(other.bytes(), length: other.length())
+        appendBytes(other.bytes(), length: other.length)
     }
-    @objc public func setLength(_ n: Int) {
-        let oldLen = length()
-        if n <= oldLen {
-            if n == 0 { setCF(CFDataCreate(nil, nil, 0)); return }
-            setCF(CFDataCreate(nil, bytes(), n))
-            return
-        }
-        let buf = dw_malloc(n)
-        if oldLen > 0 { _ = dw_memcpy(buf, UnsafeRawPointer(bytes()), oldLen) }
-        for i in oldLen..<n { buf!.assumingMemoryBound(to: UInt8.self)[i] = 0 }
-        setCF(CFDataCreate(nil, buf?.assumingMemoryBound(to: UInt8.self), n))
-        dw_free_raw(buf)
+    public func setLength(_ n: Int) {
+        length = n
     }
 }
 
@@ -7926,7 +7935,7 @@ extension Data {
     }
     public func base64EncodedString(options: Int = 0) -> String {
         let p = ns.bytes()
-        let n = ns.length()
+        let n = ns.length
         let src: [UInt8] = (p != nil && n > 0) ? (0..<n).map { p![$0] } : []
         return _dwBase64Encode(src)
     }
@@ -7948,14 +7957,14 @@ extension NSArray {
     @objc public func componentsJoinedByString(_ sep: NSString) -> NSString {
         let items = allObjectsSwift()
         var out = ""
-        let s = String(cString: sep.utf8String()!)
+        let s = String(cString: sep.utf8String!)
         for (i, o) in items.enumerated() {
             if i > 0 { out += s }
             let raw = UnsafeRawPointer(Unmanaged.passUnretained(o).toOpaque())
             if dw_objc_isKindOf(raw, "NSString") {
-                out += String(cString: (o as! NSString).utf8String()!)
+                out += String(cString: (o as! NSString).utf8String!)
             } else {
-                out += String(cString: o.className().utf8String()!)
+                out += String(cString: o.className().utf8String!)
             }
         }
         return NSString(utf8String: out)
@@ -8153,7 +8162,7 @@ extension NSUserDefaults {
     @objc public func stringForKey(_ key: NSString) -> NSString? { return string(key) }
     @objc public func boolForKey(_ key: NSString) -> Int32 {
         if let n = values.numberForKey(key) { return n.intValue() != 0 ? 1 : 0 }
-        if let s = string(key)?.utf8String().map({ String(cString: $0) }) {
+        if let s = string(key)?.utf8String.map({ String(cString: $0) }) {
             let l = s.lowercased()
             if l == "yes" || l == "true" { return 1 }
             return (Int64(_dwParseDouble(l) ?? 0) != 0) ? 1 : 0
@@ -8165,7 +8174,7 @@ extension NSUserDefaults {
     }
     @objc public func doubleForKey(_ key: NSString) -> Double {
         if let n = values.numberForKey(key) { return n.doubleValue() }
-        if let s = string(key)?.utf8String().map({ String(cString: $0) }) { return _dwParseDouble(s) ?? 0 }
+        if let s = string(key)?.utf8String.map({ String(cString: $0) }) { return _dwParseDouble(s) ?? 0 }
         return 0
     }
     @objc public func setDouble(_ v: Double, forKey key: NSString) {
@@ -8242,7 +8251,7 @@ extension NSFileManager {
         let urls = NSArray()
         let base = url.path().map { String(cString: $0) } ?? ""
         for i in 0..<names.count() {
-            if let n = names.stringAt(i)?.utf8String() {
+            if let n = names.stringAt(i)?.utf8String {
                 urls.addString(NSString(utf8String: base + "/" + String(cString: n)))
             }
         }
@@ -8296,10 +8305,10 @@ extension URLComponents {
 
 extension NSFileHandle {
     @objc public func seekToFileOffset(_ o: Int) { offset = max(0, o) }
-    @objc public func seekToEndOfFile() -> Int { offset = data.length(); return offset }
+    @objc public func seekToEndOfFile() -> Int { offset = data.length; return offset }
     @objc public func readDataUpToLength(_ n: Int) -> NSData? { return readDataOfLength(n) }
     @objc public func truncateFileAtOffset(_ o: Int) {
-        let n = max(0, min(o, data.length()))
+        let n = max(0, min(o, data.length))
         data = n == 0 ? NSData(bytes: nil, count: 0) : NSData(bytes: data.bytes(), count: n)
         offset = min(offset, n)
     }
@@ -8309,17 +8318,17 @@ extension NSFileHandle {
     }
     @objc public func writeData(_ d: NSData) {
         let nd = NSMutableData()
-        if offset > 0 && data.length() > 0 {
-            let keep = min(offset, data.length())
+        if offset > 0 && data.length > 0 {
+            let keep = min(offset, data.length)
             nd.appendBytes(data.bytes(), length: keep)
         }
-        while nd.length() < offset { nd.appendBytes([0], length: 1) }
-        nd.appendBytes(d.bytes(), length: d.length())
-        if offset + d.length() < data.length() {
-            nd.appendBytes(data.bytes()! + offset + d.length(), length: data.length() - offset - d.length())
+        while nd.length < offset { nd.appendBytes([0], length: 1) }
+        nd.appendBytes(d.bytes(), length: d.length)
+        if offset + d.length < data.length {
+            nd.appendBytes(data.bytes()! + offset + d.length, length: data.length - offset - d.length)
         }
         data = nd
-        offset += d.length()
+        offset += d.length
         synchronizeFile()
     }
 }
@@ -8374,11 +8383,11 @@ public class NSScanner: NSObject {
         return NSScanner(string: s)
     }
     @objc public func string() -> NSString { return src }
-    @objc public func setScanLocation(_ i: Int) { loc = max(0, min(i, src.length())) }
+    @objc public func setScanLocation(_ i: Int) { loc = max(0, min(i, src.length)) }
     @objc public func scanLocation() -> Int { return loc }
     @objc public func setCaseSensitive(_ b: Int32) { caseSensitiveFlag = b != 0 }
     @objc public func caseSensitive() -> Int32 { return caseSensitiveFlag ? 1 : 0 }
-    private func chars() -> [Character] { return Array(String(cString: src.utf8String()!)) }
+    private func chars() -> [Character] { return Array(String(cString: src.utf8String!)) }
     private func skipWS(_ c: [Character], _ i: inout Int) {
         while i < c.count && (c[i] == " " || c[i] == "\t" || c[i] == "\n" || c[i] == "\r") { i += 1 }
     }
@@ -8421,7 +8430,7 @@ public class NSScanner: NSObject {
         return 1
     }
     @objc public func scanString(_ s: NSString, into out: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
-        let c = chars(), t = Array(String(cString: s.utf8String()!))
+        let c = chars(), t = Array(String(cString: s.utf8String!))
         var i = loc
         if caseSensitiveFlag == false {
             let lowerC = String(c[i...]).lowercased()
@@ -8437,7 +8446,7 @@ public class NSScanner: NSObject {
         return 1
     }
     @objc public func scanUpToString(_ s: NSString, into out: UnsafeMutablePointer<UnsafeRawPointer?>?) -> Int32 {
-        let c = chars(), t = Array(String(cString: s.utf8String()!))
+        let c = chars(), t = Array(String(cString: s.utf8String!))
         var i = loc
         skipWS(c, &i)
         var end = c.count
@@ -8756,13 +8765,13 @@ extension NSString {
         return _dwStringBytes(self).count
     }
     @objc public func compare(_ other: NSString) -> Int32 {
-        let a = String(cString: utf8String()!), b = String(cString: other.utf8String()!)
+        let a = String(cString: utf8String!), b = String(cString: other.utf8String!)
         if a < b { return -1 }
         if a > b { return 1 }
         return 0
     }
     @objc(compare:options:) public func compare(_ other: NSString, options: Int) -> Int32 {
-        var a = String(cString: utf8String()!), b = String(cString: other.utf8String()!)
+        var a = String(cString: utf8String!), b = String(cString: other.utf8String!)
         if options & 1 != 0 { a = a.lowercased(); b = b.lowercased() }
         if a < b { return -1 }
         if a > b { return 1 }
@@ -8771,7 +8780,7 @@ extension NSString {
     @objc public func localizedCompare(_ other: NSString) -> Int32 { return compare(other) }
     @objc public func localizedCaseInsensitiveCompare(_ other: NSString) -> Int32 { return compare(other, options: 1) }
     public func rangeOfStringOptions(_ needle: NSString, options: Int) -> NSRange {
-        var hay = Array(String(cString: utf8String()!)), nd = Array(String(cString: needle.utf8String()!))
+        var hay = Array(String(cString: utf8String!)), nd = Array(String(cString: needle.utf8String!))
         if options & 1 != 0 {
             hay = hay.map { c in c.asciiValue.map { $0 >= 65 && $0 <= 90 ? Character(UnicodeScalar($0 + 32)) : c } ?? c }
             nd = nd.map { c in c.asciiValue.map { $0 >= 65 && $0 <= 90 ? Character(UnicodeScalar($0 + 32)) : c } ?? c }
@@ -8797,11 +8806,11 @@ extension NSString {
 extension NSMutableString {
     @objc public func setString(_ s: NSString) {
         if let c = cf { CFRelease(c) }
-        cf = CFStringCreateWithCString(nil, s.utf8String(), 0x08000100)
+        cf = CFStringCreateWithCString(nil, s.utf8String, 0x08000100)
     }
     @objc public func insertString(_ s: NSString, at index: Int) {
-        let cur = String(cString: utf8String()!)
-        let ins = String(cString: s.utf8String()!)
+        let cur = String(cString: utf8String!)
+        let ins = String(cString: s.utf8String!)
         let chars = Array(cur)
         let pos = max(0, min(index, chars.count))
         let out = String(chars[0..<pos]) + ins + String(chars[pos...])
@@ -8809,7 +8818,7 @@ extension NSMutableString {
         cf = CFStringCreateWithCString(nil, out, 0x08000100)
     }
     public func deleteCharactersInRangeObjC(_ range: NSRange) {
-        let chars = Array(String(cString: utf8String()!))
+        let chars = Array(String(cString: utf8String!))
         let lo = max(0, min(range.location, chars.count))
         let hi = max(lo, min(lo + range.length, chars.count))
         let out = String(chars[0..<lo]) + String(chars[hi...])
@@ -8817,10 +8826,10 @@ extension NSMutableString {
         cf = CFStringCreateWithCString(nil, out, 0x08000100)
     }
     public func replaceCharactersInRangeObjC(_ range: NSRange, with string: NSString) {
-        let chars = Array(String(cString: utf8String()!))
+        let chars = Array(String(cString: utf8String!))
         let lo = max(0, min(range.location, chars.count))
         let hi = max(lo, min(lo + range.length, chars.count))
-        let out = String(chars[0..<lo]) + String(cString: string.utf8String()!) + String(chars[hi...])
+        let out = String(chars[0..<lo]) + String(cString: string.utf8String!) + String(chars[hi...])
         if let c = cf { CFRelease(c) }
         cf = CFStringCreateWithCString(nil, out, 0x08000100)
     }
@@ -8834,8 +8843,8 @@ public class NSURLQueryItemObjC: NSObject {
     var qValue: String? = nil
     @objc public override init() { super.init() }
     @objc(initWithName:value:) public init(name: NSString, value: NSString?) {
-        self.qName = name.utf8String().map { String(cString: $0) } ?? ""
-        self.qValue = value?.utf8String().map { String(cString: $0) }
+        self.qName = name.utf8String.map { String(cString: $0) } ?? ""
+        self.qValue = value?.utf8String.map { String(cString: $0) }
         super.init()
     }
     @objc public func name() -> NSString { return NSString(utf8String: qName) }
@@ -8850,7 +8859,7 @@ public class NSURLComponentsObjC: NSObject {
     var comp: URLComponents = URLComponents()
     @objc public override init() { super.init() }
     @objc(initWithString:) public init?(string: NSString?) {
-        guard let s = string?.utf8String().map({ String(cString: $0) }), let c = URLComponents(string: s) else { return nil }
+        guard let s = string?.utf8String.map({ String(cString: $0) }), let c = URLComponents(string: s) else { return nil }
         self.comp = c
         super.init()
     }
@@ -8864,17 +8873,17 @@ public class NSURLComponentsObjC: NSObject {
         return o
     }
     @objc public func scheme() -> NSString? { return comp.scheme.map { NSString(utf8String: $0) } }
-    @objc public func setScheme(_ s: NSString?) { comp.scheme = s?.utf8String().map { String(cString: $0) } }
+    @objc public func setScheme(_ s: NSString?) { comp.scheme = s?.utf8String.map { String(cString: $0) } }
     @objc public func host() -> NSString? { return comp.host.map { NSString(utf8String: $0) } }
-    @objc public func setHost(_ s: NSString?) { comp.host = s?.utf8String().map { String(cString: $0) } }
+    @objc public func setHost(_ s: NSString?) { comp.host = s?.utf8String.map { String(cString: $0) } }
     @objc public func port() -> NSNumber? { return comp.port.map { NSNumber(int64: Int64($0)) } }
     @objc public func setPort(_ n: NSNumber?) { comp.port = n.map { Int($0.intValue()) } }
     @objc public func path() -> NSString { return NSString(utf8String: comp.path) }
-    @objc public func setPath(_ s: NSString?) { comp.path = s?.utf8String().map { String(cString: $0) } ?? "" }
+    @objc public func setPath(_ s: NSString?) { comp.path = s?.utf8String.map { String(cString: $0) } ?? "" }
     @objc public func query() -> NSString? { return comp.query.map { NSString(utf8String: $0) } }
-    @objc public func setQuery(_ s: NSString?) { comp.query = s?.utf8String().map { String(cString: $0) } }
+    @objc public func setQuery(_ s: NSString?) { comp.query = s?.utf8String.map { String(cString: $0) } }
     @objc public func fragment() -> NSString? { return comp.fragment.map { NSString(utf8String: $0) } }
-    @objc public func setFragment(_ s: NSString?) { comp.fragment = s?.utf8String().map { String(cString: $0) } }
+    @objc public func setFragment(_ s: NSString?) { comp.fragment = s?.utf8String.map { String(cString: $0) } }
     @objc public func string() -> NSString? { return comp.string.map { NSString(utf8String: $0) } }
     @objc public func URL() -> NSURL? {
         guard let u = comp.url else { return nil }
@@ -8943,15 +8952,15 @@ private func _dwPercentDecode(_ s: String) -> String? {
 
 extension NSString {
     @objc public func stringByAddingPercentEncodingWithAllowedCharacters(_ set: NSCharacterSet) -> NSString? {
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         return NSString(utf8String: _dwPercentEncode(s) { set.contains($0) != 0 })
     }
     @objc public func stringByRemovingPercentEncoding() -> NSString? {
-        guard let d = _dwPercentDecode(String(cString: utf8String()!)) else { return nil }
+        guard let d = _dwPercentDecode(String(cString: utf8String!)) else { return nil }
         return NSString(utf8String: d)
     }
     @objc public func stringByAddingPercentEscapesUsingEncoding(_ enc: Int) -> NSString? {
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         return NSString(utf8String: _dwPercentEncode(s) { b in
             (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 45 || b == 46 || b == 95 || b == 126 || b == 47 || b == 58 || b == 63 || b == 38 || b == 61
         })
@@ -9025,7 +9034,7 @@ private func _dwCStringFromObject(_ o: Any) -> String {
         if n.isFloat() != 0 { return String(n.doubleValue()) }
         return String(n.intValue())
     }
-    if let s = o as? NSString { return s.utf8String().map { String(cString: $0) } ?? "" }
+    if let s = o as? NSString { return s.utf8String.map { String(cString: $0) } ?? "" }
     return "\(o)"
 }
 
@@ -9160,7 +9169,7 @@ extension NSString {
         self.init(utf8String: _dwFormatString(format, args))
     }
     public func stringByAppendingFormat(_ fmt: String, _ args: Any...) -> NSString {
-        let s = utf8String().map { String(cString: $0) } ?? ""
+        let s = utf8String.map { String(cString: $0) } ?? ""
         return NSString(utf8String: s + _dwFormatString(fmt, args))
     }
 }
@@ -9179,7 +9188,7 @@ extension String {
     }
     public init(contentsOfFile path: String, encoding: Encoding = .utf8) throws {
         guard let s = path.withCString({ p in NSString(contentsOfFile: p) }),
-              let sp = s.utf8String() else {
+              let sp = s.utf8String else {
             let ui = NSDictionary()
             ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "The file doesn't exist."))
             throw NSError(domain: "NSCocoaErrorDomain", code: 260, userInfo: ui)
@@ -9307,14 +9316,14 @@ extension String: _ObjectiveCBridgeable {
         return NSString(utf8String: self)
     }
     public static func _forceBridgeFromObjectiveC(_ x: NSString, result: inout String?) {
-        result = String(cString: x.utf8String()!)
+        result = String(cString: x.utf8String!)
     }
     public static func _conditionallyBridgeFromObjectiveC(_ x: NSString, result: inout String?) -> Bool {
-        result = String(cString: x.utf8String()!)
+        result = String(cString: x.utf8String!)
         return true
     }
     @_effects(readonly) public static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> String {
-        return source.map { String(cString: $0.utf8String()!) } ?? ""
+        return source.map { String(cString: $0.utf8String!) } ?? ""
     }
 }
 extension Array: _ObjectiveCBridgeable {
@@ -9376,7 +9385,7 @@ public func NSLog(_ format: String, _ args: Any...) {
 
 extension NSUUID {
     @objc(initWithUUIDString:) public convenience init?(uuidString s: NSString?) {
-        guard let sp = s?.utf8String() else { return nil }
+        guard let sp = s?.utf8String else { return nil }
         let raw = Array(String(cString: sp).utf8).filter { $0 != 45 }
         if raw.count != 32 { return nil }
         var out: [UInt8] = []
@@ -9438,7 +9447,7 @@ extension NSBundle {
     @objc public func isLoaded() -> Int32 { return 0 }
     @objc public func executablePath() -> UnsafePointer<CChar>? {
         if let pl = _loadInfoPlist(), let e = pl.objectForKey(NSString(utf8String: "CFBundleExecutable")) as? NSString {
-            let p = _contentsPath + "/MacOS/" + String(cString: e.utf8String()!)
+            let p = _contentsPath + "/MacOS/" + String(cString: e.utf8String!)
             if p.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(p)!) }
         }
         return dw_argv(0)
@@ -9535,7 +9544,7 @@ public class NSExpression: NSObject {
     public class func expressionForKeyPath(_ p: NSString?) -> NSExpression {
         let e = NSExpression()
         e.expressionType = .keyPath
-        e.keyPathString = p.flatMap { $0.utf8String().map { String(cString: $0) } }
+        e.keyPathString = p.flatMap { $0.utf8String.map { String(cString: $0) } }
         return e
     }
 
@@ -9543,7 +9552,7 @@ public class NSExpression: NSObject {
     public class func expressionForVariable(_ p: NSString?) -> NSExpression {
         let e = NSExpression()
         e.expressionType = .variable
-        e.variableName = p.flatMap { $0.utf8String().map { String(cString: $0) } }
+        e.variableName = p.flatMap { $0.utf8String.map { String(cString: $0) } }
         return e
     }
 
@@ -9551,7 +9560,7 @@ public class NSExpression: NSObject {
     public class func expressionForFunction(_ name: NSString?, arguments args: NSArray?) -> NSExpression {
         let e = NSExpression()
         e.expressionType = .function
-        e.functionName = name.flatMap { $0.utf8String().map { String(cString: $0) } }
+        e.functionName = name.flatMap { $0.utf8String.map { String(cString: $0) } }
         if let args {
             for i in 0..<args.count() {
                 if let o = args.objectAt(i), let ex = o as? NSExpression { e.functionArgs.append(ex) }
@@ -9606,7 +9615,7 @@ public class NSExpression: NSObject {
                 return NSDate()
             case "count:":
                 if let a = argVal(0), let aa = a as? NSArray { return NSNumber(int64: Int64(aa.count())) }
-                if let s = argVal(0) as? NSString { return NSNumber(int64: Int64(s.length())) }
+                if let s = argVal(0) as? NSString { return NSNumber(int64: Int64(s.length)) }
                 return NSNumber(int64: 0)
             case "abs:":
                 if let n = argVal(0) as? NSNumber { return NSNumber(double: Swift.abs(n.doubleValue())) }

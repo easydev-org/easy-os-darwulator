@@ -17,7 +17,7 @@ struct App {
         let all = re.matches(in: s, options: 0, range: NSRange(location: 0, length: 13))
         let m0 = all.objectAt(0) as! NSTextCheckingResult
         let m1 = all.objectAt(1) as! NSTextCheckingResult
-        let txt = String(cString: s.utf8String()!)
+        let txt = String(cString: s.utf8String!)
         let chars = Array(txt)
         let w0 = String(chars[m0.range(at: 1).location..<m0.range(at: 1).location + m0.range(at: 1).length])
         let n1 = String(chars[m1.range(at: 2).location..<m1.range(at: 2).location + m1.range(at: 2).length])
@@ -25,10 +25,10 @@ struct App {
         let fm = re.firstMatch(in: s, options: 0, range: NSRange(location: 0, length: 13))!
         print("re2=\(fm.range.location),\(fm.range.length) ranges=\(fm.numberOfRangesValue())")
         let rep = re.stringByReplacingMatches(in: s, options: 0, range: NSRange(location: 0, length: 13), withTemplate: NSString(utf8String: "$2:$1"))
-        print("re3=\(String(cString: rep.utf8String()!))")
+        print("re3=\(String(cString: rep.utf8String!))")
         let re2 = NSRegularExpression.regularExpressionWithPattern("\\d+", options: 0)!
         let r2 = re2.stringByReplacingMatches(in: NSString(utf8String: "a1b22c333"), options: 0, range: NSRange(location: 0, length: 9), withTemplate: NSString(utf8String: "#"))
-        print("re4=\(String(cString: r2.utf8String()!))")
+        print("re4=\(String(cString: r2.utf8String!))")
         let re3 = NSRegularExpression.regularExpressionWithPattern("^[A-Z][a-z]+$", options: 0)!
         print("re5=\(re3.numberOfMatches(in: NSString(utf8String: "Hello"), options: 0, range: NSRange(location: 0, length: 5))) \(re3.numberOfMatches(in: NSString(utf8String: "hello"), options: 0, range: NSRange(location: 0, length: 5)))")
         let re4 = NSRegularExpression.regularExpressionWithPattern("colou?r|gray|grey", options: 0)!
@@ -39,7 +39,7 @@ struct App {
         let lazy = re6.firstMatch(in: NSString(utf8String: "a xbb y c x d y"), options: 0, range: NSRange(location: 0, length: 15))!
         let lt = Array("a xbb y c x d y")
         print("re8=\(String(lt[lazy.range.location..<lazy.range.location + lazy.range.length]))")
-        print("re9=\(NSRegularExpression.regularExpressionWithPattern("[", options: 0) == nil) \(String(cString: NSRegularExpression.escapedPattern(for: NSString(utf8String: "a.b*c")).utf8String()!))")
+        print("re9=\(NSRegularExpression.regularExpressionWithPattern("[", options: 0) == nil) \(String(cString: NSRegularExpression.escapedPattern(for: NSString(utf8String: "a.b*c")).utf8String!))")
 
         // ---- NSNotificationQueue ----
         let nc = NSNotificationCenter.defaultCenter()

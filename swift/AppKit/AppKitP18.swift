@@ -110,7 +110,7 @@ open class NSPasteboard: NSObject {
     }
     public func string(forType dataType: NSPasteboardType) -> String? {
         guard let obj = _items.first?[dataType] as? NSString else { return nil }
-        return String(cString: obj.utf8String()!)
+        return String(cString: obj.utf8String!)
     }
     @discardableResult
     public func setData(_ data: Data, forType dataType: NSPasteboardType) -> Bool {
@@ -141,7 +141,7 @@ open class NSPasteboard: NSObject {
             if let s = o as? String {
                 _ = setString(s, forType: .string)
             } else if let s = o as? NSString {
-                _ = setString(String(cString: s.utf8String()!), forType: .string)
+                _ = setString(String(cString: s.utf8String!), forType: .string)
             } else if let u = o as? NSURL {
                 if let us = u.absoluteString() {
                     _ = setString(String(cString: us), forType: .URL)
@@ -180,7 +180,7 @@ open class NSPasteboardItem: NSObject {
     }
     public func string(forType type: NSPasteboardType) -> String? {
         guard let obj = _values[type] as? NSString else { return nil }
-        return String(cString: obj.utf8String()!)
+        return String(cString: obj.utf8String!)
     }
     public func setData(_ data: Data, forType type: NSPasteboardType) -> Bool {
         _values[type] = data.ns
@@ -1097,7 +1097,7 @@ open class NSTableCellView: NSView {
     public func setObjectValue(_ v: Any?) {
         objectValue = v
         if let s = v as? String { textField?.stringValue = s }
-        else if let s = v as? NSString { textField?.stringValue = String(cString: s.utf8String()!) }
+        else if let s = v as? NSString { textField?.stringValue = String(cString: s.utf8String!) }
         else if let n = v as? NSNumber { textField?.stringValue = "\(n.intValue())" }
     }
 }

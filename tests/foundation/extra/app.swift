@@ -26,11 +26,11 @@ struct App {
         let mv = fm.moveItem(at: f2, to: URL(fileURLWithPath: base + "/sub/c.txt"))
         let attrs = fm.attributesOfItem(atPath: UnsafePointer(dw_strdup(base + "/sub/c.txt")!))!
         let size = attrs.numberForKey(NSString(utf8String: "NSFileSize"))!.intValue()
-        let type = String(cString: attrs.stringForKey(NSString(utf8String: "NSFileType"))!.utf8String()!)
+        let type = String(cString: attrs.stringForKey(NSString(utf8String: "NSFileType"))!.utf8String!)
         let perms = attrs.numberForKey(NSString(utf8String: "NSFilePosixPermissions"))!.intValue()
         print("fm2=\(mv) \(size) \(type) perms=\((perms & 0o777) == 0o644)")
         let urls = fm.contentsOfDirectory(at: URL(fileURLWithPath: base + "/sub"), includingPropertiesForKeys: nil, options: 0)!
-        print("fm3=\(urls.count()) \(String(cString: urls.stringAt(0)!.utf8String()!))")
+        print("fm3=\(urls.count()) \(String(cString: urls.stringAt(0)!.utf8String!))")
         var isDir: Int32 = 0
         let ex = fm.fileExists(atPath: UnsafePointer(dw_strdup(base + "/sub")!), isDirectory: &isDir)
         print("fm4=\(ex) \(isDir)")
@@ -41,18 +41,18 @@ struct App {
         let df = NSDateFormatter()
         let t = NSDate(timeIntervalSince1970: 1714521600) // 2024-05-01 Wed, day-of-year 122
         df.setDateFormat("yyyy-MM-dd'T'HH:mm:ssZ")
-        print("df1=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("df1=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setTimeZoneOffset(-5 * 3600)
-        print("df2=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("df2=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         let parsed = df.date(from: NSString(utf8String: "2024-05-01T00:00:00-0500"))
         print("df3=\(parsed?.timeIntervalSince1970 ?? -1)")
         df.setTimeZoneOffset(0)
         df.setDateFormat("yyyy-DDD")
-        print("df4=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("df4=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setDateFormat("GGGG yyyy 'week' w")
-        print("df5=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("df5=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         df.setDateFormat("hh a")
-        print("df6=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("df6=\(String(cString: df.stringFromDate(t)!.utf8String!))")
 
         // ---- Vendored value types: ComparisonResult / IndexPath / DateInterval ----
         let cmp: ComparisonResult = .orderedAscending

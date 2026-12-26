@@ -24,7 +24,7 @@ struct App {
         let nn = n as? NSNumber
         let ss = s as? NSString
         let bad = n as? NSString
-        print("any3=\(nn?.intValue() ?? -1) \(ss.flatMap { $0.utf8String() }.map { String(cString: $0) } ?? "nil") \(bad == nil)")
+        print("any3=\(nn?.intValue() ?? -1) \(ss.flatMap { $0.utf8String }.map { String(cString: $0) } ?? "nil") \(bad == nil)")
         let forced = n as! NSNumber
         print("any4=\(forced.intValue())")
         let obj: NSObject = NSNumber(double: 2.5)
@@ -36,7 +36,7 @@ struct App {
         let dict = NSDictionary()
         dict.setObject(NSString(utf8String: "val"), forKey: NSString(utf8String: "k"))
         let dv = dict.objectForKey(NSString(utf8String: "k"))
-        print("cont2=\((dv as? NSString)?.utf8String().map { String(cString: $0) } ?? "nil") \((dv as? NSNumber) == nil)")
+        print("cont2=\((dv as? NSString)?.utf8String.map { String(cString: $0) } ?? "nil") \((dv as? NSNumber) == nil)")
         let cd: Any = CastDerived()
         let co: Any = CastOther()
         print("cls1=\(cd is CastDerived) \(cd is NSObject) \(cd is CastOther) \(co is CastOther) \(co is CastDerived)")
@@ -53,6 +53,6 @@ struct App {
         print("nil2=\((some as Any) is NSNumber) \((some as? NSNumber)?.intValue() ?? -1)")
         print("fmt=\(String(format: "%@ %d %.1f %x", NSNumber(int64: 12), NSNumber(int64: 7), NSNumber(double: 1.5), NSNumber(int64: 255)))")
         let ns = NSString(format: "obj=%@", NSString(utf8String: "z"))
-        print("fmt2=\(String(cString: ns.utf8String()!))")
+        print("fmt2=\(String(cString: ns.utf8String!))")
     }
 }

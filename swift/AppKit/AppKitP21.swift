@@ -404,10 +404,10 @@ open class NSWorkspace: NSObject {
         var exe: URL? = nil
         if let data = NSData(contentsOfFile: infoPath.path) {
             if let plist = NSPropertyListSerialization.propertyList(with: data, options: 0, format: nil, error: nil) as? NSDictionary {
-                if let b = plist.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString { bid = String(cString: b.utf8String()!) }
-                if let n = plist.objectForKey(NSString(utf8String: "CFBundleName")) as? NSString { name = String(cString: n.utf8String()!) }
+                if let b = plist.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString { bid = String(cString: b.utf8String!) }
+                if let n = plist.objectForKey(NSString(utf8String: "CFBundleName")) as? NSString { name = String(cString: n.utf8String!) }
                 if let e = plist.objectForKey(NSString(utf8String: "CFBundleExecutable")) as? NSString {
-                    exe = contents.appendingPathComponent("MacOS").appendingPathComponent(String(cString: e.utf8String()!))
+                    exe = contents.appendingPathComponent("MacOS").appendingPathComponent(String(cString: e.utf8String!))
                 }
             }
         }
@@ -596,8 +596,8 @@ extension NSApplication {
         let info = NSBundle.mainBundle().infoDictionary()
         var name = "App"
         var bid = ""
-        if let n = info?.objectForKey(NSString(utf8String: "CFBundleName")) as? NSString { name = String(cString: n.utf8String()!) }
-        if let b = info?.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString { bid = String(cString: b.utf8String()!) }
+        if let n = info?.objectForKey(NSString(utf8String: "CFBundleName")) as? NSString { name = String(cString: n.utf8String!) }
+        if let b = info?.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString { bid = String(cString: b.utf8String!) }
         var cs = _wsCStr(name)
         var bs = _wsCStr(bid)
         _ = _wsRegisterApp(_wsGetpid(), &cs, &bs)
@@ -789,7 +789,7 @@ extension NSPasteboard {
         if name != "Apple CFPasteboard general" && name != "Apple CFPasteboard drag" { return }
         _ = _wsClipboardClear()
         for (k, v) in _items.first ?? [:] {
-            if let s = v as? NSString, let p = s.utf8String() {
+            if let s = v as? NSString, let p = s.utf8String {
                 var kind = _wsCStr(k.rawValue)
                 let bytes = Array(String(cString: p).utf8)
                 kind.withUnsafeBufferPointer { kp in
@@ -797,7 +797,7 @@ extension NSPasteboard {
                 }
             } else if let d = v as? NSData, let p = d.bytes() {
                 var kind = _wsCStr(k.rawValue)
-                let bytes = (0..<d.length()).map { p[$0] }
+                let bytes = (0..<d.length).map { p[$0] }
                 kind.withUnsafeBufferPointer { kp in
                     _ = _wsClipboardSet(kp.baseAddress, bytes, bytes.count)
                 }
@@ -861,7 +861,7 @@ extension NSView {
         var data: [UInt8] = []
         for it in items {
             if let s = it.pasteboardWriter as? String { data = Array(s.utf8); kind = NSPasteboardType.string.rawValue }
-            else if let s = it.pasteboardWriter as? NSString { data = Array(String(cString: s.utf8String()!).utf8); kind = NSPasteboardType.string.rawValue }
+            else if let s = it.pasteboardWriter as? NSString { data = Array(String(cString: s.utf8String!).utf8); kind = NSPasteboardType.string.rawValue }
         }
         var k = _wsCStr(kind)
         k.withUnsafeBufferPointer { p in _ = _wsDragBegin(p.baseAddress, data, data.count) }

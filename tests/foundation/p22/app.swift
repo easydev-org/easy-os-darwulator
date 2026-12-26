@@ -48,7 +48,7 @@ struct P22App {
         let ny: NSTimeZone? = NSTimeZone(name: "America/New_York")
         let sh: NSTimeZone? = NSTimeZone.timeZoneWithName(NSString(utf8String: "Asia/Shanghai"))
         let ab: NSTimeZone? = NSTimeZone.timeZoneWithAbbreviation(NSString(utf8String: "EST"))
-        print("tz=\(String(cString: utc.nameValue().utf8String()!)) \(utc.secondsFromGMT()) ny=\(ny?.offset ?? 0) sh=\(sh?.offset ?? 0) abbr=\(ab?.name ?? "") ab=\(String(cString: ab!.abbreviation().utf8String()!)) bad=\(NSTimeZone.timeZoneWithName(NSString(utf8String: "Nope/Nope")) == nil) known=\(NSTimeZone.knownTimeZoneNames().count())")
+        print("tz=\(String(cString: utc.nameValue().utf8String!)) \(utc.secondsFromGMT()) ny=\(ny?.offset ?? 0) sh=\(sh?.offset ?? 0) abbr=\(ab?.name ?? "") ab=\(String(cString: ab!.abbreviation().utf8String!)) bad=\(NSTimeZone.timeZoneWithName(NSString(utf8String: "Nope/Nope")) == nil) known=\(NSTimeZone.knownTimeZoneNames().count())")
 
         // ---- NSISO8601DateFormatter ----
         let iso = NSISO8601DateFormatter()
@@ -56,7 +56,7 @@ struct P22App {
         print("iso=\(iso.string(from: d1)) back=\(iso.date(from: "2024-05-01T00:00:00Z")?.timeIntervalSince1970 ?? -1) frac=\(iso.date(from: "2024-05-01T00:00:00.250Z")?.timeIntervalSince1970 ?? -1)")
         let iso2 = NSISO8601DateFormatter()
         iso2.formatOptions = [.withYear, .withMonth, .withDay]
-        print("iso2=\(iso2.string(from: d1)) bad=\(iso.date(from: "not-a-date") == nil) objc=\(String(cString: iso.stringFromDate(NSDate(timeIntervalSince1970: 1714521600)).utf8String()!))")
+        print("iso2=\(iso2.string(from: d1)) bad=\(iso.date(from: "not-a-date") == nil) objc=\(String(cString: iso.stringFromDate(NSDate(timeIntervalSince1970: 1714521600)).utf8String!))")
 
         // ---- NSFormatter ----
         let fmt: NSFormatter = NSFormatter()!
@@ -92,7 +92,7 @@ struct P22App {
         let parent = NSProgress.discreteProgress(totalUnitCount: 20)
         parent.addChild(child, withPendingUnitCount: 10)
         p.cancel()
-        print("progress=frac=\(frac1) fin=\(fin) total=\(parent.totalUnitCount) cancelled=\(p.isCancelled()) handler=\(cancelledFlag) completed=\(completedFlag) desc=\(String(cString: p.localizedDescriptionValue().utf8String()!))")
+        print("progress=frac=\(frac1) fin=\(fin) total=\(parent.totalUnitCount) cancelled=\(p.isCancelled()) handler=\(cancelledFlag) completed=\(completedFlag) desc=\(String(cString: p.localizedDescriptionValue().utf8String!))")
 
         // ---- NSPipe / Process (NSTask) ----
         let pipe = NSPipe()
@@ -109,7 +109,7 @@ struct P22App {
             task.launch()
             task.waitUntilExit()
             let outStr = String(decoding: task.outputData.bytes, as: UTF8.self)
-            print("process=path=\(String(cString: task.launchPathValue()!.utf8String()!)) args=\(task.argumentsValue().count()) status=\(task.terminationStatus()) out=\(p22Trim(outStr)) avail=true")
+            print("process=path=\(String(cString: task.launchPathValue()!.utf8String!)) args=\(task.argumentsValue().count()) status=\(task.terminationStatus()) out=\(p22Trim(outStr)) avail=true")
         } else {
             // easyos / offline: no host process spawn; pipe + task model still work
             let task = Process()
@@ -134,7 +134,7 @@ struct P22App {
         let h = NSHost.currentHost()
         let h2 = NSHost.hostWithName(NSString(utf8String: "localhost"))
         let h3 = NSHost.hostWithName(NSString(utf8String: "10.1.2.3"))
-        print("host=\(String(cString: h.name().utf8String()!)) \(h.addresses().count()) \(String(cString: h2!.address()!.utf8String()!)) \(String(cString: h3!.address()!.utf8String()!)) bad=\(NSHost.hostWithName(NSString(utf8String: "no.such.host.invalid")) == nil)")
+        print("host=\(String(cString: h.name().utf8String!)) \(h.addresses().count()) \(String(cString: h2!.address()!.utf8String!)) \(String(cString: h3!.address()!.utf8String!)) bad=\(NSHost.hostWithName(NSString(utf8String: "no.such.host.invalid")) == nil)")
 
         // ---- NSItemProvider / NSUserActivity ----
         let ip = NSItemProvider(object: NSString(utf8String: "item data"), typeIdentifier: "public.utf8-plain-text")
@@ -145,7 +145,7 @@ struct P22App {
             if let d { loaded = String(decoding: Data(d).bytes, as: UTF8.self) }
         }
         var loadedLen = 0
-        ip2.loadDataRepresentation(forTypeIdentifier: NSString(utf8String: "public.data")) { d, _ in loadedLen = d?.length() ?? 0 }
+        ip2.loadDataRepresentation(forTypeIdentifier: NSString(utf8String: "public.data")) { d, _ in loadedLen = d?.length ?? 0 }
         let has = ip.hasItemConformingToTypeIdentifier(NSString(utf8String: "public.utf8-plain-text"))
         let hasNot = ip.hasItemConformingToTypeIdentifier(NSString(utf8String: "public.image"))
         print("itemprovider=types=\(ip.registeredTypes.count) has=\(has) not=\(hasNot) loaded=\(loaded) len=\(loadedLen) p3=\(ip3.hasItemConformingToTypeIdentifier(NSString(utf8String: "public.item")))")
@@ -155,14 +155,14 @@ struct P22App {
         act.setUserInfoObject(NSString(utf8String: "v"), forKey: NSString(utf8String: "k"))
         act.becomeCurrent()
         act.addUserInfoEntries(from: ["extra": 1])
-        print("activity=type=\(act.activityType) title=\(act.title ?? "") active=\(act.isActive) info=\(act.userInfo.count) persist=\(String(cString: act.persistentIdentifier().utf8String()!))")
+        print("activity=type=\(act.activityType) title=\(act.title ?? "") active=\(act.isActive) info=\(act.userInfo.count) persist=\(String(cString: act.persistentIdentifier().utf8String!))")
         act.invalidate()
 
         // ---- NSPort / NSMachPort / NSMessagePort ----
         let mp = NSMachPort.portWithMachPort(0x1234)
         let mp2 = NSMachPort()
         let port = NSPort(name: "test-port")
-        print("ports=mach=\(String(cString: mp.portNameValue().utf8String()!)) m=\(mp.machPortValue()) valid=\(mp.isValid()) msg=\(mp2.machPortValue()) name=\(String(cString: port.portNameValue().utf8String()!)) def=\(NSPort.defaultLocalPort)")
+        print("ports=mach=\(String(cString: mp.portNameValue().utf8String!)) m=\(mp.machPortValue()) valid=\(mp.isValid()) msg=\(mp2.machPortValue()) name=\(String(cString: port.portNameValue().utf8String!)) def=\(NSPort.defaultLocalPort)")
 
         // ---- NSFileWrapper ----
         // The disk round-trip needs a writable filesystem; easyos / offline
@@ -182,13 +182,13 @@ struct P22App {
         let restFiles = restored?.fileWrappers.count ?? 0
         let firstLen = restored?.fileWrappers["file0"]?.regularFileContents?.count ?? 0
         if offline {
-            print("filewrapper=dir=\(root.isDirectory) files=\(root.fileWrappers.count) name=\(String(cString: n1.utf8String()!)) ser=\(serialized != nil) restored=\(restFiles) len=\(firstLen) disk=skip b=skip match=skip")
+            print("filewrapper=dir=\(root.isDirectory) files=\(root.fileWrappers.count) name=\(String(cString: n1.utf8String!)) ser=\(serialized != nil) restored=\(restFiles) len=\(firstLen) disk=skip b=skip match=skip")
         } else {
             try? root.write(to: URL(fileURLWithPath: dir), options: 0, originalContentsURL: nil)
             let w2 = NSFileWrapper(url: URL(fileURLWithPath: dir), options: 0, error: nil)
             let diskCount = w2?.fileWrappers.count ?? 0
             let bdata = w2?.fileWrappers["b.txt"]?.regularFileContents.map { String(decoding: $0.bytes, as: UTF8.self) } ?? ""
-            print("filewrapper=dir=\(root.isDirectory) files=\(root.fileWrappers.count) name=\(String(cString: n1.utf8String()!)) ser=\(serialized != nil) restored=\(restFiles) len=\(firstLen) disk=\(diskCount) b=\(bdata) match=\(w2?.matchesContentsOfURL(URL(fileURLWithPath: dir)) ?? 0)")
+            print("filewrapper=dir=\(root.isDirectory) files=\(root.fileWrappers.count) name=\(String(cString: n1.utf8String!)) ser=\(serialized != nil) restored=\(restFiles) len=\(firstLen) disk=\(diskCount) b=\(bdata) match=\(w2?.matchesContentsOfURL(URL(fileURLWithPath: dir)) ?? 0)")
         }
 
         // ---- NSURLSession real HTTP (host only; easyos has no AF_INET) ----
@@ -204,7 +204,7 @@ struct P22App {
                 if let d { gotData = String(decoding: Data(d).bytes, as: UTF8.self) }
                 if let h = r as? NSHTTPURLResponse {
                     gotStatus = h.statusCode()
-                    gotHeader = h.allHeaderFields()?.stringForKey(NSString(utf8String: "x-test"))?.utf8String().map { String(cString: $0) } ?? ""
+                    gotHeader = h.allHeaderFields()?.stringForKey(NSString(utf8String: "x-test"))?.utf8String.map { String(cString: $0) } ?? ""
                 }
             }
             t.resume()
@@ -256,7 +256,7 @@ struct P22App {
         let cred = NSURLCredential.credentialWithUser(NSString(utf8String: "alice"), password: NSString(utf8String: "pw"), persistence: 1)
         let ps = NSURLProtectionSpace(host: "example.com", port: 443, realm: "realm", authenticationMethod: "NSURLAuthenticationMethodDefault", isProxy: false)
         let ch = NSURLAuthenticationChallenge(protectionSpace: ps, proposedCredential: cred, previousFailureCount: 2, failureResponse: nil, error: nil, sender: nil)
-        print("auth=user=\(String(cString: cred.userValue().utf8String()!)) pw=\(cred.hasPassword()) host=\(String(cString: ps.hostValue().utf8String()!)) port=\(ps.portValue()) method=\(String(cString: ps.authenticationMethodValue().utf8String()!)) fails=\(ch.previousFailureCountValue())")
+        print("auth=user=\(String(cString: cred.userValue().utf8String!)) pw=\(cred.hasPassword()) host=\(String(cString: ps.hostValue().utf8String!)) port=\(ps.portValue()) method=\(String(cString: ps.authenticationMethodValue().utf8String!)) fails=\(ch.previousFailureCountValue())")
 
         // ---- NSKeyedArchiver delegate ----
         let ad = P22ArchiverDelegate()

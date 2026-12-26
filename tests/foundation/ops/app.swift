@@ -32,7 +32,7 @@ struct App {
         ui.setNumber(NSString(utf8String: "NSUnderlyingErrorCode"), NSNumber(int64: 7))
         let e = NSError(domain: "Outer", code: 5, userInfo: ui)
         let under = e.underlyingError()!
-        print("err=\(String(cString: e.localizedDescription().utf8String()!)) rec=\(String(cString: e.localizedRecoverySuggestion()!.utf8String()!)) under=\(String(cString: under.errorDomain()!)):\(under.errorCode())")
+        print("err=\(String(cString: e.localizedDescription().utf8String!)) rec=\(String(cString: e.localizedRecoverySuggestion()!.utf8String!)) under=\(String(cString: under.errorDomain()!)):\(under.errorCode())")
 
         // ---- NSFileManager error-out variants ----
         let fm = NSFileManager.defaultManager()
@@ -58,7 +58,7 @@ struct App {
         err = nil
         let mv = fm.moveItem(atPath: UnsafePointer(dw_strdup(base + "/b.txt")!), toPath: UnsafePointer(dw_strdup(base + "/c.txt")!), error: &err)
         let list = fm.contentsOfDirectory(atPath: UnsafePointer(dw_strdup(base)!), error: &err)!
-        print("fmmv=\(mv) list=\(list.count()) \(String(cString: list.stringAt(0)!.utf8String()!))")
+        print("fmmv=\(mv) list=\(list.count()) \(String(cString: list.stringAt(0)!.utf8String!))")
         err = nil
         let notDir = fm.contentsOfDirectory(atPath: UnsafePointer(dw_strdup(f)!), error: &err)
         let e4 = err.map { Unmanaged<NSError>.fromOpaque($0).takeUnretainedValue() }

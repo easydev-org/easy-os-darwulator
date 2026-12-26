@@ -68,7 +68,7 @@ struct P27I {
         print("data=\(data.count)")
 
         let str = NSString(utf8String: "Hello")
-        print("str=\(String(cString: str.utf8String()!)) len=\(str.length())")
+        print("str=\(String(cString: str.utf8String!)) len=\(str.length)")
 
         // ---- collection conformances ----
         let arr = NSArray()

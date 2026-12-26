@@ -19,7 +19,7 @@ final class P21Handler: NSObject {
 final class P21DistObserver: NSObject {
     var fired = ""
     @objc func onNote(_ note: NSNotification) {
-        fired = String(cString: note.name().utf8String()!)
+        fired = String(cString: note.name().utf8String!)
     }
 }
 
@@ -68,7 +68,7 @@ struct P21Test {
         let bver = bundle.objectForInfoDictionaryKey(NSString(utf8String: "CFBundleShortVersionString")) as? NSString
         let resPath = bundle.pathForResource(NSString(utf8String: "hello"), ofType: NSString(utf8String: "txt"))
         let exePath = bundle.executablePath()
-        print("bundle=bid=\(bid.map { String(cString: $0.utf8String()!) } ?? "") name=\(bname.map { String(cString: $0.utf8String()!) } ?? "") ver=\(bver.map { String(cString: $0.utf8String()!) } ?? "") res=\(resPath.map { String(cString: $0) } ?? "nil") exe=\(exePath.map { String(cString: $0) } ?? "nil")")
+        print("bundle=bid=\(bid.map { String(cString: $0.utf8String!) } ?? "") name=\(bname.map { String(cString: $0.utf8String!) } ?? "") ver=\(bver.map { String(cString: $0.utf8String!) } ?? "") res=\(resPath.map { String(cString: $0) } ?? "nil") exe=\(exePath.map { String(cString: $0) } ?? "nil")")
 
         // ---- NSWorkspace launch / runningApplications ----
         let workspace = NSWorkspace.sharedWorkspace()
@@ -216,7 +216,7 @@ struct P21Test {
         dnc.addObserver(obs, selector: "onNote:", name: "com.example.ping", object: nil)
         var blockGot = ""
         _ = dnc.addObserver(forName: "com.example.ping", object: "senderA") { note in
-            blockGot = String(cString: note.name().utf8String()!)
+            blockGot = String(cString: note.name().utf8String!)
         }
         dnc.postNotificationName(NSString(utf8String: "com.example.ping"), object: NSString(utf8String: "senderA"), userInfo: nil, deliverImmediately: true)
         dnc.postNotificationName("com.example.other")

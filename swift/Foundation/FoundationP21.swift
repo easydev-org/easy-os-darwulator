@@ -26,8 +26,8 @@ public class NSDistributedNotificationCenter: NSObject {
     @objc(addObserver:selector:name:object:suspensionBehavior:)
     public func addObserver(_ observer: NSObject, selector aSelector: UnsafePointer<CChar>?, name aName: NSString?, object anObject: NSString?, suspensionBehavior: Int) {
         let sel = aSelector.map { String(cString: $0) }
-        let nm = aName.map { String(cString: $0.utf8String()!) }
-        let obj = anObject.map { String(cString: $0.utf8String()!) }
+        let nm = aName.map { String(cString: $0.utf8String!) }
+        let obj = anObject.map { String(cString: $0.utf8String!) }
         _entries.append(Entry(owner: observer, name: nm, objectName: obj, selector: sel, block: nil))
     }
     public func addObserver(_ observer: NSObject, selector aSelector: String?, name: String?, object: String?) {
@@ -45,8 +45,8 @@ public class NSDistributedNotificationCenter: NSObject {
     }
     @objc(postNotificationName:object:userInfo:deliverImmediately:)
     public func postNotificationName(_ name: NSString, object: NSString?, userInfo: NSDictionary?, deliverImmediately: Bool) {
-        let nm = String(cString: name.utf8String()!)
-        let obj = object.map { String(cString: $0.utf8String()!) }
+        let nm = String(cString: name.utf8String!)
+        let obj = object.map { String(cString: $0.utf8String!) }
         if suspended && !deliverImmediately {
             _pending.append((nm, obj, userInfo))
             return

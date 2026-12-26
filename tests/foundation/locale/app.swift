@@ -16,7 +16,7 @@ struct App {
         ]
         for (loc, want) in cases {
             df.setLocaleIdentifier(loc)
-            let got = String(cString: df.stringFromDate(t)!.utf8String()!)
+            let got = String(cString: df.stringFromDate(t)!.utf8String!)
             print("loc=\(loc) ok=\(got == want) \(got)")
         }
         // parse with locale names
@@ -25,10 +25,10 @@ struct App {
         print("parse=\(d?.timeIntervalSince1970 == 1714521600.0)")
         df.setDateFormat("EEE, d MMM yyyy")
         df.setLocaleIdentifier("fr_FR")
-        print("short=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("short=\(String(cString: df.stringFromDate(t)!.utf8String!))")
         // unknown locale falls back to English
         df.setLocaleIdentifier("xx_YY")
         df.setDateFormat("MMMM")
-        print("fallback=\(String(cString: df.stringFromDate(t)!.utf8String()!))")
+        print("fallback=\(String(cString: df.stringFromDate(t)!.utf8String!))")
     }
 }

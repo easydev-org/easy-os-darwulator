@@ -47,18 +47,18 @@ struct OracleApp {
         let n = obj?.numberForKey(NSString(utf8String: "a"))?.intValue() ?? -1
         let arr = obj?.objectForKey(NSString(utf8String: "b")) as? NSArray
         let nested = obj?.objectForKey(NSString(utf8String: "c")) as? NSDictionary
-        print("json=a=\(n) arr=\(arr?.count() ?? 0) d=\(nested?.stringForKey(NSString(utf8String: "d")).map { String(cString: $0.utf8String()!) } ?? "")")
+        print("json=a=\(n) arr=\(arr?.count() ?? 0) d=\(nested?.stringForKey(NSString(utf8String: "d")).map { String(cString: $0.utf8String!) } ?? "")")
 
         // ---- NSNumberFormatter / DateFormatter ----
         let nf = NSNumberFormatter()
         nf.setNumberStyle(1)
         let n1 = nf.stringFromNumber(NSNumber(double: 1234567.89))
-        print("format=\(String(cString: n1.utf8String()!))")
+        print("format=\(String(cString: n1.utf8String!))")
 
         // ---- Regex ----
         let re = NSRegularExpression(pattern: "([a-z]+)([0-9]+)", options: 0)
         let text = NSString(utf8String: "abc123 xyz9")
-        let ms = re.matches(in: text, options: 0, range: NSRange(location: 0, length: text.length()))
+        let ms = re.matches(in: text, options: 0, range: NSRange(location: 0, length: text.length))
         print("regex=\(ms.count())")
 
         // ---- Predicate ----
@@ -73,7 +73,7 @@ struct OracleApp {
         root.setString(NSString(utf8String: "k"), NSString(utf8String: "archived"))
         let a = NSKeyedArchiver.archivedDataWithRootObject(root)
         let back = NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(a) as? NSDictionary
-        print("archive=\(a.length() > 0) \(back?.stringForKey(NSString(utf8String: "k")).map { String(cString: $0.utf8String()!) } ?? "")")
+        print("archive=\(a.length > 0) \(back?.stringForKey(NSString(utf8String: "k")).map { String(cString: $0.utf8String!) } ?? "")")
 
         // ---- Combine ----
         let subj = PassthroughSubject<Int, Never>()

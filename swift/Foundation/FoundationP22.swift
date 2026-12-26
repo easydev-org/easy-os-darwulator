@@ -23,7 +23,7 @@ public class NSTimeZone: NSObject {
     }
     @objc public override init() { self.name = "UTC"; self.offset = 0; super.init() }
     @objc(timeZoneWithName:) public class func timeZoneWithName(_ name: NSString) -> NSTimeZone? {
-        let s = String(cString: name.utf8String()!)
+        let s = String(cString: name.utf8String!)
         guard TimeZone(identifier: s) != nil else { return nil }
         return NSTimeZone(name: s)
     }
@@ -43,7 +43,7 @@ public class NSTimeZone: NSObject {
         return a
     }
     @objc public class func timeZoneWithAbbreviation(_ abbr: NSString) -> NSTimeZone? {
-        let s = String(cString: abbr.utf8String()!)
+        let s = String(cString: abbr.utf8String!)
         switch s {
         case "UTC", "GMT", "Z": return NSTimeZone(name: "UTC")
         case "EST": return NSTimeZone(name: "America/New_York")
@@ -188,7 +188,7 @@ public class NSISO8601DateFormatter: NSFormatter {
         return NSString(utf8String: string(from: Date(timeIntervalSince1970: date.timeIntervalSince1970)))
     }
     @objc public func dateFromString(_ s: NSString) -> NSDate? {
-        guard let p = s.utf8String(), let d = date(from: String(cString: p)) else { return nil }
+        guard let p = s.utf8String, let d = date(from: String(cString: p)) else { return nil }
         return NSDate(timeIntervalSince1970: d.timeIntervalSince1970)
     }
     @objc public func setFormatOptions(_ o: UInt) { formatOptions = Options(rawValue: o) }
@@ -381,10 +381,10 @@ public class NSProgress: NSObject {
     @objc public func totalUnitCountValue() -> Int64 { return totalUnitCount }
     @objc public func setCompletedUnitCount(_ v: Int64) { completedUnitCount = v }
     @objc public func completedUnitCountValue() -> Int64 { return completedUnitCount }
-    @objc public func setLocalizedDescription(_ s: NSString?) { localizedDescription = s.map { String(cString: $0.utf8String()!) } ?? "" }
+    @objc public func setLocalizedDescription(_ s: NSString?) { localizedDescription = s.map { String(cString: $0.utf8String!) } ?? "" }
     @objc public func localizedDescriptionValue() -> NSString { return NSString(utf8String: localizedDescription) }
     @objc public func setUserInfoObject(_ obj: AnyObject?, forKey key: NSString) {
-        if let k = key.utf8String() { userInfo[String(cString: k)] = obj }
+        if let k = key.utf8String { userInfo[String(cString: k)] = obj }
     }
     @objc public func cancel() {
         cancelled = true
@@ -453,11 +453,11 @@ public class NSTask: NSObject {
     private var terminationReasonValue: Int = 1
 
     public override init() { super.init() }
-    @objc public func setLaunchPath(_ p: NSString?) { launchPath = p.map { String(cString: $0.utf8String()!) } }
+    @objc public func setLaunchPath(_ p: NSString?) { launchPath = p.map { String(cString: $0.utf8String!) } }
     @objc public func launchPathValue() -> NSString? { return launchPath.map { NSString(utf8String: $0) } }
     @objc public func setArguments(_ a: NSArray) {
         var out: [String] = []
-        for i in 0..<a.count() { if let s = a.stringAt(i) { out.append(String(cString: s.utf8String()!)) } }
+        for i in 0..<a.count() { if let s = a.stringAt(i) { out.append(String(cString: s.utf8String!)) } }
         arguments = out
     }
     @objc public func argumentsValue() -> NSArray {
@@ -470,13 +470,13 @@ public class NSTask: NSObject {
         var out: [String: String] = [:]
         let keys = e.allKeys()
         for i in 0..<keys.count() {
-            if let k = keys.stringAt(i)?.utf8String(), let v = e.stringForKey(NSString(utf8String: k))?.utf8String() {
+            if let k = keys.stringAt(i)?.utf8String, let v = e.stringForKey(NSString(utf8String: k))?.utf8String {
                 out[String(cString: k)] = String(cString: v)
             }
         }
         environment = out
     }
-    @objc public func setCurrentDirectoryPath(_ p: NSString?) { currentDirectoryPath = p.map { String(cString: $0.utf8String()!) } }
+    @objc public func setCurrentDirectoryPath(_ p: NSString?) { currentDirectoryPath = p.map { String(cString: $0.utf8String!) } }
     @objc public func setStandardInput(_ o: AnyObject?) { standardInput = o }
     @objc public func setStandardOutput(_ o: AnyObject?) { standardOutput = o }
     @objc public func setStandardError(_ o: AnyObject?) { standardError = o }
@@ -741,7 +741,7 @@ public class NSHost: NSObject {
     @objc public class func currentHost() -> NSHost { return NSHost(name: "localhost", addresses: ["127.0.0.1"]) }
     @objc public class func hostWithName(_ name: NSString?) -> NSHost? {
         guard let name else { return nil }
-        let s = String(cString: name.utf8String()!)
+        let s = String(cString: name.utf8String!)
         if s == "localhost" { return NSHost(name: "localhost", addresses: ["127.0.0.1"]) }
         // numeric IPv4 only
         let parts = s.split(separator: ".")
@@ -777,34 +777,34 @@ open class NSItemProvider: NSObject {
         registeredTypes.append(typeIdentifier)
         objectByType[typeIdentifier] = object
         if let s = object as? String { stringByType[typeIdentifier] = s }
-        if let s = object as? NSString, let p = s.utf8String() { stringByType[typeIdentifier] = String(cString: p) }
+        if let s = object as? NSString, let p = s.utf8String { stringByType[typeIdentifier] = String(cString: p) }
         if let d = object as? Data { dataByType[typeIdentifier] = d }
         if let d = object as? NSData { dataByType[typeIdentifier] = Data(d) }
     }
     @objc(initWithObject:typeIdentifier:) public convenience init(item: AnyObject?, type: NSString) {
-        self.init(object: item, typeIdentifier: type.utf8String().map { String(cString: $0) } ?? "public.item")
+        self.init(object: item, typeIdentifier: type.utf8String.map { String(cString: $0) } ?? "public.item")
     }
     @objc public func registerDataRepresentationForTypeIdentifier(_ type: NSString, visibility: Int, loadHandler: @escaping @convention(block) () -> NSData?) {
-        let t = String(cString: type.utf8String()!)
+        let t = String(cString: type.utf8String!)
         if !registeredTypes.contains(t) { registeredTypes.append(t) }
         if let d = loadHandler() { dataByType[t] = Data(d) }
     }
     @objc public func registerObject(_ obj: AnyObject, visibility: Int, typeIdentifier: NSString) {
-        let t = String(cString: typeIdentifier.utf8String()!)
+        let t = String(cString: typeIdentifier.utf8String!)
         if !registeredTypes.contains(t) { registeredTypes.append(t) }
         objectByType[t] = obj
     }
     @objc public func registerDataRepresentation(_ type: NSString, data: NSData) {
-        let t = String(cString: type.utf8String()!)
+        let t = String(cString: type.utf8String!)
         if !registeredTypes.contains(t) { registeredTypes.append(t) }
         dataByType[t] = Data(data)
     }
     @objc public func hasItemConformingToTypeIdentifier(_ type: NSString) -> Int32 {
-        let t = String(cString: type.utf8String()!)
+        let t = String(cString: type.utf8String!)
         return registeredTypes.contains(t) ? 1 : 0
     }
     @objc public func loadDataRepresentation(forTypeIdentifier type: NSString, completionHandler: @escaping @convention(block) (NSData?, NSError?) -> Void) {
-        let t = String(cString: type.utf8String()!)
+        let t = String(cString: type.utf8String!)
         if let d = dataByType[t] { completionHandler(d.ns, nil) }
         else if let s = stringByType[t] { completionHandler(Data(Array(s.utf8)).ns, nil) }
         else {
@@ -855,7 +855,7 @@ open class NSUserActivity: NSObject {
         super.init()
     }
     @objc(initWithActivityType:) public convenience init(type: NSString) {
-        self.init(activityType: String(cString: type.utf8String()!))
+        self.init(activityType: String(cString: type.utf8String!))
     }
     open func becomeCurrent() { isActive = true }
     open func invalidate() { isActive = false }
@@ -864,7 +864,7 @@ open class NSUserActivity: NSObject {
         needsSave = true
     }
     @objc public func setUserInfoObject(_ obj: AnyObject?, forKey key: NSString) {
-        if let k = key.utf8String() { userInfo[String(cString: k)] = obj; needsSave = true }
+        if let k = key.utf8String { userInfo[String(cString: k)] = obj; needsSave = true }
     }
     @objc public func userInfoValue() -> NSDictionary {
         let d = NSDictionary()
@@ -873,7 +873,7 @@ open class NSUserActivity: NSObject {
         }
         return d
     }
-    @objc public func setTitle(_ t: NSString?) { title = t.map { String(cString: $0.utf8String()!) } }
+    @objc public func setTitle(_ t: NSString?) { title = t.map { String(cString: $0.utf8String!) } }
     @objc public func titleValue() -> NSString? { return title.map { NSString(utf8String: $0) } }
     @objc public func setNeedsSave(_ v: Int32) { needsSave = v != 0 }
     @objc public func persistentIdentifier() -> NSString { return NSString(utf8String: _persistentIdentifier) }
@@ -955,7 +955,7 @@ open class NSFileWrapper: NSObject {
             isDirectory = true
             if let entries = fm.contentsOfDirectory(atPath: url.path) {
                 for idx in 0..<entries.count() {
-                    guard let e = entries.stringAt(idx).map({ String(cString: $0.utf8String()!) }) else { continue }
+                    guard let e = entries.stringAt(idx).map({ String(cString: $0.utf8String!) }) else { continue }
                     if let child = NSFileWrapper(url: url.appendingPathComponent(e), options: options, error: nil) {
                         child.preferredFilename = e
                         child.filename = e
@@ -974,7 +974,7 @@ open class NSFileWrapper: NSObject {
         return NSString(utf8String: name)
     }
     @objc public func addRegularFileWithContents(_ contents: NSData, preferredFilename fileName: NSString) -> NSString {
-        let name = String(cString: fileName.utf8String()!)
+        let name = String(cString: fileName.utf8String!)
         let w = NSFileWrapper(regularFileWithContents: Data(contents))
         w.preferredFilename = name
         w.filename = name
@@ -1014,7 +1014,7 @@ open class NSFileWrapper: NSObject {
             isDirectory = true
             if let entries = fm.contentsOfDirectory(atPath: url.path) {
                 for idx in 0..<entries.count() {
-                    guard let e = entries.stringAt(idx).map({ String(cString: $0.utf8String()!) }) else { continue }
+                    guard let e = entries.stringAt(idx).map({ String(cString: $0.utf8String!) }) else { continue }
                     if let child = NSFileWrapper(url: url.appendingPathComponent(e), options: options, error: nil) {
                         child.preferredFilename = e
                         child.filename = e
@@ -1071,15 +1071,15 @@ private func _dwP22DeserializeWrapper(_ w: NSFileWrapper, _ data: Data) -> Bool 
     guard let root = NSPropertyListSerialization.propertyList(with: data.ns, options: 0, format: nil, error: nil) as? NSDictionary else { return false }
     if let n = root.numberForKey(NSString(utf8String: "dir")) { w.isDirectory = n.intValue() != 0 }
     if let n = root.numberForKey(NSString(utf8String: "reg")) { w.isRegularFile = n.intValue() != 0 }
-    if let s = root.stringForKey(NSString(utf8String: "name"))?.utf8String() {
+    if let s = root.stringForKey(NSString(utf8String: "name"))?.utf8String {
         w.preferredFilename = String(cString: s); w.filename = w.preferredFilename
     }
     if let d = root.objectForKey(NSString(utf8String: "data")) as? NSData { w.regularFileContents = Data(d) }
-    if let s = root.stringForKey(NSString(utf8String: "link"))?.utf8String() { w.symbolicLinkDestination = String(cString: s) }
+    if let s = root.stringForKey(NSString(utf8String: "link"))?.utf8String { w.symbolicLinkDestination = String(cString: s) }
     if let ch = root.objectForKey(NSString(utf8String: "children")) as? NSDictionary {
         let keys = ch.allKeys()
         for i in 0..<keys.count() {
-            guard let k = keys.stringAt(i)?.utf8String(), let sub = ch.objectForKey(NSString(utf8String: k)) as? NSData else { continue }
+            guard let k = keys.stringAt(i)?.utf8String, let sub = ch.objectForKey(NSString(utf8String: k)) as? NSData else { continue }
             let child = NSFileWrapper()
             _ = _dwP22DeserializeWrapper(child, Data(sub))
             child.preferredFilename = String(cString: k)
@@ -1231,14 +1231,14 @@ public class NSURLSessionConfiguration: NSObject {
     @objc public class func defaultSessionConfiguration() -> NSURLSessionConfiguration { return _default! }
     @objc public class func ephemeralSessionConfiguration() -> NSURLSessionConfiguration { return _ephemeral! }
     @objc public class func backgroundSessionConfigurationWithIdentifier(_ id: NSString) -> NSURLSessionConfiguration {
-        let c = NSURLSessionConfiguration(); c.sharedContainerIdentifier = String(cString: id.utf8String()!); return c
+        let c = NSURLSessionConfiguration(); c.sharedContainerIdentifier = String(cString: id.utf8String!); return c
     }
     @objc public func setHTTPAdditionalHeaders(_ h: NSDictionary?) {
         guard let h else { HTTPAdditionalHeaders = [:]; return }
         var out: [String: String] = [:]
         let keys = h.allKeys()
         for i in 0..<keys.count() {
-            if let k = keys.stringAt(i)?.utf8String(), let v = h.stringForKey(NSString(utf8String: k))?.utf8String() {
+            if let k = keys.stringAt(i)?.utf8String, let v = h.stringForKey(NSString(utf8String: k))?.utf8String {
                 out[String(cString: k)] = String(cString: v)
             }
         }
@@ -1260,7 +1260,7 @@ public class NSURLCredential: NSObject {
         self.user = user; self.password = password; self.persistence = persistence; super.init()
     }
     @objc public class func credentialWithUser(_ user: NSString, password: NSString, persistence: Int) -> NSURLCredential {
-        return NSURLCredential(user: String(cString: user.utf8String()!), password: String(cString: password.utf8String()!), persistence: persistence)
+        return NSURLCredential(user: String(cString: user.utf8String!), password: String(cString: password.utf8String!), persistence: persistence)
     }
     @objc public func userValue() -> NSString { return NSString(utf8String: user) }
     @objc public func passwordValue() -> NSString { return NSString(utf8String: password) }
@@ -1723,7 +1723,7 @@ public struct CocoaError: Error {
     public var underlying: Error? { return nil }
     public var underlyingErrors: [Error] { return [] }
     public var url: URL? { return nil }
-    public var errorDescription: String? { return String(cString: _nsError.localizedDescription().utf8String()!) }
+    public var errorDescription: String? { return String(cString: _nsError.localizedDescription().utf8String!) }
     public var failureReason: String? { return nil }
     public var recoverySuggestion: String? { return nil }
     public var helpAnchor: String? { return nil }

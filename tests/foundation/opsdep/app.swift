@@ -61,22 +61,22 @@ struct App {
         let bin = NSPropertyListSerialization.dataWithPropertyList(pl, format: 200, options: 0)!
         let binb = bin.bytes()!
         let magic = (0..<8).map { Character(UnicodeScalar(binb[$0])) }
-        print("bplist1=\(bin.length() > 40) \(String(magic))")
+        print("bplist1=\(bin.length > 40) \(String(magic))")
         var fmt = 0
         let root = NSPropertyListSerialization.propertyList(with: bin, options: 0, format: &fmt, error: nil) as! NSDictionary
-        print("bplist2=\(fmt) \(String(cString: root.stringForKey(NSString(utf8String: "name"))!.utf8String()!)) \(root.numberForKey(NSString(utf8String: "version"))!.intValue()) \(root.numberForKey(NSString(utf8String: "neg"))!.intValue()) \(root.numberForKey(NSString(utf8String: "real"))!.doubleValue())")
+        print("bplist2=\(fmt) \(String(cString: root.stringForKey(NSString(utf8String: "name"))!.utf8String!)) \(root.numberForKey(NSString(utf8String: "version"))!.intValue()) \(root.numberForKey(NSString(utf8String: "neg"))!.intValue()) \(root.numberForKey(NSString(utf8String: "real"))!.doubleValue())")
         let blob = root.objectForKey(NSString(utf8String: "blob")) as! NSData
         let bb = blob.bytes()!
-        print("bplist3=\(blob.length()) \(bb[0]) \(bb[3]) \(root.objectForKey(NSString(utf8String: "list"))!.className().utf8String().map { String(cString: $0) } ?? "?")")
+        print("bplist3=\(blob.length) \(bb[0]) \(bb[3]) \(root.objectForKey(NSString(utf8String: "list"))!.className().utf8String.map { String(cString: $0) } ?? "?")")
         let lista = root.objectForKey(NSString(utf8String: "list")) as! NSArray
-        print("bplist4=\(lista.count()) \(String(cString: lista.stringAt(0)!.utf8String()!)) \(String(cString: lista.stringAt(1)!.utf8String()!)) \(lista.numberAt(2)!.intValue())")
+        print("bplist4=\(lista.count()) \(String(cString: lista.stringAt(0)!.utf8String!)) \(String(cString: lista.stringAt(1)!.utf8String!)) \(lista.numberAt(2)!.intValue())")
         // roundtrip: binary from XML input and XML from binary input
         let xml = NSPropertyListSerialization.dataWithPropertyList(pl, format: 100, options: 0)!
         let fromXml = NSPropertyListSerialization.propertyList(with: bin, options: 0, format: nil, error: nil) as! NSDictionary
         let fromBinToXml = NSPropertyListSerialization.dataWithPropertyList(fromXml, format: 100, options: 0)!
         let xb = fromBinToXml.bytes()!
-        let xmlHead = String(decoding: (0..<min(5, fromBinToXml.length())).map { xb[$0] }, as: UTF8.self)
-        print("bplist5=\(xml.length() > 100) \(xmlHead) \(fromBinToXml.length() > 100)")
+        let xmlHead = String(decoding: (0..<min(5, fromBinToXml.length)).map { xb[$0] }, as: UTF8.self)
+        print("bplist5=\(xml.length > 100) \(xmlHead) \(fromBinToXml.length > 100)")
         // corrupt binary plist returns nil + error
         var err: UnsafeRawPointer? = nil
         let badBin = NSData(bytes: [0x62, 0x70, 0x6c, 0x69, 0x73, 0x74, 0x30, 0x30, 0, 0, 0], count: 11)
@@ -87,8 +87,8 @@ struct App {
         let s = NSString(utf8String: "arch")
         let arch = NSKeyedArchiver.archivedDataWithRootObject(s)
         let ab = arch.bytes()!
-        print("archbin=\(String(decoding: (0..<8).map { ab[$0] }, as: UTF8.self)) >40=\(arch.length() > 40)")
+        print("archbin=\(String(decoding: (0..<8).map { ab[$0] }, as: UTF8.self)) >40=\(arch.length > 40)")
         let un = NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(arch) as! NSString
-        print("archbin2=\(String(cString: un.utf8String()!))")
+        print("archbin2=\(String(cString: un.utf8String!))")
     }
 }

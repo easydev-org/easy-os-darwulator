@@ -599,7 +599,7 @@ public class CATextLayer: CALayer {
     public var stringValue: String? {
         get {
             if let s = string as? String { return s }
-            if let s = string as? NSString { return String(cString: s.utf8String()!) }
+            if let s = string as? NSString { return String(cString: s.utf8String!) }
             return nil
         }
         set { string = newValue }

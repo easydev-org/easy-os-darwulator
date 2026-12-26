@@ -46,7 +46,7 @@ struct App {
         print("p9=\(p9.evaluateWithObject(alice)) \(p9.evaluateWithObject(bob))")
         // format string + format accessor
         let p10 = NSPredicate.predicate("age == %@", [42])
-        print("p10=\(p10.evaluateWithObject(carol)) fmt=\(String(cString: p10.predicateFormat().utf8String()!))")
+        print("p10=\(p10.evaluateWithObject(carol)) fmt=\(String(cString: p10.predicateFormat().utf8String!))")
 
         // ---- NSOperation / NSBlockOperation ----
         var order: [Int] = []
@@ -65,28 +65,28 @@ struct App {
 
         // ---- NSLocale ----
         let loc = NSLocale.localeWithLocaleIdentifier("fr_FR")
-        print("nsloc=\(String(cString: loc.localeIdentifier().utf8String()!)) \(String(cString: loc.languageCode().utf8String()!)) \(String(cString: loc.regionCode().utf8String()!))")
+        print("nsloc=\(String(cString: loc.localeIdentifier().utf8String!)) \(String(cString: loc.languageCode().utf8String!)) \(String(cString: loc.regionCode().utf8String!))")
 
         // ---- NSNumberFormatter localization ----
         let nf = NSNumberFormatter()
         nf.setUsesGroupingSeparator(1)
-        print("nf1=\(String(cString: nf.stringFromInt(1234567).utf8String()!))")
+        print("nf1=\(String(cString: nf.stringFromInt(1234567).utf8String!))")
         nf.setLocaleIdentifier("de_DE")
-        print("nf2=\(String(cString: nf.stringFromInt(1234567).utf8String()!))")
+        print("nf2=\(String(cString: nf.stringFromInt(1234567).utf8String!))")
         nf.setLocaleIdentifier("fr_FR")
-        print("nf3=\(String(cString: nf.stringFromInt(1234567).utf8String()!))")
+        print("nf3=\(String(cString: nf.stringFromInt(1234567).utf8String!))")
         nf.setLocaleIdentifier("en_US")
         nf.setNumberStyle(2)
-        print("nf4=\(String(cString: nf.stringFromInt(1234).utf8String()!))")
+        print("nf4=\(String(cString: nf.stringFromInt(1234).utf8String!))")
         nf.setLocaleIdentifier("de_DE")
         nf.setCurrencyCode("EUR")
-        print("nf5=\(String(cString: nf.stringFromInt(1234).utf8String()!))")
+        print("nf5=\(String(cString: nf.stringFromInt(1234).utf8String!))")
         nf.setLocaleIdentifier("en_US")
         nf.setNumberStyle(3)
-        print("nf6=\(String(cString: nf.stringFromDouble(0.125).utf8String()!))")
+        print("nf6=\(String(cString: nf.stringFromDouble(0.125).utf8String!))")
         nf.setNumberStyle(1)
         nf.setMaximumFractionDigits(2)
-        print("nf7=\(String(cString: nf.stringFromDouble(3.14159).utf8String()!))")
+        print("nf7=\(String(cString: nf.stringFromDouble(3.14159).utf8String!))")
         let back = nf.numberFromString(NSString(utf8String: "1,234.5"))
         print("nf8=\(back?.doubleValue() ?? -1)")
         nf.setLocaleIdentifier("de_DE")

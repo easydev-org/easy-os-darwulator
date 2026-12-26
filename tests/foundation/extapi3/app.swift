@@ -9,11 +9,11 @@ struct App {
         let path = NSCharacterSet.urlPathAllowedCharacterSet()
         let query = NSCharacterSet.urlQueryAllowedCharacterSet()
         let s = NSString(utf8String: "a b/c?d=e&f")
-        print("pct1=\(String(cString: s.stringByAddingPercentEncodingWithAllowedCharacters(path)!.utf8String()!))")
+        print("pct1=\(String(cString: s.stringByAddingPercentEncodingWithAllowedCharacters(path)!.utf8String!))")
         let q = NSString(utf8String: "a b")
-        print("pct2=\(String(cString: q.stringByAddingPercentEncodingWithAllowedCharacters(host)!.utf8String()!)) \(String(cString: q.stringByAddingPercentEncodingWithAllowedCharacters(query)!.utf8String()!))")
+        print("pct2=\(String(cString: q.stringByAddingPercentEncodingWithAllowedCharacters(host)!.utf8String!)) \(String(cString: q.stringByAddingPercentEncodingWithAllowedCharacters(query)!.utf8String!))")
         let dec = NSString(utf8String: "a%20b%2Fc")
-        print("pct3=\(String(cString: dec.stringByRemovingPercentEncoding()!.utf8String()!)) bad=\(NSString(utf8String: "bad%zz").stringByRemovingPercentEncoding() == nil)")
+        print("pct3=\(String(cString: dec.stringByRemovingPercentEncoding()!.utf8String!)) bad=\(NSString(utf8String: "bad%zz").stringByRemovingPercentEncoding() == nil)")
         let sw = "hello world".addingPercentEncoding(withAllowedCharacters: host)!
         print("pct4=\(sw) \(sw.removingPercentEncoding()!) \("x".isPercentEncoded)")
 
@@ -28,7 +28,7 @@ struct App {
         b.addObject(NSString(utf8String: "b"))
         b.addObject(NSString(utf8String: "c"))
         a.unionSet(b)
-        print("set1=\(a.count()) \(String(cString: a.allObjects().componentsJoinedByString(NSString(utf8String: "")).utf8String()!).count) \(a.anyObject() != nil) \(a.contains(NSString(utf8String: "c")))")
+        print("set1=\(a.count()) \(String(cString: a.allObjects().componentsJoinedByString(NSString(utf8String: "")).utf8String!).count) \(a.anyObject() != nil) \(a.contains(NSString(utf8String: "c")))")
         a.minusSet(b)
         print("set2=\(a.count()) \(a.contains(NSString(utf8String: "a"))) \(a.contains(NSString(utf8String: "b")))")
         a.intersectSet(b)

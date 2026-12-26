@@ -26,7 +26,7 @@ struct P12Test {
         let greetSel = sel_registerName("greet")
         let m = class_getInstanceMethod(cls, greetSel)!
         let orig = method_getImplementation(m)
-        print("greet0=\(String(cString: t.greet().utf8String()!)) imp0=\(orig != nil)")
+        print("greet0=\(String(cString: t.greet().utf8String!)) imp0=\(orig != nil)")
         let old = method_setImplementation(m, orig)
         print("imp_roundtrip=\(old == orig)")
         print("responds=\(class_respondsToSelector(cls, greetSel)) cls=\(String(cString: class_getName(cls!)!))")

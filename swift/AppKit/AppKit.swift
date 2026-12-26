@@ -1764,7 +1764,7 @@ open class NSImage: NSObject {
     }
     public convenience init?(contentsOfFile path: String) {
         guard let d = NSData(contentsOfFile: path) else { return nil }
-        let n = d.length()
+        let n = d.length
         guard n >= 24, let p = d.bytes(), p[0] == 0x89, p[1] == 0x50, p[2] == 0x4E, p[3] == 0x47 else { return nil }
         // Copy into a native array (the NSData buffer may be a CF pointer).
         let bytes = Array(UnsafeBufferPointer(start: p, count: n))
@@ -2516,7 +2516,7 @@ extension NSString {
     public func size(withAttributes attrs: NSDictionary?) -> CGSize {
         var f = NSFont.systemFontOfSize(13)
         if let a = attrs, let fo = a.objectForKey(NSString(utf8String: NSAttributedStringKey.font)) as? NSFont { f = fo }
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         return CGSize(width: f.width(of: s), height: f.lineHeight)
     }
     public func draw(at point: CGPoint, withAttributes attrs: NSDictionary?) {
@@ -2527,7 +2527,7 @@ extension NSString {
             if let fo = a.objectForKey(NSString(utf8String: NSAttributedStringKey.font)) as? NSFont { f = fo }
             if let co = a.objectForKey(NSString(utf8String: NSAttributedStringKey.foregroundColor)) as? NSColor { c = co }
         }
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         ctx.drawText(s, at: point, fontSize: f.pointSize, color: c.cgColorValue)
     }
     public func draw(in rect: CGRect, withAttributes attrs: NSDictionary?) {
@@ -2538,7 +2538,7 @@ extension NSString {
             if let fo = a.objectForKey(NSString(utf8String: NSAttributedStringKey.font)) as? NSFont { f = fo }
             if let co = a.objectForKey(NSString(utf8String: NSAttributedStringKey.foregroundColor)) as? NSColor { c = co }
         }
-        let s = String(cString: utf8String()!)
+        let s = String(cString: utf8String!)
         ctx.drawText(s, in: rect, fontSize: f.pointSize, color: c.cgColorValue)
     }
 }

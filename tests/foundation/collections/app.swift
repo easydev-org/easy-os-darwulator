@@ -16,20 +16,20 @@ struct App {
         let app = NSString(utf8String: "abc").stringByAppendingString(NSString(utf8String: "def"))
         let path = NSString(utf8String: "/tmp").stringByAppendingPathComponent(NSString(utf8String: "x.txt"))
         let r = s.rangeOfString(NSString(utf8String: "Darw"))
-        print("str=\(String(cString: up.utf8String()!)) \(String(cString: lo.utf8String()!)) \(pre) \(suf) \(String(cString: sub.utf8String()!)) \(comps.count()) \(String(cString: comps.stringAt(1)!.utf8String()!)) \(String(cString: rep.utf8String()!)) \(String(cString: app.utf8String()!)) \(String(cString: path.utf8String()!)) \(r.location),\(r.length) \(s.rangeOfString(NSString(utf8String: "zzz")).location == NSNotFound) \(s.integerValue()) \(s.characterAtIndex(0))")
+        print("str=\(String(cString: up.utf8String!)) \(String(cString: lo.utf8String!)) \(pre) \(suf) \(String(cString: sub.utf8String!)) \(comps.count()) \(String(cString: comps.stringAt(1)!.utf8String!)) \(String(cString: rep.utf8String!)) \(String(cString: app.utf8String!)) \(String(cString: path.utf8String!)) \(r.location),\(r.length) \(s.rangeOfString(NSString(utf8String: "zzz")).location == NSNotFound) \(s.integerValue()) \(s.characterAtIndex(0))")
 
         // ---- NSNumber / NSDecimalNumber ----
         let n = NSNumber(double: 2.5)
         let ni = NSNumber(int64: -7)
-        print("num=\(String(cString: ni.stringValue().utf8String()!)) \(String(cString: n.stringValue().utf8String()!)) \(n.compare(NSNumber(double: 1.0))) \(n.isEqualToNumber(NSNumber(double: 2.5)))")
+        print("num=\(String(cString: ni.stringValue().utf8String!)) \(String(cString: n.stringValue().utf8String!)) \(n.compare(NSNumber(double: 1.0))) \(n.isEqualToNumber(NSNumber(double: 2.5)))")
         let d1 = NSDecimalNumber.decimalNumberWithString(NSString(utf8String: "10.5"))
         let d2 = NSDecimalNumber.decimalNumberWithString(NSString(utf8String: "2.25"))
         let add = d1.decimalNumberByAdding(d2)
         let subd = d1.decimalNumberBySubtracting(d2)
         let mul = d1.decimalNumberByMultiplying(by: d2)
         let div = d1.decimalNumberByDividing(by: d2)
-        let cmp = d1.compare(d2)
-        print("dec=\(String(cString: add.decimalString().utf8String()!)) \(String(cString: subd.decimalString().utf8String()!)) \(String(cString: mul.decimalString().utf8String()!)) \(String(cString: div.decimalString().utf8String()!)) \(d1.intValue()) \(d1.doubleValue()) \(cmp) \(String(cString: d1.decimalNumberByRoundingAccordingToBehavior(0).decimalString().utf8String()!))")
+        let cmp = (d1 as NSNumber).compare(d2)
+        print("dec=\(String(cString: add.decimalString().utf8String!)) \(String(cString: subd.decimalString().utf8String!)) \(String(cString: mul.decimalString().utf8String!)) \(String(cString: div.decimalString().utf8String!)) \(d1.intValue()) \(d1.doubleValue()) \(cmp) \(String(cString: d1.decimalNumberByRoundingAccordingToBehavior(0).decimalString().utf8String!))")
 
         // ---- NSEnumerator ----
         let arr = NSArray()
@@ -38,10 +38,10 @@ struct App {
         arr.addString(NSString(utf8String: "c"))
         var fwd = ""
         var e = arr.objectEnumerator()
-        while let o = e.nextObject() { fwd += (o as! NSString).utf8String().map { String(cString: $0) } ?? "" }
+        while let o = e.nextObject() { fwd += (o as! NSString).utf8String.map { String(cString: $0) } ?? "" }
         var rev = ""
         let re = arr.reverseObjectEnumerator()
-        while let o = re.nextObject() { rev += (o as! NSString).utf8String().map { String(cString: $0) } ?? "" }
+        while let o = re.nextObject() { rev += (o as! NSString).utf8String.map { String(cString: $0) } ?? "" }
         let dict = NSDictionary()
         dict.setNumber(NSString(utf8String: "k1"), NSNumber(int64: 1))
         var dk = 0
@@ -74,6 +74,6 @@ struct App {
         let byName = rows.sortedArrayUsingDescriptors(descKey)
         let pred = NSPredicate.predicate("k > 1", [])
         let filtered = rows.filteredArrayUsingPredicate(pred)
-        print("sort=\(nums.sortedArrayUsingDescriptors(NSArray()).count()) \(cmpSorted.count()) \(String(cString: ((byK.objectAt(0) as! NSDictionary).stringForKey(NSString(utf8String: "name"))!).utf8String()!)) \(String(cString: ((byName.objectAt(0) as! NSDictionary).stringForKey(NSString(utf8String: "name"))!).utf8String()!)) \(filtered.count())")
+        print("sort=\(nums.sortedArrayUsingDescriptors(NSArray()).count()) \(cmpSorted.count()) \(String(cString: ((byK.objectAt(0) as! NSDictionary).stringForKey(NSString(utf8String: "name"))!).utf8String!)) \(String(cString: ((byName.objectAt(0) as! NSDictionary).stringForKey(NSString(utf8String: "name"))!).utf8String!)) \(filtered.count())")
     }
 }

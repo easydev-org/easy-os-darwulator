@@ -4506,3 +4506,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.2%（15,908/16,367，apple-only 459，ours-only 2,155，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,663 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9t — 类体重构 Batch A：NSString.length/utf8String、NSData.length、NSIndexPath.length、NSAttributedString.length 属性化（Foundation 97.2%）
+
+- `Foundation.swift`：将 `NSString.length`/`NSString.utf8String`、`NSData.length`、`NSIndexPath.length`、
+  `NSAttributedString.length` 由 `@objc func` 改为 `@objc var`（ObjC selector 不变）；`NSMutableData`
+  增加 `length` 可读写覆盖（`get`/`set`），删除 extension 中的 stub。
+- 全局更新调用点：swift/ 与 tests/ 下 41 个 Swift 文件的 `.length()`/`.utf8String()` 改为属性访问；
+  `tests/foundation/collections/app.swift` 的 `NSDecimalNumber.compare` 歧义改为 `(d1 as NSNumber).compare(d2)`。
+- 重建 UI 栈（`swift/build_ui.sh`）并同步 lib/dylib/module 到 5 个测试目录；修复 `AppKit.swift` 中
+  `utf8String()` 调用。
+- 共 +5 符号（Foundation common 15,908 → 15,913，apple-only 459 → 454）。
+- Conformance：**Foundation 97.2%（15,913/16,367，apple-only 454，ours-only 2,155，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,663 符号；缺失顶层类型 0；全部门禁 PASS。

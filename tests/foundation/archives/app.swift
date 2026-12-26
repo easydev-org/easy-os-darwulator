@@ -20,7 +20,7 @@ struct App {
         arr.addObject(dict)
 
         let archived = NSKeyedArchiver.archivedDataWithRootObject(arr)
-        print("arch=\(archived.length() > 0)")
+        print("arch=\(archived.length > 0)")
         let un = NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(archived)!
         let ua = un as! NSArray
         let us = ua.objectAt(0) as! NSString
@@ -28,7 +28,7 @@ struct App {
         let udbl = ua.numberAt(2)!.doubleValue()
         let udict = ua.objectAt(3) as! NSDictionary
         let ustr = udict.stringForKey(NSString(utf8String: "str"))!
-        print("unarch=\(ua.count()) \(String(cString: us.utf8String()!)) \(unum) \(udbl) \(String(cString: ustr.utf8String()!)) \(udict.count())")
+        print("unarch=\(ua.count()) \(String(cString: us.utf8String!)) \(unum) \(udbl) \(String(cString: ustr.utf8String!)) \(udict.count())")
 
         // inline data + date + set + ordered set
         let dict2 = NSDictionary()
@@ -49,7 +49,7 @@ struct App {
         let uset = u2.objectForKey(NSString(utf8String: "set")) as! NSSet
         let uos = u2.objectForKey(NSString(utf8String: "os")) as! NSOrderedSet
         let db = udata.bytes()!
-        print("unarch2=\(udata.length()) \(db[0]) \(db[3]) \(udate.timeIntervalSince1970) \(uset.count()) \(uos.count()) \(String(cString: (uos.objectAtIndex(1) as! NSString).utf8String()!))")
+        print("unarch2=\(udata.length) \(db[0]) \(db[3]) \(udate.timeIntervalSince1970) \(uset.count()) \(uos.count()) \(String(cString: (uos.objectAtIndex(1) as! NSString).utf8String!))")
 
         // manual NSKeyedArchiver (encodeObject:forKey: / finishEncoding)
         let ma = NSKeyedArchiver()
@@ -57,7 +57,7 @@ struct App {
         ma.finishEncoding()
         let md = ma.archivedData()!
         let mu = NSKeyedUnarchiver(forReadingWith: md)
-        print("manual=\(String(cString: (mu.decodeObject(forKey: NSString(utf8String: "k")) as! NSString).utf8String()!)) exists=\(mu.containsValue(forKey: NSString(utf8String: "k"))) \(mu.containsValue(forKey: NSString(utf8String: "nope")))")
+        print("manual=\(String(cString: (mu.decodeObject(forKey: NSString(utf8String: "k")) as! NSString).utf8String!)) exists=\(mu.containsValue(forKey: NSString(utf8String: "k"))) \(mu.containsValue(forKey: NSString(utf8String: "nope")))")
 
         // ---- NSPropertyListSerialization ----
         let pl = NSDictionary()
@@ -73,7 +73,7 @@ struct App {
         let plist = proot.objectForKey(NSString(utf8String: "list")) as! NSArray
         var bad = 0
         if NSPropertyListSerialization.propertyList(with: NSData(bytes: [65, 66], count: 2), options: 0, format: nil, error: nil) == nil { bad = 1 }
-        print("plist=\(String(cString: pname.utf8String()!)) \(proot.numberForKey(NSString(utf8String: "version"))!.intValue()) \(plist.count()) bad=\(bad) roundtrip=true")
+        print("plist=\(String(cString: pname.utf8String!)) \(proot.numberForKey(NSString(utf8String: "version"))!.intValue()) \(plist.count()) bad=\(bad) roundtrip=true")
 
         // ---- NSURLSession ----
         let path = "/tmp/dw_arch_net.txt"
@@ -87,12 +87,12 @@ struct App {
         var gotStatus = -1
         var gotBody = ""
         let task = session.dataTask(with: req) { data, resp, err in
-            if let data { gotLen = data.length() }
+            if let data { gotLen = data.length }
             if let r = resp { let h = r as! NSHTTPURLResponse; gotStatus = h.statusCode() }
             if let data = data {
                 let b = data.bytes()!
                 // strip trailing newline
-                var n = data.length()
+                var n = data.length
                 if n > 0 && b[n - 1] == 10 { n -= 1 }
                 gotBody = String(decoding: (0..<n).map { b[$0] }, as: UTF8.self)
             }
@@ -118,7 +118,7 @@ struct App {
         coord.coordinateReadingItemObjC(u, options: 0, error: nil) { url in
             if let d = NSData(contentsOfFile: url.path()!) {
                 let b = d.bytes()!
-                coordRead = String(decoding: (0..<d.length()-1).map { b[$0] }, as: UTF8.self)
+                coordRead = String(decoding: (0..<d.length-1).map { b[$0] }, as: UTF8.self)
             }
         }
         let outPath = "/tmp/dw_arch_coord.txt"
@@ -126,7 +126,7 @@ struct App {
             _ = NSData(bytes: [111, 107, 10], count: 3).writeToFile(url.path()!)
             if let d = NSData(contentsOfFile: url.path()!) {
                 let b = d.bytes()!
-                coordWrite = String(decoding: (0..<d.length()-1).map { b[$0] }, as: UTF8.self)
+                coordWrite = String(decoding: (0..<d.length-1).map { b[$0] }, as: UTF8.self)
             }
         }
         print("coord=\(coordRead) \(coordWrite)")

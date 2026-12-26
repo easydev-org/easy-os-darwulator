@@ -153074,15 +153074,6 @@
     "setData(_:)"
    ]
   },
-  "c:@CM@Foundation@objc(cs)NSMutableData(im)setLength:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func setLength(_ n: Int)",
-   "title": [
-    "NSMutableData",
-    "setLength(_:)"
-   ]
-  },
   "c:@CM@Foundation@objc(cs)NSMutableDictionary(im)addEntriesFromDictionary:": {
    "access": "public",
    "kind": "swift.method",
@@ -154213,15 +154204,6 @@
     "init(stringPtr:attributes:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSAttributedString(im)length": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func length() -> Int",
-   "title": [
-    "NSAttributedString",
-    "length()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSAttributedString(im)lengthInUTF16": {
    "access": "public",
    "kind": "swift.method",
@@ -154238,6 +154220,15 @@
    "title": [
     "NSAttributedString",
     "string()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSAttributedString(py)length": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var length: Int { get }",
+   "title": [
+    "NSAttributedString",
+    "length"
    ]
   },
   "c:@M@Foundation@objc(cs)NSBackgroundActivityScheduler": {
@@ -154933,15 +154924,6 @@
     "init(contentsOfFile:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSData(im)length": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func length() -> Int",
-   "title": [
-    "NSData",
-    "length()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSData(im)writeToFile:": {
    "access": "public",
    "kind": "swift.method",
@@ -154949,6 +154931,15 @@
    "title": [
     "NSData",
     "writeToFile(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSData(py)length": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var length: Int { get }",
+   "title": [
+    "NSData",
+    "length"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDataDetector": {
@@ -156816,13 +156807,13 @@
     "init()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSIndexPath(im)length": {
+  "c:@M@Foundation@objc(cs)NSIndexPath(py)length": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func length() -> Int",
+   "kind": "swift.property",
+   "sig": "@objc var length: Int { get }",
    "title": [
     "NSIndexPath",
-    "length()"
+    "length"
    ]
   },
   "c:@M@Foundation@objc(cs)NSIndexSet": {
@@ -157722,6 +157713,15 @@
    "title": [
     "NSMutableData",
     "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableData(py)length": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var length: Int { get set }",
+   "title": [
+    "NSMutableData",
+    "length"
    ]
   },
   "c:@M@Foundation@objc(cs)NSMutableDictionary": {
@@ -160141,15 +160141,6 @@
     "stringWithUTF8String(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSString(im)UTF8String": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc(UTF8String) func utf8String() -> UnsafePointer<CChar>?",
-   "title": [
-    "NSString",
-    "utf8String()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSString(im)copy": {
    "access": "public",
    "kind": "swift.method",
@@ -160195,15 +160186,6 @@
     "isEqual(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSString(im)length": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func length() -> Int",
-   "title": [
-    "NSString",
-    "length()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSString(im)writeToFile:": {
    "access": "public",
    "kind": "swift.method",
@@ -160211,6 +160193,24 @@
    "title": [
     "NSString",
     "writeToFile(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSString(py)UTF8String": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc(UTF8String) var utf8String: UnsafePointer<CChar>? { get }",
+   "title": [
+    "NSString",
+    "utf8String"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSString(py)length": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var length: Int { get }",
+   "title": [
+    "NSString",
+    "length"
    ]
   },
   "c:@M@Foundation@objc(cs)NSTask": {
@@ -194589,15 +194589,6 @@
     "append(_:)"
    ]
   },
-  "s:10Foundation13NSMutableDataC6lengthSivp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var length: Int { get set }",
-   "title": [
-    "NSMutableData",
-    "length"
-   ]
-  },
   "s:10Foundation13NSMutableDataC8compress5usingyAA6NSDataC20CompressionAlgorithmO_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -194605,6 +194596,15 @@
    "title": [
     "NSMutableData",
     "compress(using:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC9setLengthyySiF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setLength(_ n: Int)",
+   "title": [
+    "NSMutableData",
+    "setLength(_:)"
    ]
   },
   "s:10Foundation13NSOrthographyC10allScriptsSaySSGvp": {

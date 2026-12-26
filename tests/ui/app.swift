@@ -61,7 +61,7 @@ struct UITest {
         let ops = ctx.ops.map { $0.name }
         print("cgctx=\(ops.joined(separator: ",")) w=\(ctx.width) lw=\(ctx.lineWidth)")
         let gray = CGColor(gray: 0.5, alpha: 1)
-        print("cgcolor=\(String(cString: gray.componentsString().utf8String()!)) a=\(gray.alpha)")
+        print("cgcolor=\(String(cString: gray.componentsString().utf8String!)) a=\(gray.alpha)")
 
         // ---- QuartzCore CALayer ----
         let root = CALayer()
