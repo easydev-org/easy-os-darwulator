@@ -4378,3 +4378,11 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.6%（15,815/16,367，apple-only 552，ours-only 2,154，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,570 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9i — AttributedString.Runs 多属性下标与 Run 下标（Foundation 96.7%）
+
+- `FoundationSurfaceP28.swift`：`AttributedString.Runs` 补回 2/3/4/5 属性下标
+  （`AttributesSlice2`…`AttributesSlice5`），`AttributedString.Runs.Run` 补回单属性下标（共 +4 符号）。
+- Conformance：**Foundation 96.7%（15,820/16,367，apple-only 547，ours-only 2,154，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,575 符号；缺失顶层类型 2；全部门禁 PASS。

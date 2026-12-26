@@ -18964,3 +18964,16 @@ public extension IntegerFormatStyle.Percent { var regex: Regex<Self.RegexOutput>
 public extension Process {
     class func launchedProcess(launchPath path: String, arguments: [String]) -> Process { fatalError() }
 }
+
+public extension AttributedString.Runs {
+    subscript<T, U>(t: T.Type, u: U.Type) -> AttributedString.Runs.AttributesSlice2<T, U> where T : AttributedStringKey, U : AttributedStringKey, T.Value : Sendable, U.Value : Sendable { fatalError() }
+    subscript<T, U, V>(t: T.Type, u: U.Type, v: V.Type) -> AttributedString.Runs.AttributesSlice3<T, U, V> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable { fatalError() }
+}
+
+public extension AttributedString.Runs {
+    subscript<T, U, V, W>(t: T.Type, u: U.Type, v: V.Type, w: W.Type) -> AttributedString.Runs.AttributesSlice4<T, U, V, W> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, W : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable, W.Value : Sendable { fatalError() }
+    subscript<T, U, V, W, X>(t: T.Type, u: U.Type, v: V.Type, w: W.Type, x: X.Type) -> AttributedString.Runs.AttributesSlice5<T, U, V, W, X> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, W : AttributedStringKey, X : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable, W.Value : Sendable, X.Value : Sendable { fatalError() }
+}
+public extension AttributedString.Runs.Run {
+    subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { fatalError() }
+}

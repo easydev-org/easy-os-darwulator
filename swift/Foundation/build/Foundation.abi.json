@@ -287875,6 +287875,87 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Subscript",
+                    "name": "subscript",
+                    "printedName": "subscript(_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "τ_0_0.Value?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "DependentMember",
+                            "printedName": "τ_0_0.Value"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_0.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "Subscript",
+                    "usr": "s:10Foundation16AttributedStringV4RunsV3RunVy5ValueQzSgxmcAA0bC3KeyRzs8SendableAIRQluip",
+                    "mangledName": "$s10Foundation16AttributedStringV4RunsV3RunVy5ValueQzSgxmcAA0bC3KeyRzs8SendableAIRQluip",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<K where K : Foundation.AttributedStringKey, K.Value : Swift.Sendable>",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "τ_0_0.Value?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "DependentMember",
+                                "printedName": "τ_0_0.Value"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Metatype",
+                            "printedName": "τ_0_0.Type",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "GenericTypeParam",
+                                "printedName": "τ_0_0"
+                              }
+                            ]
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation16AttributedStringV4RunsV3RunVy5ValueQzSgxmcAA0bC3KeyRzs8SendableAIRQluig",
+                        "mangledName": "$s10Foundation16AttributedStringV4RunsV3RunVy5ValueQzSgxmcAA0bC3KeyRzs8SendableAIRQluig",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                        "sugared_genericSig": "<K where K : Foundation.AttributedStringKey, K.Value : Swift.Sendable>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Struct",
@@ -291072,6 +291153,670 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Subscript",
+                "name": "subscript",
+                "printedName": "subscript(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributesSlice2",
+                    "printedName": "Foundation.AttributedString.Runs.AttributesSlice2<τ_0_0, τ_0_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ],
+                    "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice2V"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_1.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Subscript",
+                "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice2Vy__xq_Gxm_q_mtcAA0bC3KeyRzAaIR_s8Sendable5ValueRpzsAjKRp_r0_luip",
+                "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice2Vy__xq_Gxm_q_mtcAA0bC3KeyRzAaIR_s8Sendable5ValueRpzsAjKRp_r0_luip",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T, U where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributesSlice2",
+                        "printedName": "Foundation.AttributedString.Runs.AttributesSlice2<τ_0_0, τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice2V"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_0.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_1.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice2Vy__xq_Gxm_q_mtcAA0bC3KeyRzAaIR_s8Sendable5ValueRpzsAjKRp_r0_luig",
+                    "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice2Vy__xq_Gxm_q_mtcAA0bC3KeyRzAaIR_s8Sendable5ValueRpzsAjKRp_r0_luig",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<T, U where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Subscript",
+                "name": "subscript",
+                "printedName": "subscript(_:_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributesSlice3",
+                    "printedName": "Foundation.AttributedString.Runs.AttributesSlice3<τ_0_0, τ_0_1, τ_0_2>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      }
+                    ],
+                    "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice3V"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_1.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_2.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Subscript",
+                "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice3Vy__xq_q0_Gxm_q_mq0_mtcAA0bC3KeyRzAaIR_AaIR0_s8Sendable5ValueRpzsAjKRp_sAjKRp0_r1_luip",
+                "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice3Vy__xq_q0_Gxm_q_mq0_mtcAA0bC3KeyRzAaIR_AaIR0_s8Sendable5ValueRpzsAjKRp_sAjKRp0_r1_luip",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1, τ_0_2 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T, U, V where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, V : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable, V.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributesSlice3",
+                        "printedName": "Foundation.AttributedString.Runs.AttributesSlice3<τ_0_0, τ_0_1, τ_0_2>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice3V"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_0.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_1.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_2.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice3Vy__xq_q0_Gxm_q_mq0_mtcAA0bC3KeyRzAaIR_AaIR0_s8Sendable5ValueRpzsAjKRp_sAjKRp0_r1_luig",
+                    "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice3Vy__xq_q0_Gxm_q_mq0_mtcAA0bC3KeyRzAaIR_AaIR0_s8Sendable5ValueRpzsAjKRp_sAjKRp0_r1_luig",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0, τ_0_1, τ_0_2 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<T, U, V where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, V : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable, V.Value : Swift.Sendable>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Subscript",
+                "name": "subscript",
+                "printedName": "subscript(_:_:_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributesSlice4",
+                    "printedName": "Foundation.AttributedString.Runs.AttributesSlice4<τ_0_0, τ_0_1, τ_0_2, τ_0_3>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_3"
+                      }
+                    ],
+                    "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice4V"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_1.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_2.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_3.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_3"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Subscript",
+                "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice4Vy__xq_q0_q1_Gxm_q_mq0_mq1_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_r2_luip",
+                "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice4Vy__xq_q0_q1_Gxm_q_mq0_mq1_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_r2_luip",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_3 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable, τ_0_3.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T, U, V, W where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, V : Foundation.AttributedStringKey, W : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable, V.Value : Swift.Sendable, W.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributesSlice4",
+                        "printedName": "Foundation.AttributedString.Runs.AttributesSlice4<τ_0_0, τ_0_1, τ_0_2, τ_0_3>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_3"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice4V"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_0.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_1.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_2.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_3.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_3"
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice4Vy__xq_q0_q1_Gxm_q_mq0_mq1_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_r2_luig",
+                    "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice4Vy__xq_q0_q1_Gxm_q_mq0_mq1_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_r2_luig",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_3 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable, τ_0_3.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<T, U, V, W where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, V : Foundation.AttributedStringKey, W : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable, V.Value : Swift.Sendable, W.Value : Swift.Sendable>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Subscript",
+                "name": "subscript",
+                "printedName": "subscript(_:_:_:_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributesSlice5",
+                    "printedName": "Foundation.AttributedString.Runs.AttributesSlice5<τ_0_0, τ_0_1, τ_0_2, τ_0_3, τ_0_4>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_3"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_4"
+                      }
+                    ],
+                    "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice5V"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_1.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_2.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_3.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_3"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_4.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_4"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Subscript",
+                "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice5Vy__xq_q0_q1_q2_Gxm_q_mq0_mq1_mq2_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_AaIR2_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_sAjKRp2_r3_luip",
+                "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice5Vy__xq_q0_q1_q2_Gxm_q_mq0_mq1_mq2_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_AaIR2_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_sAjKRp2_r3_luip",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3, τ_0_4 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_3 : Foundation.AttributedStringKey, τ_0_4 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable, τ_0_3.Value : Swift.Sendable, τ_0_4.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T, U, V, W, X where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, V : Foundation.AttributedStringKey, W : Foundation.AttributedStringKey, X : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable, V.Value : Swift.Sendable, W.Value : Swift.Sendable, X.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributesSlice5",
+                        "printedName": "Foundation.AttributedString.Runs.AttributesSlice5<τ_0_0, τ_0_1, τ_0_2, τ_0_3, τ_0_4>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_3"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_4"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV4RunsV16AttributesSlice5V"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_0.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_1.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_2.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_3.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_3"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "τ_0_4.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_4"
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice5Vy__xq_q0_q1_q2_Gxm_q_mq0_mq1_mq2_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_AaIR2_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_sAjKRp2_r3_luig",
+                    "mangledName": "$s10Foundation16AttributedStringV4RunsVyAE16AttributesSlice5Vy__xq_q0_q1_q2_Gxm_q_mq0_mq1_mq2_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_AaIR2_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_sAjKRp2_r3_luig",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3, τ_0_4 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_3 : Foundation.AttributedStringKey, τ_0_4 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable, τ_0_3.Value : Swift.Sendable, τ_0_4.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<T, U, V, W, X where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, V : Foundation.AttributedStringKey, W : Foundation.AttributedStringKey, X : Foundation.AttributedStringKey, T.Value : Swift.Sendable, U.Value : Swift.Sendable, V.Value : Swift.Sendable, W.Value : Swift.Sendable, X.Value : Swift.Sendable>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               },
               {
                 "kind": "Subscript",

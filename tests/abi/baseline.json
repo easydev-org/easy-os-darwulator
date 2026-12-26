@@ -217893,6 +217893,17 @@
     "range"
    ]
   },
+  "s:10Foundation16AttributedStringV4RunsV3RunVy5ValueQzSgxmcAA0bC3KeyRzs8SendableAIRQluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get }",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "Run",
+    "subscript(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV4RunsV3mapySayxGxAE3RunVq_YKXEq_YKs5ErrorR_r0_lF": {
    "access": "public",
    "kind": "swift.method",
@@ -218585,6 +218596,46 @@
     "AttributedString",
     "Runs",
     "lastIndex(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice2Vy__xq_Gxm_q_mtcAA0bC3KeyRzAaIR_s8Sendable5ValueRpzsAjKRp_r0_luip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T, U>(t: T.Type, u: U.Type) -> AttributedString.Runs.AttributesSlice2<T, U> where T : AttributedStringKey, U : AttributedStringKey, T.Value : Sendable, U.Value : Sendable { get }",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "subscript(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice3Vy__xq_q0_Gxm_q_mq0_mtcAA0bC3KeyRzAaIR_AaIR0_s8Sendable5ValueRpzsAjKRp_sAjKRp0_r1_luip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T, U, V>(t: T.Type, u: U.Type, v: V.Type) -> AttributedString.Runs.AttributesSlice3<T, U, V> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable { get }",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "subscript(_:_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice4Vy__xq_q0_q1_Gxm_q_mq0_mq1_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_r2_luip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T, U, V, W>(t: T.Type, u: U.Type, v: V.Type, w: W.Type) -> AttributedString.Runs.AttributesSlice4<T, U, V, W> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, W : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable, W.Value : Sendable { get }",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "subscript(_:_:_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4RunsVyAE16AttributesSlice5Vy__xq_q0_q1_q2_Gxm_q_mq0_mq1_mq2_mtcAA0bC3KeyRzAaIR_AaIR0_AaIR1_AaIR2_s8Sendable5ValueRpzsAjKRp_sAjKRp0_sAjKRp1_sAjKRp2_r3_luip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T, U, V, W, X>(t: T.Type, u: U.Type, v: V.Type, w: W.Type, x: X.Type) -> AttributedString.Runs.AttributesSlice5<T, U, V, W, X> where T : AttributedStringKey, U : AttributedStringKey, V : AttributedStringKey, W : AttributedStringKey, X : AttributedStringKey, T.Value : Sendable, U.Value : Sendable, V.Value : Sendable, W.Value : Sendable, X.Value : Sendable { get }",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "subscript(_:_:_:_:_:)"
    ]
   },
   "s:10Foundation16AttributedStringV4RunsVyAE3RunVAC5IndexVcip": {
