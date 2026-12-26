@@ -180,6 +180,7 @@ public protocol AttributedStringProtocol: AttributedStringAttributeMutation, Cus
     func index(beforeRun i: AttributedString.Index) -> AttributedString.Index
     func index(beforeUnicodeScalar i: AttributedString.Index) -> AttributedString.Index
     func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString
+    func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol
     func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString
     var runs: AttributedString.Runs { get }
     func settingAttributes(_ attributes: AttributeContainer) -> AttributedString
@@ -204,6 +205,7 @@ public extension AttributedStringProtocol {
     public func index(beforeRun i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public func index(beforeUnicodeScalar i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString { fatalError() }
+    public func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol { fatalError() }
     public func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString { fatalError() }
     public var runs: AttributedString.Runs { get { fatalError() } }
     public func settingAttributes(_ attributes: AttributeContainer) -> AttributedString { fatalError() }
@@ -7027,6 +7029,7 @@ public extension AttributedString {
     public mutating func insert(_ s: AttributedStringProtocol, at index: AttributedString.Index) { fatalError() }
     public mutating func mergeAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) { fatalError() }
     public func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString { fatalError() }
+    public func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol { fatalError() }
     public mutating func removeSubrange(_ range: RangeExpression<AttributedString.Index>) { fatalError() }
     public mutating func replaceAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) { fatalError() }
     public mutating func replaceSubrange(_ range: RangeExpression<AttributedString.Index>, with s: AttributedStringProtocol) { fatalError() }
@@ -7716,6 +7719,7 @@ public extension AttributedSubstring {
     public func index(beforeUnicodeScalar i: AttributedString.Index) -> AttributedString.Index { fatalError() }
     public mutating func mergeAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) { fatalError() }
     public func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy) -> AttributedString { fatalError() }
+    public func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol { fatalError() }
     public mutating func replaceAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) { fatalError() }
     public func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString { fatalError() }
     public var runs: AttributedString.Runs { get { fatalError() } }
@@ -12247,6 +12251,7 @@ public extension NSMutableString {
     public func deleteCharacters(in range: NSRange) { fatalError() }
     public func insert(_ aString: String, at loc: Int) { fatalError() }
     public func replaceCharacters(in range: NSRange, with aString: String) { fatalError() }
+    public func replaceOccurrences(of target: String, with replacement: String, options: NSString.CompareOptions, range searchRange: NSRange) -> Int { fatalError() }
 }
 
 public extension NSMutableURLRequest {
@@ -12787,6 +12792,9 @@ public extension NSString {
     public var capitalized: String { get { fatalError() } }
     public func capitalized(with locale: Locale?) -> String { fatalError() }
     public func character(at index: Int) -> unichar { fatalError() }
+    public func commonPrefix(with str: String, options mask: NSString.CompareOptions) -> String { fatalError() }
+    public func compare(_ string: String, options mask: NSString.CompareOptions, range rangeOfReceiverToCompare: NSRange) -> ComparisonResult { fatalError() }
+    public func compare(_ string: String, options mask: NSString.CompareOptions, range rangeOfReceiverToCompare: NSRange, locale: Any?) -> ComparisonResult { fatalError() }
     public func completePath(into outputName: AutoreleasingUnsafeMutablePointer<NSString?>?, caseSensitive flag: Bool, matchesInto outputArray: AutoreleasingUnsafeMutablePointer<NSArray?>?, filterTypes: [String]?) -> Int { fatalError() }
     public func components(separatedBy separator: CharacterSet) -> [String] { fatalError() }
     public var customPlaygroundQuickLook: PlaygroundQuickLook { get { fatalError() } }
@@ -12803,6 +12811,7 @@ public extension NSString {
     public var expandingTildeInPath: String { get { fatalError() } }
     public var fastestEncoding: UInt { get { fatalError() } }
     public var fileSystemRepresentation: UnsafePointer<CChar> { get { fatalError() } }
+    public func folding(options: NSString.CompareOptions, locale: Locale?) -> String { fatalError() }
     public func getCString(_ buffer: UnsafeMutablePointer<CChar>, maxLength maxBufferCount: Int, encoding: UInt) -> Bool { fatalError() }
     public func getCharacters(_ buffer: UnsafeMutablePointer<unichar>) { fatalError() }
     public func getCharacters(_ buffer: UnsafeMutablePointer<unichar>, range: NSRange) { fatalError() }
@@ -12855,11 +12864,17 @@ public extension NSString {
     public func propertyList() -> Any { fatalError() }
     public func propertyListFromStringsFileFormat() -> [AnyHashable : Any]? { fatalError() }
     public func range(of searchString: String) -> NSRange { fatalError() }
+    public func range(of searchString: String, options mask: NSString.CompareOptions) -> NSRange { fatalError() }
+    public func range(of searchString: String, options mask: NSString.CompareOptions, range rangeOfReceiverToSearch: NSRange) -> NSRange { fatalError() }
+    public func range(of searchString: String, options mask: NSString.CompareOptions, range rangeOfReceiverToSearch: NSRange, locale: Locale?) -> NSRange { fatalError() }
     public func rangeOfCharacter(from searchSet: CharacterSet) -> NSRange { fatalError() }
+    public func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions) -> NSRange { fatalError() }
+    public func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions, range rangeOfReceiverToSearch: NSRange) -> NSRange { fatalError() }
     public func rangeOfComposedCharacterSequence(at index: Int) -> NSRange { fatalError() }
     public func rangeOfComposedCharacterSequences(for range: NSRange) -> NSRange { fatalError() }
     public var removingPercentEncoding: String? { get { fatalError() } }
     public func replacingCharacters(in range: NSRange, with replacement: String) -> String { fatalError() }
+    public func replacingOccurrences(of target: String, with replacement: String, options: NSString.CompareOptions, range searchRange: NSRange) -> String { fatalError() }
     public func replacingPercentEscapes(using enc: UInt) -> String? { fatalError() }
     public var resolvingSymlinksInPath: String { get { fatalError() } }
     public var smallestEncoding: UInt { get { fatalError() } }
@@ -12873,6 +12888,18 @@ public extension NSString {
     public func variantFittingPresentationWidth(_ width: Int) -> String { fatalError() }
     public func write(to url: URL, atomically useAuxiliaryFile: Bool, encoding enc: UInt) throws { fatalError() }
     public func write(toFile path: String, atomically useAuxiliaryFile: Bool, encoding enc: UInt) throws { fatalError() }
+}
+
+public extension NSString.CompareOptions {
+    public static var anchored: NSString.CompareOptions { fatalError() }
+    public static var backwards: NSString.CompareOptions { fatalError() }
+    public static var caseInsensitive: NSString.CompareOptions { fatalError() }
+    public static var diacriticInsensitive: NSString.CompareOptions { fatalError() }
+    public static var forcedOrdering: NSString.CompareOptions { fatalError() }
+    public static var literal: NSString.CompareOptions { fatalError() }
+    public static var numeric: NSString.CompareOptions { fatalError() }
+    public static var regularExpression: NSString.CompareOptions { fatalError() }
+    public static var widthInsensitive: NSString.CompareOptions { fatalError() }
 }
 
 public extension NSString.EncodingConversionOptions {

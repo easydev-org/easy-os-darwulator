@@ -4068,3 +4068,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 91.2%（14,926/16,367，apple-only 1,441，ours-only 2,008，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
   ABI 基线 44,470 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8j — 修正嵌套类型引用误判（NSString.CompareOptions 成员，Foundation 91.3%）
+
+- `gen_foundation2.py`：`_refs_missing` 不再把 `X.CompareOptions` / `Duration.TimeFormatStyle` /
+  `Duration.UnitsFormatStyle` 等已存在的嵌套类型引用当成缺失类型（`String.CompareOptions` 归一为
+  `NSString.CompareOptions`）；`NSString.CompareOptions` 的 `anchored`/`backwards`/`caseInsensitive`/
+  `diacriticInsensitive`/`forcedOrdering`/`literal`/`numeric`/`regularExpression`/`widthInsensitive`
+  9 个选项成员恢复生成；跳过引用 `Duration.*FormatStyle` 的 6 个成员。
+- Conformance：**Foundation 91.3%（14,949/16,367，apple-only 1,418，ours-only 2,008，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
+  ABI 基线 44,494 符号；缺失顶层类型 3；全部门禁 PASS。

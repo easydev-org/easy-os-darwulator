@@ -204244,6 +204244,15 @@
     "replaceCharacters(in:with:)"
    ]
   },
+  "s:10Foundation15NSMutableStringC18replaceOccurrences2of4with7options5rangeSiSS_SSAA8NSStringC14CompareOptionsVAA7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replaceOccurrences(of target: String, with replacement: String, options: NSString.CompareOptions, range searchRange: NSRange) -> Int",
+   "title": [
+    "NSMutableString",
+    "replaceOccurrences(of:with:options:range:)"
+   ]
+  },
   "s:10Foundation15NSMutableStringC27deleteCharactersInRangeObjCyyAA7NSRangeVF": {
    "access": "public",
    "kind": "swift.method",
@@ -214741,6 +214750,15 @@
    "title": [
     "AttributedString",
     "index(_:offsetByUnicodeScalars:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV5range2of7options6localeSnyAC5IndexVGSgx_AA8NSStringC14CompareOptionsVAA6LocaleVSgtSyRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol",
+   "title": [
+    "AttributedString",
+    "range(of:options:locale:)"
    ]
   },
   "s:10Foundation16AttributedStringV6appendyyAA0bC8Protocol_pF": {
@@ -227273,6 +227291,15 @@
    "title": [
     "AttributedSubstring",
     "index(_:offsetByUnicodeScalars:)"
+   ]
+  },
+  "s:10Foundation19AttributedSubstringV5range2of7options6localeSnyAA0B6StringV5IndexVGSgx_AA8NSStringC14CompareOptionsVAA6LocaleVSgtSyRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol",
+   "title": [
+    "AttributedSubstring",
+    "range(of:options:locale:)"
    ]
   },
   "s:10Foundation19AttributedSubstringV8endIndexAA0B6StringV0E0Vvp": {
@@ -243071,6 +243098,15 @@
     "index(_:offsetByUnicodeScalars:)"
    ]
   },
+  "s:10Foundation24AttributedStringProtocolP5range2of7options6localeSnyAA0bC0V5IndexVGSgqd___AA8NSStringC14CompareOptionsVAA6LocaleVSgtSyRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol",
+   "title": [
+    "AttributedStringProtocol",
+    "range(of:options:locale:)"
+   ]
+  },
   "s:10Foundation24AttributedStringProtocolP8endIndexAA0bC0V0F0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -243258,6 +243294,15 @@
    "title": [
     "AttributedStringProtocol",
     "index(_:offsetByUnicodeScalars:)"
+   ]
+  },
+  "s:10Foundation24AttributedStringProtocolPAAE5range2of7options6localeSnyAA0bC0V5IndexVGSgqd___AA8NSStringC14CompareOptionsVAA6LocaleVSgtSyRd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range<T>(of stringToFind: T, options: NSString.CompareOptions, locale: Locale?) -> Range<AttributedString.Index>? where T : StringProtocol",
+   "title": [
+    "AttributedStringProtocol",
+    "range(of:options:locale:)"
    ]
   },
   "s:10Foundation24AttributedStringProtocolPAAE8endIndexAA0bC0V0F0Vvp": {
@@ -286519,6 +286564,15 @@
     "capitalized"
    ]
   },
+  "s:10Foundation8NSStringC12commonPrefix4with7optionsS2S_AC14CompareOptionsVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func commonPrefix(with str: String, options mask: NSString.CompareOptions) -> String",
+   "title": [
+    "NSString",
+    "commonPrefix(with:options:)"
+   ]
+  },
   "s:10Foundation8NSStringC12completePath4into13caseSensitive11matchesInto11filterTypesSiSAyACSgGSg_SbSAyAA7NSArrayCSgGSgSaySSGSgtF": {
    "access": "public",
    "kind": "swift.method",
@@ -286665,6 +286719,26 @@
     "intersection(_:)"
    ]
   },
+  "s:10Foundation8NSStringC14CompareOptionsV14forcedOrderingAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var forcedOrdering: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "forcedOrdering"
+   ]
+  },
+  "s:10Foundation8NSStringC14CompareOptionsV15caseInsensitiveAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var caseInsensitive: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "caseInsensitive"
+   ]
+  },
   "s:10Foundation8NSStringC14CompareOptionsV16formIntersectionyyAEF": {
    "access": "public",
    "kind": "swift.method",
@@ -286675,6 +286749,26 @@
     "formIntersection(_:)"
    ]
   },
+  "s:10Foundation8NSStringC14CompareOptionsV16widthInsensitiveAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var widthInsensitive: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "widthInsensitive"
+   ]
+  },
+  "s:10Foundation8NSStringC14CompareOptionsV17regularExpressionAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var regularExpression: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "regularExpression"
+   ]
+  },
   "s:10Foundation8NSStringC14CompareOptionsV19symmetricDifferenceyA2EF": {
    "access": "public",
    "kind": "swift.method",
@@ -286683,6 +286777,16 @@
     "NSString",
     "CompareOptions",
     "symmetricDifference(_:)"
+   ]
+  },
+  "s:10Foundation8NSStringC14CompareOptionsV20diacriticInsensitiveAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var diacriticInsensitive: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "diacriticInsensitive"
    ]
   },
   "s:10Foundation8NSStringC14CompareOptionsV23formSymmetricDifferenceyyAEF": {
@@ -286745,6 +286849,36 @@
     "isEmpty"
    ]
   },
+  "s:10Foundation8NSStringC14CompareOptionsV7literalAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var literal: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "literal"
+   ]
+  },
+  "s:10Foundation8NSStringC14CompareOptionsV7numericAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var numeric: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "numeric"
+   ]
+  },
+  "s:10Foundation8NSStringC14CompareOptionsV8anchoredAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var anchored: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "anchored"
+   ]
+  },
   "s:10Foundation8NSStringC14CompareOptionsV8containsySbAEF": {
    "access": "public",
    "kind": "swift.method",
@@ -286773,6 +286907,16 @@
     "NSString",
     "CompareOptions",
     "rawValue"
+   ]
+  },
+  "s:10Foundation8NSStringC14CompareOptionsV9backwardsAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var backwards: NSString.CompareOptions { get }",
+   "title": [
+    "NSString",
+    "CompareOptions",
+    "backwards"
    ]
   },
   "s:10Foundation8NSStringC14CompareOptionsV9formUnionyyAEF": {
@@ -286930,6 +287074,24 @@
    "title": [
     "NSString",
     "init(charactersNoCopy:length:freeWhenDone:)"
+   ]
+  },
+  "s:10Foundation8NSStringC16rangeOfCharacter4from7options0C0AA7NSRangeVAA0E3SetV_AC14CompareOptionsVAItF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions, range rangeOfReceiverToSearch: NSRange) -> NSRange",
+   "title": [
+    "NSString",
+    "rangeOfCharacter(from:options:range:)"
+   ]
+  },
+  "s:10Foundation8NSStringC16rangeOfCharacter4from7optionsAA7NSRangeVAA0E3SetV_AC14CompareOptionsVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions) -> NSRange",
+   "title": [
+    "NSString",
+    "rangeOfCharacter(from:options:)"
    ]
   },
   "s:10Foundation8NSStringC16rangeOfCharacter4fromAA7NSRangeVAA0E3SetV_tF": {
@@ -287362,6 +287524,15 @@
    "title": [
     "NSString",
     "rangeOfStringOptions(_:options:)"
+   ]
+  },
+  "s:10Foundation8NSStringC20replacingOccurrences2of4with7options5rangeS2S_SSAC14CompareOptionsVAA7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replacingOccurrences(of target: String, with replacement: String, options: NSString.CompareOptions, range searchRange: NSRange) -> String",
+   "title": [
+    "NSString",
+    "replacingOccurrences(of:with:options:range:)"
    ]
   },
   "s:10Foundation8NSStringC21addingPercentEncoding21withAllowedCharactersSSSgAA12CharacterSetV_tF": {
@@ -287878,6 +288049,33 @@
     "init(bytes:length:encoding:)"
    ]
   },
+  "s:10Foundation8NSStringC5range2of7optionsAA7NSRangeVSS_AC14CompareOptionsVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range(of searchString: String, options mask: NSString.CompareOptions) -> NSRange",
+   "title": [
+    "NSString",
+    "range(of:options:)"
+   ]
+  },
+  "s:10Foundation8NSStringC5range2of7optionsAD6localeAA7NSRangeVSS_AC14CompareOptionsVAiA6LocaleVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range(of searchString: String, options mask: NSString.CompareOptions, range rangeOfReceiverToSearch: NSRange, locale: Locale?) -> NSRange",
+   "title": [
+    "NSString",
+    "range(of:options:range:locale:)"
+   ]
+  },
+  "s:10Foundation8NSStringC5range2of7optionsAdA7NSRangeVSS_AC14CompareOptionsVAHtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range(of searchString: String, options mask: NSString.CompareOptions, range rangeOfReceiverToSearch: NSRange) -> NSRange",
+   "title": [
+    "NSString",
+    "range(of:options:range:)"
+   ]
+  },
   "s:10Foundation8NSStringC5range2ofAA7NSRangeVSS_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -287975,6 +288173,33 @@
    "title": [
     "NSString",
     "init(cString:encoding:)"
+   ]
+  },
+  "s:10Foundation8NSStringC7compare_7options5range6localeAA16ComparisonResultOSS_AC14CompareOptionsVAA7NSRangeVypSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compare(_ string: String, options mask: NSString.CompareOptions, range rangeOfReceiverToCompare: NSRange, locale: Any?) -> ComparisonResult",
+   "title": [
+    "NSString",
+    "compare(_:options:range:locale:)"
+   ]
+  },
+  "s:10Foundation8NSStringC7compare_7options5rangeAA16ComparisonResultOSS_AC14CompareOptionsVAA7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compare(_ string: String, options mask: NSString.CompareOptions, range rangeOfReceiverToCompare: NSRange) -> ComparisonResult",
+   "title": [
+    "NSString",
+    "compare(_:options:range:)"
+   ]
+  },
+  "s:10Foundation8NSStringC7folding7options6localeSSAC14CompareOptionsV_AA6LocaleVSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func folding(options: NSString.CompareOptions, locale: Locale?) -> String",
+   "title": [
+    "NSString",
+    "folding(options:locale:)"
    ]
   },
   "s:10Foundation8NSStringC7isEqual2toSbSS_tF": {
