@@ -19126,3 +19126,12 @@ public extension PredicateExpressions.RangeExpressionContains {
     typealias Output = Bool
     func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
 }
+
+public extension PredicateExpressions.DictionaryKeySubscript {
+    func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
+}
+
+public extension ParseStrategy {
+    static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale? = nil) -> Date.ParseStrategy { fatalError() }
+    static var name: PersonNameComponents.ParseStrategy { fatalError() }
+}

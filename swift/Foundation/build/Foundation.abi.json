@@ -244861,6 +244861,98 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "fixed",
+            "printedName": "fixed(format:timeZone:locale:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ParseStrategy",
+                "printedName": "Foundation.Date.ParseStrategy",
+                "usr": "s:10Foundation4DateV13ParseStrategyV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FormatString",
+                "printedName": "Foundation.Date.FormatString",
+                "usr": "s:10Foundation4DateV12FormatStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TimeZone",
+                "printedName": "Foundation.TimeZone",
+                "usr": "s:10Foundation8TimeZoneV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Locale?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13ParseStrategyPAAE5fixed6format8timeZone6localeAA4DateVABVAI12FormatStringV_AA04TimeG0VAA6LocaleVSgtFZ",
+            "mangledName": "$s10Foundation13ParseStrategyPAAE5fixed6format8timeZone6localeAA4DateVABVAI12FormatStringV_AA04TimeG0VAA6LocaleVSgtFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ParseStrategy>",
+            "sugared_genericSig": "<Self where Self : Foundation.ParseStrategy>",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "name",
+            "printedName": "name",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ParseStrategy",
+                "printedName": "Foundation.PersonNameComponents.ParseStrategy",
+                "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13ParseStrategyPAAE4nameAA20PersonNameComponentsVABVvpZ",
+            "mangledName": "$s10Foundation13ParseStrategyPAAE4nameAA20PersonNameComponentsVABVvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.PersonNameComponents.ParseStrategy",
+                    "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13ParseStrategyPAAE4nameAA20PersonNameComponentsVABVvgZ",
+                "mangledName": "$s10Foundation13ParseStrategyPAAE4nameAA20PersonNameComponentsVABVvgZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.ParseStrategy>",
+                "sugared_genericSig": "<Self where Self : Foundation.ParseStrategy>",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Protocol",
@@ -576884,6 +576976,41 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "evaluate",
+                "printedName": "evaluate(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_0_2?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PredicateBindings",
+                    "printedName": "Foundation.PredicateBindings",
+                    "usr": "s:10Foundation17PredicateBindingsV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV8evaluateyq0_SgAA0B8BindingsVKF",
+                "mangledName": "$s10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV8evaluateyq0_SgAA0B8BindingsVKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1, τ_0_2 where τ_0_0 : Foundation.PredicateExpression, τ_0_1 : Foundation.PredicateExpression, τ_0_0.Output == [τ_0_1.Output : τ_0_2], τ_0_1.Output : Swift.Hashable>",
+                "sugared_genericSig": "<Wrapped, Key, Value where Wrapped : Foundation.PredicateExpression, Key : Foundation.PredicateExpression, Wrapped.Output == [Key.Output : Value], Key.Output : Swift.Hashable>",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",

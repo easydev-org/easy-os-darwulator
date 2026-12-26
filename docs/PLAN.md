@@ -4468,3 +4468,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.1%（15,893/16,367，apple-only 474，ours-only 2,155，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,649 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9q — ParseStrategy.fixed/name + DictionaryKeySubscript.evaluate（Foundation 97.1%）
+
+- `FoundationSurfaceP28.swift`：`ParseStrategy` 补回 `fixed(format:timeZone:locale:)` 与 `name`；
+  `PredicateExpressions.DictionaryKeySubscript` 补回 `evaluate(_:)`（共 +3 符号）。
+- `conformance.py`：`ParseStrategy.fixed` 的 `Self` 返回类型归一化。
+- 说明：`ParseStrategy.name` 在 `conformance.py` 的符号图中此前已存在（保留）；`URLSession.init()` 与
+  编译器合成 `init()` 冲突；`PredicateExpressions.OptionalFlatMap.init(_:_:)` 与已有成员冲突。
+- Conformance：**Foundation 97.1%（15,896/16,367，apple-only 471，ours-only 2,155，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,652 符号；缺失顶层类型 0；全部门禁 PASS。

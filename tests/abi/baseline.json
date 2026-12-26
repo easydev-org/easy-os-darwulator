@@ -195238,6 +195238,24 @@
     "url"
    ]
   },
+  "s:10Foundation13ParseStrategyPAAE4nameAA20PersonNameComponentsVABVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: PersonNameComponents.ParseStrategy { get }",
+   "title": [
+    "ParseStrategy",
+    "name"
+   ]
+  },
+  "s:10Foundation13ParseStrategyPAAE5fixed6format8timeZone6localeAA4DateVABVAI12FormatStringV_AA04TimeG0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale? = nil) -> Date.ParseStrategy",
+   "title": [
+    "ParseStrategy",
+    "fixed(format:timeZone:locale:)"
+   ]
+  },
   "s:10Foundation13ParseStrategyPAAE7iso8601AA4DateV18ISO8601FormatStyleVvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -242081,6 +242099,16 @@
     "PredicateExpressions",
     "DictionaryKeySubscript",
     "wrapped"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22DictionaryKeySubscriptV8evaluateyq0_SgAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.DictionaryKeySubscript<Wrapped, Key, Value>.Output",
+   "title": [
+    "PredicateExpressions",
+    "DictionaryKeySubscript",
+    "evaluate(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV": {

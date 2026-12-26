@@ -423,6 +423,8 @@ def main():
                         x = x.replace("typealias FormatOutput = AttributedString", "typealias FormatOutput = String")
                     if root == "Decimal":
                         x = re.sub(r"\bF\b", "Format", x)
+                    if root == "ParseStrategy":
+                        x = x.replace("func fixed(format, timeZone, locale) -> Date.ParseStrategy", "func fixed(format, timeZone, locale) -> ParseStrategy")
                     if root == "LocalizedStringResource":
                         x = x.replace("var defaultValue: LocalizationValue", "var defaultValue: String.LocalizationValue")
                         x = x.replace("typealias StringInterpolation = LocalizationValue.StringInterpolation", "typealias StringInterpolation = String.LocalizationValue.StringInterpolation")
