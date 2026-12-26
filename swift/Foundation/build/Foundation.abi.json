@@ -550742,6 +550742,530 @@
           },
           {
             "kind": "Function",
+            "name": "build_Arithmetic",
+            "printedName": "build_Arithmetic(lhs:rhs:op:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Arithmetic",
+                "printedName": "Foundation.PredicateExpressions.Arithmetic<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO10ArithmeticV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ArithmeticOperator",
+                "printedName": "Foundation.PredicateExpressions.ArithmeticOperator",
+                "usr": "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO16build_Arithmetic3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO16build_Arithmetic3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_ClosedRange",
+            "printedName": "build_ClosedRange(lower:upper:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ClosedRange",
+                "printedName": "Foundation.PredicateExpressions.ClosedRange<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO11ClosedRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO17build_ClosedRange5lower5upperAC0eF0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO17build_ClosedRange5lower5upperAC0eF0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Comparison",
+            "printedName": "build_Comparison(lhs:rhs:op:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Comparison",
+                "printedName": "Foundation.PredicateExpressions.Comparison<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO10ComparisonV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ComparisonOperator",
+                "printedName": "Foundation.PredicateExpressions.ComparisonOperator",
+                "usr": "s:10Foundation20PredicateExpressionsO18ComparisonOperatorO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO16build_Comparison3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO16build_Comparison3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Conditional",
+            "printedName": "build_Conditional(_:_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Conditional",
+                "printedName": "Foundation.PredicateExpressions.Conditional<τ_0_0, τ_0_1, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO11ConditionalV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_2"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO17build_ConditionalyAC0E0Vy_xq_q0_Gx_q_q0_tr1_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO17build_ConditionalyAC0E0Vy_xq_q0_Gx_q_q0_tr1_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2>",
+            "sugared_genericSig": "<Test, If, Else>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Conjunction",
+            "printedName": "build_Conjunction(lhs:rhs:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Conjunction",
+                "printedName": "Foundation.PredicateExpressions.Conjunction<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO11ConjunctionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO17build_Conjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO17build_Conjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Disjunction",
+            "printedName": "build_Disjunction(lhs:rhs:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Disjunction",
+                "printedName": "Foundation.PredicateExpressions.Disjunction<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO11DisjunctionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO17build_Disjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO17build_Disjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Division",
+            "printedName": "build_Division(lhs:rhs:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatDivision",
+                "printedName": "Foundation.PredicateExpressions.FloatDivision<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO13FloatDivisionV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO14build_Division3lhs3rhsAC05FloatE0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO14build_Division3lhs3rhsAC05FloatE0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Equal",
+            "printedName": "build_Equal(lhs:rhs:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Equal",
+                "printedName": "Foundation.PredicateExpressions.Equal<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO5EqualV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO11build_Equal3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO11build_Equal3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_ForcedUnwrap",
+            "printedName": "build_ForcedUnwrap(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ForcedUnwrap",
+                "printedName": "Foundation.PredicateExpressions.ForcedUnwrap<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO18build_ForcedUnwrapyAC0eF0Vy_xq_Gxr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO18build_ForcedUnwrapyAC0eF0Vy_xq_Gxr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<Inner, Wrapped>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Negation",
+            "printedName": "build_Negation(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Negation",
+                "printedName": "Foundation.PredicateExpressions.Negation<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO8NegationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO14build_NegationyAC0E0Vy_xGxlFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO14build_NegationyAC0E0Vy_xGxlFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_NilCoalesce",
+            "printedName": "build_NilCoalesce(lhs:rhs:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NilCoalesce",
+                "printedName": "Foundation.PredicateExpressions.NilCoalesce<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO11NilCoalesceV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO17build_NilCoalesce3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO17build_NilCoalesce3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "build_NilLiteral",
             "printedName": "build_NilLiteral()",
             "children": [
@@ -550774,6 +551298,147 @@
           },
           {
             "kind": "Function",
+            "name": "build_NotEqual",
+            "printedName": "build_NotEqual(lhs:rhs:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NotEqual",
+                "printedName": "Foundation.PredicateExpressions.NotEqual<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO8NotEqualV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO14build_NotEqual3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO14build_NotEqual3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Range",
+            "printedName": "build_Range(lower:upper:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Range",
+                "printedName": "Foundation.PredicateExpressions.Range<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO5RangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO11build_Range5lower5upperAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO11build_Range5lower5upperAC0E0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Remainder",
+            "printedName": "build_Remainder(lhs:rhs:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntRemainder",
+                "printedName": "Foundation.PredicateExpressions.IntRemainder<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO12IntRemainderV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO15build_Remainder3lhs3rhsAC03IntE0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO15build_Remainder3lhs3rhsAC03IntE0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "build_UnaryMinus",
             "printedName": "build_UnaryMinus(_:)",
             "children": [
@@ -550797,11 +551462,504 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxAA0B10ExpressionRzs13SignedNumeric6OutputRpzlFZ",
-            "mangledName": "$s10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxAA0B10ExpressionRzs13SignedNumeric6OutputRpzlFZ",
+            "usr": "s:10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxlFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxlFZ",
             "moduleName": "Foundation",
-            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.PredicateExpression, τ_0_0.Output : Swift.SignedNumeric>",
-            "sugared_genericSig": "<T where T : Foundation.PredicateExpression, T.Output : Swift.SignedNumeric>",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_caseInsensitiveCompare",
+            "printedName": "build_caseInsensitiveCompare(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "StringCaseInsensitiveCompare",
+                "printedName": "Foundation.PredicateExpressions.StringCaseInsensitiveCompare<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO28StringCaseInsensitiveCompareV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO28build_caseInsensitiveCompareyAC010StringCasefG0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO28build_caseInsensitiveCompareyAC010StringCasefG0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<Root, Other>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_contains",
+            "printedName": "build_contains(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SequenceContains",
+                "printedName": "Foundation.PredicateExpressions.SequenceContains<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO16SequenceContainsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO14build_containsyAC16SequenceContainsVy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO14build_containsyAC16SequenceContainsVy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<LHS, RHS>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_flatMap",
+            "printedName": "build_flatMap(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OptionalFlatMap",
+                "printedName": "Foundation.PredicateExpressions.OptionalFlatMap<τ_0_0, τ_0_2, τ_0_1, τ_0_3>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_3"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.PredicateExpressions.Variable<τ_0_2>) -> τ_0_1",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Variable",
+                    "printedName": "Foundation.PredicateExpressions.Variable<τ_0_2>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO8VariableV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO13build_flatMapyAC012OptionalFlatF0Vy_xq0_q_q1_Gx_q_AC8VariableVy_q0_GXEtr2_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO13build_flatMapyAC012OptionalFlatF0Vy_xq0_q_q1_Gx_q_AC8VariableVy_q0_GXEtr2_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3>",
+            "sugared_genericSig": "<LHS, RHS, Wrapped, Result>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_localizedCompare",
+            "printedName": "build_localizedCompare(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "StringLocalizedCompare",
+                "printedName": "Foundation.PredicateExpressions.StringLocalizedCompare<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO22StringLocalizedCompareV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO22build_localizedCompareyAC015StringLocalizedF0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO22build_localizedCompareyAC015StringLocalizedF0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<Root, Other>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_localizedStandardContains",
+            "printedName": "build_localizedStandardContains(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "StringLocalizedStandardContains",
+                "printedName": "Foundation.PredicateExpressions.StringLocalizedStandardContains<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO31build_localizedStandardContainsyAC015StringLocalizedfG0Vy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO31build_localizedStandardContainsyAC015StringLocalizedfG0Vy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<Root, Other>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_max",
+            "printedName": "build_max(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SequenceMaximum",
+                "printedName": "Foundation.PredicateExpressions.SequenceMaximum<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO15SequenceMaximumV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO9build_maxyAC15SequenceMaximumVy_xGxlFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO9build_maxyAC15SequenceMaximumVy_xGxlFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Elements>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_min",
+            "printedName": "build_min(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SequenceMinimum",
+                "printedName": "Foundation.PredicateExpressions.SequenceMinimum<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO15SequenceMinimumV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO9build_minyAC15SequenceMinimumVy_xGxlFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO9build_minyAC15SequenceMinimumVy_xGxlFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Elements>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_starts",
+            "printedName": "build_starts(_:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SequenceStartsWith",
+                "printedName": "Foundation.PredicateExpressions.SequenceStartsWith<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO18SequenceStartsWithV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO12build_starts_4withAC18SequenceStartsWithVy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO12build_starts_4withAC18SequenceStartsWithVy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<Base, Prefix>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_subscript",
+            "printedName": "build_subscript(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CollectionRangeSubscript",
+                "printedName": "Foundation.PredicateExpressions.CollectionRangeSubscript<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO24CollectionRangeSubscriptV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO15build_subscriptyAC24CollectionRangeSubscriptVy_xq_Gx_q_tr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO15build_subscriptyAC24CollectionRangeSubscriptVy_xq_Gx_q_tr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1>",
+            "sugared_genericSig": "<Wrapped, Range>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_subscript",
+            "printedName": "build_subscript(_:_:default:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DictionaryKeyDefaultValueSubscript",
+                "printedName": "Foundation.PredicateExpressions.DictionaryKeyDefaultValueSubscript<τ_0_0, τ_0_1, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_2"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO15build_subscript__7defaultAC34DictionaryKeyDefaultValueSubscriptVy_xq_q0_Gx_q_q0_tr1_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO15build_subscript__7defaultAC34DictionaryKeyDefaultValueSubscriptVy_xq_q0_Gx_q_q0_tr1_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2>",
+            "sugared_genericSig": "<Wrapped, Key, Default>",
             "static": true,
             "declAttributes": [
               "AccessControl"

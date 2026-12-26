@@ -232692,6 +232692,24 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO11build_Equal3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Equal<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Equal<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Equal(lhs:rhs:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO11build_Range5lower5upperAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Range<LHS, RHS>(lower: LHS, upper: RHS) -> PredicateExpressions.Range<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Range(lower:upper:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO12ForcedUnwrapV": {
    "access": "public",
    "kind": "swift.struct",
@@ -232760,6 +232778,15 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO12build_starts_4withAC18SequenceStartsWithVy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_starts<Base, Prefix>(_ base: Base, with prefix: Prefix) -> PredicateExpressions.SequenceStartsWith<Base, Prefix>",
+   "title": [
+    "PredicateExpressions",
+    "build_starts(_:with:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO13FloatDivisionV": {
    "access": "public",
    "kind": "swift.struct",
@@ -232797,6 +232824,51 @@
     "PredicateExpressions",
     "FloatDivision",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13build_flatMapyAC012OptionalFlatF0Vy_xq0_q_q1_Gx_q_AC8VariableVy_q0_GXEtr2_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_flatMap<LHS, RHS, Wrapped, Result>(_ wrapped: LHS, _ builder: (PredicateExpressions.Variable<Wrapped>) -> RHS) -> PredicateExpressions.OptionalFlatMap<LHS, Wrapped, RHS, Result>",
+   "title": [
+    "PredicateExpressions",
+    "build_flatMap(_:_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO14build_Division3lhs3rhsAC05FloatE0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Division<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.FloatDivision<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Division(lhs:rhs:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO14build_NegationyAC0E0Vy_xGxlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Negation<T>(_ wrapped: T) -> PredicateExpressions.Negation<T>",
+   "title": [
+    "PredicateExpressions",
+    "build_Negation(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO14build_NotEqual3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_NotEqual<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.NotEqual<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_NotEqual(lhs:rhs:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO14build_containsyAC16SequenceContainsVy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_contains<LHS, RHS>(_ lhs: LHS, _ rhs: RHS) -> PredicateExpressions.SequenceContains<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_contains(_:_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO15ConditionalCastV": {
@@ -232935,6 +233007,33 @@
     "elements"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO15build_Remainder3lhs3rhsAC03IntE0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Remainder<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.IntRemainder<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Remainder(lhs:rhs:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15build_subscript__7defaultAC34DictionaryKeyDefaultValueSubscriptVy_xq_q0_Gx_q_q0_tr1_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_subscript<Wrapped, Key, Default>(_ wrapped: Wrapped, _ key: Key, default: Default) -> PredicateExpressions.DictionaryKeyDefaultValueSubscript<Wrapped, Key, Default>",
+   "title": [
+    "PredicateExpressions",
+    "build_subscript(_:_:default:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15build_subscriptyAC24CollectionRangeSubscriptVy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_subscript<Wrapped, Range>(_ wrapped: Wrapped, _ range: Range) -> PredicateExpressions.CollectionRangeSubscript<Wrapped, Range>",
+   "title": [
+    "PredicateExpressions",
+    "build_subscript(_:_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO16SequenceContainsV": {
    "access": "public",
    "kind": "swift.struct",
@@ -232974,6 +233073,24 @@
     "sequence"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO16build_Arithmetic3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Arithmetic<LHS, RHS>(lhs: LHS, rhs: RHS, op: PredicateExpressions.ArithmeticOperator) -> PredicateExpressions.Arithmetic<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Arithmetic(lhs:rhs:op:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO16build_Comparison3lhs3rhs2opAC0E0Vy_xq_Gx_q_AC0E8OperatorOtr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Comparison<LHS, RHS>(lhs: LHS, rhs: RHS, op: PredicateExpressions.ComparisonOperator) -> PredicateExpressions.Comparison<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Comparison(lhs:rhs:op:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO16build_NilLiteralAC0eF0Vy_xGylFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -232983,13 +233100,58 @@
     "build_NilLiteral()"
    ]
   },
-  "s:10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxAA0B10ExpressionRzs13SignedNumeric6OutputRpzlFZ": {
+  "s:10Foundation20PredicateExpressionsO16build_UnaryMinusyAC0eF0Vy_xGxlFZ": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "static func build_UnaryMinus<T>(_ inner: T) -> PredicateExpressions.UnaryMinus<T> where T : PredicateExpression, T.Output : SignedNumeric",
+   "sig": "static func build_UnaryMinus<T>(_ inner: T) -> PredicateExpressions.UnaryMinus<T>",
    "title": [
     "PredicateExpressions",
     "build_UnaryMinus(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO17build_ClosedRange5lower5upperAC0eF0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_ClosedRange<LHS, RHS>(lower: LHS, upper: RHS) -> PredicateExpressions.ClosedRange<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_ClosedRange(lower:upper:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO17build_ConditionalyAC0E0Vy_xq_q0_Gx_q_q0_tr1_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Conditional<Test, If, Else>(_ test: Test, _ trueBranch: If, _ falseBranch: Else) -> PredicateExpressions.Conditional<Test, If, Else>",
+   "title": [
+    "PredicateExpressions",
+    "build_Conditional(_:_:_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO17build_Conjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Conjunction<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Conjunction<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Conjunction(lhs:rhs:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO17build_Disjunction3lhs3rhsAC0E0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Disjunction<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.Disjunction<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_Disjunction(lhs:rhs:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO17build_NilCoalesce3lhs3rhsAC0eF0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_NilCoalesce<LHS, RHS>(lhs: LHS, rhs: RHS) -> PredicateExpressions.NilCoalesce<LHS, RHS>",
+   "title": [
+    "PredicateExpressions",
+    "build_NilCoalesce(lhs:rhs:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18ArithmeticOperatorO": {
@@ -233207,6 +233369,15 @@
     "prefix"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18build_ForcedUnwrapyAC0eF0Vy_xq_Gxr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_ForcedUnwrap<Inner, Wrapped>(_ inner: Inner) -> PredicateExpressions.ForcedUnwrap<Inner, Wrapped>",
+   "title": [
+    "PredicateExpressions",
+    "build_ForcedUnwrap(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO19StringContainsRegexV": {
    "access": "public",
    "kind": "swift.struct",
@@ -233351,6 +233522,15 @@
     "PredicateExpressions",
     "StringLocalizedCompare",
     "other"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO22build_localizedCompareyAC015StringLocalizedF0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_localizedCompare<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringLocalizedCompare<Root, Other>",
+   "title": [
+    "PredicateExpressions",
+    "build_localizedCompare(_:_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO23RangeExpressionContainsV": {
@@ -233509,6 +233689,15 @@
     "other"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO28build_caseInsensitiveCompareyAC010StringCasefG0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_caseInsensitiveCompare<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringCaseInsensitiveCompare<Root, Other>",
+   "title": [
+    "PredicateExpressions",
+    "build_caseInsensitiveCompare(_:_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO31StringLocalizedStandardContainsV": {
    "access": "public",
    "kind": "swift.struct",
@@ -233546,6 +233735,15 @@
     "PredicateExpressions",
     "StringLocalizedStandardContains",
     "other"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO31build_localizedStandardContainsyAC015StringLocalizedfG0Vy_xq_Gx_q_tr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_localizedStandardContains<Root, Other>(_ root: Root, _ other: Other) -> PredicateExpressions.StringLocalizedStandardContains<Root, Other>",
+   "title": [
+    "PredicateExpressions",
+    "build_localizedStandardContains(_:_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO34DictionaryKeyDefaultValueSubscriptV": {
@@ -233989,6 +234187,24 @@
     "PredicateExpressions",
     "TypeCheck",
     "input"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9build_maxyAC15SequenceMaximumVy_xGxlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_max<Elements>(_ elements: Elements) -> PredicateExpressions.SequenceMaximum<Elements>",
+   "title": [
+    "PredicateExpressions",
+    "build_max(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9build_minyAC15SequenceMinimumVy_xGxlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_min<Elements>(_ elements: Elements) -> PredicateExpressions.SequenceMinimum<Elements>",
+   "title": [
+    "PredicateExpressions",
+    "build_min(_:)"
    ]
   },
   "s:10Foundation20ReferenceConvertibleP": {

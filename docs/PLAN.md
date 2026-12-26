@@ -3943,3 +3943,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 89.5%（14,641/16,367，apple-only 1,726，ours-only 2,003，drifts 107，
   `baseline-drifts=1729 new=0 fixed=1364`）**；TOTAL coverage 91.2%；host 82/82；
   ABI 基线 44,156 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8 — PredicateExpressions.build_* 工厂方法（Foundation 89.6%）
+
+- `FoundationSurfaceP28.swift` 新增 `PredicateExpressions` 的 26 个 `build_*` 静态工厂方法
+  （`build_Arithmetic`/`build_Comparison`/`build_Equal`/`build_NotEqual`/`build_Conditional`/
+  `build_Conjunction`/`build_Disjunction`/`build_ClosedRange`/`build_Range`/`build_Negation`/
+  `build_UnaryMinus`/`build_Remainder`/`build_Division`/`build_NilCoalesce`/`build_ForcedUnwrap`/
+  `build_KeyPath`/`build_contains`/`build_starts`/`build_max`/`build_min`/`build_subscript`/
+  `build_allSatisfy`/`build_filter`/`build_flatMap`/`build_caseInsensitiveCompare`/
+  `build_localizedCompare`/`build_localizedStandardContains`），生成时剥离其泛型 `where` 约束；
+  跳过 `build_Arg`（`some RegexComponent`）、`build_evaluate`（`each`/`repeat` 参数包）及
+  `build_contains(_:where:)`（闭包参数带 `where` 标签）。
+- Conformance：**Foundation 89.6%（14,665/16,367，apple-only 1,702，ours-only 2,003，drifts 107，
+  `baseline-drifts=1729 new=0 fixed=1364`）**；TOTAL coverage 91.2%；host 82/82；
+  ABI 基线 44,180 符号；缺失顶层类型 3；全部门禁 PASS。
