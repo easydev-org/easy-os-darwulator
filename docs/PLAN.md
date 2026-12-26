@@ -4409,3 +4409,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.8%（15,843/16,367，apple-only 524，ours-only 2,154，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,598 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9l — PropertyListDecoder/Encoder configuration + URLComponents.url(relativeTo:) + URLError.Code ~= + Precision.integerAndFractionLength + NSURLQueryItem/NSTextCheckingResult 属性（Foundation 96.9%）
+
+- `FoundationSurfaceP28.swift`：`PropertyListDecoder` 补回 `decode(_:from:configuration:)`、
+  `PropertyListEncoder` 补回 `encode(_:configuration:)`；`URLComponents` 补回 `url(relativeTo:)`；
+  `URLError.Code` 补回 `~=`；`NumberFormatStyleConfiguration.Precision` 补回
+  `integerAndFractionLength(integerLimits:fractionLimits:)`；`NSURLQueryItem` 补回 `name`/`value`；
+  `NSTextCheckingResult` 补回 `range(withName:)`/`replacementString`（共 +8 符号）。
+- 说明：`NSUUID.uuidString`/`NSUserActivity.persistentIdentifier` 与现有 `@objc func` 冲突，未生成。
+- Conformance：**Foundation 96.9%（15,852/16,367，apple-only 515，ours-only 2,154，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,607 符号；缺失顶层类型 2；全部门禁 PASS。

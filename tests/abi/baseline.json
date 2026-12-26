@@ -195436,6 +195436,15 @@
     "percentEncodedQueryItems"
    ]
   },
+  "s:10Foundation13URLComponentsV3url10relativeToAA3URLVSgAH_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func url(relativeTo base: URL?) -> URL?",
+   "title": [
+    "URLComponents",
+    "url(relativeTo:)"
+   ]
+  },
   "s:10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0V_Sbtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -234908,6 +234917,15 @@
     "Input"
    ]
   },
+  "s:10Foundation19PropertyListDecoderC6decode_4from13configurationxxm_AA4DataVq_mtKAA26DecodableWithConfigurationRzAA08DecodingK9ProvidingR_0lK0Qy_AKRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func decode<T, C>(_ type: T.Type, from data: Data, configuration: C.Type) throws -> T where T : DecodableWithConfiguration, C : DecodingConfigurationProviding, T.DecodingConfiguration == C.DecodingConfiguration",
+   "title": [
+    "PropertyListDecoder",
+    "decode(_:from:configuration:)"
+   ]
+  },
   "s:10Foundation19PropertyListDecoderC6decode_4from6formatxxm_AA4DataVAA0bC13SerializationC0bC6FormatOztKSeRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -234997,6 +235015,15 @@
    "title": [
     "PropertyListEncoder",
     "Output"
+   ]
+  },
+  "s:10Foundation19PropertyListEncoderC6encode_13configurationAA4DataVx_q_mtKAA26EncodableWithConfigurationRzAA08EncodingJ9ProvidingR_0kJ0Qy_AJRtzr0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode<T, C>(_ value: T, configuration: C.Type) throws -> Data where T : EncodableWithConfiguration, C : EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration",
+   "title": [
+    "PropertyListEncoder",
+    "encode(_:configuration:)"
    ]
   },
   "s:10Foundation19PropertyListEncoderC6encodeyAA4DataVxKSERzlF": {
@@ -238023,6 +238050,15 @@
     "regularExpression"
    ]
   },
+  "s:10Foundation20NSTextCheckingResultC17replacementStringSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var replacementString: String? { get }",
+   "title": [
+    "NSTextCheckingResult",
+    "replacementString"
+   ]
+  },
   "s:10Foundation20NSTextCheckingResultC18alternativeStringsSaySSGSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -238075,6 +238111,15 @@
    "title": [
     "NSTextCheckingResult",
     "init(range:captured:)"
+   ]
+  },
+  "s:10Foundation20NSTextCheckingResultC5range8withNameAA7NSRangeVSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func range(withName name: String) -> NSRange",
+   "title": [
+    "NSTextCheckingResult",
+    "range(withName:)"
    ]
   },
   "s:10Foundation20NSTextCheckingResultC5rangeAA7NSRangeVvp": {
@@ -260874,6 +260919,16 @@
     "NumberFormatStyleConfiguration",
     "Precision",
     "integerAndFractionLength(integer:fraction:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV24integerAndFractionLength0G6Limits08fractionK0AEx_q_tSXRzSXR_Si5BoundRtzSiAIRt_r0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func integerAndFractionLength<R1, R2>(integerLimits: R1, fractionLimits: R2) -> NumberFormatStyleConfiguration.Precision where R1 : RangeExpression, R2 : RangeExpression, R1.Bound == Int, R2.Bound == Int",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Precision",
+    "integerAndFractionLength(integerLimits:fractionLimits:)"
    ]
   },
   "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV2eeoiySbAE_AEtFZ": {
@@ -300607,6 +300662,16 @@
     "redirectToNonExistentLocation"
    ]
   },
+  "s:10Foundation8URLErrorV4CodeV2teoiySbAE_s5Error_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: URLError.Code, error: any Error) -> Bool",
+   "title": [
+    "URLError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:10Foundation8URLErrorV4CodeV31downloadDecodingFailedMidStreamAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -324710,6 +324775,24 @@
    "title": [
     "objc_object",
     "init()"
+   ]
+  },
+  "s:So14NSURLQueryItemC10FoundationE4nameSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var name: String { get }",
+   "title": [
+    "NSURLQueryItem",
+    "name"
+   ]
+  },
+  "s:So14NSURLQueryItemC10FoundationE5valueSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: String? { get }",
+   "title": [
+    "NSURLQueryItem",
+    "value"
    ]
   },
   "s:So15NSURLComponentsC10FoundationE10queryItemsSayAC12URLQueryItemVGSgvp": {

@@ -117479,6 +117479,47 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "url",
+            "printedName": "url(relativeTo:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13URLComponentsV3url10relativeToAA3URLVSgAH_tF",
+            "mangledName": "$s10Foundation13URLComponentsV3url10relativeToAA3URLVSgAH_tF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -199254,6 +199295,86 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "range",
+            "printedName": "range(withName:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20NSTextCheckingResultC5range8withNameAA7NSRangeVSS_tF",
+            "mangledName": "$s10Foundation20NSTextCheckingResultC5range8withNameAA7NSRangeVSS_tF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "replacementString",
+            "printedName": "replacementString",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation20NSTextCheckingResultC17replacementStringSSSgvp",
+            "mangledName": "$s10Foundation20NSTextCheckingResultC17replacementStringSSSgvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation20NSTextCheckingResultC17replacementStringSSSgvg",
+                "mangledName": "$s10Foundation20NSTextCheckingResultC17replacementStringSSSgvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Class",
@@ -220866,6 +220987,48 @@
             ],
             "throwing": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(_:configuration:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_1.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19PropertyListEncoderC6encode_13configurationAA4DataVx_q_mtKAA26EncodableWithConfigurationRzAA08EncodingJ9ProvidingR_0kJ0Qy_AJRtzr0_lF",
+            "mangledName": "$s10Foundation19PropertyListEncoderC6encode_13configurationAA4DataVx_q_mtKAA26EncodableWithConfigurationRzAA08EncodingJ9ProvidingR_0kJ0Qy_AJRtzr0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, C where T : Foundation.EncodableWithConfiguration, C : Foundation.EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration>",
+            "declAttributes": [
+              "Final"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -221142,6 +221305,60 @@
             "declAttributes": [
               "Final",
               "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "decode",
+            "printedName": "decode(_:from:configuration:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_1.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19PropertyListDecoderC6decode_4from13configurationxxm_AA4DataVq_mtKAA26DecodableWithConfigurationRzAA08DecodingK9ProvidingR_0lK0Qy_AKRtzr0_lF",
+            "mangledName": "$s10Foundation19PropertyListDecoderC6decode_4from13configurationxxm_AA4DataVq_mtKAA26DecodableWithConfigurationRzAA08DecodingK9ProvidingR_0lK0Qy_AKRtzr0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration>",
+            "sugared_genericSig": "<T, C where T : Foundation.DecodableWithConfiguration, C : Foundation.DecodingConfigurationProviding, T.DecodingConfiguration == C.DecodingConfiguration>",
+            "declAttributes": [
+              "Final"
             ],
             "isFromExtension": true,
             "throwing": true,
@@ -247151,6 +247368,38 @@
                 "declAttributes": [
                   "AccessControl"
                 ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "integerAndFractionLength",
+                "printedName": "integerAndFractionLength(integerLimits:fractionLimits:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Precision",
+                    "printedName": "Foundation.NumberFormatStyleConfiguration.Precision",
+                    "usr": "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV24integerAndFractionLength0G6Limits08fractionK0AEx_q_tSXRzSXR_Si5BoundRtzSiAIRt_r0_lFZ",
+                "mangledName": "$s10Foundation30NumberFormatStyleConfigurationO9PrecisionV24integerAndFractionLength0G6Limits08fractionK0AEx_q_tSXRzSXR_Si5BoundRtzSiAIRt_r0_lFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.RangeExpression, τ_0_1 : Swift.RangeExpression, τ_0_0.Bound == Swift.Int, τ_0_1.Bound == Swift.Int>",
+                "sugared_genericSig": "<R1, R2 where R1 : Swift.RangeExpression, R2 : Swift.RangeExpression, R1.Bound == Swift.Int, R2.Bound == Swift.Int>",
+                "static": true,
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
@@ -616626,6 +616875,38 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "~=",
+                "printedName": "~=(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Code",
+                    "printedName": "Foundation.URLError.Code",
+                    "usr": "s:10Foundation8URLErrorV4CodeV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Error",
+                    "printedName": "any Swift.Error",
+                    "usr": "s:s5ErrorP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation8URLErrorV4CodeV2teoiySbAE_s5Error_ptFZ",
+                "mangledName": "$s10Foundation8URLErrorV4CodeV2teoiySbAE_s5Error_ptFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -734095,6 +734376,138 @@
         "moduleName": "Foundation",
         "isOpen": true,
         "objc_name": "NSURLComponents",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "Foundation.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NSURLQueryItem",
+        "printedName": "NSURLQueryItem",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "name",
+            "printedName": "name",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So14NSURLQueryItemC10FoundationE4nameSSvp",
+            "mangledName": "$sSo14NSURLQueryItemC10FoundationE4nameSSvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So14NSURLQueryItemC10FoundationE4nameSSvg",
+                "mangledName": "$sSo14NSURLQueryItemC10FoundationE4nameSSvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "value",
+            "printedName": "value",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So14NSURLQueryItemC10FoundationE5valueSSSgvp",
+            "mangledName": "$sSo14NSURLQueryItemC10FoundationE5valueSSSgvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So14NSURLQueryItemC10FoundationE5valueSSSgvg",
+                "mangledName": "$sSo14NSURLQueryItemC10FoundationE5valueSSSgvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)NSURLQueryItem",
+        "moduleName": "Foundation",
+        "isOpen": true,
+        "objc_name": "NSURLQueryItem",
         "declAttributes": [
           "ObjC",
           "Dynamic"

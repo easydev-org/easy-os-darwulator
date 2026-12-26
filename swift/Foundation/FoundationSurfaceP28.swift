@@ -19024,3 +19024,28 @@ public extension PredicateExpressions {
 public extension PredicateExpressions {
     static func build_contains<LHS, RHS>(_ lhs: LHS, where builder: (PredicateExpressions.Variable<LHS.Output.Element>) -> RHS) -> PredicateExpressions.SequenceContainsWhere<LHS, RHS> where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Sequence, RHS.Output == Bool { fatalError() }
 }
+
+public extension PropertyListDecoder {
+    func decode<T, C>(_ type: T.Type, from data: Data, configuration: C.Type) throws -> T where T : DecodableWithConfiguration, C : DecodingConfigurationProviding, T.DecodingConfiguration == C.DecodingConfiguration { fatalError() }
+}
+public extension PropertyListEncoder {
+    func encode<T, C>(_ value: T, configuration: C.Type) throws -> Data where T : EncodableWithConfiguration, C : EncodingConfigurationProviding, T.EncodingConfiguration == C.EncodingConfiguration { fatalError() }
+}
+public extension URLComponents {
+    func url(relativeTo base: URL?) -> URL? { fatalError() }
+}
+public extension URLError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { fatalError() }
+}
+public extension NumberFormatStyleConfiguration.Precision {
+    static func integerAndFractionLength<R1, R2>(integerLimits: R1, fractionLimits: R2) -> NumberFormatStyleConfiguration.Precision where R1 : RangeExpression, R2 : RangeExpression, R1.Bound == Int, R2.Bound == Int { fatalError() }
+}
+
+public extension NSURLQueryItem {
+    var name: String { fatalError() }
+    var value: String? { fatalError() }
+}
+public extension NSTextCheckingResult {
+    func range(withName name: String) -> NSRange { fatalError() }
+    var replacementString: String? { fatalError() }
+}
