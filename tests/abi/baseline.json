@@ -233936,6 +233936,95 @@
     "hashValue"
    ]
   },
+  "s:10Foundation20CodableConfigurationV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "@propertyWrapper struct CodableConfiguration<T, ConfigurationProvider> where T : DecodableWithConfiguration, T : EncodableWithConfiguration, ConfigurationProvider : DecodingConfigurationProviding, ConfigurationProvider : EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration",
+   "title": [
+    "CodableConfiguration"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV12wrappedValue4fromACyxq_Gx_s7KeyPathCyAA15AttributeScopesOq_mGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrappedValue: T, from keyPath: KeyPath<AttributeScopes, ConfigurationProvider.Type>)",
+   "title": [
+    "CodableConfiguration",
+    "init(wrappedValue:from:)"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV12wrappedValueACyxq_Gx_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(wrappedValue: T)",
+   "title": [
+    "CodableConfiguration",
+    "init(wrappedValue:)"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV12wrappedValuexvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var wrappedValue: T",
+   "title": [
+    "CodableConfiguration",
+    "wrappedValue"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV2eeoiySbACyxq_G_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: CodableConfiguration<T, ConfigurationProvider>, b: CodableConfiguration<T, ConfigurationProvider>) -> Bool",
+   "title": [
+    "CodableConfiguration",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV2neoiySbACyxq_G_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CodableConfiguration<T, ConfigurationProvider>, rhs: CodableConfiguration<T, ConfigurationProvider>) -> Bool",
+   "title": [
+    "CodableConfiguration",
+    "!=(_:_:)"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV4fromACyxq_Gs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "CodableConfiguration",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CodableConfiguration",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "CodableConfiguration",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation20CodableConfigurationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CodableConfiguration",
+    "hashValue"
+   ]
+  },
   "s:10Foundation20ComparableComparatorV": {
    "access": "public",
    "kind": "swift.struct",

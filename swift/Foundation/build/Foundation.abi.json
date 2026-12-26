@@ -702231,6 +702231,496 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "CodableConfiguration",
+        "printedName": "CodableConfiguration",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "wrappedValue",
+            "printedName": "wrappedValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation20CodableConfigurationV12wrappedValuexvp",
+            "mangledName": "$s10Foundation20CodableConfigurationV12wrappedValuexvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation20CodableConfigurationV12wrappedValuexvg",
+                "mangledName": "$s10Foundation20CodableConfigurationV12wrappedValuexvg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+                "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation20CodableConfigurationV12wrappedValuexvs",
+                "mangledName": "$s10Foundation20CodableConfigurationV12wrappedValuexvs",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+                "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation20CodableConfigurationV12wrappedValuexvM",
+                "mangledName": "$s10Foundation20CodableConfigurationV12wrappedValuexvM",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+                "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(wrappedValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CodableConfiguration",
+                "printedName": "Foundation.CodableConfiguration<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20CodableConfigurationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation20CodableConfigurationV12wrappedValueACyxq_Gx_tcfc",
+            "mangledName": "$s10Foundation20CodableConfigurationV12wrappedValueACyxq_Gx_tcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(wrappedValue:from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CodableConfiguration",
+                "printedName": "Foundation.CodableConfiguration<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20CodableConfigurationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeScopes, τ_0_1.Type>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeScopes",
+                    "printedName": "Foundation.AttributeScopes",
+                    "usr": "s:10Foundation15AttributeScopesO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_1.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation20CodableConfigurationV12wrappedValue4fromACyxq_Gx_s7KeyPathCyAA15AttributeScopesOq_mGtcfc",
+            "mangledName": "$s10Foundation20CodableConfigurationV12wrappedValue4fromACyxq_Gx_s7KeyPathCyAA15AttributeScopesOq_mGtcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CodableConfiguration",
+                "printedName": "Foundation.CodableConfiguration<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20CodableConfigurationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CodableConfiguration",
+                "printedName": "Foundation.CodableConfiguration<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20CodableConfigurationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20CodableConfigurationV2eeoiySbACyxq_G_AEtFZ",
+            "mangledName": "$s10Foundation20CodableConfigurationV2eeoiySbACyxq_G_AEtFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "!=",
+            "printedName": "!=(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CodableConfiguration",
+                "printedName": "Foundation.CodableConfiguration<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20CodableConfigurationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CodableConfiguration",
+                "printedName": "Foundation.CodableConfiguration<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20CodableConfigurationV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20CodableConfigurationV2neoiySbACyxq_G_AEtFZ",
+            "mangledName": "$s10Foundation20CodableConfigurationV2neoiySbACyxq_G_AEtFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20CodableConfigurationV4hash4intoys6HasherVz_tF",
+            "mangledName": "$s10Foundation20CodableConfigurationV4hash4intoys6HasherVz_tF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation20CodableConfigurationV9hashValueSivp",
+            "mangledName": "$s10Foundation20CodableConfigurationV9hashValueSivp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation20CodableConfigurationV9hashValueSivg",
+                "mangledName": "$s10Foundation20CodableConfigurationV9hashValueSivg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+                "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20CodableConfigurationV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Foundation20CodableConfigurationV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CodableConfiguration",
+                "printedName": "Foundation.CodableConfiguration<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation20CodableConfigurationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation20CodableConfigurationV4fromACyxq_Gs7Decoder_p_tKcfc",
+            "mangledName": "$s10Foundation20CodableConfigurationV4fromACyxq_Gs7Decoder_p_tKcfc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+            "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:10Foundation20CodableConfigurationV",
+        "mangledName": "$s10Foundation20CodableConfigurationV",
+        "moduleName": "Foundation",
+        "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DecodableWithConfiguration, τ_0_0 : Foundation.EncodableWithConfiguration, τ_0_1 : Foundation.DecodingConfigurationProviding, τ_0_1 : Foundation.EncodingConfigurationProviding, τ_0_0.DecodingConfiguration == τ_0_1.DecodingConfiguration, τ_0_0.EncodingConfiguration == τ_0_1.EncodingConfiguration>",
+        "sugared_genericSig": "<T, ConfigurationProvider where T : Foundation.DecodableWithConfiguration, T : Foundation.EncodableWithConfiguration, ConfigurationProvider : Foundation.DecodingConfigurationProviding, ConfigurationProvider : Foundation.EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration>",
+        "declAttributes": [
+          "AccessControl",
+          "PropertyWrapper",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "LocalizationValue",
         "printedName": "LocalizationValue",
         "children": [
@@ -730451,14 +730941,14 @@
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 1131906,
+      "offset": 1133073,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/root\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1132880,
+      "offset": 1134047,
       "length": 4,
       "value": "true"
     },

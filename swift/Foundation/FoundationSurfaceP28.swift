@@ -18423,6 +18423,19 @@ public var NS_UnknownByteOrder: Int { fatalError() }
 public var kCFStringEncodingASCII: CFStringEncoding { fatalError() }
 public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
+// CodableConfiguration property wrapper.
+@propertyWrapper
+public struct CodableConfiguration<T, ConfigurationProvider> where T : DecodableWithConfiguration, T : EncodableWithConfiguration, ConfigurationProvider : DecodingConfigurationProviding, ConfigurationProvider : EncodingConfigurationProviding, T.DecodingConfiguration == ConfigurationProvider.DecodingConfiguration, T.EncodingConfiguration == ConfigurationProvider.EncodingConfiguration {
+    public var wrappedValue: T
+    public init(wrappedValue: T) { self.wrappedValue = wrappedValue }
+    public init(wrappedValue: T, from keyPath: KeyPath<AttributeScopes, ConfigurationProvider.Type>) { self.wrappedValue = wrappedValue }
+    public static func == (a: CodableConfiguration<T, ConfigurationProvider>, b: CodableConfiguration<T, ConfigurationProvider>) -> Bool { fatalError() }
+    public static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public func hash(into hasher: inout Hasher) { fatalError() }
+    public var hashValue: Int { fatalError() }
+    public func encode(to encoder: any Encoder) throws { fatalError() }
+    public init(from decoder: any Decoder) throws { fatalError() }
+}
 // StringStyle FormatStyle conformance.
 extension StringStyle: FormatStyle {}
 // Extra Foundation type shims (C/Apple types referenced by the recorded surface).

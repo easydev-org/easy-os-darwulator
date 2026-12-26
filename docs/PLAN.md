@@ -4216,3 +4216,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 95.0%（15,549/16,367，apple-only 818，ours-only 2,048，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）** —— 达到 ≥95% 目标；TOTAL coverage 91.9%；host 82/82；
   ABI 基线 45,144 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8v — CodableConfiguration propertyWrapper 顶层类型（Foundation 95.1%，缺失顶层类型 3→2）
+
+- `FoundationSurfaceP28.swift`：新增 `@propertyWrapper public struct CodableConfiguration<T, ConfigurationProvider>`
+  （`wrappedValue`、`init(wrappedValue:)`、`init(wrappedValue:from:)`、`Equatable`/`Hashable`/`Codable` 成员），
+  带完整泛型 `where` 约束（`T : DecodableWithConfiguration, T : EncodableWithConfiguration,
+  ConfigurationProvider : DecodingConfigurationProviding/EncodingConfigurationProviding` 及关联类型相等约束）。
+- 说明：`DataProtocol` 单独加入时可编译，但与 `MutableDataProtocol`/现有 Collection 一致性合并时 Swift 6.3.3
+  编译器仍触发 segfault（signal 11），已回退；`DataProtocol`/`MutableDataProtocol` 仍为工具链阻塞。
+- Conformance：**Foundation 95.1%（15,559/16,367，apple-only 808，ours-only 2,048，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.9%；host 82/82；
+  ABI 基线 45,154 符号；缺失顶层类型 2（`DataProtocol`/`MutableDataProtocol`）；全部门禁 PASS。
