@@ -458,6 +458,7 @@ def main():
                         x = re.sub(r"(DefaultIndices|DiscontiguousSlice|EnumeratedSequence|LazySequence|IndexingIterator|ReversedCollection)<AttributedString\.(?:Runs|CharacterView|UnicodeScalarView)(?:\.[A-Za-z0-9_]+)*(?:<[^<>]*>)?>", r"\1<AttributedString>", x)
                         x = re.sub(r"\[AttributedString\.(?:CharacterView|UnicodeScalarView)\.SubSequence\]", "[AttributedString.SubSequence]", x)
                         x = re.sub(r"RangeSet<AttributedString\.(?:CharacterView|UnicodeScalarView)\.Index>", "RangeSet<AttributedString.Index>", x)
+                        x = x.replace("AttributedString.CharacterView?", "AttributedString?").replace("AttributedString.UnicodeScalarView?", "AttributedString?")
                     _COL_ROOT = root
                     if _COL_ROOT in ("NSArray", "NSDictionary", "NSSet", "NSOrderedSet", "NSIndexSet", "NSData", "NSEnumerator", "Data"):
                         x = x.replace("@nonobjc ", "")

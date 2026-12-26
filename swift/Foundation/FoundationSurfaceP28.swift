@@ -18977,3 +18977,29 @@ public extension AttributedString.Runs {
 public extension AttributedString.Runs.Run {
     subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { fatalError() }
 }
+
+public extension AttributeContainer {
+    subscript<T>(_: T.Type) -> T.Value? where T : AttributedStringKey, T.Value : Sendable { get { fatalError() } set { } }
+}
+public extension AttributeContainer.Builder {
+    func callAsFunction(_ value: T.Value) -> AttributeContainer where T.Value : Sendable { fatalError() }
+}
+public extension AttributedString.CharacterView {
+    func applying(_ difference: CollectionDifference<Self.Element>) -> Self? { fatalError() }
+}
+public extension AttributedString.UnicodeScalarView {
+    func applying(_ difference: CollectionDifference<Self.Element>) -> Self? { fatalError() }
+}
+public extension AttributedString.SingleAttributeTransformer {
+    mutating func replace<U>(with keyPath: KeyPath<AttributeDynamicLookup, U>, value: U.Value) where U : AttributedStringKey { fatalError() }
+    var value: T.Value? { get { fatalError() } set { } }
+}
+
+public extension AttributedString {
+    init<S>(_ elements: S, attributes: AttributeContainer) where S : Sequence, S.Element == Character { fatalError() }
+    func transformingAttributes<K>(_ k: KeyPath<AttributeDynamicLookup, K>, _ c: (inout AttributedString.SingleAttributeTransformer<K>) -> Void) -> AttributedString where K : AttributedStringKey { fatalError() }
+    func transformingAttributes<K1, K2>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey { fatalError() }
+    func transformingAttributes<K1, K2, K3>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ k3: KeyPath<AttributeDynamicLookup, K3>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>, inout AttributedString.SingleAttributeTransformer<K3>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey, K3 : AttributedStringKey { fatalError() }
+    func transformingAttributes<K1, K2, K3, K4>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ k3: KeyPath<AttributeDynamicLookup, K3>, _ k4: KeyPath<AttributeDynamicLookup, K4>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>, inout AttributedString.SingleAttributeTransformer<K3>, inout AttributedString.SingleAttributeTransformer<K4>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey, K3 : AttributedStringKey, K4 : AttributedStringKey { fatalError() }
+    func transformingAttributes<K1, K2, K3, K4, K5>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ k3: KeyPath<AttributeDynamicLookup, K3>, _ k4: KeyPath<AttributeDynamicLookup, K4>, _ k5: KeyPath<AttributeDynamicLookup, K5>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>, inout AttributedString.SingleAttributeTransformer<K3>, inout AttributedString.SingleAttributeTransformer<K4>, inout AttributedString.SingleAttributeTransformer<K5>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey, K3 : AttributedStringKey, K4 : AttributedStringKey, K5 : AttributedStringKey { fatalError() }
+}

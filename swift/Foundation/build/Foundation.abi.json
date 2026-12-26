@@ -252055,6 +252055,47 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "applying",
+                "printedName": "applying(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.AttributedString.CharacterView?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CharacterView",
+                        "printedName": "Foundation.AttributedString.CharacterView",
+                        "usr": "s:10Foundation16AttributedStringV13CharacterViewV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionDifference",
+                    "printedName": "Swift.CollectionDifference<Swift.Character>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Character",
+                        "printedName": "Swift.Character",
+                        "usr": "s:SJ"
+                      }
+                    ],
+                    "usr": "s:s20CollectionDifferenceV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV8applyingyAESgs20CollectionDifferenceVySJGF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV8applyingyAESgs20CollectionDifferenceVySJGF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Var",
                 "name": "startIndex",
                 "printedName": "startIndex",
@@ -292350,6 +292391,162 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "replace",
+                "printedName": "replace(with:value:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "KeyPath",
+                    "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_1_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AttributeDynamicLookup",
+                        "printedName": "Foundation.AttributeDynamicLookup",
+                        "usr": "s:10Foundation22AttributeDynamicLookupO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_1_0"
+                      }
+                    ],
+                    "usr": "s:s7KeyPathC"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_1_0.Value"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV7replace4with5valueys7KeyPathCyAA0E13DynamicLookupOqd__G_5ValueQyd__tAA0bcJ0Rd__lF",
+                "mangledName": "$s10Foundation16AttributedStringV26SingleAttributeTransformerV7replace4with5valueys7KeyPathCyAA0E13DynamicLookupOqd__G_5ValueQyd__tAA0bcJ0Rd__lF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.AttributedStringKey, τ_1_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T, U where T : Foundation.AttributedStringKey, U : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                "declAttributes": [
+                  "Mutating"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Var",
+                "name": "value",
+                "printedName": "value",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_0_0.Value?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Value"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvp",
+                "mangledName": "$s10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "τ_0_0.Value?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "DependentMember",
+                            "printedName": "τ_0_0.Value"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvg",
+                    "mangledName": "$s10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Set",
+                    "printedName": "Set()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "τ_0_0.Value?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "DependentMember",
+                            "printedName": "τ_0_0.Value"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvs",
+                    "mangledName": "$s10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvs",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                    "isFromExtension": true,
+                    "accessorKind": "set"
+                  },
+                  {
+                    "kind": "Accessor",
+                    "name": "Modify",
+                    "printedName": "Modify()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvM",
+                    "mangledName": "$s10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvM",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                    "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                    "implicit": true,
+                    "isFromExtension": true,
+                    "accessorKind": "_modify"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -296169,6 +296366,47 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "applying",
+                "printedName": "applying(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.AttributedString.UnicodeScalarView?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnicodeScalarView",
+                        "printedName": "Foundation.AttributedString.UnicodeScalarView",
+                        "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionDifference",
+                    "printedName": "Swift.CollectionDifference<Swift.Unicode.Scalar>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Scalar",
+                        "printedName": "Swift.Unicode.Scalar",
+                        "usr": "s:s7UnicodeO6ScalarV"
+                      }
+                    ],
+                    "usr": "s:s20CollectionDifferenceV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV8applyingyAESgs20CollectionDifferenceVys0D0O0E0VGF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV8applyingyAESgs20CollectionDifferenceVys0D0O0E0VGF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Var",
                 "name": "startIndex",
                 "printedName": "startIndex",
@@ -299021,6 +299259,726 @@
                 "accessorKind": "_modify"
               }
             ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:attributes:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributeContainer",
+                "printedName": "Foundation.AttributeContainer",
+                "usr": "s:10Foundation18AttributeContainerV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation16AttributedStringV_10attributesACx_AA18AttributeContainerVtcSTRzSJ7ElementRtzlufc",
+            "mangledName": "$s10Foundation16AttributedStringV_10attributesACx_AA18AttributeContainerVtcSTRzSJ7ElementRtzlufc",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+            "sugared_genericSig": "<S where S : Swift.Sequence, S.Element == Swift.Character>",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "transformingAttributes",
+            "printedName": "transformingAttributes(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SingleAttributeTransformer",
+                    "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_yAC06SingleH11TransformerVy_xGzXEtAA0bcF0Rzs8Sendable5ValueRpzlF",
+            "mangledName": "$s10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_yAC06SingleH11TransformerVy_xGzXEtAA0bcF0Rzs8Sendable5ValueRpzlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+            "sugared_genericSig": "<K where K : Foundation.AttributedStringKey, K.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transformingAttributes",
+            "printedName": "transformingAttributes(_:_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GyAC06SingleH11TransformerVy_xGz_ALy_q_GztXEtAA0bcF0RzAaOR_s8Sendable5ValueRpzsApQRp_r0_lF",
+            "mangledName": "$s10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GyAC06SingleH11TransformerVy_xGz_ALy_q_GztXEtAA0bcF0RzAaOR_s8Sendable5ValueRpzsApQRp_r0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable>",
+            "sugared_genericSig": "<K1, K2 where K1 : Foundation.AttributedStringKey, K2 : Foundation.AttributedStringKey, K1.Value : Swift.Sendable, K2.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transformingAttributes",
+            "printedName": "transformingAttributes(_:_:_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GyAC06SingleH11TransformerVy_xGz_AMy_q_GzAMy_q0_GztXEtAA0bcF0RzAaQR_AaQR0_s8Sendable5ValueRpzsArSRp_sArSRp0_r1_lF",
+            "mangledName": "$s10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GyAC06SingleH11TransformerVy_xGz_AMy_q_GzAMy_q0_GztXEtAA0bcF0RzAaQR_AaQR0_s8Sendable5ValueRpzsArSRp_sArSRp0_r1_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable>",
+            "sugared_genericSig": "<K1, K2, K3 where K1 : Foundation.AttributedStringKey, K2 : Foundation.AttributedStringKey, K3 : Foundation.AttributedStringKey, K1.Value : Swift.Sendable, K2.Value : Swift.Sendable, K3.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transformingAttributes",
+            "printedName": "transformingAttributes(_:_:_:_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_3>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_3"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_3>) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_3>)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_3>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_3"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GAFyAHq1_GyAC06SingleH11TransformerVy_xGz_ANy_q_GzANy_q0_GzANy_q1_GztXEtAA0bcF0RzAaSR_AaSR0_AaSR1_s8Sendable5ValueRpzsAtURp_sAtURp0_sAtURp1_r2_lF",
+            "mangledName": "$s10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GAFyAHq1_GyAC06SingleH11TransformerVy_xGz_ANy_q_GzANy_q0_GzANy_q1_GztXEtAA0bcF0RzAaSR_AaSR0_AaSR1_s8Sendable5ValueRpzsAtURp_sAtURp0_sAtURp1_r2_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_3 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable, τ_0_3.Value : Swift.Sendable>",
+            "sugared_genericSig": "<K1, K2, K3, K4 where K1 : Foundation.AttributedStringKey, K2 : Foundation.AttributedStringKey, K3 : Foundation.AttributedStringKey, K4 : Foundation.AttributedStringKey, K1.Value : Swift.Sendable, K2.Value : Swift.Sendable, K3.Value : Swift.Sendable, K4.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transformingAttributes",
+            "printedName": "transformingAttributes(_:_:_:_:_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_2>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_2"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_3>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_3"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "KeyPath",
+                "printedName": "Swift.KeyPath<Foundation.AttributeDynamicLookup, τ_0_4>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeDynamicLookup",
+                    "printedName": "Foundation.AttributeDynamicLookup",
+                    "usr": "s:10Foundation22AttributeDynamicLookupO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_4"
+                  }
+                ],
+                "usr": "s:s7KeyPathC"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_3>, inout Foundation.AttributedString.SingleAttributeTransformer<τ_0_4>) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_3>, Foundation.AttributedString.SingleAttributeTransformer<τ_0_4>)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_0>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_0"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_2>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_2"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_3>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_3"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SingleAttributeTransformer",
+                        "printedName": "Foundation.AttributedString.SingleAttributeTransformer<τ_0_4>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_4"
+                          }
+                        ],
+                        "usr": "s:10Foundation16AttributedStringV26SingleAttributeTransformerV"
+                      }
+                    ]
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GAFyAHq1_GAFyAHq2_GyAC06SingleH11TransformerVy_xGz_AOy_q_GzAOy_q0_GzAOy_q1_GzAOy_q2_GztXEtAA0bcF0RzAaUR_AaUR0_AaUR1_AaUR2_s8Sendable5ValueRpzsAvWRp_sAvWRp0_sAvWRp1_sAvWRp2_r3_lF",
+            "mangledName": "$s10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GAFyAHq1_GAFyAHq2_GyAC06SingleH11TransformerVy_xGz_AOy_q_GzAOy_q0_GzAOy_q1_GzAOy_q2_GztXEtAA0bcF0RzAaUR_AaUR0_AaUR1_AaUR2_s8Sendable5ValueRpzsAvWRp_sAvWRp0_sAvWRp1_sAvWRp2_r3_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3, τ_0_4 where τ_0_0 : Foundation.AttributedStringKey, τ_0_1 : Foundation.AttributedStringKey, τ_0_2 : Foundation.AttributedStringKey, τ_0_3 : Foundation.AttributedStringKey, τ_0_4 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable, τ_0_1.Value : Swift.Sendable, τ_0_2.Value : Swift.Sendable, τ_0_3.Value : Swift.Sendable, τ_0_4.Value : Swift.Sendable>",
+            "sugared_genericSig": "<K1, K2, K3, K4, K5 where K1 : Foundation.AttributedStringKey, K2 : Foundation.AttributedStringKey, K3 : Foundation.AttributedStringKey, K4 : Foundation.AttributedStringKey, K5 : Foundation.AttributedStringKey, K1.Value : Swift.Sendable, K2.Value : Swift.Sendable, K3.Value : Swift.Sendable, K4.Value : Swift.Sendable, K5.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -378504,6 +379462,34 @@
             "kind": "TypeDecl",
             "name": "Builder",
             "printedName": "Builder",
+            "children": [
+              {
+                "kind": "Function",
+                "name": "callAsFunction",
+                "printedName": "callAsFunction(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributeContainer",
+                    "printedName": "Foundation.AttributeContainer",
+                    "usr": "s:10Foundation18AttributeContainerV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Value"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18AttributeContainerV7BuilderV14callAsFunctionyAC5ValueQzs8SendableAHRQrlF",
+                "mangledName": "$s10Foundation18AttributeContainerV7BuilderV14callAsFunctionyAC5ValueQzs8SendableAHRQrlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              }
+            ],
             "declKind": "Struct",
             "usr": "s:10Foundation18AttributeContainerV7BuilderV",
             "mangledName": "$s10Foundation18AttributeContainerV7BuilderV",
@@ -378944,6 +379930,165 @@
                 "sugared_genericSig": "<K where K : Foundation.AttributedStringKey>",
                 "isFromExtension": true,
                 "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Subscript",
+            "name": "subscript",
+            "printedName": "subscript(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_0_0.Value?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Value"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Subscript",
+            "usr": "s:10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluip",
+            "mangledName": "$s10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluip",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+            "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_0_0.Value?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Value"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluig",
+                "mangledName": "$s10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluig",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_0_0.Value?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Value"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluis",
+                "mangledName": "$s10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluis",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                "isFromExtension": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluiM",
+                "mangledName": "$s10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluiM",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                "sugared_genericSig": "<T where T : Foundation.AttributedStringKey, T.Value : Swift.Sendable>",
+                "implicit": true,
+                "isFromExtension": true,
+                "accessorKind": "_modify"
               }
             ]
           }

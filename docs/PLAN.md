@@ -4386,3 +4386,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.7%（15,820/16,367，apple-only 547，ours-only 2,154，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
   ABI 基线 45,575 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9j — AttributedString 初始化/属性变换 + AttributeContainer 下标/Builder + 视图 applying（Foundation 96.7%）
+
+- `FoundationSurfaceP28.swift`：`AttributedString` 补回 `init(_:attributes:)` 与 1/2/3/4/5 属性
+  `transformingAttributes` 重载（6 项）；`AttributeContainer` 补回下标 `subscript(_:)`、
+  `AttributeContainer.Builder.callAsFunction(_:)`；`AttributedString.CharacterView`/
+  `UnicodeScalarView` 补回 `applying(_:)`；`AttributedString.SingleAttributeTransformer` 补回
+  `replace(with:value:)`/`value`（共 +12 符号）。
+- `conformance.py`：`AttributedString.CharacterView?`/`UnicodeScalarView?` 归一为 `AttributedString?`。
+- Conformance：**Foundation 96.7%（15,832/16,367，apple-only 535，ours-only 2,154，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.2%；host 82/82；
+  ABI 基线 45,587 符号；缺失顶层类型 2；全部门禁 PASS。

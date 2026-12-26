@@ -211563,6 +211563,16 @@
     "Iterator"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV8applyingyAESgs20CollectionDifferenceVySJGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func applying(_ difference: CollectionDifference<AttributedString.CharacterView.Element>) -> AttributedString.CharacterView?",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "applying(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV8contains5whereS2bSJKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -212854,6 +212864,16 @@
     "Iterator"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV8applyingyAESgs20CollectionDifferenceVys0D0O0E0VGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func applying(_ difference: CollectionDifference<AttributedString.UnicodeScalarView.Element>) -> AttributedString.UnicodeScalarView?",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "applying(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV8contains5whereS2bs0D0O0E0VKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -213851,6 +213871,51 @@
     "startLine"
    ]
   },
+  "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GAFyAHq1_GAFyAHq2_GyAC06SingleH11TransformerVy_xGz_AOy_q_GzAOy_q0_GzAOy_q1_GzAOy_q2_GztXEtAA0bcF0RzAaUR_AaUR0_AaUR1_AaUR2_s8Sendable5ValueRpzsAvWRp_sAvWRp0_sAvWRp1_sAvWRp2_r3_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transformingAttributes<K1, K2, K3, K4, K5>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ k3: KeyPath<AttributeDynamicLookup, K3>, _ k4: KeyPath<AttributeDynamicLookup, K4>, _ k5: KeyPath<AttributeDynamicLookup, K5>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>, inout AttributedString.SingleAttributeTransformer<K3>, inout AttributedString.SingleAttributeTransformer<K4>, inout AttributedString.SingleAttributeTransformer<K5>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey, K3 : AttributedStringKey, K4 : AttributedStringKey, K5 : AttributedStringKey, K1.Value : Sendable, K2.Value : Sendable, K3.Value : Sendable, K4.Value : Sendable, K5.Value : Sendable",
+   "title": [
+    "AttributedString",
+    "transformingAttributes(_:_:_:_:_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GAFyAHq1_GyAC06SingleH11TransformerVy_xGz_ANy_q_GzANy_q0_GzANy_q1_GztXEtAA0bcF0RzAaSR_AaSR0_AaSR1_s8Sendable5ValueRpzsAtURp_sAtURp0_sAtURp1_r2_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transformingAttributes<K1, K2, K3, K4>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ k3: KeyPath<AttributeDynamicLookup, K3>, _ k4: KeyPath<AttributeDynamicLookup, K4>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>, inout AttributedString.SingleAttributeTransformer<K3>, inout AttributedString.SingleAttributeTransformer<K4>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey, K3 : AttributedStringKey, K4 : AttributedStringKey, K1.Value : Sendable, K2.Value : Sendable, K3.Value : Sendable, K4.Value : Sendable",
+   "title": [
+    "AttributedString",
+    "transformingAttributes(_:_:_:_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GAFyAHq0_GyAC06SingleH11TransformerVy_xGz_AMy_q_GzAMy_q0_GztXEtAA0bcF0RzAaQR_AaQR0_s8Sendable5ValueRpzsArSRp_sArSRp0_r1_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transformingAttributes<K1, K2, K3>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ k3: KeyPath<AttributeDynamicLookup, K3>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>, inout AttributedString.SingleAttributeTransformer<K3>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey, K3 : AttributedStringKey, K1.Value : Sendable, K2.Value : Sendable, K3.Value : Sendable",
+   "title": [
+    "AttributedString",
+    "transformingAttributes(_:_:_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_AFyAHq_GyAC06SingleH11TransformerVy_xGz_ALy_q_GztXEtAA0bcF0RzAaOR_s8Sendable5ValueRpzsApQRp_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transformingAttributes<K1, K2>(_ k: KeyPath<AttributeDynamicLookup, K1>, _ k2: KeyPath<AttributeDynamicLookup, K2>, _ c: (inout AttributedString.SingleAttributeTransformer<K1>, inout AttributedString.SingleAttributeTransformer<K2>) -> Void) -> AttributedString where K1 : AttributedStringKey, K2 : AttributedStringKey, K1.Value : Sendable, K2.Value : Sendable",
+   "title": [
+    "AttributedString",
+    "transformingAttributes(_:_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV22transformingAttributesyACs7KeyPathCyAA22AttributeDynamicLookupOxG_yAC06SingleH11TransformerVy_xGzXEtAA0bcF0Rzs8Sendable5ValueRpzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func transformingAttributes<K>(_ k: KeyPath<AttributeDynamicLookup, K>, _ c: (inout AttributedString.SingleAttributeTransformer<K>) -> Void) -> AttributedString where K : AttributedStringKey, K.Value : Sendable",
+   "title": [
+    "AttributedString",
+    "transformingAttributes(_:_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV24UnicodeScalarLiteralTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -213877,6 +213942,26 @@
     "AttributedString",
     "SingleAttributeTransformer",
     "range"
+   ]
+  },
+  "s:10Foundation16AttributedStringV26SingleAttributeTransformerV5value5ValueQzSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: T.Value? { get set }",
+   "title": [
+    "AttributedString",
+    "SingleAttributeTransformer",
+    "value"
+   ]
+  },
+  "s:10Foundation16AttributedStringV26SingleAttributeTransformerV7replace4with5valueys7KeyPathCyAA0E13DynamicLookupOqd__G_5ValueQyd__tAA0bcJ0Rd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func replace<U>(with keyPath: KeyPath<AttributeDynamicLookup, U>, value: U.Value) where U : AttributedStringKey",
+   "title": [
+    "AttributedString",
+    "SingleAttributeTransformer",
+    "replace(with:value:)"
    ]
   },
   "s:10Foundation16AttributedStringV2eeoiySbAC_ACtFZ": {
@@ -219074,6 +219159,15 @@
    "title": [
     "AttributedString",
     "init()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV_10attributesACx_AA18AttributeContainerVtcSTRzSJ7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ elements: S, attributes: AttributeContainer) where S : Sequence, S.Element == Character",
+   "title": [
+    "AttributedString",
+    "init(_:attributes:)"
    ]
   },
   "s:10Foundation16AttributedStringV_9includingAcA012NSAttributedC0C_xmtKcAA14AttributeScopeRzlufc": {
@@ -225948,6 +226042,16 @@
     "Builder"
    ]
   },
+  "s:10Foundation18AttributeContainerV7BuilderV14callAsFunctionyAC5ValueQzs8SendableAHRQrlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func callAsFunction(_ value: T.Value) -> AttributeContainer where T.Value : Sendable",
+   "title": [
+    "AttributeContainer",
+    "Builder",
+    "callAsFunction(_:)"
+   ]
+  },
   "s:10Foundation18AttributeContainerV7merging_11mergePolicyA2C_AA16AttributedStringV0b5MergeF0OtF": {
    "access": "public",
    "kind": "swift.method",
@@ -225973,6 +226077,15 @@
    "title": [
     "AttributeContainer",
     "init(_:including:)"
+   ]
+  },
+  "s:10Foundation18AttributeContainerVy5ValueQzSgxmcAA19AttributedStringKeyRzs8SendableAERQluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<T>(_: T.Type) -> T.Value? where T : AttributedStringKey, T.Value : Sendable { get set }",
+   "title": [
+    "AttributeContainer",
+    "subscript(_:)"
    ]
   },
   "s:10Foundation18AttributeContainerVyACSDyAA18NSAttributedStringC3KeyVypGcfc": {
