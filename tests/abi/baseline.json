@@ -169804,6 +169804,16 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation10MorphologyV13CustomPronounV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Morphology",
+    "CustomPronoun",
+    "hashValue"
+   ]
+  },
   "s:10Foundation10MorphologyV13DeterminationO": {
    "access": "public",
    "kind": "swift.enum",
@@ -170435,6 +170445,25 @@
     "pronoun"
    ]
   },
+  "s:10Foundation10MorphologyV7PronounV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Morphology",
+    "Pronoun",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation10MorphologyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Morphology",
+    "hashValue"
+   ]
+  },
   "s:10Foundation10NSArchiverC12archivedData14withRootObjectAA0D0Vyp_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -170712,6 +170741,16 @@
     "NSCalendar",
     "Identifier",
     "gregorian"
+   ]
+  },
+  "s:10Foundation10NSCalendarC10IdentifierV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSCalendar",
+    "Identifier",
+    "hashValue"
    ]
   },
   "s:10Foundation10NSCalendarC10IdentifierVyAESScfc": {
@@ -175279,6 +175318,15 @@
     "errorCode"
    ]
   },
+  "s:10Foundation10POSIXErrorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "POSIXError",
+    "hashValue"
+   ]
+  },
   "s:10Foundation10POSIXErrorV_8userInfoACs5Int32V_SDySSypGtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -175672,6 +175720,15 @@
    "title": [
     "URLRequest",
     "setValue(_:forHTTPHeaderField:)"
+   ]
+  },
+  "s:10Foundation10URLRequestV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLRequest",
+    "hashValue"
    ]
   },
   "s:10Foundation10URLSessionC10AsyncBytesV": {
@@ -184640,6 +184697,15 @@
     "locale(_:)"
    ]
   },
+  "s:10Foundation11StringStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "StringStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation11URLProtocolC11setProperty_6forKey2inyyp_SSAA19NSMutableURLRequestCtFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -184873,6 +184939,15 @@
     "locale"
    ]
   },
+  "s:10Foundation11URLResourceV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLResource",
+    "hashValue"
+   ]
+  },
   "s:10Foundation11URLResponseC16textEncodingNameSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -185044,6 +185119,16 @@
     "UndoManager",
     "UserInfoKey",
     "rawValue"
+   ]
+  },
+  "s:10Foundation11UndoManagerC11UserInfoKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "UndoManager",
+    "UserInfoKey",
+    "hashValue"
    ]
   },
   "s:10Foundation11UndoManagerC11UserInfoKeyVyAESScfc": {
@@ -186091,6 +186176,15 @@
    "title": [
     "CharacterSet",
     "hasMember(inPlane:)"
+   ]
+  },
+  "s:10Foundation12CharacterSetV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CharacterSet",
+    "hashValue"
    ]
   },
   "s:10Foundation12CharacterSetVACycfc": {
@@ -189389,6 +189483,15 @@
     "userInfo"
    ]
   },
+  "s:10Foundation12NotificationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Notification",
+    "hashValue"
+   ]
+  },
   "s:10Foundation12OutputStreamC12toFileAtPath6appendACSgSS_Sbtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -189520,6 +189623,15 @@
    "title": [
     "ProgressKind",
     "rawValue"
+   ]
+  },
+  "s:10Foundation12ProgressKindV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ProgressKind",
+    "hashValue"
    ]
   },
   "s:10Foundation12ProgressKindVyACSScfc": {
@@ -192892,6 +193004,15 @@
     "pronouns"
    ]
   },
+  "s:10Foundation13TermOfAddressV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "TermOfAddress",
+    "hashValue"
+   ]
+  },
   "s:10Foundation13TermOfAddressV9localized8language8pronounsAcA6LocaleV8LanguageV_SayAA10MorphologyV7PronounVGtFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -195111,6 +195232,16 @@
     "rawValue"
    ]
   },
+  "s:10Foundation14NSNotificationC4NameV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSNotification",
+    "Name",
+    "hashValue"
+   ]
+  },
   "s:10Foundation14NSNotificationC4NameVyAESScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -195817,6 +195948,16 @@
     "SchedulerTimeType"
    ]
   },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV1goiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: OperationQueue.SchedulerTimeType, rhs: OperationQueue.SchedulerTimeType) -> Bool",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    ">(_:_:)"
+   ]
+  },
   "s:10Foundation14OperationQueueC17SchedulerTimeTypeV1loiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -195835,6 +195976,26 @@
     "OperationQueue",
     "SchedulerTimeType",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV2geoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: OperationQueue.SchedulerTimeType, rhs: OperationQueue.SchedulerTimeType) -> Bool",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    ">=(_:_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV2leoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: OperationQueue.SchedulerTimeType, rhs: OperationQueue.SchedulerTimeType) -> Bool",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    "<=(_:_:)"
    ]
   },
   "s:10Foundation14OperationQueueC17SchedulerTimeTypeV3zzlopys16PartialRangeUpToVyAEGAEFZ": {
@@ -195995,6 +196156,17 @@
     "init(integerLiteral:)"
    ]
   },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV1goiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> Bool",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    "Stride",
+    ">(_:_:)"
+   ]
+  },
   "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV1loiySbAG_AGtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -196059,6 +196231,28 @@
     "SchedulerTimeType",
     "Stride",
     "-(_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV2geoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> Bool",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    "Stride",
+    ">=(_:_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV2leoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> Bool",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    "Stride",
+    "<=(_:_:)"
    ]
   },
   "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV2meoiyyAGz_AGtFZ": {
@@ -196243,6 +196437,16 @@
     "OperationQueue",
     "SchedulerTimeType",
     "distance(to:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    "hashValue"
    ]
   },
   "s:10Foundation14OperationQueueC17SchedulerTimeTypeVyAeA4DateVcfc": {
@@ -196449,6 +196653,15 @@
    "title": [
     "PredicateError",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation14PredicateErrorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PredicateError",
+    "hashValue"
    ]
   },
   "s:10Foundation14SortComparatorP": {
@@ -197824,6 +198037,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation14URLResourceKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLResourceKey",
+    "hashValue"
+   ]
+  },
   "s:10Foundation14URLResourceKeyVyACSScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -198392,6 +198614,15 @@
    "title": [
     "AffineTransform",
     "init(scaleByX:byY:)"
+   ]
+  },
+  "s:10Foundation15AffineTransformV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AffineTransform",
+    "hashValue"
    ]
   },
   "s:10Foundation15AffineTransformV9transformySo6CGSizeVAFF": {
@@ -200185,6 +200416,18 @@
     "FoundationAttributes",
     "LocalizedNumberFormatAttribute",
     "Value"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV04hashH0Sivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "LocalizedNumberFormatAttribute",
+    "Value",
+    "hashValue"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV021LocalizedNumberFormatB0O5ValueV2eeoiySbAI_AItFZ": {
@@ -202507,6 +202750,15 @@
     "listType"
    ]
   },
+  "s:10Foundation15ListFormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ListFormatStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation15NSCacheDelegateP": {
    "access": "public",
    "kind": "swift.protocol",
@@ -203314,6 +203566,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation15NSExceptionNameV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSExceptionName",
+    "hashValue"
+   ]
+  },
   "s:10Foundation15NSExceptionNameVyACSScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -204018,6 +204279,15 @@
    "title": [
     "NSLinguisticTag",
     "adjective"
+   ]
+  },
+  "s:10Foundation15NSLinguisticTagV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSLinguisticTag",
+    "hashValue"
    ]
   },
   "s:10Foundation15NSLinguisticTagV9openQuoteACvpZ": {
@@ -206449,6 +206719,15 @@
    "title": [
     "StringTransform",
     "toXMLHex"
+   ]
+  },
+  "s:10Foundation15StringTransformV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "StringTransform",
+    "hashValue"
    ]
   },
   "s:10Foundation15StringTransformVyACSScfc": {
@@ -209882,6 +210161,16 @@
     "endColumn"
    ]
   },
+  "s:10Foundation16AttributedStringV22MarkdownSourcePositionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributedString",
+    "MarkdownSourcePosition",
+    "hashValue"
+   ]
+  },
   "s:10Foundation16AttributedStringV22MarkdownSourcePositionV9startLine0G6Column03endH00jI0AESi_S3itcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -209995,6 +210284,16 @@
     "AttributedString",
     "AttributeInvalidationCondition",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV30AttributeInvalidationConditionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributedString",
+    "AttributeInvalidationCondition",
+    "hashValue"
    ]
   },
   "s:10Foundation16AttributedStringV30extendedGraphemeClusterLiteralACSS_tcfc": {
@@ -213984,6 +214283,17 @@
     "Index"
    ]
   },
+  "s:10Foundation16AttributedStringV4RunsV5IndexV1goiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: AttributedString.Runs.Index, rhs: AttributedString.Runs.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "Index",
+    ">(_:_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV4RunsV5IndexV1loiySbAG_AGtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -214004,6 +214314,28 @@
     "Runs",
     "Index",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4RunsV5IndexV2geoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: AttributedString.Runs.Index, rhs: AttributedString.Runs.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "Index",
+    ">=(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV4RunsV5IndexV2leoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: AttributedString.Runs.Index, rhs: AttributedString.Runs.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "Runs",
+    "Index",
+    "<=(_:_:)"
    ]
   },
   "s:10Foundation16AttributedStringV4RunsV5IndexV3zzlopys16PartialRangeUpToVyAGGAGFZ": {
@@ -214661,6 +214993,16 @@
     "Index"
    ]
   },
+  "s:10Foundation16AttributedStringV5IndexV1goiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func > (lhs: AttributedString.Index, rhs: AttributedString.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "Index",
+    ">(_:_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV5IndexV1loiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -214679,6 +215021,26 @@
     "AttributedString",
     "Index",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV5IndexV2geoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func >= (lhs: AttributedString.Index, rhs: AttributedString.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "Index",
+    ">=(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV5IndexV2leoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func <= (lhs: AttributedString.Index, rhs: AttributedString.Index) -> Bool",
+   "title": [
+    "AttributedString",
+    "Index",
+    "<=(_:_:)"
    ]
   },
   "s:10Foundation16AttributedStringV5IndexV3zzlopys16PartialRangeUpToVyAEGAEFZ": {
@@ -215180,6 +215542,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation16ErrorUserInfoKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ErrorUserInfoKey",
+    "hashValue"
+   ]
+  },
   "s:10Foundation16FileAttributeKeyV": {
    "access": "public",
    "kind": "swift.struct",
@@ -215411,6 +215782,15 @@
    "title": [
     "FileAttributeKey",
     "rawValue"
+   ]
+  },
+  "s:10Foundation16FileAttributeKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FileAttributeKey",
+    "hashValue"
    ]
   },
   "s:10Foundation16FileAttributeKeyV9immutableACvpZ": {
@@ -216980,6 +217360,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation17FileAttributeTypeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FileAttributeType",
+    "hashValue"
+   ]
+  },
   "s:10Foundation17HTTPCookieStorageC012sharedCookieC027forGroupContainerIdentifierACSS_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -217704,6 +218093,15 @@
    "title": [
     "KeyPathComparator",
     "compare(_:_:)"
+   ]
+  },
+  "s:10Foundation17KeyPathComparatorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "KeyPathComparator",
+    "hashValue"
    ]
   },
   "s:10Foundation17MutableURLRequesta": {
@@ -219361,6 +219759,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation17NSTextCheckingKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSTextCheckingKey",
+    "hashValue"
+   ]
+  },
   "s:10Foundation17NSTextCheckingKeyVyACSScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -219928,6 +220335,15 @@
    "title": [
     "URLFileProtection",
     "rawValue"
+   ]
+  },
+  "s:10Foundation17URLFileProtectionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLFileProtection",
+    "hashValue"
    ]
   },
   "s:10Foundation17URLProtocolClientP": {
@@ -221697,6 +222113,15 @@
     "merging(_:mergePolicy:)"
    ]
   },
+  "s:10Foundation18AttributeContainerV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributeContainer",
+    "hashValue"
+   ]
+  },
   "s:10Foundation18AttributeContainerV_9includingACSDyAA18NSAttributedStringC3KeyVypG_xmtKcAA0B5ScopeRzlufc": {
    "access": "public",
    "kind": "swift.init",
@@ -222241,6 +222666,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation18FileProtectionTypeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FileProtectionType",
+    "hashValue"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV": {
    "access": "public",
    "kind": "swift.struct",
@@ -222373,6 +222807,16 @@
     "IntegerFormatStyle",
     "Attributed",
     "currency(code:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "hashValue"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV10attributedAC10AttributedVvp": {
@@ -222712,6 +223156,16 @@
     "consuming(_:startingAt:in:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV7PercentV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "hashValue"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV7PercentV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF": {
    "access": "public",
    "kind": "swift.method",
@@ -222968,6 +223422,16 @@
     "IntegerFormatStyle",
     "Currency",
     "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "hashValue"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV9precisionyAeA06NumbercD13ConfigurationO9PrecisionVF": {
@@ -223537,6 +224001,16 @@
     "rawValue"
    ]
   },
+  "s:10Foundation18NSAttributedStringC3KeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSAttributedString",
+    "Key",
+    "hashValue"
+   ]
+  },
   "s:10Foundation18NSAttributedStringC3KeyVyAESScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -223973,6 +224447,15 @@
    "title": [
     "NSKeyValueOperator",
     "rawValue"
+   ]
+  },
+  "s:10Foundation18NSKeyValueOperatorV04hashC0Sivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSKeyValueOperator",
+    "hashValue"
    ]
   },
   "s:10Foundation18NSKeyValueOperatorV06sumKeycD0ACvpZ": {
@@ -226317,6 +226800,16 @@
     "identity"
    ]
   },
+  "s:10Foundation18PresentationIntentV0C4TypeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PresentationIntent",
+    "IntentType",
+    "hashValue"
+   ]
+  },
   "s:10Foundation18PresentationIntentV10componentsSayAC0C4TypeVGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -226458,6 +226951,16 @@
     "PresentationIntent",
     "TableColumn",
     "alignment"
+   ]
+  },
+  "s:10Foundation18PresentationIntentV11TableColumnV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PresentationIntent",
+    "TableColumn",
+    "hashValue"
    ]
   },
   "s:10Foundation18PresentationIntentV16debugDescriptionSSvp": {
@@ -226718,6 +227221,15 @@
    "title": [
     "PresentationIntent",
     "isValid"
+   ]
+  },
+  "s:10Foundation18PresentationIntentV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PresentationIntent",
+    "hashValue"
    ]
   },
   "s:10Foundation18PresentationIntentV_8identity6parentA2C4KindO_SiACSgtcfc": {
@@ -227380,6 +227892,15 @@
    "title": [
     "AttributedSubstring",
     "endIndex"
+   ]
+  },
+  "s:10Foundation19AttributedSubstringV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributedSubstring",
+    "hashValue"
    ]
   },
   "s:10Foundation19DiscreteFormatStyleP": {
@@ -228280,6 +228801,15 @@
    "title": [
     "NSKeyValueChangeKey",
     "rawValue"
+   ]
+  },
+  "s:10Foundation19NSKeyValueChangeKeyV04hashC0Sivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSKeyValueChangeKey",
+    "hashValue"
    ]
   },
   "s:10Foundation19NSKeyValueChangeKeyV04kindE0ACvpZ": {
@@ -229856,6 +230386,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation19ProgressUserInfoKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ProgressUserInfoKey",
+    "hashValue"
+   ]
+  },
   "s:10Foundation19ProgressUserInfoKeyVyACSScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -230078,6 +230617,15 @@
    "title": [
     "URLFileResourceType",
     "directory"
+   ]
+  },
+  "s:10Foundation19URLFileResourceTypeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLFileResourceType",
+    "hashValue"
    ]
   },
   "s:10Foundation19URLFileResourceTypeV9namedPipeACvpZ": {
@@ -230449,6 +230997,16 @@
     "currency(code:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV10AttributedV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ByteCountFormatStyle",
+    "Attributed",
+    "hashValue"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -230782,6 +231340,16 @@
     "formUnion(_:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV5UnitsV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ByteCountFormatStyle",
+    "Units",
+    "hashValue"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV5UnitsVAEycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -230875,6 +231443,15 @@
     "currency(code:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ByteCountFormatStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation20ComparableComparatorV": {
    "access": "public",
    "kind": "swift.struct",
@@ -230926,6 +231503,15 @@
    "title": [
     "ComparableComparator",
     "compare(_:_:)"
+   ]
+  },
+  "s:10Foundation20ComparableComparatorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "ComparableComparator",
+    "hashValue"
    ]
   },
   "s:10Foundation20ISO8601DateFormatterC13formatOptionsAC0F0Vvp": {
@@ -231379,6 +231965,15 @@
    "title": [
     "IntegerParseStrategy",
     "lenient"
+   ]
+  },
+  "s:10Foundation20IntegerParseStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "IntegerParseStrategy",
+    "hashValue"
    ]
   },
   "s:10Foundation20MeasurementFormatterC06numberC0AA06NumberC0CSgvp": {
@@ -233282,6 +233877,16 @@
     "currency(code:)"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -233397,6 +234002,16 @@
     "PersonNameComponents",
     "ParseStrategy",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV13ParseStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PersonNameComponents",
+    "ParseStrategy",
+    "hashValue"
    ]
   },
   "s:10Foundation20PersonNameComponentsV13ReferenceTypea": {
@@ -233537,6 +234152,16 @@
     "currency(code:)"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV15AttributedStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PersonNameComponents",
+    "AttributedStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV16debugDescriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -233607,6 +234232,15 @@
    "title": [
     "PersonNameComponents",
     "formatted()"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PersonNameComponents",
+    "hashValue"
    ]
   },
   "s:10Foundation20PersonNameComponentsVyACSSKcfc": {
@@ -236266,6 +236900,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation21HTTPCookiePropertyKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "HTTPCookiePropertyKey",
+    "hashValue"
+   ]
+  },
   "s:10Foundation21HTTPCookiePropertyKeyV9originURLACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -237187,6 +237830,15 @@
    "title": [
     "NSLinguisticTagScheme",
     "rawValue"
+   ]
+  },
+  "s:10Foundation21NSLinguisticTagSchemeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSLinguisticTagScheme",
+    "hashValue"
    ]
   },
   "s:10Foundation21NSLinguisticTagSchemeV9tokenTypeACvpZ": {
@@ -238679,6 +239331,15 @@
    "title": [
     "HTTPCookieStringPolicy",
     "rawValue"
+   ]
+  },
+  "s:10Foundation22HTTPCookieStringPolicyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "HTTPCookieStringPolicy",
+    "hashValue"
    ]
   },
   "s:10Foundation22NSAppleEventDescriptorC010keywordForD02atAA9AEKeywordVSi_tF": {
@@ -240301,6 +240962,15 @@
    "title": [
     "NSValueTransformerName",
     "rawValue"
+   ]
+  },
+  "s:10Foundation22NSValueTransformerNameV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSValueTransformerName",
+    "hashValue"
    ]
   },
   "s:10Foundation22NSValueTransformerNameVyACSScfc": {
@@ -242531,6 +243201,15 @@
     "version5"
    ]
   },
+  "s:10Foundation23StreamSOCKSProxyVersionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "StreamSOCKSProxyVersion",
+    "hashValue"
+   ]
+  },
   "s:10Foundation23URLSessionConfigurationC017backgroundSessionC0yACSSFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -243614,6 +244293,16 @@
     "currency(code:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "hashValue"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -244012,6 +244701,16 @@
     "consuming(_:startingAt:in:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "hashValue"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF": {
    "access": "public",
    "kind": "swift.method",
@@ -244258,6 +244957,16 @@
     "FloatingPointFormatStyle",
     "Currency",
     "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "hashValue"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV9precisionyAeA06NumberdE13ConfigurationO9PrecisionVF": {
@@ -244546,6 +245255,15 @@
    "title": [
     "InlinePresentationIntent",
     "formUnion(_:)"
+   ]
+  },
+  "s:10Foundation24InlinePresentationIntentV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "InlinePresentationIntent",
+    "hashValue"
    ]
   },
   "s:10Foundation24InlinePresentationIntentV9lineBreakACvpZ": {
@@ -245940,6 +246658,15 @@
    "title": [
     "NSFileProviderServiceName",
     "rawValue"
+   ]
+  },
+  "s:10Foundation25NSFileProviderServiceNameV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSFileProviderServiceName",
+    "hashValue"
    ]
   },
   "s:10Foundation25NSFileProviderServiceNameVyACSScfc": {
@@ -247855,6 +248582,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation25StreamSocketSecurityLevelV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "StreamSocketSecurityLevel",
+    "hashValue"
+   ]
+  },
   "s:10Foundation26AsyncUnicodeScalarSequenceV": {
    "access": "public",
    "kind": "swift.struct",
@@ -248167,6 +248903,15 @@
     "lenient"
    ]
   },
+  "s:10Foundation26FloatingPointParseStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FloatingPointParseStrategy",
+    "hashValue"
+   ]
+  },
   "s:10Foundation26MeasurementFormatUnitUsageV": {
    "access": "public",
    "kind": "swift.struct",
@@ -248353,6 +249098,15 @@
    "title": [
     "MeasurementFormatUnitUsage",
     "snowfall"
+   ]
+  },
+  "s:10Foundation26MeasurementFormatUnitUsageV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "MeasurementFormatUnitUsage",
+    "hashValue"
    ]
   },
   "s:10Foundation26NSAppleEventTimeOutDefaultSdvp": {
@@ -249244,6 +249998,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation26URLThumbnailDictionaryItemV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLThumbnailDictionaryItem",
+    "hashValue"
+   ]
+  },
   "s:10Foundation26URLThumbnailDictionaryItemVyACSScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -249739,6 +250502,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation27URLUbiquitousSharedItemRoleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLUbiquitousSharedItemRole",
+    "hashValue"
+   ]
+  },
   "s:10Foundation27imp_implementationWithBlockySVSgACF": {
    "access": "public",
    "kind": "swift.func",
@@ -250157,6 +250929,16 @@
     "DistributedNotificationCenter",
     "CenterType",
     "rawValue"
+   ]
+  },
+  "s:10Foundation29DistributedNotificationCenterC0D4TypeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "DistributedNotificationCenter",
+    "CenterType",
+    "hashValue"
    ]
   },
   "s:10Foundation29DistributedNotificationCenterC0D4TypeVyAESScfc": {
@@ -251715,6 +252497,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation29StreamNetworkServiceTypeValueV04hashF0Sivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "StreamNetworkServiceTypeValue",
+    "hashValue"
+   ]
+  },
   "s:10Foundation29StreamNetworkServiceTypeValueV10backgroundACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -251829,6 +252620,15 @@
    "title": [
     "StreamSOCKSProxyConfiguration",
     "rawValue"
+   ]
+  },
+  "s:10Foundation29StreamSOCKSProxyConfigurationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "StreamSOCKSProxyConfiguration",
+    "hashValue"
    ]
   },
   "s:10Foundation30DecodingConfigurationProvidingP": {
@@ -252292,6 +253092,16 @@
     "automatic"
    ]
   },
+  "s:10Foundation30NumberFormatStyleConfigurationO31DecimalSeparatorDisplayStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "DecimalSeparatorDisplayStrategy",
+    "hashValue"
+   ]
+  },
   "s:10Foundation30NumberFormatStyleConfigurationO8GroupingV": {
    "access": "public",
    "kind": "swift.struct",
@@ -252369,6 +253179,16 @@
     "NumberFormatStyleConfiguration",
     "Grouping",
     "automatic"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO8GroupingV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Grouping",
+    "hashValue"
    ]
   },
   "s:10Foundation30NumberFormatStyleConfigurationO8NotationV": {
@@ -252460,6 +253280,16 @@
     "automatic"
    ]
   },
+  "s:10Foundation30NumberFormatStyleConfigurationO8NotationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Notation",
+    "hashValue"
+   ]
+  },
   "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV": {
    "access": "public",
    "kind": "swift.struct",
@@ -252547,6 +253377,16 @@
     "NumberFormatStyleConfiguration",
     "Precision",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Precision",
+    "hashValue"
    ]
   },
   "s:10Foundation30method_exchangeImplementationsyySVSg_ACtF": {
@@ -253493,6 +254333,16 @@
     "standard"
    ]
   },
+  "s:10Foundation32CurrencyFormatStyleConfigurationO12PresentationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CurrencyFormatStyleConfiguration",
+    "Presentation",
+    "hashValue"
+   ]
+  },
   "s:10Foundation32CurrencyFormatStyleConfigurationO12RoundingRulea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -253599,6 +254449,16 @@
     "CurrencyFormatStyleConfiguration",
     "SignDisplayStrategy",
     "automatic"
+   ]
+  },
+  "s:10Foundation32CurrencyFormatStyleConfigurationO19SignDisplayStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CurrencyFormatStyleConfiguration",
+    "SignDisplayStrategy",
+    "hashValue"
    ]
   },
   "s:10Foundation32CurrencyFormatStyleConfigurationO31DecimalSeparatorDisplayStrategya": {
@@ -253724,6 +254584,15 @@
    "title": [
     "FormatStyleCapitalizationContext",
     "listItem"
+   ]
+  },
+  "s:10Foundation32FormatStyleCapitalizationContextV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "FormatStyleCapitalizationContext",
+    "hashValue"
    ]
   },
   "s:10Foundation32NSCannotCreateScriptCommandErrorSivp": {
@@ -254836,6 +255705,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation33StringEncodingDetectionOptionsKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "StringEncodingDetectionOptionsKey",
+    "hashValue"
+   ]
+  },
   "s:10Foundation34AttributeScopeCodableConfigurationV": {
    "access": "public",
    "kind": "swift.struct",
@@ -255092,6 +255970,15 @@
     "rawValue"
    ]
   },
+  "s:10Foundation34URLUbiquitousItemDownloadingStatusV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLUbiquitousItemDownloadingStatus",
+    "hashValue"
+   ]
+  },
   "s:10Foundation34URLUbiquitousSharedItemPermissionsV": {
    "access": "public",
    "kind": "swift.struct",
@@ -255125,6 +256012,15 @@
    "title": [
     "URLUbiquitousSharedItemPermissions",
     "readOnly"
+   ]
+  },
+  "s:10Foundation34URLUbiquitousSharedItemPermissionsV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLUbiquitousSharedItemPermissions",
+    "hashValue"
    ]
   },
   "s:10Foundation34URLUbiquitousSharedItemPermissionsV9readWriteACvpZ": {
@@ -255347,6 +256243,16 @@
     "DescriptiveNumberFormatConfiguration",
     "Presentation",
     "spellOut"
+   ]
+  },
+  "s:10Foundation36DescriptiveNumberFormatConfigurationO12PresentationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "DescriptiveNumberFormatConfiguration",
+    "Presentation",
+    "hashValue"
    ]
   },
   "s:10Foundation36DescriptiveNumberFormatConfigurationO21CapitalizationContexta": {
@@ -255692,6 +256598,15 @@
    "title": [
     "NSAttributedStringFormattingContextKey",
     "rawValue"
+   ]
+  },
+  "s:10Foundation38NSAttributedStringFormattingContextKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSAttributedStringFormattingContextKey",
+    "hashValue"
    ]
   },
   "s:10Foundation38NSAttributedStringFormattingContextKeyVyACSScfc": {
@@ -256194,6 +257109,17 @@
     "omitWhen(_:matches:)"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV17HostDisplayOptionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "HostDisplayOption",
+    "hashValue"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV22ComponentDisplayOptionV": {
    "access": "public",
    "kind": "swift.struct",
@@ -256312,6 +257238,17 @@
     "FormatStyle",
     "ComponentDisplayOption",
     "omitWhen(_:matches:)"
+   ]
+  },
+  "s:10Foundation3URLV11FormatStyleV22ComponentDisplayOptionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "ComponentDisplayOption",
+    "hashValue"
    ]
   },
   "s:10Foundation3URLV11FormatStyleV2eeoiySbAE_AEtFZ": {
@@ -256612,6 +257549,16 @@
     "FormatStyle",
     "Component",
     "rawValue"
+   ]
+  },
+  "s:10Foundation3URLV11FormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation3URLV11descriptionSSvp": {
@@ -257032,6 +257979,16 @@
     "URL",
     "ParseStrategy",
     "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation3URLV13ParseStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URL",
+    "ParseStrategy",
+    "hashValue"
    ]
   },
   "s:10Foundation3URLV13ReferenceTypea": {
@@ -259723,6 +260680,17 @@
     "dayOfYear(_:)"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV10AttributedV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Attributed",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV10ParseInputa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -260014,6 +260982,18 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV013YearForWeekOfF0V9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "YearForWeekOfYear",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV013YearForWeekOfF0V9twoDigitsAIvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -260109,6 +261089,18 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV10CyclicYearV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "CyclicYear",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV12VerbatimHourV": {
    "access": "public",
    "kind": "swift.struct",
@@ -260195,6 +261187,19 @@
     "VerbatimHour",
     "HourCycle",
     "oneBased"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV12VerbatimHourV0G5CycleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "VerbatimHour",
+    "HourCycle",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV12VerbatimHourV0G5CycleV9zeroBasedAKvpZ": {
@@ -260336,6 +261341,31 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV12VerbatimHourV5ClockV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "VerbatimHour",
+    "Clock",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV12VerbatimHourV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "VerbatimHour",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV12VerbatimHourV9twoDigits5clock9hourCycleA2I5ClockV_AI0gL0VtFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -260419,6 +261449,18 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV14SecondFractionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "SecondFraction",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV15StandaloneMonthV": {
    "access": "public",
    "kind": "swift.struct",
@@ -260500,6 +261542,18 @@
     "Symbol",
     "StandaloneMonth",
     "narrow"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV15StandaloneMonthV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "StandaloneMonth",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV15StandaloneMonthV9twoDigitsAIvpZ": {
@@ -260595,6 +261649,18 @@
     "Symbol",
     "StandaloneQuarter",
     "oneDigit"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV17StandaloneQuarterV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "StandaloneQuarter",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV17StandaloneQuarterV9twoDigitsAIvpZ": {
@@ -260704,6 +261770,18 @@
     "oneDigit"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV17StandaloneWeekdayV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "StandaloneWeekday",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV2eeoiySbAG_AGtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -260796,6 +261874,18 @@
     "Symbol",
     "Day",
     "omitted"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV3DayV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Day",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV3DayV9twoDigitsAIvpZ": {
@@ -260891,6 +261981,18 @@
     "Symbol",
     "Era",
     "omitted"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV3EraV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Era",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV4HourV": {
@@ -261116,6 +262218,31 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV4HourV9AMPMStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Hour",
+    "AMPMStyle",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV4HourV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Hour",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV4HourV9twoDigits4amPMA2I9AMPMStyleV_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -261197,6 +262324,18 @@
     "Symbol",
     "Week",
     "omitted"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV4WeekV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Week",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV4WeekV9twoDigitsAIvpZ": {
@@ -261304,6 +262443,18 @@
     "Symbol",
     "Year",
     "extended(minimumLength:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV4YearV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Year",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV4YearV9twoDigitsAIvpZ": {
@@ -261424,6 +262575,18 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV5MonthV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Month",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV5MonthV9twoDigitsAIvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -261495,6 +262658,18 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV6MinuteV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Minute",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV6MinuteV9twoDigitsAIvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -261564,6 +262739,18 @@
     "Symbol",
     "Second",
     "omitted"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV6SecondV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Second",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV6SecondV9twoDigitsAIvpZ": {
@@ -261671,6 +262858,18 @@
     "Symbol",
     "Quarter",
     "oneDigit"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV7QuarterV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Quarter",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV7QuarterV9twoDigitsAIvpZ": {
@@ -261790,6 +262989,18 @@
     "Symbol",
     "Weekday",
     "oneDigit"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV7WeekdayV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "Weekday",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV7WeekdayV9twoDigitsAIvpZ": {
@@ -261973,6 +263184,18 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "TimeZone",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV9DayOfYearV": {
    "access": "public",
    "kind": "swift.struct",
@@ -262042,6 +263265,18 @@
     "Symbol",
     "DayOfYear",
     "omitted"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV9DayOfYearV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "DayOfYear",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV9DayOfYearV9twoDigitsAIvpZ": {
@@ -262188,6 +263423,29 @@
     "Symbol",
     "DayPeriod",
     "standard(_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "DayPeriod",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6formatySSACF": {
@@ -262729,6 +263987,16 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation4DateV12FormatStringV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatString",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV12customMirrors0D0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -262975,6 +264243,16 @@
     "consuming(_:startingAt:in:)"
    ]
   },
+  "s:10Foundation4DateV13ParseStrategyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "ParseStrategy",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV13ParseStrategyV9isLenientSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -263100,6 +264378,16 @@
     "Date",
     "AttributedStyle",
     "currency(code:)"
+   ]
+  },
+  "s:10Foundation4DateV15AttributedStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "AttributedStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV15addTimeIntervalyySdF": {
@@ -263744,6 +265032,16 @@
     "consuming(_:startingAt:in:)"
    ]
   },
+  "s:10Foundation4DateV18ISO8601FormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV18addingTimeIntervalyACSdF": {
    "access": "public",
    "kind": "swift.method",
@@ -264119,6 +265417,17 @@
     "spellOut"
    ]
   },
+  "s:10Foundation4DateV19RelativeFormatStyleV05UnitsE0V9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "UnitsStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation4DateV19RelativeFormatStyleV05unitsE0AE05UnitsE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -264223,6 +265532,17 @@
     "RelativeFormatStyle",
     "Presentation",
     "numeric"
+   ]
+  },
+  "s:10Foundation4DateV19RelativeFormatStyleV12PresentationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "Presentation",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV19RelativeFormatStyleV12presentation05unitsE06locale8calendar21capitalizationContextA2E12PresentationV_AE05UnitsE0VAA6LocaleVAA8CalendarVAA0de14CapitalizationK0Vtcfc": {
@@ -264383,6 +265703,16 @@
     "Date",
     "RelativeFormatStyle",
     "relative(presentation:unitsStyle:)"
+   ]
+  },
+  "s:10Foundation4DateV19RelativeFormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV": {
@@ -264586,6 +265916,17 @@
     "VerbatimFormatStyle",
     "Attributed",
     "currency(code:)"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "Attributed",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV10attributedAC010AttributedE0Vvp": {
@@ -264796,6 +266137,16 @@
     "Date",
     "VerbatimFormatStyle",
     "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV1loiySbAC_ACtFZ": {
@@ -265681,6 +267032,16 @@
     "Date",
     "AnchoredRelativeFormatStyle",
     "currency(code:)"
+   ]
+  },
+  "s:10Foundation4DateV27AnchoredRelativeFormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "AnchoredRelativeFormatStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV3nowACvpZ": {
@@ -269083,6 +270444,16 @@
     "collation"
    ]
   },
+  "s:10Foundation6LocaleV10ComponentsV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Components",
+    "hashValue"
+   ]
+  },
   "s:10Foundation6LocaleV10ComponentsV9hourCycleAC04HourE0OSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -269284,6 +270655,16 @@
     "Locale",
     "Subdivision",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation6LocaleV11SubdivisionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Subdivision",
+    "hashValue"
    ]
   },
   "s:10Foundation6LocaleV11SubdivisionVyAESScfc": {
@@ -270863,6 +272244,16 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation6LocaleV15NumberingSystemV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "NumberingSystem",
+    "hashValue"
+   ]
+  },
   "s:10Foundation6LocaleV15NumberingSystemVyAESScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -271193,6 +272584,16 @@
     "Locale",
     "MeasurementSystem",
     "metric"
+   ]
+  },
+  "s:10Foundation6LocaleV17MeasurementSystemV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "MeasurementSystem",
+    "hashValue"
    ]
   },
   "s:10Foundation6LocaleV17MeasurementSystemVyAESScfc": {
@@ -274026,6 +275427,16 @@
     "guatemala"
    ]
   },
+  "s:10Foundation6LocaleV6RegionV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Region",
+    "hashValue"
+   ]
+  },
   "s:10Foundation6LocaleV6RegionV9indonesiaAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -274625,6 +276036,16 @@
     "katakana"
    ]
   },
+  "s:10Foundation6LocaleV6ScriptV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Script",
+    "hashValue"
+   ]
+  },
   "s:10Foundation6LocaleV6ScriptV9malayalamAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -274791,6 +276212,16 @@
     "Locale",
     "Variant",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation6LocaleV7VariantV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Variant",
+    "hashValue"
    ]
   },
   "s:10Foundation6LocaleV7VariantVyAESScfc": {
@@ -275079,6 +276510,16 @@
     "unknown"
    ]
   },
+  "s:10Foundation6LocaleV8CurrencyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Currency",
+    "hashValue"
+   ]
+  },
   "s:10Foundation6LocaleV8CurrencyVyAESScfc": {
    "access": "public",
    "kind": "swift.init",
@@ -275216,6 +276657,17 @@
     "Language",
     "Components",
     "init(language:)"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV10ComponentsV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Language",
+    "Components",
+    "hashValue"
    ]
   },
   "s:10Foundation6LocaleV8LanguageV10componentsA2E10ComponentsV_tcfc": {
@@ -275591,6 +277043,16 @@
     "Locale",
     "Collation",
     "standard"
+   ]
+  },
+  "s:10Foundation6LocaleV9CollationV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "Collation",
+    "hashValue"
    ]
   },
   "s:10Foundation6LocaleV9CollationVyAESScfc": {
@@ -278494,6 +279956,16 @@
     "Stream",
     "PropertyKey",
     "rawValue"
+   ]
+  },
+  "s:10Foundation6StreamC11PropertyKeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Stream",
+    "PropertyKey",
+    "hashValue"
    ]
   },
   "s:10Foundation6StreamC11PropertyKeyVyAESScfc": {
@@ -286540,6 +288012,16 @@
     "rawValue"
    ]
   },
+  "s:10Foundation8NSLocaleC3KeyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSLocale",
+    "Key",
+    "hashValue"
+   ]
+  },
   "s:10Foundation8NSLocaleC6localeAA6LocaleVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -288866,6 +290348,16 @@
     "rawValue"
    ]
   },
+  "s:10Foundation8ProgressC17FileOperationKindV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Progress",
+    "FileOperationKind",
+    "hashValue"
+   ]
+  },
   "s:10Foundation8ProgressC17FileOperationKindV9receivingAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -290640,6 +292132,16 @@
     "cancelled"
    ]
   },
+  "s:10Foundation8URLErrorV4CodeV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLError",
+    "Code",
+    "hashValue"
+   ]
+  },
   "s:10Foundation8URLErrorV4codeAC4CodeVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -290710,6 +292212,15 @@
    "title": [
     "URLError",
     "errorCode"
+   ]
+  },
+  "s:10Foundation8URLErrorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URLError",
+    "hashValue"
    ]
   },
   "s:10Foundation8URLErrorV_8userInfoA2C4CodeV_SDySSypGtcfc": {
@@ -292072,6 +293583,15 @@
    "title": [
     "MachError",
     "errorCode"
+   ]
+  },
+  "s:10Foundation9MachErrorV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "MachError",
+    "hashValue"
    ]
   },
   "s:10Foundation9MachErrorV9lockOwneds5Int32VvpZ": {
@@ -306660,16 +308180,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation10NSCalendarC10IdentifierV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSCalendar",
-    "Identifier",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation10NSRectEdgeO": {
    "access": "public",
    "kind": "swift.property",
@@ -306799,16 +308309,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation11UndoManagerC11UserInfoKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "UndoManager",
-    "UserInfoKey",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation11XMLDocumentC11ContentKindO": {
    "access": "public",
    "kind": "swift.property",
@@ -306825,15 +308325,6 @@
    "sig": "var hashValue: Int { get }",
    "title": [
     "AEEventClass",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "CharacterSet",
     "hashValue"
    ]
   },
@@ -306874,15 +308365,6 @@
    "title": [
     "NSURLRequest",
     "NetworkServiceType",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation12ProgressKindV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "ProgressKind",
     "hashValue"
    ]
   },
@@ -306942,25 +308424,6 @@
    "title": [
     "NSItemProvider",
     "ErrorCode",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation14NSNotificationC4NameV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSNotification",
-    "Name",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation14URLResourceKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLResourceKey",
     "hashValue"
    ]
   },
@@ -307096,24 +308559,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation15NSExceptionNameV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSExceptionName",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation15NSLinguisticTagV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSLinguisticTag",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation15NSSpecifierTestC0C19ComparisonOperationO": {
    "access": "public",
    "kind": "swift.property",
@@ -307164,15 +308609,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation15StringTransformV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StringTransform",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation16AttributedStringV22MarkdownParsingOptionsV13FailurePolicyO": {
    "access": "public",
    "kind": "swift.property",
@@ -307201,24 +308637,6 @@
    "sig": "var hashValue: Int { get }",
    "title": [
     "ComparisonResult",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation16ErrorUserInfoKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "ErrorUserInfoKey",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation16FileAttributeKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "FileAttributeKey",
     "hashValue"
    ]
   },
@@ -307259,30 +308677,12 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation17FileAttributeTypeV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "FileAttributeType",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation17NSGrammaticalCaseO": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var hashValue: Int { get }",
    "title": [
     "NSGrammaticalCase",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation17NSTextCheckingKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSTextCheckingKey",
     "hashValue"
    ]
   },
@@ -307296,15 +308696,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation17URLFileProtectionV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLFileProtection",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation18ByteCountFormatterC0C5StyleO": {
    "access": "public",
    "kind": "swift.property",
@@ -307312,34 +308703,6 @@
    "title": [
     "ByteCountFormatter",
     "CountStyle",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation18FileProtectionTypeV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "FileProtectionType",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation18NSAttributedStringC3KeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSAttributedString",
-    "Key",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation18NSKeyValueOperatorV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSKeyValueOperator",
     "hashValue"
    ]
   },
@@ -307401,15 +308764,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation19NSKeyValueChangeKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSKeyValueChangeKey",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation19NSRelativeSpecifierC16RelativePositionO": {
    "access": "public",
    "kind": "swift.property",
@@ -307420,24 +308774,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation19ProgressUserInfoKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "ProgressUserInfoKey",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation19URLFileResourceTypeV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLFileResourceType",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation20ByteCountFormatStyleV0E0O": {
    "access": "public",
    "kind": "swift.property",
@@ -307445,16 +308781,6 @@
    "title": [
     "ByteCountFormatStyle",
     "Style",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation20ByteCountFormatStyleV5UnitsV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "ByteCountFormatStyle",
-    "Units",
     "hashValue"
    ]
   },
@@ -307479,15 +308805,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation21HTTPCookiePropertyKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "HTTPCookiePropertyKey",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation21NSComparisonPredicateC8ModifierO": {
    "access": "public",
    "kind": "swift.property",
@@ -307505,15 +308822,6 @@
    "title": [
     "NSComparisonPredicate",
     "Operator",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation21NSLinguisticTagSchemeV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSLinguisticTagScheme",
     "hashValue"
    ]
   },
@@ -307547,15 +308855,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation22HTTPCookieStringPolicyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "HTTPCookieStringPolicy",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation22NSAppleEventDescriptorC0D4TypeO": {
    "access": "public",
    "kind": "swift.property",
@@ -307584,15 +308883,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation22NSValueTransformerNameV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSValueTransformerName",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation23DateComponentsFormatterC10UnitsStyleO": {
    "access": "public",
    "kind": "swift.property",
@@ -307600,15 +308890,6 @@
    "title": [
     "DateComponentsFormatter",
     "UnitsStyle",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation23StreamSOCKSProxyVersionV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StreamSOCKSProxyVersion",
     "hashValue"
    ]
   },
@@ -307622,30 +308903,12 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation24InlinePresentationIntentV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "InlinePresentationIntent",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation24NSGrammaticalPronounTypeO": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var hashValue: Int { get }",
    "title": [
     "NSGrammaticalPronounType",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation25NSFileProviderServiceNameV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSFileProviderServiceName",
     "hashValue"
    ]
   },
@@ -307706,49 +308969,12 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation25StreamSocketSecurityLevelV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StreamSocketSecurityLevel",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation26NSGrammaticalDeterminationO": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var hashValue: Int { get }",
    "title": [
     "NSGrammaticalDetermination",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation26URLThumbnailDictionaryItemV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLThumbnailDictionaryItem",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation27URLUbiquitousSharedItemRoleV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLUbiquitousSharedItemRole",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation29DistributedNotificationCenterC0D4TypeV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "DistributedNotificationCenter",
-    "CenterType",
     "hashValue"
    ]
   },
@@ -307788,60 +309014,6 @@
    "title": [
     "PersonNameComponentsFormatter",
     "Style",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation29StreamNetworkServiceTypeValueV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StreamNetworkServiceTypeValue",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation29StreamSOCKSProxyConfigurationV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StreamSOCKSProxyConfiguration",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation33StringEncodingDetectionOptionsKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "StringEncodingDetectionOptionsKey",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation34URLUbiquitousItemDownloadingStatusV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLUbiquitousItemDownloadingStatus",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation34URLUbiquitousSharedItemPermissionsV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLUbiquitousSharedItemPermissions",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation38NSAttributedStringFormattingContextKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSAttributedStringFormattingContextKey",
     "hashValue"
    ]
   },
@@ -307961,16 +309133,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation6StreamC11PropertyKeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "Stream",
-    "PropertyKey",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation6StreamC6StatusO": {
    "access": "public",
    "kind": "swift.property",
@@ -308032,26 +309194,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation8NSLocaleC3KeyV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSLocale",
-    "Key",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation8ProgressC17FileOperationKindV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "Progress",
-    "FileOperationKind",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation8URLCacheC13StoragePolicyO": {
    "access": "public",
    "kind": "swift.property",
@@ -308079,16 +309221,6 @@
    "title": [
     "URLError",
     "BackgroundTaskCancelledReason",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation8URLErrorV4CodeV": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "URLError",
-    "Code",
     "hashValue"
    ]
   },

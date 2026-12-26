@@ -4092,3 +4092,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 91.6%（14,991/16,367，apple-only 1,376，ours-only 2,008，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.5%；host 82/82；
   ABI 基线 44,536 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8l — 生成类型 struct 合成成员（hashValue/description/customMirror/<=/>/>=/.../..<，Foundation 92.2%）
+
+- `FoundationSurfaceP28.swift`：已生成（非既存）的 Swift `struct`（如 `Date.FormatStyle.Attributed`/
+  `FloatingPointFormatStyle.Currency`/`URL.FormatStyle`/`Date.ISO8601FormatStyle.DateSeparator` 等嵌套类型）
+  补回非 witness 合成成员 `hashValue`/`description`/`debugDescription`/`customMirror`/`<=`/`>`/`>=`/`...`/`..<`；
+  enum 仍保持跳过（其 `hashValue`/`description` 为合成 witness，放开会导致 E2E `SIGILL`）。
+- Conformance：**Foundation 92.2%（15,088/16,367，apple-only 1,279，ours-only 2,008，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.6%；host 82/82；
+  ABI 基线 44,645 符号；缺失顶层类型 3；全部门禁 PASS。

@@ -6794,6 +6794,7 @@ public extension AffineTransform {
     public var debugDescription: String { get { fatalError() } }
     public var description: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var identity: AffineTransform { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(m11: Double, m12: Double, m21: Double, m22: Double, tX: Double, tY: Double) { fatalError() }
@@ -6901,6 +6902,7 @@ public extension AsyncUnicodeScalarSequence.AsyncIterator {
 public extension AttributeContainer {
     public var description: String { get { fatalError() } }
     public func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(_ dictionary: [NSAttributedString.Key : Any]) { fatalError() }
     public init<S>(_ dictionary: [NSAttributedString.Key : Any], including scope: S.Type) throws where S : AttributeScope { fatalError() }
     public init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
@@ -7055,6 +7057,7 @@ public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttri
 
 public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
 }
 
@@ -7230,6 +7233,7 @@ public extension AttributedString {
 
 public extension AttributedString.AttributeInvalidationCondition {
     public static func attributeChanged<T>(_ key: KeyPath<AttributeDynamicLookup, T>) -> AttributedString.AttributeInvalidationCondition where T : AttributedStringKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var textChanged: AttributedString.AttributeInvalidationCondition { fatalError() }
 }
 
@@ -7334,6 +7338,9 @@ public extension AttributedString.Index {
     public static prefix func ...(minimum: Self) -> PartialRangeFrom<Self> { fatalError() }
     public static func ...(minimum: Self, maximum: Self) -> ClosedRange<Self> { fatalError() }
     public static prefix func ..<(maximum: Self) -> PartialRangeUpTo<Self> { fatalError() }
+    public static func <=(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >=(lhs: Self, rhs: Self) -> Bool { fatalError() }
     public init?<S>(_ sourcePosition: String.Index, within target: S) where S : AttributedStringProtocol { fatalError() }
 }
 
@@ -7372,6 +7379,7 @@ public extension AttributedString.MarkdownSourcePosition {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var endColumn: Int { fatalError() }
     public var endLine: Int { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(startLine: Int, startColumn: Int, endLine: Int, endColumn: Int) { fatalError() }
     public var startColumn: Int { fatalError() }
@@ -7780,6 +7788,9 @@ public extension AttributedString.Runs.Index {
     public static prefix func ...(minimum: Self) -> PartialRangeFrom<Self> { fatalError() }
     public static func ...(minimum: Self, maximum: Self) -> ClosedRange<Self> { fatalError() }
     public static prefix func ..<(maximum: Self) -> PartialRangeUpTo<Self> { fatalError() }
+    public static func <=(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >=(lhs: Self, rhs: Self) -> Bool { fatalError() }
     public func advanced(by n: Int) -> AttributedString.Runs.Index { fatalError() }
     public func distance(to other: AttributedString.Runs.Index) -> Int { fatalError() }
 }
@@ -7893,6 +7904,7 @@ public extension AttributedSubstring {
     public var characters: AttributedString.CharacterView { get { fatalError() } }
     public var description: String { get { fatalError() } }
     public var endIndex: AttributedString.Index { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public func index(_ i: AttributedString.Index, offsetByCharacters distance: Int) -> AttributedString.Index { fatalError() }
     public func index(_ i: AttributedString.Index, offsetByRuns distance: Int) -> AttributedString.Index { fatalError() }
     public func index(_ i: AttributedString.Index, offsetByUnicodeScalars distance: Int) -> AttributedString.Index { fatalError() }
@@ -7972,6 +7984,7 @@ public extension ByteCountFormatStyle {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Int64) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var includesActualByteCount: Bool { get { fatalError() } set { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool, locale: Locale) { fatalError() }
@@ -7986,6 +7999,7 @@ public extension ByteCountFormatStyle.Attributed {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Int64) -> AttributedString { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var includesActualByteCount: Bool { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var locale: Locale { fatalError() }
@@ -8005,6 +8019,7 @@ public extension ByteCountFormatStyle.Units {
     public static var eb: ByteCountFormatStyle.Units { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static var gb: ByteCountFormatStyle.Units { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var kb: ByteCountFormatStyle.Units { fatalError() }
     public static var mb: ByteCountFormatStyle.Units { fatalError() }
@@ -8159,6 +8174,7 @@ public extension CharacterSet {
     public var description: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func hasMember(inPlane plane: UInt8) -> Bool { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var illegalCharacters: CharacterSet { fatalError() }
     public init(bitmapRepresentation data: Data) { fatalError() }
     public init(charactersIn string: String) { fatalError() }
@@ -8354,6 +8370,7 @@ public extension CocoaError.Code {
 
 public extension ComparableComparator {
     public func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(order: SortOrder) { fatalError() }
     public var order: SortOrder { fatalError() }
 }
@@ -8361,6 +8378,7 @@ public extension ComparableComparator {
 public extension CurrencyFormatStyleConfiguration.Presentation {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static var fullName: CurrencyFormatStyleConfiguration.Presentation { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var isoCode: CurrencyFormatStyleConfiguration.Presentation { fatalError() }
     public static var narrow: CurrencyFormatStyleConfiguration.Presentation { fatalError() }
@@ -8373,6 +8391,7 @@ public extension CurrencyFormatStyleConfiguration.SignDisplayStrategy {
     public static func always(showZero: Bool) -> CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
     public static var automatic: CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var never: CurrencyFormatStyleConfiguration.SignDisplayStrategy { fatalError() }
 }
@@ -8423,6 +8442,7 @@ public extension Date.AnchoredRelativeFormatStyle {
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ input: Date) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(anchor: Date, allowedFields: Set<Date.AnchoredRelativeFormatStyle.Field>, presentation: Date.AnchoredRelativeFormatStyle.Presentation, unitsStyle: Date.AnchoredRelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public init(anchor: Date, presentation: Date.AnchoredRelativeFormatStyle.Presentation, unitsStyle: Date.AnchoredRelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -8438,6 +8458,7 @@ public extension Date.AttributedStyle {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Date) -> AttributedString { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> Date.AttributedStyle { fatalError() }
 }
@@ -8451,6 +8472,7 @@ public extension Date.ComponentsFormatStyle {
 }
 
 public extension Date.FormatString {
+    public var hashValue: Int { get { fatalError() } }
     public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
     public init(stringInterpolation: Date.FormatString.StringInterpolation) { fatalError() }
     public init(stringLiteral value: String) { fatalError() }
@@ -8523,6 +8545,7 @@ public extension Date.FormatStyle.Attributed {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func era(_ format: Date.FormatStyle.Symbol.Era) -> Date.FormatStyle.Attributed { fatalError() }
     public func format(_ value: Date) -> AttributedString { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public func hour(_ format: Date.FormatStyle.Symbol.Hour) -> Date.FormatStyle.Attributed { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
@@ -8545,8 +8568,13 @@ public extension Date.FormatStyle.DateStyle {
     public static var omitted: Date.FormatStyle.DateStyle { fatalError() }
 }
 
+public extension Date.FormatStyle.Symbol {
+    public var hashValue: Int { get { fatalError() } }
+}
+
 public extension Date.FormatStyle.Symbol.CyclicYear {
     public static var abbreviated: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
     public static var wide: Date.FormatStyle.Symbol.CyclicYear { fatalError() }
@@ -8554,6 +8582,7 @@ public extension Date.FormatStyle.Symbol.CyclicYear {
 
 public extension Date.FormatStyle.Symbol.Day {
     public static var defaultDigits: Date.FormatStyle.Symbol.Day { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static func julianModified(minimumLength: Int) -> Date.FormatStyle.Symbol.Day { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.Day { fatalError() }
     public static var ordinalOfDayInMonth: Date.FormatStyle.Symbol.Day { fatalError() }
@@ -8562,6 +8591,7 @@ public extension Date.FormatStyle.Symbol.Day {
 
 public extension Date.FormatStyle.Symbol.DayOfYear {
     public static var defaultDigits: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
     public static var threeDigits: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.DayOfYear { fatalError() }
@@ -8569,6 +8599,7 @@ public extension Date.FormatStyle.Symbol.DayOfYear {
 
 public extension Date.FormatStyle.Symbol.DayPeriod {
     public static func conversational(_ width: Date.FormatStyle.Symbol.DayPeriod.Width) -> Date.FormatStyle.Symbol.DayPeriod { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.DayPeriod { fatalError() }
     public static func standard(_ width: Date.FormatStyle.Symbol.DayPeriod.Width) -> Date.FormatStyle.Symbol.DayPeriod { fatalError() }
     public static func with12s(_ width: Date.FormatStyle.Symbol.DayPeriod.Width) -> Date.FormatStyle.Symbol.DayPeriod { fatalError() }
@@ -8576,6 +8607,7 @@ public extension Date.FormatStyle.Symbol.DayPeriod {
 
 public extension Date.FormatStyle.Symbol.Era {
     public static var abbreviated: Date.FormatStyle.Symbol.Era { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.Era { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.Era { fatalError() }
     public static var wide: Date.FormatStyle.Symbol.Era { fatalError() }
@@ -8586,6 +8618,7 @@ public extension Date.FormatStyle.Symbol.Hour {
     public static func conversationalTwoDigits(amPM: Date.FormatStyle.Symbol.Hour.AMPMStyle) -> Date.FormatStyle.Symbol.Hour { fatalError() }
     public static func defaultDigits(amPM: Date.FormatStyle.Symbol.Hour.AMPMStyle) -> Date.FormatStyle.Symbol.Hour { fatalError() }
     public static var defaultDigitsNoAMPM: Date.FormatStyle.Symbol.Hour { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.Hour { fatalError() }
     public static func twoDigits(amPM: Date.FormatStyle.Symbol.Hour.AMPMStyle) -> Date.FormatStyle.Symbol.Hour { fatalError() }
     public static var twoDigitsNoAMPM: Date.FormatStyle.Symbol.Hour { fatalError() }
@@ -8594,6 +8627,7 @@ public extension Date.FormatStyle.Symbol.Hour {
 public extension Date.FormatStyle.Symbol.Hour.AMPMStyle {
     public static var abbreviated: Date.FormatStyle.Symbol.Hour.AMPMStyle { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var narrow: Date.FormatStyle.Symbol.Hour.AMPMStyle { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.Hour.AMPMStyle { fatalError() }
@@ -8602,6 +8636,7 @@ public extension Date.FormatStyle.Symbol.Hour.AMPMStyle {
 
 public extension Date.FormatStyle.Symbol.Minute {
     public static var defaultDigits: Date.FormatStyle.Symbol.Minute { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.Minute { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.Minute { fatalError() }
 }
@@ -8609,6 +8644,7 @@ public extension Date.FormatStyle.Symbol.Minute {
 public extension Date.FormatStyle.Symbol.Month {
     public static var abbreviated: Date.FormatStyle.Symbol.Month { fatalError() }
     public static var defaultDigits: Date.FormatStyle.Symbol.Month { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.Month { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.Month { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.Month { fatalError() }
@@ -8617,6 +8653,7 @@ public extension Date.FormatStyle.Symbol.Month {
 
 public extension Date.FormatStyle.Symbol.Quarter {
     public static var abbreviated: Date.FormatStyle.Symbol.Quarter { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.Quarter { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.Quarter { fatalError() }
     public static var oneDigit: Date.FormatStyle.Symbol.Quarter { fatalError() }
@@ -8626,12 +8663,14 @@ public extension Date.FormatStyle.Symbol.Quarter {
 
 public extension Date.FormatStyle.Symbol.Second {
     public static var defaultDigits: Date.FormatStyle.Symbol.Second { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.Second { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.Second { fatalError() }
 }
 
 public extension Date.FormatStyle.Symbol.SecondFraction {
     public static func fractional(_ val: Int) -> Date.FormatStyle.Symbol.SecondFraction { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static func milliseconds(_ val: Int) -> Date.FormatStyle.Symbol.SecondFraction { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.SecondFraction { fatalError() }
 }
@@ -8639,6 +8678,7 @@ public extension Date.FormatStyle.Symbol.SecondFraction {
 public extension Date.FormatStyle.Symbol.StandaloneMonth {
     public static var abbreviated: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
     public static var defaultDigits: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
     public static var wide: Date.FormatStyle.Symbol.StandaloneMonth { fatalError() }
@@ -8646,6 +8686,7 @@ public extension Date.FormatStyle.Symbol.StandaloneMonth {
 
 public extension Date.FormatStyle.Symbol.StandaloneQuarter {
     public static var abbreviated: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
     public static var oneDigit: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.StandaloneQuarter { fatalError() }
@@ -8654,6 +8695,7 @@ public extension Date.FormatStyle.Symbol.StandaloneQuarter {
 
 public extension Date.FormatStyle.Symbol.StandaloneWeekday {
     public static var abbreviated: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
     public static var oneDigit: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
     public static var short: Date.FormatStyle.Symbol.StandaloneWeekday { fatalError() }
@@ -8664,6 +8706,7 @@ public extension Date.FormatStyle.Symbol.TimeZone {
     public static var exemplarLocation: Date.FormatStyle.Symbol.TimeZone { fatalError() }
     public static var genericLocation: Date.FormatStyle.Symbol.TimeZone { fatalError() }
     public static func genericName(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static func identifier(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
     public static func iso8601(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
     public static func localizedGMT(_ width: Date.FormatStyle.Symbol.TimeZone.Width) -> Date.FormatStyle.Symbol.TimeZone { fatalError() }
@@ -8673,11 +8716,13 @@ public extension Date.FormatStyle.Symbol.TimeZone {
 
 public extension Date.FormatStyle.Symbol.VerbatimHour {
     public static func defaultDigits(clock: Date.FormatStyle.Symbol.VerbatimHour.Clock, hourCycle: Date.FormatStyle.Symbol.VerbatimHour.HourCycle) -> Date.FormatStyle.Symbol.VerbatimHour { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static func twoDigits(clock: Date.FormatStyle.Symbol.VerbatimHour.Clock, hourCycle: Date.FormatStyle.Symbol.VerbatimHour.HourCycle) -> Date.FormatStyle.Symbol.VerbatimHour { fatalError() }
 }
 
 public extension Date.FormatStyle.Symbol.VerbatimHour.Clock {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var twelveHour: Date.FormatStyle.Symbol.VerbatimHour.Clock { fatalError() }
     public static var twentyFourHour: Date.FormatStyle.Symbol.VerbatimHour.Clock { fatalError() }
@@ -8685,6 +8730,7 @@ public extension Date.FormatStyle.Symbol.VerbatimHour.Clock {
 
 public extension Date.FormatStyle.Symbol.VerbatimHour.HourCycle {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var oneBased: Date.FormatStyle.Symbol.VerbatimHour.HourCycle { fatalError() }
     public static var zeroBased: Date.FormatStyle.Symbol.VerbatimHour.HourCycle { fatalError() }
@@ -8692,6 +8738,7 @@ public extension Date.FormatStyle.Symbol.VerbatimHour.HourCycle {
 
 public extension Date.FormatStyle.Symbol.Week {
     public static var defaultDigits: Date.FormatStyle.Symbol.Week { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.Week { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.Week { fatalError() }
     public static var weekOfMonth: Date.FormatStyle.Symbol.Week { fatalError() }
@@ -8699,6 +8746,7 @@ public extension Date.FormatStyle.Symbol.Week {
 
 public extension Date.FormatStyle.Symbol.Weekday {
     public static var abbreviated: Date.FormatStyle.Symbol.Weekday { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var narrow: Date.FormatStyle.Symbol.Weekday { fatalError() }
     public static var omitted: Date.FormatStyle.Symbol.Weekday { fatalError() }
     public static var oneDigit: Date.FormatStyle.Symbol.Weekday { fatalError() }
@@ -8710,6 +8758,7 @@ public extension Date.FormatStyle.Symbol.Weekday {
 public extension Date.FormatStyle.Symbol.Year {
     public static var defaultDigits: Date.FormatStyle.Symbol.Year { fatalError() }
     public static func extended(minimumLength: Int) -> Date.FormatStyle.Symbol.Year { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.Year { fatalError() }
     public static func padded(_ length: Int) -> Date.FormatStyle.Symbol.Year { fatalError() }
     public static func relatedGregorian(minimumLength: Int) -> Date.FormatStyle.Symbol.Year { fatalError() }
@@ -8718,6 +8767,7 @@ public extension Date.FormatStyle.Symbol.Year {
 
 public extension Date.FormatStyle.Symbol.YearForWeekOfYear {
     public static var defaultDigits: Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var omitted: Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
     public static func padded(_ length: Int) -> Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
     public static var twoDigits: Date.FormatStyle.Symbol.YearForWeekOfYear { fatalError() }
@@ -8741,6 +8791,7 @@ public extension Date.ISO8601FormatStyle {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public func format(_ value: Date) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var includingFractionalSeconds: Bool { get { fatalError() } }
     public init(dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeSeparator: Date.ISO8601FormatStyle.TimeSeparator, timeZoneSeparator: Date.ISO8601FormatStyle.TimeZoneSeparator, includingFractionalSeconds: Bool, timeZone: TimeZone) { fatalError() }
     public init(dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeZone: TimeZone) { fatalError() }
@@ -8810,6 +8861,7 @@ public extension Date.ParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public var format: String { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public init(format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar, isLenient: Bool, twoDigitStartDate: Date) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var isLenient: Bool { fatalError() }
@@ -8826,6 +8878,7 @@ public extension Date.RelativeFormatStyle {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ destDate: Date) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(allowedFields: Set<Date.RelativeFormatStyle.Field>, presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
@@ -8838,6 +8891,7 @@ public extension Date.RelativeFormatStyle {
 
 public extension Date.RelativeFormatStyle.Presentation {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var named: Date.RelativeFormatStyle.Presentation { fatalError() }
     public static var numeric: Date.RelativeFormatStyle.Presentation { fatalError() }
@@ -8846,6 +8900,7 @@ public extension Date.RelativeFormatStyle.Presentation {
 public extension Date.RelativeFormatStyle.UnitsStyle {
     public static var abbreviated: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var narrow: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
     public static var spellOut: Date.RelativeFormatStyle.UnitsStyle { fatalError() }
@@ -8862,6 +8917,7 @@ public extension Date.VerbatimFormatStyle {
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Date) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
@@ -8879,6 +8935,7 @@ public extension Date.VerbatimFormatStyle.Attributed {
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Date) -> AttributedString { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
     public func input(before input: Date) -> Date? { fatalError() }
@@ -9130,6 +9187,7 @@ public extension Decimal.FormatStyle.Percent {
 
 public extension DescriptiveNumberFormatConfiguration.Presentation {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var ordinal: DescriptiveNumberFormatConfiguration.Presentation { fatalError() }
     public static var spellOut: DescriptiveNumberFormatConfiguration.Presentation { fatalError() }
@@ -9152,6 +9210,7 @@ public extension DistributedNotificationCenter {
 }
 
 public extension DistributedNotificationCenter.CenterType {
+    public var hashValue: Int { get { fatalError() } }
     public static var localNotificationCenterType: DistributedNotificationCenter.CenterType { fatalError() }
 }
 
@@ -9174,6 +9233,7 @@ public extension EnergyFormatter {
 public extension ErrorUserInfoKey {
     public static var NSURLErrorKey: ErrorUserInfoKey { fatalError() }
     public static var filePathErrorKey: ErrorUserInfoKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var helpAnchorErrorKey: ErrorUserInfoKey { fatalError() }
     public static var localizedDescriptionKey: ErrorUserInfoKey { fatalError() }
     public static var localizedFailureReasonErrorKey: ErrorUserInfoKey { fatalError() }
@@ -9203,6 +9263,7 @@ public extension FileAttributeKey {
     public static var extensionHidden: FileAttributeKey { fatalError() }
     public static var groupOwnerAccountID: FileAttributeKey { fatalError() }
     public static var groupOwnerAccountName: FileAttributeKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var hfsCreatorCode: FileAttributeKey { fatalError() }
     public static var hfsTypeCode: FileAttributeKey { fatalError() }
     public static var immutable: FileAttributeKey { fatalError() }
@@ -9223,6 +9284,7 @@ public extension FileAttributeKey {
 }
 
 public extension FileAttributeType {
+    public var hashValue: Int { get { fatalError() } }
     public static var typeBlockSpecial: FileAttributeType { fatalError() }
     public static var typeCharacterSpecial: FileAttributeType { fatalError() }
     public static var typeDirectory: FileAttributeType { fatalError() }
@@ -9403,6 +9465,7 @@ public extension FileProtectionType {
     public static var complete: FileProtectionType { fatalError() }
     public static var completeUnlessOpen: FileProtectionType { fatalError() }
     public static var completeUntilFirstUserAuthentication: FileProtectionType { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var none: FileProtectionType { fatalError() }
 }
 
@@ -9451,6 +9514,7 @@ public extension FloatingPointFormatStyle.Attributed {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Double) -> AttributedString { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> FloatingPointFormatStyle.Attributed { fatalError() }
 }
@@ -9464,6 +9528,7 @@ public extension FloatingPointFormatStyle.Currency {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Double) -> String { fatalError() }
     public func grouping(_ group: CurrencyFormatStyleConfiguration.Grouping) -> FloatingPointFormatStyle.Currency { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(code: String, locale: Locale) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var locale: Locale { fatalError() }
@@ -9484,6 +9549,7 @@ public extension FloatingPointFormatStyle.Percent {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Double) -> String { fatalError() }
     public func grouping(_ group: FloatingPointFormatStyle.Percent.Configuration.Grouping) -> FloatingPointFormatStyle.Percent { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
@@ -9500,6 +9566,7 @@ public extension FloatingPointFormatStyle.Percent {
 public extension FloatingPointParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var formatStyle: Format { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var lenient: Bool { fatalError() }
     public func parse(_ value: String) throws -> Format.FormatInput { fatalError() }
@@ -9524,6 +9591,7 @@ public extension FormatStyle {
 public extension FormatStyleCapitalizationContext {
     public static var beginningOfSentence: FormatStyleCapitalizationContext { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var listItem: FormatStyleCapitalizationContext { fatalError() }
     public static var middleOfSentence: FormatStyleCapitalizationContext { fatalError() }
@@ -9561,6 +9629,7 @@ public extension HTTPCookiePropertyKey {
     public static var discard: HTTPCookiePropertyKey { fatalError() }
     public static var domain: HTTPCookiePropertyKey { fatalError() }
     public static var expires: HTTPCookiePropertyKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var maximumAge: HTTPCookiePropertyKey { fatalError() }
     public static var name: HTTPCookiePropertyKey { fatalError() }
     public static var originURL: HTTPCookiePropertyKey { fatalError() }
@@ -9588,6 +9657,7 @@ public extension HTTPCookieStorage {
 }
 
 public extension HTTPCookieStringPolicy {
+    public var hashValue: Int { get { fatalError() } }
     public static var sameSiteLax: HTTPCookieStringPolicy { fatalError() }
     public static var sameSiteStrict: HTTPCookieStringPolicy { fatalError() }
 }
@@ -9650,6 +9720,7 @@ public extension InlinePresentationIntent {
     public static var code: InlinePresentationIntent { fatalError() }
     public static var emphasized: InlinePresentationIntent { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var inlineHTML: InlinePresentationIntent { fatalError() }
     public static var lineBreak: InlinePresentationIntent { fatalError() }
@@ -9688,6 +9759,7 @@ public extension IntegerFormatStyle.Attributed {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Int64) -> AttributedString { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> IntegerFormatStyle.Attributed { fatalError() }
 }
@@ -9701,6 +9773,7 @@ public extension IntegerFormatStyle.Currency {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Int64) -> String { fatalError() }
     public func grouping(_ group: CurrencyFormatStyleConfiguration.Grouping) -> IntegerFormatStyle.Currency { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(code: String, locale: Locale) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var locale: Locale { fatalError() }
@@ -9722,6 +9795,7 @@ public extension IntegerFormatStyle.Percent {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Int64) -> String { fatalError() }
     public func grouping(_ group: IntegerFormatStyle.Percent.Configuration.Grouping) -> IntegerFormatStyle.Percent { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
@@ -9738,6 +9812,7 @@ public extension IntegerFormatStyle.Percent {
 public extension IntegerParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var formatStyle: Format { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var lenient: Bool { fatalError() }
     public func parse(_ value: String) throws -> Format.FormatInput { fatalError() }
@@ -9790,6 +9865,7 @@ public extension JSONSerialization.WritingOptions {
 
 public extension KeyPathComparator {
     public func compare(_ lhs: Compared, _ rhs: Compared) -> ComparisonResult { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var keyPath: any PartialKeyPath<Compared> & Sendable { fatalError() }
     public var order: SortOrder { get { fatalError() } set { fatalError() } }
 }
@@ -9809,6 +9885,7 @@ public extension ListFormatStyle {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Base) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(memberStyle: Style) { fatalError() }
     public var listType: ListFormatStyle.ListType { fatalError() }
@@ -9896,6 +9973,7 @@ public extension Locale.Collation {
     public static func availableCollations(for language: Locale.Language) -> [Locale.Collation] { fatalError() }
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
     public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
@@ -9912,6 +9990,7 @@ public extension Locale.Components {
     public var currency: Locale.Currency? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public var firstDayOfWeek: Locale.Weekday? { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var hourCycle: Locale.HourCycle? { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(identifier: String) { fatalError() }
@@ -9929,6 +10008,7 @@ public extension Locale.Components {
 public extension Locale.Currency {
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
     public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
@@ -9962,6 +10042,7 @@ public extension Locale.Language {
 
 public extension Locale.Language.Components {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(identifier: String) { fatalError() }
     public init(language: Locale.Language) { fatalError() }
@@ -10091,6 +10172,7 @@ public extension Locale.LanguageCode {
 public extension Locale.MeasurementSystem {
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
     public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
@@ -10107,6 +10189,7 @@ public extension Locale.NumberingSystem {
     public static var availableNumberingSystems: [Locale.NumberingSystem] { fatalError() }
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
     public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
@@ -10222,6 +10305,7 @@ public extension Locale.Region {
     public static var guineaBissau: Locale.Region { fatalError() }
     public static var guyana: Locale.Region { fatalError() }
     public static var haiti: Locale.Region { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var heardMcdonaldIslands: Locale.Region { fatalError() }
     public static var honduras: Locale.Region { fatalError() }
     public static var hongKong: Locale.Region { fatalError() }
@@ -10406,6 +10490,7 @@ public extension Locale.Script {
     public static var hanSimplified: Locale.Script { fatalError() }
     public static var hanTraditional: Locale.Script { fatalError() }
     public static var hanifiRohingya: Locale.Script { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var hebrew: Locale.Script { fatalError() }
     public static var hiragana: Locale.Script { fatalError() }
     public var identifier: String { get { fatalError() } set { fatalError() } }
@@ -10440,6 +10525,7 @@ public extension Locale.Script {
 public extension Locale.Subdivision {
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
     public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
@@ -10452,6 +10538,7 @@ public extension Locale.Subdivision {
 public extension Locale.Variant {
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var identifier: String { get { fatalError() } set { fatalError() } }
     public init(_ identifier: String) { fatalError() }
     public init(extendedGraphemeClusterLiteral value: Self.StringLiteralType) { fatalError() }
@@ -10490,6 +10577,7 @@ public extension MachError {
     public var errorUserInfo: [String : Any] { get { fatalError() } }
     public static var exceptionProtected: MachError.Code { fatalError() }
     public static var failure: MachError.Code { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(_ code: Self.Code, userInfo: [String : Any]) { fatalError() }
     public static var invalidAddress: MachError.Code { fatalError() }
     public static var invalidArgument: MachError.Code { fatalError() }
@@ -10625,6 +10713,7 @@ public extension MeasurementFormatUnitUsage {
     public static var focalLength: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
     public static var food: MeasurementFormatUnitUsage<UnitEnergy> { fatalError() }
     public static var general: MeasurementFormatUnitUsage<UnitType> { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var liquid: MeasurementFormatUnitUsage<UnitVolume> { fatalError() }
     public static var person: MeasurementFormatUnitUsage<UnitLength> { fatalError() }
@@ -10661,6 +10750,7 @@ public extension Morphology {
     public var grammaticalCase: Morphology.GrammaticalCase? { fatalError() }
     public var grammaticalGender: Morphology.GrammaticalGender? { fatalError() }
     public var grammaticalPerson: Morphology.GrammaticalPerson? { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var isUnspecified: Bool { get { fatalError() } }
     public var number: Morphology.GrammaticalNumber? { fatalError() }
@@ -10672,6 +10762,7 @@ public extension Morphology {
 
 public extension Morphology.CustomPronoun {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func isSupported(forLanguage language: String) -> Bool { fatalError() }
     public var objectForm: String? { get { fatalError() } set { fatalError() } }
@@ -10713,6 +10804,7 @@ public extension Morphology.PartOfSpeech {
 public extension Morphology.Pronoun {
     public var dependentMorphology: Morphology? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(pronoun: String, morphology: Morphology, dependentMorphology: Morphology?) { fatalError() }
     public var morphology: Morphology { fatalError() }
@@ -10940,6 +11032,7 @@ public extension NSAttributedString.Key {
     public static var agreeWithArgument: NSAttributedString.Key { fatalError() }
     public static var agreeWithConcept: NSAttributedString.Key { fatalError() }
     public static var alternateDescription: NSAttributedString.Key { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var imageURL: NSAttributedString.Key { fatalError() }
     public static var inflectionAlternative: NSAttributedString.Key { fatalError() }
     public static var inflectionRule: NSAttributedString.Key { fatalError() }
@@ -10954,6 +11047,7 @@ public extension NSAttributedString.Key {
 }
 
 public extension NSAttributedStringFormattingContextKey {
+    public var hashValue: Int { get { fatalError() } }
     public static var inflectionConceptsKey: NSAttributedStringFormattingContextKey { fatalError() }
 }
 
@@ -11056,6 +11150,7 @@ public extension NSCalendar.Identifier {
     public static var ethiopicAmeteAlem: NSCalendar.Identifier { fatalError() }
     public static var ethiopicAmeteMihret: NSCalendar.Identifier { fatalError() }
     public static var gregorian: NSCalendar.Identifier { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var hebrew: NSCalendar.Identifier { fatalError() }
     public static var indian: NSCalendar.Identifier { fatalError() }
     public static var islamic: NSCalendar.Identifier { fatalError() }
@@ -11640,6 +11735,7 @@ public extension NSExceptionName {
     public static var destinationInvalidException: NSExceptionName { fatalError() }
     public static var fileHandleOperationException: NSExceptionName { fatalError() }
     public static var genericException: NSExceptionName { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var inconsistentArchiveException: NSExceptionName { fatalError() }
     public static var internalInconsistencyException: NSExceptionName { fatalError() }
     public static var invalidArchiveOperationException: NSExceptionName { fatalError() }
@@ -11795,6 +11891,10 @@ public extension NSFileProviderService {
     public func fileProviderConnection() async throws -> NSXPCConnection { fatalError() }
     public func getFileProviderConnection(completionHandler: @escaping @Sendable (NSXPCConnection?, (any Error)?) -> Void) { fatalError() }
     public var name: NSFileProviderServiceName { get { fatalError() } }
+}
+
+public extension NSFileProviderServiceName {
+    public var hashValue: Int { get { fatalError() } }
 }
 
 public extension NSFileSecurity {
@@ -11964,6 +12064,7 @@ public extension NSItemProviderFileOptions {
 }
 
 public extension NSKeyValueChangeKey {
+    public var hashValue: Int { get { fatalError() } }
     public static var indexesKey: NSKeyValueChangeKey { fatalError() }
     public static var kindKey: NSKeyValueChangeKey { fatalError() }
     public static var newKey: NSKeyValueChangeKey { fatalError() }
@@ -11993,6 +12094,7 @@ public extension NSKeyValueOperator {
     public static var distinctUnionOfArraysKeyValueOperator: NSKeyValueOperator { fatalError() }
     public static var distinctUnionOfObjectsKeyValueOperator: NSKeyValueOperator { fatalError() }
     public static var distinctUnionOfSetsKeyValueOperator: NSKeyValueOperator { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var maximumKeyValueOperator: NSKeyValueOperator { fatalError() }
     public static var minimumKeyValueOperator: NSKeyValueOperator { fatalError() }
     public static var sumKeyValueOperator: NSKeyValueOperator { fatalError() }
@@ -12063,6 +12165,7 @@ public extension NSLinguisticTag {
     public static var conjunction: NSLinguisticTag { fatalError() }
     public static var dash: NSLinguisticTag { fatalError() }
     public static var determiner: NSLinguisticTag { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var idiom: NSLinguisticTag { fatalError() }
     public static var interjection: NSLinguisticTag { fatalError() }
     public static var noun: NSLinguisticTag { fatalError() }
@@ -12089,6 +12192,7 @@ public extension NSLinguisticTag {
 }
 
 public extension NSLinguisticTagScheme {
+    public var hashValue: Int { get { fatalError() } }
     public static var language: NSLinguisticTagScheme { fatalError() }
     public static var lemma: NSLinguisticTagScheme { fatalError() }
     public static var lexicalClass: NSLinguisticTagScheme { fatalError() }
@@ -12183,6 +12287,7 @@ public extension NSLocale.Key {
     public static var decimalSeparator: NSLocale.Key { fatalError() }
     public static var exemplarCharacterSet: NSLocale.Key { fatalError() }
     public static var groupingSeparator: NSLocale.Key { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var identifier: NSLocale.Key { fatalError() }
     public static var languageCode: NSLocale.Key { fatalError() }
     public static var measurementSystem: NSLocale.Key { fatalError() }
@@ -12482,6 +12587,7 @@ public extension NSNotification.Name {
     public static var NSUndoManagerWillRedoChange: NSNotification.Name { fatalError() }
     public static var NSUndoManagerWillUndoChange: NSNotification.Name { fatalError() }
     public static var NSWillBecomeMultiThreaded: NSNotification.Name { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
 }
 
 public extension NSNumber {
@@ -13120,6 +13226,7 @@ public extension NSTextCheckingKey {
     public static var city: NSTextCheckingKey { fatalError() }
     public static var country: NSTextCheckingKey { fatalError() }
     public static var flight: NSTextCheckingKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var jobTitle: NSTextCheckingKey { fatalError() }
     public static var name: NSTextCheckingKey { fatalError() }
     public static var organization: NSTextCheckingKey { fatalError() }
@@ -13508,6 +13615,7 @@ public extension NSValue {
 }
 
 public extension NSValueTransformerName {
+    public var hashValue: Int { get { fatalError() } }
     public static var isNilTransformerName: NSValueTransformerName { fatalError() }
     public static var isNotNilTransformerName: NSValueTransformerName { fatalError() }
     public static var keyedUnarchiveFromDataTransformerName: NSValueTransformerName { fatalError() }
@@ -13627,6 +13735,7 @@ public extension Notification {
     public var customMirror: Mirror { get { fatalError() } }
     public var debugDescription: String { get { fatalError() } }
     public var description: String { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public init(name: Notification.Name, object: Any?, userInfo: [AnyHashable : Any]?) { fatalError() }
     public var name: Notification.Name { fatalError() }
     public var object: Any? { fatalError() }
@@ -13749,6 +13858,7 @@ public extension NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy 
     public static var automatic: NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy { fatalError() }
     public var description: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
 }
 
@@ -13756,6 +13866,7 @@ public extension NumberFormatStyleConfiguration.Grouping {
     public static var automatic: NumberFormatStyleConfiguration.Grouping { fatalError() }
     public var description: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var never: NumberFormatStyleConfiguration.Grouping { fatalError() }
 }
@@ -13765,6 +13876,7 @@ public extension NumberFormatStyleConfiguration.Notation {
     public static var compactName: NumberFormatStyleConfiguration.Notation { fatalError() }
     public var description: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var scientific: NumberFormatStyleConfiguration.Notation { fatalError() }
 }
@@ -13772,6 +13884,7 @@ public extension NumberFormatStyleConfiguration.Notation {
 public extension NumberFormatStyleConfiguration.Precision {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static func fractionLength(_ length: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static func integerAndFractionLength(integer: Int, fraction: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
     public static func integerLength(_ length: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
@@ -13910,10 +14023,14 @@ public extension OperationQueue.SchedulerTimeType {
     public static prefix func ...(minimum: Self) -> PartialRangeFrom<Self> { fatalError() }
     public static func ...(minimum: Self, maximum: Self) -> ClosedRange<Self> { fatalError() }
     public static prefix func ..<(maximum: Self) -> PartialRangeUpTo<Self> { fatalError() }
+    public static func <=(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >=(lhs: Self, rhs: Self) -> Bool { fatalError() }
     public func advanced(by n: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType { fatalError() }
     public var date: Date { fatalError() }
     public func distance(to other: OperationQueue.SchedulerTimeType) -> OperationQueue.SchedulerTimeType.Stride { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(_ date: Date) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
 }
@@ -13930,6 +14047,9 @@ public extension OperationQueue.SchedulerTimeType.Stride {
     public static prefix func ...(minimum: Self) -> PartialRangeFrom<Self> { fatalError() }
     public static func ...(minimum: Self, maximum: Self) -> ClosedRange<Self> { fatalError() }
     public static prefix func ..<(maximum: Self) -> PartialRangeUpTo<Self> { fatalError() }
+    public static func <=(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >(lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public static func >=(lhs: Self, rhs: Self) -> Bool { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public init(_ timeInterval: TimeInterval) { fatalError() }
     public init?<T>(exactly source: T) where T : BinaryInteger { fatalError() }
@@ -14068,6 +14188,7 @@ public extension POSIXError {
     public var errorCode: Int { get { fatalError() } }
     public static var errorDomain: String { fatalError() }
     public var errorUserInfo: [String : Any] { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public init(_ code: Self.Code, userInfo: [String : Any]) { fatalError() }
     public var localizedDescription: String { get { fatalError() } }
     public var userInfo: [String : Any] { get { fatalError() } }
@@ -14097,6 +14218,7 @@ public extension PersonNameComponents {
     public var familyName: String? { get { fatalError() } set { fatalError() } }
     public func formatted() -> String { fatalError() }
     public var givenName: String? { get { fatalError() } set { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public init(_ value: String) throws { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(namePrefix: String?, givenName: String?, middleName: String?, familyName: String?, nameSuffix: String?, nickname: String?, phoneticRepresentation: PersonNameComponents?) { fatalError() }
@@ -14111,6 +14233,7 @@ public extension PersonNameComponents.AttributedStyle {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: PersonNameComponents) -> AttributedString { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
@@ -14123,6 +14246,7 @@ public extension PersonNameComponents.FormatStyle {
     public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: PersonNameComponents) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(style: PersonNameComponents.FormatStyle.Style, locale: Locale) { fatalError() }
     public var locale: Locale { fatalError() }
@@ -14139,6 +14263,7 @@ public extension PersonNameComponents.FormatStyle.Style {
 public extension PersonNameComponents.ParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var name: PersonNameComponents.ParseStrategy { fatalError() }
     public func parse(_ value: String) throws -> PersonNameComponents { fatalError() }
@@ -14225,6 +14350,7 @@ public extension PredicateError {
     public var debugDescription: String { get { fatalError() } }
     public static var forceCastFailure: PredicateError { fatalError() }
     public static var forceUnwrapFailure: PredicateError { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var invalidInput: PredicateError { fatalError() }
     public var localizedDescription: String { get { fatalError() } }
     public static var undefinedVariable: PredicateError { fatalError() }
@@ -14471,6 +14597,7 @@ public extension PresentationIntent {
     public var count: Int { get { fatalError() } }
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var indentationLevel: Int { get { fatalError() } }
     public init(_ kind: PresentationIntent.Kind, identity: Int, parent: PresentationIntent?) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -14481,6 +14608,7 @@ public extension PresentationIntent {
 public extension PresentationIntent.IntentType {
     public var debugDescription: String { get { fatalError() } }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public var identity: Int { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var kind: PresentationIntent.Kind { fatalError() }
@@ -14489,6 +14617,7 @@ public extension PresentationIntent.IntentType {
 public extension PresentationIntent.TableColumn {
     public var alignment: PresentationIntent.TableColumn.Alignment { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(alignment: PresentationIntent.TableColumn.Alignment) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
 }
@@ -14605,12 +14734,14 @@ public extension Progress.FileOperationKind {
     public static var decompressingAfterDownloading: Progress.FileOperationKind { fatalError() }
     public static var downloading: Progress.FileOperationKind { fatalError() }
     public static var duplicating: Progress.FileOperationKind { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var receiving: Progress.FileOperationKind { fatalError() }
     public static var uploading: Progress.FileOperationKind { fatalError() }
 }
 
 public extension ProgressKind {
     public static var file: ProgressKind { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
 }
 
 public extension ProgressUserInfoKey {
@@ -14622,6 +14753,7 @@ public extension ProgressUserInfoKey {
     public static var fileOperationKindKey: ProgressUserInfoKey { fatalError() }
     public static var fileTotalCountKey: ProgressUserInfoKey { fatalError() }
     public static var fileURLKey: ProgressUserInfoKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var throughputKey: ProgressUserInfoKey { fatalError() }
 }
 
@@ -14747,6 +14879,7 @@ public extension Stream.Event {
 public extension Stream.PropertyKey {
     public static var dataWrittenToMemoryStreamKey: Stream.PropertyKey { fatalError() }
     public static var fileCurrentOffsetKey: Stream.PropertyKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var networkServiceType: Stream.PropertyKey { fatalError() }
     public static var socketSecurityLevelKey: Stream.PropertyKey { fatalError() }
     public static var socksProxyConfigurationKey: Stream.PropertyKey { fatalError() }
@@ -14755,12 +14888,14 @@ public extension Stream.PropertyKey {
 public extension StreamNetworkServiceTypeValue {
     public static var background: StreamNetworkServiceTypeValue { fatalError() }
     public static var callSignaling: StreamNetworkServiceTypeValue { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var video: StreamNetworkServiceTypeValue { fatalError() }
     public static var voIP: StreamNetworkServiceTypeValue { fatalError() }
     public static var voice: StreamNetworkServiceTypeValue { fatalError() }
 }
 
 public extension StreamSOCKSProxyConfiguration {
+    public var hashValue: Int { get { fatalError() } }
     public static var hostKey: StreamSOCKSProxyConfiguration { fatalError() }
     public static var passwordKey: StreamSOCKSProxyConfiguration { fatalError() }
     public static var portKey: StreamSOCKSProxyConfiguration { fatalError() }
@@ -14769,11 +14904,13 @@ public extension StreamSOCKSProxyConfiguration {
 }
 
 public extension StreamSOCKSProxyVersion {
+    public var hashValue: Int { get { fatalError() } }
     public static var version4: StreamSOCKSProxyVersion { fatalError() }
     public static var version5: StreamSOCKSProxyVersion { fatalError() }
 }
 
 public extension StreamSocketSecurityLevel {
+    public var hashValue: Int { get { fatalError() } }
     public static var negotiatedSSL: StreamSocketSecurityLevel { fatalError() }
     public static var none: StreamSocketSecurityLevel { fatalError() }
     public static var ssLv2: StreamSocketSecurityLevel { fatalError() }
@@ -14785,6 +14922,7 @@ public extension StringEncodingDetectionOptionsKey {
     public static var allowLossyKey: StringEncodingDetectionOptionsKey { fatalError() }
     public static var disallowedEncodingsKey: StringEncodingDetectionOptionsKey { fatalError() }
     public static var fromWindowsKey: StringEncodingDetectionOptionsKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var likelyLanguageKey: StringEncodingDetectionOptionsKey { fatalError() }
     public static var lossySubstitutionKey: StringEncodingDetectionOptionsKey { fatalError() }
     public static var suggestedEncodingsKey: StringEncodingDetectionOptionsKey { fatalError() }
@@ -14794,12 +14932,14 @@ public extension StringEncodingDetectionOptionsKey {
 public extension StringStyle {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: String) -> String { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public func locale(_ locale: Locale) -> Self { fatalError() }
 }
 
 public extension StringTransform {
     public static var fullwidthToHalfwidth: StringTransform { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var hiraganaToKatakana: StringTransform { fatalError() }
     public static var latinToArabic: StringTransform { fatalError() }
     public static var latinToCyrillic: StringTransform { fatalError() }
@@ -14821,6 +14961,7 @@ public extension TermOfAddress {
     public static var currentUser: TermOfAddress { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static var feminine: TermOfAddress { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public var language: Locale.Language? { get { fatalError() } }
     public static func localized(language: Locale.Language, pronouns: [Morphology.Pronoun]) -> TermOfAddress { fatalError() }
@@ -15038,6 +15179,7 @@ public extension URL.FormatStyle {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: URL) -> String { fatalError() }
     public func fragment(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public func host(_ strategy: URL.FormatStyle.HostDisplayOption) -> URL.FormatStyle { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(scheme: URL.FormatStyle.ComponentDisplayOption, user: URL.FormatStyle.ComponentDisplayOption, password: URL.FormatStyle.ComponentDisplayOption, host: URL.FormatStyle.HostDisplayOption, port: URL.FormatStyle.ComponentDisplayOption, path: URL.FormatStyle.ComponentDisplayOption, query: URL.FormatStyle.ComponentDisplayOption, fragment: URL.FormatStyle.ComponentDisplayOption) { fatalError() }
@@ -15061,6 +15203,7 @@ public extension URL.FormatStyle.ComponentDisplayOption {
     public var description: String { get { fatalError() } }
     public static func displayWhen(_ component: URL.FormatStyle.Component, matches requirements: Set<String>) -> URL.FormatStyle.ComponentDisplayOption { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var never: URL.FormatStyle.ComponentDisplayOption { fatalError() }
     public static var omitIfHTTPFamily: URL.FormatStyle.ComponentDisplayOption { fatalError() }
@@ -15072,6 +15215,7 @@ public extension URL.FormatStyle.HostDisplayOption {
     public var description: String { get { fatalError() } }
     public static func displayWhen(_ component: URL.FormatStyle.Component, matches requirements: Set<String>) -> URL.FormatStyle.HostDisplayOption { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public static var never: URL.FormatStyle.HostDisplayOption { fatalError() }
     public static var omitIfHTTPFamily: URL.FormatStyle.HostDisplayOption { fatalError() }
@@ -15085,6 +15229,7 @@ public extension URL.ParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public func fragment(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public func host(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(scheme: URL.ParseStrategy.ComponentParseStrategy<String>, user: URL.ParseStrategy.ComponentParseStrategy<String>, password: URL.ParseStrategy.ComponentParseStrategy<String>, host: URL.ParseStrategy.ComponentParseStrategy<String>, port: URL.ParseStrategy.ComponentParseStrategy<Int>, path: URL.ParseStrategy.ComponentParseStrategy<String>, query: URL.ParseStrategy.ComponentParseStrategy<String>, fragment: URL.ParseStrategy.ComponentParseStrategy<String>) { fatalError() }
@@ -15218,6 +15363,7 @@ public extension URLError {
     public var failureURLString: String? { get { fatalError() } }
     public static var fileDoesNotExist: URLError.Code { fatalError() }
     public static var fileIsDirectory: URLError.Code { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var httpTooManyRedirects: URLError.Code { fatalError() }
     public init(_ code: Self.Code, userInfo: [String : Any]) { fatalError() }
     public static var internationalRoamingOff: URLError.Code { fatalError() }
@@ -15278,6 +15424,7 @@ public extension URLError.Code {
     public static var downloadDecodingFailedToComplete: URLError.Code { fatalError() }
     public static var fileDoesNotExist: URLError.Code { fatalError() }
     public static var fileIsDirectory: URLError.Code { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var httpTooManyRedirects: URLError.Code { fatalError() }
     public static var internationalRoamingOff: URLError.Code { fatalError() }
     public static var networkConnectionLost: URLError.Code { fatalError() }
@@ -15308,6 +15455,7 @@ public extension URLFileProtection {
     public static var complete: URLFileProtection { fatalError() }
     public static var completeUnlessOpen: URLFileProtection { fatalError() }
     public static var completeUntilFirstUserAuthentication: URLFileProtection { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var none: URLFileProtection { fatalError() }
 }
 
@@ -15315,6 +15463,7 @@ public extension URLFileResourceType {
     public static var blockSpecial: URLFileResourceType { fatalError() }
     public static var characterSpecial: URLFileResourceType { fatalError() }
     public static var directory: URLFileResourceType { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var namedPipe: URLFileResourceType { fatalError() }
     public static var regular: URLFileResourceType { fatalError() }
     public static var socket: URLFileResourceType { fatalError() }
@@ -15376,6 +15525,7 @@ public extension URLRequest {
     public var customMirror: Mirror { get { fatalError() } }
     public var debugDescription: String { get { fatalError() } }
     public var description: String { get { fatalError() } }
+    public var hashValue: Int { get { fatalError() } }
     public var httpBody: Data? { get { fatalError() } set { fatalError() } }
     public var httpBodyStream: InputStream? { get { fatalError() } set { fatalError() } }
     public var httpMethod: String? { get { fatalError() } set { fatalError() } }
@@ -15394,6 +15544,7 @@ public extension URLRequest {
 public extension URLResource {
     public var bundle: Bundle { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public init(from decoder: any Decoder) throws { fatalError() }
     public init(name: String, subdirectory: String?, locale: Locale, bundle: Bundle) { fatalError() }
     public var locale: Locale { fatalError() }
@@ -15424,6 +15575,7 @@ public extension URLResourceKey {
     public static var fileSizeKey: URLResourceKey { fatalError() }
     public static var generationIdentifierKey: URLResourceKey { fatalError() }
     public static var hasHiddenExtensionKey: URLResourceKey { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var isAliasFileKey: URLResourceKey { fatalError() }
     public static var isApplicationKey: URLResourceKey { fatalError() }
     public static var isDirectoryKey: URLResourceKey { fatalError() }
@@ -15931,20 +16083,24 @@ public extension URLSessionWebSocketTask {
 
 public extension URLThumbnailDictionaryItem {
     public static var NSThumbnail1024x1024SizeKey: URLThumbnailDictionaryItem { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
 }
 
 public extension URLUbiquitousItemDownloadingStatus {
     public static var current: URLUbiquitousItemDownloadingStatus { fatalError() }
     public static var downloaded: URLUbiquitousItemDownloadingStatus { fatalError() }
+    public var hashValue: Int { get { fatalError() } }
     public static var notDownloaded: URLUbiquitousItemDownloadingStatus { fatalError() }
 }
 
 public extension URLUbiquitousSharedItemPermissions {
+    public var hashValue: Int { get { fatalError() } }
     public static var readOnly: URLUbiquitousSharedItemPermissions { fatalError() }
     public static var readWrite: URLUbiquitousSharedItemPermissions { fatalError() }
 }
 
 public extension URLUbiquitousSharedItemRole {
+    public var hashValue: Int { get { fatalError() } }
     public static var owner: URLUbiquitousSharedItemRole { fatalError() }
     public static var participant: URLUbiquitousSharedItemRole { fatalError() }
 }
@@ -15990,6 +16146,10 @@ public extension UndoManager {
     public var undoMenuItemTitle: String { get { fatalError() } }
     public func undoMenuTitle(forUndoActionName actionName: String) -> String { fatalError() }
     public func undoNestedGroup() { fatalError() }
+}
+
+public extension UndoManager.UserInfoKey {
+    public var hashValue: Int { get { fatalError() } }
 }
 
 public extension UnitAcceleration {
