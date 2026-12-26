@@ -19,7 +19,7 @@ struct App {
         mos.addObject(NSString(utf8String: "two"))
         mos.insertObject(NSString(utf8String: "zero"), atIndex: 0)
         mos.removeObjectAtIndex(2)
-        print("moset=\(mos.count()) \(String(cString: (mos.firstObject() as! NSString).utf8String!)) \(String(cString: (mos.lastObject() as! NSString).utf8String!)) \(String(cString: (mos.objectAtIndex(1) as! NSString).utf8String!))")
+        print("moset=\(mos.count()) \(String(cString: (mos.firstObject as! NSString).utf8String!)) \(String(cString: (mos.lastObject as! NSString).utf8String!)) \(String(cString: (mos.objectAtIndex(1) as! NSString).utf8String!))")
         let mos2 = NSMutableOrderedSet()
         mos2.addObject(NSString(utf8String: "c"))
         mos2.addObject(NSString(utf8String: "a"))
@@ -31,10 +31,10 @@ struct App {
             if xs > ys { return 1 }
             return 0
         }
-        let sortedArr = mos2.array()
-        let arr = os.array()
-        let set = os.set()
-        print("moset2=\(String(cString: sortedArr.stringAt(0)!.utf8String!))\(String(cString: sortedArr.stringAt(1)!.utf8String!))\(String(cString: sortedArr.stringAt(2)!.utf8String!)) arr=\(arr.count()) set=\(set.count()) eq=\(os.isEqualToOrderedSet(NSOrderedSet.orderedSetWithArray(arr)))")
+        let sortedArr = mos2.array
+        let arr = os.array
+        let set = os.set
+        print("moset2=\(String(cString: (sortedArr[0] as! NSString).utf8String!))\(String(cString: (sortedArr[1] as! NSString).utf8String!))\(String(cString: (sortedArr[2] as! NSString).utf8String!)) arr=\(arr.count) set=\(set.count) eq=\(os.isEqualToOrderedSet(NSOrderedSet.orderedSetWithArray(os.arrayValue())))")
 
         // ---- NSByteCountFormatter ----
         let bc = NSByteCountFormatter()
@@ -86,6 +86,6 @@ struct App {
         let u = outer.underlyingError()!
         print("err=\(String(cString: outer.localizedDescription.utf8String!)) reason=\(String(cString: outer.localizedFailureReason!.utf8String!)) under=\(String(cString: u.errorDomain()!)):\(u.errorCode()) help=\(String(cString: outer.helpAnchor!.utf8String!))")
         let ev = outer.userInfoValue(NSString(utf8String: "extra")) as! NSString
-        print("err2=\(String(cString: ev.utf8String!)) keys=\(ui.allKeys().count()) desc=\(String(cString: outer.descriptionString().utf8String!))")
+        print("err2=\(String(cString: ev.utf8String!)) keys=\(ui.allKeys.count) desc=\(String(cString: outer.descriptionString().utf8String!))")
     }
 }

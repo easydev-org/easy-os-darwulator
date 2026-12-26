@@ -464,7 +464,7 @@ public class NSTask: NSObject {
     @objc public func setEnvironment(_ e: NSDictionary?) {
         guard let e else { environment = nil; return }
         var out: [String: String] = [:]
-        let keys = e.allKeys()
+        let keys = e.allKeysArray()
         for i in 0..<keys.count() {
             if let k = keys.stringAt(i)?.utf8String, let v = e.stringForKey(NSString(utf8String: k))?.utf8String {
                 out[String(cString: k)] = String(cString: v)
@@ -1073,7 +1073,7 @@ private func _dwP22DeserializeWrapper(_ w: NSFileWrapper, _ data: Data) -> Bool 
     if let d = root.objectForKey(NSString(utf8String: "data")) as? NSData { w.regularFileContents = Data(d) }
     if let s = root.stringForKey(NSString(utf8String: "link"))?.utf8String { w.symbolicLinkDestination = String(cString: s) }
     if let ch = root.objectForKey(NSString(utf8String: "children")) as? NSDictionary {
-        let keys = ch.allKeys()
+        let keys = ch.allKeysArray()
         for i in 0..<keys.count() {
             guard let k = keys.stringAt(i)?.utf8String, let sub = ch.objectForKey(NSString(utf8String: k)) as? NSData else { continue }
             let child = NSFileWrapper()
@@ -1180,16 +1180,16 @@ public class NSURLCache: NSObject {
     }
     @objc public class func sharedURLCache() -> NSURLCache { return _shared! }
     public func cachedResponse(for request: NSURLRequest) -> CachedURLResponse? {
-        guard let u = request.url?.absoluteString().map({ String(cString: $0) }) else { return nil }
+        guard let u = request.url?.absoluteStringCString().map({ String(cString: $0) }) else { return nil }
         guard let (d, r) = store[u] else { return nil }
         return CachedURLResponse(response: r, data: d)
     }
     public func storeCachedResponse(_ cachedResponse: CachedURLResponse, for request: NSURLRequest) {
-        guard let u = request.url?.absoluteString().map({ String(cString: $0) }) else { return }
+        guard let u = request.url?.absoluteStringCString().map({ String(cString: $0) }) else { return }
         store[u] = (cachedResponse.data, cachedResponse.response)
     }
     public func removeCachedResponse(for request: NSURLRequest) {
-        if let u = request.url?.absoluteString().map({ String(cString: $0) }) { store.removeValue(forKey: u) }
+        if let u = request.url?.absoluteStringCString().map({ String(cString: $0) }) { store.removeValue(forKey: u) }
     }
     public func removeAllCachedResponses() { store.removeAll() }
     @objc public func cachedResponseCount() -> Int { return store.count }
@@ -1232,7 +1232,7 @@ public class NSURLSessionConfiguration: NSObject {
     @objc public func setHTTPAdditionalHeaders(_ h: NSDictionary?) {
         guard let h else { HTTPAdditionalHeaders = [:]; return }
         var out: [String: String] = [:]
-        let keys = h.allKeys()
+        let keys = h.allKeysArray()
         for i in 0..<keys.count() {
             if let k = keys.stringAt(i)?.utf8String, let v = h.stringForKey(NSString(utf8String: k))?.utf8String {
                 out[String(cString: k)] = String(cString: v)

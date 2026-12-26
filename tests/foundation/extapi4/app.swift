@@ -32,7 +32,7 @@ struct App {
         let loc = NSLocale.currentLocale
         print("loc=\(loc.localeIdentifier) \(NSLocale.preferredLanguages.count) \(loc.localizedString(forKey: NSString(utf8String: "k"), value: NSString(utf8String: "v"), table: nil).utf8String.map { String(cString: $0) } ?? "") \(NSLocale.availableLocaleIdentifiers.count)")
         let b = NSBundle.mainBundle()
-        print("bundle=\(String(cString: b.bundleURL().path()!)) \(b.load()) \(b.isLoaded()) \(b.localizedString(forKey: NSString(utf8String: "k"), value: nil, table: nil).utf8String.map { String(cString: $0) } ?? "")")
+        print("bundle=\(String(cString: b.bundleURL().pathCString()!)) \(b.load()) \(b.isLoaded()) \(b.localizedString(forKey: NSString(utf8String: "k"), value: nil, table: nil).utf8String.map { String(cString: $0) } ?? "")")
         // NSLog goes to stderr
         NSLog("nslog=%@ %d", "ok", 7)
     }

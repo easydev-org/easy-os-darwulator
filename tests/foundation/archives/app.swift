@@ -107,24 +107,24 @@ struct App {
         badTask.resume()
         print("sessionErr=\(errCode)")
 
-        let murl = NSURL(filePath: u.path()!)
+        let murl = NSURL(filePath: u.pathCString()!)
         let mresp = NSHTTPURLResponse(url: murl, statusCode: 404, httpVersion: NSString(utf8String: "HTTP/1.1"), headerFields: nil)
-        print("resp=\(mresp.statusCode()) \(murl.lastPathComponent().map { String(cString: $0) } ?? "")")
+        print("resp=\(mresp.statusCode()) \(murl.lastPathComponentCString().map { String(cString: $0) } ?? "")")
 
         // ---- NSFileCoordinator ----
         var coordRead = ""
         var coordWrite = ""
         let coord = NSFileCoordinator()
         coord.coordinateReadingItemObjC(u, options: 0, error: nil) { url in
-            if let d = NSData(contentsOfFile: url.path()!) {
+            if let d = NSData(contentsOfFile: url.pathCString()!) {
                 let b = d.bytes()!
                 coordRead = String(decoding: (0..<d.length-1).map { b[$0] }, as: UTF8.self)
             }
         }
         let outPath = "/tmp/dw_arch_coord.txt"
         coord.coordinateWritingItemObjC(NSURL(filePath: outPath), options: 0, error: nil) { url in
-            _ = NSData(bytes: [111, 107, 10], count: 3).writeToFile(url.path()!)
-            if let d = NSData(contentsOfFile: url.path()!) {
+            _ = NSData(bytes: [111, 107, 10], count: 3).writeToFile(url.pathCString()!)
+            if let d = NSData(contentsOfFile: url.pathCString()!) {
                 let b = d.bytes()!
                 coordWrite = String(decoding: (0..<d.length-1).map { b[$0] }, as: UTF8.self)
             }

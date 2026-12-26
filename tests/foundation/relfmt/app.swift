@@ -24,7 +24,7 @@ struct App {
         let hrel2 = URL(string: "https://other.org:8443/y/z", relativeTo: hbase)!
         print("rel9=\(hrel2.absoluteString) host=\(hrel2.host ?? "nil") port=\(hrel2.port ?? -1)")
         let nsrel = NSURL.URLWithString("sub/file.txt", relativeTo: NSURL(filePath: "/base/dir/"))!
-        print("rel10=\(String(cString: nsrel.absoluteString()!)) \(String(cString: nsrel.path()!))")
+        print("rel10=\(String(cString: nsrel.absoluteStringCString()!)) \(String(cString: nsrel.pathCString()!))")
         print("rel11=\(String(cString: NSURL(string: "https://a.example:99/p/q?x=1#yy")!.hostString()!.utf8String!)) \(NSURL(string: "https://a.example:99/p/q?x=1#yy")!.portNumber()) \(NSURL(filePath: "/x").portNumber())")
         print("std=\(URL(string: "file:///a//b/./c/../d/")!.standardizedFileURL.path) \(URL(fileURLWithPath: "/a/./b/../c").standardizedFileURL.path)")
 

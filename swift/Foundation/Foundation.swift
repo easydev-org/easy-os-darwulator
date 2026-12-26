@@ -395,7 +395,13 @@ public class NSDictionary: NSObject {
     }
 
     /// All keys (CF keys + extras keys) as an NSArray of NSString.
-    @objc public func allKeys() -> NSArray {
+    @objc public var allKeys: [Any] {
+        let a = allKeysArray()
+        var out: [Any] = []
+        for i in 0..<a.count() { if let o = a.objectAt(i) { out.append(o) } }
+        return out
+    }
+    @objc public func allKeysArray() -> NSArray {
         let arr = NSArray()
         let n = CFDictionaryGetCount(cf)
         if n > 0 {
@@ -474,10 +480,14 @@ public class NSURL: NSObject {
         if let s { CFRelease(s) }
     }
 
-    @objc public func path() -> UnsafePointer<CChar>? { dupCString(CFURLCopyFileSystemPath(cf, 0)) }
-    @objc public func lastPathComponent() -> UnsafePointer<CChar>? { dupCString(CFURLCopyLastPathComponent(cf)) }
-    @objc public func pathExtension() -> UnsafePointer<CChar>? { dupCString(CFURLCopyPathExtension(cf)) }
-    @objc public func absoluteString() -> UnsafePointer<CChar>? { dupCString(CFURLGetString(cf)) }
+    @objc public var path: String? { dupCString(CFURLCopyFileSystemPath(cf, 0)).map { String(cString: $0) } }
+    @objc public var lastPathComponent: String? { dupCString(CFURLCopyLastPathComponent(cf)).map { String(cString: $0) } }
+    @objc public var pathExtension: String? { dupCString(CFURLCopyPathExtension(cf)).map { String(cString: $0) } }
+    @objc public var absoluteString: String? { dupCString(CFURLGetString(cf)).map { String(cString: $0) } }
+    @objc public func pathCString() -> UnsafePointer<CChar>? { dupCString(CFURLCopyFileSystemPath(cf, 0)) }
+    @objc public func lastPathComponentCString() -> UnsafePointer<CChar>? { dupCString(CFURLCopyLastPathComponent(cf)) }
+    @objc public func pathExtensionCString() -> UnsafePointer<CChar>? { dupCString(CFURLCopyPathExtension(cf)) }
+    @objc public func absoluteStringCString() -> UnsafePointer<CChar>? { dupCString(CFURLGetString(cf)) }
 
     @objc public func appendingPathComponent(_ comp: UnsafePointer<CChar>?) -> NSURL {
         return NSURL(appending: cf, comp: comp)
@@ -519,7 +529,8 @@ public class NSURL: NSObject {
         guard let u else { return nil }
         return NSURL(rawCF: u)
     }
-    @objc public func absoluteURL() -> NSURL { return self }
+    public var absoluteURL: URL? { return URL(self) }
+    @objc public func absoluteURLValue() -> NSURL { return self }
     @objc public func hostString() -> NSString? {
         let u = URL(self)
         if let h = u.host { return NSString(utf8String: h) }
@@ -534,7 +545,6 @@ public class NSURL: NSObject {
         if let p = URL(self).password { return NSString(utf8String: p) }
         return nil
     }
-    public var absoluteURLValue: URL? { return URL(self) }
     public var baseURL: URL? { return nil }
     @objc public func standardizedURL() -> NSURL {
         return NSURL(rawCF: CFURLCopyStandardizedURL(cf))
@@ -552,13 +562,13 @@ public class NSURL: NSObject {
         dw_free_raw(UnsafeMutableRawPointer(mutating: p))
         return r
     }
-    public func query() -> String? {
+    public var query: String? {
         guard let p = dupCString(CFURLCopyQueryString(cf, nil)) else { return nil }
         let r = String(cString: p)
         dw_free_raw(UnsafeMutableRawPointer(mutating: p))
         return r
     }
-    public func fragment() -> String? {
+    public var fragment: String? {
         guard let p = dupCString(CFURLCopyFragment(cf, nil)) else { return nil }
         let r = String(cString: p)
         dw_free_raw(UnsafeMutableRawPointer(mutating: p))
@@ -576,7 +586,13 @@ public class NSURL: NSObject {
     @objc public func URLByDeletingPathExtension() -> NSURL {
         return NSURL(rawCF: CFURLCreateCopyDeletingPathExtension(nil, cf))
     }
-    @objc public func pathComponents() -> NSArray {
+    public var pathComponents: [String]? {
+        let arr = pathComponentsArray()
+        var out: [String] = []
+        for i in 0..<arr.count() { if let s = arr.stringAt(i), let p = s.utf8String { out.append(String(cString: p)) } }
+        return out
+    }
+    @objc public func pathComponentsArray() -> NSArray {
         let arr = NSArray()
         guard let p = CFURLCopyPathComponents(cf) else { return arr }
         let n = CFArrayGetCount(p)
@@ -1265,7 +1281,7 @@ public class NSJSONSerialization: NSObject {
         }
         if dw_objc_isKindOf(raw, "NSDictionary") {
             let d = obj as! NSDictionary
-            let keys = d.allKeys()
+            let keys = d.allKeysArray()
             for i in 0..<keys.count() {
                 guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { return 0 }
                 let ks = k as! NSString
@@ -1447,7 +1463,7 @@ public class NSError: NSObject {
     @objc public var userInfo: [String : Any] {
         var out: [String : Any] = [:]
         if let ui = _userInfo {
-            for k in ui.allKeys().allObjectsSwift() {
+            for k in ui.allKeysArray().allObjectsSwift() {
                 if let ks = k as? NSString, let s = ks.utf8String { out[String(cString: s)] = ui.objectForKey(ks) as Any }
             }
         }
@@ -1534,12 +1550,25 @@ public class NSNotification: NSObject {
         self.userInfoDict = userInfo
         super.init()
     }
-    @objc public func name() -> NSString { return nameStr }
-    @objc public func object() -> NSObject? {
+    public var name: NSNotification.Name { return NSNotification.Name(rawValue: nameStr.utf8String.map { String(cString: $0) } ?? "") }
+    @objc public func nameValue() -> NSString { return nameStr }
+    public var object: Any? {
         guard let o = objectRef else { return nil }
         return Unmanaged<NSObject>.fromOpaque(o).takeUnretainedValue()
     }
-    @objc public func userInfo() -> NSDictionary? { return userInfoDict }
+    public var userInfo: [AnyHashable : Any]? {
+        guard let ui = userInfoDict else { return nil }
+        var out: [AnyHashable : Any] = [:]
+        for k in ui.allKeysArray().allObjectsSwift() {
+            if let ks = k as? NSString, let s = ks.utf8String { out[AnyHashable(s)] = ui.objectForKey(ks) as Any }
+        }
+        return out
+    }
+    @objc public func objectValue() -> NSObject? {
+        guard let o = objectRef else { return nil }
+        return Unmanaged<NSObject>.fromOpaque(o).takeUnretainedValue()
+    }
+    @objc public func userInfoValue() -> NSDictionary? { return userInfoDict }
 }
 
 @objc(NSNotificationCenter)
@@ -1584,9 +1613,9 @@ public class NSNotificationCenter: NSObject {
         NSNotificationCenter.deliver(note, name: String(cString: name.utf8String!), object: object)
     }
     @objc public func postNotification(_ note: NSNotification) {
-        let n = note.name()
+        let n = note.nameValue()
         CFNotificationCenterPostNotification(cf, n.cfValue(), nil, nil, 1)
-        NSNotificationCenter.deliver(note, name: String(cString: n.utf8String!), object: note.object())
+        NSNotificationCenter.deliver(note, name: String(cString: n.utf8String!), object: note.objectValue())
     }
     @objc public func addObserverRaw(_ observer: UnsafeRawPointer?, _ callback: UnsafeRawPointer?, _ name: NSString?) {
         CFNotificationCenterAddObserver(cf, observer, callback, name?.cfValue(), nil, 0)
@@ -2844,10 +2873,10 @@ public struct URL: Equatable, Hashable, Codable {
         guard let u else { return nil }
         self.ns = NSURL(rawCF: u)
     }
-    public var path: String { String(cString: ns.path()!) }
-    public var lastPathComponent: String { String(cString: ns.lastPathComponent()!) }
-    public var pathExtension: String { String(cString: ns.pathExtension()!) }
-    public var absoluteString: String { String(cString: ns.absoluteString()!) }
+    public var path: String { ns.path ?? "" }
+    public var lastPathComponent: String { ns.lastPathComponent ?? "" }
+    public var pathExtension: String { ns.pathExtension ?? "" }
+    public var absoluteString: String { ns.absoluteString ?? "" }
     public var relativePath: String { return path }
     public var isFileURL: Bool { return scheme == nil || scheme == "file" }
     private func authorityPart() -> String? {
@@ -2921,7 +2950,7 @@ public struct URL: Equatable, Hashable, Codable {
         return URL(fileURLWithPath: p)
     }
     public var pathComponents: [String] {
-        let arr = ns.pathComponents()
+        let arr = ns.pathComponentsArray()
         var out: [String] = []
         for i in 0..<arr.count() { if let s = arr.stringAt(i)?.utf8String { out.append(String(cString: s)) } }
         return out
@@ -2929,8 +2958,8 @@ public struct URL: Equatable, Hashable, Codable {
     public var standardizedFileURL: URL { return URL(ns.standardizedURL()) }
     public var standardized: URL { return URL(ns.standardizedURL()) }
     public func resolvingSymlinksInPath() -> URL { return URL(ns.resolvingSymlinksInPathURL()) }
-    public var query: String? { return ns.query() }
-    public var fragment: String? { return ns.fragment() }
+    public var query: String? { return ns.query }
+    public var fragment: String? { return ns.fragment }
     public var scheme: String? { return ns.schemeString().flatMap { $0.utf8String.map { String(cString: $0) } } }
     public func checkResourceIsReachable() throws -> Bool { return true }
     public var resourceValues: URLResourceValues { return URLResourceValues() }
@@ -5087,8 +5116,10 @@ public class NSIndexSet: NSObject {
         return NSIndexSet(indexes: Array(r.location..<(r.location + r.length)))
     }
     @objc public func count() -> Int { return indexes.count }
-    @objc public func firstIndex() -> Int { return indexes.first ?? NSNotFound }
-    @objc public func lastIndex() -> Int { return indexes.last ?? NSNotFound }
+    @objc public var firstIndex: Int { return indexes.first ?? NSNotFound }
+    @objc public func firstIndexValue() -> Int { return firstIndex }
+    @objc public var lastIndex: Int { return indexes.last ?? NSNotFound }
+    @objc public func lastIndexValue() -> Int { return lastIndex }
     @objc public func containsIndex(_ i: Int) -> Int32 { return indexes.contains(i) ? 1 : 0 }
     @objc public func indexAt(_ pos: Int) -> Int { return pos >= 0 && pos < indexes.count ? indexes[pos] : NSNotFound }
     @objc public func indexGreaterThanOrEqualToIndex(_ i: Int) -> Int {
@@ -5303,7 +5334,7 @@ public class NSAttributedString: NSObject {
 
 private func copyAttrs(_ d: NSDictionary) -> NSDictionary {
     let out = NSDictionary()
-    let keys = d.allKeys()
+    let keys = d.allKeysArray()
     for i in 0..<keys.count() {
         if let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let v = d.objectForKey(k) {
             out.setObject(v, forKey: k)
@@ -5314,7 +5345,7 @@ private func copyAttrs(_ d: NSDictionary) -> NSDictionary {
 
 private func attrsEqual(_ a: NSDictionary, _ b: NSDictionary) -> Bool {
     if a.count() != b.count() { return false }
-    let keys = a.allKeys()
+    let keys = a.allKeysArray()
     for i in 0..<keys.count() {
         guard let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let va = a.objectForKey(k), let vb = b.objectForKey(k) else { return false }
         let ra = UnsafeRawPointer(Unmanaged.passUnretained(va).toOpaque())
@@ -5422,7 +5453,7 @@ public class NSMutableAttributedString: NSAttributedString {
             if range.length > 0 && r.location >= range.location && r.location + r.length <= end {
                 let nd = copyAttrs(d)
                 if let attrs {
-                    let keys = attrs.allKeys()
+                    let keys = attrs.allKeysArray()
                     for i in 0..<keys.count() {
                         if let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let v = attrs.objectForKey(k) { nd.setObject(v, forKey: k) }
                     }
@@ -5441,7 +5472,7 @@ public class NSMutableAttributedString: NSAttributedString {
         if range.length > 0 && end <= stringValue.count {
             let nd = NSDictionary()
             if let attrs {
-                let keys = attrs.allKeys()
+                let keys = attrs.allKeysArray()
                 for i in 0..<keys.count() {
                     if let ko = keys.objectAt(i), let k = dwAs(ko, "NSString", NSString.self), let v = attrs.objectForKey(k) { nd.setObject(v, forKey: k) }
                 }
@@ -5595,14 +5626,23 @@ public class NSOrderedSet: NSObject {
         for (i, x) in items.enumerated() { if NSSet.keyOf(x) == key { return i } }
         return NSNotFound
     }
-    @objc public func firstObject() -> NSObject? { return items.first }
-    @objc public func lastObject() -> NSObject? { return items.last }
-    @objc public func array() -> NSArray {
+    public var firstObject: Any? { return items.first }
+    @objc public func firstObjectValue() -> NSObject? { return items.first }
+    public var lastObject: Any? { return items.last }
+    @objc public func lastObjectValue() -> NSObject? { return items.last }
+    public var array: [Any] {
+        let a = arrayValue()
+        var out: [Any] = []
+        for i in 0..<a.count() { if let o = a.objectAt(i) { out.append(o) } }
+        return out
+    }
+    @objc public func arrayValue() -> NSArray {
         let a = NSArray()
         for o in items { a.addObject(o) }
         return a
     }
-    @objc public func set() -> NSSet {
+    public var set: Set<AnyHashable> { return Set(items.map { AnyHashable(Unmanaged.passUnretained($0).toOpaque()) }) }
+    @objc public func setValue() -> NSSet {
         let s = NSSet()
         for o in items { s.add(o) }
         return s
@@ -6365,14 +6405,14 @@ public class NSNotificationQueue: NSObject {
         enqueue(note, style: postingStyle, coalesceMask: coalesceMask)
     }
     private func enqueue(_ note: NSNotification, style: Int, coalesceMask: Int) {
-        let name = String(cString: note.name().utf8String!)
+        let name = String(cString: note.nameValue().utf8String!)
         if coalesceMask != 0 {
             queue.removeAll { existing in
-                let en = String(cString: existing.name().utf8String!)
+                let en = String(cString: existing.nameValue().utf8String!)
                 if en != name { return false }
                 if coalesceMask & 2 != 0 {
-                    let a = existing.object()
-                    let b = note.object()
+                    let a = existing.objectValue()
+                    let b = note.objectValue()
                     if (a == nil) != (b == nil) { return false }
                     if let a, let b, a !== b { return false }
                 }
@@ -6387,9 +6427,9 @@ public class NSNotificationQueue: NSObject {
     }
     @objc public func dequeueNotifications(matching note: NSNotification, coalesceMask: Int) {
         queue.removeAll { existing in
-            let a = existing.name(), b = note.name()
+            let a = existing.nameValue(), b = note.nameValue()
             if String(cString: a.utf8String!) != String(cString: b.utf8String!) { return false }
-            if coalesceMask & 2 != 0 { return existing.object() === note.object() }
+            if coalesceMask & 2 != 0 { return existing.objectValue() === note.objectValue() }
             return true
         }
     }
@@ -6646,7 +6686,7 @@ public class NSKeyedArchiver: NSObject {
         if dw_objc_isKindOf(raw, "NSURL") {
             let u = obj as! NSURL
             let e = NSDictionary()
-            if let p = u.path() { e.setObject(NSString(utf8String: p), forKey: keyedKey("NS.relative")) }
+            if let p = u.pathCString() { e.setObject(NSString(utf8String: p), forKey: keyedKey("NS.relative")) }
             else { e.setObject(keyedKey(""), forKey: keyedKey("NS.relative")) }
             let uid = addEntry(e, class: "NSURL")
             objectUIDs[ptr] = uid
@@ -6699,7 +6739,7 @@ public class NSKeyedArchiver: NSObject {
             e.setObject(vals, forKey: keyedKey("NS.objects"))
             let uid = addEntry(e, class: "NSDictionary")
             objectUIDs[ptr] = uid
-            let all = d.allKeys()
+            let all = d.allKeysArray()
             for i in 0..<all.count() {
                 if let k = all.objectAt(i) {
                     keys.addNumber(NSNumber(int64: Int64(addObjectInner(k, depth: depth + 1))))
@@ -7037,7 +7077,7 @@ public class NSURLResponse: NSObject {
         return nil
     }
     @objc public func suggestedFilename() -> NSString? {
-        guard let u = url, let p = u.lastPathComponent() else { return nil }
+        guard let u = url, let p = u.lastPathComponentCString() else { return nil }
         return NSString(utf8String: p)
     }
 }
@@ -7065,7 +7105,7 @@ private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse
         return (nil, nil, NSError(domain: "NSURLErrorDomain", code: -1002, userInfo: ui))
     }
     // Real HTTP(S) path over the host socket layer (net_shims).
-    if let absP = u.absoluteString(), let absStr = String(validatingUTF8: absP),
+    if let absP = u.absoluteStringCString(), let absStr = String(validatingUTF8: absP),
        absStr.hasPrefix("http://") || absStr.hasPrefix("https://") {
         let method = String(cString: req.httpMethod().utf8String!)
         let body: Data? = req.HTTPBody().map { Data($0) }
@@ -7081,7 +7121,7 @@ private func nsurlSessionPerform(_ req: NSURLRequest) -> (NSData?, NSURLResponse
         resp.expectedLen = Int64(res.body.count)
         return (res.body.ns, resp, nil)
     }
-    guard let p = u.path() else {
+    guard let p = u.pathCString() else {
         let ui = NSDictionary()
         ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "unsupported URL"))
         return (nil, nil, NSError(domain: "NSURLErrorDomain", code: -1002, userInfo: ui))
@@ -7237,7 +7277,7 @@ extension NSArray {
 
 extension NSDictionary {
     @objc public func keyEnumerator() -> NSEnumerator {
-        return NSEnumerator.with(allKeys().allObjectsSwift())
+        return NSEnumerator.with(allKeysArray().allObjectsSwift())
     }
 }
 
@@ -8088,9 +8128,15 @@ extension NSMutableArray {
 func CFDictionaryRemoveAllValues(_ d: UnsafeRawPointer?)
 
 extension NSDictionary {
-    @objc public func allValues() -> NSArray {
+    public var allValues: [Any] {
+        let a = allValuesArray()
+        var out: [Any] = []
+        for i in 0..<a.count() { if let o = a.objectAt(i) { out.append(o) } }
+        return out
+    }
+    @objc public func allValuesArray() -> NSArray {
         let arr = NSArray()
-        let keys = allKeys()
+        let keys = allKeysArray()
         for i in 0..<keys.count() {
             guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { continue }
             if let v = objectForKey(k as! NSString) { arr.addObject(v) }
@@ -8099,7 +8145,7 @@ extension NSDictionary {
     }
     @objc public func isEqualToDictionary(_ other: NSDictionary) -> Int32 {
         if count() != other.count() { return 0 }
-        let keys = allKeys()
+        let keys = allKeysArray()
         for i in 0..<keys.count() {
             guard let k = keys.objectAt(i) as? NSString, let a = objectForKey(k), let b = other.objectForKey(k) else { return 0 }
             if NSSet.keyOf(a) != NSSet.keyOf(b) { return 0 }
@@ -8115,7 +8161,7 @@ extension NSDictionary {
         return arr
     }
     @objc public func enumerateKeysAndObjectsUsingBlock(_ block: @escaping @convention(block) (NSObject, NSObject, UnsafeMutablePointer<Int32>) -> Void) {
-        let keys = allKeys()
+        let keys = allKeysArray()
         var stop: Int32 = 0
         for i in 0..<keys.count() {
             if stop != 0 { break }
@@ -8133,7 +8179,7 @@ extension NSMutableDictionary {
         extras.removeAll()
     }
     @objc public func addEntriesFromDictionary(_ other: NSDictionary) {
-        let keys = other.allKeys()
+        let keys = other.allKeysArray()
         for i in 0..<keys.count() {
             guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { continue }
             if let v = other.objectForKey(k as! NSString) {
@@ -8161,7 +8207,7 @@ extension NSUserDefaults {
         if let v { values.setObject(v, forKey: key) } else { values.removeObjectForKey(key) }
     }
     @objc public func registerDefaults(_ d: NSDictionary) {
-        let keys = d.allKeys()
+        let keys = d.allKeysArray()
         for i in 0..<keys.count() {
             guard let k = keys.objectAt(i), dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(k).toOpaque()), "NSString") else { continue }
             let ks = k as! NSString
@@ -8252,13 +8298,13 @@ extension NSFileManager {
         return a
     }
     @objc public func contentsOfDirectoryAtURL(_ url: NSURL, includingPropertiesForKeys keys: NSArray?, options: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSArray? {
-        let names = contentsOfDirectory(atPath: url.path())
+        let names = contentsOfDirectory(atPath: url.pathCString())
         guard let names else {
-            makeFileError(error, 260, "The folder doesn't exist.", path: url.path().map { String(cString: $0) })
+            makeFileError(error, 260, "The folder doesn't exist.", path: url.path)
             return nil
         }
         let urls = NSArray()
-        let base = url.path().map { String(cString: $0) } ?? ""
+        let base = url.path ?? ""
         for i in 0..<names.count() {
             if let n = names.stringAt(i)?.utf8String {
                 urls.addString(NSString(utf8String: base + "/" + String(cString: n)))
@@ -9014,7 +9060,13 @@ extension NSMutableSet {
 }
 
 extension NSSet {
-    @objc public func allObjects() -> NSArray {
+    public var allObjects: [Any] {
+        let a = allObjectsArray()
+        var out: [Any] = []
+        for i in 0..<a.count() { if let o = a.objectAt(i) { out.append(o) } }
+        return out
+    }
+    @objc public func allObjectsArray() -> NSArray {
         let a = NSArray()
         for o in items { a.addObject(o) }
         return a

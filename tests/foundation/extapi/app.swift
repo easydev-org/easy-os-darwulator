@@ -80,7 +80,7 @@ struct App {
         let d2 = NSMutableDictionary()
         d2.addEntriesFromDictionary(d)
         d.removeObjectForKey(NSString(utf8String: "one"))
-        print("dict=\(d2.count()) \(d2.objectForKey(NSString(utf8String: "one")) != nil) \(d.count()) \(d2.allValues().count())")
+        print("dict=\(d2.count()) \(d2.objectForKey(NSString(utf8String: "one")) != nil) \(d.count()) \(d2.allValues.count)")
         let d3 = NSMutableDictionary()
         d3.setObject(NSString(utf8String: "x"), forKey: NSString(utf8String: "k"))
         print("dict2=\(d2.isEqualToDictionary(d2)) \(d2.isEqualToDictionary(d3)) \(d2.objectsForKeys(add, notFoundMarker: NSString(utf8String: "?")) != nil)")
@@ -104,7 +104,7 @@ struct App {
 
         // ---- NSFileManager URL helpers ----
         let fm = NSFileManager.defaultManager()
-        print("fmurl=\(String(cString: fm.temporaryDirectory().path()!)) \(fm.URLsForDirectory(0, inDomains: 0).count()) \(fm.url(for: 0, in: 0, appropriateFor: nil, create: false)!.path)")
+        print("fmurl=\(String(cString: fm.temporaryDirectory().pathCString()!)) \(fm.URLsForDirectory(0, inDomains: 0).count()) \(fm.url(for: 0, in: 0, appropriateFor: nil, create: false)!.path)")
         let dirURL = NSURL(filePath: "/tmp")
         let items = fm.contentsOfDirectoryAtURL(dirURL, includingPropertiesForKeys: nil, options: 0, error: nil)
         print("fmurl2=\(items != nil) mismatch=\(fm.contentsOfDirectoryAtURL(NSURL(filePath: "/tmp/definitely_missing_dir_x"), includingPropertiesForKeys: nil, options: 0, error: nil) == nil)")

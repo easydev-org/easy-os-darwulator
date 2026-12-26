@@ -15,7 +15,7 @@ public class NTarget: NSObject {
     c.postNotificationName(nm, object: t)
     print("hits=\(t.hits)")
     let n = NSNotification(name: nm, object: t, userInfo: nil)
-    print("note=\(String(cString: n.name().utf8String!)) obj=\(n.object() === t)")
+    print("note=\(String(cString: n.nameValue().utf8String!)) obj=\((n.object as AnyObject) === t)")
     c.removeObserver(t)
     c.postNotificationName(nm, object: t)
     print("after=\(t.hits)")

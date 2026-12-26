@@ -4550,3 +4550,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.5%（15,954/16,367，apple-only 413，ours-only 2,138，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
   ABI 基线 45,673 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9w — 类体重构 Batch D：NSURL/NSDictionary/NSSet/NSOrderedSet/NSIndexSet/NSNotification 属性化（Foundation 97.6%）
+
+- `Foundation.swift`：`NSURL.path`/`lastPathComponent`/`pathExtension`/`absoluteString`/`absoluteURL`/`query`/`fragment`/
+  `pathComponents` 属性化（新增 `*CString()`/`pathComponentsArray()` 兼容方法）；`NSDictionary.allKeys`/`allValues`
+  属性化为 `[Any]`（原方法改名 `allKeysArray()`/`allValuesArray()`）；`NSSet.allObjects`、`NSOrderedSet.array`/
+  `firstObject`/`lastObject`/`set`、`NSIndexSet.firstIndex`/`lastIndex` 属性化；`NSNotification.name`/`object`/`userInfo`
+  属性化（保留 `nameValue()`/`objectValue()`/`userInfoValue()`）。
+- 同步更新 swift/ 与 tests/ 调用点、重建 UI 栈与测试 Mach-O。
+- 共 +20 符号（Foundation common 15,954 → 15,974，apple-only 413 → 393，ours-only 2,138 → 2,148）。
+- Conformance：**Foundation 97.6%（15,974/16,367，apple-only 393，ours-only 2,148，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
+  ABI 基线 45,690 符号；缺失顶层类型 0；全部门禁 PASS。

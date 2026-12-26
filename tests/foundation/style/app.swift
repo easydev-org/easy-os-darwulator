@@ -61,14 +61,14 @@ struct App {
         let mset = NSMutableIndexSet()
         mset.addIndex(3); mset.addIndex(1); mset.addIndex(3); mset.addIndex(7)
         mset.removeIndex(3)
-        print("iset=\(iset.count()) \(iset.containsIndex(5)) \(iset.containsIndex(4)) mset=\(mset.count()) \(mset.firstIndex())-\(mset.lastIndex()) at0=\(mset.indexAt(0)) at1=\(mset.indexAt(1))")
+        print("iset=\(iset.count()) \(iset.containsIndex(5)) \(iset.containsIndex(4)) mset=\(mset.count()) \(mset.firstIndex)-\(mset.lastIndex) at0=\(mset.indexAt(0)) at1=\(mset.indexAt(1))")
         mset.addIndexes(iset)
         var sum = 0
         mset.enumerateIndexes { i in sum += i }
         print("iset2=\(mset.count()) sum=\(sum) ge=\(mset.indexGreaterThanOrEqualToIndex(4)) le=\(mset.indexLessThanOrEqualToIndex(4))")
         let mset2 = NSMutableIndexSet()
         mset2.addIndex(1); mset2.addIndex(5); mset2.addIndex(7)
-        print("iset3=\(mset.isEqualToIndexSet(mset2)) \(iset.firstIndex()) \(iset.lastIndex())")
+        print("iset3=\(mset.isEqualToIndexSet(mset2)) \(iset.firstIndex) \(iset.lastIndex)")
         let rset = NSMutableIndexSet()
         rset.addIndexesInRange(NSRange(location: 2, length: 4))
         rset.removeIndexesInRange(NSRange(location: 3, length: 1))

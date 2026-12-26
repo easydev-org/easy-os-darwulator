@@ -152633,13 +152633,13 @@
     "timeIntervalSinceNow"
    ]
   },
-  "c:@CM@Foundation@objc(cs)NSDictionary(im)allValues": {
+  "c:@CM@Foundation@objc(cs)NSDictionary(im)allValuesArray": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func allValues() -> NSArray",
+   "sig": "@objc func allValuesArray() -> NSArray",
    "title": [
     "NSDictionary",
-    "allValues()"
+    "allValuesArray()"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSDictionary(im)enumerateKeysAndObjectsUsingBlock:": {
@@ -153281,13 +153281,13 @@
     "systemUptime()"
    ]
   },
-  "c:@CM@Foundation@objc(cs)NSSet(im)allObjects": {
+  "c:@CM@Foundation@objc(cs)NSSet(im)allObjectsArray": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func allObjects() -> NSArray",
+   "sig": "@objc func allObjectsArray() -> NSArray",
    "title": [
     "NSSet",
-    "allObjects()"
+    "allObjectsArray()"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSSet(im)anyObject": {
@@ -155643,13 +155643,13 @@
     "NSDictionary"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSDictionary(im)allKeys": {
+  "c:@M@Foundation@objc(cs)NSDictionary(im)allKeysArray": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func allKeys() -> NSArray",
+   "sig": "@objc func allKeysArray() -> NSArray",
    "title": [
     "NSDictionary",
-    "allKeys()"
+    "allKeysArray()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDictionary(im)count": {
@@ -155722,6 +155722,15 @@
    "title": [
     "NSDictionary",
     "stringForKey(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDictionary(py)allKeys": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var allKeys: [Any] { get }",
+   "title": [
+    "NSDictionary",
+    "allKeys"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDimension": {
@@ -156914,13 +156923,13 @@
     "enumerateIndexes(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSIndexSet(im)firstIndex": {
+  "c:@M@Foundation@objc(cs)NSIndexSet(im)firstIndexValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func firstIndex() -> Int",
+   "sig": "@objc func firstIndexValue() -> Int",
    "title": [
     "NSIndexSet",
-    "firstIndex()"
+    "firstIndexValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSIndexSet(im)indexAt:": {
@@ -156968,13 +156977,31 @@
     "isEqualToIndexSet(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSIndexSet(im)lastIndex": {
+  "c:@M@Foundation@objc(cs)NSIndexSet(im)lastIndexValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func lastIndex() -> Int",
+   "sig": "@objc func lastIndexValue() -> Int",
    "title": [
     "NSIndexSet",
-    "lastIndex()"
+    "lastIndexValue()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSIndexSet(py)firstIndex": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var firstIndex: Int { get }",
+   "title": [
+    "NSIndexSet",
+    "firstIndex"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSIndexSet(py)lastIndex": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var lastIndex: Int { get }",
+   "title": [
+    "NSIndexSet",
+    "lastIndex"
    ]
   },
   "c:@M@Foundation@objc(cs)NSIndexSpecifier": {
@@ -158058,31 +158085,31 @@
     "init(name:object:userInfo:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSNotification(im)name": {
+  "c:@M@Foundation@objc(cs)NSNotification(im)nameValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func name() -> NSString",
+   "sig": "@objc func nameValue() -> NSString",
    "title": [
     "NSNotification",
-    "name()"
+    "nameValue()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSNotification(im)object": {
+  "c:@M@Foundation@objc(cs)NSNotification(im)objectValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func object() -> NSObject?",
+   "sig": "@objc func objectValue() -> NSObject?",
    "title": [
     "NSNotification",
-    "object()"
+    "objectValue()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSNotification(im)userInfo": {
+  "c:@M@Foundation@objc(cs)NSNotification(im)userInfoValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func userInfo() -> NSDictionary?",
+   "sig": "@objc func userInfoValue() -> NSDictionary?",
    "title": [
     "NSNotification",
-    "userInfo()"
+    "userInfoValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSNotificationCenter": {
@@ -158939,13 +158966,13 @@
     "orderedSetWithObjects(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSOrderedSet(im)array": {
+  "c:@M@Foundation@objc(cs)NSOrderedSet(im)arrayValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func array() -> NSArray",
+   "sig": "@objc func arrayValue() -> NSArray",
    "title": [
     "NSOrderedSet",
-    "array()"
+    "arrayValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSOrderedSet(im)containsObject:": {
@@ -158966,13 +158993,13 @@
     "count()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSOrderedSet(im)firstObject": {
+  "c:@M@Foundation@objc(cs)NSOrderedSet(im)firstObjectValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func firstObject() -> NSObject?",
+   "sig": "@objc func firstObjectValue() -> NSObject?",
    "title": [
     "NSOrderedSet",
-    "firstObject()"
+    "firstObjectValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSOrderedSet(im)indexOfObject:": {
@@ -159002,13 +159029,13 @@
     "isEqualToOrderedSet(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSOrderedSet(im)lastObject": {
+  "c:@M@Foundation@objc(cs)NSOrderedSet(im)lastObjectValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func lastObject() -> NSObject?",
+   "sig": "@objc func lastObjectValue() -> NSObject?",
    "title": [
     "NSOrderedSet",
-    "lastObject()"
+    "lastObjectValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSOrderedSet(im)objectAtIndex:": {
@@ -159020,13 +159047,13 @@
     "objectAtIndex(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSOrderedSet(im)set": {
+  "c:@M@Foundation@objc(cs)NSOrderedSet(im)setValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func set() -> NSSet",
+   "sig": "@objc func setValue() -> NSSet",
    "title": [
     "NSOrderedSet",
-    "set()"
+    "setValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSOrthography": {
@@ -160881,22 +160908,22 @@
     "URLByDeletingPathExtension()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURL(im)absoluteString": {
+  "c:@M@Foundation@objc(cs)NSURL(im)absoluteStringCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func absoluteString() -> UnsafePointer<CChar>?",
+   "sig": "@objc func absoluteStringCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSURL",
-    "absoluteString()"
+    "absoluteStringCString()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURL(im)absoluteURL": {
+  "c:@M@Foundation@objc(cs)NSURL(im)absoluteURLValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func absoluteURL() -> NSURL",
+   "sig": "@objc func absoluteURLValue() -> NSURL",
    "title": [
     "NSURL",
-    "absoluteURL()"
+    "absoluteURLValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURL(im)appendingPathComponent:": {
@@ -160926,13 +160953,13 @@
     "init(filePath:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURL(im)lastPathComponent": {
+  "c:@M@Foundation@objc(cs)NSURL(im)lastPathComponentCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func lastPathComponent() -> UnsafePointer<CChar>?",
+   "sig": "@objc func lastPathComponentCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSURL",
-    "lastPathComponent()"
+    "lastPathComponentCString()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURL(im)passwordString": {
@@ -160944,15 +160971,6 @@
     "passwordString()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURL(im)path": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func path() -> UnsafePointer<CChar>?",
-   "title": [
-    "NSURL",
-    "path()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSURL(im)pathCF": {
    "access": "public",
    "kind": "swift.method",
@@ -160962,22 +160980,31 @@
     "pathCF()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURL(im)pathComponents": {
+  "c:@M@Foundation@objc(cs)NSURL(im)pathCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func pathComponents() -> NSArray",
+   "sig": "@objc func pathCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSURL",
-    "pathComponents()"
+    "pathCString()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURL(im)pathExtension": {
+  "c:@M@Foundation@objc(cs)NSURL(im)pathComponentsArray": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func pathExtension() -> UnsafePointer<CChar>?",
+   "sig": "@objc func pathComponentsArray() -> NSArray",
    "title": [
     "NSURL",
-    "pathExtension()"
+    "pathComponentsArray()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(im)pathExtensionCString": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func pathExtensionCString() -> UnsafePointer<CChar>?",
+   "title": [
+    "NSURL",
+    "pathExtensionCString()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURL(im)portNumber": {
@@ -161023,6 +161050,42 @@
    "title": [
     "NSURL",
     "userString()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(py)absoluteString": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var absoluteString: String? { get }",
+   "title": [
+    "NSURL",
+    "absoluteString"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(py)lastPathComponent": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var lastPathComponent: String? { get }",
+   "title": [
+    "NSURL",
+    "lastPathComponent"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(py)path": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var path: String? { get }",
+   "title": [
+    "NSURL",
+    "path"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(py)pathExtension": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var pathExtension: String? { get }",
+   "title": [
+    "NSURL",
+    "pathExtension"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURLAuthenticationChallenge": {
@@ -189579,6 +189642,15 @@
     "shuffled()"
    ]
   },
+  "s:10Foundation12NSDictionaryC9allValuesSayypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allValues: [Any] { get }",
+   "title": [
+    "NSDictionary",
+    "allValues"
+   ]
+  },
   "s:10Foundation12NSDictionaryCyyp3key_yp5valuetSicip": {
    "access": "public",
    "kind": "swift.subscript",
@@ -190558,6 +190630,15 @@
     "intersects(_:)"
    ]
   },
+  "s:10Foundation12NSOrderedSetC10lastObjectypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lastObject: Any? { get }",
+   "title": [
+    "NSOrderedSet",
+    "lastObject"
+   ]
+  },
   "s:10Foundation12NSOrderedSetC10startIndexSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -190583,6 +190664,15 @@
    "title": [
     "NSOrderedSet",
     "description"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC11firstObjectypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var firstObject: Any? { get }",
+   "title": [
+    "NSOrderedSet",
+    "firstObject"
    ]
   },
   "s:10Foundation12NSOrderedSetC11sortedArray10comparatorSayypGAA16ComparisonResultOyp_yptXE_tF": {
@@ -190720,6 +190810,15 @@
     "init(set:)"
    ]
   },
+  "s:10Foundation12NSOrderedSetC3setShys11AnyHashableVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var set: Set<AnyHashable> { get }",
+   "title": [
+    "NSOrderedSet",
+    "set"
+   ]
+  },
   "s:10Foundation12NSOrderedSetC5Indexa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -190754,6 +190853,15 @@
    "title": [
     "NSOrderedSet",
     "init(array:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5arraySayypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var array: [Any] { get }",
+   "title": [
+    "NSOrderedSet",
+    "array"
    ]
   },
   "s:10Foundation12NSOrderedSetC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {
@@ -197825,6 +197933,33 @@
    "title": [
     "NSNotification",
     "init(name:object:)"
+   ]
+  },
+  "s:10Foundation14NSNotificationC4nameAC4NameVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var name: NSNotification.Name { get }",
+   "title": [
+    "NSNotification",
+    "name"
+   ]
+  },
+  "s:10Foundation14NSNotificationC6objectypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var object: Any? { get }",
+   "title": [
+    "NSNotification",
+    "object"
+   ]
+  },
+  "s:10Foundation14NSNotificationC8userInfoSDys11AnyHashableVypGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var userInfo: [AnyHashable : Any]? { get }",
+   "title": [
+    "NSNotification",
+    "userInfo"
    ]
   },
   "s:10Foundation14NSPointPointera": {
@@ -276440,6 +276575,15 @@
     "NSLog(_:_:)"
    ]
   },
+  "s:10Foundation5NSSetC10allObjectsSayypGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var allObjects: [Any] { get }",
+   "title": [
+    "NSSet",
+    "allObjects"
+   ]
+  },
   "s:10Foundation5NSSetC10allSatisfyyS2bypKXEKF": {
    "access": "public",
    "kind": "swift.method",
@@ -276917,6 +277061,15 @@
     "absoluteURL(withDataRepresentation:relativeTo:)"
    ]
   },
+  "s:10Foundation5NSURLC11absoluteURLAA0D0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var absoluteURL: URL? { get }",
+   "title": [
+    "NSURL",
+    "absoluteURL"
+   ]
+  },
   "s:10Foundation5NSURLC11filePathURLAA0E0VSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -276960,6 +277113,15 @@
    "title": [
     "NSURL",
     "standardized"
+   ]
+  },
+  "s:10Foundation5NSURLC14pathComponentsSaySSGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var pathComponents: [String]? { get }",
+   "title": [
+    "NSURL",
+    "pathComponents"
    ]
   },
   "s:10Foundation5NSURLC14relativeStringSSvp": {
@@ -277050,15 +277212,6 @@
    "title": [
     "NSURL",
     "parameterString"
-   ]
-  },
-  "s:10Foundation5NSURLC16absoluteURLValueAA3URLVSgvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var absoluteURLValue: URL? { get }",
-   "title": [
-    "NSURL",
-    "absoluteURLValue"
    ]
   },
   "s:10Foundation5NSURLC16fileReferenceURLAA0E0VSgyF": {
@@ -277878,13 +278031,13 @@
     "user"
    ]
   },
-  "s:10Foundation5NSURLC5querySSSgyF": {
+  "s:10Foundation5NSURLC5querySSSgvp": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func query() -> String?",
+   "kind": "swift.property",
+   "sig": "var query: String? { get }",
    "title": [
     "NSURL",
-    "query()"
+    "query"
    ]
   },
   "s:10Foundation5NSURLC6scheme4host4pathACSgSS_SSSgSStcfc": {
@@ -278004,13 +278157,13 @@
     "fileURL(withPath:)"
    ]
   },
-  "s:10Foundation5NSURLC8fragmentSSSgyF": {
+  "s:10Foundation5NSURLC8fragmentSSSgvp": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func fragment() -> String?",
+   "kind": "swift.property",
+   "sig": "var fragment: String? { get }",
    "title": [
     "NSURL",
-    "fragment()"
+    "fragment"
    ]
   },
   "s:10Foundation5NSURLC8passwordSSSgvp": {

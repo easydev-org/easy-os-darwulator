@@ -143,7 +143,7 @@ open class NSPasteboard: NSObject {
             } else if let s = o as? NSString {
                 _ = setString(String(cString: s.utf8String!), forType: .string)
             } else if let u = o as? NSURL {
-                if let us = u.absoluteString() {
+                if let us = u.absoluteStringCString() {
                     _ = setString(String(cString: us), forType: .URL)
                 }
             }

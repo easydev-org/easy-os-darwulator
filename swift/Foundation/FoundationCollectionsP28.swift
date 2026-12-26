@@ -24,7 +24,7 @@ extension NSDictionary: Collection {
     public var endIndex: Int { count() }
     public func index(after i: Int) -> Int { i + 1 }
     public subscript(i: Int) -> (key: Any, value: Any) {
-        let k = allKeys().objectAt(i) as Any
+        let k = allKeysArray().objectAt(i) as Any
         let v = objectForKey(k as! NSString) as Any
         return (key: k, value: v)
     }
@@ -35,7 +35,7 @@ extension NSSet: Collection {
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
     public func index(after i: Int) -> Int { i + 1 }
-    public subscript(i: Int) -> Any { allObjects()[i] }
+    public subscript(i: Int) -> Any { allObjectsArray()[i] }
 }
 extension NSOrderedSet: RandomAccessCollection {
     public typealias Element = Any

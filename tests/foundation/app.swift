@@ -59,7 +59,7 @@ struct App {
         print("data=\(data.length) ok=\(data.length == 4 && p[0] == 1 && p[3] == 250)")
         let url = NSURL(filePath: "/usr/local/bin/tool.swift")
         let u2 = url.appendingPathComponent("data.bin")
-        print("url=\(String(cString: url.path()!)) last=\(String(cString: url.lastPathComponent()!)) ext=\(String(cString: url.pathExtension()!)) app=\(String(cString: u2.absoluteString()!))")
+        print("url=\(String(cString: url.pathCString()!)) last=\(String(cString: url.lastPathComponentCString()!)) ext=\(String(cString: url.pathExtensionCString()!)) app=\(String(cString: u2.absoluteStringCString()!))")
 
         let dir = "/tmp/dw_foundation_test"
         let fm = NSFileManager.defaultManager()

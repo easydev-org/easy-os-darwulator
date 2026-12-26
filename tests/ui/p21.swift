@@ -19,7 +19,7 @@ final class P21Handler: NSObject {
 final class P21DistObserver: NSObject {
     var fired = ""
     @objc func onNote(_ note: NSNotification) {
-        fired = String(cString: note.name().utf8String!)
+        fired = String(cString: note.nameValue().utf8String!)
     }
 }
 
@@ -216,7 +216,7 @@ struct P21Test {
         dnc.addObserver(obs, selector: "onNote:", name: "com.example.ping", object: nil)
         var blockGot = ""
         _ = dnc.addObserver(forName: "com.example.ping", object: "senderA") { note in
-            blockGot = String(cString: note.name().utf8String!)
+            blockGot = String(cString: note.nameValue().utf8String!)
         }
         dnc.postNotificationName(NSString(utf8String: "com.example.ping"), object: NSString(utf8String: "senderA"), userInfo: nil, deliverImmediately: true)
         dnc.postNotificationName("com.example.other")

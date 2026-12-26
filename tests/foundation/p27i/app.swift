@@ -80,12 +80,12 @@ struct P27I {
 
         let dict = NSMutableDictionary()
         dict.setObject(NSString(utf8String: "v"), forKey: NSString(utf8String: "k"))
-        print("dict=\(dict.count()) keys=\(dict.allKeys().count())")
+        print("dict=\(dict.count()) keys=\(dict.allKeys.count)")
 
         let set = NSMutableSet()
         set.addObject(NSString(utf8String: "x"))
         set.addObject(NSString(utf8String: "y"))
-        print("set=\(set.count()) objects=\(set.allObjects().count())")
+        print("set=\(set.count()) objects=\(set.allObjects.count)")
 
         let idx = IndexSet(integersIn: 1..<4)
         print("indexset=\(idx.count)")

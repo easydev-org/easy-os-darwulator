@@ -6,17 +6,17 @@ struct App {
     static func main() {
         // ---- NSURL / URL relative + standardized resolution ----
         let u1 = NSURL(string: "file:///a/b/../c/./d.txt")!
-        print("u1=\(String(cString: u1.standardizedURL().absoluteString()!)) \(String(cString: u1.standardizedURL().path()!))")
+        print("u1=\(String(cString: u1.standardizedURL().absoluteStringCString()!)) \(String(cString: u1.standardizedURL().pathCString()!))")
         let u2 = NSURL(filePath: "/a/b/../c/./d.txt")
         print("urlstd=\(URL(u2).standardizedFileURL.path) \(URL(u2).standardized.path)")
         let u3 = NSURL(string: "https://example.com:8080/x/y?q=1#frag")!
-        print("https=\(String(cString: u3.absoluteString()!)) scheme=\(String(cString: u3.schemeString()!.utf8String!)) path=\(String(cString: u3.pathCF()!.utf8String!)) q=\(u3.query() ?? "nil") frag=\(u3.fragment() ?? "nil")")
+        print("https=\(String(cString: u3.absoluteStringCString()!)) scheme=\(String(cString: u3.schemeString()!.utf8String!)) path=\(String(cString: u3.pathCF()!.utf8String!)) q=\(u3.query ?? "nil") frag=\(u3.fragment ?? "nil")")
         let u4 = NSURL(filePath: "/a/b/file.txt")
-        print("parts=\(u4.pathComponents().count()) \(String(cString: u4.pathComponents().stringAt(1)!.utf8String!)) del=\(String(cString: u4.URLByDeletingLastPathComponent().path()!))\(String(cString: u4.URLByDeletingPathExtension().path()!)) ext=\(u4.URLByAppendingPathExtension("md").map { String(cString: $0.path()!) } ?? "nil")")
+        print("parts=\(u4.pathComponentsArray().count()) \(String(cString: (u4.pathComponents![1] as NSString).utf8String!)) del=\(String(cString: u4.URLByDeletingLastPathComponent().pathCString()!))\(String(cString: u4.URLByDeletingPathExtension().pathCString()!)) ext=\(u4.URLByAppendingPathExtension("md").map { String(cString: $0.pathCString()!) } ?? "nil")")
         let su = URL(fileURLWithPath: "/tmp/x/../y/./z")
         print("struct=\(su.standardizedFileURL.path) \(su.deletingLastPathComponent.path) \(su.pathComponents.joined(separator: "|")) \(su.scheme ?? "nil")")
         let hex = NSURL(string: "file:///a/../b")!
-        print("hex=\(hex.standardizedURL().standardizedURL().pathCF() != nil ? String(cString: hex.standardizedURL().path()!) : "nil")")
+        print("hex=\(hex.standardizedURL().standardizedURL().pathCF() != nil ? String(cString: hex.standardizedURL().pathCString()!) : "nil")")
 
         // ---- NSAttributedString attributes ----
         let ma = NSMutableAttributedString(string: "hello world")
