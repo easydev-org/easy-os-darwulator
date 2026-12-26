@@ -60529,6 +60529,35 @@
                   },
                   {
                     "kind": "Function",
+                    "name": "currency",
+                    "printedName": "currency(code:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Attributed",
+                        "printedName": "Foundation.Date.FormatStyle.Attributed",
+                        "usr": "s:10Foundation4DateV11FormatStyleV10AttributedV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation4DateV11FormatStyleV10AttributedV8currency4codeAGSS_tFZ",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV10AttributedV8currency4codeAGSS_tFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
                     "name": "day",
                     "printedName": "day(_:)",
                     "children": [
@@ -70226,6 +70255,55 @@
               },
               {
                 "kind": "Function",
+                "name": "fixed",
+                "printedName": "fixed(format:timeZone:locale:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Date.FormatStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatString",
+                    "printedName": "Foundation.Date.FormatString",
+                    "usr": "s:10Foundation4DateV12FormatStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Locale?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV11FormatStyleV5fixed6format8timeZone6localeAeC0C6StringV_AA04TimeH0VAA6LocaleVSgtFZ",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV5fixed6format8timeZone6localeAeC0C6StringV_AA04TimeH0VAA6LocaleVSgtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "hour",
                 "printedName": "hour(_:)",
                 "children": [
@@ -72933,6 +73011,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ComponentsFormatStyle",
+                    "printedName": "Foundation.Date.ComponentsFormatStyle",
+                    "usr": "s:10Foundation4DateV21ComponentsFormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV21ComponentsFormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV21ComponentsFormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "discreteInput",
                 "printedName": "discreteInput(after:)",
                 "children": [
@@ -73675,6 +73782,35 @@
                     "accessorKind": "_modify"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AnchoredRelativeFormatStyle",
+                    "printedName": "Foundation.Date.AnchoredRelativeFormatStyle",
+                    "usr": "s:10Foundation4DateV27AnchoredRelativeFormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV27AnchoredRelativeFormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV27AnchoredRelativeFormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -74476,6 +74612,35 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedStyle",
+                    "printedName": "Foundation.Date.AttributedStyle",
+                    "usr": "s:10Foundation4DateV15AttributedStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV15AttributedStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV15AttributedStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -76846,6 +77011,55 @@
               },
               {
                 "kind": "Function",
+                "name": "fixed",
+                "printedName": "fixed(format:timeZone:locale:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ISO8601FormatStyle",
+                    "printedName": "Foundation.Date.ISO8601FormatStyle",
+                    "usr": "s:10Foundation4DateV18ISO8601FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatString",
+                    "printedName": "Foundation.Date.FormatString",
+                    "usr": "s:10Foundation4DateV12FormatStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Locale?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV18ISO8601FormatStyleV5fixed6format8timeZone6localeAeC0D6StringV_AA04TimeI0VAA6LocaleVSgtFZ",
+                "mangledName": "$s10Foundation4DateV18ISO8601FormatStyleV5fixed6format8timeZone6localeAeC0D6StringV_AA04TimeI0VAA6LocaleVSgtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "format",
                 "printedName": "format(_:)",
                 "children": [
@@ -77875,6 +78089,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IntervalFormatStyle",
+                    "printedName": "Foundation.Date.IntervalFormatStyle",
+                    "usr": "s:10Foundation4DateV19IntervalFormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV19IntervalFormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV19IntervalFormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "day",
                 "printedName": "day()",
                 "children": [
@@ -78664,6 +78907,61 @@
               {
                 "kind": "Function",
                 "name": "date",
+                "printedName": "date(_:locale:timeZone:calendar:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Date.ParseStrategy",
+                    "usr": "s:10Foundation4DateV13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateStyle",
+                    "printedName": "Foundation.Date.FormatStyle.DateStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV0bD0O"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Calendar?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Calendar",
+                        "printedName": "Foundation.Calendar",
+                        "usr": "s:10Foundation8CalendarV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV13ParseStrategyV4date_6locale8timeZone8calendarAeC11FormatStyleV0bK0O_AA6LocaleVAA04TimeH0VAA8CalendarVSgtFZ",
+                "mangledName": "$s10Foundation4DateV13ParseStrategyV4date_6locale8timeZone8calendarAeC11FormatStyleV0bK0O_AA6LocaleVAA04TimeH0VAA8CalendarVSgtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "date",
                 "printedName": "date(format:locale:timeZone:calendar:twoDigitStartDate:)",
                 "children": [
                   {
@@ -78724,6 +79022,67 @@
               },
               {
                 "kind": "Function",
+                "name": "dateTime",
+                "printedName": "dateTime(date:time:locale:timeZone:calendar:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Date.ParseStrategy",
+                    "usr": "s:10Foundation4DateV13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateStyle",
+                    "printedName": "Foundation.Date.FormatStyle.DateStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV0bD0O"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeStyle",
+                    "printedName": "Foundation.Date.FormatStyle.TimeStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV04TimeD0O"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Calendar?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Calendar",
+                        "printedName": "Foundation.Calendar",
+                        "usr": "s:10Foundation8CalendarV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV13ParseStrategyV8dateTime0E04time6locale0G4Zone8calendarAeC11FormatStyleV0bL0O_AM0fL0OAA6LocaleVAA0fI0VAA8CalendarVSgtFZ",
+                "mangledName": "$s10Foundation4DateV13ParseStrategyV8dateTime0E04time6locale0G4Zone8calendarAeC11FormatStyleV0bL0O_AM0fL0OAA6LocaleVAA0fI0VAA8CalendarVSgtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -78748,6 +79107,55 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "fixed",
+                "printedName": "fixed(format:timeZone:locale:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Date.ParseStrategy",
+                    "usr": "s:10Foundation4DateV13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatString",
+                    "printedName": "Foundation.Date.FormatString",
+                    "usr": "s:10Foundation4DateV12FormatStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Locale?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV13ParseStrategyV5fixed6format8timeZone6localeAeC12FormatStringV_AA04TimeH0VAA6LocaleVSgtFZ",
+                "mangledName": "$s10Foundation4DateV13ParseStrategyV5fixed6format8timeZone6localeAeC12FormatStringV_AA04TimeH0VAA6LocaleVSgtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -80150,6 +80558,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RelativeFormatStyle",
+                    "printedName": "Foundation.Date.RelativeFormatStyle",
+                    "usr": "s:10Foundation4DateV19RelativeFormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV19RelativeFormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV19RelativeFormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -80803,6 +81240,35 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "currency",
+                    "printedName": "currency(code:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Attributed",
+                        "printedName": "Foundation.Date.VerbatimFormatStyle.Attributed",
+                        "usr": "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV8currency4codeAGSS_tFZ",
+                    "mangledName": "$s10Foundation4DateV19VerbatimFormatStyleV10AttributedV8currency4codeAGSS_tFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
                   },
                   {
                     "kind": "Function",
@@ -81479,6 +81945,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VerbatimFormatStyle",
+                    "printedName": "Foundation.Date.VerbatimFormatStyle",
+                    "usr": "s:10Foundation4DateV19VerbatimFormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV19VerbatimFormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV19VerbatimFormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "discreteInput",
                 "printedName": "discreteInput(after:)",
                 "children": [
@@ -81845,6 +82340,48 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "parseStrategy",
+                "printedName": "parseStrategy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.Date.ParseStrategy",
+                    "usr": "s:10Foundation4DateV13ParseStrategyV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation4DateV19VerbatimFormatStyleV13parseStrategyAC05ParseG0Vvp",
+                "mangledName": "$s10Foundation4DateV19VerbatimFormatStyleV13parseStrategyAC05ParseG0Vvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ParseStrategy",
+                        "printedName": "Foundation.Date.ParseStrategy",
+                        "usr": "s:10Foundation4DateV13ParseStrategyV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation4DateV19VerbatimFormatStyleV13parseStrategyAC05ParseG0Vvg",
+                    "mangledName": "$s10Foundation4DateV19VerbatimFormatStyleV13parseStrategyAC05ParseG0Vvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               },
               {
                 "kind": "Var",
@@ -89599,6 +90136,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.URL.FormatStyle",
+                    "usr": "s:10Foundation3URLV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation3URLV11FormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation3URLV11FormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -90758,6 +91324,55 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "fixed",
+                "printedName": "fixed(format:timeZone:locale:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.URL.ParseStrategy",
+                    "usr": "s:10Foundation3URLV13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatString",
+                    "printedName": "Foundation.Date.FormatString",
+                    "usr": "s:10Foundation4DateV12FormatStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Locale?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation3URLV13ParseStrategyV5fixed6format8timeZone6localeAeA4DateV12FormatStringV_AA04TimeH0VAA6LocaleVSgtFZ",
+                "mangledName": "$s10Foundation3URLV13ParseStrategyV5fixed6format8timeZone6localeAeA4DateV12FormatStringV_AA04TimeH0VAA6LocaleVSgtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -232816,6 +233431,36 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Function",
+            "name": "currency",
+            "printedName": "currency(code:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ",
+            "mangledName": "$s10Foundation11FormatStylePAAE8currency4codexSS_tFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle>",
+            "sugared_genericSig": "<Self where Self : Foundation.FormatStyle>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Var",
             "name": "dateTime",
             "printedName": "dateTime",
@@ -333594,6 +334239,37 @@
                   },
                   {
                     "kind": "Function",
+                    "name": "currency",
+                    "printedName": "currency(code:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV8currency4codeAGyx__GSS_tFZ",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV8currency4codeAGyx__GSS_tFZ",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
                     "name": "encode",
                     "printedName": "encode(to:)",
                     "children": [
@@ -334194,6 +334870,37 @@
                     "mangledName": "$sSH"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.AttributedStyle",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV8currency4codeAEyx_GSS_tFZ",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV8currency4codeAEyx_GSS_tFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -334895,6 +335602,37 @@
                     "declKind": "Func",
                     "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV04byteF05style12allowedUnits13spellsOutZero014includesActualeF0AGyx__GAA0efcD0V0D0O_AO0J0VS2btFZ",
                     "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV04byteF05style12allowedUnits13spellsOutZero014includesActualeF0AGyx__GAA0efcD0V0D0O_AO0J0VS2btFZ",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "currency",
+                    "printedName": "currency(code:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ByteCount",
+                        "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle.ByteCount",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV8currency4codeAGyx__GSS_tFZ",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV8currency4codeAGyx__GSS_tFZ",
                     "moduleName": "Foundation",
                     "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
                     "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
@@ -335729,6 +336467,37 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Measurement<τ_0_0>.FormatStyle",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV8currency4codeAEyx_GSS_tFZ",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV8currency4codeAEyx_GSS_tFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -382484,6 +383253,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.ByteCountFormatStyle.Attributed",
+                    "usr": "s:10Foundation20ByteCountFormatStyleV10AttributedV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20ByteCountFormatStyleV10AttributedV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation20ByteCountFormatStyleV10AttributedV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -384500,6 +385298,35 @@
             "declKind": "Func",
             "usr": "s:10Foundation20ByteCountFormatStyleV04byteC05style12allowedUnits13spellsOutZero014includesActualbC0A2C0E0O_AC0I0VS2btFZ",
             "mangledName": "$s10Foundation20ByteCountFormatStyleV04byteC05style12allowedUnits13spellsOutZero014includesActualbC0A2C0E0O_AC0I0VS2btFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "currency",
+            "printedName": "currency(code:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ByteCountFormatStyle",
+                "printedName": "Foundation.ByteCountFormatStyle",
+                "usr": "s:10Foundation20ByteCountFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20ByteCountFormatStyleV8currency4codeACSS_tFZ",
+            "mangledName": "$s10Foundation20ByteCountFormatStyleV8currency4codeACSS_tFZ",
             "moduleName": "Foundation",
             "static": true,
             "declAttributes": [
@@ -429596,6 +430423,49 @@
                 "mangledName": "$sSE"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "currency",
+            "printedName": "currency(code:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ListFormatStyle",
+                "printedName": "Foundation.ListFormatStyle<τ_0_0, τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "usr": "s:10Foundation15ListFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation15ListFormatStyleV8currency4codeACyxq_GSS_tFZ",
+            "mangledName": "$s10Foundation15ListFormatStyleV8currency4codeACyxq_GSS_tFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.FormatStyle, τ_0_1 : Swift.Sequence, τ_0_0.FormatInput == τ_0_1.Element, τ_0_0.FormatOutput == Swift.String>",
+            "sugared_genericSig": "<Style, Base where Style : Foundation.FormatStyle, Base : Swift.Sequence, Style.FormatInput == Base.Element, Style.FormatOutput == Swift.String>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -541642,6 +542512,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "AttributedStyle",
+                    "printedName": "Foundation.PersonNameComponents.AttributedStyle",
+                    "usr": "s:10Foundation20PersonNameComponentsV15AttributedStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20PersonNameComponentsV15AttributedStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation20PersonNameComponentsV15AttributedStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -542379,6 +543278,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.PersonNameComponents.FormatStyle",
+                    "usr": "s:10Foundation20PersonNameComponentsV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20PersonNameComponentsV11FormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation20PersonNameComponentsV11FormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -542594,6 +543522,48 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "parseStrategy",
+                "printedName": "parseStrategy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.PersonNameComponents.ParseStrategy",
+                    "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation20PersonNameComponentsV11FormatStyleV13parseStrategyAC05ParseH0Vvp",
+                "mangledName": "$s10Foundation20PersonNameComponentsV11FormatStyleV13parseStrategyAC05ParseH0Vvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ParseStrategy",
+                        "printedName": "Foundation.PersonNameComponents.ParseStrategy",
+                        "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PersonNameComponentsV11FormatStyleV13parseStrategyAC05ParseH0Vvg",
+                    "mangledName": "$s10Foundation20PersonNameComponentsV11FormatStyleV13parseStrategyAC05ParseH0Vvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               },
               {
                 "kind": "Var",
@@ -542825,6 +543795,55 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "fixed",
+                "printedName": "fixed(format:timeZone:locale:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.PersonNameComponents.ParseStrategy",
+                    "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatString",
+                    "printedName": "Foundation.Date.FormatString",
+                    "usr": "s:10Foundation4DateV12FormatStringV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.TimeZone",
+                    "usr": "s:10Foundation8TimeZoneV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Locale?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Locale",
+                        "printedName": "Foundation.Locale",
+                        "usr": "s:10Foundation6LocaleV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV5fixed6format8timeZone6localeAeA4DateV12FormatStringV_AA04TimeJ0VAA6LocaleVSgtFZ",
+                "mangledName": "$s10Foundation20PersonNameComponentsV13ParseStrategyV5fixed6format8timeZone6localeAeA4DateV12FormatStringV_AA04TimeJ0VAA6LocaleVSgtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Constructor",
                 "name": "init",
                 "printedName": "init(from:)",
@@ -542852,6 +543871,50 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "init_kind": "Designated"
+              },
+              {
+                "kind": "Var",
+                "name": "name",
+                "printedName": "name",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ParseStrategy",
+                    "printedName": "Foundation.PersonNameComponents.ParseStrategy",
+                    "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV4nameAEvpZ",
+                "mangledName": "$s10Foundation20PersonNameComponentsV13ParseStrategyV4nameAEvpZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ParseStrategy",
+                        "printedName": "Foundation.PersonNameComponents.ParseStrategy",
+                        "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PersonNameComponentsV13ParseStrategyV4nameAEvgZ",
+                    "mangledName": "$s10Foundation20PersonNameComponentsV13ParseStrategyV4nameAEvgZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               },
               {
                 "kind": "Function",
@@ -690877,6 +691940,35 @@
                   },
                   {
                     "kind": "Function",
+                    "name": "currency",
+                    "printedName": "currency(code:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Attributed",
+                        "printedName": "Foundation.Decimal.FormatStyle.Attributed",
+                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV8currency4codeAGSS_tFZ",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV10AttributedV8currency4codeAGSS_tFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
                     "name": "encode",
                     "printedName": "encode(to:)",
                     "children": [
@@ -692065,6 +693157,35 @@
                   },
                   {
                     "kind": "Function",
+                    "name": "currency",
+                    "printedName": "currency(code:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Percent",
+                        "printedName": "Foundation.Decimal.FormatStyle.Percent",
+                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV8currency4codeAGSS_tFZ",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV8currency4codeAGSS_tFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
                     "name": "decimalSeparator",
                     "printedName": "decimalSeparator(strategy:)",
                     "children": [
@@ -692664,6 +693785,35 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Decimal.FormatStyle",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {

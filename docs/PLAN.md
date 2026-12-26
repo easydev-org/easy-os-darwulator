@@ -4034,3 +4034,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 90.6%（14,823/16,367，apple-only 1,544，ours-only 2,004，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
   ABI 基线 44,366 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8g — FormatStyle 工厂/ParseStrategy/Measurement Value 成员放开（Foundation 90.8%）
+
+- `FoundationSurfaceP28.swift`：对 `FormatStyle` 家族的 `where Self == ...` 静态工厂（`currency(code:)`/
+  `fixed(...)`/`list(...)`/`measurement(...)` 等）不再在生成阶段被 `where` 约束跳过（在 `gen_member` 中剥离
+  约束到 `-> Self`）；`Decimal.ParseStrategy`/`Date.ParseStrategy`/`PersonNameComponents.ParseStrategy`
+  成员放开（仅跳过带 `struct ParseStrategy` 的泛型类型定义本身）；`Measurement.FormatStyle*`/
+  `Measurement.AttributedStyle*` 的 `Value` 成员放开；共补回约 32 个成员。
+- Conformance：**Foundation 90.8%（14,855/16,367，apple-only 1,512，ours-only 2,004，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.4%；host 82/82；
+  ABI 基线 44,399 符号；缺失顶层类型 3；全部门禁 PASS。

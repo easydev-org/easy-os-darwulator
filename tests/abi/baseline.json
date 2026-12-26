@@ -181110,6 +181110,25 @@
     "percent"
    ]
   },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "FormatStyle",
+    "currency(code:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE8currency4codexSS_tFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Self",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation11FormatStylePAAE8dateTimeAA4DateVABVvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -182005,6 +182024,16 @@
     "locale(_:)"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV8currency4codeAEyx_GSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Measurement<UnitType>.FormatStyle",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV": {
    "access": "public",
    "kind": "swift.struct",
@@ -182189,6 +182218,17 @@
     "FormatStyle",
     "ByteCount",
     "locale(_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV8currency4codeAGyx__GSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Measurement<UnitType>.FormatStyle.ByteCount",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "currency(code:)"
    ]
   },
   "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV": {
@@ -182384,6 +182424,16 @@
     "locale(_:)"
    ]
   },
+  "s:10Foundation11MeasurementV15AttributedStyleV8currency4codeAEyx_GSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Measurement<UnitType>.AttributedStyle",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV": {
    "access": "public",
    "kind": "swift.struct",
@@ -182546,6 +182596,17 @@
     "AttributedStyle",
     "ByteCount",
     "locale(_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV8currency4codeAGyx__GSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Measurement<UnitType>.AttributedStyle.ByteCount",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "currency(code:)"
    ]
   },
   "s:10Foundation11MeasurementV16debugDescriptionSSvp": {
@@ -202180,6 +202241,15 @@
    "title": [
     "ListFormatStyle",
     "locale(_:)"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV8currency4codeACyxq_GSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> ListFormatStyle<Style, Base>",
+   "title": [
+    "ListFormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation15ListFormatStyleV8listTypeAC0bF0Oyxq__Gvp": {
@@ -229962,6 +230032,16 @@
     "locale(_:)"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV10AttributedV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> ByteCountFormatStyle.Attributed",
+   "title": [
+    "ByteCountFormatStyle",
+    "Attributed",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -230377,6 +230457,15 @@
    "title": [
     "ByteCountFormatStyle",
     "locale(_:)"
+   ]
+  },
+  "s:10Foundation20ByteCountFormatStyleV8currency4codeACSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> ByteCountFormatStyle",
+   "title": [
+    "ByteCountFormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation20ComparableComparatorV": {
@@ -232636,6 +232725,16 @@
     "attributed"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV13parseStrategyAC05ParseH0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: PersonNameComponents.ParseStrategy { get }",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "parseStrategy"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV11FormatStyleV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -232746,6 +232845,16 @@
     "Strategy"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> PersonNameComponents.FormatStyle",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -232821,6 +232930,26 @@
     "PersonNameComponents",
     "ParseStrategy",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV13ParseStrategyV4nameAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var name: PersonNameComponents.ParseStrategy { get }",
+   "title": [
+    "PersonNameComponents",
+    "ParseStrategy",
+    "name"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV13ParseStrategyV5fixed6format8timeZone6localeAeA4DateV12FormatStringV_AA04TimeJ0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> PersonNameComponents.ParseStrategy",
+   "title": [
+    "PersonNameComponents",
+    "ParseStrategy",
+    "fixed(format:timeZone:locale:)"
    ]
   },
   "s:10Foundation20PersonNameComponentsV13ParseStrategyV5parseyACSSKF": {
@@ -232949,6 +233078,16 @@
     "PersonNameComponents",
     "AttributedStyle",
     "locale(_:)"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV15AttributedStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> PersonNameComponents.AttributedStyle",
+   "title": [
+    "PersonNameComponents",
+    "AttributedStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation20PersonNameComponentsV16debugDescriptionSSvp": {
@@ -255753,6 +255892,16 @@
     "Strategy"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> URL.FormatStyle",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV8fragmentyA2E22ComponentDisplayOptionVF": {
    "access": "public",
    "kind": "swift.method",
@@ -256212,6 +256361,16 @@
     "URL",
     "ParseStrategy",
     "user(_:)"
+   ]
+  },
+  "s:10Foundation3URLV13ParseStrategyV5fixed6format8timeZone6localeAeA4DateV12FormatStringV_AA04TimeH0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> URL.ParseStrategy",
+   "title": [
+    "URL",
+    "ParseStrategy",
+    "fixed(format:timeZone:locale:)"
    ]
   },
   "s:10Foundation3URLV13ParseStrategyV5parseyACSSKF": {
@@ -258890,6 +259049,17 @@
     "weekday(_:)"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV10AttributedV8currency4codeAGSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.FormatStyle.Attributed",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Attributed",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV10AttributedV8timeZoneyAgE6SymbolV04TimeG0VF": {
    "access": "public",
    "kind": "swift.method",
@@ -259070,6 +259240,16 @@
     "Date",
     "FormatStyle",
     "year(_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV5fixed6format8timeZone6localeAeC0C6StringV_AA04TimeH0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Date.FormatStyle",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "fixed(format:timeZone:locale:)"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV5input5afterACSgAC_tF": {
@@ -261986,6 +262166,16 @@
     "date(format:locale:timeZone:calendar:twoDigitStartDate:)"
    ]
   },
+  "s:10Foundation4DateV13ParseStrategyV4date_6locale8timeZone8calendarAeC11FormatStyleV0bK0O_AA6LocaleVAA04TimeH0VAA8CalendarVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func date(_ style: Date.FormatStyle.DateStyle, locale: Locale, timeZone: TimeZone, calendar: Calendar?) -> Date.ParseStrategy",
+   "title": [
+    "Date",
+    "ParseStrategy",
+    "date(_:locale:timeZone:calendar:)"
+   ]
+  },
   "s:10Foundation4DateV13ParseStrategyV4fromAEs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -262004,6 +262194,16 @@
     "Date",
     "ParseStrategy",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DateV13ParseStrategyV5fixed6format8timeZone6localeAeC12FormatStringV_AA04TimeH0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Date.ParseStrategy",
+   "title": [
+    "Date",
+    "ParseStrategy",
+    "fixed(format:timeZone:locale:)"
    ]
   },
   "s:10Foundation4DateV13ParseStrategyV5parseyACSSKF": {
@@ -262064,6 +262264,16 @@
     "Date",
     "ParseStrategy",
     "calendar"
+   ]
+  },
+  "s:10Foundation4DateV13ParseStrategyV8dateTime0E04time6locale0G4Zone8calendarAeC11FormatStyleV0bL0O_AM0fL0OAA6LocaleVAA0fI0VAA8CalendarVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func dateTime(date: Date.FormatStyle.DateStyle, time: Date.FormatStyle.TimeStyle, locale: Locale, timeZone: TimeZone, calendar: Calendar?) -> Date.ParseStrategy",
+   "title": [
+    "Date",
+    "ParseStrategy",
+    "dateTime(date:time:locale:timeZone:calendar:)"
    ]
   },
   "s:10Foundation4DateV13ParseStrategyV8timeZoneAA04TimeF0Vvp": {
@@ -262191,6 +262401,16 @@
     "Date",
     "AttributedStyle",
     "locale(_:)"
+   ]
+  },
+  "s:10Foundation4DateV15AttributedStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.AttributedStyle",
+   "title": [
+    "Date",
+    "AttributedStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation4DateV15addTimeIntervalyySdF": {
@@ -262676,6 +262896,16 @@
     "year()"
    ]
   },
+  "s:10Foundation4DateV18ISO8601FormatStyleV5fixed6format8timeZone6localeAeC0D6StringV_AA04TimeI0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Date.ISO8601FormatStyle",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "fixed(format:timeZone:locale:)"
+   ]
+  },
   "s:10Foundation4DateV18ISO8601FormatStyleV5monthAEyF": {
    "access": "public",
    "kind": "swift.method",
@@ -263002,6 +263232,16 @@
     "Date",
     "IntervalFormatStyle",
     "calendar"
+   ]
+  },
+  "s:10Foundation4DateV19IntervalFormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.IntervalFormatStyle",
+   "title": [
+    "Date",
+    "IntervalFormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation4DateV19IntervalFormatStyleV8intervalAEvpZ": {
@@ -263367,6 +263607,16 @@
     "calendar"
    ]
   },
+  "s:10Foundation4DateV19RelativeFormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.RelativeFormatStyle",
+   "title": [
+    "Date",
+    "RelativeFormatStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation4DateV19RelativeFormatStyleV8relative12presentation05unitsE0A2E12PresentationV_AE05UnitsE0VtFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -263527,6 +263777,17 @@
     "locale(_:)"
    ]
   },
+  "s:10Foundation4DateV19VerbatimFormatStyleV10AttributedV8currency4codeAGSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.VerbatimFormatStyle.Attributed",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "Attributed",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation4DateV19VerbatimFormatStyleV10attributedAC010AttributedE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -263565,6 +263826,16 @@
     "Date",
     "VerbatimFormatStyle",
     "discreteInput(before:)"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV13parseStrategyAC05ParseG0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var parseStrategy: Date.ParseStrategy { get }",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "parseStrategy"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV2eeoiySbAE_AEtFZ": {
@@ -263685,6 +263956,16 @@
     "Date",
     "VerbatimFormatStyle",
     "calendar"
+   ]
+  },
+  "s:10Foundation4DateV19VerbatimFormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.VerbatimFormatStyle",
+   "title": [
+    "Date",
+    "VerbatimFormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation4DateV19VerbatimFormatStyleV8timeZoneAA04TimeG0Vvp": {
@@ -264296,6 +264577,16 @@
     "calendar(_:)"
    ]
   },
+  "s:10Foundation4DateV21ComponentsFormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.ComponentsFormatStyle",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation4DateV21ComponentsFormatStyleV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -264560,6 +264851,16 @@
     "Date",
     "AnchoredRelativeFormatStyle",
     "calendar"
+   ]
+  },
+  "s:10Foundation4DateV27AnchoredRelativeFormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.AnchoredRelativeFormatStyle",
+   "title": [
+    "Date",
+    "AnchoredRelativeFormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation4DateV3nowACvpZ": {
@@ -314008,6 +314309,17 @@
     "locale(_:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV8currency4codeAGSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Decimal.FormatStyle.Attributed",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Attributed",
+    "currency(code:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV10attributedAE10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -314354,6 +314666,17 @@
     "rounded(rule:increment:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV8currency4codeAGSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Decimal.FormatStyle.Percent",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "currency(code:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV8groupingyAgC06NumbercD13ConfigurationO8GroupingVF": {
    "access": "public",
    "kind": "swift.method",
@@ -314669,6 +314992,16 @@
     "FormatStyle",
     "Currency",
     "precision(_:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Decimal.FormatStyle",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "currency(code:)"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV8groupingyAeC06NumbercD13ConfigurationO8GroupingVF": {

@@ -7779,6 +7779,7 @@ public extension ByteCountFormatStyle {
     public var allowedUnits: ByteCountFormatStyle.Units { get { fatalError() } set { fatalError() } }
     public var attributed: ByteCountFormatStyle.Attributed { fatalError() }
     public static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Int64) -> String { fatalError() }
     public var includesActualByteCount: Bool { get { fatalError() } set { fatalError() } }
@@ -7792,6 +7793,7 @@ public extension ByteCountFormatStyle {
 
 public extension ByteCountFormatStyle.Attributed {
     public var allowedUnits: ByteCountFormatStyle.Units { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Int64) -> AttributedString { fatalError() }
     public var includesActualByteCount: Bool { fatalError() }
@@ -8218,6 +8220,7 @@ public extension Date.AnchoredRelativeFormatStyle {
     public var anchor: Date { fatalError() }
     public var calendar: Calendar { get { fatalError() } set { fatalError() } }
     public var capitalizationContext: FormatStyleCapitalizationContext { get { fatalError() } set { fatalError() } }
+    public static func currency(code: String) -> Self { fatalError() }
     public func discreteInput(after input: Date) -> Date? { fatalError() }
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
@@ -8234,6 +8237,7 @@ public extension Date.AnchoredRelativeFormatStyle {
 }
 
 public extension Date.AttributedStyle {
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Date) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -8241,6 +8245,7 @@ public extension Date.AttributedStyle {
 }
 
 public extension Date.ComponentsFormatStyle {
+    public static func currency(code: String) -> Self { fatalError() }
     public func discreteInput(after input: Range<Date>) -> Range<Date>? { fatalError() }
     public func discreteInput(before input: Range<Date>) -> Range<Date>? { fatalError() }
     public func input(after input: Range<Date>) -> Range<Date>? { fatalError() }
@@ -8291,6 +8296,7 @@ public extension Date.FormatStyle {
     public func discreteInput(after input: Date) -> Date? { fatalError() }
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func era(_ format: Date.FormatStyle.Symbol.Era) -> Date.FormatStyle { fatalError() }
+    public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public func hour(_ format: Date.FormatStyle.Symbol.Hour) -> Date.FormatStyle { fatalError() }
     public init(date: Date.FormatStyle.DateStyle?, time: Date.FormatStyle.TimeStyle?, locale: Locale, calendar: Calendar, timeZone: TimeZone, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
     public func input(after input: Date) -> Date? { fatalError() }
@@ -8310,6 +8316,7 @@ public extension Date.FormatStyle {
 }
 
 public extension Date.FormatStyle.Attributed {
+    public static func currency(code: String) -> Self { fatalError() }
     public func day(_ format: Date.FormatStyle.Symbol.Day) -> Date.FormatStyle.Attributed { fatalError() }
     public func dayOfYear(_ format: Date.FormatStyle.Symbol.DayOfYear) -> Date.FormatStyle.Attributed { fatalError() }
     public func discreteInput(after input: Date) -> Date? { fatalError() }
@@ -8533,6 +8540,7 @@ public extension Date.ISO8601FormatStyle {
     public func dateTimeSeparator(_ separator: Date.ISO8601FormatStyle.DateTimeSeparator) -> Date.ISO8601FormatStyle { fatalError() }
     public func day() -> Date.ISO8601FormatStyle { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public func format(_ value: Date) -> String { fatalError() }
     public var includingFractionalSeconds: Bool { get { fatalError() } }
     public init(dateSeparator: Date.ISO8601FormatStyle.DateSeparator, dateTimeSeparator: Date.ISO8601FormatStyle.DateTimeSeparator, timeSeparator: Date.ISO8601FormatStyle.TimeSeparator, timeZoneSeparator: Date.ISO8601FormatStyle.TimeZoneSeparator, includingFractionalSeconds: Bool, timeZone: TimeZone) { fatalError() }
@@ -8575,6 +8583,7 @@ public extension Date.ISO8601FormatStyle.TimeZoneSeparator {
 
 public extension Date.IntervalFormatStyle {
     public var calendar: Calendar { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func day() -> Date.IntervalFormatStyle { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ v: Range<Date>) -> String { fatalError() }
@@ -8596,8 +8605,11 @@ public extension Date.IntervalFormatStyle {
 public extension Date.ParseStrategy {
     public var calendar: Calendar { fatalError() }
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Date)? { fatalError() }
+    public static func date(_ style: Date.FormatStyle.DateStyle, locale: Locale, timeZone: TimeZone, calendar: Calendar?) -> Date.ParseStrategy { fatalError() }
     public static func date(format: Date.FormatString, locale: Locale, timeZone: TimeZone, calendar: Calendar?, twoDigitStartDate: Date) -> Self { fatalError() }
+    public static func dateTime(date: Date.FormatStyle.DateStyle, time: Date.FormatStyle.TimeStyle, locale: Locale, timeZone: TimeZone, calendar: Calendar?) -> Date.ParseStrategy { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public var format: String { get { fatalError() } }
     public init(format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar, isLenient: Bool, twoDigitStartDate: Date) { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -8612,6 +8624,7 @@ public extension Date.RelativeFormatStyle {
     public var allowedFields: Set<Date.RelativeFormatStyle.Field> { get { fatalError() } set { fatalError() } }
     public var calendar: Calendar { fatalError() }
     public var capitalizationContext: FormatStyleCapitalizationContext { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ destDate: Date) -> String { fatalError() }
     public init(allowedFields: Set<Date.RelativeFormatStyle.Field>, presentation: Date.RelativeFormatStyle.Presentation, unitsStyle: Date.RelativeFormatStyle.UnitsStyle, locale: Locale, calendar: Calendar, capitalizationContext: FormatStyleCapitalizationContext) { fatalError() }
@@ -8645,6 +8658,7 @@ public extension Date.VerbatimFormatStyle {
     public var attributedStyle: Date.VerbatimFormatStyle.Attributed { get { fatalError() } }
     public var calendar: Calendar { fatalError() }
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Date)? { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func discreteInput(after input: Date) -> Date? { fatalError() }
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
@@ -8655,11 +8669,13 @@ public extension Date.VerbatimFormatStyle {
     public func input(before input: Date) -> Date? { fatalError() }
     public var locale: Locale? { fatalError() }
     public func locale(_ locale: Locale) -> Date.VerbatimFormatStyle { fatalError() }
+    public var parseStrategy: Date.ParseStrategy { get { fatalError() } }
     public var timeZone: TimeZone { fatalError() }
     public static func verbatim(_ format: Date.FormatString, locale: Locale?, timeZone: TimeZone, calendar: Calendar) -> Date.VerbatimFormatStyle { fatalError() }
 }
 
 public extension Date.VerbatimFormatStyle.Attributed {
+    public static func currency(code: String) -> Self { fatalError() }
     public func discreteInput(after input: Date) -> Date? { fatalError() }
     public func discreteInput(before input: Date) -> Date? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
@@ -8834,6 +8850,7 @@ public extension Decimal {
 public extension Decimal.FormatStyle {
     public var attributed: Decimal.FormatStyle.Attributed { get { fatalError() } }
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Decimal)? { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func decimalSeparator(strategy: Decimal.FormatStyle.Configuration.DecimalSeparatorDisplayStrategy) -> Decimal.FormatStyle { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Decimal) -> String { fatalError() }
@@ -8852,6 +8869,7 @@ public extension Decimal.FormatStyle {
 }
 
 public extension Decimal.FormatStyle.Attributed {
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Decimal) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -8883,6 +8901,7 @@ public extension Decimal.FormatStyle.Currency {
 public extension Decimal.FormatStyle.Percent {
     public var attributed: Decimal.FormatStyle.Attributed { get { fatalError() } }
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: Decimal)? { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func decimalSeparator(strategy: Decimal.FormatStyle.Percent.Configuration.DecimalSeparatorDisplayStrategy) -> Decimal.FormatStyle.Percent { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Decimal) -> String { fatalError() }
@@ -9278,6 +9297,7 @@ public extension FloatingPointParseStrategy {
 public extension FormatStyle {
     public static func byteCount(style: ByteCountFormatStyle.Style, allowedUnits: ByteCountFormatStyle.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
     public static func components(style: Date.ComponentsFormatStyle.Style, fields: Set<Date.ComponentsFormatStyle.Field>?) -> Self { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public static var dateTime: Date.FormatStyle { fatalError() }
     public static var interval: Date.IntervalFormatStyle { fatalError() }
     public static var iso8601: Date.ISO8601FormatStyle { fatalError() }
@@ -9570,6 +9590,7 @@ public extension LengthFormatter {
 }
 
 public extension ListFormatStyle {
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Base) -> String { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -10312,6 +10333,7 @@ public extension Measurement {
 }
 
 public extension Measurement.AttributedStyle {
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ measurement: Measurement<UnitTemperature>) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -10321,6 +10343,7 @@ public extension Measurement.AttributedStyle {
 
 public extension Measurement.AttributedStyle.ByteCount {
     public var allowedUnits: Measurement.AttributedStyle.ByteCount.Units { get { fatalError() } set { fatalError() } }
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Measurement<UnitInformationStorage>) -> AttributedString { fatalError() }
     public var includesActualByteCount: Bool { get { fatalError() } set { fatalError() } }
@@ -10334,6 +10357,7 @@ public extension Measurement.AttributedStyle.ByteCount {
 
 public extension Measurement.FormatStyle {
     public var attributed: Measurement.AttributedStyle { get { fatalError() } }
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ measurement: Measurement<UnitTemperature>) -> String { fatalError() }
     public var hidesScaleName: Bool { get { fatalError() } set { fatalError() } }
@@ -10351,6 +10375,7 @@ public extension Measurement.FormatStyle.ByteCount {
     public var allowedUnits: Measurement.FormatStyle.ByteCount.Units { fatalError() }
     public var attributed: Measurement.AttributedStyle.ByteCount { get { fatalError() } }
     public static func byteCount(style: Measurement.FormatStyle.ByteCount.Style, allowedUnits: Measurement.FormatStyle.ByteCount.Units, spellsOutZero: Bool, includesActualByteCount: Bool) -> Self { fatalError() }
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: Measurement<UnitInformationStorage>) -> String { fatalError() }
     public var includesActualByteCount: Bool { fatalError() }
@@ -13832,6 +13857,7 @@ public extension PersonNameComponents {
 }
 
 public extension PersonNameComponents.AttributedStyle {
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: PersonNameComponents) -> AttributedString { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -13843,6 +13869,7 @@ public extension PersonNameComponents.AttributedStyle {
 
 public extension PersonNameComponents.FormatStyle {
     public var attributed: PersonNameComponents.AttributedStyle { get { fatalError() } }
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: PersonNameComponents) -> String { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
@@ -13850,6 +13877,7 @@ public extension PersonNameComponents.FormatStyle {
     public var locale: Locale { fatalError() }
     public func locale(_ locale: Locale) -> PersonNameComponents.FormatStyle { fatalError() }
     public static func name(style: PersonNameComponents.FormatStyle.Style) -> Self { fatalError() }
+    public var parseStrategy: PersonNameComponents.ParseStrategy { get { fatalError() } }
     public var style: PersonNameComponents.FormatStyle.Style { fatalError() }
 }
 
@@ -13859,7 +13887,9 @@ public extension PersonNameComponents.FormatStyle.Style {
 
 public extension PersonNameComponents.ParseStrategy {
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
+    public static var name: PersonNameComponents.ParseStrategy { fatalError() }
     public func parse(_ value: String) throws -> PersonNameComponents { fatalError() }
 }
 
@@ -14742,6 +14772,7 @@ public extension URL.AsyncBytes.AsyncIterator {
 }
 
 public extension URL.FormatStyle {
+    public static func currency(code: String) -> Self { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
     public func format(_ value: URL) -> String { fatalError() }
     public func fragment(_ strategy: URL.FormatStyle.ComponentDisplayOption) -> URL.FormatStyle { fatalError() }
@@ -14790,6 +14821,7 @@ public extension URL.FormatStyle.HostDisplayOption {
 public extension URL.ParseStrategy {
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws -> (upperBound: String.Index, output: URL)? { fatalError() }
     public func encode(to encoder: any Encoder) throws { fatalError() }
+    public static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale?) -> Self { fatalError() }
     public func fragment(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
     public func host(_ strategy: URL.ParseStrategy.ComponentParseStrategy<String>) -> URL.ParseStrategy { fatalError() }
     public init(from decoder: any Decoder) throws { fatalError() }
