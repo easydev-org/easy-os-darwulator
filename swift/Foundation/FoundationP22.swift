@@ -35,12 +35,8 @@ public class NSTimeZone: NSObject {
     @objc public class func defaultTimeZone() -> NSTimeZone { return _default! }
     @objc public class func setDefaultTimeZone(_ tz: NSTimeZone) { _ = tz }
     @objc public class func localTimeZone() -> NSTimeZone { return _system! }
-    @objc public class func knownTimeZoneNames() -> NSArray {
-        let a = NSArray()
-        for n in ["UTC", "GMT", "America/New_York", "America/Los_Angeles", "Europe/London", "Europe/Berlin", "Asia/Shanghai", "Asia/Tokyo", "Asia/Kolkata"] {
-            a.addString(NSString(utf8String: n))
-        }
-        return a
+    @objc public class var knownTimeZoneNames: [String] {
+        return ["UTC", "GMT", "America/New_York", "America/Los_Angeles", "Europe/London", "Europe/Berlin", "Asia/Shanghai", "Asia/Tokyo", "Asia/Kolkata"]
     }
     @objc public class func timeZoneWithAbbreviation(_ abbr: NSString) -> NSTimeZone? {
         let s = String(cString: abbr.utf8String!)
@@ -55,16 +51,16 @@ public class NSTimeZone: NSObject {
         }
     }
     @objc public func nameValue() -> NSString { return NSString(utf8String: name) }
-    @objc public func secondsFromGMT() -> Int { return offset }
+    @objc public var secondsFromGMT: Int { return offset }
     @objc(secondsFromGMTForDate:) public func secondsFromGMT(for date: NSDate) -> Int { return offset }
-    @objc public func abbreviation() -> NSString {
-        if name == "UTC" || name == "GMT" { return NSString(utf8String: "GMT") }
-        return NSString(utf8String: name)
+    @objc public var abbreviation: String? {
+        if name == "UTC" || name == "GMT" { return "GMT" }
+        return name
     }
-    @objc(abbreviationForDate:) public func abbreviation(for date: NSDate) -> NSString { return abbreviation() }
-    @objc(isDaylightSavingTime) public func isDaylightSavingTime() -> Int32 { return 0 }
+    @objc(abbreviationForDate:) public func abbreviation(for date: NSDate) -> NSString { return NSString(utf8String: abbreviation ?? "") }
+    @objc public var isDaylightSavingTime: Bool { return false }
     @objc public func isEqualToTimeZone(_ other: NSTimeZone) -> Int32 { return other.name == name ? 1 : 0 }
-    @objc public func nextDaylightSavingTimeTransition() -> NSDate? { return nil }
+    public var nextDaylightSavingTimeTransition: Date? { return nil }
 }
 
 // ---- NSFormatter ----------------------------------------------------------
@@ -1723,7 +1719,7 @@ public struct CocoaError: Error {
     public var underlying: Error? { return nil }
     public var underlyingErrors: [Error] { return [] }
     public var url: URL? { return nil }
-    public var errorDescription: String? { return String(cString: _nsError.localizedDescription().utf8String!) }
+    public var errorDescription: String? { return String(cString: _nsError.localizedDescription.utf8String!) }
     public var failureReason: String? { return nil }
     public var recoverySuggestion: String? { return nil }
     public var helpAnchor: String? { return nil }

@@ -84,7 +84,7 @@ struct App {
         ui.setString(NSString(utf8String: "extra"), NSString(utf8String: "val"))
         let outer = NSError(domain: "Outer", code: 3, userInfo: ui)
         let u = outer.underlyingError()!
-        print("err=\(String(cString: outer.localizedDescription().utf8String!)) reason=\(String(cString: outer.localizedFailureReason()!.utf8String!)) under=\(String(cString: u.errorDomain()!)):\(u.errorCode()) help=\(String(cString: outer.helpAnchor()!.utf8String!))")
+        print("err=\(String(cString: outer.localizedDescription.utf8String!)) reason=\(String(cString: outer.localizedFailureReason!.utf8String!)) under=\(String(cString: u.errorDomain()!)):\(u.errorCode()) help=\(String(cString: outer.helpAnchor!.utf8String!))")
         let ev = outer.userInfoValue(NSString(utf8String: "extra")) as! NSString
         print("err2=\(String(cString: ev.utf8String!)) keys=\(ui.allKeys().count()) desc=\(String(cString: outer.descriptionString().utf8String!))")
     }

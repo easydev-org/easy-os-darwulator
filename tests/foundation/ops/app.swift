@@ -32,7 +32,7 @@ struct App {
         ui.setNumber(NSString(utf8String: "NSUnderlyingErrorCode"), NSNumber(int64: 7))
         let e = NSError(domain: "Outer", code: 5, userInfo: ui)
         let under = e.underlyingError()!
-        print("err=\(String(cString: e.localizedDescription().utf8String!)) rec=\(String(cString: e.localizedRecoverySuggestion()!.utf8String!)) under=\(String(cString: under.errorDomain()!)):\(under.errorCode())")
+        print("err=\(String(cString: e.localizedDescription.utf8String!)) rec=\(String(cString: e.localizedRecoverySuggestion!.utf8String!)) under=\(String(cString: under.errorDomain()!)):\(under.errorCode())")
 
         // ---- NSFileManager error-out variants ----
         let fm = NSFileManager.defaultManager()

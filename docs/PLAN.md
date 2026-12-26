@@ -4533,3 +4533,20 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.3%（15,929/16,367，apple-only 438，ours-only 2,147，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；
   ABI 基线 45,664 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9v — 类体重构 Batch C：NSError 属性 + NSLocale/NSTimeZone/NSException/NSExpression 属性化（Foundation 97.5%）
+
+- `Foundation.swift`：`NSError` 改为属性接口——`code: Int`、`domain: String`、`userInfo: [String: Any]`、
+  `localizedDescription: String`、`localizedFailureReason/localizedRecoverySuggestion/helpAnchor/localizedRecoveryOptions`、
+  `recoveryAttempter`、`underlyingErrors: [any Error]`（内部存储改名 `_code`/`_domain`/`_userInfo`，保留
+  `errorCode()`/`errorDomain()`/`userInfoDict()`）；`NSLocale` 的 `localeIdentifier`/`languageCode`/`regionCode`/
+  `preferredLanguages`/`availableLocaleIdentifiers`/`currentLocale` 属性化并新增 `current: Locale`；
+  `NSException.name`/`reason` 属性化（保留 `nameCString()`/`reasonCString()`）；`NSExpression.constantValue`/
+  `arguments` 属性化。
+- `FoundationP22.swift`：`NSTimeZone.secondsFromGMT`/`abbreviation`/`isDaylightSavingTime`/
+  `knownTimeZoneNames`/`nextDaylightSavingTimeTransition` 属性化。
+- 同步更新 swift/ 与 tests/ 调用点、重建 UI 栈与测试 Mach-O；`foundation_values` 客户端保持 macOS 14 可用 API。
+- 共 +25 符号（Foundation common 15,929 → 15,954，apple-only 438 → 413，ours-only 2,147 → 2,138）。
+- Conformance：**Foundation 97.5%（15,954/16,367，apple-only 413，ours-only 2,138，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
+  ABI 基线 45,673 符号；缺失顶层类型 0；全部门禁 PASS。

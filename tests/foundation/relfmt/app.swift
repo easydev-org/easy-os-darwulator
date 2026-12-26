@@ -67,7 +67,7 @@ struct App {
         let loc2 = NSLocale.localeWithLocaleIdentifier("fr_FR")
         let loc3 = NSLocale.localeWithLocaleIdentifier("ja_JP")
         let loc4 = NSLocale.localeWithLocaleIdentifier("zh_CN")
-        print("loc=\(String(cString: loc.localeIdentifier().utf8String!)) \(String(cString: loc.languageCode().utf8String!)) \(String(cString: loc.regionCode().utf8String!)) \(String(cString: (loc.objectForKey(NSString(utf8String: "NSLocaleLanguageCode"))! as NSString).utf8String!))")
+        print("loc=\(loc.localeIdentifier) \(loc.languageCode) \(loc.regionCode ?? "") \(String(cString: (loc.objectForKey(NSString(utf8String: "NSLocaleLanguageCode"))! as NSString).utf8String!))")
         let df = NSDateFormatter()
         df.setLocaleIdentifier("de_DE")
         df.setDateStyle(2); df.setTimeStyle(0)

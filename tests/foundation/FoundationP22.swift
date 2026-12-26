@@ -1723,7 +1723,7 @@ public struct CocoaError: Error {
     public var underlying: Error? { return nil }
     public var underlyingErrors: [Error] { return [] }
     public var url: URL? { return nil }
-    public var errorDescription: String? { return String(cString: _nsError.localizedDescription().utf8String!) }
+    public var errorDescription: String? { return String(cString: _nsError.localizedDescription.utf8String!) }
     public var failureReason: String? { return nil }
     public var recoverySuggestion: String? { return nil }
     public var helpAnchor: String? { return nil }

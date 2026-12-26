@@ -65,7 +65,7 @@ struct App {
 
         // ---- NSLocale ----
         let loc = NSLocale.localeWithLocaleIdentifier("fr_FR")
-        print("nsloc=\(String(cString: loc.localeIdentifier().utf8String!)) \(String(cString: loc.languageCode().utf8String!)) \(String(cString: loc.regionCode().utf8String!))")
+        print("nsloc=\(loc.localeIdentifier) \(loc.languageCode) \(loc.regionCode ?? "")")
 
         // ---- NSNumberFormatter localization ----
         let nf = NSNumberFormatter()

@@ -209,7 +209,7 @@ struct App {
         print("urlv=\(uv.path) \(uv.lastPathComponent) \(uv.pathExtension) \(uv.appendingPathComponent("x").absoluteString) isFile=\(uv.isFileURL)")
         print("thread=\(NSThread.isMainThread())")
         let ex = NSException(name: nil, reason: nil)
-        print("except=\(String(cString: ex.name()!))")
+        print("except=\(String(cString: ex.nameCString()!))")
         let cs = NSCharacterSet.decimalDigitCharacterSet()
         print("charset=\(cs.contains(56)) \(cs.contains(97))")
         let nf = NSNumberFormatter()

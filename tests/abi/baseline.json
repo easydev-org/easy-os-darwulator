@@ -155845,15 +155845,6 @@
     "errorDomain()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSError(im)helpAnchor": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func helpAnchor() -> NSString?",
-   "title": [
-    "NSError",
-    "helpAnchor()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSError(im)initWithDomain:code:userInfo:": {
    "access": "public",
    "kind": "swift.init",
@@ -155863,40 +155854,13 @@
     "init(domain:code:userInfo:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSError(im)localizedDescription": {
+  "c:@M@Foundation@objc(cs)NSError(im)localizedDescriptionValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func localizedDescription() -> NSString",
+   "sig": "@objc func localizedDescriptionValue() -> NSString",
    "title": [
     "NSError",
-    "localizedDescription()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSError(im)localizedFailureReason": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func localizedFailureReason() -> NSString?",
-   "title": [
-    "NSError",
-    "localizedFailureReason()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSError(im)localizedRecoverySuggestion": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func localizedRecoverySuggestion() -> NSString?",
-   "title": [
-    "NSError",
-    "localizedRecoverySuggestion()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSError(im)recoveryAttempter": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func recoveryAttempter() -> NSObject?",
-   "title": [
-    "NSError",
-    "recoveryAttempter()"
+    "localizedDescriptionValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSError(im)underlyingError": {
@@ -155926,6 +155890,96 @@
     "userInfoValue(_:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSError(py)code": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var code: Int { get }",
+   "title": [
+    "NSError",
+    "code"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)domain": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var domain: String { get }",
+   "title": [
+    "NSError",
+    "domain"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)helpAnchor": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var helpAnchor: String? { get }",
+   "title": [
+    "NSError",
+    "helpAnchor"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)localizedDescription": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var localizedDescription: String { get }",
+   "title": [
+    "NSError",
+    "localizedDescription"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)localizedFailureReason": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var localizedFailureReason: String? { get }",
+   "title": [
+    "NSError",
+    "localizedFailureReason"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)localizedRecoveryOptions": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var localizedRecoveryOptions: [String]? { get }",
+   "title": [
+    "NSError",
+    "localizedRecoveryOptions"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)localizedRecoverySuggestion": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var localizedRecoverySuggestion: String? { get }",
+   "title": [
+    "NSError",
+    "localizedRecoverySuggestion"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)recoveryAttempter": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var recoveryAttempter: Any? { get }",
+   "title": [
+    "NSError",
+    "recoveryAttempter"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)underlyingErrors": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var underlyingErrors: [any Error] { get }",
+   "title": [
+    "NSError",
+    "underlyingErrors"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSError(py)userInfo": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var userInfo: [String : Any] { get }",
+   "title": [
+    "NSError",
+    "userInfo"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSException": {
    "access": "public",
    "kind": "swift.class",
@@ -155943,22 +155997,31 @@
     "init(name:reason:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSException(im)name": {
+  "c:@M@Foundation@objc(cs)NSException(im)nameCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func name() -> UnsafePointer<CChar>?",
+   "sig": "@objc func nameCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSException",
-    "name()"
+    "nameCString()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSException(im)reason": {
+  "c:@M@Foundation@objc(cs)NSException(im)reasonCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func reason() -> UnsafePointer<CChar>?",
+   "sig": "@objc func reasonCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSException",
-    "reason()"
+    "reasonCString()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSException(py)reason": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var reason: String? { get }",
+   "title": [
+    "NSException",
+    "reason"
    ]
   },
   "c:@M@Foundation@objc(cs)NSExistsCommand": {
@@ -156013,24 +156076,6 @@
     "expressionForVariable(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSExpression(im)arguments": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func arguments() -> NSArray",
-   "title": [
-    "NSExpression",
-    "arguments()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSExpression(im)constantValue": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func constantValue() -> NSObject?",
-   "title": [
-    "NSExpression",
-    "constantValue()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSExpression(im)expressionTypeValue": {
    "access": "public",
    "kind": "swift.method",
@@ -156065,6 +156110,24 @@
    "title": [
     "NSExpression",
     "keyPathToEvaluate()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSExpression(py)arguments": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var arguments: [NSExpression]? { get }",
+   "title": [
+    "NSExpression",
+    "arguments"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSExpression(py)constantValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var constantValue: Any? { get }",
+   "title": [
+    "NSExpression",
+    "constantValue"
    ]
   },
   "c:@M@Foundation@objc(cs)NSExtensionContext": {
@@ -157289,24 +157352,6 @@
     "NSLocale"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSLocale(cm)availableLocaleIdentifiers": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func availableLocaleIdentifiers() -> NSArray",
-   "title": [
-    "NSLocale",
-    "availableLocaleIdentifiers()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSLocale(cm)currentLocale": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func currentLocale() -> NSLocale",
-   "title": [
-    "NSLocale",
-    "currentLocale()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSLocale(cm)localeWithLocaleIdentifier:": {
    "access": "public",
    "kind": "swift.type.method",
@@ -157316,13 +157361,31 @@
     "localeWithLocaleIdentifier(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSLocale(cm)preferredLanguages": {
+  "c:@M@Foundation@objc(cs)NSLocale(cpy)availableLocaleIdentifiers": {
    "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func preferredLanguages() -> NSArray",
+   "kind": "swift.type.property",
+   "sig": "@objc class var availableLocaleIdentifiers: [String] { get }",
    "title": [
     "NSLocale",
-    "preferredLanguages()"
+    "availableLocaleIdentifiers"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSLocale(cpy)currentLocale": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "@objc class var currentLocale: NSLocale { get }",
+   "title": [
+    "NSLocale",
+    "currentLocale"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSLocale(cpy)preferredLanguages": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "@objc class var preferredLanguages: [String] { get }",
+   "title": [
+    "NSLocale",
+    "preferredLanguages"
    ]
   },
   "c:@M@Foundation@objc(cs)NSLocale(im)init": {
@@ -157334,24 +157397,6 @@
     "init()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSLocale(im)languageCode": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func languageCode() -> NSString",
-   "title": [
-    "NSLocale",
-    "languageCode()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSLocale(im)localeIdentifier": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func localeIdentifier() -> NSString",
-   "title": [
-    "NSLocale",
-    "localeIdentifier()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSLocale(im)objectForKey:": {
    "access": "public",
    "kind": "swift.method",
@@ -157361,13 +157406,31 @@
     "objectForKey(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSLocale(im)regionCode": {
+  "c:@M@Foundation@objc(cs)NSLocale(py)languageCode": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func regionCode() -> NSString",
+   "kind": "swift.property",
+   "sig": "@objc var languageCode: String { get }",
    "title": [
     "NSLocale",
-    "regionCode()"
+    "languageCode"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSLocale(py)localeIdentifier": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var localeIdentifier: String { get }",
+   "title": [
+    "NSLocale",
+    "localeIdentifier"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSLocale(py)regionCode": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var regionCode: String? { get }",
+   "title": [
+    "NSLocale",
+    "regionCode"
    ]
   },
   "c:@M@Foundation@objc(cs)NSLock": {
@@ -160595,15 +160658,6 @@
     "defaultTimeZone()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSTimeZone(cm)knownTimeZoneNames": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "@objc class func knownTimeZoneNames() -> NSArray",
-   "title": [
-    "NSTimeZone",
-    "knownTimeZoneNames()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSTimeZone(cm)localTimeZone": {
    "access": "public",
    "kind": "swift.type.method",
@@ -160649,13 +160703,13 @@
     "timeZoneWithName(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSTimeZone(im)abbreviation": {
+  "c:@M@Foundation@objc(cs)NSTimeZone(cpy)knownTimeZoneNames": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func abbreviation() -> NSString",
+   "kind": "swift.type.property",
+   "sig": "@objc class var knownTimeZoneNames: [String] { get }",
    "title": [
     "NSTimeZone",
-    "abbreviation()"
+    "knownTimeZoneNames"
    ]
   },
   "c:@M@Foundation@objc(cs)NSTimeZone(im)abbreviationForDate:": {
@@ -160676,15 +160730,6 @@
     "init()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSTimeZone(im)isDaylightSavingTime": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc(isDaylightSavingTime) func isDaylightSavingTime() -> Int32",
-   "title": [
-    "NSTimeZone",
-    "isDaylightSavingTime()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSTimeZone(im)isEqualToTimeZone:": {
    "access": "public",
    "kind": "swift.method",
@@ -160703,24 +160748,6 @@
     "nameValue()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSTimeZone(im)nextDaylightSavingTimeTransition": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func nextDaylightSavingTimeTransition() -> NSDate?",
-   "title": [
-    "NSTimeZone",
-    "nextDaylightSavingTimeTransition()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSTimeZone(im)secondsFromGMT": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func secondsFromGMT() -> Int",
-   "title": [
-    "NSTimeZone",
-    "secondsFromGMT()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSTimeZone(im)secondsFromGMTForDate:": {
    "access": "public",
    "kind": "swift.method",
@@ -160728,6 +160755,33 @@
    "title": [
     "NSTimeZone",
     "secondsFromGMT(for:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSTimeZone(py)abbreviation": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var abbreviation: String? { get }",
+   "title": [
+    "NSTimeZone",
+    "abbreviation"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSTimeZone(py)isDaylightSavingTime": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var isDaylightSavingTime: Bool { get }",
+   "title": [
+    "NSTimeZone",
+    "isDaylightSavingTime"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSTimeZone(py)secondsFromGMT": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var secondsFromGMT: Int { get }",
+   "title": [
+    "NSTimeZone",
+    "secondsFromGMT"
    ]
   },
   "c:@M@Foundation@objc(cs)NSTimer": {
@@ -173505,6 +173559,15 @@
     "nextDaylightSavingTimeTransition(after:)"
    ]
   },
+  "s:10Foundation10NSTimeZoneC32nextDaylightSavingTimeTransitionAA4DateVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var nextDaylightSavingTimeTransition: Date? { get }",
+   "title": [
+    "NSTimeZone",
+    "nextDaylightSavingTimeTransition"
+   ]
+  },
   "s:10Foundation10NSTimeZoneC4dataAA4DataVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -185174,6 +185237,15 @@
    "title": [
     "NSException",
     "init(name:reason:userInfo:)"
+   ]
+  },
+  "s:10Foundation11NSExceptionC4nameAA0B4NameVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var name: NSExceptionName { get }",
+   "title": [
+    "NSException",
+    "name"
    ]
   },
   "s:10Foundation11NSExceptionC5raise_6format9argumentsyAA0B4NameV_SSs14CVaListPointerVtFZ": {
@@ -297141,6 +297213,15 @@
    "title": [
     "NSLocale",
     "system"
+   ]
+  },
+  "s:10Foundation8NSLocaleC7currentAA6LocaleVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var current: Locale { get }",
+   "title": [
+    "NSLocale",
+    "current"
    ]
   },
   "s:10Foundation8NSMapGetySvSgAA0B5TableCyyXlyXlG_SVSgtF": {

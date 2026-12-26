@@ -29,8 +29,8 @@ struct App {
         let ip = NSIndexPath.indexPathWithIndexes2(ia)
         print("ip=\(ip.length) \(ip.indexAt(0)) \(ip.indexAt(1)) rm=\(ip.indexPathByRemovingLastIndex().length) add=\(ip.indexPathByAddingIndex(9).indexAt(2)) eq=\(ip.isEqualToIndexPath(NSIndexPath.indexPathWithIndexes(2, 5)))")
         // NSLocale / NSBundle
-        let loc = NSLocale.currentLocale()
-        print("loc=\(String(cString: loc.localeIdentifier().utf8String!)) \(NSLocale.preferredLanguages().count()) \(loc.localizedString(forKey: NSString(utf8String: "k"), value: NSString(utf8String: "v"), table: nil).utf8String.map { String(cString: $0) } ?? "") \(NSLocale.availableLocaleIdentifiers().count())")
+        let loc = NSLocale.currentLocale
+        print("loc=\(loc.localeIdentifier) \(NSLocale.preferredLanguages.count) \(loc.localizedString(forKey: NSString(utf8String: "k"), value: NSString(utf8String: "v"), table: nil).utf8String.map { String(cString: $0) } ?? "") \(NSLocale.availableLocaleIdentifiers.count)")
         let b = NSBundle.mainBundle()
         print("bundle=\(String(cString: b.bundleURL().path()!)) \(b.load()) \(b.isLoaded()) \(b.localizedString(forKey: NSString(utf8String: "k"), value: nil, table: nil).utf8String.map { String(cString: $0) } ?? "")")
         // NSLog goes to stderr

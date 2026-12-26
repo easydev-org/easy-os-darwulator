@@ -48,7 +48,7 @@ struct P22App {
         let ny: NSTimeZone? = NSTimeZone(name: "America/New_York")
         let sh: NSTimeZone? = NSTimeZone.timeZoneWithName(NSString(utf8String: "Asia/Shanghai"))
         let ab: NSTimeZone? = NSTimeZone.timeZoneWithAbbreviation(NSString(utf8String: "EST"))
-        print("tz=\(String(cString: utc.nameValue().utf8String!)) \(utc.secondsFromGMT()) ny=\(ny?.offset ?? 0) sh=\(sh?.offset ?? 0) abbr=\(ab?.name ?? "") ab=\(String(cString: ab!.abbreviation().utf8String!)) bad=\(NSTimeZone.timeZoneWithName(NSString(utf8String: "Nope/Nope")) == nil) known=\(NSTimeZone.knownTimeZoneNames().count())")
+        print("tz=\(String(cString: utc.nameValue().utf8String!)) \(utc.secondsFromGMT) ny=\(ny?.offset ?? 0) sh=\(sh?.offset ?? 0) abbr=\(ab?.name ?? "") ab=\(ab!.abbreviation ?? "") bad=\(NSTimeZone.timeZoneWithName(NSString(utf8String: "Nope/Nope")) == nil) known=\(NSTimeZone.knownTimeZoneNames.count)")
 
         // ---- NSISO8601DateFormatter ----
         let iso = NSISO8601DateFormatter()

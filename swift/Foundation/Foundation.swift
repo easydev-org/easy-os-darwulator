@@ -1431,52 +1431,71 @@ public class NSValue: NSObject {
 
 @objc(NSError)
 public class NSError: NSObject {
-    var code: Int64 = 0
-    var domain: UnsafeRawPointer?
-    var userInfo: NSDictionary?
+    var _code: Int64 = 0
+    var _domain: UnsafeRawPointer?
+    var _userInfo: NSDictionary?
 
     @objc public init(domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?) {
         super.init()
-        self.domain = CFStringCreateWithCString(nil, domain, 0x08000100)
-        self.code = code
-        self.userInfo = userInfo
+        self._domain = CFStringCreateWithCString(nil, domain, 0x08000100)
+        self._code = code
+        self._userInfo = userInfo
     }
 
-    @objc public func errorCode() -> Int64 { return code }
-
-    @objc public func errorDomain() -> UnsafePointer<CChar>? { return dupCString(domain) }
-    @objc public func userInfoDict() -> NSDictionary? { return userInfo }
-    @objc public func localizedDescription() -> NSString {
-        if let ui = userInfo {
+    @objc public var code: Int { return Int(_code) }
+    @objc public var domain: String { return _domain.map { String(cString: dupCString($0)!) } ?? "" }
+    @objc public var userInfo: [String : Any] {
+        var out: [String : Any] = [:]
+        if let ui = _userInfo {
+            for k in ui.allKeys().allObjectsSwift() {
+                if let ks = k as? NSString, let s = ks.utf8String { out[String(cString: s)] = ui.objectForKey(ks) as Any }
+            }
+        }
+        return out
+    }
+    @objc public var localizedDescription: String {
+        if let ui = _userInfo {
             let k = NSString(utf8String: "NSLocalizedDescription")
-            if let s = ui.stringForKey(k) { return s }
+            if let s = ui.stringForKey(k), let p = s.utf8String { return String(cString: p) }
         }
-        return NSString(utf8String: "The operation could not be completed")
+        return "The operation could not be completed"
     }
-    @objc public func localizedFailureReason() -> NSString? {
-        if let ui = userInfo {
+    @objc public var localizedFailureReason: String? {
+        if let ui = _userInfo {
             let k = NSString(utf8String: "NSLocalizedFailureReason")
-            return ui.stringForKey(k)
+            if let s = ui.stringForKey(k), let p = s.utf8String { return String(cString: p) }
         }
         return nil
     }
-    @objc public func localizedRecoverySuggestion() -> NSString? {
-        if let ui = userInfo {
+    @objc public var localizedRecoverySuggestion: String? {
+        if let ui = _userInfo {
             let k = NSString(utf8String: "NSLocalizedRecoverySuggestion")
-            return ui.stringForKey(k)
+            if let s = ui.stringForKey(k), let p = s.utf8String { return String(cString: p) }
         }
         return nil
     }
-    @objc public func helpAnchor() -> NSString? {
-        if let ui = userInfo {
-            return ui.stringForKey(NSString(utf8String: "NSHelpAnchor"))
+    @objc public var helpAnchor: String? {
+        if let ui = _userInfo {
+            if let s = ui.stringForKey(NSString(utf8String: "NSHelpAnchor")), let p = s.utf8String { return String(cString: p) }
         }
         return nil
     }
+    @objc public var recoveryAttempter: Any? {
+        return _userInfo?.objectForKey(NSString(utf8String: "NSRecoveryAttempter"))
+    }
+    @objc public var underlyingErrors: [any Error] {
+        if let e = _userInfo?.objectForKey(NSString(utf8String: "NSUnderlyingErrorKey")) as? Error { return [e] }
+        return []
+    }
+    @objc public var localizedRecoveryOptions: [String]? { return nil }
+    @objc public func errorCode() -> Int64 { return _code }
+    @objc public func errorDomain() -> UnsafePointer<CChar>? { return dupCString(_domain) }
+    @objc public func userInfoDict() -> NSDictionary? { return _userInfo }
+    @objc public func localizedDescriptionValue() -> NSString { return NSString(utf8String: localizedDescription) }
     /// `NSUnderlyingErrorKey` — the wrapped error. Prefers a real NSError stored
     /// under NSUnderlyingErrorKey, falling back to NSUnderlyingErrorDomain/Code.
     @objc public func underlyingError() -> NSError? {
-        guard let ui = userInfo else { return nil }
+        guard let ui = _userInfo else { return nil }
         if let e = ui.objectForKey(NSString(utf8String: "NSUnderlyingErrorKey")) as? NSError { return e }
         let k = NSString(utf8String: "NSUnderlyingErrorDomain")
         let ck = NSString(utf8String: "NSUnderlyingErrorCode")
@@ -1486,20 +1505,17 @@ public class NSError: NSObject {
         return nil
     }
     @objc public func userInfoValue(_ key: NSString) -> NSObject? {
-        return userInfo?.objectForKey(key)
-    }
-    @objc public func recoveryAttempter() -> NSObject? {
-        return userInfo?.objectForKey(NSString(utf8String: "NSRecoveryAttempter"))
+        return _userInfo?.objectForKey(key)
     }
     @objc public func descriptionString() -> NSString {
         let dom: String = errorDomain().map { String(cString: $0) } ?? ""
-        let desc = String(cString: localizedDescription().utf8String!)
-        return NSString(utf8String: "Error Domain=\(dom) Code=\(code) \"\(desc)\"")
+        let desc = localizedDescription
+        return NSString(utf8String: "Error Domain=\(dom) Code=\(_code) \"\(desc)\"")
     }
     @objc public class func errorWithDomain(_ domain: UnsafePointer<CChar>?, code: Int64, userInfo: NSDictionary?) -> NSError {
         return NSError(domain: domain, code: code, userInfo: userInfo)
     }
-    deinit { if let d = domain { CFRelease(d) } }
+    deinit { if let d = _domain { CFRelease(d) } }
 }
 
 extension NSError: Error {}
@@ -2964,8 +2980,10 @@ public class NSException: NSObject {
         reasonStr = reason == nil ? UnsafePointer(defReason) : reason!
         super.init()
     }
-    @objc public func name() -> UnsafePointer<CChar>? { return nameStr }
-    @objc public func reason() -> UnsafePointer<CChar>? { return reasonStr }
+    public var name: NSExceptionName { return NSExceptionName(rawValue: String(cString: nameStr)) }
+    @objc public var reason: String? { return reasonStr == nil ? nil : String(cString: reasonStr) }
+    @objc public func nameCString() -> UnsafePointer<CChar>? { return nameStr }
+    @objc public func reasonCString() -> UnsafePointer<CChar>? { return reasonStr }
 }
 
 @objc(NSCharacterSet)
@@ -3854,27 +3872,20 @@ public class NSLocale: NSObject {
     public var locale: Locale
     public init(identifier: String) { self.locale = Locale(identifier: identifier); super.init() }
     @objc public override init() { self.locale = Locale(identifier: "en_US"); super.init() }
-    @objc public class func currentLocale() -> NSLocale { return _current! }
+    @objc public class var currentLocale: NSLocale { return _current! }
+    public class var current: Locale { return Locale(identifier: "en_US") }
     @objc public class func localeWithLocaleIdentifier(_ id: UnsafePointer<CChar>?) -> NSLocale {
         return NSLocale(identifier: id == nil ? "en_US" : String(cString: id!))
     }
-    @objc public class func preferredLanguages() -> NSArray {
-        let a = NSArray()
-        a.addString(NSString(utf8String: "en-US"))
-        return a
-    }
-    @objc public class func availableLocaleIdentifiers() -> NSArray {
-        let a = NSArray()
-        for id in ["en_US", "de_DE", "fr_FR", "ja_JP", "zh_CN"] { a.addString(NSString(utf8String: id)) }
-        return a
-    }
-    @objc public func localeIdentifier() -> NSString { return NSString(utf8String: locale.identifier) }
-    @objc public func languageCode() -> NSString { return NSString(utf8String: locale.languageCode ?? "en") }
-    @objc public func regionCode() -> NSString { return NSString(utf8String: locale.regionCode ?? "US") }
+    @objc public class var preferredLanguages: [String] { return ["en-US"] }
+    @objc public class var availableLocaleIdentifiers: [String] { return ["en_US", "de_DE", "fr_FR", "ja_JP", "zh_CN"] }
+    @objc public var localeIdentifier: String { return locale.identifier }
+    @objc public var languageCode: String { return locale.languageCode ?? "en" }
+    @objc public var regionCode: String? { return locale.regionCode ?? "US" }
     @objc public func objectForKey(_ key: NSString) -> NSString? {
         let k = String(cString: key.utf8String!)
-        if k == "NSLocaleLanguageCode" { return languageCode() }
-        if k == "NSLocaleCountryCode" { return regionCode() }
+        if k == "NSLocaleLanguageCode" { return NSString(utf8String: languageCode) }
+        if k == "NSLocaleCountryCode" { return NSString(utf8String: regionCode ?? "US") }
         return nil
     }
 }
@@ -9568,7 +9579,7 @@ public class NSExpression: NSObject {
     }
 
     @objc public func expressionTypeValue() -> Int { return expressionType.rawValue }
-    @objc public func constantValue() -> NSObject? { return constant }
+    @objc public var constantValue: Any? { return constant }
     @objc public func keyPathToEvaluate() -> NSString? {
         guard let k = keyPathString else { return nil }
         return NSString(utf8String: k)
@@ -9577,11 +9588,7 @@ public class NSExpression: NSObject {
         guard let f = functionName else { return nil }
         return NSString(utf8String: f)
     }
-    @objc public func arguments() -> NSArray {
-        let a = NSArray()
-        for e in functionArgs { a.addObject(e) }
-        return a
-    }
+    @objc public var arguments: [NSExpression]? { return functionArgs }
 
     /// Evaluate this expression against `obj` (used by NSComparisonPredicate).
     public func evaluate(with object: NSObject?, variables: [String: Any] = [:]) -> NSObject? {
