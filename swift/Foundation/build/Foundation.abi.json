@@ -580944,6 +580944,88 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(subject:regex:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StringContainsRegex",
+                    "printedName": "Foundation.PredicateExpressions.StringContainsRegex<τ_0_0, τ_0_1>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO19StringContainsRegexV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation20PredicateExpressionsO19StringContainsRegexV7subject5regexAEy_xq_Gx_q_tcfc",
+                "mangledName": "$s10Foundation20PredicateExpressionsO19StringContainsRegexV7subject5regexAEy_xq_Gx_q_tcfc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_1 : Foundation.PredicateExpression, τ_0_0.Output : Swift.BidirectionalCollection, τ_0_1.Output : _StringProcessing.RegexComponent, τ_0_0.Output.SubSequence == Swift.Substring>",
+                "sugared_genericSig": "<Subject, Regex where Subject : Foundation.PredicateExpression, Regex : Foundation.PredicateExpression, Subject.Output : Swift.BidirectionalCollection, Regex.Output : _StringProcessing.RegexComponent, Subject.Output.SubSequence == Swift.Substring>",
+                "isFromExtension": true,
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Var",
+                "name": "subject",
+                "printedName": "subject",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation20PredicateExpressionsO19StringContainsRegexV7subjectxvp",
+                "mangledName": "$s10Foundation20PredicateExpressionsO19StringContainsRegexV7subjectxvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PredicateExpressionsO19StringContainsRegexV7subjectxvg",
+                    "mangledName": "$s10Foundation20PredicateExpressionsO19StringContainsRegexV7subjectxvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_1 : Foundation.PredicateExpression, τ_0_0.Output : Swift.BidirectionalCollection, τ_0_1.Output : _StringProcessing.RegexComponent, τ_0_0.Output.SubSequence == Swift.Substring>",
+                    "sugared_genericSig": "<Subject, Regex where Subject : Foundation.PredicateExpression, Regex : Foundation.PredicateExpression, Subject.Output : Swift.BidirectionalCollection, Regex.Output : _StringProcessing.RegexComponent, Subject.Output.SubSequence == Swift.Substring>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",

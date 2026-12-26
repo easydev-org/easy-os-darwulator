@@ -18891,3 +18891,7 @@ public extension Measurement {
 public extension Date.FormatStyle {
     func timeZone(_ format: Date.FormatStyle.Symbol.TimeZone = .specificName(.short)) -> Date.FormatStyle { fatalError() }
 }
+public extension PredicateExpressions.StringContainsRegex {
+    init(subject: Subject, regex: Regex) { fatalError() }
+    var subject: Subject { get { fatalError() } }
+}

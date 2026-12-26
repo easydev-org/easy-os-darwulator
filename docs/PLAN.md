@@ -4331,3 +4331,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.4%（15,777/16,367，apple-only 590，ours-only 2,151，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,528 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9e — PredicateExpressions.StringContainsRegex init/subject（Foundation 96.4%）
+
+- `FoundationSurfaceP28.swift`：`PredicateExpressions.StringContainsRegex` 补回 `init(subject:regex:)` 与
+  `subject` 属性（+2 符号）。
+- 说明：`NSBundle` 的 `bundleIdentifier`/`bundlePath`/`infoDictionary`/`isLoaded`/`executablePath`/
+  `resourcePath`/`resourceURL`/`bundleURL` 以及 `init(URL:)`/`init(for:)` 与现有 `Foundation.swift`
+  中的 `@objc func bundleIdentifier()` 等同名方法冲突（同一模块内不能共存），需类体重构；
+  `PredicateExpressions.Variable.init()`/`NilLiteral.init()` 与编译器合成 `init()` 冲突。
+- Conformance：**Foundation 96.4%（15,779/16,367，apple-only 588，ours-only 2,151，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,530 符号；缺失顶层类型 2；全部门禁 PASS。
